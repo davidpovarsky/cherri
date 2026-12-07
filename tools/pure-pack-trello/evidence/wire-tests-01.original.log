@@ -1,0 +1,24 @@
+test_actual_compiled_unsupported_references_fail_closed (__main__.TrelloTests.test_actual_compiled_unsupported_references_fail_closed) ... ok
+test_actual_dynamic_lookup_enum_fails_closed (__main__.TrelloTests.test_actual_dynamic_lookup_enum_fails_closed) ... ok
+test_actual_original_compile_rejections (__main__.TrelloTests.test_actual_original_compile_rejections) ... ok
+test_each_actual_dynamic_picker_carrier_fails_closed (__main__.TrelloTests.test_each_actual_dynamic_picker_carrier_fails_closed) ... ok
+test_empty_lookup_container_presence_and_xml_binary_reader (__main__.TrelloTests.test_empty_lookup_container_presence_and_xml_binary_reader) ... ok
+test_five_actual_missing_api_baselines (__main__.TrelloTests.test_five_actual_missing_api_baselines) ... ok
+test_full_exact_tree_all_seventeen_fields (__main__.TrelloTests.test_full_exact_tree_all_seventeen_fields) ... ok
+test_minimal_exact_tree_optional_absence (__main__.TrelloTests.test_minimal_exact_tree_optional_absence) ... ok
+test_native_contract_exact_ids_keys_states_choices (__main__.TrelloTests.test_native_contract_exact_ids_keys_states_choices) ... ok
+test_native_required_and_unknown_fields_fail_closed (__main__.TrelloTests.test_native_required_and_unknown_fields_fail_closed) ... ok
+test_nil_empty_inactive_parameters_exact_tree (__main__.TrelloTests.test_nil_empty_inactive_parameters_exact_tree) ... ok
+test_original_header_control (__main__.TrelloTests.test_original_header_control) ... ok
+test_receipts_original_producer_and_no_execution (__main__.TrelloTests.test_receipts_original_producer_and_no_execution) ... ok
+test_ref_identity_order_name_and_duplicates_fail_closed (__main__.TrelloTests.test_ref_identity_order_name_and_duplicates_fail_closed) ... ok
+test_reference_envelope_and_enum_falsey_fail_closed (__main__.TrelloTests.test_reference_envelope_and_enum_falsey_fail_closed) ... ok
+test_scope_and_corrupt_input_are_honest (__main__.TrelloTests.test_scope_and_corrupt_input_are_honest) ... ok
+test_text_utf16_ranges_and_carriers_fail_closed (__main__.TrelloTests.test_text_utf16_ranges_and_carriers_fail_closed) ... ok
+test_uuid_case_equivalence_does_not_mutate_wire (__main__.TrelloTests.test_uuid_case_equivalence_does_not_mutate_wire) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.026s
+
+OK
+{"status": "PASS", "testMethodsRun": 18, "receiptSHA256": "1392010156fdcccd03456e2bf1388d3e579f3b53079e5879f9ccfaa0a2304e42", "inputsUnchanged": true}

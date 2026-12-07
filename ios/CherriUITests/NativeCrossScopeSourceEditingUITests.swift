@@ -316,12 +316,16 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             // The observed UIKit overflow item returned to the real toolbar
             // without opening the SwiftUI Menu. Activate that actual control.
             let toolbarOptions = app.navigationBars.descendants(matching: .any).matching(identifier: "workspaceOptionsButton")
-            // UI10's before/final AX proves the overflow-backed submenu
-            // disappears while Options becomes a real navigation-bar control.
-            // Wait for that actual relocation, then open the stable control.
-            // Keep the original four-second transition allowance.
-            XCTAssertTrue(wait(4) { self.visible(toolbarOptions) != nil })
-            try XCTUnwrap(visible(toolbarOptions)).tap()
+            // UI10 observed relocation to the toolbar. References UI01 instead
+            // shows the exact enabled history row already open in the overflow
+            // submenu. Require one observed native route within the same bound;
+            // avoid a second Options tap when its submenu is already visible.
+            XCTAssertTrue(wait(4) {
+                currentHistoryButton() != nil || self.visible(toolbarOptions) != nil
+            })
+            if currentHistoryButton() == nil {
+                try XCTUnwrap(visible(toolbarOptions)).tap()
+            }
         }
         attach("Actual source-history menu for \(identifier)")
         let ready = wait(8) { currentHistoryButton() != nil }
@@ -471,5 +475,215 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         try buildAndShowPreview()
         XCTAssertFalse(app.webViews.firstMatch.exists)
         attach("Rebuilt nested Repeat and If preview")
+    }
+}
+
+
+extension NativeCrossScopeSourceEditingUITests {
+    private func openWrap(_ kind: String, at index: Int = 0) throws {
+        try reveal("nativeActionOptions_\(index)").tap()
+        // UI01's original AX proves UIKit preserves the visible menu labels
+        // but drops these SwiftUI accessibility identifiers. Resolve the exact
+        // localized native menu row after opening the source-bound action.
+        let titles = ["Wrap in If": "עטיפה בתנאי", "Wrap in Repeat": "עטיפה בחזרה",
+                      "Wrap in Menu": "עטיפה בתפריט"]
+        try button(language == "he" ? try XCTUnwrap(titles[kind]) : kind).tap()
+        XCTAssertTrue(app.buttons["nativeWrapApply"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    private func applyWrap(expected: String) throws {
+        let apply = app.buttons["nativeWrapApply"]
+        XCTAssertTrue(apply.exists && apply.isEnabled && apply.isHittable)
+        apply.tap()
+        XCTAssertTrue(wait(20) { !self.app.buttons["nativeWrapApply"].exists },
+                      "A successful original-compiler edit must dismiss its sheet")
+        try selectPane("code")
+        try expectSource(expected)
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].exists,
+                      "Publish only the original compiler's accepted complete graph")
+        attach("Actual source after native wrapping")
+        try history("undoSourceButton", expected: original)
+        try history("redoSourceButton", expected: expected)
+        try buildAndShowPreview()
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    func testActualIfWrapPublishesSourceAndSingleUndo() throws {
+        original = "// keep authored comment\nwait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: false)
+        try buildAndShowPreview()
+        try openWrap("Wrap in If")
+        try button("nativeWrapCancel").tap()
+        try selectPane("code")
+        try expectSource(original)
+        try selectPane("preview")
+        try openWrap("Wrap in If")
+        let condition = app.switches["nativeWrapCondition"]
+        XCTAssertTrue(condition.exists && condition.isHittable)
+        XCTAssertEqual(condition.value as? String, "1")
+        attach("Actual native condition before changing its switch")
+        // UI05's recorded native row kept its trailing switch on after a
+        // center-row tap. Tap the observed switch area inside the same AX
+        // control, then require its actual off value before applying.
+        condition.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(wait(5) { (condition.value as? String) == "0" },
+                      "The native condition switch must actually become off")
+        attach("Actual native condition after changing its switch")
+        try applyWrap(expected: "// keep authored comment\nif false {\nwait(9)\n}\nwait(7)\n")
+    }
+
+    func testActualRepeatWrapReadsNativeCountAndHistory() throws {
+        original = "wait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: false)
+        try buildAndShowPreview()
+        try openWrap("Wrap in Repeat")
+        let stepper = app.steppers["nativeWrapRepeatStepper"]
+        XCTAssertTrue(stepper.exists && stepper.isHittable)
+        // UI03's original AX exposes the native Stepper's suffixed child ID.
+        let increment = stepper.buttons["nativeWrapRepeatStepper-Increment"]
+        XCTAssertTrue(increment.exists && increment.isHittable)
+        increment.tap()
+        try applyWrap(expected: "repeat 3 {\nwait(9)\n}\nwait(7)\n")
+    }
+
+    func testActualMenuWrapMovesWholeGroupIntoChosenBranch() throws {
+        original = "repeat 2 {\n  wait(9) // preserve body\n}\nwait(7)\n"
+        try prepareDocument(hebrew: false)
+        try buildAndShowPreview()
+        try openWrap("Wrap in Menu")
+        try button("nativeWrapAddChoice").tap()
+        try button("nativeWrapPayloadChoice").tap()
+        try button("Option 2").tap()
+        try applyWrap(expected: "menu(\"Choose an option\") {\ncase \"Option 1\" {\nnothing()\n}\ncase \"Option 2\" {\nrepeat 2 {\n  wait(9) // preserve body\n}\n}\ncase \"Option 3\" {\nnothing()\n}\n}\nwait(7)\n")
+    }
+
+    func testActualHebrewMenuWrapPreservesDocumentAndHistory() throws {
+        original = "// Hebrew document\nwait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: true)
+        try buildAndShowPreview()
+        try openWrap("Wrap in Menu")
+        XCTAssertEqual(app.textFields["nativeWrapMenuPrompt"].value as? String, "בחירת אפשרות")
+        try applyWrap(expected: "// Hebrew document\nmenu(\"בחירת אפשרות\") {\ncase \"אפשרות 1\" {\nwait(9)\n}\ncase \"אפשרות 2\" {\nnothing()\n}\n}\nwait(7)\n")
+    }
+}
+
+
+extension NativeCrossScopeSourceEditingUITests {
+    func testActualFindReferencesNavigatesDeclarationAndPreservesHistory() throws {
+        // A caret at the final identifier's UTF-16 end is accepted by the
+        // original resolver. Type every byte through the actual native editor.
+        original = "let value=1\nlet other=value"
+        try prepareDocument(hebrew: false)
+        try button("findReferencesButton").tap()
+        XCTAssertTrue(app.buttons["referenceDismiss"].waitForExistence(timeout: 12))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+        let declaration = app.buttons["referenceResult_0"]
+        let usage = app.buttons["referenceResult_1"]
+        XCTAssertTrue(declaration.exists && usage.exists)
+        XCTAssertTrue(declaration.label.contains("Declaration"))
+        XCTAssertTrue(declaration.label.contains("1:5"))
+        XCTAssertTrue(usage.label.contains("Usage"))
+        XCTAssertTrue(usage.label.contains("2:11"))
+        attach("Actual native symbol references from authored document")
+
+        let declarations = app.switches["referenceIncludeDeclarations"]
+        XCTAssertTrue(declarations.exists && declarations.isHittable)
+        XCTAssertEqual(declarations.value as? String, "1")
+        declarations.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(wait(5) { declarations.value as? String == "0" })
+        XCTAssertFalse(declaration.exists)
+        XCTAssertTrue(usage.exists)
+        declarations.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertTrue(wait(5) { declarations.value as? String == "1" })
+        XCTAssertTrue(declaration.exists && declaration.isHittable)
+        declaration.tap()
+
+        XCTAssertTrue(wait(8) { !self.app.buttons["referenceDismiss"].exists })
+        try expectSource(original)
+        XCTAssertTrue(app.staticTexts["definitionContent"].exists)
+        attach("Actual declaration selected without a source mutation")
+        let editor = app.textViews["cherriCodeEditor"]
+        XCTAssertTrue(editor.exists && editor.isHittable)
+        // Typing over the revealed selection proves its real range. Navigation
+        // itself must not add a source undo entry.
+        editor.typeText("x")
+        try expectSource("let x=1\nlet other=value")
+        try history("undoSourceButton", expected: original)
+        try history("redoSourceButton", expected: "let x=1\nlet other=value")
+        attach("Actual reference navigation and one source undo redo")
+    }
+}
+
+extension NativeCrossScopeSourceEditingUITests {
+    func testActualSourceHistoryMenuRemainsAvailableAcrossToolbarChanges() throws {
+        original = "let value=1\nlet other=value"
+        try prepareDocument(hebrew: false)
+
+        // Use the shipped source edit and its existing native undo manager.
+        // No symbol search, compiler call or application-state injection is needed.
+        let clearDeadline = ProcessInfo.processInfo.systemUptime + 8
+        let clearQuery = app.buttons.matching(identifier: "clearEditorButton")
+        if visible(clearQuery) == nil {
+            // UI01 observed Clear Source beyond the right edge of the actual
+            // horizontal completion toolbar. Scroll that real container before
+            // requiring the same enabled, hittable control.
+            let toolbars = app.scrollViews.containing(.button, identifier: "clearEditorButton")
+            XCTAssertEqual(toolbars.count, 1)
+            let toolbar = toolbars.element(boundBy: 0)
+            XCTAssertTrue(toolbar.exists && toolbar.isHittable)
+            XCTAssertEqual(clearQuery.count, 1)
+            let offscreen = clearQuery.element(boundBy: 0)
+            XCTAssertEqual(offscreen.label, "Clear Source")
+            XCTAssertTrue(offscreen.exists && offscreen.isEnabled)
+            let viewport = app.frame.intersection(toolbar.frame)
+            XCTAssertFalse(viewport.isNull || viewport.isEmpty)
+            XCTAssertGreaterThan(offscreen.frame.minX, viewport.maxX)
+            attach("Actual horizontal toolbar before revealing Clear Source")
+            toolbar.swipeLeft()
+        }
+        let clear = try button("clearEditorButton", deadline: clearDeadline)
+        XCTAssertEqual(clear.label, "Clear Source")
+        XCTAssertTrue(clear.isEnabled && clear.isHittable)
+        clear.tap()
+        let confirmation = app.alerts["Clear Document?"].buttons["Clear Document"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        XCTAssertTrue(confirmation.isEnabled && confirmation.isHittable)
+        confirmation.tap()
+        try expectSource("")
+        try history("undoSourceButton", expected: original)
+
+        // The retained iOS 27 failure moved Options out of overflow while its
+        // enabled Redo row was already open. Require the real toolbar anchor.
+        let options = app.navigationBars.descendants(matching: .any)
+            .matching(identifier: "workspaceOptionsButton")
+        XCTAssertTrue(wait(8) { self.visible(options) != nil })
+        let anchor = try XCTUnwrap(visible(options))
+        XCTAssertEqual(anchor.label, "Options")
+        XCTAssertTrue(anchor.isEnabled && anchor.isHittable)
+        anchor.tap()
+
+        let query = app.descendants(matching: .any).matching(identifier: "redoSourceButton")
+        XCTAssertTrue(wait(8) { self.visible(query) != nil })
+        let redo = try XCTUnwrap(visible(query))
+        XCTAssertEqual(redo.label, "Redo Source Edit")
+        XCTAssertTrue(redo.isEnabled && redo.isHittable)
+        try expectSource(original)
+        attach("Actual pinned history menu before native toolbar settling")
+
+        // This is a persistence assertion, not extra time for a missing control.
+        // The original failure removed the already-visible row after about 3 s.
+        let disappears = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in !query.firstMatch.exists }, object: nil)
+        disappears.isInverted = true
+        XCTAssertEqual(XCTWaiter.wait(for: [disappears], timeout: 6), .completed,
+                       "The open source-history menu must retain its Redo control")
+        let retained = try XCTUnwrap(visible(query))
+        XCTAssertEqual(retained.label, "Redo Source Edit")
+        XCTAssertTrue(retained.isEnabled && retained.isHittable)
+        attach("Actual pinned history menu retained before Redo")
+        retained.tap()
+        try expectSource("")
+        XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists })
     }
 }

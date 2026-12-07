@@ -53,6 +53,9 @@ type parameterDefinition struct {
 	optional     bool
 	infinite     bool
 	literal      bool
+	// compileTimeMetadata describes an outer metadata container consumed by the
+	// existing action builder, not a generic runtime attachment or pure literal.
+	compileTimeMetadata bool
 }
 
 // actionArgument is a varValue value used to define collected argument values by the parser.
@@ -89,6 +92,8 @@ type paramsFunc func(args []actionArgument) map[string]any
 // descriptor: classic-identifier hybrids carry both, and descriptor fields
 // must never be derived from the outer identifier.
 type appIntent struct {
+	// omitName preserves the observed absence of an optional descriptor Name.
+	omitName                bool
 	name                    string
 	bundleIdentifier        string
 	appIntentIdentifier     string
@@ -1047,6 +1052,11 @@ func checkArg(param *parameterDefinition, argument *actionArgument) {
 	checkAppleMailWorkflowReferenceArgument(*param, *argument)
 	checkAppleMapsNavigationReferenceArgument(*param, *argument)
 	checkAppleSafariWorkflowReferenceArgument(*param, *argument)
+	checkApplePreviewWorkflowReferenceArgument(*param, *argument)
+	checkAppleFreeformWorkflowReferenceArgument(*param, *argument)
+	checkAppleShortcutsWorkflowReferenceArgument(*param, *argument)
+	checkAppleNotesWorkflowReferenceArgument(*param, *argument)
+	checkAppleVoiceMemosWorkflowReferenceArgument(*param, *argument)
 	if argument.valueType == Variable && argument.value == Ask {
 		return
 	}
@@ -1367,9 +1377,11 @@ func generateActionDebugDefinition() string {
 
 func appIntentDescriptor(intent appIntent) map[string]any {
 	var descriptor = map[string]any{
-		"Name":                intent.name,
 		"BundleIdentifier":    intent.bundleIdentifier,
 		"AppIntentIdentifier": intent.appIntentIdentifier,
+	}
+	if !intent.omitName {
+		descriptor["Name"] = intent.name
 	}
 	if teamIdentifier, emitted := emittedTeamIdentifier(intent); emitted {
 		descriptor["TeamIdentifier"] = teamIdentifier

@@ -1,0 +1,4 @@
+#include '../evernote.cherri'
+const content = "content"
+const mode = "Append"
+pureAppendToEvernote(content, nil, mode)

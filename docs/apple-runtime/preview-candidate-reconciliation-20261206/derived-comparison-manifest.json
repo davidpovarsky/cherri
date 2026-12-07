@@ -1,0 +1,37 @@
+{
+  "generator": "tools/shortcut-runtime/compare_cherri.py",
+  "outputFiles": {
+    "comparison-summary.json": {
+      "bytes": 1716,
+      "sha256": "67648987840481f3025d358a78324ca17cc403ab7e97b5ffec18f416ca15f329"
+    },
+    "missing-apple-app-intents.json": {
+      "bytes": 10417,
+      "sha256": "d08454a834ab246a96a5bd5b38879471feee35a62581e2cadb6bca947cd20ecc"
+    },
+    "missing-builtins.json": {
+      "bytes": 2326,
+      "sha256": "e6b23f002d35956d70a9078e10b0b69227e79d6b995eaf58a905ab5fd683d757"
+    },
+    "missing-toolkit-apple-actions.json": {
+      "bytes": 46933,
+      "sha256": "5587749d98bd86ba5e29ef746124ddee5119dae2d847b7394805138dcf2554fd"
+    },
+    "parameter-dispositions.json": {
+      "bytes": 361996,
+      "sha256": "dbba271ed393b0cdb790f5859df5f1ad228fe8f33dab4d2e88a99d8865b60ea3"
+    },
+    "parameter-surface-gaps.json": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "runtimeEvidenceDir": "docs/apple-runtime/macos-27",
+  "summaryMetrics": {
+    "actionsWithUnmodeledKeys": 0,
+    "builtinsCovered": 383,
+    "builtinsMissing": 51,
+    "cherriActions": 651,
+    "cherriUniqueIdentifiers": 535
+  }
+}

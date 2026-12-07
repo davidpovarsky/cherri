@@ -1,0 +1,11 @@
+# Preserve the existing corpus producers' original evidence
+
+Run 47833733854 completed all four original acceptance shards and their exact coverage aggregate, but its ordinary compiler job failed on the separately repaired V2 fixture routing. The original shard streams retain 23 production receipt parents containing 63 records for 31 distinct requirements. Seven records retain all required artifacts; 20 contain no artifact links. The remaining 36 records refer to 57 unique process/event/stderr/benchmark originals that were removed with their test temporary directories and were not uploaded. The prior run's missing originals remain missing.
+
+The twelve existing output environment hooks in retention-contract.json already control these producers. This change enrolls those hooks in both existing reservation and execution steps, using separate fresh directories for every shard/family. Existing no-reuse and symlink rejection remain. Existing state/RP52 hooks and upload paths remain. Four narrow upload patterns preserve only the additional process receipts, Go JSON events, stderr, and benchmark JSON, including empty stderr files.
+
+No Go producer, compiler, acceptance contract, expected result, timeout, skip, or source input changes. The source-derived inventory is exactly 31 distinct requirements. Only the twelve hooks required by the observed 57-file gap are enrolled; other Apple/private evidence routes and unrelated control outputs are unchanged.
+
+The local qualification uses disposable synthetic files at the exact 57 missing path shapes to check reservation, complete upload eligibility, unrelated-file exclusion, and existing-path/symlink rejection. It does not execute product producers or establish actual hosted custody. Root owns independent review and a single batched hosted integration run; the next original artifacts must be downloaded and independently validated before those records are accepted.
+
+Six scoped retention controls passed. The first new control harness incorrectly compared inherited setgid mode bits to permission bits on the evidence mount; its original failure is retained. The corrected check requires exactly 0700 access permissions and records no workflow or original assertion change. Actual hosted producer custody remains pending.

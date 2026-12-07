@@ -19,6 +19,7 @@ targets:
       - CherriApp/Compiler/CherriCompiler.swift
       - CherriApp/Compiler/CherriDocumentCompileContext.swift
       - CherriApp/Compiler/CherriPreviewSourceMappingVersion.swift
+      - CherriApp/Compiler/CherriPreviewFunctionOrigins.swift
       - CherriApp/Editor/CherriEditorBuildRequest.swift
       - CherriApp/Preview/NativeShortcutStructureEdit.swift
       - CherriApp/Preview/NativeStructureSourceRegion.swift

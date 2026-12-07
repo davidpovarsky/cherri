@@ -708,6 +708,7 @@ func mapUUID(uuid string, varName string) {
 	if _, found := uuids[uuid]; !found {
 		outputName = varName
 		sanitizeIdentifier(&outputName)
+		outputName = semanticDecompileOutputIdentifier(outputName)
 		uuids[uuid] = checkDuplicateOutputName(outputName)
 	}
 }
@@ -2589,7 +2590,8 @@ func isActionRepresentable(action *ShortcutAction, def *actionDefinition) bool {
 					!isAppleBooksDynamicTargetState(action.WFWorkflowActionIdentifier, param.key, m) {
 					_, exactView := appleSafariViewSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
 					_, exactTransport := appleMapsTransportationSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
-					if !exactView && !exactTransport {
+					_, exactFreeformShape := appleFreeformShapeSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
+					if !exactView && !exactTransport && !exactFreeformShape {
 						return false
 					}
 				}
@@ -2829,6 +2831,12 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 				if source, exactTransport := appleMapsTransportationSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactTransport {
 					value = source
 				}
+				if source, exactFreeformShape := appleFreeformShapeSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactFreeformShape {
+					value = source
+				}
+				if source, singletonPageList := applePreviewTextArraySourceValue(action.WFWorkflowActionIdentifier, param.key, value); singletonPageList {
+					value = source
+				}
 				if isMakeArchiveFormatParameter(action.WFWorkflowActionIdentifier, param) {
 					if wire, literal := value.(string); literal {
 						if source, known := archiveFormatSourceValue(wire); known {
@@ -2836,7 +2844,9 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 						}
 					}
 				}
-				if (param.validType == String || param.validType == RawString || param.validType == Variable) && !isReferenceValue(value) {
+				if literal, previewDimension := applePreviewDimensionSourceLiteral(action.WFWorkflowActionIdentifier, param.key, value); previewDimension {
+					argValue = literal
+				} else if (param.validType == String || param.validType == RawString || param.validType == Variable) && !isReferenceValue(value) {
 					if strVal, isStr := value.(string); isStr && isLiteralRawStringCandidate(strVal) {
 						argValue = fmt.Sprintf("'%s'", strVal)
 					} else {
@@ -2898,7 +2908,10 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 					}
 				}
 				if hasLaterProvided {
-					if param.defaultValue != nil || param.enum != "" {
+					if param.optional && param.defaultValue == nil && isAppleFreeformEnumParameter(action.WFWorkflowActionIdentifier, param.key) {
+						// A missing Freeform option stays absent even before a later required field.
+						argValue = "nil"
+					} else if param.defaultValue != nil || param.enum != "" {
 						argValue = makeDefaultValue(param)
 					} else {
 						argValue = "nil"
@@ -3075,6 +3088,9 @@ func rebuildMatchActionCache() {
 func matchAction(action *ShortcutAction) (name string, definition actionDefinition) {
 	if !matchActionCacheValid() {
 		rebuildMatchActionCache()
+	}
+	if name, definition, handled := matchAppleNotesWorkflowAlias(action); handled {
+		return name, definition
 	}
 	entry, found := matchActionByID[action.WFWorkflowActionIdentifier]
 	if !found {

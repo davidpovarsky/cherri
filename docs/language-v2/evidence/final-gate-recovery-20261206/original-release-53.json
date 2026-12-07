@@ -1,0 +1,1411 @@
+{
+  "source": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "status": "PASS_53_ORIGINAL_GATES_ONLY",
+  "gateCount": 53,
+  "goGates": 40,
+  "pythonGates": 13,
+  "tiers": {
+    "PRODUCTION_PATH": 51,
+    "STATIC_CONTRACT": 2
+  },
+  "sourceFiles": 10812,
+  "sourceUnchanged": true,
+  "sourceClean": true,
+  "inputDependencyFingerprint": "1fb9c49303c600375ee4de72767fff3d490837192b1c0e411deda94287fa2cb9",
+  "durationSeconds": 480.2594962120056,
+  "originalControllerReceiptSHA256": "a06a31b3aefbe6d1a5a53c548e8d76d1af6f1b4f333cbd6e052a2199f58dce73",
+  "gates": [
+    {
+      "id": "R01",
+      "name": "Missing macOS 27 directory fails closed",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r01_missing_runtime_dir_fails_closed tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.196,
+      "outputSha256": "d10ffbd9f0faa72cd6837063279524e199b59fbc3d035051302a1e8dbc4b36ad",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R02",
+      "name": "Corrupt snapshot bytes fail checksum verification",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r02_corrupt_snapshot_checksum_failure tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.181,
+      "outputSha256": "c346f1228fe88f4ab3cb336ffa610dc3a34ec7c7bb7d05df7a1c222f2d928881",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R03",
+      "name": "macOS 26 manifest in macOS 27 dir fails closed",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r03_macos26_manifest_in_macos27_dir_fails tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.171,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R04",
+      "name": "Dropped or faked shard invariant failure",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r04_dropped_or_faked_shard_invariant_failure tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.183,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R05",
+      "name": "Corrupt or missing Cherri actions catalog fails",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r05_corrupt_or_missing_cherri_catalog_fails tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.181,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R06",
+      "name": "Disposition builder producers exist in repo",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r06_disposition_builder_producer_exists tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.181,
+      "outputSha256": "d10ffbd9f0faa72cd6837063279524e199b59fbc3d035051302a1e8dbc4b36ad",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R07",
+      "name": "Filter without predicate is not verified",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r07_filter_signature_without_predicate_not_verified tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.179,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R08",
+      "name": "Compound filter round-trip and nested rejection",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R08_FilterTwoLevelAndOrRoundTrip -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 160.804,
+      "outputSha256": "0e7ac4a8286030217d3576c71357124a7630dd0f63279fb6220f9903fb7e2deb",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R09",
+      "name": "Filter operator parsing fails closed on invalid operators",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R09_FilterOperatorParsing -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.614,
+      "outputSha256": "2432d8302c5a9305ebdcc7cbeee52491adcc99e928906b2947d12183cf32280e",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R10",
+      "name": "Sorting without limit does not emit LimitEnabled",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R10_LimitAbsentSortOnly -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 7.705,
+      "outputSha256": "b018e91b7ee5e5040a6510cff54ad60ca83ee8e421d994ed08b611c673174b33",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R11",
+      "name": "editReminder invalid detail fails closed under Set and Remove",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R11_EditReminderInvalidDetail -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.543,
+      "outputSha256": "25de4197872fb4b6ee8ac7ef1b75c09b03feda4d9092641c2ee8cb67ddd42ffa",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R12",
+      "name": "editEvent invalid detail fails closed under Set and Remove",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R12_EditEventInvalidDetail -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.666,
+      "outputSha256": "0191c92f9c076ca6912e01ac41437e3a82ffad31485248b0fb114ebe3fae04e9",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R13",
+      "name": "Setter modes Set vs Remove and RemoveSpecifiedValue emission",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R13_SetterModesAndDecompile -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.611,
+      "outputSha256": "9f27473d2cfc69520bb73fd93a02384322eed4320523fc0088f4b49329bb5fce",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R14",
+      "name": "Residual gap keys adjudication integrity",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r14_residual_gaps_adjudication_integrity tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.187,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R15",
+      "name": "Calendar picker requires runtime evidence",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r15_calendar_picker_requires_runtime_evidence tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.187,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R16",
+      "name": "Output type mismatch yields partial status",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r16_output_type_mismatch_yields_partial tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.192,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R17",
+      "name": "Fingerprint drift on EvidenceStatus change",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R17_FingerprintDriftOnEvidenceStatus -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.75,
+      "outputSha256": "41f42879bc67718ba35ec913ab653859bc8eaefebdc69153c58478a8266352c0",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R18",
+      "name": "Semantic version comparison and availability check",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R18_SemanticVersionComparison -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 8.388,
+      "outputSha256": "1f393fdca9c7e14c958f5081504bad9dc871964bce048816a4bb77af0a1e9f66",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R19",
+      "name": "OS availability not assumed universal",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r19_os_availability_not_assumed_universal tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.33,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R20",
+      "name": "Unrepresentable custom filter value rawAction fallback",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R20_UnrepresentableValueRawActionFallback -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 10.713,
+      "outputSha256": "887b21c7d73fa33bff5b82e7a26c017a58b7f01589382a2ff5170d6b4e4bd237",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R21",
+      "name": "Exact UTF-16 attachment offset calculation",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R21_HebrewEmojiUtf16Tokens -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 8.135,
+      "outputSha256": "c6e6cb6439efbc593f6f6f5ae07e2447fe4bd52d446f0870887e8f1a42bdcc50",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R24",
+      "name": "ToolKit config-only and hidden entities excluded from user denominator",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r24_toolkit_entities_and_config_excluded tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.194,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R25",
+      "name": "Action catalog, schema registry, and consumer export contract",
+      "status": "PASS",
+      "tier": "STATIC_CONTRACT",
+      "command": "go test -run TestP10R_R25_ActionCatalogAndGoBridgeExport -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 7.727,
+      "outputSha256": "a7f3418597e011a85744fb53a428ca0657370a6de1a3ba8fc2e9e96e50d0b786",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R26",
+      "name": "Provenance registry ancestry and commit validation",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R26_ProvenanceRegistryIntegrity -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 7.079,
+      "outputSha256": "55d78b3bc00d817378bc04291a3a11c70c51a8745a112b96ce534f9c545adedb",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "R27",
+      "name": "Missing serializer parameter disposition classification",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "python -m unittest -k test_r27_missing_serializer_classification tools/shortcut-runtime/tests/test_runtime_extraction.py",
+      "exitCode": 0,
+      "durationSeconds": 0.242,
+      "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
+      "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
+    },
+    {
+      "id": "R28",
+      "name": "Acceptance suite completeness contract verification",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R_R28_AcceptanceSuiteCompleteness -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 8.103,
+      "outputSha256": "a54bc087966d302614ece3a3dea7470cbc7c2924c92ad032f105267972fa374f",
+      "sourceFile": "p10r_acceptance_test.go"
+    },
+    {
+      "id": "A01",
+      "name": "Manifest compiler SHA non-existent in git fails closed",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A01_ManifestCompilerShaNonExistentInGitFails -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.73,
+      "outputSha256": "bf838653c6d1d7b93497e531fbfeca0465230c8dc3030a91086d566a5d0ad379",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A02",
+      "name": "Stale docs fingerprint rejected by verifier",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A02_StaleDocsFingerprintRejected -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.04,
+      "outputSha256": "f04b73eb87e1ec11a35764f0035a8f6c2b9b3e3b79d45d426684454240672304",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A03",
+      "name": "Source selector fails closed on missing 27 evidence",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A03_SourceSelectorFailsClosedOnMissing27 -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 17.327,
+      "outputSha256": "82ca7abf51506d8916a10111cc1907c6dee7f66fe675d4f47bb267cdc4a56cac",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A04",
+      "name": "Legitimate empty 27 gaps preserved without 26 fallback",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A04_LegitimateEmpty27GapsPreserved -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.94,
+      "outputSha256": "5d5e218ce15f5cf650578851855c2da26b06677e1a10bb060e04b523ccb8e0e6",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A05",
+      "name": "Manifest version check rejects version mismatch",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A05_ManifestVersionCheckRejectsMismatch -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.772,
+      "outputSha256": "78f4dca295c1bcff6a6ac2a61c888d6a56755c3791a502612a18221bf08db2dc",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A06",
+      "name": "Shard summary integrity validation",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A06_ShardSummaryIntegrity -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 7.475,
+      "outputSha256": "3ad047bf2901b0db9c56e5446dd70ad487cfa4a608d60cf550792135db71d8a6",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A07",
+      "name": "Unassessed output downgrades verified status",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A07_UnassessedOutputDowngradesVerifiedStatus -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 20.2,
+      "outputSha256": "3357883833b3ed8b9bfb184490b2c4b5a33fcda98bca24b18c8b86547763777e",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A08",
+      "name": "Disposition builder wire key emission verification",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A08_DispositionCodePathVerification -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 13.59,
+      "outputSha256": "1a09e5309c7b6562c9d9b840b05cbe160c9f8c2ae5f540e3863857642396aa11",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A09",
+      "name": "Unknown predicate operator fails closed",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A09_UnknownPredicateOperatorFailsClosed -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 7.168,
+      "outputSha256": "4360c53029fa168fc9facdf8f69ea29ae1eed3c7ce9a59d87df8c01fe33115cf",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A10",
+      "name": "Malformed filter predicates fail closed",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A10_MalformedFilterPredicatesFailsClosed -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.255,
+      "outputSha256": "9c5871d69f9280cd4afa9420b59e2a8477bb89b41bb61cb3ccfdf0842bd8bcee",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A11",
+      "name": "Invalid reminder detail fails under Set and Remove",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A11_InvalidReminderDetailFailsUnderRemoveAndSet -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.77,
+      "outputSha256": "304a5a4e8e13b33e4229e12907e88acb9acf44713077e049e28c14b3afe5eb80",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A12",
+      "name": "Invalid event detail fails under Set and Remove",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A12_InvalidEventDetailFailsUnderRemoveAndSet -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.932,
+      "outputSha256": "5c1597f455def16fd98badeff5d27b2e37545dfc8ce69413be81aafe58a59f5b",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A13",
+      "name": "Unknown setter mode fails closed",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A13_UnknownSetterModeFailsClosed -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.518,
+      "outputSha256": "c77de3176ad296b9a0f57334045639ba72782ba7b71dd9ecb4654cf88a920ca2",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A14",
+      "name": "RemoveSpecifiedValue emission and type verification",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A14_RemoveSpecifiedValueEmission -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 7.837,
+      "outputSha256": "2618db307361dc834e0ab4285eda8fcbabcf12588729612bc3aeea1aa079eaf3",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A15",
+      "name": "Semantic version compiler check 27.10 vs 27.2",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A15_SemanticVersionCompilerCheck -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.919,
+      "outputSha256": "a5f0dd2f40804bd3a2acad66242d0d17c16cde9c82bb7545236e2489fde4a197",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A16",
+      "name": "Hebrew and emoji UTF-16 token interpolation offsets",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A16_HebrewEmojiUtf16Offset -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 8.442,
+      "outputSha256": "ae0f91da991d6f68caa321815c2eafc51157959350f2f0d721bf2c03c28efe0e",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A17",
+      "name": "RawAction fallback lossless structural recompile",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A17_RawActionFallbackLossless -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 10.575,
+      "outputSha256": "65fe5eac98603bd2cc9c00fea3c2ad4bda536d57789023695a41b78425f5f7e3",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A18",
+      "name": "Fake firstForkCommit detected by ancestry validator",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A18_FakeFirstForkCommitDetected -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.371,
+      "outputSha256": "b1feb86689822040b64f7a283941968186f1798adfaec6deb51c885391819d9f",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A19",
+      "name": "Aggregate release gate detects missing/skipped test",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A19_AggregateGateFailsOnMissingTest -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 6.083,
+      "outputSha256": "39543974ca23d13377e91e1d3190b065840e6b406a50d97dec647198a0350ac9",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A20",
+      "name": "iOS palette consumer action coverage",
+      "status": "PASS",
+      "tier": "STATIC_CONTRACT",
+      "command": "go test -run TestP10R2_A20_IOSPaletteActionCoverage -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.564,
+      "outputSha256": "1cdba727eee6ed9b56278b82a1bf277c6f1398649afbff2a0b03e95381509cb5",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A21",
+      "name": "Derived artifact tampering detected by checksum verifier",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A21_DerivedArtifactTamperingFails -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.899,
+      "outputSha256": "8788380d1ef06f5fa86ba272af413b8b4847208f5c53fc369fa4baaab83e59e4",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A22",
+      "name": "Empty shard summary in manifest rejected",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A22_EmptyShardSummaryRejection -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.418,
+      "outputSha256": "d779559df072547a84cc7276a99ff26bd398d36d1061d9992f3ef48d067c7742",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A23",
+      "name": "MacOnly flag preserved on platform-specific actions",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A23_MacOnlyFlagPreserved -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.312,
+      "outputSha256": "380aff2a1c96f5039e5084511b72f309d35c257221939824a8a1d5498200cb5b",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A24",
+      "name": "ToolKit internal config excluded from callable user actions",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A24_ToolKitConfigExcludedFromUserActions -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.304,
+      "outputSha256": "70b388cc8428fc88fe76d2857a74b363f7850caf1052546f0a1e69fef0037b11",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A25",
+      "name": "Schema fingerprint drift detection",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A25_SchemaFingerprintDriftDetection -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.652,
+      "outputSha256": "0a0694f02b23bff998b7e4bb1d79500c4dbee734b373f8f1cf80c9d7d90d7f01",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A26",
+      "name": "Third-party App Intent conditional eligibility",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A26_ThirdPartyAppIntentConditional -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 5.425,
+      "outputSha256": "4c6f60a2444957887b5653f7cca9ffdb1b69530dbe52772faf4876c625b937ac",
+      "sourceFile": "p10r2_adversarial_test.go"
+    },
+    {
+      "id": "A27",
+      "name": "Regression suite unbroken",
+      "status": "PASS",
+      "tier": "PRODUCTION_PATH",
+      "command": "go test -run TestP10R2_A27_ExistingFixturesUnbroken -count=1 -v .",
+      "exitCode": 0,
+      "durationSeconds": 8.889,
+      "outputSha256": "c968b34bd059fafedc769d203099229c1bc60112f2952f639d0bf5fb0f5e09b4",
+      "sourceFile": "p10r2_adversarial_test.go"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "linux53-original01/R01/stdout.original.json",
+      "bytes": 462,
+      "sha256": "855cb07bdc44de714e82e0b3e2ac46a348ce7836ad695e21c08d41139b9a00f7"
+    },
+    {
+      "path": "linux53-original01/R01/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R01/receipt.json",
+      "bytes": 950,
+      "sha256": "5eda8ad401feb2457242895c3f81b1eb0dc6d881a4bbd24a7d9e298a9aaea564"
+    },
+    {
+      "path": "linux53-original01/R02/stdout.original.json",
+      "bytes": 473,
+      "sha256": "4246580316169151f4cb5ea6f8c553b22c25e003b145b95736da3398e4faae28"
+    },
+    {
+      "path": "linux53-original01/R02/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R02/receipt.json",
+      "bytes": 961,
+      "sha256": "7fb993c11847eba6191a03e0a7f09cced1e31b855d83cb4b6ebecf9e9468c91e"
+    },
+    {
+      "path": "linux53-original01/R03/stdout.original.json",
+      "bytes": 474,
+      "sha256": "2d5be8e9343bf11771b25662ad9b041279d6f6576bbaacd012e566ce4d2077cc"
+    },
+    {
+      "path": "linux53-original01/R03/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R03/receipt.json",
+      "bytes": 962,
+      "sha256": "8e06bbcd39dcd875684520eaededcb4e5ed05759ee07a2867a0c09555d1ceea0"
+    },
+    {
+      "path": "linux53-original01/R04/stdout.original.json",
+      "bytes": 471,
+      "sha256": "e28e4ad749cbca9722df66cc295289f9302b562c2727cf020826dd0a3e97d122"
+    },
+    {
+      "path": "linux53-original01/R04/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R04/receipt.json",
+      "bytes": 958,
+      "sha256": "1da9acd9fbf498e9b34b4cf18fcb7dd7f5fb2cad6c2c903b2e9d4943a358c185"
+    },
+    {
+      "path": "linux53-original01/R05/stdout.original.json",
+      "bytes": 477,
+      "sha256": "1c41eb447b9268c450ce3439a97b2ca2baefc68ef75abd98bfa6b5156ab12852"
+    },
+    {
+      "path": "linux53-original01/R05/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R05/receipt.json",
+      "bytes": 965,
+      "sha256": "c9b60ab89b5503e845a9b775865b75292a18d6f0e9a59b461796133e8a9438ce"
+    },
+    {
+      "path": "linux53-original01/R06/stdout.original.json",
+      "bytes": 469,
+      "sha256": "a4f5e545f9965f3dea7c4f7b67a310f8ea443a4dd34561e211bdf2b53fea0532"
+    },
+    {
+      "path": "linux53-original01/R06/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R06/receipt.json",
+      "bytes": 958,
+      "sha256": "eb7f6416c99fc48f02083b56feec6ebdb50cb3235fc597a8f605820d8b9c9629"
+    },
+    {
+      "path": "linux53-original01/R07/stdout.original.json",
+      "bytes": 478,
+      "sha256": "0c3f7caf5f2645f223c249585b0783a9898cc95e1a4493c45f913c31503b49c3"
+    },
+    {
+      "path": "linux53-original01/R07/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R07/receipt.json",
+      "bytes": 966,
+      "sha256": "27cef0c4bd6f1a870ac9a8addc9016a817b7c3dd489daa90f28a208ad1a9d4b1"
+    },
+    {
+      "path": "linux53-original01/R08/stdout.original.json",
+      "bytes": 389,
+      "sha256": "33c4fa9af0aa6ca8c54e5a4646ff9963660452b97e328ece5b36926f8873338b"
+    },
+    {
+      "path": "linux53-original01/R08/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R08/receipt.json",
+      "bytes": 876,
+      "sha256": "2d5a0adbaae3d2af81ccc172c08d360073517954703148a364ebbefe524d046a"
+    },
+    {
+      "path": "linux53-original01/R09/stdout.original.json",
+      "bytes": 390,
+      "sha256": "079194b2e06b7e08668f7fd03e1c9d814e3d9b3442d41570e8a8243d60fcbd98"
+    },
+    {
+      "path": "linux53-original01/R09/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R09/receipt.json",
+      "bytes": 877,
+      "sha256": "6f23e7c2a7635632d1c959606eee073b6669e98acbc12e2868f43cb65b3019cd"
+    },
+    {
+      "path": "linux53-original01/R10/stdout.original.json",
+      "bytes": 379,
+      "sha256": "96dc2159b59f74a17d1bd4dcf3846886950690d8eaf8b11c88902a7bacabafc4"
+    },
+    {
+      "path": "linux53-original01/R10/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R10/receipt.json",
+      "bytes": 865,
+      "sha256": "8915aadbc6beb813a4cd1bf27ea35b5822dbd89e32f241f7410c9b7937795f4c"
+    },
+    {
+      "path": "linux53-original01/R11/stdout.original.json",
+      "bytes": 398,
+      "sha256": "346df8d1b65a93a50318ae39eb358faaada6dca3775c4feae84f0bd04447117c"
+    },
+    {
+      "path": "linux53-original01/R11/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R11/receipt.json",
+      "bytes": 885,
+      "sha256": "41405ca27c5b855e38b19914e8a550863827bcabf2fbcaf562c413129073b749"
+    },
+    {
+      "path": "linux53-original01/R12/stdout.original.json",
+      "bytes": 392,
+      "sha256": "2f3de2dde871fd02d227b0e5d0f884d4d046b60a067fdd1eab13eb053eb3e08d"
+    },
+    {
+      "path": "linux53-original01/R12/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R12/receipt.json",
+      "bytes": 879,
+      "sha256": "20d48b713dc915e29a6d18207601c9a82a73a58507d8818989a09375e86d38d3"
+    },
+    {
+      "path": "linux53-original01/R13/stdout.original.json",
+      "bytes": 395,
+      "sha256": "1b5d24a01ffc36198853e8bc5383f39166feecb6810bb2539ffffc6d86cd6f76"
+    },
+    {
+      "path": "linux53-original01/R13/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R13/receipt.json",
+      "bytes": 881,
+      "sha256": "a649ec101de0da04832db28997ee9029d9cd0a363ac11690544b187148c51e1d"
+    },
+    {
+      "path": "linux53-original01/R14/stdout.original.json",
+      "bytes": 467,
+      "sha256": "173665f49f7970ee9bc3cf6e2d6936f4e3c8e89a8d8e6f6c88f5e3b7a43f9524"
+    },
+    {
+      "path": "linux53-original01/R14/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R14/receipt.json",
+      "bytes": 955,
+      "sha256": "8b9c2b0d72e55d3ccf331c52859c54eec4a5b165a31268bedee08668ea5330fc"
+    },
+    {
+      "path": "linux53-original01/R15/stdout.original.json",
+      "bytes": 473,
+      "sha256": "c2c5c39ab21e11377a95b25de7a180627bbed50013aff8af451d304c38ce7e42"
+    },
+    {
+      "path": "linux53-original01/R15/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R15/receipt.json",
+      "bytes": 960,
+      "sha256": "9203d3409bd3565c91fe7e8a9ea59c9c561ed1b9c30b15c060308d67af30d1a2"
+    },
+    {
+      "path": "linux53-original01/R16/stdout.original.json",
+      "bytes": 468,
+      "sha256": "b6381dab93824ac2e78a9c4a05e6a28f36870598911143ec3108c806ddf4870f"
+    },
+    {
+      "path": "linux53-original01/R16/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R16/receipt.json",
+      "bytes": 954,
+      "sha256": "5e94383ef33437e11062804c025e283df1cd4b917b82b6fd1e0b0afff7df1d51"
+    },
+    {
+      "path": "linux53-original01/R17/stdout.original.json",
+      "bytes": 385,
+      "sha256": "e10d79b520efc1c75c900aa6e9d5543146f9ca58a208b85992fd5c8ee4603365"
+    },
+    {
+      "path": "linux53-original01/R17/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R17/receipt.json",
+      "bytes": 870,
+      "sha256": "b404d8187ccdf43da39d75a9e91abc2d5a9b10de20279729f865eac2101f1abc"
+    },
+    {
+      "path": "linux53-original01/R18/stdout.original.json",
+      "bytes": 387,
+      "sha256": "1f7448534971b568e0ae24a8d81f2a23a1ef16abe334d07c02b14c65075e05d8"
+    },
+    {
+      "path": "linux53-original01/R18/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R18/receipt.json",
+      "bytes": 873,
+      "sha256": "acd4e3cf3d217b6c29758878d58aed4e7c8cdab8afb2621df4792ac95f1d099a"
+    },
+    {
+      "path": "linux53-original01/R19/stdout.original.json",
+      "bytes": 464,
+      "sha256": "d39538ada5b07aa850432d93fcd84f34893cf9b0a4c9cc09fca38db77e02331b"
+    },
+    {
+      "path": "linux53-original01/R19/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R19/receipt.json",
+      "bytes": 952,
+      "sha256": "f3cdaa7388fb91267e111c9daf5044f254ab8f3d879dfce9db6f3a93eeaf80cf"
+    },
+    {
+      "path": "linux53-original01/R20/stdout.original.json",
+      "bytes": 404,
+      "sha256": "a240451dd47e09668b4f0b5f36b4a0eb5d8932669382762f6a8b10ec1d3d9f78"
+    },
+    {
+      "path": "linux53-original01/R20/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R20/receipt.json",
+      "bytes": 892,
+      "sha256": "92b34f48805263937ff4358cce1253568ac3d4e250677559ba45d9b9d07a02f4"
+    },
+    {
+      "path": "linux53-original01/R21/stdout.original.json",
+      "bytes": 376,
+      "sha256": "62db73511890d024289c74d02fd51d24aa05b298aeda40abca47d258fbd25fa8"
+    },
+    {
+      "path": "linux53-original01/R21/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R21/receipt.json",
+      "bytes": 863,
+      "sha256": "e0a5c28b40ea32bfab822b0cd90bbeaed8ecfe296ea56deda01fac0d05cec837"
+    },
+    {
+      "path": "linux53-original01/R24/stdout.original.json",
+      "bytes": 497,
+      "sha256": "635eb53c9c0a57a0d7b7b2091aa0c97e4cca33ca9a9662cb0124ef767ade08c5"
+    },
+    {
+      "path": "linux53-original01/R24/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R24/receipt.json",
+      "bytes": 985,
+      "sha256": "3b3d31bfe1ff0b5d100120a59141dbbabcdd4f93b62ea3e2c38edefa5f8c5758"
+    },
+    {
+      "path": "linux53-original01/R25/stdout.original.json",
+      "bytes": 403,
+      "sha256": "f0427b5ecf49a27414609ef06243f4329146fecc894b96553a3a63e5a6028008"
+    },
+    {
+      "path": "linux53-original01/R25/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R25/receipt.json",
+      "bytes": 889,
+      "sha256": "0c64ef8ac38b7aea02ca527dc134bae070181c4bbd1f5a5b660f8c3e23addfae"
+    },
+    {
+      "path": "linux53-original01/R26/stdout.original.json",
+      "bytes": 389,
+      "sha256": "d0159175d6aa77f7bb85a5ee28a842886cb9375cd2d0f5e7092b2d435b1ea707"
+    },
+    {
+      "path": "linux53-original01/R26/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R26/receipt.json",
+      "bytes": 874,
+      "sha256": "37daaf1a37867ac93bab6e45b49c7f9e55d92bc2c9911e230cb16f9151c6453e"
+    },
+    {
+      "path": "linux53-original01/R27/stdout.original.json",
+      "bytes": 479,
+      "sha256": "ad191e2466875f8823ff2504d287cc5bdb450199c0fc9e1a69e02ad994e45aa0"
+    },
+    {
+      "path": "linux53-original01/R27/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R27/receipt.json",
+      "bytes": 966,
+      "sha256": "a378b9037756db991bc433205f97aceab0c3d49311b19b54aa6a3a4a524deffe"
+    },
+    {
+      "path": "linux53-original01/R28/stdout.original.json",
+      "bytes": 390,
+      "sha256": "9257ab62977f0e38e3e56afbc243dbe6e67bdcd33e8a33fcd893d7b74de12275"
+    },
+    {
+      "path": "linux53-original01/R28/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/R28/receipt.json",
+      "bytes": 877,
+      "sha256": "c18171bc9e36fed3f38662a8257ef0d25adbec742d4973d0e6640c48624f0ce7"
+    },
+    {
+      "path": "linux53-original01/A01/stdout.original.json",
+      "bytes": 408,
+      "sha256": "92eaef8f0dfc7849efdb3dd63178cf93df9a8fe675cab79896d2729b0350345c"
+    },
+    {
+      "path": "linux53-original01/A01/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A01/receipt.json",
+      "bytes": 895,
+      "sha256": "548215dca76b65db458718f797d9ee61c0d0c3821d759d3632cd959125dbbe02"
+    },
+    {
+      "path": "linux53-original01/A02/stdout.original.json",
+      "bytes": 385,
+      "sha256": "0284d8e17ebaeb04baae2158ac65ba82e2a0ec0196e99a48456a1b7a1e33001a"
+    },
+    {
+      "path": "linux53-original01/A02/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A02/receipt.json",
+      "bytes": 871,
+      "sha256": "01c721d144655cb8d19235dd08cdc8e2414acafee21c2e09d3d1d5bac9cbb1f9"
+    },
+    {
+      "path": "linux53-original01/A03/stdout.original.json",
+      "bytes": 403,
+      "sha256": "7f6f3a4e2080cc596a4db395a0ce2d2bb49e135c7334431ec5c15b93c0f01ca2"
+    },
+    {
+      "path": "linux53-original01/A03/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A03/receipt.json",
+      "bytes": 891,
+      "sha256": "f483d2e2f9976d436db7fee03e2d92e1b41ad3257c0d5380fb3229ee80e8d710"
+    },
+    {
+      "path": "linux53-original01/A04/stdout.original.json",
+      "bytes": 398,
+      "sha256": "ab36c8ec01573afdaa45bf2b187184a130b7f6b317c46c707c5a715bff6e3b1e"
+    },
+    {
+      "path": "linux53-original01/A04/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A04/receipt.json",
+      "bytes": 883,
+      "sha256": "faabf40b291e6ec9a67a210e6f1d06d7a01734a42af3fb1d63aee36377860e40"
+    },
+    {
+      "path": "linux53-original01/A05/stdout.original.json",
+      "bytes": 397,
+      "sha256": "dd91a5ddc6cf9bca611c36a565d2752749264dcbb4e17486d14e1bb38fa39341"
+    },
+    {
+      "path": "linux53-original01/A05/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A05/receipt.json",
+      "bytes": 882,
+      "sha256": "bf1bbc83c1e9f19d21b9e001bddbf34a24c3a769d56298b9eabbbd097b34865b"
+    },
+    {
+      "path": "linux53-original01/A06/stdout.original.json",
+      "bytes": 370,
+      "sha256": "44215db2a12a4dad3ef983202bcf95c02a117f7bf0bf67636d8e6ce39cad900a"
+    },
+    {
+      "path": "linux53-original01/A06/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A06/receipt.json",
+      "bytes": 858,
+      "sha256": "578798b3b91552b55de244baa08437b334f6148c2fbf1f9f009deece32fedadd"
+    },
+    {
+      "path": "linux53-original01/A07/stdout.original.json",
+      "bytes": 398,
+      "sha256": "a3b5d17dc671379967a5e9a75c029a16555bc05e45ceb7595a27f9d0fc25325f"
+    },
+    {
+      "path": "linux53-original01/A07/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A07/receipt.json",
+      "bytes": 885,
+      "sha256": "0a29b339f4738f3dcfb00136c3f3107840cb05bcf56b6feb9169f1b45ca70eb8"
+    },
+    {
+      "path": "linux53-original01/A08/stdout.original.json",
+      "bytes": 396,
+      "sha256": "0d4d28a69ae8b74fd814996c565db6f4bf6ac5fb88e97f70f02d2502decd0a17"
+    },
+    {
+      "path": "linux53-original01/A08/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A08/receipt.json",
+      "bytes": 883,
+      "sha256": "f914168c30c9f5ad8f20906afed702694e19dc2c21d96c01c776f6c97c1eaec0"
+    },
+    {
+      "path": "linux53-original01/A09/stdout.original.json",
+      "bytes": 389,
+      "sha256": "61fb3cefd7c31bf20b31427760317e886232db81ccd8f7e94bc6fdb147316594"
+    },
+    {
+      "path": "linux53-original01/A09/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A09/receipt.json",
+      "bytes": 875,
+      "sha256": "0e69383a03b29a240f61ed83fd37429838e23074c999d81beb0a23fa37b98af0"
+    },
+    {
+      "path": "linux53-original01/A10/stdout.original.json",
+      "bytes": 390,
+      "sha256": "ea76d65f3d867f5a33aed674a460b383c8091f3d028b8fc74696758c9b410842"
+    },
+    {
+      "path": "linux53-original01/A10/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A10/receipt.json",
+      "bytes": 877,
+      "sha256": "8d49d5967b70974c66f16b4e9476b07d483f727d2208c18dd267c2599ddf1f74"
+    },
+    {
+      "path": "linux53-original01/A11/stdout.original.json",
+      "bytes": 407,
+      "sha256": "4f63beea18af0988aa5c51e7b9489ef48b24ec9eda4ddd59edcc8131cdd98fa9"
+    },
+    {
+      "path": "linux53-original01/A11/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A11/receipt.json",
+      "bytes": 893,
+      "sha256": "b76cc5d2c877eaf9faa6eac682a4f3ef8f5950c113b9032deb828708d0da471b"
+    },
+    {
+      "path": "linux53-original01/A12/stdout.original.json",
+      "bytes": 402,
+      "sha256": "100151f16c4bb27926017741131eab2d6fa24314868f8fdf58b34d267df8cbd3"
+    },
+    {
+      "path": "linux53-original01/A12/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A12/receipt.json",
+      "bytes": 887,
+      "sha256": "97ba67b4c4cbe97936ccc6ca4c4a242a992bc808b15a41b20fddce9d3c962f87"
+    },
+    {
+      "path": "linux53-original01/A13/stdout.original.json",
+      "bytes": 375,
+      "sha256": "ae05b048eb22e62293c32745b0c8cde9109a1191e313ad59372ce6dc230d2aac"
+    },
+    {
+      "path": "linux53-original01/A13/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A13/receipt.json",
+      "bytes": 862,
+      "sha256": "95a514551f865c428dc7ba67606fb407e718a8095b262609c73934353d8dfd56"
+    },
+    {
+      "path": "linux53-original01/A14/stdout.original.json",
+      "bytes": 394,
+      "sha256": "c41811ad154aa2b5bcbf65828f0ac22d5f726131b681257a93b342bd7e5a7e86"
+    },
+    {
+      "path": "linux53-original01/A14/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A14/receipt.json",
+      "bytes": 881,
+      "sha256": "38a123d44c8934ce63089d43013e2c8b143eb098323485006718744579c02522"
+    },
+    {
+      "path": "linux53-original01/A15/stdout.original.json",
+      "bytes": 388,
+      "sha256": "8ce3b58350109e393251c32c9201a8dba7ce6d9e34c6d0d8c3843c47b99685ed"
+    },
+    {
+      "path": "linux53-original01/A15/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A15/receipt.json",
+      "bytes": 872,
+      "sha256": "75856d4f7d02d0e0f571dcaeabc35ae04515e96a541a4e1be4aae668b1a9b1af"
+    },
+    {
+      "path": "linux53-original01/A16/stdout.original.json",
+      "bytes": 388,
+      "sha256": "1df3f61aa5bec0d066b25a222066440e59a14bcc36ef0079eab4d94d8198e53a"
+    },
+    {
+      "path": "linux53-original01/A16/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A16/receipt.json",
+      "bytes": 875,
+      "sha256": "f6a1f9911a4f8cf095f673f34fdb53f3c3b8667901db83fd1722e42254936655"
+    },
+    {
+      "path": "linux53-original01/A17/stdout.original.json",
+      "bytes": 389,
+      "sha256": "77f12ba2d628447ddebf69f782d796fabfd63cbab8908ccb38b6c986b8b69214"
+    },
+    {
+      "path": "linux53-original01/A17/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A17/receipt.json",
+      "bytes": 876,
+      "sha256": "600646d4b9b81d2b95bcb3c750280d31febde97f5c059dfce9d02da7ddd97230"
+    },
+    {
+      "path": "linux53-original01/A18/stdout.original.json",
+      "bytes": 393,
+      "sha256": "842ed2330a19a66da9eacb0cb0f4ff04d85cdf5c8180eb8310e1a9dd421a8c23"
+    },
+    {
+      "path": "linux53-original01/A18/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A18/receipt.json",
+      "bytes": 880,
+      "sha256": "ba7af5d30835ae9c48ec7a7060ffd968656e5e63a85aabeaa715ca0d2a2d16f7"
+    },
+    {
+      "path": "linux53-original01/A19/stdout.original.json",
+      "bytes": 397,
+      "sha256": "a5365929eb7f9a12e9a5af9ff329aff0454102ff9b04911021bfafdbf5ffa552"
+    },
+    {
+      "path": "linux53-original01/A19/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A19/receipt.json",
+      "bytes": 884,
+      "sha256": "7fc8f9f3813865eb0eb1a0d5d739db7bb649f8a412d744f6e8f0c0b3c8813b8d"
+    },
+    {
+      "path": "linux53-original01/A20/stdout.original.json",
+      "bytes": 375,
+      "sha256": "4dffa14282e38567a977541b29c5af9dcd7144873376c4a3bb965cc1a2d18bf7"
+    },
+    {
+      "path": "linux53-original01/A20/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A20/receipt.json",
+      "bytes": 860,
+      "sha256": "c9eae6c1f90df847827de5a07fc2ebf5006d35ba12df839cd83cc188c2106a8c"
+    },
+    {
+      "path": "linux53-original01/A21/stdout.original.json",
+      "bytes": 400,
+      "sha256": "cf47bd42fc360d998836cb5af8d2b61c17bcb3575b5ea902b2a1873d4638b0eb"
+    },
+    {
+      "path": "linux53-original01/A21/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A21/receipt.json",
+      "bytes": 886,
+      "sha256": "49079ec5ace9df57ea5ad53a483675495974fcb92a547b3fac1eb6e73cc56247"
+    },
+    {
+      "path": "linux53-original01/A22/stdout.original.json",
+      "bytes": 381,
+      "sha256": "f413ec5782ef220b3480c66805de21149c940884d9a088abbd86a79f854f802a"
+    },
+    {
+      "path": "linux53-original01/A22/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A22/receipt.json",
+      "bytes": 868,
+      "sha256": "b688f2620ee3e18d94c9cdf43a27f7e3575e936202583985a667b28b95de0c24"
+    },
+    {
+      "path": "linux53-original01/A23/stdout.original.json",
+      "bytes": 386,
+      "sha256": "b87b7b77f4ddc88d7ab8b311f49a9825615f34f7f21b95e65ac3aa493db19b66"
+    },
+    {
+      "path": "linux53-original01/A23/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A23/receipt.json",
+      "bytes": 873,
+      "sha256": "d21670eee4696cee7b204a3ad2c385020296c1154ac7ad72746a72a86848fc72"
+    },
+    {
+      "path": "linux53-original01/A24/stdout.original.json",
+      "bytes": 410,
+      "sha256": "ecd16197b0e704eab0dfac1d3d2c3d6873bc56dbfed6b5c927f5c048d476cd81"
+    },
+    {
+      "path": "linux53-original01/A24/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A24/receipt.json",
+      "bytes": 897,
+      "sha256": "e6c8fab1d9c76438868c4680d0414886f574271d7e350a1282c258e6139647a2"
+    },
+    {
+      "path": "linux53-original01/A25/stdout.original.json",
+      "bytes": 380,
+      "sha256": "065d8b65a996bdf2175b769a907ee2a353fde76c322062511ed5b26f1e6ea13d"
+    },
+    {
+      "path": "linux53-original01/A25/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A25/receipt.json",
+      "bytes": 867,
+      "sha256": "12e20c1095cfa78e2802c6848f00a38999b2b1bcef0b271f3fd1d3c454ef58d1"
+    },
+    {
+      "path": "linux53-original01/A26/stdout.original.json",
+      "bytes": 391,
+      "sha256": "02309540ee0149171361b798c75e0ac4610751af423994496d5f4f2898bc390f"
+    },
+    {
+      "path": "linux53-original01/A26/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A26/receipt.json",
+      "bytes": 879,
+      "sha256": "ea69a4a62210dccf910fd56d127d97cf3e52e861f3a0561e42e986a37f5b3a9c"
+    },
+    {
+      "path": "linux53-original01/A27/stdout.original.json",
+      "bytes": 364,
+      "sha256": "71e1f2d1ca99e26b3bdb3a35e692be87020fc327a9e1b8840a4e9c5bb016b6ff"
+    },
+    {
+      "path": "linux53-original01/A27/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "linux53-original01/A27/receipt.json",
+      "bytes": 850,
+      "sha256": "f361a247dda3ccc77247aafcb65a0b4df52037c0afd07642b976a32f22670912"
+    }
+  ],
+  "excluded": {
+    "R22": "Accepted original d163 Apple evidence retained separately; no replay",
+    "R23": "Current protected Swift review owned by root",
+    "A28": "Pending coherent674 compiler/Skill/docs tuple"
+  },
+  "recordedOutputBoundary": "Unmodified original --gate JSON outputs and controller streams are retained. The original runner hashes its inner command output but does not emit the inner raw bytes; no inner raw stream custody is claimed.",
+  "full56Ready": false,
+  "language179Closure": false,
+  "AppleAcceptance": false,
+  "privateIntakeSHA256": "443887be06413313779de1068b4746e82cab5ff9bfa5704ffb819f1d655409d2",
+  "sourceBeforeSHA256": "c59327777581e6bf50fce840a4e8265e0868a7a9cb2c0ba3ab6236acdb4bdc66",
+  "sourceAfterSHA256": "c59327777581e6bf50fce840a4e8265e0868a7a9cb2c0ba3ab6236acdb4bdc66"
+}

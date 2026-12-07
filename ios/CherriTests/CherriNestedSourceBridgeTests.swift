@@ -37,7 +37,7 @@ final class CherriNestedSourceBridgeTests: XCTestCase {
         for (label, source, count) in fixtures {
             let original = try await compile(source)
             let map = try XCTUnwrap(original.previewSourceMap, label)
-            XCTAssertEqual(map.version, 2, label)
+            XCTAssertEqual(map.version, 3, label)
             XCTAssertNil(map.document, label)
             XCTAssertNil(original.signedShortcut, label)
             let entries = map.entries.filter { $0.actionIdentifier == "is.workflow.actions.delay" }
@@ -100,7 +100,7 @@ final class CherriNestedSourceBridgeTests: XCTestCase {
                 XCTAssertEqual(rebuilt.sourceRequest.document?.assetRevision, 4)
                 XCTAssertEqual(rebuilt.sourceRequest.document?.documentID, document.documentID)
                 XCTAssertEqual(rebuilt.previewSourceMap?.document, rebuilt.sourceRequest.document)
-                XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+                XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
             })
         XCTAssertTrue(applied)
         XCTAssertEqual(publications, 1)

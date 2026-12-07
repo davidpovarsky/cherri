@@ -1,0 +1,2590 @@
+{
+  "com.apple.Notes.AddFileAttachmentLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "AddFileAttachmentLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds an attachment into a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.Notes.AddFileAttachmentLinkAction",
+    "key": "notes_add_file_to_note",
+    "keywords": [],
+    "name": "Add File to Note",
+    "outputName": "Attachment",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Attachment"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.AttachmentEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The name for the new attachment",
+        "flags": 0,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "The file that will be added into the note",
+        "flags": 0,
+        "key": "file",
+        "kind": "any",
+        "name": "File",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "file"
+        }
+      },
+      {
+        "description": "The note that an attachment will be added to",
+        "flags": 0,
+        "key": "note",
+        "kind": "any",
+        "name": "Note",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "createEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.AddLinkAttachmentLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "AddLinkAttachmentLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds a link into a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.Notes.AddLinkAttachmentLinkAction",
+    "key": "notes_add_link",
+    "keywords": [],
+    "name": "Add Link",
+    "outputName": "Attachment",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Attachment"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.AttachmentEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The name for the new link attachment",
+        "flags": 0,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "The URL that will be added as a link in the note",
+        "flags": 0,
+        "key": "url",
+        "kind": "text",
+        "name": "URL",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "url"
+        }
+      },
+      {
+        "description": "The note that a link will be added to",
+        "flags": 0,
+        "key": "note",
+        "kind": "any",
+        "name": "Note",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "createEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.AddOrRemoveNoteLockLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "AddOrRemoveNoteLockLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Lock the given note so that viewing it requires a password, passcode, or biometric authentication, or remove the lock to allow unrestricted access.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 17,
+    "hidden": false,
+    "identifier": "com.apple.Notes.AddOrRemoveNoteLockLinkAction",
+    "key": "notes_add_or_remove_note_lock",
+    "keywords": [],
+    "name": "Add or Remove Note Lock",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "Determines if a lock will be added or removed from a note",
+        "flags": 0,
+        "key": "operation",
+        "kind": "string",
+        "name": "Operation",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "add",
+              "title": "Add"
+            },
+            {
+              "id": "remove",
+              "title": "Remove"
+            },
+            {
+              "id": "toggle",
+              "title": "Toggle"
+            }
+          ],
+          "kind": "enum",
+          "name": "LockOperation"
+        }
+      },
+      {
+        "description": "The note that a lock will be added to or removed from",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.AddTagsToNotesLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "AddTagsToNotesLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds tags to notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.AddTagsToNotesLinkAction",
+    "key": "notes_add_tags_to_notes",
+    "keywords": [],
+    "name": "Add Tags to Notes",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The notes that tags will be added to",
+        "flags": 0,
+        "key": "notes",
+        "kind": "any",
+        "name": "Notes",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "description": "The tags that will be added to notes",
+        "flags": 0,
+        "key": "tags",
+        "kind": "any",
+        "name": "Tags",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TagEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.ChangeTagSelectionIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "ChangeTagSelectionIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Changes the selected tags in the tag browser.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.ChangeTagSelectionIntent",
+    "key": "notes_change_tag_selection",
+    "keywords": [],
+    "name": "Change Tag Selection",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The tags that will be included in selection",
+        "flags": 0,
+        "key": "includedTags",
+        "kind": "any",
+        "name": "Included Tags",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TagEntity"
+        }
+      },
+      {
+        "description": "The tags that will not be included in the selection",
+        "flags": 0,
+        "key": "excludedTags",
+        "kind": "any",
+        "name": "Excluded Tags",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TagEntity"
+        }
+      },
+      {
+        "description": "“Any” shows notes that contain at least one included tag or do not contain at least one excluded tag, and “All” shows notes that contain all included tags and do not contain any excluded tags",
+        "flags": 0,
+        "key": "selectionOperator",
+        "kind": "string",
+        "name": "Selection",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "all",
+              "title": "All"
+            },
+            {
+              "id": "any",
+              "title": "Any"
+            }
+          ],
+          "kind": "enum",
+          "name": "TagSelectionOperatorEnum"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.CloseNoteLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "CloseNoteLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Closes an open note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.CloseNoteLinkAction",
+    "key": "notes_close_note",
+    "keywords": [],
+    "name": "Close Note",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The note that will be closed",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "closeEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 7
+  },
+  "com.apple.Notes.CreateChecklistItemLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "CreateChecklistItemLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds a checklist item to the end of a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.Notes.CreateChecklistItemLinkAction",
+    "key": "notes_append_checklist_item",
+    "keywords": [],
+    "name": "Append Checklist Item",
+    "outputName": "Checklist Item",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Checklist Item"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.ChecklistItemEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The name of the item that will be added to the checklist",
+        "flags": 0,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "The note that the checklist item will be added to",
+        "flags": 0,
+        "key": "noteEntity",
+        "kind": "any",
+        "name": "Note",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "createEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.CreateTableLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "CreateTableLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds a table into a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.Notes.CreateTableLinkAction",
+    "key": "notes_add_table_to_note",
+    "keywords": [],
+    "name": "Add Table to Note",
+    "outputName": "Table",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Table"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.TableEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The name of the table that will be added to the note (optional)",
+        "flags": 0,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "A table written in the Comma Separated Value (CSV) format.\n\nExample:\n\ntomato soup, miso soup\n$3, $8",
+        "flags": 0,
+        "key": "csvString",
+        "kind": "text",
+        "name": "Values",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "The note to add a table to",
+        "flags": 0,
+        "key": "note",
+        "kind": "any",
+        "name": "Note",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "createEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.DeleteAttachmentsLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteAttachmentsLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Deletes attachments from a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.DeleteAttachmentsLinkAction",
+    "key": "notes_delete_attachments",
+    "keywords": [],
+    "name": "Delete Attachments",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The attachments that will be deleted",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Attachment",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "AttachmentEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.DeleteChecklistItemsLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteChecklistItemsLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Deletes checklist items from a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.DeleteChecklistItemsLinkAction",
+    "key": "notes_delete_checklist_items",
+    "keywords": [],
+    "name": "Delete Checklist Items",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The items that will be deleted from the checklists",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Checklist Item",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "ChecklistItemEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.DeleteFoldersLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteFoldersLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Deletes folders from Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.DeleteFoldersLinkAction",
+    "key": "notes_delete_folders",
+    "keywords": [],
+    "name": "Delete Folders",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The folders to delete",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Folders",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "FolderEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.DeleteNotesLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteNotesLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Delete notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.DeleteNotesLinkAction",
+    "key": "notes_delete_notes",
+    "keywords": [],
+    "name": "Delete Notes",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The notes that will be deleted",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Notes",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.DeleteTablesLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteTablesLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Delete tables from a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.DeleteTablesLinkAction",
+    "key": "notes_delete_tables",
+    "keywords": [],
+    "name": "Delete Tables",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The tables that will be deleted",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Table",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TableEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.DeleteTagsLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteTagsLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Delete tags from Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.DeleteTagsLinkAction",
+    "key": "notes_delete_tags",
+    "keywords": [],
+    "name": "Delete Tags",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The tags that will be deleted from Notes",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Tags",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TagEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.GetLinkedNotesLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "GetLinkedNotesLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Creates a list of notes that are linked to from the specified note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.GetLinkedNotesLinkAction",
+    "key": "notes_get_linked_notes",
+    "keywords": [],
+    "name": "Get Linked Notes",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The note that contains links to other notes",
+        "flags": 0,
+        "key": "entity",
+        "kind": "any",
+        "name": "Note",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.InsertAllMentionLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "InsertAllMentionLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Insert an all mention into the provided target note, notifying all collaborators.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.InsertAllMentionLinkAction",
+    "key": "notes_insert_all_mention",
+    "keywords": [],
+    "name": "Insert All Mention",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The note to add an all mention to",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.InsertMentionLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "InsertMentionLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Mentions another participant or all participants in a shared note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.InsertMentionLinkAction",
+    "key": "notes_insert_mention",
+    "keywords": [],
+    "name": "Insert Mention",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The note to add a mention to",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "description": "The text that will be added as a mention",
+        "flags": 0,
+        "key": "mentionText",
+        "kind": "text",
+        "name": "Mention",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.InsertNoteLinkLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "InsertNoteLinkLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds a link to a note in a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.InsertNoteLinkLinkAction",
+    "key": "notes_insert_note_link",
+    "keywords": [],
+    "name": "Insert Note Link",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The note that will be linked to from another note",
+        "flags": 0,
+        "key": "linkedNote",
+        "kind": "any",
+        "name": "Linked Note",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "description": "The note that will contain a link to another note",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "Whether to update the link as the note title changes",
+        "flags": 0,
+        "key": "useNoteTitleAsName",
+        "kind": "bool",
+        "name": "Use Note Title",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.MoveNotesToFolderLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "MoveNotesToFolderLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Moves notes into a folder in Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.MoveNotesToFolderLinkAction",
+    "key": "notes_move_notes_to_folder",
+    "keywords": [],
+    "name": "Move Notes to Folder",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The folder where notes will be moved to",
+        "flags": 0,
+        "key": "container",
+        "kind": "any",
+        "name": "Folder",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "FolderEntity"
+        }
+      },
+      {
+        "description": "The notes that will be moved to a different folder",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Notes",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "putEntityInContainer"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.OpenAccountLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenAccountLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens an existing account in Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.OpenAccountLinkAction",
+    "key": "notes_open_account",
+    "keywords": [],
+    "name": "Open Account",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The account that will be opened in Notes",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Account",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "AccountEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.OpenAttachmentLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenAttachmentLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens an attachment that’s in a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.OpenAttachmentLinkAction",
+    "key": "notes_open_attachment",
+    "keywords": [],
+    "name": "Open Attachment",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The item that will be opened from the note",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Attachment",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "AttachmentEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.OpenChecklistItemLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenChecklistItemLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens the note that contains the specified checklist item.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.OpenChecklistItemLinkAction",
+    "key": "notes_reveal_checklist_item",
+    "keywords": [],
+    "name": "Reveal Checklist Item",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The item listed in the checklist",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Checklist Item",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "ChecklistItemEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.OpenFolderLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenFolderLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens an existing folder in Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.OpenFolderLinkAction",
+    "key": "notes_open_folder",
+    "keywords": [],
+    "name": "Open Folder",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The folder that will be opened",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Folder",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "FolderEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.OpenTableLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenTableLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens the note that contains the chosen table.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.OpenTableLinkAction",
+    "key": "notes_reveal_table",
+    "keywords": [],
+    "name": "Reveal Table",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The table that will be opened",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Table",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TableEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.OpenTagLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenTagLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens a list of notes that contain a specific tag.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.OpenTagLinkAction",
+    "key": "notes_open_tag",
+    "keywords": [],
+    "name": "Open Tag",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The tag that’s included in notes",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Tag",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TagEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.PinNotesLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "PinNotesLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Pins or unpins notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.PinNotesLinkAction",
+    "key": "notes_pin_notes",
+    "keywords": [],
+    "name": "Pin Notes",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "Adds a pin or removes a pin from the note",
+        "flags": 0,
+        "key": "operation",
+        "kind": "string",
+        "name": "Operation",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "add",
+              "title": "Add"
+            },
+            {
+              "id": "remove",
+              "title": "Remove"
+            }
+          ],
+          "kind": "enum",
+          "name": "FavoriteOperation"
+        }
+      },
+      {
+        "description": "The notes that will be pinned or unpinned",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Note",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "favoriteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.RemoveTagsFromNotesLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "RemoveTagsFromNotesLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Removes tags from notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.RemoveTagsFromNotesLinkAction",
+    "key": "notes_remove_tags_from_notes",
+    "keywords": [],
+    "name": "Remove Tags from Notes",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The notes that tags will be removed from",
+        "flags": 0,
+        "key": "notes",
+        "kind": "any",
+        "name": "Notes",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "description": "The tags that will be removed from the notes",
+        "flags": 0,
+        "key": "tags",
+        "kind": "any",
+        "name": "Tags",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "TagEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.RenameFolderLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "RenameFolderLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Renames a folder in Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.RenameFolderLinkAction",
+    "key": "notes_rename_folder",
+    "keywords": [],
+    "name": "Rename Folder",
+    "outputName": "Folder",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Folder"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.FolderEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The folder that will be renamed",
+        "flags": 0,
+        "key": "entity",
+        "kind": "any",
+        "name": "Folder",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "FolderEntity"
+        }
+      },
+      {
+        "description": "The new folder name",
+        "flags": 0,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.ReplaceSelectionLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "ReplaceSelectionLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Replaces selected text with new text in a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.ReplaceSelectionLinkAction",
+    "key": "notes_replace_selected_text",
+    "keywords": [],
+    "name": "Replace Selected Text",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The text that will be added to the note",
+        "flags": 4,
+        "key": "text",
+        "kind": "text",
+        "name": "Text",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "richText"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.SetAttachmentSizeLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "SetAttachmentSizeLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Sets the size of an attachment in a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.SetAttachmentSizeLinkAction",
+    "key": "notes_set_attachment_size",
+    "keywords": [],
+    "name": "Set Attachment Size",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The attachment that will be resized",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Attachment",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "AttachmentEntity"
+        }
+      },
+      {
+        "description": "The new attachment size measured in small, medium, and large increments",
+        "flags": 0,
+        "key": "attachmentSize",
+        "kind": "string",
+        "name": "Size",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "defaultSize",
+              "title": "Default"
+            },
+            {
+              "id": "large",
+              "title": "Large"
+            },
+            {
+              "id": "medium",
+              "title": "Medium"
+            },
+            {
+              "id": "small",
+              "title": "Small"
+            }
+          ],
+          "kind": "enum",
+          "name": "AttachmentViewSize"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.SetChecklistItemCheckedLinkActionv2": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "SetChecklistItemCheckedLinkActionv2",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Checks or unchecks items in a checklist.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.Notes.SetChecklistItemCheckedLinkActionv2",
+    "key": "notes_set_checklist_items_checked",
+    "keywords": [],
+    "name": "Set Checklist Items Checked",
+    "outputName": "Checklist Item",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Checklist Item"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.ChecklistItemEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The change that will be applied to the checklist item (check, uncheck, or toggle)",
+        "flags": 0,
+        "key": "changeOperation",
+        "kind": "string",
+        "name": "Change",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "check",
+              "title": "Check"
+            },
+            {
+              "id": "toggle",
+              "title": "Toggle"
+            },
+            {
+              "id": "uncheck",
+              "title": "Uncheck"
+            }
+          ],
+          "kind": "enum",
+          "name": "CheckedChangeOperationType"
+        }
+      },
+      {
+        "description": "The items that will be checked or unchecked in the checklist",
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Checklist Item",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "ChecklistItemEntity"
+        }
+      },
+      {
+        "description": "The note that contains items that will be checked or unchecked",
+        "flags": 0,
+        "key": "note",
+        "kind": "any",
+        "name": "Note",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.ShowNotesAppSearchResultsLinkAction": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "ShowNotesAppSearchResultsLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Searches for notes and attachments in Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.Notes.ShowNotesAppSearchResultsLinkAction",
+    "key": "notes_show_note_and_attachment_search_result",
+    "keywords": [],
+    "name": "Show Note and Attachment Search Result",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The word or phrase that will be used to search for notes and attachments",
+        "flags": 0,
+        "key": "criteria",
+        "kind": "text",
+        "name": "Criteria",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "showInAppStringSearchResults"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.Notes.ShowQuickNoteIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "ShowQuickNoteIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens the Quick Note editor view.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.ShowQuickNoteIntent",
+    "key": "notes_show_quick_note",
+    "keywords": [],
+    "name": "Show Quick Note",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.Notes.UpdateNoteIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "UpdateNoteIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Updates a note in Notes.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.Notes.UpdateNoteIntent",
+    "key": "notes_update_note",
+    "keywords": [],
+    "name": "Update Note",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The new name of the note (optional)",
+        "flags": 4,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "richText"
+        }
+      },
+      {
+        "description": "The files that will be added to the note (optional)",
+        "flags": 0,
+        "key": "attachments",
+        "kind": "any",
+        "name": "Attachments",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "file"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "Whether the note will be pinned",
+        "flags": 0,
+        "key": "isPinned",
+        "kind": "bool",
+        "name": "Pinned",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      },
+      {
+        "description": "The note that will be renamed and/or moved",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 3,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "description": "The folder to move the note to (optional)",
+        "flags": 0,
+        "key": "folder",
+        "kind": "any",
+        "name": "Folder",
+        "order": 4,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "FolderEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "appIntentSchema.notes.UpdateNoteIntent",
+      "assistantInvocable",
+      "sideEffect"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.mobilenotes.SharingExtension": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "CreateNoteLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Creates a note using the content passed as input.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.mobilenotes.SharingExtension",
+    "key": "notes_create_note",
+    "keywords": [
+      "apple"
+    ],
+    "name": "Create Note",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "The name of the note that will be created (optional)",
+        "flags": 0,
+        "key": "name",
+        "kind": "text",
+        "name": "Name",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "The information that will be added to the note (optional)",
+        "flags": 4,
+        "key": "contents",
+        "kind": "text",
+        "name": "Contents",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "richText"
+        }
+      },
+      {
+        "description": "The folder to add the new note to (optional)",
+        "flags": 0,
+        "key": "folder",
+        "kind": "any",
+        "name": "Folder",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "FolderEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "When enabled, the contents are parsed as Markdown and rendered with formatting (headings, lists, code blocks, etc.).",
+        "flags": 0,
+        "key": "interpretAsMarkdown",
+        "kind": "bool",
+        "name": "Interpret as Markdown",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 4,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "createEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "is.workflow.actions.appendnote": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "AppendToNoteLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Adds text to the end of a note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "is.workflow.actions.appendnote",
+    "key": "notes_append_to_note",
+    "keywords": [],
+    "name": "Append to Note",
+    "outputName": "Note",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Note"
+    ],
+    "outputTypes": [
+      "com.apple.Notes.NoteEntity"
+    ],
+    "parameters": [
+      {
+        "description": "Appends or prepends text to the note",
+        "flags": 0,
+        "key": "operation",
+        "kind": "string",
+        "name": "Operation",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "cases": [
+            {
+              "id": "append",
+              "title": "Append"
+            },
+            {
+              "id": "prepend",
+              "title": "Prepend"
+            }
+          ],
+          "kind": "enum",
+          "name": "AppendOperation"
+        }
+      },
+      {
+        "description": "The note that text will be appended to",
+        "flags": 0,
+        "key": "entity",
+        "kind": "any",
+        "name": "Note",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      },
+      {
+        "description": "The text that will be appended to the note",
+        "flags": 4,
+        "key": "text",
+        "kind": "text",
+        "name": "Text",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "richText"
+        }
+      },
+      {
+        "description": "The section title or heading that will be appended or prepended within",
+        "flags": 0,
+        "key": "section",
+        "kind": "text",
+        "name": "Section Title",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "Whether to append or prepend ignoring the whitespace at the beginning or end of the relevant section or maintaining it",
+        "flags": 0,
+        "key": "ignoreWhitespace",
+        "kind": "bool",
+        "name": "Ignore Empty Lines",
+        "order": 4,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "When enabled, the text is parsed as Markdown and rendered with formatting (headings, lists, code blocks, etc.).",
+        "flags": 0,
+        "key": "interpretAsMarkdown",
+        "kind": "bool",
+        "name": "Interpret as Markdown",
+        "order": 5,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "is.workflow.actions.shownote": {
+    "app": {
+      "bundleIdentifier": "com.apple.Notes",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Notes",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenNoteLinkAction",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens the specified note.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "is.workflow.actions.shownote",
+    "key": "notes_open_note",
+    "keywords": [
+      "show",
+      "apple"
+    ],
+    "name": "Open Note",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "The note that will be opened",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Note",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.Notes",
+          "kind": "entity",
+          "name": "NoteEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 7
+  }
+}

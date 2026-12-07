@@ -1,9 +1,6 @@
 package schema
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
-	"fmt"
 	"sort"
 	"strings"
 
@@ -42,6 +39,12 @@ type AppIntentDescriptor struct {
 	TeamIdentifier          string `json:"teamIdentifier,omitempty"`
 	RequiresAppInstallation *bool  `json:"requiresAppInstallation,omitempty"`
 }
+
+// AcceptedFormMetadata describes an outer compile-time metadata container.
+// The action's existing builder validates its contents and the frontend's
+// binding rules. It does not declare a runtime attachment or pure literal:
+// explicitly authored native token leaves can remain inside a literal container.
+const AcceptedFormMetadata = "metadata"
 
 // ParameterSchema defines an argument accepted by an action.
 type ParameterSchema struct {
@@ -260,66 +263,6 @@ func parseVersionParts(v string) []int {
 		parts = append(parts, num)
 	}
 	return parts
-}
-
-func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
-	// Sort actions by CallableName + AppleIdentifier to ensure deterministic order
-	sorted := make([]*ActionSchema, len(actions))
-	copy(sorted, actions)
-	sort.Slice(sorted, func(i, j int) bool {
-		if sorted[i].CallableName != sorted[j].CallableName {
-			return sorted[i].CallableName < sorted[j].CallableName
-		}
-		return sorted[i].AppleIdentifier < sorted[j].AppleIdentifier
-	})
-
-	h := sha256.New()
-	for _, a := range sorted {
-		fmt.Fprintf(h, "ACT:%q:%q:%q:%q:%q:%t:%t:%t:%g:%g:%q\n",
-			a.CallableName, a.AppleIdentifier, a.Variant, a.OutputTypeName, a.PrimaryParameterID,
-			a.CompilerConstruct, a.MacOnly, a.NonMacOnly, a.MinVersion, a.MaxVersion, a.EvidenceStatus)
-		if a.ScopedBlock || a.ScopedBlockOptional || a.BlockSignature != nil {
-			fmt.Fprintf(h, "  BLOCK:%t:%t:%s\n", a.ScopedBlock, a.ScopedBlockOptional, fingerprintJSON(a.BlockSignature))
-		}
-		if len(a.PlatformVersions) > 0 {
-			platforms := make([]string, 0, len(a.PlatformVersions))
-			for platform := range a.PlatformVersions {
-				platforms = append(platforms, platform)
-			}
-			sort.Strings(platforms)
-			for _, platform := range platforms {
-				bounds := a.PlatformVersions[platform]
-				fmt.Fprintf(h, "  PLATFORM:%q:%q:%q\n", platform, bounds.MinVersion, bounds.MaxVersion)
-			}
-		}
-		if a.AppIntent != nil {
-			fmt.Fprintf(h, "  INTENT:%q:%q:%q:%q\n", a.AppIntent.Name, a.AppIntent.BundleIdentifier, a.AppIntent.AppIntentIdentifier, a.AppIntent.TeamIdentifier)
-		}
-		if len(a.StaticParameters) > 0 {
-			statKeys := make([]string, 0, len(a.StaticParameters))
-			for k := range a.StaticParameters {
-				statKeys = append(statKeys, k)
-			}
-			sort.Strings(statKeys)
-			for _, k := range statKeys {
-				fmt.Fprintf(h, "  STAT:%q=%s\n", k, fingerprintJSON(a.StaticParameters[k]))
-			}
-		}
-		for _, p := range a.Parameters {
-			fmt.Fprintf(h, "  P:%q:%q:%q:%t:%q:%q:%s:%t:%q:%q:%q\n",
-				p.ID, p.Label, p.TypeName, p.Optional, p.WireKey, p.Codec, fingerprintDefault(p.DefaultValue), p.Variadic, p.OmissionPolicy, p.EnumName, p.EvidenceStatus)
-			if len(p.AcceptedForms) > 0 {
-				forms := make([]string, len(p.AcceptedForms))
-				copy(forms, p.AcceptedForms)
-				sort.Strings(forms)
-				fmt.Fprintf(h, "    FORMS:%q\n", forms)
-			}
-			for _, ev := range p.EnumValues {
-				fmt.Fprintf(h, "    E:%q\n", ev)
-			}
-		}
-	}
-	return hex.EncodeToString(h.Sum(nil))
 }
 
 // Fingerprint returns the deterministic SHA256 fingerprint of the semantic action definitions.

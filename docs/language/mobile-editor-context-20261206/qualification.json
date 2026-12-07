@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "implementationCommit": "853eabd934f1ec961ae977563ade21c46fa75d85",
+  "baseCommit": "24adf4b7bb9ef38ff105afcd8c7d0eeb5ddb3a10",
+  "task": "1221203161888791",
+  "contract": "CherriEditorRequest",
+  "methods": [
+    "completion",
+    "hover",
+    "definition",
+    "signatureHelp",
+    "renameCapability",
+    "rename",
+    "renameTypeSymbol",
+    "renameModuleAlias"
+  ],
+  "sourceFiles": [
+    {
+      "path": "PROJECT_BOARD.md",
+      "sha256": "e8a5325b07dfe71e90fcdf2579fb072557bca505360e881dda1e3c96ce8225dd"
+    },
+    {
+      "path": "docs/language/mobile-editor-context-20261206/README.md",
+      "sha256": "9f89890e49aa14a0560851ab64eaa2a968c92bbad7ceb87df3688a5e554e9c01"
+    },
+    {
+      "path": "internal/language/service/editor_request.go",
+      "sha256": "674fd3f6558163f82958f75b72cedf393375e6b6656be3f11d7226dc8c7577bc"
+    },
+    {
+      "path": "internal/language/service/editor_request_test.go",
+      "sha256": "4d9ff7379772c6af1a0c1233caa9424c55e00c14b5e8e15ad60c37b303327f04"
+    },
+    {
+      "path": "internal/language/service/module_alias_rename.go",
+      "sha256": "828e66e64b4da5fc48770a5407bac08b8e83e792dc7459a226feeee31e691518"
+    },
+    {
+      "path": "internal/language/service/module_symbols.go",
+      "sha256": "f093dcd5ca13d1cc739064cce7ca3715e35ef0b2314ae6394a9b1570cde67eb4"
+    },
+    {
+      "path": "internal/language/service/service.go",
+      "sha256": "75771abea49494fb7b78f85d73a5590129d171fadb025ccba4f9a706a89859d1"
+    },
+    {
+      "path": "internal/language/service/type_rename.go",
+      "sha256": "1206a4a820f5dfb97f58bd7cfaad530700b1b839e4cdbbaa8dfb7b2168cdcc1f"
+    },
+    {
+      "path": "ios_editor_request.go",
+      "sha256": "6d765f5cd5e3d1a5bed6835c70d4f236e6fe1c094a6017d697a79ad48f8d8d62"
+    },
+    {
+      "path": "mobile_editor_request.go",
+      "sha256": "131e4b04b2b322e9aafc7401eaeafe5a40d9fd660c32bfc49e28b2801d077082"
+    },
+    {
+      "path": "mobile_editor_request_test.go",
+      "sha256": "2b635773a6c3751cf75b7810bb5de9c32be52957ec7050df383207fd85eb744d"
+    }
+  ],
+  "sourceManifest": {
+    "goAndModuleFiles": 1377,
+    "beforeSHA256": "c2b2797eec7b67fc88ea7a46efb92ccad26b4b83da0ada5ec3911bd24022845d",
+    "afterSHA256": "c2b2797eec7b67fc88ea7a46efb92ccad26b4b83da0ada5ec3911bd24022845d",
+    "unchangedDuringProducer": true
+  },
+  "qualification": {
+    "acceptedDistinctNamedTests": 66,
+    "parentMethods": 11,
+    "finalSourcePasses": 39,
+    "retainedBoundaryPasses": 27,
+    "finalSourceFixtureFiles": 60,
+    "finalFailures": 0,
+    "finalSkips": 0,
+    "retainedBoundaryReason": "The contextual binding fix changes only exact declaration-token collection. Existing URI/version/hash/UTF16/JSON rejection and lifecycle/locking controls remain before or outside that logic. Their original output is retained. Final-source positives cover affected declarations, scope-aware renames and original reference indexing.",
+    "retainedIdentities": [
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/float_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/malformed"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/missing_hash"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/missing_uri"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/missing_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/null"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/overflow_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/query_extra_new_name"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/rename_missing_new_name"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/split_surrogate"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/stale_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/trailing"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/unknown_method"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/unknown_overlay_grant"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/unknown_root_grant"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorStrictJSONAndLifecycle/wrong_position_type"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestConcurrentSourceIsolation"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/clamped_character"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/clamped_line"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/negative_character"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/negative_line"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/split_surrogate"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/stale_version"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/unopened_uri"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestExactSnapshotGuards/wrong_hash"
+      }
+    ],
+    "finalIdentities": [
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/completion"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/definition"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/hover"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/rename"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/renameCapability"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/renameModuleAlias"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/renameTypeSymbol"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorActualMethodResponses/signatureHelp"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri",
+        "test": "TestFinalMobileEditorOriginalNamedLabelCapability"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestAuthorizedImportsAndInvalidation"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/let_copy"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/let_in"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/let_let"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/let_type"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/let_var"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/let_while"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/var_copy"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/var_in"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/var_let"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/var_type"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/var_var"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestContextualBindingNames/var_while"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestImportedSourcePreservesDeclarationTokens"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestImportedTypeAndEnumDestinations"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestImportedTypeAndEnumDestinations/enum"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestImportedTypeAndEnumDestinations/enum_member"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestImportedTypeAndEnumDestinations/type"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion/explicit"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestModuleAliasEditAndIncompleteCompletion/implicit"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename/enum"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename/enum_member"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename/function"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename/local"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename/parameter"
+      },
+      {
+        "package": "github.com/electrikmilk/cherri/internal/language/service",
+        "test": "TestFinalEditorRequestOriginalCapabilitiesAndRename/type"
+      }
+    ]
+  },
+  "attempts": [
+    {
+      "name": "focused01",
+      "receiptSHA256": "3baa028971139cce8b9f0951f21eee4f867eed1fdcc4a9b4ca49c143101cc521",
+      "sourceBeforeSHA256": "779fdb99acb0718d0c78eb62d63f987e20fb74352bdd04bf182f69447d891212",
+      "sourceAfterSHA256": "779fdb99acb0718d0c78eb62d63f987e20fb74352bdd04bf182f69447d891212",
+      "sourceUnchanged": true,
+      "returncode": 1,
+      "passedNamedTests": 43,
+      "failedNamedTests": [
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/completion",
+          "elapsed": 0.05
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/hover",
+          "elapsed": 0.08
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/definition",
+          "elapsed": 0.04
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/signatureHelp",
+          "elapsed": 0.04
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/rename",
+          "elapsed": 0.04
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/renameTypeSymbol",
+          "elapsed": 0.12
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/renameModuleAlias",
+          "elapsed": 0.12
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses/renameCapability",
+          "elapsed": 0.04
+        },
+        {
+          "package": "github.com/electrikmilk/cherri",
+          "test": "TestFinalMobileEditorActualMethodResponses",
+          "elapsed": 0.64
+        }
+      ],
+      "stdoutSHA256": "6312759785c962ed150b0174dbf48f713c7177c9a249a585df763ad9a7f79398",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsedSeconds": 204.16421264992096,
+      "accepted": false
+    },
+    {
+      "name": "original-token01",
+      "receiptSHA256": "d3982118f31fd798829810cf1afc9aab3e240b0c05fd16359bec4b36f4622f03",
+      "sourceBeforeSHA256": "d6006f1dddc2a6d112aa68219783e9a5b4cf220665515a2bd6eeda9cf540eb27",
+      "sourceAfterSHA256": "d6006f1dddc2a6d112aa68219783e9a5b4cf220665515a2bd6eeda9cf540eb27",
+      "sourceUnchanged": true,
+      "returncode": 1,
+      "passedNamedTests": 0,
+      "failedNamedTests": [
+        {
+          "package": "github.com/electrikmilk/cherri/internal/language/service",
+          "test": "TestFinalEditorRequestImportedSourcePreservesDeclarationTokens",
+          "elapsed": 0.11
+        }
+      ],
+      "stdoutSHA256": "371cda9b75618b98bd90eb971c0251d5e7e8d4a85b52b311f6132d23279b770b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsedSeconds": 5.187985794036649,
+      "accepted": false
+    },
+    {
+      "name": "focused02",
+      "receiptSHA256": "ed771252baf91d1141146567511388a88ec89633cc11d63f2433f4b8f95bb367",
+      "sourceBeforeSHA256": "c2b2797eec7b67fc88ea7a46efb92ccad26b4b83da0ada5ec3911bd24022845d",
+      "sourceAfterSHA256": "c2b2797eec7b67fc88ea7a46efb92ccad26b4b83da0ada5ec3911bd24022845d",
+      "sourceUnchanged": true,
+      "returncode": 0,
+      "passedNamedTests": 39,
+      "failedNamedTests": [],
+      "stdoutSHA256": "7409bf4dfb3e444a59a2f53c4d6b55f282ef9a94f50a309be002504a8c1dcd92",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elapsedSeconds": 103.94373046897817,
+      "accepted": true
+    }
+  ],
+  "causalFinding": {
+    "oldBehavior": "An original parser-supported binding named copy was assigned the fallback source bytes let by the service scope collector. The exact reference guard refused the resulting index.",
+    "repair": "Join each parsed let/var binding to the actual next lexer token while preserving its original spelling and span.",
+    "guardUnchanged": true,
+    "parserAndLexerUnchanged": true,
+    "controlledBindingNames": [
+      "copy",
+      "let",
+      "var",
+      "while",
+      "in",
+      "type"
+    ],
+    "bindingForms": [
+      "let",
+      "var"
+    ],
+    "causalReceiptSHA256": "d3982118f31fd798829810cf1afc9aab3e240b0c05fd16359bec4b36f4622f03",
+    "fixDiffSHA256": "4a7b3edd51f0485161b3699e0c7f32e23bcbb609b4cfb6aecba9434fdbdb3cb4"
+  },
+  "originalServiceExtraction": [
+    {
+      "path": "internal/language/service/module_symbols.go",
+      "inverseExact": true,
+      "originalSHA256": "0f467bb5074bcca17e87f4ba845e8ae3555396e66d5b13fb79e5f137848ab983",
+      "finalSHA256": "f093dcd5ca13d1cc739064cce7ca3715e35ef0b2314ae6394a9b1570cde67eb4"
+    },
+    {
+      "path": "internal/language/service/service.go",
+      "inverseExact": true,
+      "originalSHA256": "16342d6f4b3ddaef5044289b67f8114a47a8c7fb5cb785cc64c2fe7c0d201886",
+      "finalSHA256": "75771abea49494fb7b78f85d73a5590129d171fadb025ccba4f9a706a89859d1"
+    },
+    {
+      "path": "internal/language/service/type_rename.go",
+      "inverseExact": true,
+      "originalSHA256": "1ce07a77aecb0aada22401b97686aa1d8a886b3412b3cc4f2c6daba1f70255c8",
+      "finalSHA256": "1206a4a820f5dfb97f58bd7cfaad530700b1b839e4cdbbaa8dfb7b2168cdcc1f"
+    },
+    {
+      "path": "internal/language/service/module_alias_rename.go",
+      "inverseExact": true,
+      "originalSHA256": "50f99600b1ecde0f62a6f2410f722a40e98fbb172206ea9efae66ef7a2f07608",
+      "finalSHA256": "828e66e64b4da5fc48770a5407bac08b8e83e792dc7459a226feeee31e691518"
+    }
+  ],
+  "preserved": {
+    "oldMobileExports": true,
+    "originalFindReferencesGuard": true,
+    "originalTypeAndModuleRenameSemantics": true,
+    "pureCompiler": true,
+    "catalog634": true,
+    "measuredPerformanceProduction": true
+  },
+  "limits": {
+    "CABILinkingVerified": false,
+    "nativeUIVerified": false,
+    "AppleRuntimeVerified": false,
+    "releaseAvailable": false,
+    "historicalSuitesReplayed": false,
+    "crossWindowAuthorizationOwnedByNativeHost": true,
+    "noAmbientFilesystemGrant": true,
+    "noDocumentMutation": true,
+    "noSecondLanguageEngine": true
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "schema": "pure-reminder-images-module/1",
+  "status": "QUALIFIED_ORIGINAL_PURE_ARTIFACTS_STANDALONE",
+  "module": {
+    "path": "reminder_images_setter.cherri",
+    "bytes": 372,
+    "sha256": "1e076f5e40cb2189cc15861688c58af33ba5504c44713d0450fcd0f958131841"
+  },
+  "profiles": [
+    {
+      "callable": "pureSetReminderImages",
+      "identifier": "is.workflow.actions.setters.reminders",
+      "property": "Images",
+      "valueKey": "WFReminderContentItemImages",
+      "requiredArguments": [
+        "reminder",
+        "images"
+      ],
+      "fixedParameters": {
+        "WFContentItemPropertyName": "Images",
+        "Mode": "Set"
+      }
+    }
+  ],
+  "nativeEvidence": {
+    "sources": [
+      {
+        "path": "docs/apple-runtime/macos-27/apple-runtime-snapshot.json",
+        "bytes": 4856262,
+        "sha256": "a38c93bce5a7d949c4d41ec1dc127fb403fd1788378c1d63f70021bb75b2d05f"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/parameter-encodings.json",
+        "bytes": 520474,
+        "sha256": "9b153807299ae503ed2f9f665ab17ffbe650a4f6defec9f81eb0deac5a9e7969"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-table.json",
+        "bytes": 31463,
+        "sha256": "b9dd843f63ba90e24739027017178cbf09ef602538b1f9337d92e4407d5138fc"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/encoding-roundtrips.json",
+        "bytes": 18417,
+        "sha256": "4dd8d47dffe0fb6dbf3c1dbf2bcf135fc7e0168dc4db1c5222d5a7f8e1490cdd"
+      },
+      {
+        "path": "docs/apple-runtime/macos-27/toolkit-registry.json",
+        "bytes": 5690409,
+        "sha256": "79274716b2ec5f6f92f1a698acc839db789ebc81ee6ec116648bad05b4f7197f"
+      }
+    ],
+    "toolkitSetterIndex": 1984,
+    "toolkitParameterIndex": 7,
+    "toolkitGetterIndex": 1930,
+    "toolkitPropertyCaseIndex": 8,
+    "nativePropertyCaseID": "Images",
+    "sourceContractSHA256": "077d5599b62af52272ee4207e4c51e5be9ebf421fc207920884e28adffb69444",
+    "parameterClass": "WFVariablePickerParameter",
+    "singleStateClass": "WFVariableParameterState",
+    "nativeValueDefault": null,
+    "nativeModeDefault": "Set",
+    "nativeValueLabelPresent": false,
+    "attachmentOutputRoundtrip": "roundtrip",
+    "nativeRuntimeCredit": false
+  },
+  "sharedVerifier": {
+    "path": "tools/pure-pack-setters/verify_title_setters.py",
+    "bytes": 6641,
+    "sha256": "a3a4625cabd9411dbbd30b553ac3ff5a843ffcce2c5aaefeac618e3f07c65c2e"
+  },
+  "authoringContract": {
+    "bothArgumentsRequired": true,
+    "inputMustBeEarlierUUIDUniqueNamedActionOutput": true,
+    "namedOutputIsExtensionRestrictionNotNativeRequirement": true,
+    "outputNamesGloballyUniqueRequired": false,
+    "noNormalization": true,
+    "nilSupported": false,
+    "literalValuesSupported": false,
+    "otherReminderSetterProfilesSupportedByStandaloneGate": false,
+    "runtimeReminderTypeValidated": false,
+    "runtimeImageContentsValidated": false,
+    "ordinaryMissingParameterMapPreserved": true
+  },
+  "producer": {
+    "repository": "https://github.com/electrikmilk/cherri.git",
+    "sourceCommit": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "sourceTree": "4fe9fbc8c742aaf01d6ec8193d9be708fb1de7b5",
+    "sourceFileCount": 112,
+    "binarySHA256": "a3a3a3a3e814f0e1b24761bf5e95e597b477bbeb274b1c29c415ad6e55be8f09",
+    "buildReceiptSHA256": "98573d54cc3d17739062d77e24c8cebf4400fc2c0dc00d2815971644c50460c3",
+    "architecture": "linux/amd64",
+    "goVersion": "go1.24.13",
+    "historicalARM64ProducerCredit": false,
+    "sourceBoundaryEvidence": [
+      {
+        "path": "action.go",
+        "bytes": 37925,
+        "sha256": "340c28df353b285b7522084219ee994fefc4e5ad5e6d8412967fb4f33592d7f8",
+        "boundaries": [
+          "typeCheck",
+          "makeActionParams",
+          "collectAdditionalParams"
+        ]
+      },
+      {
+        "path": "shortcutgen.go",
+        "bytes": 34346,
+        "sha256": "4bd305db92ac345ff9eaa24466e445a43faf6de63dad8c4d6d248c133cdc8b54",
+        "boundaries": [
+          "attachReferenceToParams",
+          "paramValue",
+          "variableValue",
+          "isInputVariable",
+          "WFWorkflowHasShortcutInputVariables header serialization"
+        ]
+      },
+      {
+        "path": "actions/photos.cherri",
+        "bytes": 1585,
+        "sha256": "e780ab51352420052f8ec80e8a787d860250ecf410b35eb1342b5e3adfd1fde7",
+        "boundaries": [
+          "selectPhotos"
+        ]
+      },
+      {
+        "path": "actions/basic.cherri",
+        "bytes": 7024,
+        "sha256": "e13d16d6ef8acac0896eda32cac3a1133102d74c0aa5a50a96b2558f335e9867",
+        "boundaries": [
+          "nothing"
+        ]
+      },
+      {
+        "path": "actions/calendar.cherri",
+        "bytes": 5531,
+        "sha256": "a5630933a0f0a9b1d5357d286750479858db8cd9e444f2be2d458cb56f0f57ce",
+        "boundaries": [
+          "Original editReminder callable absent"
+        ]
+      },
+      {
+        "path": "parser.go",
+        "bytes": 47510,
+        "sha256": "2039a1b2c667abf6139d818af4a722dcc176be0158e5c724755a1e25dcfe81f7",
+        "boundaries": [
+          "parse prelude calls includeBasicStandardActions before handleIncludes"
+        ]
+      },
+      {
+        "path": "actions_std.go",
+        "bytes": 54390,
+        "sha256": "0c2cd0c4f8d721d4fa2317400ad0d5d1d7c36c9c2abaf23f263b720cd8019b9e",
+        "boundaries": [
+          "includeBasicStandardActions"
+        ]
+      },
+      {
+        "path": "includes.go",
+        "bytes": 5554,
+        "sha256": "0048327da7c566b82f12d0f885d6284e0556049f716f6468bcedd7e55fd3f569",
+        "boundaries": [
+          "parseInclude duplicate path rejection"
+        ]
+      }
+    ]
+  },
+  "processHelper": {
+    "path": "tools/pure_remote/service.py",
+    "sha256": "f14022765a0ee23f98c98da66bad0717c466fe607ad4ae016275fd47cda3256a",
+    "reuse": "Pinned original owned-process groups and draining, without modifying installation"
+  },
+  "componentTestIDs": [
+    "__main__.ReminderImagesWireTests.test_cli_reads_original_bytes_without_modification",
+    "__main__.ReminderImagesWireTests.test_duplicate_forward_and_invalid_uuid_references_are_rejected",
+    "__main__.ReminderImagesWireTests.test_global_mutable_aggrandized_and_extra_fields_are_rejected",
+    "__main__.ReminderImagesWireTests.test_missing_or_fabricated_producer_names_and_ids_are_rejected",
+    "__main__.ReminderImagesWireTests.test_native_property_variable_state_and_photo_boolean_contracts",
+    "__main__.ReminderImagesWireTests.test_native_sources_module_and_reference_guard_are_exact",
+    "__main__.ReminderImagesWireTests.test_ordinary_missing_parameters_are_preserved_but_invalid_present_maps_fail",
+    "__main__.ReminderImagesWireTests.test_property_mode_missing_keys_and_value_label_are_rejected",
+    "__main__.ReminderImagesWireTests.test_repeated_photo_outputs_and_chained_reminders_keep_identities",
+    "__main__.ReminderImagesWireTests.test_scalar_structured_and_token_string_values_fail_closed",
+    "__main__.ReminderImagesWireTests.test_whole_graph_rejects_type_parameter_link_header_or_omission_changes"
+  ],
+  "packageIntegration": {
+    "status": "NOT_IN_CLOSED_COMPOSED_RELEASE",
+    "manifestShape": "profiles",
+    "valueKind": "attachment",
+    "existingPackageModules": 30,
+    "existingPackageProfiles": 16,
+    "existingPackageFiles": 70,
+    "installed": false,
+    "consumerReleaseLockChanged": false
+  },
+  "verification": {
+    "status": "PASS_ORIGINAL_PURE_ARTIFACTS",
+    "actualCompilerInvocations": 8,
+    "correctedBatchCompilerInvocations": 7,
+    "artifactOnlyNewCompilerInvocations": 0,
+    "testsExecuted": 11,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "compileWireComparisonPassed": false,
+    "artifactWireComparisonPassed": true,
+    "initialAttempt": {
+      "status": "FAIL",
+      "compilerInvocations": 1,
+      "testsExecuted": 0,
+      "compileReceiptSHA256": "6b07e82da9c70b0d373bc98272e9d666fbff85134c6bcad675238b901ed2f5e2",
+      "resultSHA256": "07f2333e21f60edf3619bb39d47088894ac83f2634eeec309c78922bc001e111",
+      "cause": "Duplicate explicit actions/basic include; original Pure prepends that include automatically."
+    },
+    "secondAttempt": {
+      "compilerInvocations": 7,
+      "compilerExitCodes": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "compileStatus": "EXECUTED_ORIGINAL_SOURCE_AMD64_SEVEN_CASES",
+      "compileReceiptSHA256": "325274d97ee93e206d801a7be54833bbf175cb294214fb7a80df91a594792a54",
+      "qualificationStatus": "FAIL",
+      "resultSHA256": "7bba2cae1ac04a1940b70e9e1a352bc88d67f2e21a525870c56837c9c3f716ec",
+      "testsExecuted": 0,
+      "artifactPreflightFailure": "The original ShortcutInput header flag is true; the prior oracle expected baseline false."
+    },
+    "artifactContinuation": {
+      "status": "PASS_EXISTING_ORIGINAL_ARTIFACTS_REMINDER_IMAGES",
+      "resultSHA256": "e9658eb44d588a073448b5d3d8009ba4d038039c7e513d9242a54ac847343d15",
+      "newCompilerInvocations": 0,
+      "firstOriginalArtifactMethods": 11,
+      "allOriginalAndSourceBytesUnchanged": true,
+      "usesSameFourOriginalPlists": true,
+      "currentSourceInputs": 20,
+      "immutablePreviousSourceInputs": 20,
+      "originalProducerSourceFiles": 112,
+      "retainedInputs": 147
+    },
+    "independentOriginalOutputPeerSHA256": "137cac1f5452d78a66797b0519a515cb73771bc3f62bfe5440d35bc26dec1457",
+    "implementationCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+    "nativeRuntimeCredit": false,
+    "runtimeReminderTypeValidated": false,
+    "runtimeImageContentsValidated": false,
+    "packageIntegration": "STANDALONE_NOT_IN_CLOSED_30_MODULE_16_PROFILE_RELEASE"
+  }
+}

@@ -1,0 +1,10 @@
+#include '../reading_publishing.cherri'
+
+#define color blue
+#define glyph bookmark
+#define from menubar, sharesheet
+#define inputs text, url
+#define outputs text
+const content = "header synthetic"
+const result = purePostToTumblr(content)
+pureAddToInstapaper("https://example.invalid/header")

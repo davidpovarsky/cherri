@@ -1,0 +1,14 @@
+#include '../reading_publishing.cherri'
+
+const content = "public synthetic content"
+const absent = pureGetInstapaperBookmarks()
+const nilCount = pureGetInstapaperBookmarks(nil, nil)
+const emptyFolder = pureGetInstapaperBookmarks("", 0)
+const negative = pureGetInstapaperBookmarks(nil, -1)
+const fraction = pureGetInstapaperBookmarks(nil, 1.5)
+const addAbsent = pureAddToInstapaper("")
+const addEmpty = pureAddToInstapaper("", "")
+const postAbsent = purePostToTumblr(content)
+const postEmpty = purePostToTumblr(content, false, "", "", nil, "", "", "", "", "")
+const referencesAbsent = purePostToTumblrReferences(content)
+pureGetInstapaperBookmarks()

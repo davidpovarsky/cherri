@@ -52,6 +52,8 @@ struct WorkspaceView: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var projectAssets = CherriProjectAssetObserver()
     @StateObject private var sourceEditor = CherriSourceEditorSession()
+    @State private var languageDocumentOwner = UUID()
+    @State private var languageDocumentIsPresented = false
     @AppStorage("Cherri.livePreview") private var livePreview = true
 
     @State private var languageMode: CherriLanguageMode = .v2
@@ -111,10 +113,21 @@ struct WorkspaceView: View {
             statusBar
         }
         .onAppear {
+            languageDocumentIsPresented = true
             CherriStartupLifecycleObserver.shared?.record(.workspaceAppeared, documentID: document.startupObservationID)
             projectAssets.activate(fileURL: fileURL)
+            CherriNativeLanguageDocuments.shared.update(
+                owner: languageDocumentOwner, registration: languageDocumentRegistration)
         }
-        .onDisappear { projectAssets.stop() }
+        .onDisappear {
+            languageDocumentIsPresented = false
+            projectAssets.stop()
+            CherriNativeLanguageDocuments.shared.close(owner: languageDocumentOwner)
+        }
+        .onChange(of: languageDocumentRegistration) { _, registration in
+            guard languageDocumentIsPresented else { return }
+            CherriNativeLanguageDocuments.shared.update(owner: languageDocumentOwner, registration: registration)
+        }
         .onChange(of: fileURL) { _, url in projectAssets.activate(fileURL: url) }
         .onChange(of: sourceEditor.notice) { _, notice in
             if let notice { diagnostic = CompilationDiagnostic(message: notice, line: 1, column: 1) }
@@ -159,7 +172,7 @@ struct WorkspaceView: View {
             invalidateProviderResults()
         }
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(id: "workspace.layout", placement: .topBarLeading) {
                 Menu {
                     ForEach(CherriWorkspaceDisplayMode.allCases) { mode in
                         Button {
@@ -191,104 +204,24 @@ struct WorkspaceView: View {
                 .accessibilityIdentifier("workspaceDisplayModeMenu")
                 .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
             }
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                Button {
-                    Task { await build(signed: false) }
-                } label: {
-                    Label("Build", systemImage: "hammer.fill")
+            // One stable toolbar item owns these native controls. Separate
+            // items lost visibility and identity during compact-width reflow.
+            ToolbarItem(id: "workspace.primary", placement: pinnedTrailingPlacement) {
+                HStack(spacing: 0) {
+                    buildToolbarButton.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
+                    signToolbarButton.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
+                    workspaceOptionsMenu.frame(minWidth: 44, minHeight: 44)
                 }
-                .accessibilityIdentifier("buildButton")
-                .disabled(isBusy || currentProviderBuildIssue != nil)
+                .fixedSize(horizontal: true, vertical: false)
+            }
 
-                Button {
-                    showSigningConfirmation = true
-                } label: {
-                    Label("Sign", systemImage: "checkmark.seal.fill")
-                }
-                .accessibilityIdentifier("signButton")
-                .disabled(isBusy || currentProviderBuildIssue != nil)
-
-                if let signedURL {
+            if let signedURL {
+                ToolbarItem(id: "workspace.share", placement: .topBarTrailing) {
                     ShareLink(item: signedURL) {
                         Label("Share", systemImage: "square.and.arrow.up")
                     }
                     .accessibilityIdentifier("shareSignedShortcutButton")
                 }
-
-                Menu {
-                    Button { sourceEditor.undo() } label: {
-                        Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
-                    }
-                    .accessibilityIdentifier("undoSourceButton")
-                    .disabled(isBusy || !sourceEditor.canUndo)
-                    Button { sourceEditor.redo() } label: {
-                        Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
-                    }
-                    .accessibilityIdentifier("redoSourceButton")
-                    .disabled(isBusy || !sourceEditor.canRedo)
-                    Divider()
-                    Button { presentEditorFind(replacing: false) } label: {
-                        Label { Text("Find", tableName: "EditorNavigation") } icon: {
-                            Image(systemName: "magnifyingglass")
-                        }
-                    }
-                    .accessibilityIdentifier("findSourceButton")
-                    .keyboardShortcut("f", modifiers: .command)
-                    .disabled(isBusy || !sourceEditor.canFind)
-                    Button { presentEditorFind(replacing: true) } label: {
-                        Label { Text("Find and Replace", tableName: "EditorNavigation") } icon: {
-                            Image(systemName: "text.magnifyingglass")
-                        }
-                    }
-                    .accessibilityIdentifier("replaceSourceButton")
-                    .keyboardShortcut("f", modifiers: [.command, .option])
-                    .disabled(isBusy || !sourceEditor.canFind)
-                    Divider()
-
-                    Button {
-                        showDocumentation = true
-                    } label: {
-                        Label("Documentation", systemImage: "doc.text.magnifyingglass")
-                    }
-                    .accessibilityIdentifier("documentationButton")
-
-                    Button {
-                        showShortcutImporter = true
-                    } label: {
-                        Label("Import Shortcut Plist", systemImage: "square.and.arrow.down")
-                    }
-
-                    if sourceBeforePreviewEdits != nil {
-                        Button {
-                            restoreSourceBeforePreviewEdits()
-                        } label: {
-                            Label("Restore Source Before Visual Edits", systemImage: "arrow.uturn.backward")
-                        }
-                    }
-
-                    Picker("Language", selection: $languageMode) {
-                        Text("V2").tag(CherriLanguageMode.v2)
-                        Text("Legacy").tag(CherriLanguageMode.legacy)
-                        Text("Automatic").tag(CherriLanguageMode.auto)
-                    }
-                    .accessibilityIdentifier("languageModePicker")
-                    .disabled(isBusy)
-
-                    Button {
-                        Task { await formatSource() }
-                    } label: {
-                        Label("Format Source", systemImage: "text.alignleft")
-                    }
-                    .accessibilityIdentifier("formatSourceButton")
-                    .disabled(isBusy)
-
-                    Divider()
-                    Toggle("Live Preview", isOn: $livePreview)
-                        .accessibilityIdentifier("livePreviewToggle")
-                } label: {
-                    Label("Options", systemImage: "ellipsis.circle")
-                }
-                .accessibilityIdentifier("workspaceOptionsButton")
             }
         }
         .alert("Sign Shortcut with HubSign?", isPresented: $showSigningConfirmation) {
@@ -356,6 +289,113 @@ struct WorkspaceView: View {
         }
     }
 
+    private var buildToolbarButton: some View {
+        Button {
+            Task { await build(signed: false) }
+        } label: {
+            Label("Build", systemImage: "hammer.fill")
+        }
+        .accessibilityIdentifier("buildButton")
+        .disabled(isBusy || currentProviderBuildIssue != nil)
+    }
+
+    private var signToolbarButton: some View {
+        Button {
+            showSigningConfirmation = true
+        } label: {
+            Label("Sign", systemImage: "checkmark.seal.fill")
+        }
+        .accessibilityIdentifier("signButton")
+        .disabled(isBusy || currentProviderBuildIssue != nil)
+    }
+
+    private var workspaceOptionsMenu: some View {
+        Menu {
+            Button { sourceEditor.undo() } label: {
+                Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
+            }
+            .accessibilityIdentifier("undoSourceButton")
+            .disabled(isBusy || !sourceEditor.canUndo)
+            Button { sourceEditor.redo() } label: {
+                Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
+            }
+            .accessibilityIdentifier("redoSourceButton")
+            .disabled(isBusy || !sourceEditor.canRedo)
+            Divider()
+            Button { presentEditorFind(replacing: false) } label: {
+                Label { Text("Find", tableName: "EditorNavigation") } icon: {
+                    Image(systemName: "magnifyingglass")
+                }
+            }
+            .accessibilityIdentifier("findSourceButton")
+            .keyboardShortcut("f", modifiers: .command)
+            .disabled(isBusy || !sourceEditor.canFind)
+            Button { presentEditorFind(replacing: true) } label: {
+                Label { Text("Find and Replace", tableName: "EditorNavigation") } icon: {
+                    Image(systemName: "text.magnifyingglass")
+                }
+            }
+            .accessibilityIdentifier("replaceSourceButton")
+            .keyboardShortcut("f", modifiers: [.command, .option])
+            .disabled(isBusy || !sourceEditor.canFind)
+            Divider()
+
+            Button {
+                showDocumentation = true
+            } label: {
+                Label("Documentation", systemImage: "doc.text.magnifyingglass")
+            }
+            .accessibilityIdentifier("documentationButton")
+
+            Button {
+                showShortcutImporter = true
+            } label: {
+                Label("Import Shortcut Plist", systemImage: "square.and.arrow.down")
+            }
+
+            if sourceBeforePreviewEdits != nil {
+                Button {
+                    restoreSourceBeforePreviewEdits()
+                } label: {
+                    Label("Restore Source Before Visual Edits", systemImage: "arrow.uturn.backward")
+                }
+            }
+
+            Picker("Language", selection: $languageMode) {
+                Text("V2").tag(CherriLanguageMode.v2)
+                Text("Legacy").tag(CherriLanguageMode.legacy)
+                Text("Automatic").tag(CherriLanguageMode.auto)
+            }
+            .accessibilityIdentifier("languageModePicker")
+            .disabled(isBusy)
+
+            Button {
+                Task { await formatSource() }
+            } label: {
+                Label("Format Source", systemImage: "text.alignleft")
+            }
+            .accessibilityIdentifier("formatSourceButton")
+            .disabled(isBusy)
+
+            Divider()
+            Toggle("Live Preview", isOn: $livePreview)
+                .accessibilityIdentifier("livePreviewToggle")
+        } label: {
+            Label("Options", systemImage: "ellipsis.circle")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityIdentifier("workspaceOptionsButton")
+    }
+
+    private var pinnedTrailingPlacement: ToolbarItemPlacement {
+        // Keep the original three editor actions in one native toolbar item;
+        // independent pinned items lost identity during compact-width reflow.
+        if #available(iOS 27.0, *) {
+            return .topBarPinnedTrailing
+        }
+        return .topBarTrailing
+    }
+
     private var displayMode: CherriWorkspaceDisplayMode {
         preferredDisplayMode ?? (horizontalSizeClass == .regular ? .both
             : selectedPane == .code ? .code : .preview)
@@ -393,6 +433,11 @@ struct WorkspaceView: View {
         isCompiling || isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
     }
 
+    private var languageDocumentRegistration: CherriLanguageDocumentRegistration {
+        .init(context: document.compileContext(fileURL: fileURL, assetRevision: projectAssets.revision),
+              source: document.text)
+    }
+
     private var editorPane: some View {
         CherriEditorView(
             text: $document.text,
@@ -400,7 +445,16 @@ struct WorkspaceView: View {
             diagnostics: diagnostics,
             actions: actionCatalog,
             beginAction: { document.beginEditorAction() },
-            acceptsAction: { document.acceptsEditorAction($0) },
+            acceptsAction: { request in
+                let accepted = document.acceptsEditorAction(request)
+#if DEBUG
+                if !accepted {
+                    CherriSourceSelectionTrace.record(.editorActionRejected,
+                        flags: document.editorActionValidity(request))
+                }
+#endif
+                return accepted
+            },
             startupObservationID: document.startupObservationID,
             providerCatalog: actionsProviderCatalog,
             providerSession: actionsProviderSession,
@@ -417,6 +471,7 @@ struct WorkspaceView: View {
             },
             onProviderMessage: { actionsProviderNotice = $0 },
             nativeEditorDocumentID: document.sourceUndoSnapshot.documentID,
+            languageDocumentOwner: languageDocumentOwner,
             onNativeEditor: { view, attached in
                 sourceEditor.bind(view, attached: attached,
                     current: { document.sourceUndoSnapshot },
@@ -448,6 +503,9 @@ struct WorkspaceView: View {
                     },
                     onStructureEdit: { operation in
                         handleStructureEdit(operation, rendered: compiled)
+                    },
+                    onStructureWrap: { index, request in
+                        try await handleStructureWrap(request, actionIndex: index, rendered: compiled)
                     },
                     onSourceParameterEdit: { edit in
                         try await handleSourceParameterEdit(edit, rendered: compiled)
@@ -778,7 +836,8 @@ struct WorkspaceView: View {
                   providerGeneration == actionsProviderSession.generation,
                   providerBuildIssue(source: request.source) == nil
             else { return }
-            let analysis = try? await CherriCompiler.analyze(source: request.source)
+            let analysis = try? await CherriNativeLanguageDocuments.shared.analyze(
+                owner: languageDocumentOwner, source: request.source)
 #if DEBUG
             await CherriEditorDeliveryObservation.shared?.afterRealAnalysis(
                 analysis, request: request, generation: generation, liveBuild: liveBuild
@@ -1003,6 +1062,42 @@ struct WorkspaceView: View {
                 diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
             }
         }
+    }
+
+    @MainActor
+    private func handleStructureWrap(_ request: NativeStructureWrapRequest, actionIndex: Int,
+                                     rendered: CompiledShortcut) async throws -> Bool {
+        guard !isBusy, currentProviderBuildIssue == nil, let current = compiled,
+              current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
+            throw NativeStructureError.stale
+        }
+        previewEditGeneration += 1
+        buildRequestGeneration += 1
+        let transaction = CherriPreviewEditTransaction(
+            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
+        )
+        isApplyingPreviewEdit = true
+        defer {
+            if transaction.editGeneration == previewEditGeneration {
+                isApplyingPreviewEdit = false
+            }
+        }
+        let published = try await request.apply(
+            actionIndex: actionIndex, transaction: transaction,
+            isCurrent: { previewEditIsCurrent(transaction) },
+            publish: { source, rebuilt in
+                try sourceEditor.publish(source, actionName: NativeStructureWrapText.text("Wrap"))
+                if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
+                compiled = rebuilt
+                diagnostic = nil
+                diagnostics = []
+                signedURL = nil
+                publishedBuildRequest = rebuilt.sourceRequest
+                lastBuildOutcome = "Build succeeded"
+            }
+        )
+        if published { await refreshActionCatalog() }
+        return published
     }
 
     @MainActor

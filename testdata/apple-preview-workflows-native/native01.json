@@ -1,0 +1,3987 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "actions" : [
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "AutoEnhanceIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.AutoEnhanceIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "BookmarkIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.BookmarkIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "pages",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "CloseIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.CloseIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "DeletePageIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.DeletePageIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "entities",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "ExportIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.ExportIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "type",
+          "optional" : true,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "jpeg",
+              "input" : "jpeg",
+              "name" : "original-enum-jpeg",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "jpeg"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "png",
+              "input" : "png",
+              "name" : "original-enum-png",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "png"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "tiff",
+              "input" : "tiff",
+              "name" : "original-enum-tiff",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "tiff"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "heic",
+              "input" : "heic",
+              "name" : "original-enum-heic",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "heic"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "pdf",
+              "input" : "pdf",
+              "name" : "original-enum-pdf",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "pdf"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionFileParameterDefinition",
+          "key" : "folder",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "file",
+          "stateClass" : "WFFileParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFFileParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFFileParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFFileParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "overwriteIfExists",
+          "optional" : false,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "FlipIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.FlipIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "horizontally",
+          "optional" : false,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "GetPagesIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.GetPagesIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "pageSelector",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "current",
+              "input" : "current",
+              "name" : "original-enum-current",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "current"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "previous",
+              "input" : "previous",
+              "name" : "original-enum-previous",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "previous"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "next",
+              "input" : "next",
+              "name" : "original-enum-next",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "next"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "first",
+              "input" : "first",
+              "name" : "original-enum-first",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "first"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "last",
+              "input" : "last",
+              "name" : "original-enum-last",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "last"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "all",
+              "input" : "all",
+              "name" : "original-enum-all",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "all"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "specific",
+              "input" : "specific",
+              "name" : "original-enum-specific",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "specific"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "pages",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "array-primitive",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+                "1"
+              ],
+              "input" : [
+                "1"
+              ],
+              "name" : "page-label-array-0",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "1"
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+                "1",
+                "3"
+              ],
+              "input" : [
+                "1",
+                "3"
+              ],
+              "name" : "page-label-array-1",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+                "1",
+                "3"
+              ]
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+                ""
+              ],
+              "input" : [
+                ""
+              ],
+              "name" : "page-label-array-2",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "InsertPageIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.InsertPageIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "files",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "array-intents",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "isAfter",
+          "optional" : false,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "page",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "OpenIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.OpenIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "files",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "array-intents",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "RemoveBackgroundIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.RemoveBackgroundIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "ResizeIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.ResizeIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDoubleParameterDefinition",
+          "key" : "width",
+          "optional" : true,
+          "parameterClass" : "WFNumberFieldParameter",
+          "profile" : "number",
+          "stateClass" : "WFNumberStringSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 0,
+              "input" : 0,
+              "name" : "number-0",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 0
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 1,
+              "input" : 1,
+              "name" : "number-1",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 1
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 640,
+              "input" : 640,
+              "name" : "number-640",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 640
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 640.5,
+              "input" : 640.5,
+              "name" : "number-640.5",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 640.5
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : -1,
+              "input" : -1,
+              "name" : "number--1",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : -1
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDoubleParameterDefinition",
+          "key" : "height",
+          "optional" : true,
+          "parameterClass" : "WFNumberFieldParameter",
+          "profile" : "number",
+          "stateClass" : "WFNumberStringSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 0,
+              "input" : 0,
+              "name" : "number-0",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 0
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 1,
+              "input" : 1,
+              "name" : "number-1",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 1
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 640,
+              "input" : 640,
+              "name" : "number-640",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 640
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : 640.5,
+              "input" : 640.5,
+              "name" : "number-640.5",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : 640.5
+            },
+            {
+              "actualStateClass" : "WFNumberStringSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : -1,
+              "input" : -1,
+              "name" : "number--1",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "RevealDocumentIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.RevealDocumentIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "RevealPageIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.RevealPageIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "RotateIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.RotateIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "isClockwise",
+          "optional" : false,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "RotatePageIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.RotatePageIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "pages",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "isClockwise",
+          "optional" : false,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "SaveIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.SaveIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor" : {
+        "AppIntentIdentifier" : "SearchIntent",
+        "BundleIdentifier" : "com.apple.Preview",
+        "Name" : "Preview",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.Preview.SearchIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "documents",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "SafariFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "SafariFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "criteria",
+          "optional" : false,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "SafariFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "SafariFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "descriptorRequests" : 17,
+  "documentRead" : "NOT_RUN",
+  "entityOptionsQuery" : "NOT_RUN",
+  "helperRequests" : 30,
+  "plannedActions" : 17,
+  "plannedParameters" : 30,
+  "plannedStates" : 149,
+  "PreviewLaunch" : "NOT_REQUESTED",
+  "schemaVersion" : 1,
+  "scope" : "Preview.app original local metadata descriptors and finite synthetic parameter states",
+  "stateAttempts" : 149,
+  "status" : "OBSERVED"
+}

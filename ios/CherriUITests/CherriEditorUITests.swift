@@ -396,7 +396,46 @@ final class CherriEditorUITests: XCTestCase {
         syntheticSourceResetVerified = false
         expectedSyntheticSource = nil
         let clearBtn = app.buttons["clearEditorButton"]
-        guard clearBtn.waitForExistence(timeout: 2) && clearBtn.isHittable else {
+        guard clearBtn.waitForExistence(timeout: 2) else {
+            XCTFail("Clear action must be available before entering a synthetic fixture")
+            return false
+        }
+        var revealedToolbar: XCUIElement?
+        var revealedFromRight = false
+        if !clearBtn.isHittable {
+            // The production toolbar is horizontally scrollable. Reach the
+            // exact existing control with one real gesture before the same
+            // Clear/confirmation/empty-source assertions.
+            let containers = app.scrollViews.containing(.button, identifier: "clearEditorButton")
+            guard containers.count == 1, app.buttons.matching(identifier: "clearEditorButton").count == 1 else {
+                XCTFail("The actual Clear control must have one horizontal toolbar")
+                return false
+            }
+            let toolbar = containers.element(boundBy: 0)
+            let viewport = app.frame.intersection(toolbar.frame)
+            let control = clearBtn.frame
+            guard toolbar.exists, toolbar.isHittable, clearBtn.isEnabled,
+                  clearBtn.label == "Clear Source", !viewport.isNull, !viewport.isEmpty else {
+                XCTFail("The real Clear toolbar and enabled control must be available")
+                return false
+            }
+            let observation = XCTAttachment(string:
+                "Actual Clear frame: \(control); actual toolbar viewport: \(viewport)")
+            observation.name = "Original source reset horizontal toolbar"
+            observation.lifetime = .keepAlways
+            add(observation)
+            if control.minX > viewport.maxX {
+                toolbar.swipeLeft()
+                revealedFromRight = true
+            } else if control.maxX < viewport.minX {
+                toolbar.swipeRight()
+            } else {
+                XCTFail("Clear is not hittable for a reason other than horizontal clipping")
+                return false
+            }
+            revealedToolbar = toolbar
+        }
+        guard clearBtn.isEnabled && clearBtn.isHittable else {
             XCTFail("Clear action must be available before entering a synthetic fixture")
             return false
         }
@@ -421,7 +460,19 @@ final class CherriEditorUITests: XCTestCase {
             && ProcessInfo.processInfo.systemUptime <= resetDeadline
         XCTAssertTrue(cleared, "Editor reset must expose an empty source before synthetic typing")
         syntheticSourceResetVerified = cleared
-        if cleared { recordEditorReceipt(stage: "empty-reset") }
+        if cleared {
+            recordEditorReceipt(stage: "empty-reset")
+            // Restore the same toolbar for the original feature interactions;
+            // this does not extend the completed five-second reset predicate.
+            if let toolbar = revealedToolbar {
+                guard toolbar.exists && toolbar.isHittable else {
+                    XCTFail("The real toolbar must remain available after source reset")
+                    return false
+                }
+                if revealedFromRight { toolbar.swipeRight() }
+                else { toolbar.swipeLeft() }
+            }
+        }
         return cleared
     }
 
@@ -770,7 +821,8 @@ final class CherriEditorUITests: XCTestCase {
 
         let confirmRename = alert.buttons["confirmRenameButton"].exists ? alert.buttons["confirmRenameButton"] : alert.buttons["Rename"]
         XCTAssertTrue(confirmRename.waitForExistence(timeout: 5), "Confirm rename button must exist")
-        confirmRename.tap()
+        guard confirmNativeRename(alert, field: renameField, action: confirmRename,
+                                  expectedName: "messageGreeting") else { return }
 
         // Verify editor content reflects rename across declaration and reference
         _ = alert.waitForNonExistence(timeout: 5)
@@ -1075,5 +1127,157 @@ final class CherriEditorUITests: XCTestCase {
         setEditorContent(editor, "if true {\ntext(\"x\")\n}\n")
         setEditorContent(editor, "/* block */\ntext(\"x\")\n")
         print("[CHECKPOINT:EDITOR_TYPED_SOURCE_EXACT] Reset and keyboard input preserved exact UTF-16")
+    }
+}
+
+
+extension CherriEditorUITests {
+    private func confirmNativeRename(_ dialog: XCUIElement, field name: XCUIElement,
+                                     action confirm: XCUIElement, expectedName: String) -> Bool {
+        // typeText can temporarily hide the software keyboard. The original
+        // recording shows this alert moving after the action frame was read.
+        // Require its real keyboard and action geometry to settle before the
+        // single touch; failure never falls through to a guessed coordinate.
+        // The first enumerated keyboard key is not the action being tested.
+        // UI07 shows a visible keyboard while that unrelated key is not hittable.
+        // Admit the keyboard frame and the actual Rename action instead.
+        let keyboard = app.keyboards.firstMatch
+        var stableGeometry: [CGRect]?
+        var stableSince: TimeInterval?
+        let minimumStableSeconds: TimeInterval = 0.35
+        let application: XCUIApplication = app
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard application.state == .runningForeground,
+                  application.alerts.matching(identifier: "Rename Symbol").count == 1,
+                  dialog.buttons.matching(identifier: "Rename").count == 1,
+                  application.keyboards.count == 1,
+                  name.value as? String == expectedName,
+                  confirm.isEnabled && confirm.isHittable else {
+                stableGeometry = nil
+                stableSince = nil
+                return false
+            }
+            let geometry = [keyboard.frame, dialog.frame, confirm.frame, application.windows.firstMatch.frame]
+            let finite = geometry.allSatisfy { frame in
+                !frame.isEmpty && [frame.minX, frame.minY, frame.width, frame.height].allSatisfy { $0.isFinite }
+            }
+            guard finite, geometry[3].contains(geometry[0]),
+                  geometry[3].contains(geometry[1]), geometry[1].contains(geometry[2]),
+                  geometry[1].maxY <= geometry[0].minY else {
+                stableGeometry = nil
+                stableSince = nil
+                return false
+            }
+            let now = ProcessInfo.processInfo.systemUptime
+            if stableGeometry != geometry {
+                stableGeometry = geometry
+                stableSince = now
+                return false
+            }
+            return stableSince.map { now - $0 >= minimumStableSeconds } ?? false
+        }, object: nil)
+        let settlement = XCTWaiter.wait(for: [settled], timeout: 5)
+        guard settlement == .completed else {
+            XCTFail("The real keyboard, exact field value and native Rename action must settle before the one touch")
+            return false
+        }
+        // Xcode 27 resolves the system action label through conflicting legacy
+        // Button / modern StaticText attributes, then treats this same alert as
+        // an interruption and presses Cancel. Touch the exact observed native
+        // action center; keep every result assertion and original bound below.
+        let actionFrame = confirm.frame
+        let dialogFrame = dialog.frame
+        let windowFrame = app.windows.firstMatch.frame
+        let coordinates = [actionFrame.minX, actionFrame.minY, actionFrame.width, actionFrame.height,
+                           dialogFrame.minX, dialogFrame.minY, dialogFrame.width, dialogFrame.height,
+                           windowFrame.minX, windowFrame.minY, windowFrame.width, windowFrame.height]
+        guard app.state == .runningForeground,
+              app.alerts.matching(identifier: "Rename Symbol").count == 1,
+              dialog.buttons.matching(identifier: "Rename").count == 1,
+              app.keyboards.count == 1,
+              confirm.isEnabled && confirm.isHittable,
+              coordinates.allSatisfy({ $0.isFinite }),
+              !actionFrame.isEmpty, !dialogFrame.isEmpty, !windowFrame.isEmpty,
+              dialogFrame.contains(actionFrame), windowFrame.contains(dialogFrame),
+              name.value as? String == expectedName,
+              stableGeometry == [keyboard.frame, dialogFrame, actionFrame, windowFrame] else {
+            XCTFail("The exact native Rename action must have a finite frame inside its unique visible alert and application window")
+            return false
+        }
+        let actionReceipt: [String: Any] = [
+            "schemaVersion": "1", "alert": "Rename Symbol", "action": "Rename",
+            "input": "native-action-center", "keyboardGeometrySettled": true,
+            "minimumStableSeconds": minimumStableSeconds, "actionFrame": [
+                Double(actionFrame.minX), Double(actionFrame.minY),
+                Double(actionFrame.width), Double(actionFrame.height)],
+            "alertContainedInWindow": true, "actionContainedInAlert": true,
+            "fallbackUsed": false, "attempts": 1,
+        ]
+        if let bytes = try? JSONSerialization.data(withJSONObject: actionReceipt, options: [.sortedKeys]),
+           let json = String(data: bytes, encoding: .utf8) {
+            print("[CHERRI_NATIVE_ALERT_ACTION] \(json)")
+        }
+        confirm.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        return true
+    }
+
+    func testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI() throws {
+        let editor = ensureEditorReady()
+        let original = "// Ready remains text\nenum Mode { Ready, Done=\"done\" }\ntext(Mode.Ready)\nlet state:Mode=.Ready"
+        let expected = "// Ready remains text\nenum Mode { Available=\"Ready\", Done=\"done\" }\ntext(Mode.Available)\nlet state:Mode=.Available"
+        setEditorContent(editor, original)
+        let build = app.buttons["buildButton"]
+        XCTAssertTrue(build.waitForExistence(timeout: 5) && build.isEnabled && build.isHittable)
+        build.tap()
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 8))
+
+        let rename = app.buttons["renameButton"]
+        XCTAssertTrue(rename.waitForExistence(timeout: 5) && rename.isEnabled && rename.isHittable)
+        rename.tap()
+        let dialog = app.alerts["Rename Symbol"]
+        XCTAssertTrue(dialog.waitForExistence(timeout: 5))
+        let name = dialog.textFields["renameTextField"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5) && name.isHittable)
+        name.tap()
+        name.typeText("Available")
+        let confirm = dialog.buttons["Rename"]
+        XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
+        guard confirmNativeRename(dialog, field: name, action: confirm, expectedName: "Available") else { return }
+        XCTAssertTrue(dialog.waitForNonExistence(timeout: 5))
+        expectedSyntheticSource = expected
+        XCTAssertTrue(waitForEditorValue(editor) {
+            Array($0.utf8) == Array(expected.utf8)
+        }, "The native rename must retain the original wire literal and unrelated comment")
+        recordEditorReceipt(stage: "enum-member-rename")
+        build.tap()
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 8))
+
+        func activateHistory(_ identifier: String, label: String) throws {
+            let options = app.buttons["workspaceOptionsButton"]
+            XCTAssertTrue(options.waitForExistence(timeout: 5) && options.isEnabled && options.isHittable)
+            options.tap()
+            let candidates = app.descendants(matching: .any).matching(identifier: identifier)
+            let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                candidates.allElementsBoundByIndex.contains {
+                    $0.exists && $0.isEnabled && $0.isHittable && $0.label == label
+                }
+            }, object: app)
+            XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 5), .completed)
+            let action = try XCTUnwrap(candidates.allElementsBoundByIndex.first {
+                $0.exists && $0.isEnabled && $0.isHittable && $0.label == label
+            })
+            action.tap()
+        }
+        try activateHistory("undoSourceButton", label: "Undo Source Edit")
+        expectedSyntheticSource = original
+        XCTAssertTrue(waitForEditorValue(editor) {
+            Array($0.utf8) == Array(original.utf8)
+        }, "One native Undo must restore the complete original enum source")
+        try activateHistory("redoSourceButton", label: "Redo Source Edit")
+        expectedSyntheticSource = expected
+        XCTAssertTrue(waitForEditorValue(editor) {
+            Array($0.utf8) == Array(expected.utf8)
+        }, "One native Redo must restore every original-service rename edit")
+        recordEditorReceipt(stage: "enum-member-native-history")
     }
 }

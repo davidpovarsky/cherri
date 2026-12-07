@@ -257,6 +257,240 @@
         "sha256": "50704404014342d3ff2161428060e80e59b17d63c1a8d6a82d0134b7890bd6ed",
         "gitBlob": "2bc1abee2fc913f1b9d12a3d718354d7dc19e13a"
       }
+    },
+    {
+      "id": "reminder-images",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "b351b4f342a5530ef5ab4d12554abaa5739e5d13",
+      "manifestShape": "profiles",
+      "valueKind": "attachment",
+      "manifest": {
+        "path": "pure-pack-reminder-images/manifest.json",
+        "bytes": 9659,
+        "sha256": "b2e7933ca37d8314589691af806a0aefd5acf752db8f9ea0957c7f74ca086b16",
+        "gitBlob": "f3709fcd014688fa78d2ba6e3dcc5899979eea0d"
+      },
+      "module": {
+        "path": "pure-pack-reminder-images/reminder_images_setter.cherri",
+        "bytes": 372,
+        "sha256": "1e076f5e40cb2189cc15861688c58af33ba5504c44713d0450fcd0f958131841",
+        "gitBlob": "f69f8d944d995cbc7621d9267a4bb8321c99569a"
+      },
+      "verifier": {
+        "path": "pure-pack-reminder-images/verify_reminder_images.py",
+        "bytes": 4503,
+        "sha256": "3446fb06c98ce9fdbce28de78f5bb8c325e3d9d2911c203cf9d77f0cef452e16",
+        "gitBlob": "330b2509613c2cbd1b3eb212e82ca4f80a2a785b"
+      }
+    },
+    {
+      "id": "duration-units",
+      "kind": "setter-extension",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "b117f9d23b1813d6aa3ae59ce7199a361d3ff9c2",
+      "manifest": {
+        "path": "pure-pack-duration-units/manifest.json",
+        "bytes": 4327,
+        "sha256": "9114960c3e7df029358ebc9e78771a17f787caa617f4e6452dc099bae79cf88a",
+        "gitBlob": "612fd5fbfd23f2235e770b6dc799f12647f391cc"
+      },
+      "module": {
+        "path": "pure-pack-duration-units/duration_units.cherri",
+        "bytes": 423,
+        "sha256": "c9eff860e21e887d8e7146a8f936ef81552a4d6ae1e3e4bf8d09d6cb20b4f274",
+        "gitBlob": "1a91d87f541d5c3f5b5a95186562805af6ab16df"
+      },
+      "verifier": {
+        "path": "pure-pack-duration-units/verify_duration_units.py",
+        "bytes": 5479,
+        "sha256": "ffcbcf949e59dad2b405b7656b04ec60a9c015d280e038bf0248d58f797f782d",
+        "gitBlob": "460f63d25bc86ac9d2126d2e573e659751d8cdd8"
+      },
+      "manifestShape": "profiles",
+      "valueKind": "quantity",
+      "extendsComponent": "duration"
+    },
+    {
+      "id": "trello",
+      "kind": "workflow",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "8fc568bf3b4fb27528a4a3631bc80fc35ad6b28b",
+      "manifest": {
+        "path": "pure-pack-trello/native-contract.json",
+        "bytes": 19645,
+        "sha256": "d77537cad4009715f1bb624316d85f50f8a7c6f9400f8a14ff722884318c8ace",
+        "gitBlob": "fabc02e663b5d1874b7638783f07513baac4b489"
+      },
+      "module": {
+        "path": "pure-pack-trello/trello.cherri",
+        "bytes": 1510,
+        "sha256": "d0af85195f8f49cb661a9f35382e56ceeec8388f9f526b275d7227a00adb6267",
+        "gitBlob": "d5e96fa30450e43d65f15c5212a451f16c8bbf74"
+      },
+      "verifier": {
+        "path": "pure-pack-trello/verify_trello.py",
+        "bytes": 6175,
+        "sha256": "13bd646d7c300c81ad948754a76d8f30136116b6b4997e66e04f9c515635c347",
+        "gitBlob": "5b9f076dc3215a4dee691f8abe63799db92d037c"
+      },
+      "identifierSource": "PROFILES",
+      "verificationFunction": "verify_workflow"
+    },
+    {
+      "id": "evernote",
+      "kind": "workflow",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "1661ede5e49fb3d8206a7913f89eb582cd153582",
+      "manifest": {
+        "path": "pure-pack-evernote/native-contract.json",
+        "bytes": 10501,
+        "sha256": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+        "gitBlob": "fd54762bfb9f3f78f7e522771e6992e386c9b9e5"
+      },
+      "module": {
+        "path": "pure-pack-evernote/evernote.cherri",
+        "bytes": 1110,
+        "sha256": "32ec26cfe3eb5819fd795bc00c96974e913c45a98febbd59aa3eaff771287163",
+        "gitBlob": "ccee8a69d27c8f9489e825a5581aade31d97b7ef"
+      },
+      "verifier": {
+        "path": "pure-pack-evernote/verify_evernote.py",
+        "bytes": 6714,
+        "sha256": "bb6d97fcb830a077f63401ccd982045719cd368d99f3084ca41c54c29b22849c",
+        "gitBlob": "f2a96467c2473b2fad7ae8c8186c34cc63f02a4b"
+      },
+      "identifierSource": "PROFILES",
+      "verificationFunction": "verify_workflow"
+    },
+    {
+      "id": "wordpress",
+      "kind": "workflow",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "c59c86beb1aac133fc10f7cedfddad86a15a4837",
+      "manifest": {
+        "path": "pure-pack-wordpress/native-contract.json",
+        "bytes": 12694,
+        "sha256": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962",
+        "gitBlob": "1ea22a83ca732a608fadb90cdda6147e7cccd5c7"
+      },
+      "module": {
+        "path": "pure-pack-wordpress/wordpress.cherri",
+        "bytes": 1865,
+        "sha256": "db7e37e2b2c1dc9faf3d029cee57505bc0f72b3124f59d274975acbe19d8f9e1",
+        "gitBlob": "34d64b9e1be68d2e623704ab4e1186fec5849200"
+      },
+      "verifier": {
+        "path": "pure-pack-wordpress/verify_wordpress.py",
+        "bytes": 8181,
+        "sha256": "086f8d9f260c62e7510361aac51a9efada8ed6ed40229ddd8330ec2605013cd2",
+        "gitBlob": "fa2cb42f4bd1b88f58099fb45e5e93e5d155a4c7"
+      },
+      "identifierSource": "IDENTIFIER",
+      "verificationFunction": "verify_workflow"
+    },
+    {
+      "id": "reading-publishing",
+      "kind": "workflow",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "6a8fec4bd1c81328ad60d180dbd131491702ba2c",
+      "manifest": {
+        "path": "pure-pack-reading-publishing/native-contract.json",
+        "bytes": 21878,
+        "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129",
+        "gitBlob": "4ae926ff6731ee2339145b101e19aa0ce46d03da"
+      },
+      "module": {
+        "path": "pure-pack-reading-publishing/reading_publishing.cherri",
+        "bytes": 4434,
+        "sha256": "4ac268d7bff5d6ba9f7a826250b309214134b53450a959e2aee3750a838d24e8",
+        "gitBlob": "98bc37519910e175cb72d7db66e9bc0146389010"
+      },
+      "verifier": {
+        "path": "pure-pack-reading-publishing/verify_reading_publishing.py",
+        "bytes": 7370,
+        "sha256": "6c73feef7448a102534fcd992e6af45aca49386ce4ebd376c0c5443b9790a8ed",
+        "gitBlob": "98e4fb46a16ce6788d5dcc8c4bc1b798e7f9eec5"
+      },
+      "identifierSource": "PROFILES",
+      "verificationFunction": "verify_workflow"
+    },
+    {
+      "id": "apple-mail",
+      "kind": "workflow",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "22dd6456b6d2a1ea426b7aa8c33c840030b3403e",
+      "manifest": {
+        "path": "pure-pack-apple-mail/native-contract.json",
+        "bytes": 43529,
+        "sha256": "bf65a7d2a1137a24629673b703067133183cb70b26e4002e11bb1eae698d4dfa",
+        "gitBlob": "5bfe8da7239ee693d2f329b94e2c2b32ff34d103"
+      },
+      "module": {
+        "path": "pure-pack-apple-mail/Mail.cherri",
+        "bytes": 6484,
+        "sha256": "5572ba87a483db38bb066904fc3610e42ed30cf5c8b702f5155e504f19be532c",
+        "gitBlob": "fcadc1b3052795a6eb08f919ba04d5f3e40f973e"
+      },
+      "verifier": {
+        "path": "pure-pack-apple-mail/verify_mail.py",
+        "bytes": 9917,
+        "sha256": "7c7c5faccc2095cbc755739c9aff4f11dc36b028e8db430f197597ce79f1fc27",
+        "gitBlob": "df194cca96faf8ae6bd8d30b39c1139be1e847aa"
+      },
+      "identifierSource": "PROFILES",
+      "verificationFunction": "verify",
+      "allowParameterlessUnrelated": true,
+      "rejectUnknownNativeNamespace": true,
+      "compositionOptionDefault": false
+    },
+    {
+      "id": "apple-maps",
+      "kind": "workflow",
+      "sourceRepository": "davidpovarsky/cherri",
+      "sourceCommit": "22dd6456b6d2a1ea426b7aa8c33c840030b3403e",
+      "manifest": {
+        "path": "pure-pack-apple-maps/provenance.json",
+        "bytes": 3334,
+        "sha256": "130ba23cf21301f85b42729d0bd63a15b9876f28a005253edf04d9ead735c184",
+        "gitBlob": "612ba028e7d99cf408f0f6c6c135423378c3503f"
+      },
+      "module": {
+        "path": "pure-pack-apple-maps/Maps.cherri",
+        "bytes": 2714,
+        "sha256": "84392b94f93b30b331069a63898cbacd5288d618b0c9e23a1ba975caae3adafb",
+        "gitBlob": "3109fe9726f328416851c63f7e823777ec8f5345"
+      },
+      "verifier": {
+        "path": "pure-pack-apple-maps/verify_maps.py",
+        "bytes": 13340,
+        "sha256": "7855fd80b119e01fb65ab2a05d34b04461fd46c2ef505b0630a8c830339fa449",
+        "gitBlob": "f545b3b256b92af32bd38ee890fab6f695b9f719"
+      },
+      "identifierSource": "PROFILES",
+      "verificationFunction": "verify",
+      "allowParameterlessUnrelated": true,
+      "rejectUnknownNativeNamespace": true,
+      "compositionOptionDefault": false,
+      "supportingFiles": [
+        {
+          "path": "pure-pack-apple-maps/native-observations/metadata.original.json",
+          "bytes": 12526,
+          "sha256": "d10bea6b40ca797fe12bee8414b73c4ff0273bccdff06e4d054422d8130543bc",
+          "gitBlob": "447df8cff3bd99bd7f6313d13802f80b603598c4"
+        },
+        {
+          "path": "pure-pack-apple-maps/native-observations/carriers.original.json",
+          "bytes": 31751,
+          "sha256": "8519fda19c3f160811287886095d3a6250208ec0c72bd00ba9f11b14d00cf1cf",
+          "gitBlob": "f339d545097174984c8af075a3f76f54e5911eec"
+        },
+        {
+          "path": "pure-pack-apple-maps/native-observations/factory.original.go.txt",
+          "bytes": 8683,
+          "sha256": "b5c66af4fbed2ff5a0e1abb5609ed28b01fae39db661b5d8c52e703ea98415d6",
+          "gitBlob": "17ee39b5ae2ff88c0adf6984ad18d385e8d0cb52"
+        }
+      ]
     }
   ]
 }

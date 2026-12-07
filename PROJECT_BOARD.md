@@ -1,4 +1,51 @@
+## 2026-12-06 — Accepted Pure Maps and complete Pack source integration
+
+- Integrated all twelve original consumer, Images, Maps and composed-Pack commits into the current source. All 514 accepted scoped files match their closed delivery; twelve current-only Pure files and the original 112-file Pure engine remain unchanged.
+- One original assembler invocation recovered the exact 105-file package and archive b927b02ed13f6be515d0b8f1c2516f039aae8eaed4a972211da9cebba127c789. The original consumer bootstrap verified package, runtime, producer and build-receipt pins. Zero compiler calls and zero accepted component-suite replays.
+- Preserved later Priority qualification metadata while extracting its original locked assembly manifest from the recorded commit. Existing locks, guards, Go and Swift files are unchanged.
+- Source/origin mapping and qualification: docs/pure-pack/integration-20261206. Native provider/runtime, installation, signing and distribution remain separate gates.
+
+## 2026-12-04 — Pure Reminder Images attachment extension
+
+- Source acbd7c73aa11b37f47d6ed3331d086c7a51704bb adds the opt-in original-DSL `pureSetReminderImages(reminder, images)` module and a strict full-document attachment/reference gate. It emits the retained native Images/Set keys without ValueLabel.
+- Actual focused result: seven corrected compiler calls with exits 0/0/1/1/1/0/0 and eleven distinct methods PASS in a separate zero-compiler artifact continuation. The earlier parser failure makes eight actual compiler calls; both earlier failed qualifications remain retained. Full nine-action/four-setter/eight-UUID/eight-link graphs and original headers were checked.
+- See `tools/pure-pack-reminder-images` for include/validator usage and the authored result summary. Synthetic Reminder targets and compiled photo selectors carry no native content/runtime credit. The existing 30-module/16-profile package and checked consumer remain unchanged; additive release integration is separate.
+
+## 2026-12-04 — Checked consumer for the composed Pure Pack
+
+`tools/pure-pack-consumer` stages an authored project with the real index and
+modules, invokes the unchanged pinned Pure producer, validates the whole unsigned
+document, and atomically publishes the retained validated bytes. Existing output
+is preserved on precommit failure; committed/unknown postcommit outcomes are
+reported explicitly. The old installed wrapper remains a separate deployment path.
+
+An initial Python capability refusal made zero compiler calls. A new system-Python
+continuation made three original calls with exits 0/0/1, and the 24 focused methods
+passed once. One 6,018-byte file was published; expected guard/compiler refusals
+kept their previous outputs. Full source/package/producer and earlier evidence
+bindings stayed exact. See the result summary and implementation
+`374c24ddd9ee4960215777349449e52708b703f2`.
+
+Independent complete-output review passed, and the original evidence was preserved.
+Signing, installation, complex filters and native Apple/iPadOS acceptance remain
+outside this component's completed compile/wire/publication scope.
+
 # Project Board
+
+### 2026-12-06 — Versioned native language-service document context
+
+The additive `CherriEditorRequest` uses the actual registered URI, version,
+source digest and UTF-16 position for Completion, Hover, Definition,
+Signature Help and the three original Rename operations. Its source-bound
+capability identifies the valid rename operation; imported targets retain
+their own authenticated source snapshots. Proposals never mutate a document.
+The real fixture also corrected the service declaration span for legal
+contextual binding names such as `copy` and `let`, without changing grammar
+or the exact reference guard. Focused acceptance contains 66 distinct names
+in 11 parent methods: 39 final-source passes plus 27 retained unchanged-boundary
+controls. The first failed source-token observation is retained. See the
+[bridge contract and qualification](docs/language/mobile-editor-context-20261206/README.md).
+Original Apple linking and the real native consumer remain coordinated gates.
 
 ### 2026-11-23 — Pagination macro result and V2 main completion
 
@@ -731,3 +778,96 @@ original failed run is retained and corrected execution remains required. The
 shared registry, reference, and native Actions resource require actual generation
 from this selected source. No combined compiler, native, Pack installation, or
 final acceptance is claimed.
+
+### 2026-12-06 — Preserve the V3 compiler/native dependency
+
+Explicit V2 native source cards request mapV3 only when original PR50 is
+actually present in the compiler. A source pin or successful C build alone
+does not establish that opt-in feature. The original PR50 stack is now
+adopted byte-exact onto the final integration base; original137 identities
+are retained and17 bounded combined-source identities passed. See
+[function-map V3 integration](docs/language-v2/function-map-v3-integration-20261206/README.md).
+The original component archive cannot replace the combined References/634
+core; final product and consumer bindings remain separate.
+
+### 2026-12-06 — Preserve explicit native preview identity policy
+
+The existing Go derived-UUID option must cross the original document JSON
+bridge for both the first V2 mapped preview and its edited-source rebuild.
+The new optional boolean preserves omitted/false defaults; all 12 focused
+JSON identities passed, including complete unnormalized graph comparisons
+and random-default isolation. See
+[mobile derived identity](docs/language-v2/mobile-derived-identity-20261206/README.md).
+Original source-edit validation does not recompile or rewrite UUIDs.
+
+
+## 2026-12-06 — Native function source parameter continuation
+
+Recovered the original function-map consumer and its retained two-method failing baseline without replay. The isolated continuation preserves the accepted wrapping methods and routes captured native-card arguments through the original C validator even when owner or parameter metadata disappears. Added the exact Browser origin argument and four focused compatibility/refusal controls; the original 15 recovered methods remain byte-identical. The candidate's 19 new/recovered methods and four affected original methods await coordinated Apple execution using the accepted original C library. No Go compiler, Pure engine, References implementation or protected UI-test source changed.
+
+
+### 2026-12-06 — Measure compiler overhead before optimization
+
+- Owner: CHERRI-FINAL-COMPLETION-PRO Pure/Preview (actual delegated agent); Asana1221078859369825.
+- Recovered the original same-Go1.27 comparison, complete source maps and untouched historical binaries; the initial custody failure produced no compiler sample. Two finite cohorts now retain 192 actual calls each, with30 measured samples per compiler/scenario. Current S minimal Legacy median26.496ms versus upstream13.680ms, audit42.321ms versus28.715ms; startup11.123ms versus9.308ms. Historical K69af remains separately identified.
+- Every current and historical fork audit emitted the same96 actions and56,113bytes with equal typed canonical action graphs. This is structural evidence, not new Apple runtime acceptance.
+- Add opt-in benchmarks around the existing embedded and Legacy file entry points to locate CPU/allocation cost. Keep their real state-reset/locking behavior; keep private fixture material outside Git. No production optimization or performance acceptance is claimed before profiles and matching before/after measurements.
+
+
+### Compiler performance qualification — 2026-12-06
+
+Source 86516254 with test-only correction efbbca1c preserves all measured workflow graphs and 29 focused methods. Original paired same-Go measurements show audit CLI 42.182→36.395ms, embedded Legacy 28.202→16.178ms, and nested V2 22.850→17.045ms. Startup improvement is uncertain and audit peak RSS increased 192 KiB. See docs/compiler-performance.md and its sanitized sample/qualification artifacts. Full product/Apple integration remains separate.
+
+
+## Native source history toolbar anchoring — 2026-12-06
+
+Actual iOS 27 References acceptance03 reached exact source navigation, edit and Undo. Its enabled Redo row disappeared when UIKit moved Options from its overflow submenu into the navigation bar; stable ToolbarItem IDs alone did not prevent this. Preserve that failed receipt and its AX/video. The pinned CodeEditor updates selection only when needed, and the navigation reveal is once per navigation ID; no focus defect is established.
+
+The Options ToolbarItem now uses the system topBarPinnedTrailing placement on iOS 27, with the original topBarTrailing fallback for earlier versions. Apple documents this placement as retaining the item's trailing anchor while other items move into overflow. The existing native Menu, identifiers, labels, bindings, undo manager and all original test assertions stay intact. A new small UI test uses the original Clear Source/Undo/Redo path and requires the visible Redo row to persist for six seconds before activation. This targets the observed relocation without replaying symbol search. Source prepared for the root owner's combined native build and actual UI qualification; no new runtime acceptance is claimed here.
+
+References: https://developer.apple.com/documentation/updates/swiftui and the exact installed iPhoneSimulator27.0 SwiftUI interface.
+
+
+### Native history focused-test navigation correction
+
+The first real focused history case stopped before Undo/Redo: its Clear Source
+button was outside the horizontal completion-toolbar viewport. Retained AX and
+the screenshot agree on this geometry. Only the new focused test now scrolls the
+unique actual toolbar containing that exact control, within the same eight-second
+bound, then requires its original label, enabled state and hittability. Existing
+tests and every history assertion are unchanged. Native qualification is pending;
+the first setup failure remains retained.
+
+
+## Native language document consumer candidate — 2026-12-06
+
+The original SwiftUI editor now routes completion, hover, definition, signature help and explicit symbol rename through the versioned document lifecycle used by References. Imported definitions reuse the original read-only native CodeEditor. Proposed source edits require exact document identity, version, original digest, non-overlapping UTF-16 spans and the complete resulting source digest before the existing UndoManager publishes them. Diagnostics use the same actual owner.
+
+This candidate awaits the additive original Go bridge integration, native compilation, new document-context unit controls and focused original editor UI cases. No runtime acceptance is claimed by this source checkpoint. The original reference conflict message and accepted test bodies are preserved.
+
+
+## FINAL enum member rename — 2026-12-06
+
+Task1221203671396428: original service, shared mobile JSON and explicit LSP enum-member rename preserve native wire values and exact authorized source identity. Current capability RED retained. Source-bound union46 named passes/10 parents,9 complete NativeWorkflow pairs:29 retained service identities plus17 corrected/new protocol identities, no accepted case replay. The two initial invalid-language examples and their original bytes are retained. Native consumer/Apple acceptance remains root-owned and open. See docs/language/enum-member-rename-20261206/README.md.
+
+
+## Native selection acknowledgement — 2026-12-06
+
+The actual E03 definition reveal failure exposed a one-shot anchor that could consume navigation before original UIKit selection delivery. The current-document definition/reference path now joins the existing post-position native-view observer to its own immutable render and verifies original document/action ownership, exact source/caret, native view/window and unambiguous lookup before native scroll and banner publication. Imported read-only navigation is preserved. Twelve additive native controls are staged; build/runtime acceptance is pending with the coordinating root. See docs/ios/native-selection-delivery-20261206.md.
+
+
+## 2026-12-06 — Final original gates and CI publication recovery
+
+Source 4939 passed 53 original Linux release gates and six local language clauses through 1,936 exact inner Go identities. Fixture enrollment 9eef1299 preserves all 57 prior entries and adds all nine retained missing fixtures. Adapter 772bdafc preserves all 44 original controlled assertion methods and adds eight current document lifecycle controls; actual portable Swift 52/52 and original strict intake verified. No production Go/Swift changed and the original 1,113-input gate fingerprint is unchanged. Full 56/179, native UI and distribution acceptance remains separate. Public evidence: docs/language-v2/evidence/final-gate-recovery-20261206/README.md.
+
+
+## Native collection stale-draft recovery — 2026-12-06
+
+- Added exact UTF-8 snapshot admission to the original Collection helper and both existing Browser Add/Remove controls, from current native source9ae5578d.
+- Eight new focused Foundation XCTest controls and a narrow original-app acceptance overlay are authored; runtime NOT_RUN at source publication. All pre-existing tests remain unchanged.
+- The unpublished supplementary draft's seven controls remain unrecovered/NOT_RUN; its historical source hashes are preserved in the recovery note. No recovered-test or UIKit acceptance claim is made.
+
+
+## Native rename identity and definition observation — 2026-12-07
+
+The unchanged enum UI exposed a real system alert field with its expected placeholder and focus but no requested accessibility identifier. The isolated native presenter now sets that identifier on the actual UIKit field while retaining original service/action authorization. The separate E03 case selected the correct declaration but did not publish its banner; bounded source-free DEBUG delivery records preserve the original guards and will identify the causal event in the next original run. Native acceptance is pending. See docs/ios/native-editor-presentation-20261207.md.

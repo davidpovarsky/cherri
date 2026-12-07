@@ -1,0 +1,67 @@
+{
+  "appleAppIntents": {
+    "discoverableCovered": 82,
+    "discoverableMissing": 102,
+    "discoverableTotal": 184,
+    "totalCovered": 82,
+    "totalExtracted": 258,
+    "totalMissing": 176
+  },
+  "builtins": {
+    "coveragePercentage": 88.25,
+    "covered": 383,
+    "missing": 51,
+    "totalDefinitions": 434
+  },
+  "cherriActions": 667,
+  "cherriUniqueIdentifiers": 551,
+  "dyld": {
+    "covered": 349,
+    "missing": 62,
+    "totalIdentifiers": 411
+  },
+  "parameterSurface": {
+    "actionsWithRawUnmodeledKeys": 40,
+    "actionsWithUnmodeledKeys": 0,
+    "byDisposition": {
+      "EMITTED_IMPLICIT_CONSTANT": 155,
+      "EXPOSED_PARAMETER": 924,
+      "IMPLEMENTED_BY_SHARED_BUILDER": 26,
+      "INTENTIONALLY_UNREPRESENTABLE_UI_METADATA": 1,
+      "NEEDS_RUNTIME_EVIDENCE": 1,
+      "OPEN_USER_PARAMETER": 0,
+      "UNSUPPORTED_TARGET": 0
+    },
+    "totalEvaluatedParameters": 1107
+  },
+  "toolkit": {
+    "appleContainers": 115,
+    "appleLinkRunnable": {
+      "covered": 130,
+      "missing": 826,
+      "total": 956
+    },
+    "classifications": {
+      "apple_configuration_only": 29,
+      "apple_intent": 51,
+      "apple_link_hidden": 117,
+      "apple_link_runnable": 956,
+      "apple_synthesized": 473,
+      "builtin_hidden": 21,
+      "builtin_visible": 356,
+      "interchange_action": 56
+    },
+    "containers": 160,
+    "hidden": 198,
+    "providers": {
+      "WFBundledActionProvider": 377,
+      "WFIntentActionProvider": 51,
+      "WFInterchangeActionProvider": 56,
+      "WFLinkActionProvider": 1575
+    },
+    "thirdPartyContainers": 45,
+    "totalTools": 2059,
+    "uniqueIdentifiers": 2059,
+    "visible": 1861
+  }
+}

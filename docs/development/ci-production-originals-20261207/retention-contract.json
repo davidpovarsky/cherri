@@ -1,0 +1,186 @@
+{
+  "schema": "cherri-corpus-original-retention-repair/1",
+  "causeRun": "47833733854",
+  "actualSource": "470d7370c6eaef886552fcb6b89802cc4838443c",
+  "rootHead": "1ba92c1f5ef9ee264d0bcc669a23d531a8b773b5",
+  "sourceBase": "a0b307806912a49fba2e4f98efedd26015087886",
+  "parentReceiptCount": 23,
+  "recordCount": 63,
+  "requirementCount": 31,
+  "recordsWithMissingArtifacts": 36,
+  "uniqueMissingArtifactPaths": 57,
+  "originalInventorySHA256": "ab416144917924b96b4c7fca84c74675a89f50866c7f6e92786b7f36336f4fb0",
+  "existingHookConsumers": [
+    {
+      "path": "tools/language-acceptance/asset_authorization_execution_test.go",
+      "sha256": "12effe24634a9cbe7855a6e1109bc8b400fae5ea8527cc6e06b02a8c8c03b428",
+      "environment": "CHERRI_EDITOR_EVIDENCE_DIR"
+    },
+    {
+      "path": "tools/language-acceptance/editor_performance_execution_test.go",
+      "sha256": "04d4d20608310450f626c5614d4d98fb6d7949b20b80fd9f16ba97c21e9b6de5",
+      "environment": "CHERRI_EDITOR_EVIDENCE_DIR"
+    },
+    {
+      "path": "tools/language-acceptance/extracted_install_execution_test.go",
+      "sha256": "e6a87a522bebbdd92fe3c745a62da723da42e5e98ddb9e114f20d59c03cb8db3",
+      "environment": "CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/structural_migration_execution_test.go",
+      "sha256": "ac259b0527131e7c9a866f457d4e44170a9d7a24f329ff983e3aad1beeda8abb",
+      "environment": "CHERRI_RP33_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/upstream_boundary_execution_test.go",
+      "sha256": "5188b191491284774cd237f048f42d49514270585b6ca6c582f737413e3f1d5e",
+      "environment": "CHERRI_U01_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/output_signing_execution_test.go",
+      "sha256": "e3a8b4cab9d9a6a39bad45d809e4d40b40b72a279963d525a2d027470b23eb46",
+      "environment": "CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/safe_import_edit_execution_test.go",
+      "sha256": "29e42b849a5d4ec182ba72d325f0af659c1ab1244480451b20576645b6e6192f",
+      "environment": "CHERRI_BRG19_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/loop_execution_test.go",
+      "sha256": "443d55558b2906bee010831b168f56e2cebc9c653da9affa795b60c840113bec",
+      "environment": "CHERRI_LOOP_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/number_wire_execution_test.go",
+      "sha256": "cb92553c77a9344172cbf8517cd54df0380b2284b7f0dac468a1fffeda1b8def",
+      "environment": "CHERRI_RP11_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/packaged_skill_execution_test.go",
+      "sha256": "6a0d629ef302034316ff7a01fcce06a13eaff00f46521d0217fda9bbe6c6c686",
+      "environment": "CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/exhaustive_node_execution_test.go",
+      "sha256": "0348704c14d58e716ce7ac3e791abf6e48530e557a81ab8433caf249a299da45",
+      "environment": "CHERRI_RP16_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/native_paths_execution_test.go",
+      "sha256": "89766563d59873926663a2330cd25d497479574c95b95a292f3fdbec7c0a6f11",
+      "environment": "CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT"
+    },
+    {
+      "path": "tools/language-acceptance/pure_public_execution_test.go",
+      "sha256": "902661d32bf2b90a29b306c416062b6d34853a52d3a71a93562052bd969f95aa",
+      "environment": "CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT"
+    }
+  ],
+  "retentionHooks": [
+    {
+      "environment": "CHERRI_EDITOR_EVIDENCE_DIR",
+      "directory": "editor"
+    },
+    {
+      "environment": "CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT",
+      "directory": "extracted-install"
+    },
+    {
+      "environment": "CHERRI_RP33_EVIDENCE_OUTPUT",
+      "directory": "migration"
+    },
+    {
+      "environment": "CHERRI_U01_EVIDENCE_OUTPUT",
+      "directory": "upstream"
+    },
+    {
+      "environment": "CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT",
+      "directory": "output-signing"
+    },
+    {
+      "environment": "CHERRI_BRG19_EVIDENCE_OUTPUT",
+      "directory": "safe-import"
+    },
+    {
+      "environment": "CHERRI_LOOP_EVIDENCE_OUTPUT",
+      "directory": "loop"
+    },
+    {
+      "environment": "CHERRI_RP11_EVIDENCE_OUTPUT",
+      "directory": "number-wire"
+    },
+    {
+      "environment": "CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT",
+      "directory": "packaged-skill"
+    },
+    {
+      "environment": "CHERRI_RP16_EVIDENCE_OUTPUT",
+      "directory": "exhaustive-node"
+    },
+    {
+      "environment": "CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT",
+      "directory": "native-paths"
+    },
+    {
+      "environment": "CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT",
+      "directory": "pure-public"
+    }
+  ],
+  "missingBasenames": [
+    "brg18-go.jsonl",
+    "brg18-process.json",
+    "brg18-stderr.log",
+    "brg19-go.jsonl",
+    "brg19-process.json",
+    "brg19-stderr.log",
+    "brg21-go.jsonl",
+    "brg21-process.json",
+    "brg21-stderr.log",
+    "brg30-go.jsonl",
+    "brg30-process.json",
+    "brg30-stderr.log",
+    "editor-e08-benchmark.json",
+    "editor-e08-go.jsonl",
+    "editor-e08-process.json",
+    "editor-e08-stderr.log",
+    "editor-rp29-benchmark.json",
+    "editor-rp29-go.jsonl",
+    "editor-rp29-process.json",
+    "editor-rp29-stderr.log",
+    "editor-s03-benchmark.json",
+    "editor-s03-go.jsonl",
+    "editor-s03-process.json",
+    "editor-s03-stderr.log",
+    "loop-go.jsonl",
+    "loop-process.json",
+    "loop-stderr.log",
+    "rp11-go.jsonl",
+    "rp11-process.json",
+    "rp11-stderr.log",
+    "rp16-go.jsonl",
+    "rp16-process.json",
+    "rp16-stderr.log",
+    "rp33-go.jsonl",
+    "rp33-process.json",
+    "rp33-stderr.log",
+    "rp42-go.jsonl",
+    "rp42-process.json",
+    "rp42-stderr.log",
+    "rp43-go.jsonl",
+    "rp43-process.json",
+    "rp43-stderr.log",
+    "rp44-go.jsonl",
+    "rp44-process.json",
+    "rp44-stderr.log",
+    "rp45-go.jsonl",
+    "rp45-process.json",
+    "rp45-stderr.log",
+    "u01-go.jsonl",
+    "u01-process.json",
+    "u01-stderr.log"
+  ],
+  "productionAssertionsChanged": false,
+  "producerRerun": false,
+  "hostedCustodyAfterFix": "PENDING_ROOT_REVIEW_AND_BATCHED_CI"
+}

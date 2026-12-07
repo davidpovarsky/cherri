@@ -1,0 +1,1931 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "actions" : [
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameIOS" : {
+          "introducedVersion" : "18"
+        },
+        "LNPlatformNameMACOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameTVOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameVISIONOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWATCHOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "AddShortcutToHomeScreenAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.AddShortcutToHomeScreenAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "shortcut",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "title",
+          "optional" : false,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "ShortcutsFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "ShortcutsFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "ShortcutsFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "ShortcutsFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "ShortcutsFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "ShortcutsFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionFileParameterDefinition",
+          "key" : "image",
+          "optional" : true,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "file",
+          "stateClass" : "WFFileParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFFileParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFFileParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFFileParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "ChangeShortcutIconAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.ChangeShortcutIconAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "shortcut",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "GetShortcutAttributesAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.GetShortcutAttributesAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "attribute",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "receivesInputFromSearch",
+              "input" : "receivesInputFromSearch",
+              "name" : "original-enum-receivesInputFromSearch",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "receivesInputFromSearch"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "showInShareSheet",
+              "input" : "showInShareSheet",
+              "name" : "original-enum-showInShareSheet",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "showInShareSheet"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "showOnWatch",
+              "input" : "showOnWatch",
+              "name" : "original-enum-showOnWatch",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "showOnWatch"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "pinInMenuBar",
+              "input" : "pinInMenuBar",
+              "name" : "original-enum-pinInMenuBar",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "pinInMenuBar"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "onScreenContent",
+              "input" : "onScreenContent",
+              "name" : "original-enum-onScreenContent",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "onScreenContent"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "quickActions",
+              "input" : "quickActions",
+              "name" : "original-enum-quickActions",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "quickActions"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "allowWhenLocked",
+              "input" : "allowWhenLocked",
+              "name" : "original-enum-allowWhenLocked",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "allowWhenLocked"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "shortcut",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "MoveShortcutToFolderAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.MoveShortcutToFolderAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "shortcuts",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "folder",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "OpenNavigationDestinationAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.OpenNavigationDestinationAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "RenameShortcutAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.RenameShortcutAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "shortcut",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "name",
+          "optional" : false,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "ShortcutsFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "ShortcutsFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "ShortcutsFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "ShortcutsFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "ShortcutsFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "ShortcutsFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "SetShortcutAttributesAction",
+        "BundleIdentifier" : "com.apple.shortcuts",
+        "Name" : "Shortcuts",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.shortcuts.SetShortcutAttributesAction",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "operation",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "turn",
+              "input" : "turn",
+              "name" : "original-enum-turn",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "turn"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "toggle",
+              "input" : "toggle",
+              "name" : "original-enum-toggle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "toggle"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "attribute",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "receivesInputFromSearch",
+              "input" : "receivesInputFromSearch",
+              "name" : "original-enum-receivesInputFromSearch",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "receivesInputFromSearch"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "showInShareSheet",
+              "input" : "showInShareSheet",
+              "name" : "original-enum-showInShareSheet",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "showInShareSheet"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "showOnWatch",
+              "input" : "showOnWatch",
+              "name" : "original-enum-showOnWatch",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "showOnWatch"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "pinInMenuBar",
+              "input" : "pinInMenuBar",
+              "name" : "original-enum-pinInMenuBar",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "pinInMenuBar"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "onScreenContent",
+              "input" : "onScreenContent",
+              "name" : "original-enum-onScreenContent",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "onScreenContent"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "quickActions",
+              "input" : "quickActions",
+              "name" : "original-enum-quickActions",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "quickActions"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "allowWhenLocked",
+              "input" : "allowWhenLocked",
+              "name" : "original-enum-allowWhenLocked",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "allowWhenLocked"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "shortcut",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "state",
+          "optional" : false,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "ShortcutsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "ShortcutsFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    }
+  ],
+  "descriptorRequests" : 7,
+  "entityOptionsQuery" : "NOT_RUN",
+  "helperRequests" : 15,
+  "plannedActions" : 7,
+  "plannedParameters" : 15,
+  "plannedStates" : 68,
+  "providerExecution" : "NOT_RUN",
+  "schemaVersion" : 1,
+  "scope" : "Original installed Shortcuts descriptors and finite synthetic parameter states only. No shortcut enumeration, folder\/options query, app launch, user-data modification, provider\/action execution or simulator. Original Generate\/Stop\/Delete intents are excluded and unchanged.",
+  "shortcutRead" : "NOT_RUN",
+  "ShortcutsLaunch" : "NOT_REQUESTED",
+  "stateAttempts" : 68,
+  "status" : "OBSERVED"
+}

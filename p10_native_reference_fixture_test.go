@@ -12,6 +12,32 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 		return "", false
 	}
 	identifier := action.AppleIdentifier
+	// Preview's original native helpers accept supplied document/page/file
+	// references. Use the retained ExtensionInput specimen for these19 fields.
+	switch applePreviewWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "file", "arrayEntity", "arrayFile":
+		return "ShortcutInput", true
+	}
+	// Freeform native board/file helpers accept the retained ShortcutInput carrier.
+	switch appleFreeformWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "arrayEntity", "arrayFile":
+		return "ShortcutInput", true
+	}
+	// Shortcuts original shortcut/folder/file helpers accept the retained input carrier.
+	switch appleShortcutsWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "file", "arrayEntity":
+		return "ShortcutInput", true
+	}
+	// Notes native entity/file/Mention helpers accept supplied input references.
+	switch appleNotesWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "file", "arrayEntity", "arrayFile", "dynamicOption":
+		return "ShortcutInput", true
+	}
+	// Four Voice Memos fields use the original observed ExtensionInput carrier.
+	switch appleVoiceMemosWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "arrayEntity":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),

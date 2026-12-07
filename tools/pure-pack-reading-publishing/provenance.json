@@ -1,0 +1,99 @@
+{
+  "schema": "pure-reading-publishing-provenance/1",
+  "repository": "davidpovarsky/cherri",
+  "branch": "next/pure-reading-publishing-4343abda",
+  "packBase": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+  "asanaTask": "1221197135855735",
+  "conversationId": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "agentId": "agent-b677d952fe974b5cb14c8fc5bee2dfc7",
+  "originalPure": {
+    "source": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+    "trackedFiles": 112,
+    "binarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "buildReceiptSHA256": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0",
+    "mutated": false
+  },
+  "nativeContract": {
+    "sourceCommit": "a466b1cdfce679a9e87d050623ea0a05dd0b293f",
+    "pullRequest": "https://github.com/davidpovarsky/cherri/pull/48",
+    "file": "tests/apple-builtin-reading-publishing-native-contract-20261206.json",
+    "sha256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129",
+    "independentPeerSHA256": "a8e09edd69ed6525c7b983b9865d8c2d47d09d1747708d45a95b27cb1dfd0afa",
+    "nativeActionCount": 3,
+    "parameterOccurrences": 14,
+    "reusedPriorConstructorReceiptSHA256": "5102299f1800f6466fcd86da09c13ff894e3f7e74d8b7450c28fdf32b3335e30",
+    "priorConstructorCases": 9,
+    "priorConstructorParameterStates": 37,
+    "newPureNativeExecution": false
+  },
+  "authoringProfiles": [
+    {
+      "name": "pureGetInstapaperBookmarks",
+      "selectorProfile": "optional text folder, optional number count"
+    },
+    {
+      "name": "pureGetInstapaperBookmarksReference",
+      "selectorProfile": "optional folder attachment, optional number count"
+    },
+    {
+      "name": "pureAddToInstapaper",
+      "selectorProfile": "required URL text/token string, optional text folder"
+    },
+    {
+      "name": "pureAddToInstapaperReference",
+      "selectorProfile": "required URL text/token string, optional folder attachment"
+    },
+    {
+      "name": "purePostToTumblr",
+      "selectorProfile": "literal blog, literal type, literal state"
+    },
+    {
+      "name": "purePostToTumblrBlogReference",
+      "selectorProfile": "blog attachment, literal type, literal state"
+    },
+    {
+      "name": "purePostToTumblrTypeReference",
+      "selectorProfile": "literal blog, type attachment, literal state"
+    },
+    {
+      "name": "purePostToTumblrBlogTypeReference",
+      "selectorProfile": "blog attachment, type attachment, literal state"
+    },
+    {
+      "name": "purePostToTumblrStateReference",
+      "selectorProfile": "literal blog, literal type, state attachment"
+    },
+    {
+      "name": "purePostToTumblrBlogStateReference",
+      "selectorProfile": "blog attachment, literal type, state attachment"
+    },
+    {
+      "name": "purePostToTumblrTypeStateReference",
+      "selectorProfile": "literal blog, type attachment, state attachment"
+    },
+    {
+      "name": "purePostToTumblrReferences",
+      "selectorProfile": "blog attachment, type attachment, state attachment"
+    }
+  ],
+  "unchanged": [
+    "original Pure112",
+    "qualified original binary",
+    "shared reference validator",
+    "shared capture primitives",
+    "assembled Pack",
+    "consumer",
+    "component locks",
+    "installed services",
+    "reserved predicates",
+    "reserved Images consumer",
+    "reserved Reminder relations"
+  ],
+  "limits": [
+    "No provider operations, account lookup, signing or native execution",
+    "Native contract reused, not observation of these Pure outputs",
+    "Named earlier ActionOutput references only; no runtime content subtype proof",
+    "Literal composeInApp=true rejected within observed macOS lossless profile",
+    "Standalone component; assembly integration and product acceptance remain separate"
+  ]
+}

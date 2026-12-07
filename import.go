@@ -167,7 +167,7 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	}
 
 	args.Args["fidelity"] = "semantic"
-	if err := runSemanticDecompileSafely(shortcutBytes); err != nil {
+	if err := runSemanticDecompileSafely(shortcutBytes, mode == "v2"); err != nil {
 		return nil, err
 	}
 
@@ -222,10 +222,13 @@ func MigrateSemanticLegacySourceToV2Strict(legacySrc string) (string, error) {
 	return migrated, nil
 }
 
-func runSemanticDecompileSafely(shortcutBytes []byte) (err error) {
+func runSemanticDecompileSafely(shortcutBytes []byte, v2OutputIdentifiers bool) (err error) {
+	prevIdentifiers := semanticDecompileV2OutputIdentifiers
+	semanticDecompileV2OutputIdentifiers = v2OutputIdentifiers
 	prevEmbedded := embeddedCompilerMode
 	embeddedCompilerMode = true
 	defer func() {
+		semanticDecompileV2OutputIdentifiers = prevIdentifiers
 		embeddedCompilerMode = prevEmbedded
 		if recovered := recover(); recovered != nil {
 			err = fmt.Errorf("semantic decompile error: %s", embeddedErrorMessage(recovered))

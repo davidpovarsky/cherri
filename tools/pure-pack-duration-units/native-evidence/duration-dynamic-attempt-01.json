@@ -1,0 +1,15 @@
+{
+  "schema": "cherri-native-parameter-probe-attempt/1",
+  "status": "TIMEOUT",
+  "timeoutSeconds": 30,
+  "resultObserved": false,
+  "outputExistsAfterFailure": false,
+  "subprocessTerminatedByTimeout": true,
+  "inputSHA256": "323c73868d8f6b8cfd0d7d0825cdc96de031c444c66d70a8a1b2a74a173cec3d",
+  "probeSHA256": "9958204787d66c0f7b786931f0dcf703109d9221c54ff31cb0801acc5fec8c69",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "hubRequestID": "hreq_386340c435d04d92",
+  "runtimeExecuted": false,
+  "nativeParameterValidationPassed": false,
+  "detail": "Retained full parameter probe timed out; no serialization or validity result received. This is not a completed four-case native validation."
+}

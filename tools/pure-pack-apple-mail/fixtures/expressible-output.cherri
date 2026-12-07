@@ -1,0 +1,2 @@
+#include '../Mail.cherri'
+const draft = pureComposeMailDraft(pureMailDescriptorComposeMessageIntent, nil, nil, nil, "שלום 🧪", "")

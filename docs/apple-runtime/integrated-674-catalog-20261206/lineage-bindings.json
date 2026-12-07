@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1",
+  "kind": "source-integration-lineage",
+  "preIntegrationSource": "7d44d0033b7dc5d721279536ad46cb3643604131",
+  "additiveSource": "46ce492ae5a218a086b05426a67067010c4a9bd7",
+  "exactIndependentMergedTree": "8dedf395a49d5a3068e2ed7faca3f913264e8999",
+  "originalCandidateHead": "5a62f8d61af99b4b2e5118191773faa31b680a01",
+  "commits": [
+    {
+      "original": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integrated": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "original": "2b77eb8e6720179fbd72774db9b3f383ec564b64",
+      "integrated": "a75968c9664d66431a694ebb37ab1e05e4c50e6d"
+    },
+    {
+      "original": "aba56c558b2f3287073383775c999a5f9cc95302",
+      "integrated": "66734b390fbf318b23e2652c4a4876aa05e724a6"
+    },
+    {
+      "original": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integrated": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "original": "52e2a67a46a1bf4477c37fd1b344b3493cdadcb8",
+      "integrated": "c74275cb7a407a648e86a4da9f0472b580fe4a2a"
+    },
+    {
+      "original": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integrated": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "original": "5a62f8d61af99b4b2e5118191773faa31b680a01",
+      "integrated": "46ce492ae5a218a086b05426a67067010c4a9bd7"
+    }
+  ],
+  "actionBindings": [
+    {
+      "name": "autoEnhancePreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "bookmarkPreviewPages",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "closePreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "deletePreviewPages",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "exportPreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "flipPreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "getPreviewPages",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "insertPreviewPages",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "openPreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "removePreviewBackground",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "resizePreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "revealPreviewDocument",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "revealPreviewPage",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "rotatePreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "rotatePreviewPages",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "savePreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "searchPreviewDocuments",
+      "acceptedFirstForkCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+      "integratedFirstForkCommit": "49fd89a617ba671466061f40944d4b9a809f5493"
+    },
+    {
+      "name": "addFreeformFiles",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addFreeformItem",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addFreeformPhotos",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addFreeformShape",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addFreeformStickyNote",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addFreeformText",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addFreeformURL",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "deleteFreeformBoards",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "makeFreeformBoard",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "makeFreeformBoardIOS",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "openFreeformBoard",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "openFreeformBoardIOS",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "setFreeformDotGrid",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "setFreeformFavorite",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "setFreeformObjectConnectors",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "updateFreeformBoard",
+      "acceptedFirstForkCommit": "90e73ad642cfa55e60538b9f5891f12bd23bccc3",
+      "integratedFirstForkCommit": "badd0a19e1d6f005bea43edcfdb39df3b39698c4"
+    },
+    {
+      "name": "addShortcutToHomeScreen",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "name": "changeShortcutIcon",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "name": "getShortcutAttribute",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "name": "moveShortcutsToFolder",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "name": "openShortcutsFolder",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "name": "renameShortcut",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    },
+    {
+      "name": "setShortcutAttribute",
+      "acceptedFirstForkCommit": "34bb470ff0a34155cfe40e51f879d7914252d71e",
+      "integratedFirstForkCommit": "dc8c8a63720379f85d322c40568cd2d1008bffb1"
+    }
+  ],
+  "original150RowsPreserved": true,
+  "prior26FirstForkCorrectionsPreserved": true,
+  "rootOnlyFilesPreserved": 494,
+  "additiveFiles": 95,
+  "catalogAccounting": {
+    "accepted634Source": "a3b2e5a63a688ad7792deab59c32795f87f25dab",
+    "PreviewAdds": 17,
+    "FreeformAdds": 16,
+    "ShortcutsAdds": 7,
+    "combinedCandidate": 674
+  },
+  "nativeEnumOpen": {
+    "Preview": 12,
+    "Freeform": 19,
+    "Shortcuts": 16,
+    "distinctFamilyStates": 47
+  },
+  "acceptance": {
+    "sourceIntegrationVerified": true,
+    "originalFamilyReceiptsReused": true,
+    "compilerInvocations": 0,
+    "testInvocations": 0,
+    "nativeInvocations": 0,
+    "newLinked674ConsumerAccepted": false,
+    "full56GatesAccepted": false,
+    "full179RequirementsAccepted": false
+  }
+}

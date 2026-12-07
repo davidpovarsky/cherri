@@ -1,0 +1,31 @@
+# Additive collection-draft controls using the original application.
+include:
+  - project-native-editor-context-acceptance.yml
+
+targets:
+  CherriCollectionDraftTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriTests/NativeSourceCollectionDraftAdmissionTests.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriCollectionDraftTests
+        SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriCollectionDraftAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriCollectionDraftTests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: CherriCollectionDraftTests
+          parallelizable: false
+    run:
+      config: Debug

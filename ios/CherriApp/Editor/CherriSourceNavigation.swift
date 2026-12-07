@@ -28,6 +28,39 @@ struct CherriSourceNavigation {
     let line: Int
     let column: Int
 
+    let messageOverride: String?
+    let owner: Owner?
+    private(set) var authorizesReveal: (@MainActor () -> Bool)?
+
+    struct Owner: Equatable {
+        let documentID: UUID
+        let languageOwnerID: UUID
+    }
+
+    init(source: String, selection: NSRange, line: Int, column: Int,
+         messageOverride: String? = nil, owner: Owner? = nil,
+         authorizesReveal: (@MainActor () -> Bool)? = nil) {
+        self.source = source
+        self.selection = selection
+        self.line = line
+        self.column = column
+        self.messageOverride = messageOverride
+        self.owner = owner
+        self.authorizesReveal = authorizesReveal
+    }
+
+    func owned(by owner: Owner, authorizesReveal: @escaping @MainActor () -> Bool) -> Self {
+        Self(source: source, selection: selection, line: line, column: column,
+             messageOverride: messageOverride, owner: owner, authorizesReveal: authorizesReveal)
+    }
+
+    /// Rebind the render-local validator without replacing this navigation's identity.
+    func authorizing(_ check: @escaping @MainActor () -> Bool) -> Self {
+        var copy = self
+        copy.authorizesReveal = check
+        return copy
+    }
+
     enum Failure: Error, Equatable {
         case stale, invalidSelection, notFound, unsupportedTarget, invalidRange
 
@@ -42,7 +75,7 @@ struct CherriSourceNavigation {
         }
     }
 
-    var message: String { CherriEditorNavigationText.location(line: line, column: column) }
+    var message: String { messageOverride ?? CherriEditorNavigationText.location(line: line, column: column) }
 
     func matches(_ current: CherriCompletionRequest) -> Bool {
         current.selection == selection && source.utf16.elementsEqual(current.source.utf16)
@@ -61,6 +94,17 @@ struct CherriSourceNavigation {
         // a file, include, URL or missing-origin range to the current document.
         guard response.uri == "file:///mobile.cherri" else { return .failure(.unsupportedTarget) }
         guard let range = response.range else { return .failure(.invalidRange) }
+        guard let selection = selection(for: range, in: requested.source) else {
+            return .failure(.invalidRange)
+        }
+        return .success(Self(source: requested.source, selection: selection,
+                             line: range.start.line, column: range.start.character))
+    }
+
+    /// Translate a range only within its authenticated source snapshot.
+    /// Both definition and reference navigation use these original UTF-16 rules.
+    static func selection(for range: CherriWireRange, in source: String, allowEmpty: Bool = false) -> NSRange? {
+        let units = Array(source.utf16)
         let starts = [0] + units.indices.filter { units[$0] == 10 }.map { $0 + 1 }
 
         func offset(_ position: CherriWirePosition) -> Int? {
@@ -73,11 +117,9 @@ struct CherriSourceNavigation {
             return boundary(result, in: units) ? result : nil
         }
 
-        guard let start = offset(range.start), let end = offset(range.end), start < end else {
-            return .failure(.invalidRange)
-        }
-        return .success(Self(source: requested.source, selection: NSRange(location: start, length: end - start),
-                             line: range.start.line, column: range.start.character))
+        guard let start = offset(range.start), let end = offset(range.end),
+              start <= end, allowEmpty || start < end else { return nil }
+        return NSRange(location: start, length: end - start)
     }
 
     private static func valid(_ range: NSRange, in units: [UInt16]) -> Bool {
@@ -107,6 +149,8 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
     let source: String
     var nativeEditorDocumentID: UUID? = nil
     var onNativeEditorResolved: ((UITextView) -> Void)? = nil
+    var selectionDelivery: CherriSourceSelectionDelivery? = nil
+    var nativeEditorOwner: CherriSourceNavigation.Owner? = nil
     let completed: (UUID, Bool) -> Void
 
     func makeUIView(context: Context) -> Anchor {
@@ -122,6 +166,8 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
         view.documentID = nativeEditorDocumentID
         view.resolved = onNativeEditorResolved
         view.completed = completed
+        view.nativeEditorOwner = nativeEditorOwner
+        view.selectionDelivery = selectionDelivery
         if onNativeEditorResolved == nil { view.resetResolution() }
         view.scheduleResolution()
         view.scheduleReveal()
@@ -133,6 +179,26 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
         var documentID: UUID?
         var resolved: ((UITextView) -> Void)?
         var completed: ((UUID, Bool) -> Void)?
+        var nativeEditorOwner: CherriSourceNavigation.Owner?
+        var selectionDelivery: CherriSourceSelectionDelivery? {
+            didSet {
+                if oldValue !== selectionDelivery {
+#if DEBUG
+                    if navigation != nil || oldValue?.traceNavigationID != nil {
+                        CherriSourceSelectionTrace.record(.anchorDeliveryChanged,
+                            navigationID: navigation?.id ?? oldValue?.traceNavigationID,
+                            deliveryID: selectionDelivery?.traceID, previousDeliveryID: oldValue?.traceID,
+                            anchor: self, owner: nativeEditorOwner, target: navigation?.selection,
+                            flags: ["hasPendingPublication": scheduledDelivery != nil,
+                                    "alreadyCompleted": navigation?.id == completedID])
+                    }
+#endif
+                    oldValue?.detach(from: self)
+                    scheduledDelivery = nil
+                }
+            }
+        }
+        private var scheduledDelivery: CherriSourceSelectionDelivery.Ticket?
         private var scheduledID: UUID?
         private var completedID: UUID?
         private var resolutionScheduled = false
@@ -143,7 +209,18 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            if window == nil { resetResolution() }
+#if DEBUG
+            if navigation != nil {
+                CherriSourceSelectionTrace.record(.anchorWindowChanged,
+                    navigationID: navigation?.id, deliveryID: selectionDelivery?.traceID,
+                    anchor: self, owner: nativeEditorOwner, target: navigation?.selection,
+                    flags: ["hasWindow": window != nil])
+            }
+#endif
+            if window == nil {
+                resetResolution()
+                selectionDelivery?.detach(from: self)
+            }
             scheduleResolution()
             scheduleReveal()
         }
@@ -162,7 +239,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                 guard let self else { return }
                 self.resolutionScheduled = false
                 guard self.window != nil, let resolved = self.resolved,
-                      let editor = CherriNativeEditorLocator.enclosing(self),
+                      let editor = CherriNativeEditorLocator.enclosing(self, source: self.source),
                       (editor.text ?? "").utf16.elementsEqual(self.source.utf16) else { return }
                 let manager = editor.undoManager
                 let sameSource = self.lastResolvedSource?.utf16.elementsEqual(self.source.utf16) == true
@@ -176,7 +253,103 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
             }
         }
 
+        func selectionWasDelivered(_ delivery: CherriSourceSelectionDelivery) {
+            guard selectionDelivery === delivery, let navigation,
+                  navigation.id != completedID, let ticket = delivery.ticket,
+                  scheduledDelivery != ticket,
+                  documentID == nativeEditorOwner?.documentID,
+                  let editor = delivery.nativeEditor(for: ticket, navigation: navigation,
+                      source: source, owner: nativeEditorOwner, anchor: self),
+                  CherriNativeEditorLocator.enclosing(self, source: self.source) === editor else {
+#if DEBUG
+                if navigation != nil {
+                    CherriSourceSelectionTrace.record(.deliveryAdmissionRejected,
+                        navigationID: navigation?.id, deliveryID: delivery.traceID,
+                        anchor: self, owner: nativeEditorOwner, target: navigation?.selection,
+                        flags: ["sameDelivery": selectionDelivery === delivery,
+                                "alreadyCompleted": navigation?.id == completedID,
+                                "hasTicket": delivery.ticket != nil,
+                                "ticketAlreadyScheduled": scheduledDelivery == delivery.ticket,
+                                "documentMatches": documentID == nativeEditorOwner?.documentID,
+                                "hasWindow": window != nil])
+                    delivery.traceLocatorHierarchy(at: self)
+                }
+#endif
+                return
+            }
+            scheduledDelivery = ticket
+#if DEBUG
+            CherriSourceSelectionTrace.record(.publicationQueued, navigationID: navigation.id,
+                deliveryID: delivery.traceID, revision: ticket.revision, view: editor,
+                anchor: self, owner: nativeEditorOwner, selection: editor.selectedRange,
+                target: navigation.selection)
+#endif
+            // Defer SwiftUI publication, not selection delivery. Revalidate the
+            // same receipt and current native editor when this block executes.
+            DispatchQueue.main.async { [weak self, weak delivery, weak editor] in
+                guard let self, let delivery, let editor,
+                      self.selectionDelivery === delivery, self.scheduledDelivery == ticket else {
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.queueSuperseded, navigationID: navigation.id,
+                        deliveryID: ticket.deliveryID, revision: ticket.revision,
+                        view: editor, anchor: self, target: navigation.selection,
+                        flags: ["anchorAlive": self != nil, "deliveryAlive": delivery != nil,
+                                "editorAlive": editor != nil,
+                                "sameDelivery": self?.selectionDelivery === delivery,
+                                "sameScheduledTicket": self?.scheduledDelivery == ticket])
+#endif
+                    return
+                }
+                self.scheduledDelivery = nil
+                guard self.navigation?.id == navigation.id,
+                      navigation.id != self.completedID,
+                      self.documentID == self.nativeEditorOwner?.documentID,
+                      delivery.nativeEditor(for: ticket, navigation: navigation,
+                          source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
+                      CherriNativeEditorLocator.enclosing(self, source: self.source) === editor else {
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.queueAdmissionRejected,
+                        navigationID: navigation.id, deliveryID: delivery.traceID,
+                        revision: ticket.revision, view: editor, anchor: self,
+                        owner: self.nativeEditorOwner, selection: editor.selectedRange,
+                        target: navigation.selection,
+                        flags: ["navigationMatches": self.navigation?.id == navigation.id,
+                                "alreadyCompleted": navigation.id == self.completedID,
+                                "documentMatches": self.documentID == self.nativeEditorOwner?.documentID])
+#endif
+                    return
+                }
+                editor.layoutIfNeeded()
+                guard delivery.nativeEditor(for: ticket, navigation: navigation,
+                          source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
+                      CherriNativeEditorLocator.enclosing(self, source: self.source) === editor else {
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.layoutAdmissionRejected,
+                        navigationID: navigation.id, deliveryID: delivery.traceID,
+                        revision: ticket.revision, view: editor, anchor: self,
+                        owner: self.nativeEditorOwner, selection: editor.selectedRange,
+                        target: navigation.selection)
+#endif
+                    return
+                }
+                editor.scrollRangeToVisible(navigation.selection)
+#if DEBUG
+                CherriSourceSelectionTrace.record(.nativeRevealed, navigationID: navigation.id,
+                    deliveryID: delivery.traceID, revision: ticket.revision, view: editor,
+                    anchor: self, owner: self.nativeEditorOwner, selection: editor.selectedRange,
+                    target: navigation.selection)
+#endif
+                self.completedID = navigation.id
+                self.completed?(navigation.id, true)
+            }
+        }
+
         func scheduleReveal() {
+            if let selectionDelivery {
+                guard window != nil, navigation != nil else { return }
+                selectionDelivery.attach(to: self)
+                return
+            }
             guard window != nil, let navigation, navigation.id != scheduledID,
                   navigation.id != completedID else { return }
             scheduledID = navigation.id
@@ -184,7 +357,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                 guard let self, self.window != nil, self.navigation?.id == navigation.id else { return }
                 self.scheduledID = nil
                 self.completedID = navigation.id
-                guard let editor = CherriNativeEditorLocator.enclosing(self),
+                guard let editor = CherriNativeEditorLocator.enclosing(self, source: navigation.source),
                       (editor.text ?? "").utf16.elementsEqual(navigation.source.utf16),
                       editor.selectedRange == navigation.selection else {
                     self.completed?(navigation.id, false)
@@ -201,11 +374,13 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
     }
 }
 
-/// Resolve only the nearest unambiguous native editor. Callers must additionally
-/// verify their own exact source and selection before using the returned view.
+/// Resolve the nearest unambiguous native editor in the requested source snapshot.
+/// Other SwiftUI text inputs can share the hosting root. Filter by the existing
+/// exact UTF-16 source contract before testing uniqueness; identity, owner, window
+/// and selection still require the caller\'s independent validation.
 @MainActor
 enum CherriNativeEditorLocator {
-    static func enclosing(_ anchor: UIView) -> UITextView? {
+    static func enclosing(_ anchor: UIView, source: String? = nil) -> UITextView? {
         guard anchor.window != nil else { return nil }
         var ancestor = anchor.superview
         for _ in 0..<12 {
@@ -219,7 +394,10 @@ enum CherriNativeEditorLocator {
                 // SwiftUI's accessibilityIdentifier is exposed through AX but
                 // is not necessarily assigned to the underlying UIView.
                 if let editor = view as? UITextView {
-                    if editor.isSelectable, editor.window === anchor.window { matches.append(editor) }
+                    if editor.isSelectable, editor.window === anchor.window,
+                       source.map({ (editor.text ?? "").utf16.elementsEqual($0.utf16) }) ?? true {
+                        matches.append(editor)
+                    }
                     // The original CodeView contains its own non-selectable
                     // UITextView minimap, even when the minimap is hidden.
                     // It is an implementation detail of this editor, not a
@@ -233,4 +411,65 @@ enum CherriNativeEditorLocator {
         }
         return nil
     }
+#if DEBUG
+    /// Observe the unchanged locator after a rejected admission. This never
+    /// supplies an editor, authorization, retries or completion to the product.
+    static func traceHierarchy(_ anchor: UIView, observedEditor: UITextView?, source: String?,
+                               navigationID: UUID?, deliveryID: UUID,
+                               owner: CherriSourceNavigation.Owner?) {
+        guard CherriSourceSelectionTrace.canRecord else { return }
+        var levels: [[String: Any]] = []
+        var reason = "ancestorLimit"
+        var ancestor = anchor.superview
+        if anchor.window == nil { reason = "anchorWithoutWindow" }
+        else {
+            for depth in 1...12 {
+                guard let root = ancestor else { reason = "ancestorExhausted"; break }
+                var pending = [root]
+                var matches: [UITextView] = []
+                var visited = 0
+                while let view = pending.popLast() {
+                    visited += 1
+                    if visited > 512 { reason = "viewLimit"; break }
+                    if let editor = view as? UITextView {
+                        if editor.isSelectable, editor.window === anchor.window,
+                       source.map({ (editor.text ?? "").utf16.elementsEqual($0.utf16) }) ?? true {
+                        matches.append(editor)
+                    }
+                        continue
+                    }
+                    pending.append(contentsOf: view.subviews)
+                }
+                let candidates: [[String: Any]] = matches.prefix(4).map { editor in
+                    ["viewID": String(describing: ObjectIdentifier(editor)),
+                     "class": String(describing: type(of: editor)),
+                     "isObservedEditor": editor === observedEditor,
+                     "hidden": editor.isHidden, "alpha": Double(editor.alpha),
+                     "editable": editor.isEditable, "selectable": editor.isSelectable,
+                     "emptyBounds": editor.bounds.isEmpty,
+                     "superviewClass": editor.superview.map { String(describing: type(of: $0)) } ?? "none"]
+                }
+                levels.append(["depth": depth, "visited": visited,
+                    "rootClass": String(describing: type(of: root)),
+                    "rootHidden": root.isHidden, "rootAlpha": Double(root.alpha),
+                    "containsObservedEditor": observedEditor?.isDescendant(of: root) == true,
+                    "candidateCount": matches.count, "candidates": candidates])
+                if visited > 512 { break }
+                if !matches.isEmpty {
+                    reason = matches.count == 1
+                        ? (matches[0] === observedEditor ? "sameEditor" : "differentEditor") : "ambiguousEditors"
+                    break
+                }
+                ancestor = root.superview
+            }
+        }
+        CherriSourceSelectionTrace.record(.locatorHierarchy, navigationID: navigationID,
+            deliveryID: deliveryID, view: observedEditor, anchor: anchor, owner: owner,
+            flags: ["afterAdmissionRejection": true,
+                    "observedWindowMatches": observedEditor?.window === anchor.window],
+            locator: ["reason": reason, "ancestorLimit": 12, "viewLimit": 512,
+                      "candidateDetailLimit": 4, "levels": levels])
+    }
+#endif
+
 }

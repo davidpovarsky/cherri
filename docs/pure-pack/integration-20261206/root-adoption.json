@@ -1,0 +1,88 @@
+{
+  "schema": "cherri-final-pure-root-adoption/1",
+  "at": "2026-12-06T21:24:14.021155+00:00",
+  "before": "24adf4b7bb9ef38ff105afcd8c7d0eeb5ddb3a10",
+  "delivery": "c257649d108cd12496ce3ce83c90083a81454327",
+  "integratedBeforeProvenance": "491411301276e40f7372230fc0df13982932b6bd",
+  "originalAssemblyReceiptSHA256": "da83a903105ad292aaf8f77eba45ddcd267c4c713925c4d3fa90b37e0c463fa9",
+  "originalInputsIndependentlyVerified": 80,
+  "originalPackageFilesIndependentlyVerified": 105,
+  "archiveSHA256": "b927b02ed13f6be515d0b8f1c2516f039aae8eaed4a972211da9cebba127c789",
+  "acceptedScopedFilesExact": 514,
+  "currentOnlyPureFilesPreserved": 12,
+  "currentGoSwiftInputsPreserved": 1605,
+  "newCompilerCalls": 0,
+  "newNativeCalls": 0,
+  "originalQualificationUnchanged": true,
+  "commits": [
+    {
+      "delivered": "a8ed26839a178ae93789b02859f27109cce02508",
+      "rootIntegrated": "ee5b2cbf2fbe99122d0919be76fb88a3de6ea68f"
+    },
+    {
+      "delivered": "ac51683162b5ee4701797a2d1da77546069f28b0",
+      "rootIntegrated": "8d5dbd4d44c2c50ab90b451582dc857b0c653c12"
+    },
+    {
+      "delivered": "633f091b809d3bd0e591a1803892171dfe7a7910",
+      "rootIntegrated": "a4833f4e9ca6e92b00bf15c37556c579287da541"
+    },
+    {
+      "delivered": "5d54429f66afe5956fb97c7b703504b60c949163",
+      "rootIntegrated": "ad6407b197a9f0a467143af8fac0bbfff90e48a6"
+    },
+    {
+      "delivered": "2606965edd966ff0327f7ed18e60a4dd1cec347c",
+      "rootIntegrated": "6cc0c561c43d12fdfb4812a14a1df07ad00d2d65"
+    },
+    {
+      "delivered": "fe6fc58c2063603877c5f7752807d1af3470d12e",
+      "rootIntegrated": "09f47e9ad8d4b4769a3be13c9976f01029ce23a2"
+    },
+    {
+      "delivered": "d86186a5d4ef8e330e4c575fdb7abc3ab6ed780f",
+      "rootIntegrated": "7b0d41a3d228e0631b0f212508f5b06e26ea274c"
+    },
+    {
+      "delivered": "0e75ed085c95c76811ac91542895419c751de7aa",
+      "rootIntegrated": "86adac98f3d443c2956481365f5b04391c0c738d"
+    },
+    {
+      "delivered": "ad524767eab9416b3b0b01a0fd02bc194c2973ab",
+      "rootIntegrated": "364e3a2ee3c4295e5db588681a80db556919221f"
+    },
+    {
+      "delivered": "5169ae2db883bba7124d439f08190f35ac7a9372",
+      "rootIntegrated": "832efa7acbd5915c3f041f66c319792cf591c1c6"
+    },
+    {
+      "delivered": "9b471fbb8ef48ba6576214d332174c6acd445be5",
+      "rootIntegrated": "685f0a86b9e31629239cd24be96e68d168eab27a"
+    },
+    {
+      "delivered": "988af109508dcf93255a063bc47b0a514c420b75",
+      "rootIntegrated": "e0ae19e983bc747827bb47057a70408b07e69e70"
+    },
+    {
+      "delivered": "c257649d108cd12496ce3ce83c90083a81454327",
+      "rootIntegrated": "491411301276e40f7372230fc0df13982932b6bd"
+    }
+  ],
+  "provenanceAncestorMap": [
+    {
+      "delivered": "a8ed26839a178ae93789b02859f27109cce02508",
+      "rootEquivalentAncestor": "ee5b2cbf2fbe99122d0919be76fb88a3de6ea68f"
+    },
+    {
+      "delivered": "633f091b809d3bd0e591a1803892171dfe7a7910",
+      "rootEquivalentAncestor": "a4833f4e9ca6e92b00bf15c37556c579287da541"
+    }
+  ],
+  "conflicts": [
+    {
+      "phase": "pure-integration02",
+      "resolution": "Each exact PROJECT_BOARD append preserved; original stdout/stderr retained."
+    }
+  ],
+  "fullProductAccepted": false
+}

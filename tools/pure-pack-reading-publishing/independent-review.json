@@ -1,0 +1,141 @@
+{
+  "actualEvidence": {
+    "artifactQualification": {
+      "acceptedDistinctMethods": 25,
+      "correction": "Only test_baseline_missing_actions_are_actual_original_errors changed. Actual original diagnostic is Undefined action with exact API(), while the old assertion expected not defined. AST comparison confirmed all other test functions unchanged; retained initial failure and exact old/new test bytes are included.",
+      "delta": {
+        "executed": 1,
+        "failed": 0,
+        "passed": 1
+      },
+      "initial": {
+        "executed": 25,
+        "failed": 1,
+        "passed": 24
+      },
+      "notSingleGreenFullRun": true
+    },
+    "cli": {
+      "cases": 4,
+      "exits": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "originalInputBytesUnchanged": true
+    },
+    "componentActions": 29,
+    "graphs": [
+      {
+        "actions": 7,
+        "name": "literals",
+        "priorEdges": 4
+      },
+      {
+        "actions": 19,
+        "name": "references",
+        "priorEdges": 89
+      },
+      {
+        "actions": 12,
+        "name": "optional",
+        "priorEdges": 3
+      },
+      {
+        "actions": 3,
+        "name": "original-header",
+        "priorEdges": 1
+      }
+    ],
+    "native": {
+      "contractSHA256": "419adc39d48975d26c2100d7a2f514f8834ff9e4d5992a8738e333f54e9a1129",
+      "priorCases": 9,
+      "priorParameterStates": 37,
+      "scope": "Reused original catalog metadata and constructor observations; no new native observations of these Pure outputs and no provider execution.",
+      "sourceCommit": "a466b1cdfce679a9e87d050623ea0a05dd0b293f",
+      "sourcePR": 48
+    },
+    "originalCompiler": {
+      "baseline": 3,
+      "baselineExpectedRefusals": 3,
+      "binary": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+      "buildReceipt": "8169416a9e42fc0c6c46c37eacbf8d92db7f4d38f103f75f0c66a357b6307bc0",
+      "candidate": 17,
+      "candidateCompilerRefusals": 5,
+      "candidateOutputs": 12,
+      "files": 112,
+      "source": "bcc0095754e2cc0baaeb4d93dae172b8153b4716",
+      "supportedOutputs": 4,
+      "unchanged": true,
+      "unsupportedOutputsGuardRefused": 8
+    },
+    "totalPriorEdges": 97
+  },
+  "blockingFindings": [],
+  "limitations": [
+    "No reviewer replay of product tests, guard, compiler, native constructors, provider or user-data operations",
+    "Standalone component acceptance only; no assembly adoption, existing consumer qualification, signatures, physical-device/UI/runtime or full project56/179 acceptance",
+    "Native shape and reference identity evidence does not prove runtime provider/account selection or content subtype",
+    "Pre-peer source commit was verified locally; final publication/PR object completeness remains the producer owner's delivery responsibility"
+  ],
+  "pins": {
+    "deltaTest": "0ca65f1dbf3fb38fa46b40b48d65aed681356aca1bad9574765d49e75b368692",
+    "guard": "6c73feef7448a102534fcd992e6af45aca49386ce4ebd376c0c5443b9790a8ed",
+    "initialTest": "8c89a6525f646e47cae83fff1db8d24c5eab287bbcffe69faa0eded838dc4d3c",
+    "module": "4ac268d7bff5d6ba9f7a826250b309214134b53450a959e2aee3750a838d24e8",
+    "originalArchive": "1dd4a92e215b5cec438aefc952ab1e5144173551bedffc0a353206b7a7a452e6",
+    "originalMap": "2e98a8d39c8b4b0ec6f5d0aec43b2ef8c7b1dbd8de4935541b9bdbe20ff6b5f4",
+    "qualification": "9816d816116b05285a24fd9f42e0398ea46b7995522cbd9b85f255e7671bf98a",
+    "readme": "66673d47eb31151a095ab457c1f554abb0b7d6cb925ab098edd3c00cefa3536d",
+    "retainedAudit": "9b5d6d3b9c3989c99241d76b0cdcb69b06523871fb8b7b550cd7b2048b1af5e9",
+    "runner": "50fdfbf704bd6d5801d217f3ad8e42809d81291d1e6af959a4dcdec534020920",
+    "sourceManifest": "9c3eedce8dca6c36d27170f358697694962fc3393f4e5f99a788f1c854f7c126",
+    "test": "6b01293a010b77d4ac53a38c85374a3a3e0c277e271c03ca8c271e4aa88d7ade"
+  },
+  "reviewBoundary": {
+    "compilerInvocations": 0,
+    "freshOwnership": "Read current Asana task, canonical Heartbeat, Git source/remote branch and Mac2 process state at 02:24 UTC; original claims retained. Reviewer wrote only its own review evidence namespace.",
+    "guardExecutions": 0,
+    "methods": [
+      "Read entire new declaration module, guard, producer, final test suite, README, provenance and all twenty source fixtures",
+      "Read unchanged pinned title/reference validator and original producer/capture contracts",
+      "Independently rehashed 28 source files and exact source-commit Git objects",
+      "Decoded all 126 original archive members and byte-compared every member with retained originals and its manifest",
+      "Read original compiler/test/CLI receipts and raw streams, source snapshots and one exact diagnostic-only test correction",
+      "Independently parsed four original plist graphs, checked all 97 real prior-producer references and retained scalar/container-presence projections",
+      "Rehashed all 112 actual original Pure source files, actual qualified binary and build receipt; checked source commit and clean status"
+    ],
+    "nativeExecutions": 0,
+    "providerExecutions": 0,
+    "sourceMutations": 0,
+    "testExecutions": 0
+  },
+  "reviewedUTC": "2026-12-06T02:28:00.664781+00:00",
+  "reviewer": {
+    "agent": "agent-a9f57415d0614d078c6ad21ad9602c36",
+    "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+    "implementationAuthoredByReviewer": false,
+    "priorNativeCatalogAuthoredByReviewer": true,
+    "role": "action_catalog"
+  },
+  "schema": "cherri-independent-pure-reading-publishing-review/1",
+  "sourceReview": [
+    "Twelve original-DSL authoring profiles map to exactly three real native IDs and fourteen parameter occurrences. The eight Tumblr selector combinations correctly select literal text versus native direct attachment position by position.",
+    "Required URL uses the original text/token-string serializer; Tumblr content uses the original variable attachment serializer. Optional nil is not replaced by a default; literal empty text, false, integer zero, negative counts and finite fractional count types remain distinct.",
+    "Picker references require exact WFTextTokenAttachment envelopes. Text/token-string fields use the existing pinned strict UTF-16 range validator, including repeated attachments, Hebrew and emoji. Malformed, extra-key and unrecognized carrier forms are rejected.",
+    "Reference policy is explicitly earlier unique named ActionOutput only. UUID aliases are normalized for identity lookup, duplicates are rejected, OutputName must match its actual producer, and forward/self/global/mutable/aggrandized references fail closed. This bounded profile does not imply every Apple reference kind is supported.",
+    "Four exact static Tumblr states match the retained native contract. Folder/blog/post-type values stay opaque caller-supplied values; no provider enumeration, credentials or fabricated native IDs.",
+    "Literal composeInApp=true is rejected only within the observed macOS lossless profile. Dynamic references preserve wire identity without asserting their runtime Boolean result or any iOS invalidity.",
+    "Guard enumerates all known component parameter keys and rejects unsupported additions; other action parameter bodies and runtime content subtypes remain explicitly unverified. No artifact serializer or rewriting path was introduced.",
+    "Producer pins original Pure source/binary/build and shared capture helpers, preserves every source/stream/artifact and confirms input closure. It performs a bounded process census and explicitly reports unreadable PIDs rather than claiming global idleness. No product engine fork."
+  ],
+  "status": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "subject": {
+    "base": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+    "branch": "next/pure-reading-publishing-4343abda",
+    "scope": "Only new tools/pure-pack-reading-publishing/**; original Pure, assembled Pack, locks and consumers unchanged.",
+    "sourceCommit": "2bcfb264d92a097883c8e7fe177c4573924e2941",
+    "task": "1221197135855735"
+  }
+}

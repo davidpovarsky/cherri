@@ -1,0 +1,388 @@
+{
+  "schema": "cherri-preview-authoring-qualification/1",
+  "sourceCommit": "8bc8278955738194d739ed52d437420a4561dcb4",
+  "baseCommit": "e7b8956ec86b0809fb87bc11ae41db672da68a5d",
+  "recordedAtUTC": "2026-12-06T19:07:48.074502+00:00",
+  "status": "AUTHORING_IMPORT_QUALIFIED_NATIVE_GATES_OPEN",
+  "sourceFiles": {
+    "action.go": {
+      "bytes": 59128,
+      "sha256": "39df49e5bf481c29643ad4e9317a24aa44e400a4dcf21825da2ec9b9adf9d9c2"
+    },
+    "actions_apple_preview_workflows.go": {
+      "bytes": 13113,
+      "sha256": "84f9d87a865efc3197fc13dc66b084fe40552951c6463ec68f3716595319a78c"
+    },
+    "actions_std.go": {
+      "bytes": 129803,
+      "sha256": "0d279bf3cf9eeb549e3e765a0deeb026ed6df312185780bc23b8907ba562b7e5"
+    },
+    "apple_preview_workflows_native_test.go": {
+      "bytes": 26151,
+      "sha256": "b2dcddf0fc0bef30716fa120bba559980547130726983a0c6401f205bf547bf0"
+    },
+    "decompile.go": {
+      "bytes": 103415,
+      "sha256": "a29264efba3a7f063c82706325192953c68cfa0ed19c984c3a6aea4601c5c986"
+    },
+    "docs/apple-preview-workflows-20261206.md": {
+      "bytes": 7284,
+      "sha256": "d89d10630bf2ed5f3655d72c995c04100ab7c919c3811e27fe79c6a5b4a392a8"
+    },
+    "docs/language-v2/actions-reference.md": {
+      "bytes": 372080,
+      "sha256": "af408b740743ad2c67757e232b47a0b4afe050987aa54b43244532cdb325cd1f"
+    },
+    "internal/language/analysis/analyzer.go": {
+      "bytes": 80859,
+      "sha256": "00b92ddb2db5c8ebe452bba5f77dfd3f46da8f49279dc8ac5d021b1486b69cb9"
+    },
+    "internal/language/analysis/apple_preview_reference_args.go": {
+      "bytes": 2887,
+      "sha256": "26f4b28a94c3b13957f7615f33316ad8338401ffd4b48adf563fcae25a4a979c"
+    },
+    "internal/language/schema/generated_registry.go": {
+      "bytes": 1000769,
+      "sha256": "dcaf0114f5941653a93cf67b1c9e2d470e2f0d4e1220b46164ef9a6baf3734d8"
+    },
+    "semantic_import_planner.go": {
+      "bytes": 132390,
+      "sha256": "83722e0992191f8ae011f0e2fe1c2f33b7b7abdbf15b1763f38aad7d76ad20ec"
+    },
+    "testdata/apple-preview-workflows-native/extract.actionsdata.json": {
+      "bytes": 47781,
+      "sha256": "7fd574921e8051deb2c0683c7c472e66e15492ceb61973f5c053f1fbb32c1e20"
+    },
+    "testdata/apple-preview-workflows-native/native01.json": {
+      "bytes": 143525,
+      "sha256": "90d8dbd0475fe08658eef6de4e6df0ab69b0b984e8c5a4e85260567782573bff"
+    },
+    "tests/apple-preview-workflows-20261206/workflow-legacy.cherri": {
+      "bytes": 1179,
+      "sha256": "81d5d760603747e1edaad20f3627dafdc70c79cc3aa280002d770c0c10f41bff"
+    },
+    "tests/apple-preview-workflows-20261206/workflow-v2.cherri": {
+      "bytes": 1284,
+      "sha256": "87dfddce595995136bc88520fc2046e0f111f6309805c3e5bfe43ac6c44ff4ff"
+    },
+    "text_parameter_codec.go": {
+      "bytes": 2428,
+      "sha256": "305739d1a03123b6b3bd8939a79ab49797de15ce31b68e5af778ab5d6c9841a3"
+    }
+  },
+  "catalog": {
+    "definitions": 651,
+    "uniqueIdentifiers": 535,
+    "previousFullObjectsAndSchemaBlocksUnchanged": 634,
+    "newPreviewDefinitions": 17,
+    "nativeParameterPositions": 30,
+    "exactEntityFileGuardPositions": 19,
+    "canonicalCatalogSHA256": "dec091a941a09bec27d32cceccad1c928d648991df6a05feba4eb9dcbe512a57"
+  },
+  "go": {
+    "distinctNamedPasses": 1397,
+    "parents": [
+      "TestApplePreviewWorkflowsOriginalEvidence",
+      "TestApplePreviewWorkflowsCatalogMetadata",
+      "TestApplePreviewWorkflowsNamedAuthoring",
+      "TestApplePreviewWorkflowsLiteralStates",
+      "TestApplePreviewWorkflowsAllReferenceKinds",
+      "TestApplePreviewWorkflowsOptionalOmission",
+      "TestApplePreviewWorkflowsInvalidArguments",
+      "TestApplePreviewWorkflowsDeclaredEnumSerialization",
+      "TestApplePreviewWorkflowsOpaqueEnums",
+      "TestApplePreviewWorkflowsSemanticDecompile"
+    ],
+    "strictWholeTypedTreeImportCells": 1032,
+    "classicSemanticDecompileCases": 16,
+    "failed": [],
+    "skipped": [],
+    "binarySHA256": "2ef97f1f6486b52618ed98edf0ca3637783b30c1976817fc009e770f82504ab7",
+    "rawStreamSHA256": {
+      "complete-preview-qualification.stdout": "c02ba87732f8ff89c942c29430c3dfb0666f604a4d27e6500e2d38118f44538c",
+      "semantic-decompile.stdout": "eabcd0fd654d5f3021ebd0b3935600f0afab7f8e9366ad67f3ae875a1119ae13"
+    },
+    "sourcePins": {
+      "action.go": "39df49e5bf481c29643ad4e9317a24aa44e400a4dcf21825da2ec9b9adf9d9c2",
+      "actions_std.go": "0d279bf3cf9eeb549e3e765a0deeb026ed6df312185780bc23b8907ba562b7e5",
+      "decompile.go": "a29264efba3a7f063c82706325192953c68cfa0ed19c984c3a6aea4601c5c986",
+      "docs/language-v2/actions-reference.md": "af408b740743ad2c67757e232b47a0b4afe050987aa54b43244532cdb325cd1f",
+      "internal/language/analysis/analyzer.go": "00b92ddb2db5c8ebe452bba5f77dfd3f46da8f49279dc8ac5d021b1486b69cb9",
+      "internal/language/schema/generated_registry.go": "dcaf0114f5941653a93cf67b1c9e2d470e2f0d4e1220b46164ef9a6baf3734d8",
+      "semantic_import_planner.go": "83722e0992191f8ae011f0e2fe1c2f33b7b7abdbf15b1763f38aad7d76ad20ec",
+      "text_parameter_codec.go": "305739d1a03123b6b3bd8939a79ab49797de15ce31b68e5af778ab5d6c9841a3",
+      "actions_apple_preview_workflows.go": "84f9d87a865efc3197fc13dc66b084fe40552951c6463ec68f3716595319a78c",
+      "internal/language/analysis/apple_preview_reference_args.go": "26f4b28a94c3b13957f7615f33316ad8338401ffd4b48adf563fcae25a4a979c",
+      "apple_preview_workflows_native_test.go": "b2dcddf0fc0bef30716fa120bba559980547130726983a0c6401f205bf547bf0",
+      "testdata/apple-preview-workflows-native/extract.actionsdata.json": "7fd574921e8051deb2c0683c7c472e66e15492ceb61973f5c053f1fbb32c1e20",
+      "testdata/apple-preview-workflows-native/native01.json": "90d8dbd0475fe08658eef6de4e6df0ab69b0b984e8c5a4e85260567782573bff"
+    },
+    "priorCountsNotAdded": 1372
+  },
+  "cli": {
+    "binarySHA256": "9c6d43e5df39133cafddcfcf96f896a703c4198888c78369e92a730d177e3461",
+    "commands": 34,
+    "fullTypedRootComparisons": 16,
+    "normalization": "none",
+    "all17NaturalVerifiedPlans": 8,
+    "graphChecks": [
+      {
+        "mode": "legacy",
+        "PreviewActions": 17,
+        "explicitNativeFields": 30,
+        "actualEarlierProducerEdges": 15,
+        "verifiedOutputLabels": 13,
+        "totalActions": 17,
+        "artifactSHA256": "753b0a203d3109f37d73cdc8da66fd53a7f9d99374c7327edc23899a61aa996e"
+      },
+      {
+        "originalMode": "legacy",
+        "format": "xml",
+        "fidelity": "hybrid",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "c5024d41adefd452261a7b2c4505058b7b6dd7d1238dacc0f7d7881047c2f2a1",
+        "artifactSHA256": "753b0a203d3109f37d73cdc8da66fd53a7f9d99374c7327edc23899a61aa996e",
+        "planSHA256": "cc037883a823bbfc4371a5b145dc8a97bff2a7a2229f1fb163b368f2cd1786a6"
+      },
+      {
+        "originalMode": "legacy",
+        "format": "xml",
+        "fidelity": "hybrid",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "1faf30bccd9437d8fec28f476ec252bc49b372096ab478b23a70c9f3f905a3b9",
+        "artifactSHA256": "f82a517174d2a37b9d07a7507b60fd988f851af7e5385a9e51d59357e8d4f17f",
+        "planSHA256": "cc037883a823bbfc4371a5b145dc8a97bff2a7a2229f1fb163b368f2cd1786a6"
+      },
+      {
+        "originalMode": "legacy",
+        "format": "xml",
+        "fidelity": "lossless",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "8a88ac79874427193796ad0e8e788da2c979293643a74abbebb042786beb752a",
+        "artifactSHA256": "753b0a203d3109f37d73cdc8da66fd53a7f9d99374c7327edc23899a61aa996e",
+        "planSHA256": null
+      },
+      {
+        "originalMode": "legacy",
+        "format": "xml",
+        "fidelity": "lossless",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "777d61fd5e0bde536f9f3c912b6c5805972c3ebb8f04e562ebcd0850c2f852b6",
+        "artifactSHA256": "f82a517174d2a37b9d07a7507b60fd988f851af7e5385a9e51d59357e8d4f17f",
+        "planSHA256": null
+      },
+      {
+        "originalMode": "legacy",
+        "format": "binary",
+        "fidelity": "hybrid",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "c5024d41adefd452261a7b2c4505058b7b6dd7d1238dacc0f7d7881047c2f2a1",
+        "artifactSHA256": "753b0a203d3109f37d73cdc8da66fd53a7f9d99374c7327edc23899a61aa996e",
+        "planSHA256": "0359606da4837fba487f0528b52d0c8fdc351000066b33237e9adec9668d3d13"
+      },
+      {
+        "originalMode": "legacy",
+        "format": "binary",
+        "fidelity": "hybrid",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "1faf30bccd9437d8fec28f476ec252bc49b372096ab478b23a70c9f3f905a3b9",
+        "artifactSHA256": "f82a517174d2a37b9d07a7507b60fd988f851af7e5385a9e51d59357e8d4f17f",
+        "planSHA256": "0359606da4837fba487f0528b52d0c8fdc351000066b33237e9adec9668d3d13"
+      },
+      {
+        "originalMode": "legacy",
+        "format": "binary",
+        "fidelity": "lossless",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "8a88ac79874427193796ad0e8e788da2c979293643a74abbebb042786beb752a",
+        "artifactSHA256": "753b0a203d3109f37d73cdc8da66fd53a7f9d99374c7327edc23899a61aa996e",
+        "planSHA256": null
+      },
+      {
+        "originalMode": "legacy",
+        "format": "binary",
+        "fidelity": "lossless",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "777d61fd5e0bde536f9f3c912b6c5805972c3ebb8f04e562ebcd0850c2f852b6",
+        "artifactSHA256": "f82a517174d2a37b9d07a7507b60fd988f851af7e5385a9e51d59357e8d4f17f",
+        "planSHA256": null
+      },
+      {
+        "mode": "v2",
+        "PreviewActions": 17,
+        "explicitNativeFields": 30,
+        "actualEarlierProducerEdges": 15,
+        "verifiedOutputLabels": 13,
+        "totalActions": 18,
+        "artifactSHA256": "bee578eebef08da8ff894908c1ae330921e360f1f21ff9d4dc12a6a436f93819"
+      },
+      {
+        "originalMode": "v2",
+        "format": "xml",
+        "fidelity": "hybrid",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "e14935e50d78b4401cd8130de077f26b1335db1c691a4a4c977c702545fccd40",
+        "artifactSHA256": "369181b38eff8712846731792433fa15cb1ba488db319d23aba70d739945ed0d",
+        "planSHA256": "1c2d190deb65571354289e8c77294a9cd51fc449c778e68a0fb1efa08c769cbc"
+      },
+      {
+        "originalMode": "v2",
+        "format": "xml",
+        "fidelity": "hybrid",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "9e089d47229091fee4d3f9f1770c2f9fbcc26b2cdde3374216b3e2b6a33678db",
+        "artifactSHA256": "bee578eebef08da8ff894908c1ae330921e360f1f21ff9d4dc12a6a436f93819",
+        "planSHA256": "1c2d190deb65571354289e8c77294a9cd51fc449c778e68a0fb1efa08c769cbc"
+      },
+      {
+        "originalMode": "v2",
+        "format": "xml",
+        "fidelity": "lossless",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "983a697d745aa63bad56dad57922e21e6a07d3e69ac624944082cb9791b77b6b",
+        "artifactSHA256": "369181b38eff8712846731792433fa15cb1ba488db319d23aba70d739945ed0d",
+        "planSHA256": null
+      },
+      {
+        "originalMode": "v2",
+        "format": "xml",
+        "fidelity": "lossless",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "d5808696d490a15f98c7d35529c12b7fd8d6eb258fa9d71a4691e991a42a8d57",
+        "artifactSHA256": "bee578eebef08da8ff894908c1ae330921e360f1f21ff9d4dc12a6a436f93819",
+        "planSHA256": null
+      },
+      {
+        "originalMode": "v2",
+        "format": "binary",
+        "fidelity": "hybrid",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "e14935e50d78b4401cd8130de077f26b1335db1c691a4a4c977c702545fccd40",
+        "artifactSHA256": "369181b38eff8712846731792433fa15cb1ba488db319d23aba70d739945ed0d",
+        "planSHA256": "0c8d88c97fa1dc80c2f54286620024ebb0043d378c676d7c3f2098ba2c6cd4cf"
+      },
+      {
+        "originalMode": "v2",
+        "format": "binary",
+        "fidelity": "hybrid",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "9e089d47229091fee4d3f9f1770c2f9fbcc26b2cdde3374216b3e2b6a33678db",
+        "artifactSHA256": "bee578eebef08da8ff894908c1ae330921e360f1f21ff9d4dc12a6a436f93819",
+        "planSHA256": "0c8d88c97fa1dc80c2f54286620024ebb0043d378c676d7c3f2098ba2c6cd4cf"
+      },
+      {
+        "originalMode": "v2",
+        "format": "binary",
+        "fidelity": "lossless",
+        "importMode": "legacy",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "983a697d745aa63bad56dad57922e21e6a07d3e69ac624944082cb9791b77b6b",
+        "artifactSHA256": "369181b38eff8712846731792433fa15cb1ba488db319d23aba70d739945ed0d",
+        "planSHA256": null
+      },
+      {
+        "originalMode": "v2",
+        "format": "binary",
+        "fidelity": "lossless",
+        "importMode": "v2",
+        "strictFullTypedTree": true,
+        "differingPathCount": 0,
+        "sourceSHA256": "d5808696d490a15f98c7d35529c12b7fd8d6eb258fa9d71a4691e991a42a8d57",
+        "artifactSHA256": "bee578eebef08da8ff894908c1ae330921e360f1f21ff9d4dc12a6a436f93819",
+        "planSHA256": null
+      }
+    ],
+    "semanticCommands": 9,
+    "semanticComparisons": 4,
+    "semanticNormalization": "Only action UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName; no header, parameter, action, numeric type or other content exclusion."
+  },
+  "native": {
+    "originalStates": 149,
+    "valid": 137,
+    "refused": 12,
+    "priorValidStatesReplayed": 0,
+    "descriptors": 17,
+    "parameterHelpers": 30,
+    "nativeValidNormalizations": 8,
+    "rawSHA256": "90d8dbd0475fe08658eef6de4e6df0ab69b0b984e8c5a4e85260567782573bff",
+    "metadataSHA256": "7fd574921e8051deb2c0683c7c472e66e15492ceb61973f5c053f1fbb32c1e20",
+    "enumGateStatus": "OPEN: detached native enum metadata absent;12 original literal refusals preserved",
+    "noClaim": [
+      "Apple document/entity compatibility",
+      "provider or action execution",
+      "Preview UI operation",
+      "other platform availability",
+      "signing",
+      "device/UI acceptance",
+      "release",
+      "complete native parameter acceptance"
+    ]
+  },
+  "receiptSHA256": {
+    "scoped-go03/accepted-accounting.json": "74760482c3d812e42291691b480a9617827e192310005f07a7e7a9dd1056aba8",
+    "final-build02/receipt.json": "b232c19aa5cb9733943de77e835a8e45ab26c0812f76eb1235c2bbb3cae843b1",
+    "final-cli02/receipt.json": "0114a6f9ff563b4735e30538d4b5f0bc524167366f02bdbf43eef898212cfa6d",
+    "semantic-cli02/receipt.json": "ee59ef23c474497ae3e95b611e03dd342b637f7d400a360961997089daae14e9",
+    "semantic-cli01/receipt.json": "02b5813b3a209a3785616ae686598d1368631c0f562a6c2bbdf1682ddb735651",
+    "semantic-fix01/receipt.json": "2f15e4fca6f619b28a5b8802981c4e47da21fb9782407a143b2fc9c00b2f7036",
+    "build01/whole-registry-preservation.json": "a9f2eca21fde328366d85deced056a8e52d63d70e78e1da8e76fc4a6bbed4d7b",
+    "mac-native-transfer.json": "6f662296e7d036317d3be5c6521db8368b497dc4fb85a7c759a819131e2dc1a9",
+    "mac-native-enum07-transfer.json": "ec9df4cf904fa84b9c826254f96680eecdb6c2159ae1965bdf4ba1c3225a8609"
+  },
+  "limitations": [
+    "Candidate651 is distinct from the accepted canonical634 product cohort.",
+    "The12 original enum-literal native gates remain open; source case and compiler serialization proof does not replace native validation.",
+    "All prior failures and original source/parameter observations remain retained."
+  ],
+  "catalogFixtureAdoption": {
+    "testOnlyCommit": "2b77eb8e6720179fbd72774db9b3f383ec564b64",
+    "originalExecutorEntries": 17,
+    "namedGoPasses": 18,
+    "original634Replayed": 0,
+    "allProductSourcesUnchanged": true,
+    "nativeRuntimeClaim": false,
+    "proof": "original-catalog-executor.json"
+  },
+  "independentReviews": {
+    "implementation": {
+      "publicProjection": "independent-review.json",
+      "originalSHA256": "3714d8858782a86f66548810989b7751b7e482dccb3e0f8832a666a8842434c8",
+      "status": "PASS_BOUNDED_SOURCE_AND_ORIGINAL_OUTPUT_REVIEW"
+    },
+    "catalogFixtureAdoption": {
+      "publicProjection": "independent-catalog-fixture-review.json",
+      "originalSHA256": "031a071f17ae0fc513444ae28af0f700e1f99b30c486d4d404d2b43c7871cfba",
+      "status": "PASS_BOUNDED_TEST_ONLY_SOURCE_OUTPUT_REVIEW",
+      "testOnlyCommit": "2b77eb8e6720179fbd72774db9b3f383ec564b64"
+    }
+  }
+}

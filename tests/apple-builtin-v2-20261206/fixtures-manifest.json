@@ -1,0 +1,41 @@
+{
+  "schema": "cherri-compiler-frontend-fixtures/1",
+  "frontend": "v2",
+  "fixtures": [
+    {
+      "path": "apple-builtin-reading-publishing-dynamic-v2-20261206.cherri",
+      "bytes": 351,
+      "sha256": "8e62440020972dd5dc08431b4002864eba2ea8b0187d09de20b841505c07ea64"
+    },
+    {
+      "path": "apple-builtin-reading-publishing-full-v2-20261206.cherri",
+      "bytes": 388,
+      "sha256": "e23ced5e6f7e8e84eb560fae92c0c38882cc728474bdc854a234cb6242e0416c"
+    },
+    {
+      "path": "apple-builtin-reading-publishing-references-v2-20261206.cherri",
+      "bytes": 273,
+      "sha256": "84d9d6e225a8799a9d2d0f2b671b887305948608e51165dadc018926e2e4a27e"
+    },
+    {
+      "path": "apple-builtin-wordpress-boundaries-v2-20261206.cherri",
+      "bytes": 312,
+      "sha256": "38c3f14b4e84fd0444f34ee666c798dfa94eb030d6e3ffb218e5a433bdd8ac13"
+    },
+    {
+      "path": "apple-builtin-wordpress-dynamic-v2-20261206.cherri",
+      "bytes": 395,
+      "sha256": "f18e598338aafb437046862e7d0d075d5bbf0ed2fe71d7ccb852631edf068e53"
+    },
+    {
+      "path": "apple-builtin-wordpress-full-v2-20261206.cherri",
+      "bytes": 569,
+      "sha256": "45ae9244dfa7f0e6f4bb4eb61421008023fcafa83d5677a9fde8b05e76b2cefe"
+    },
+    {
+      "path": "apple-builtin-wordpress-workflow-v2-20261206.cherri",
+      "bytes": 413,
+      "sha256": "55a04340ca5fceb2095fb280bb299b5ee19d86c3b80c657a8542d2038ece693d"
+    }
+  ]
+}

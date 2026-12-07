@@ -6,7 +6,7 @@ import json
 import subprocess
 from pathlib import Path
 from editor_publication_probe import (
-    region, successful, inspect_output, completion_types,
+    region, successful, inspect_output, completion_types, completion_identity,
     REVIEWED_BUILD_DEBUG_OBSERVATIONS,
 )
 from editor_position_probe import inspect as inspect_position
@@ -41,6 +41,7 @@ def verify(repo, source, directory, kind, executed_repo, executed_directory):
             "tools/p10r15/editor_publication_probe.swift",
             "tools/p10r15/editor_publication_probe.py",
             "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift",
+            "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
         }
         generated_name, binary_stem, execute_budget = "editor-publication-generated.swift", "editor-publication-probe", 45
         if receipt.get("realCompilerExecuted") is not False or receipt.get("scope") != "portable Swift control-flow only, controlled backend adapters":
@@ -79,11 +80,12 @@ def verify(repo, source, directory, kind, executed_repo, executed_directory):
                        REVIEWED_BUILD_DEBUG_OBSERVATIONS)
         completion = region(text("ios/CherriApp/Editor/CherriEditorView.swift"), "    private func refreshContextualCompletions(", "\n    private func refreshDiagnostic")
         template = text("tools/p10r15/editor_publication_probe.swift")
-        if any(template.count(marker) != 1 for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__")):
+        if any(template.count(marker) != 1 for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__", "__ACTUAL_COMPLETION_IDENTITY__")):
             raise ValueError("ambiguous probe template")
         generated = template.replace("__ACTUAL_BUILD_METHOD__", build.replace("private func ", "func ", 1)).replace("__ACTUAL_COMPLETION_METHOD__", completion.replace("private func ", "func ", 1))
         current_request = region(text("ios/CherriApp/App/WorkspaceView.swift"), "    private var currentBuildRequest:", "\n    @MainActor\n    private func formatSource")
         generated = generated.replace("__ACTUAL_BUILD_REQUEST__", current_request.replace("private var ", "var ", 1))
+        generated = generated.replace("__ACTUAL_COMPLETION_IDENTITY__", completion_identity(text("ios/CherriApp/Editor/CherriEditorView.swift")))
         generated = ("import Foundation\n" + item + "\n" + generated).encode("utf-8")
     else:
         generated = ("import Foundation\n" + item + "\n" + text("tools/p10r15/editor_position_probe.swift")).encode("utf-8")

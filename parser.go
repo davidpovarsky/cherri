@@ -1683,17 +1683,20 @@ func checkConditionalTypes(conditional *tokenType, variableType tokenType, value
 }
 
 func consumeKeyword(kw string) bool {
-	runes := []rune(kw)
-	for i, r := range runes {
-		if next(i) != r {
+	// Decode only the matched prefix. Failed lookahead does not need a complete
+	// temporary rune slice, and the cursor remains unchanged until success.
+	width := 0
+	for _, r := range kw {
+		if next(width) != r {
 			return false
 		}
+		width++
 	}
-	after := next(len(runes))
+	after := next(width)
 	if unicode.IsLetter(after) || unicode.IsDigit(after) || after == '_' {
 		return false
 	}
-	advanceTimes(len(runes))
+	advanceTimes(width)
 	return true
 }
 

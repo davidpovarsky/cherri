@@ -654,23 +654,24 @@ type DimensionCheckEvidence struct {
 // ParameterContractResult records the outcome of parameter contract checks for a single catalog entry.
 // Every dimension is initialized to NOT_TESTED (never true/PASS by default).
 type ParameterContractResult struct {
-	ActionName               string                 `json:"actionName"`
-	ShortcutIdentifier       string                 `json:"shortcutIdentifier"`
-	CompilerConstruct        bool                   `json:"compilerConstruct"`
-	RequiredParams           DimensionCheckEvidence `json:"requiredParams"`
-	MissingRequiredRejected  DimensionCheckEvidence `json:"missingRequiredRejected"`
-	OptionalParams           DimensionCheckEvidence `json:"optionalParams"`
-	EnumValidation           DimensionCheckEvidence `json:"enumValidation"`
-	DynamicReference         DimensionCheckEvidence `json:"dynamicReference"`
-	PlatformGate             DimensionCheckEvidence `json:"platformGate"`
-	RequiredParamsVerified   bool                   `json:"requiredParamsVerified"`
-	OptionalParamsVerified   bool                   `json:"optionalParamsVerified"`
-	MissingRequiredRejectedB bool                   `json:"missingRequiredRejectedBool"`
-	EnumValidationVerified   bool                   `json:"enumValidationVerified"`
-	DynamicReferenceVerified bool                   `json:"dynamicReferenceVerified"`
-	PlatformGateVerified     bool                   `json:"platformGateVerified"`
-	ContractPassed           bool                   `json:"contractPassed"`
-	FailureReason            string                 `json:"failureReason,omitempty"`
+	ActionName               string                   `json:"actionName"`
+	ShortcutIdentifier       string                   `json:"shortcutIdentifier"`
+	CompilerConstruct        bool                     `json:"compilerConstruct"`
+	RequiredParams           DimensionCheckEvidence   `json:"requiredParams"`
+	MissingRequiredRejected  DimensionCheckEvidence   `json:"missingRequiredRejected"`
+	OptionalParams           DimensionCheckEvidence   `json:"optionalParams"`
+	EnumValidation           DimensionCheckEvidence   `json:"enumValidation"`
+	DynamicReference         DimensionCheckEvidence   `json:"dynamicReference"`
+	MetadataArguments        []DimensionCheckEvidence `json:"metadataArguments,omitempty"`
+	PlatformGate             DimensionCheckEvidence   `json:"platformGate"`
+	RequiredParamsVerified   bool                     `json:"requiredParamsVerified"`
+	OptionalParamsVerified   bool                     `json:"optionalParamsVerified"`
+	MissingRequiredRejectedB bool                     `json:"missingRequiredRejectedBool"`
+	EnumValidationVerified   bool                     `json:"enumValidationVerified"`
+	DynamicReferenceVerified bool                     `json:"dynamicReferenceVerified"`
+	PlatformGateVerified     bool                     `json:"platformGateVerified"`
+	ContractPassed           bool                     `json:"contractPassed"`
+	FailureReason            string                   `json:"failureReason,omitempty"`
 }
 
 type ParameterDimensionSummary struct {
@@ -744,6 +745,14 @@ func evaluateContractPassed(res *ParameterContractResult) {
 			failures = append(failures, fmt.Sprintf("%s FAILED: %s", d.name, reason))
 		default:
 			failures = append(failures, fmt.Sprintf("%s has non-passing status %s", d.name, d.ev.Status))
+		}
+	}
+
+	// A declared metadata boundary requires an executed rejection control.
+	// Unlike an inapplicable ordinary dimension, no other status is accepted.
+	for _, evidence := range res.MetadataArguments {
+		if evidence.Status != ParamCheckStatusPass {
+			failures = append(failures, fmt.Sprintf("metadataArguments %s has non-passing status %s: %s", evidence.TestName, evidence.Status, evidence.FailureReason))
 		}
 	}
 
@@ -1325,6 +1334,7 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 	// Dimension 5: Dynamic Reference vs Literal-Only Enforcement
 	// Explicitly separates DYNAMIC_VARIABLE_ACCEPTED from LITERAL_ONLY_REJECTED!
 	// =========================================================================
+	res.MetadataArguments = verifyCatalogMetadataArguments(entry, hdr, lastReq)
 	if len(entry.Parameters) == 0 {
 		res.DynamicReference = DimensionCheckEvidence{
 			Status:           ParamCheckStatusNotApplicable,
@@ -1392,6 +1402,11 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 		dynParamIdx := -1
 		litOnlyParamIdx := -1
 		for i, p := range entry.Parameters {
+			if p.CompileTimeMetadata {
+				// Its actual runtime refusal is recorded above. Continue to a
+				// declared runtime-capable slot without reclassifying metadata.
+				continue
+			}
 			if p.Literal {
 				if litOnlyParamIdx < 0 {
 					litOnlyParamIdx = i
@@ -1544,6 +1559,9 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 					EvidenceRef:      "p10_structural_roundtrip_test.go::verifyCatalogActionParameterContract#DynamicReference",
 				}
 			}
+		} else if len(res.MetadataArguments) > 0 {
+			res.DynamicReference = res.MetadataArguments[0]
+			res.DynamicReference.TestName = "DynamicReference_" + entry.Name
 		} else {
 			res.DynamicReference = DimensionCheckEvidence{
 				Status:           ParamCheckStatusNotApplicable,

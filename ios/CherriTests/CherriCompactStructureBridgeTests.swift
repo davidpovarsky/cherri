@@ -12,7 +12,7 @@ final class CherriCompactStructureBridgeTests: XCTestCase {
                            suffix: String = "wait(7)\n") async throws {
         let source = prefix + region + suffix
         let original = try await compile(source)
-        XCTAssertEqual(original.previewSourceMap?.version, 2)
+        XCTAssertEqual(original.previewSourceMap?.version, 3)
         let actions = try NativeShortcutAction.decode(original.plist)
         let group = try XCTUnwrap(actions.first { $0.controlMode == 0 })
         let editor = try NativeShortcutStructureEditor(compiled: original)
@@ -32,7 +32,7 @@ final class CherriCompactStructureBridgeTests: XCTestCase {
             }
             throw error
         }
-        XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+        XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
         print("NEXT_COMPACT_GRAPH_PASS \(region.debugDescription)")
     }
     func testActualUIInlineIfFixture() async throws {

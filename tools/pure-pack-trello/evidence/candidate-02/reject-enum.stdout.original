@@ -1,0 +1,14 @@
+Error: Invalid value 'Not a native item kind' for argument 'itemType'.
+
+
+### `pureGetTrelloItems()`
+
+```
+enum pureTrelloItemType {
+    'Boards',
+    'Lists',
+    'Cards',
+}
+
+pureGetTrelloItems(pureTrelloItemType ?itemType, ..., ...): variable
+``` (2:44)

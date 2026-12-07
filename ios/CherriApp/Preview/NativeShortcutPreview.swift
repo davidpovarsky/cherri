@@ -11,6 +11,7 @@ struct NativeShortcutPreview: View {
     let isPresented: Bool
     let onEdit: (ShortcutPreviewEdit) -> Void
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
+    var onStructureWrap: (Int, NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
     var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
 
@@ -21,6 +22,7 @@ struct NativeShortcutPreview: View {
         var direct = false
     }
     @State private var sourceSelection: SourceSelection?
+    @State private var wrapSelection: NativeStructureWrapSheet.Selection?
 
     @State private var pendingStructureEdit: NativeStructureOperation?
     @State private var pendingStructureCompilationID: UUID?
@@ -84,6 +86,19 @@ struct NativeShortcutPreview: View {
             .sheet(item: $sourceSelection) { item in
                 NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
                                              onSave: onSourceParameterEdit, direct: item.direct)
+            }
+            .sheet(item: $wrapSelection, onDismiss: {
+                NativeStructureWrapTrace.record("presentation-dismissed", selection: wrapSelection)
+            }) { item in
+                NativeStructureWrapSheet(selection: item) { request in
+                    guard item.compilationID == compiled.id else { throw NativeStructureError.stale }
+                    return try await onStructureWrap(item.actionIndex, request)
+                }
+                .onAppear { NativeStructureWrapTrace.record("sheet-appeared", selection: item) }
+                .onDisappear { NativeStructureWrapTrace.record("sheet-disappeared", selection: item) }
+            }
+            .onChange(of: wrapSelection?.id) { _, _ in
+                NativeStructureWrapTrace.record("selection-changed", selection: wrapSelection)
             }
             .alert(NativePreviewControlText.text("Confirm shortcut edit"), isPresented: $showStructureConfirmation) {
                 Button(NativePreviewControlText.text("Cancel"), role: .cancel) {
@@ -189,6 +204,19 @@ struct NativeShortcutPreview: View {
                         if planner.canDuplicate(action.id) {
                             Button(NativePreviewControlText.text("Duplicate"), systemImage: "plus.square.on.square") {
                                 requestStructureEdit(.duplicate(action.id), planner: planner)
+                            }
+                        }
+                        if compiled.actualMode == "v2" {
+                            Section {
+                                ForEach(NativeStructureWrapRequest.Kind.allCases) { kind in
+                                    Button(NativeStructureWrapText.text(kind.rawValue), systemImage: kind.symbol) {
+                                        let selection = NativeStructureWrapSheet.Selection(
+                                            compilationID: compiled.id, actionIndex: action.id, kind: kind)
+                                        NativeStructureWrapTrace.record("menu-action", selection: selection)
+                                        wrapSelection = selection
+                                    }
+                                    .accessibilityIdentifier("nativeWrap_\(kind.id)_\(action.id)")
+                                }
                             }
                         }
                         Button(NativePreviewControlText.text("Delete"), systemImage: "trash", role: .destructive) {

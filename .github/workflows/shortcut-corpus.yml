@@ -4,6 +4,14 @@ on:
   pull_request:
     paths:
       - 'tools/shortcut-corpus/**'
+      - 'tools/language-acceptance/**'
+      - 'tools/p10r15/run_full_go_suite.py'
+      - 'tools/p10r15/test_run_full_go_suite.py'
+      - 'tools/p10r15/verify_corpus_acceptance_shards.py'
+      - 'tools/p10r15/test_verify_corpus_acceptance_shards.py'
+      - 'tools/p10r3/observe_r22_native_gate.py'
+      - 'ios/CherriApp/Compiler/**'
+      - 'p15_frontend_entrypoint_audit_test.go'
       - 'internal/icloudshortcut/**'
       - 'import.go'
       - 'actions_catalog.go'
@@ -19,6 +27,14 @@ on:
       - main
     paths:
       - 'tools/shortcut-corpus/**'
+      - 'tools/language-acceptance/**'
+      - 'tools/p10r15/run_full_go_suite.py'
+      - 'tools/p10r15/test_run_full_go_suite.py'
+      - 'tools/p10r15/verify_corpus_acceptance_shards.py'
+      - 'tools/p10r15/test_verify_corpus_acceptance_shards.py'
+      - 'tools/p10r3/observe_r22_native_gate.py'
+      - 'ios/CherriApp/Compiler/**'
+      - 'p15_frontend_entrypoint_audit_test.go'
       - 'internal/icloudshortcut/**'
       - 'import.go'
       - 'actions_catalog.go'
@@ -36,7 +52,7 @@ permissions:
 jobs:
   corpus:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Live Activity · refresh
@@ -96,9 +112,26 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Corpus and iCloud resolver tests
+        shell: bash
         run: |
-          go test ./tools/... -v
-          go test ./internal/icloudshortcut/... -v
+          set -euo pipefail
+          # The exact acceptance package is owned by all four mandatory shards.
+          # Every other tool package and the iCloud resolver still execute here.
+          inventory="$(go list ./tools/...)"
+          mapfile -t all_tools <<< "$inventory"
+          ordinary_tools=()
+          acceptance_count=0
+          for package in "${all_tools[@]}"; do
+            if [ "$package" = github.com/electrikmilk/cherri/tools/language-acceptance ]; then
+              acceptance_count=$((acceptance_count + 1))
+            else
+              ordinary_tools+=("$package")
+            fi
+          done
+          test "$acceptance_count" -eq 1
+          test "${#ordinary_tools[@]}" -gt 0
+          go test -count=1 -timeout 20m -v "${ordinary_tools[@]}"
+          go test -count=1 ./internal/icloudshortcut/... -v
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -227,3 +260,181 @@ jobs:
             dist/actions-catalog.json
           if-no-files-found: error
           retention-days: 30
+
+
+  acceptance:
+    name: Corpus acceptance (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.x'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build original compiler in this isolated checkout
+        run: |
+          go build -v -trimpath -buildvcs=false ./...
+          go build -o cherri .
+
+      - name: Reserve this shard's original evidence
+        id: reserve_acceptance_evidence
+        env:
+          CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state
+          CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52
+          CHERRI_EDITOR_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/editor
+          CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/extracted-install
+          CHERRI_RP33_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/migration
+          CHERRI_U01_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/upstream
+          CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/output-signing
+          CHERRI_BRG19_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/safe-import
+          CHERRI_LOOP_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/loop
+          CHERRI_RP11_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/number-wire
+          CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/packaged-skill
+          CHERRI_RP16_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/exhaustive-node
+          CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/native-paths
+          CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
+          CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control
+          CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production
+          CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values
+          CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport
+          CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          for evidence in \
+            "$CHERRI_STATE_TEST_EVIDENCE_DIR" \
+            "$CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT" \
+            "$CHERRI_EDITOR_EVIDENCE_DIR" \
+            "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" \
+            "$CHERRI_RP33_EVIDENCE_OUTPUT" \
+            "$CHERRI_U01_EVIDENCE_OUTPUT" \
+            "$CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT" \
+            "$CHERRI_BRG19_EVIDENCE_OUTPUT" \
+            "$CHERRI_LOOP_EVIDENCE_OUTPUT" \
+            "$CHERRI_RP11_EVIDENCE_OUTPUT" \
+            "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT" \
+            "$CHERRI_RP16_EVIDENCE_OUTPUT" \
+            "$CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT" \
+            "$CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT" \
+            "$CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT" \
+            "$CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR" \
+            "$CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS" \
+            "$CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT" \
+            "$CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT" ; do
+            test ! -e "$evidence"
+            test ! -L "$evidence"
+            mkdir -m 700 -p -- "$evidence"
+          done
+
+      - name: Execute this exact fresh acceptance shard
+        # Preserve the former 20-minute outer bound. The existing common runner
+        # owns discovery and unchanged child budgets; no in-tree concurrency.
+        timeout-minutes: 20
+        env:
+          CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state
+          CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52
+          CHERRI_EDITOR_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/editor
+          CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/extracted-install
+          CHERRI_RP33_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/migration
+          CHERRI_U01_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/upstream
+          CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/output-signing
+          CHERRI_BRG19_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/safe-import
+          CHERRI_LOOP_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/loop
+          CHERRI_RP11_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/number-wire
+          CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/packaged-skill
+          CHERRI_RP16_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/exhaustive-node
+          CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/native-paths
+          CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
+          CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control
+          CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production
+          CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values
+          CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport
+          CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison
+        run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/corpus-acceptance-suite/cherri-full-go-suite.json"
+
+      - name: Preserve original shard discovery and all terminal events
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-corpus-acceptance-suite-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/corpus-acceptance-suite/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve original synthetic production evidence
+        if: always() && steps.reserve_acceptance_evidence.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-corpus-producers-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/corpus-acceptance-suite/cherri-full-go-suite.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/race-receipt.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/environment.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/source-files.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/go-test.jsonl
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/go-test.stderr
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/runner.stdout.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-race-*/runner.stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-process.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-go.jsonl
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-benchmark.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-security-*/state-security-process.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-security-*/state-security-go.jsonl
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state/state-security-*/state-security-stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-process.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-go.jsonl
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-process.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-go.jsonl
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-benchmark.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control/rp50-control/original-control-records.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production/named-production-*/named-production-combined.original.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/evidence-manifest.original.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/intake-report.original.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json
+          if-no-files-found: error
+          retention-days: 14
+
+  acceptance-coverage:
+    name: Complete corpus acceptance coverage
+    if: always()
+    needs: [acceptance]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify exact partition and original-stream integrity controls
+        run: |
+          python3 -B -m unittest discover -s tools/p10r15 -p 'test_run_full_go_suite.py' -v
+          python3 -B -m unittest discover -s tools/p10r15 -p 'test_verify_corpus_acceptance_shards.py' -v
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cherri-corpus-acceptance-suite-*
+          path: ${{ runner.temp }}/corpus-acceptance-originals
+      - name: Require all four exact current-source and current-run shards
+        run: python3 -B tools/p10r15/verify_corpus_acceptance_shards.py --originals "$RUNNER_TEMP/corpus-acceptance-originals" --report "$RUNNER_TEMP/corpus-acceptance-coverage.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cherri-corpus-acceptance-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/corpus-acceptance-coverage.json
+          if-no-files-found: error
+          retention-days: 14

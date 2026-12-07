@@ -24,10 +24,12 @@ struct CherriEditorView: View {
     var onProviderDisable: (() -> Void)? = nil
     var onProviderMessage: ((String) -> Void)? = nil
     var nativeEditorDocumentID: UUID? = nil
+    var languageDocumentOwner: UUID? = nil
     var onNativeEditorResolved: ((UITextView) -> Void)? = nil
     var onNativeEditor: (@MainActor (UITextView, Bool) -> Void)? = nil
     var onSourceEdit: ((String, String) -> Void)? = nil
 
+    @ObservedObject private var languageDocuments = CherriNativeLanguageDocuments.shared
     @Environment(\.colorScheme) private var colorScheme
     @State private var editPosition = CodeEditor.Position()
     @State private var messages: Set<TextLocated<Message>> = []
@@ -42,18 +44,36 @@ struct CherriEditorView: View {
     @State private var paletteInsertionSource: String?
     @State private var contextualCompletions: [CherriCompletionItem] = []
     @State private var completedRequest: CherriCompletionRequest?
+    @State private var completedLanguageLookup: CherriNativeEditorLookup?
+    @State private var importedDefinition: CherriReferenceTarget?
+    @State private var languageFailure: String?
     @State private var hoverText: String?
     @State private var signatureText: String?
     @State private var definitionText: String?
     @State private var definitionNavigation: CherriSourceNavigation?
+    @State private var definitionAuthorization: DefinitionAuthorization?
+
+    private struct DefinitionAuthorization {
+        let navigationID: UUID
+        let action: CherriEditorActionRequest
+        let lookup: CherriNativeEditorLookup
+    }
+    @State private var referenceSearch: CherriReferenceSearch?
+    @State private var referenceAction: CherriEditorActionRequest?
+    @State private var pendingReferenceSelection: (search: CherriReferenceSearch, target: CherriReferenceTarget)?
+    @State private var isFindingReferences = false
     @State private var showRenameAlert = false
     @State private var showClearConfirmation = false
     @State private var renameNewName = ""
-    @State private var renameTargetPosition: (line: Int, column: Int)?
+    @State private var renameCapability: CherriNativeEditorLookup?
     @State private var renameRequest: CherriEditorActionRequest?
 
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.editorBody, documentID: startupObservationID)
+        let navigation = renderedDefinitionNavigation
+        let selectionDelivery = CherriSourceSelectionDelivery(
+            navigation: navigation, source: text,
+            selection: editPosition.selections.first, owner: nativeNavigationOwner)
         VStack(spacing: 0) {
             if !diagnostics.isEmpty {
                 diagnosticsBanner
@@ -95,6 +115,7 @@ struct CherriEditorView: View {
                     Button(CherriEditorNavigationText.dismiss) {
                         definitionText = nil
                         definitionNavigation = nil
+                        definitionAuthorization = nil
                     }
                         .font(.caption2)
                         .accessibilityIdentifier("dismissDefinitionButton")
@@ -102,6 +123,17 @@ struct CherriEditorView: View {
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
                 .background(Color.green.opacity(0.12))
+            }
+
+            if let languageFailure {
+                HStack {
+                    Text(languageFailure).font(.caption).foregroundStyle(.red)
+                        .accessibilityIdentifier("editorLanguageFailure")
+                    Spacer()
+                    Button(CherriEditorNavigationText.dismiss) { self.languageFailure = nil }
+                        .font(.caption2)
+                }
+                .padding(.horizontal, 10).padding(.vertical, 4)
             }
 
             CodeEditor(
@@ -112,19 +144,41 @@ struct CherriEditorView: View {
                 layout: CodeEditor.LayoutConfiguration(showMinimap: false, wrapText: true)
             )
             .accessibilityIdentifier("cherriCodeEditor")
-            .environment(\.codeEditorNativeViewObserver, onNativeEditor)
+            .environment(\.codeEditorNativeViewObserver, { view, attached in
+                onNativeEditor?(view, attached)
+                selectionDelivery.observe(view, attached: attached)
+            })
             .environment(
                 \.codeEditorTheme,
                 colorScheme == .dark ? Theme.defaultDark : Theme.defaultLight
             )
             .background {
-                CherriSourceNavigationReveal(navigation: definitionNavigation, source: text,
+                CherriSourceNavigationReveal(navigation: navigation, source: text,
                     nativeEditorDocumentID: nativeEditorDocumentID,
-                    onNativeEditorResolved: onNativeEditorResolved) { id, revealed in
-                    guard let navigation = definitionNavigation, navigation.id == id,
-                          navigation.matches(completionRequest) else { return }
+                    onNativeEditorResolved: onNativeEditorResolved,
+                    selectionDelivery: selectionDelivery, nativeEditorOwner: nativeNavigationOwner) { id, revealed in
+                    guard let navigation, definitionNavigation?.id == id, navigation.id == id,
+                          navigation.owner == nativeNavigationOwner,
+                          navigation.authorizesReveal?() == true,
+                          navigation.matches(completionRequest) else {
+#if DEBUG
+                        CherriSourceSelectionTrace.record(.publicationRejected, navigationID: id,
+                            owner: nativeNavigationOwner, selection: completionRequest.selection,
+                            target: definitionNavigation?.selection,
+                            flags: ["navigationMatches": definitionNavigation?.id == id,
+                                    "ownerMatches": definitionNavigation?.owner == nativeNavigationOwner,
+                                    "snapshotMatches": definitionNavigation?.matches(completionRequest) == true,
+                                    "nativeRevealed": revealed])
+#endif
+                        return
+                    }
                     let message = revealed ? navigation.message : CherriEditorNavigationText.revealFailed
                     definitionText = message
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.published, navigationID: id,
+                        owner: nativeNavigationOwner, selection: completionRequest.selection,
+                        target: navigation.selection, flags: ["nativeRevealed": revealed])
+#endif
                     CherriSourceNavigation.announce(message)
                 }
                 .frame(width: 0, height: 0)
@@ -159,10 +213,42 @@ struct CherriEditorView: View {
             await refreshContextualCompletions(for: completionRequest)
         }
         .onChange(of: nativeEditorDocumentID) { _, _ in
+#if DEBUG
+            if let navigation = definitionNavigation {
+                CherriSourceSelectionTrace.record(.documentChanged, navigationID: navigation.id,
+                    owner: nativeNavigationOwner, selection: completionRequest.selection,
+                    target: navigation.selection)
+            }
+#endif
             definitionText = nil
             definitionNavigation = nil
+            definitionAuthorization = nil
+            importedDefinition = nil
+            completedLanguageLookup = nil
+            renameCapability = nil
+            languageFailure = nil
+        }
+        .onChange(of: languageDocumentOwner) { _, _ in
+#if DEBUG
+            if let navigation = definitionNavigation {
+                CherriSourceSelectionTrace.record(.ownerChanged, navigationID: navigation.id,
+                    owner: nativeNavigationOwner, selection: completionRequest.selection,
+                    target: navigation.selection)
+            }
+#endif
+            definitionText = nil
+            definitionNavigation = nil
+            definitionAuthorization = nil
         }
         .onChange(of: completionRequest) { _, _ in
+#if DEBUG
+            if let navigation = definitionNavigation {
+                CherriSourceSelectionTrace.record(.completionChanged, navigationID: navigation.id,
+                    owner: nativeNavigationOwner, selection: completionRequest.selection,
+                    target: navigation.selection,
+                    flags: ["snapshotMatches": navigation.matches(completionRequest)])
+            }
+#endif
             // Already displayed information belongs to the previous source or
             // caret just as an in-flight response does.
             hoverText = nil
@@ -170,6 +256,7 @@ struct CherriEditorView: View {
             if definitionNavigation?.matches(completionRequest) != true {
                 definitionText = nil
                 definitionNavigation = nil
+                definitionAuthorization = nil
             }
         }
         .sheet(isPresented: $showActionPalette, onDismiss: commitPaletteSelection) {
@@ -189,27 +276,262 @@ struct CherriEditorView: View {
                 onSelect: { pendingPaletteAction = $0 }
             )
         }
-        .alert("Rename Symbol", isPresented: $showRenameAlert) {
-            TextField("New Name", text: $renameNewName)
-                .accessibilityIdentifier("renameTextField")
-            Button("Rename") {
-                if let pos = renameTargetPosition, let request = renameRequest,
-                   acceptsAction(request), !renameNewName.isEmpty {
-                    let newName = renameNewName
-                    Task {
-                        let response = try? await CherriCompiler.rename(
-                            source: request.source, line: pos.line, column: pos.column, newName: newName
-                        )
-                        guard !Task.isCancelled, acceptsAction(request) else { return }
-                        if let response, response.ok, let newSource = response.source {
-                            publishSource(newSource, actionName: "Rename Symbol")
-                        }
-                    }
-                }
+        .sheet(item: $referenceSearch, onDismiss: commitReferenceSelection) { search in
+            CherriReferenceResultsSheet(search: search) { target in
+                pendingReferenceSelection = (search, target)
+                referenceSearch = nil
             }
-            // Preserve the native alert action as one accessible control.
-            // Its Rename title is the semantic identity for UI automation.
-            Button("Cancel", role: .cancel) {}
+        }
+        .sheet(item: $importedDefinition) { target in
+            CherriImportedReferenceSourceView(target: target)
+        }
+        .background {
+            CherriRenameAlertPresenter(
+                isPresented: $showRenameAlert, name: $renameNewName,
+                identity: renamePresentationIdentity, isAuthorized: renamePresentationIsCurrent,
+                confirm: commitRename,
+                cancel: {
+                    renameCapability = nil
+                    renameRequest = nil
+                })
+                .frame(width: 0, height: 0)
+        }
+    }
+
+
+
+    private var renderedDefinitionNavigation: CherriSourceNavigation? {
+        guard let navigation = definitionNavigation else { return nil }
+        // References already bind their request after the result sheet dismisses.
+        guard let authorization = definitionAuthorization else { return navigation }
+        guard authorization.navigationID == navigation.id else { return nil }
+        // Store only immutable request/proof data. A retained closure can capture
+        // a preceding SwiftUI document Binding value during updateUIView.
+        return navigation.authorizing {
+            let actionIsCurrent = acceptsAction(authorization.action)
+            let languageIsCurrent = languageDocuments.isCurrent(authorization.lookup)
+#if DEBUG
+            if !actionIsCurrent || !languageIsCurrent {
+                CherriSourceSelectionTrace.record(.observationRejected,
+                    revision: authorization.lookup.generation, owner: navigation.owner,
+                    flags: ["authorizationGate": true, "editorActionCurrent": actionIsCurrent,
+                            "languageLookupCurrent": languageIsCurrent,
+                            "languageGenerationMatches": languageDocuments.revision == authorization.lookup.generation])
+            }
+#endif
+            return actionIsCurrent && languageIsCurrent
+        }
+    }
+
+    private func languageQuery(_ method: CherriEditorMethod,
+                               snapshot: CherriCompletionRequest,
+                               position: (line: Int, column: Int)) async throws -> CherriNativeEditorLookup {
+        guard let owner = languageDocumentOwner else {
+            throw CherriReferenceFailure(message: CherriEditorServiceText.unavailable)
+        }
+        return try await languageDocuments.query(owner: owner, sourcePosition: snapshot,
+                                                  method: method, position: position)
+    }
+
+    private func showSymbolInformation() {
+        let position = effectivePosition()
+        let action = beginAction()
+        let snapshot = completionRequest
+        languageFailure = nil
+        Task {
+            do {
+                let lookup = try await languageQuery(.hover, snapshot: snapshot, position: position)
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest,
+                      lookup.owner == languageDocumentOwner, languageDocuments.isCurrent(lookup) else { return }
+                hoverText = lookup.response.hover?.contents
+                    ?? "No hover info at line \(position.line):\(position.column)"
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest else { return }
+                languageFailure = error.localizedDescription
+            }
+        }
+    }
+
+    private func showCallSignature() {
+        let position = effectiveSignaturePosition()
+        let action = beginAction()
+        let snapshot = completionRequest
+        languageFailure = nil
+        Task {
+            do {
+                let lookup = try await languageQuery(.signatureHelp, snapshot: snapshot, position: position)
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest,
+                      lookup.owner == languageDocumentOwner, languageDocuments.isCurrent(lookup) else { return }
+                signatureText = lookup.response.signatureHelp?.label
+                    ?? "No signature at line \(position.line):\(position.column)"
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest else { return }
+                languageFailure = error.localizedDescription
+            }
+        }
+    }
+
+    private func goToDefinition() {
+        let position = effectivePosition()
+        let action = beginAction()
+        let snapshot = completionRequest
+        definitionNavigation = nil
+        definitionAuthorization = nil
+        definitionText = nil
+        languageFailure = nil
+        Task {
+            do {
+                let lookup = try await languageQuery(.definition, snapshot: snapshot, position: position)
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest,
+                      lookup.owner == languageDocumentOwner, languageDocuments.isCurrent(lookup) else { return }
+                guard let target = try CherriNativeEditorValidation.definitionTarget(lookup.response) else {
+                    definitionText = CherriSourceNavigation.Failure.notFound.message
+                    CherriSourceNavigation.announce(CherriSourceNavigation.Failure.notFound.message)
+                    return
+                }
+                if target.document.uri.utf8.elementsEqual(lookup.registration.uri.utf8) {
+                    let navigation = CherriSourceNavigation(source: target.document.text,
+                        selection: target.selection, line: target.location.range.start.line,
+                        column: target.location.range.start.character,
+                        owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner))
+                    definitionAuthorization = .init(navigationID: navigation.id, action: action, lookup: lookup)
+                    definitionNavigation = navigation
+                    editPosition.selections = [navigation.selection]
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.navigationAccepted, navigationID: navigation.id,
+                        owner: navigation.owner, selection: completionRequest.selection,
+                        target: navigation.selection, flags: ["definition": true])
+#endif
+                } else {
+                    importedDefinition = target
+                }
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest else { return }
+                languageFailure = error.localizedDescription
+                CherriSourceNavigation.announce(error.localizedDescription)
+            }
+        }
+    }
+
+    private func prepareRename() {
+        let position = effectivePosition()
+        let action = beginAction()
+        let snapshot = completionRequest
+        renameCapability = nil
+        renameRequest = nil
+        languageFailure = nil
+        Task {
+            do {
+                let lookup = try await languageQuery(.renameCapability, snapshot: snapshot, position: position)
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest,
+                      lookup.owner == languageDocumentOwner, languageDocuments.isCurrent(lookup) else { return }
+                guard let rawMethod = lookup.response.symbol?.renameMethod,
+                      CherriEditorMethod(rawValue: rawMethod)?.isRename == true else {
+                    throw CherriReferenceFailure(message: CherriEditorServiceText.renameUnavailable)
+                }
+                renameCapability = lookup
+                renameRequest = action
+                renameNewName = ""
+                showRenameAlert = true
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest else { return }
+                languageFailure = error.localizedDescription
+                CherriSourceNavigation.announce(error.localizedDescription)
+            }
+        }
+    }
+
+    private var renamePresentationIdentity: CherriRenameAlertPresenter.Identity? {
+        guard let capability = renameCapability, let action = renameRequest else { return nil }
+        return .init(request: action, ownerID: capability.owner)
+    }
+
+    private func renamePresentationIsCurrent() -> Bool {
+        guard let capability = renameCapability, let action = renameRequest else { return false }
+        return acceptsAction(action) && capability.owner == languageDocumentOwner
+            && languageDocuments.isCurrent(capability)
+    }
+
+    private func commitRename() {
+        guard let capability = renameCapability, let action = renameRequest,
+              acceptsAction(action), capability.owner == languageDocumentOwner,
+              languageDocuments.isCurrent(capability), !renameNewName.isEmpty else { return }
+        let newName = renameNewName
+        languageFailure = nil
+        Task {
+            do {
+                let lookup = try await languageDocuments.rename(capability, newName: newName)
+                guard !Task.isCancelled, acceptsAction(action),
+                      lookup.owner == languageDocumentOwner, languageDocuments.isCurrent(lookup) else { return }
+                let source = try CherriNativeEditorValidation.renamedSource(
+                    lookup.response, requested: lookup.request, original: lookup.registration.source)
+                publishSource(source, actionName: "Rename Symbol")
+                renameCapability = nil
+                renameRequest = nil
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action) else { return }
+                languageFailure = error.localizedDescription
+                CherriSourceNavigation.announce(error.localizedDescription)
+            }
+        }
+    }
+
+    private func commitReferenceSelection() {
+        defer {
+            pendingReferenceSelection = nil
+            referenceAction = nil
+        }
+        guard let pending = pendingReferenceSelection else { return }
+        let (search, target) = pending
+        guard let action = referenceAction, acceptsAction(action),
+              search.sourcePosition == completionRequest,
+              CherriNativeLanguageDocuments.shared.isCurrent(search),
+              target.document.uri.utf8.elementsEqual(search.registration.uri.utf8),
+              target.document.text.utf8.elementsEqual(text.utf8) else {
+            definitionText = CherriReferenceText.stale
+            CherriSourceNavigation.announce(CherriReferenceText.stale)
+            return
+        }
+        // Reveal only after the native result sheet has left the hierarchy.
+        // Revalidate its exact document and caret before selecting original text.
+        let navigation = target.navigation.owned(
+            by: .init(documentID: action.documentID, languageOwnerID: search.owner),
+            authorizesReveal: { acceptsAction(action) && languageDocuments.isCurrent(search) })
+        definitionText = nil
+        definitionAuthorization = nil
+        definitionNavigation = navigation
+        editPosition.selections = [navigation.selection]
+#if DEBUG
+        CherriSourceSelectionTrace.record(.navigationAccepted, navigationID: navigation.id,
+            owner: navigation.owner, selection: completionRequest.selection,
+            target: navigation.selection, flags: ["references": true])
+#endif
+    }
+
+    private func findReferences() {
+        guard !isFindingReferences, let owner = languageDocumentOwner else { return }
+        let action = beginAction()
+        let snapshot = CherriCompletionRequest(source: action.source, selection: editPosition.selections.first)
+        guard snapshot.position != nil else {
+            definitionText = CherriReferenceText.value("cursor",
+                "Place the cursor on a symbol to find its references.")
+            return
+        }
+        isFindingReferences = true
+        referenceAction = action
+        Task { @MainActor in
+            defer { isFindingReferences = false }
+            do {
+                let result = try await CherriNativeLanguageDocuments.shared.find(
+                    owner: owner, sourcePosition: snapshot)
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest,
+                      owner == languageDocumentOwner else { return }
+                referenceSearch = result
+            } catch {
+                guard !Task.isCancelled, acceptsAction(action), snapshot == completionRequest else { return }
+                definitionText = error.localizedDescription
+                CherriSourceNavigation.announce(error.localizedDescription)
+            }
         }
     }
 
@@ -259,84 +581,48 @@ struct CherriEditorView: View {
                     Divider()
                         .frame(height: 20)
 
-                    Button {
-                        let (line, col) = effectivePosition()
-                        let request = beginAction()
-                        let caret = editPosition.selections.first
-                        Task {
-                            let response = try? await CherriCompiler.hover(source: request.source, line: line, column: col)
-                            guard !Task.isCancelled, acceptsAction(request),
-                                  caret == editPosition.selections.first else { return }
-                            hoverText = response?.contents ?? "No hover info at line \(line):\(col)"
-                        }
-                    } label: {
+                    Button { showSymbolInformation() } label: {
                         Image(systemName: "info.circle")
                     }
+                    .disabled(languageDocumentOwner == nil)
                     .accessibilityIdentifier("hoverButton")
                     .accessibilityLabel(Text("Show Symbol Information", tableName: "EditorAccessibility"))
                     .modifier(CherriEditorControlStyle())
 
-                    Button {
-                        let (line, col) = effectiveSignaturePosition()
-                        let request = beginAction()
-                        let caret = editPosition.selections.first
-                        Task {
-                            let response = try? await CherriCompiler.signatureHelp(source: request.source, line: line, column: col)
-                            guard !Task.isCancelled, acceptsAction(request),
-                                  caret == editPosition.selections.first else { return }
-                            signatureText = response?.label ?? "No signature at line \(line):\(col)"
-                        }
-                    } label: {
+                    Button { showCallSignature() } label: {
                         Image(systemName: "function")
                     }
+                    .disabled(languageDocumentOwner == nil)
                     .accessibilityIdentifier("signatureButton")
                     .accessibilityLabel(Text("Show Call Signature", tableName: "EditorAccessibility"))
                     .modifier(CherriEditorControlStyle())
 
-                    Button {
-                        let (line, col) = effectivePosition()
-                        let request = beginAction()
-                        let snapshot = CherriCompletionRequest(source: request.source, selection: editPosition.selections.first)
-                        definitionNavigation = nil
-                        definitionText = nil
-                        Task {
-                            do {
-                                let response = try await CherriCompiler.definition(source: request.source, line: line, column: col)
-                                guard !Task.isCancelled, acceptsAction(request), snapshot == completionRequest else { return }
-                                switch CherriSourceNavigation.resolve(response, requested: snapshot, current: completionRequest) {
-                                case .success(let navigation):
-                                    definitionNavigation = navigation
-                                    // Navigation changes only Position, never text. The exact
-                                    // snapshot and both UTF-16 boundaries were checked above.
-                                    editPosition.selections = [navigation.selection]
-                                    definitionText = navigation.message
-                                case .failure(let failure):
-                                    definitionText = failure.message
-                                    CherriSourceNavigation.announce(failure.message)
-                                }
-                            } catch {
-                                guard !Task.isCancelled, acceptsAction(request), snapshot == completionRequest else { return }
-                                definitionText = CherriEditorNavigationText.lookupFailed
-                                CherriSourceNavigation.announce(CherriEditorNavigationText.lookupFailed)
-                            }
-                        }
-                    } label: {
+                    Button { goToDefinition() } label: {
                         Image(systemName: "arrow.up.forward.app")
                     }
+                    .disabled(languageDocumentOwner == nil)
                     .accessibilityIdentifier("definitionButton")
                     .accessibilityLabel(CherriEditorNavigationText.action)
                     .accessibilityHint(CherriEditorNavigationText.hint)
                     .keyboardShortcut("j", modifiers: [.control, .command])
                     .modifier(CherriEditorControlStyle())
 
-                    Button {
-                        renameTargetPosition = effectivePosition()
-                        renameRequest = beginAction()
-                        renameNewName = ""
-                        showRenameAlert = true
-                    } label: {
+                    Button { findReferences() } label: {
+                        if isFindingReferences { ProgressView() }
+                        else { Image(systemName: "arrow.triangle.branch") }
+                    }
+                    .accessibilityIdentifier("findReferencesButton")
+                    .accessibilityLabel(CherriReferenceText.action)
+                    .accessibilityHint(CherriReferenceText.value("hint",
+                        "Find symbol usages in the current source and its authorized imports"))
+                    .keyboardShortcut("j", modifiers: [.control, .command, .shift])
+                    .modifier(CherriEditorControlStyle())
+                    .disabled(languageDocumentOwner == nil || isFindingReferences)
+
+                    Button { prepareRename() } label: {
                         Image(systemName: "pencil.and.outline")
                     }
+                    .disabled(languageDocumentOwner == nil)
                     .accessibilityIdentifier("renameButton")
                     .accessibilityLabel(Text("Rename Symbol"))
                     .modifier(CherriEditorControlStyle())
@@ -552,6 +838,8 @@ struct CherriEditorView: View {
 
     private func insertItem(_ item: CherriCompletionItem) {
         guard completedProviderGeneration == providerSession.generation,
+              let lookup = completedLanguageLookup, lookup.owner == languageDocumentOwner,
+              languageDocuments.isCurrent(lookup),
               providerPermitsCompletion(item.label),
               let request = completedRequest,
               let edited = request.applying(item, to: completionRequest) else { return }
@@ -627,10 +915,15 @@ struct CherriEditorView: View {
         let request: CherriCompletionRequest
         let generation: UInt64
         let mode: String
+        let owner: UUID?
+        let documentID: UUID?
+        let languageGeneration: UInt64
     }
 
     private var providerCompletionIdentity: ProviderCompletionIdentity {
-        ProviderCompletionIdentity(request: completionRequest, generation: providerSession.generation, mode: providerMode)
+        ProviderCompletionIdentity(request: completionRequest, generation: providerSession.generation,
+            mode: providerMode, owner: languageDocumentOwner, documentID: nativeEditorDocumentID,
+            languageGeneration: languageDocuments.revision)
     }
 
     private func providerPermitsCompletion(_ name: String) -> Bool {
@@ -642,12 +935,19 @@ struct CherriEditorView: View {
                                          mode: providerMode, now: Date(), targetOS: providerTargetOS)
     }
 
+    private var nativeNavigationOwner: CherriSourceNavigation.Owner? {
+        guard let documentID = nativeEditorDocumentID, let languageOwnerID = languageDocumentOwner else { return nil }
+        return .init(documentID: documentID, languageOwnerID: languageOwnerID)
+    }
+
     private var completionRequest: CherriCompletionRequest {
         CherriCompletionRequest(source: text, selection: editPosition.selections.first)
     }
 
     private var currentContextualCompletions: [CherriCompletionItem] {
         guard completedRequest == completionRequest,
+              let lookup = completedLanguageLookup, lookup.owner == languageDocumentOwner,
+              languageDocuments.isCurrent(lookup),
               completedProviderGeneration == providerSession.generation else { return [] }
         return completionRequest.matchingItems(
             contextualCompletions.filter { $0.textEdit != nil && providerPermitsCompletion($0.label) }, prefix: completionContext?.prefix
@@ -655,25 +955,24 @@ struct CherriEditorView: View {
     }
 
     private func refreshContextualCompletions(for request: CherriCompletionRequest) async {
-        let providerGeneration = providerSession.generation
-        guard let position = request.position else {
+        let identity = providerCompletionIdentity
+        guard request.position != nil, let owner = languageDocumentOwner else {
             if request == completionRequest {
                 contextualCompletions = []
                 completedRequest = request
-                completedProviderGeneration = providerGeneration
+                completedLanguageLookup = nil
+                completedProviderGeneration = identity.generation
             }
             return
         }
-        let items = (try? await CherriCompiler.complete(
-            source: request.source, line: position.line, column: position.column
-        )) ?? []
-        // Source edits can precede selection notifications. Both invalidate the
-        // old request; a cancelled bridge call cannot publish stale candidates.
+        let lookup = try? await languageDocuments.query(owner: owner, sourcePosition: request, method: .completion)
         guard !Task.isCancelled, request == completionRequest,
-              providerGeneration == providerSession.generation else { return }
-        contextualCompletions = items.filter { providerPermitsCompletion($0.label) }
+              identity == providerCompletionIdentity else { return }
+        contextualCompletions = (lookup?.response.completion?.items ?? [])
+            .filter { providerPermitsCompletion($0.label) }
+        completedLanguageLookup = lookup
         completedRequest = request
-        completedProviderGeneration = providerGeneration
+        completedProviderGeneration = identity.generation
     }
 
     private func refreshDiagnostic() {

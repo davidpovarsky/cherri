@@ -1,0 +1,2 @@
+#include '../Mail.cherri'
+const x = pureArchiveMailMessages(pureMailDescriptorArchiveMessageIntent, ShortcutInput)

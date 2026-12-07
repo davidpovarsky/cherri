@@ -108,6 +108,83 @@ struct ProbeCompletionPlan: Sendable {
 }
 
 
+// Controlled adapter for the current native-language document seam. The exact
+// production publication methods and completion identity are extracted below.
+// These registrations contain only in-memory fixtures; no filesystem, C ABI,
+// real language service, SwiftUI or native editor runs in this probe.
+struct ProbeLanguageSnapshot: Equatable {
+    let source: String
+    let documentID: UUID?
+    let context: CherriDocumentCompileContext?
+
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.source.utf8.elementsEqual(rhs.source.utf8)
+            && lhs.documentID == rhs.documentID && lhs.context == rhs.context
+    }
+}
+enum ProbeLanguageMethod { case completion }
+struct ProbeLanguageCompletion { let items: [CherriCompletionItem] }
+struct ProbeLanguageResponse { let completion: ProbeLanguageCompletion? }
+struct ProbeLanguageLookup {
+    let owner: UUID
+    let generation: UInt64
+    let sourcePosition: CherriCompletionRequest
+    let response: ProbeLanguageResponse
+}
+@MainActor final class CherriNativeLanguageDocuments {
+    static let shared = CherriNativeLanguageDocuments()
+    private(set) var revision: UInt64 = 0
+    private var registrations: [UUID: () -> ProbeLanguageSnapshot?] = [:]
+    var analysisOwners: [UUID] = []
+    var completionOwners: [UUID] = []
+
+    func register(owner: UUID, snapshot: @escaping () -> ProbeLanguageSnapshot?) {
+        registrations[owner] = snapshot
+        revision += 1
+    }
+    func close(owner: UUID) {
+        registrations.removeValue(forKey: owner)
+        revision += 1
+    }
+    func invalidate() { revision += 1 }
+    private func snapshot(owner: UUID, source: String) throws -> ProbeLanguageSnapshot {
+        guard let current = registrations[owner]?(),
+              current.source.utf8.elementsEqual(source.utf8),
+              revision > 0, revision < UInt64(Int32.max) else { throw ProbeError() }
+        return current
+    }
+    private func validate(owner: UUID, snapshot: ProbeLanguageSnapshot,
+                          generation: UInt64) throws {
+        try Task.checkCancellation()
+        guard revision == generation, registrations[owner]?() == snapshot else { throw ProbeError() }
+    }
+    func analyze(owner: UUID, source: String) async throws -> ProbeAnalysis {
+        let original = try snapshot(owner: owner, source: source)
+        let generation = revision
+        analysisOwners.append(owner)
+        let result = try await CherriCompiler.analyze(source: source)
+        try validate(owner: owner, snapshot: original, generation: generation)
+        return result
+    }
+    func query(owner: UUID, sourcePosition: CherriCompletionRequest,
+               method: ProbeLanguageMethod) async throws -> ProbeLanguageLookup {
+        let original = try snapshot(owner: owner, source: sourcePosition.source)
+        guard let position = sourcePosition.position else { throw ProbeError() }
+        let generation = revision
+        completionOwners.append(owner)
+        let items = try await CherriCompiler.complete(
+            source: sourcePosition.source, line: position.line, column: position.column)
+        try validate(owner: owner, snapshot: original, generation: generation)
+        return ProbeLanguageLookup(owner: owner, generation: generation,
+            sourcePosition: sourcePosition,
+            response: ProbeLanguageResponse(completion: ProbeLanguageCompletion(items: items)))
+    }
+    func resetObservations() {
+        analysisOwners.removeAll()
+        completionOwners.removeAll()
+    }
+}
+
 enum ProbePreparationOutcome: Sendable { case ready, diagnostic, cancelled }
 struct ProbePreparationPlan: Sendable {
     var outcome: ProbePreparationOutcome = .ready
@@ -155,6 +232,14 @@ struct ProbeProviderSession {
     }
     enum Mode: String { case v2, legacy }
     var document = Document(text: "")
+    let languageDocumentOwner = UUID()
+    init() {
+        CherriNativeLanguageDocuments.shared.register(owner: languageDocumentOwner) { [weak self] in
+            guard let self else { return nil }
+            return ProbeLanguageSnapshot(source: self.document.text,
+                documentID: self.document.identity, context: self.currentBuildRequest.document)
+        }
+    }
     var fileDisplayName = "Controlled"
     var fileURL: URL? = nil
     let projectAssets = ProbeProjectAssets()
@@ -197,7 +282,20 @@ struct ProbeProviderSession {
     var providerSession = ProbeProviderSession()
     var completedProviderGeneration: UInt64 = 0
     var deniedProviderCompletions: Set<String> = []
-    init(_ request: CherriCompletionRequest) { completionRequest = request }
+    let languageDocuments = CherriNativeLanguageDocuments.shared
+    var languageDocumentOwner: UUID? = UUID()
+    var nativeEditorDocumentID: UUID? = UUID()
+    var providerMode = "v2"
+    var completedLanguageLookup: ProbeLanguageLookup?
+    init(_ request: CherriCompletionRequest) {
+        completionRequest = request
+        languageDocuments.register(owner: languageDocumentOwner!) { [weak self] in
+            guard let self else { return nil }
+            return ProbeLanguageSnapshot(source: self.completionRequest.source,
+                documentID: self.nativeEditorDocumentID, context: nil)
+        }
+    }
+    __ACTUAL_COMPLETION_IDENTITY__
     func providerPermitsCompletion(_ name: String) -> Bool { !deniedProviderCompletions.contains(name) }
     __ACTUAL_COMPLETION_METHOD__
 }
@@ -218,6 +316,7 @@ struct ProbeProviderSession {
     static func reset() {
         precondition(CherriCompiler.compilePlans.isEmpty && CherriCompiler.analysisPlans.isEmpty && CherriCompiler.completionPlans.isEmpty, "unconsumed actual adapter operation")
         CherriCompiler.receivedBuildRequests.removeAll()
+        CherriNativeLanguageDocuments.shared.resetObservations()
     }
     static func healthy(_ harness: WorkspaceHarness, source: String, marker: String) async {
         harness.document.text = source
@@ -682,13 +781,83 @@ struct ProbeProviderSession {
         }
     }
 
+    static func languageDocumentControls() async {
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "owned-invalid"
+            let compile = ProbeCompilePlan(source: "owned-invalid", outcome: .diagnostic("CURRENT"))
+            let analysis = ProbeAnalyzePlan(source: "owned-invalid", message: "OWNED_ANALYSIS")
+            await compile.release.release(); await analysis.release.release()
+            CherriCompiler.compilePlans.append(compile); CherriCompiler.analysisPlans.append(analysis)
+            await harness.build(signed: false)
+            let owners = CherriNativeLanguageDocuments.shared.analysisOwners
+            emit("language_analysis_owner_forwarded",
+                 owners == [harness.languageDocumentOwner]
+                 && harness.diagnostics.map(\.message) == ["OWNED_ANALYSIS"],
+                 ["exactOwner": owners == [harness.languageDocumentOwner],
+                  "diagnostics": harness.diagnostics.map(\.message)])
+            reset()
+        }
+        let request = CherriCompletionRequest(source: "sho", selection: NSRange(location: 3, length: 0))
+        for name in ["language_completion_owner_forwarded",
+                     "language_completion_owner_changed_drops_result",
+                     "language_completion_document_changed_drops_result",
+                     "language_completion_generation_changed_drops_result",
+                     "language_completion_closed_owner_drops_result"] {
+            let harness = CompletionHarness(request)
+            let owner = harness.languageDocumentOwner!
+            let plan = ProbeCompletionPlan(source: request.source, label: "OWNED_ITEM")
+            CherriCompiler.completionPlans.append(plan)
+            let task = Task { await harness.refreshContextualCompletions(for: request) }
+            await plan.started.wait()
+            switch name {
+            case "language_completion_owner_changed_drops_result":
+                harness.languageDocumentOwner = UUID()
+            case "language_completion_document_changed_drops_result":
+                harness.nativeEditorDocumentID = UUID()
+            case "language_completion_generation_changed_drops_result":
+                harness.languageDocuments.invalidate()
+            case "language_completion_closed_owner_drops_result":
+                harness.languageDocuments.close(owner: owner)
+            default: break
+            }
+            await plan.release.release(); await task.value
+            let accepted = name == "language_completion_owner_forwarded"
+            let lookup = harness.completedLanguageLookup
+            let exactLookup = lookup?.owner == owner && lookup?.sourcePosition == request
+            let okay = accepted
+                ? harness.contextualCompletions.map(\.label) == ["OWNED_ITEM"]
+                    && harness.completedRequest == request && exactLookup
+                : harness.contextualCompletions.isEmpty && harness.completedRequest == nil && lookup == nil
+            emit(name, okay && harness.languageDocuments.completionOwners == [owner],
+                 ["exactDispatchedOwner": harness.languageDocuments.completionOwners == [owner],
+                  "items": harness.contextualCompletions.map(\.label),
+                  "completed": harness.completedRequest != nil, "exactLookup": exactLookup])
+            reset()
+        }
+        for missing in [true, false] {
+            let harness = CompletionHarness(request)
+            harness.languageDocumentOwner = missing ? nil : UUID()
+            await harness.refreshContextualCompletions(for: request)
+            emit(missing ? "language_completion_missing_owner_does_not_dispatch"
+                         : "language_completion_unregistered_owner_does_not_dispatch",
+                 harness.languageDocuments.completionOwners.isEmpty
+                 && harness.contextualCompletions.isEmpty
+                 && harness.completedLanguageLookup == nil && harness.completedRequest == request,
+                 ["controlledBackendCalls": harness.languageDocuments.completionOwners.count,
+                  "items": harness.contextualCompletions.map(\.label),
+                  "completed": harness.completedRequest != nil])
+            reset()
+        }
+    }
+
     static func main() async {
         await workspaceControls()
         await additionalWorkspaceControls()
         await documentContextControls()
         await completionControls()
         await providerControls()
-        precondition(controls == 44)
+        await languageDocumentControls()
+        precondition(controls == 52)
         print("{\"event\":\"summary\",\"controls\":\(controls),\"failed\":\(failures),\"uiExecuted\":false,\"realCompilerExecuted\":false}")
         if failures != 0 { exit(1) }
     }

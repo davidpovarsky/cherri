@@ -1,0 +1,7 @@
+#include '../Maps.cherri'
+const places = "synthetic Maps entity collection"
+const firstSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationDriving, nil)
+const secondSession = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, places, places, pureMapsTransportationDriving)
+const repeatedUpdated = pureUpdateMapsNavigation(pureMapsDescriptorUpdateNavigationIntent, secondSession, places)
+const firstShownAnchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, places, places, "")
+const secondShownAnchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, places, places, "")

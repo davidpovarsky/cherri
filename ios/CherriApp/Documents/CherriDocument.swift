@@ -47,6 +47,16 @@ struct CherriDocument: FileDocument {
             && request.source.utf16.elementsEqual(text.utf16)
     }
 
+
+#if DEBUG
+    func editorActionValidity(_ request: CherriEditorActionRequest) -> [String: Bool] {
+        ["documentMatches": request.documentID == editorDocumentID,
+         "revisionMatches": request.revision == sourceRevision,
+         "sequenceMatches": request.sequence == editorActionSequence,
+         "sourceMatches": request.source.utf16.elementsEqual(text.utf16)]
+    }
+#endif
+
     init(text: String = CommandLine.arguments.contains("--uitesting") ? "" : "show(\"Hello from Cherri\")\n") {
         self.text = text
         startupObservationID = CherriStartupLifecycleObserver.shared == nil ? nil : CherriStartupLifecycleObserver.newDocumentID()

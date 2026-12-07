@@ -1,0 +1,68 @@
+{
+  "schema": "pure-pack-composed-actions-cases/1",
+  "purpose": "New actual consumer composition; no original component suite replay",
+  "compilerCallsPlanned": 7,
+  "cases": [
+    {
+      "name": "mixed",
+      "consumerExitCode": 0,
+      "compilerExitCode": 0,
+      "publicationCommitted": true
+    },
+    {
+      "name": "maps-missing-parameters",
+      "consumerExitCode": 1,
+      "compilerExitCode": 0,
+      "publicationCommitted": false,
+      "wireError": "E_ACTION"
+    },
+    {
+      "name": "mail-missing-parameters",
+      "consumerExitCode": 1,
+      "compilerExitCode": 0,
+      "publicationCommitted": false,
+      "wireError": "E_ACTION"
+    },
+    {
+      "name": "maps-void-cross-family",
+      "consumerExitCode": 1,
+      "compilerExitCode": 0,
+      "publicationCommitted": false,
+      "wireError": "E_VOID_REFERENCE"
+    },
+    {
+      "name": "mail-void-cross-family",
+      "consumerExitCode": 1,
+      "compilerExitCode": 0,
+      "publicationCommitted": false,
+      "wireError": "E_VOID_REFERENCE"
+    },
+    {
+      "name": "images-shortcut-input",
+      "consumerExitCode": 1,
+      "compilerExitCode": 0,
+      "publicationCommitted": false,
+      "wireError": null
+    },
+    {
+      "name": "images-nil",
+      "consumerExitCode": 1,
+      "compilerExitCode": 0,
+      "publicationCommitted": false,
+      "wireError": null
+    }
+  ],
+  "nativeExecutionCalls": 0,
+  "sourceFiles": {
+    "mail-void-cross-family/main.cherri": "3ad4a0479c350f33db191ca388357070fa4ec81f4b525084f330ac6c2dd99ee3",
+    "images-nil/main.cherri": "02af08d09170605e828939ed9a75e6d797d154059415165a54e89f30e6e1a8ee",
+    "maps-void-cross-family/main.cherri": "5bac14c6ee988aa9c69b6a9d7f3141acec5a1b8aa1b04aab848d6a5fc06c7bbf",
+    "mail-missing-parameters/main.cherri": "6b906281f405ad61c6f775650b6cb24b661b26352c83c245dad2b3e8728b1ec9",
+    "mixed/main.cherri": "cb5f9303237221b5e25e38b4c957c394bf92711e1d5f808052293a208c97fb91",
+    "maps-missing-parameters/main.cherri": "f6d94e7c66e55978c4d722b2dbbdeb3c549d147693c240b1464eb1df068ad4a0",
+    "images-shortcut-input/main.cherri": "f8bd558d7036534484ef05d566762d5e9e5f56e8576a99aba5ec3b370c1d391f",
+    "mixed/parts/inputs.cherri": "35b7c92d7156df3c5f3d2aaa908d03bc0e5b5a13b3449b26ba4cca9b045c8389"
+  },
+  "priorIneffectiveControlCompilerCalls": 1,
+  "controlCorrection": "Original zero-argument custom alias emitted no action. Use original rawAction known-ID syntax for omitted native parameter maps. Prior output and expectation failure preserved."
+}

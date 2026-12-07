@@ -1,0 +1,8 @@
+#include 'actions/photos'
+
+// Unchanged original producer declarations, without the new setter.
+const reminderA = "public synthetic reminder A"
+const reminderB = "public synthetic reminder B"
+const photoOne = selectPhotos(false)
+const photoMany = selectPhotos(true)
+nothing()

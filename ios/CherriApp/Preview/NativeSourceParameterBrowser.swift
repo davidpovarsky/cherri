@@ -69,7 +69,8 @@ struct NativeSourceParameterBrowser: View {
         return NativeSourceExpressionView(title: region.label, original: original,
                                            context: compiled.sourceRequest.source, offset: region.range.lowerBound) { updated in
             let published = try await onSave(NativeSourceParameterEdit(
-                compilationID: compiled.id, region: region, expectedExpression: original, replacement: updated
+                compilationID: compiled.id, region: region, expectedExpression: original, replacement: updated,
+                origin: direct ? .nativeCard : .sourceBrowser
             ))
             guard published else { throw NativeSourceExpressionIndex.Failure.stale }
             dismiss()
@@ -138,7 +139,7 @@ struct NativeSourceExpressionView: View {
                             }
                             field(title: NativeSourceParameterText.text("Value"), range: row.value, value: collection.index.text(row.value))
                             Button(role: .destructive) {
-                                attempt { try collection.removing(row) }
+                                attempt { try collection.checked(against: draft).removing(row) }
                             } label: {
                                 Image(systemName: "minus.circle.fill")
                             }
@@ -148,7 +149,7 @@ struct NativeSourceExpressionView: View {
                         }
                     }
                     Button(NativeSourceParameterText.text("Add Item"), systemImage: "plus.circle") {
-                        attempt { try collection.appending() }
+                        attempt { try collection.checked(against: draft).appending() }
                     }
                     .accessibilityIdentifier("nativeSourceAddItem")
                 }

@@ -1,0 +1,7 @@
+// compile-only: This queries the user's Notes library if executed.
+// Original upstream examples at 0a56df7d2072f61b94cc2be3ffd0486ce33678c3.
+filterNotes()
+filterNotes("Last Modified Date")
+filterNotes("Last Modified Date", "Latest First")
+filterNotes("Name", "A to Z", 10)
+filterNotes(nil, nil, 3)

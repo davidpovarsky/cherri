@@ -22,16 +22,17 @@ import (
 // fields are omitted rather than invented.
 
 type catalogParameter struct {
-	Name       string   `json:"name"`
-	Key        string   `json:"key,omitempty"`
-	Type       string   `json:"type"`
-	Optional   bool     `json:"optional,omitempty"`
-	Infinite   bool     `json:"infinite,omitempty"`
-	Reference  bool     `json:"reference,omitempty"`
-	Literal    bool     `json:"literal,omitempty"`
-	Enum       string   `json:"enum,omitempty"`
-	EnumValues []string `json:"enumValues,omitempty"`
-	Default    *string  `json:"default,omitempty"`
+	Name                string   `json:"name"`
+	Key                 string   `json:"key,omitempty"`
+	Type                string   `json:"type"`
+	Optional            bool     `json:"optional,omitempty"`
+	Infinite            bool     `json:"infinite,omitempty"`
+	Reference           bool     `json:"reference,omitempty"`
+	Literal             bool     `json:"literal,omitempty"`
+	CompileTimeMetadata bool     `json:"compileTimeMetadata,omitempty"`
+	Enum                string   `json:"enum,omitempty"`
+	EnumValues          []string `json:"enumValues,omitempty"`
+	Default             *string  `json:"default,omitempty"`
 }
 
 type catalogActionInfo struct {
@@ -68,7 +69,7 @@ type catalogActionInfo struct {
 // AppIntentDescriptor; unspecified optional fields are omitted rather than
 // invented.
 type catalogAppIntent struct {
-	Name                    string `json:"name"`
+	Name                    string `json:"name,omitempty"`
 	BundleIdentifier        string `json:"bundleIdentifier"`
 	AppIntentIdentifier     string `json:"appIntentIdentifier"`
 	TeamIdentifier          string `json:"teamIdentifier,omitempty"`
@@ -127,14 +128,15 @@ func buildActionCatalog() []catalogActionInfo {
 		parameters := make([]catalogParameter, 0, len(definition.parameters))
 		for _, parameter := range definition.parameters {
 			item := catalogParameter{
-				Name:      parameter.name,
-				Key:       parameter.key,
-				Type:      string(parameter.validType),
-				Optional:  parameter.optional || parameter.defaultValue != nil,
-				Infinite:  parameter.infinite,
-				Reference: parameter.ref,
-				Literal:   parameter.literal,
-				Enum:      parameter.enum,
+				Name:                parameter.name,
+				Key:                 parameter.key,
+				Type:                string(parameter.validType),
+				Optional:            parameter.optional || parameter.defaultValue != nil,
+				Infinite:            parameter.infinite,
+				Reference:           parameter.ref,
+				Literal:             parameter.literal,
+				CompileTimeMetadata: parameter.compileTimeMetadata,
+				Enum:                parameter.enum,
 			}
 			if parameter.enum != "" {
 				item.EnumValues = append([]string(nil), enumerations[parameter.enum]...)

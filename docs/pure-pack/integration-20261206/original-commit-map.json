@@ -1,0 +1,133 @@
+{
+  "schema": "pure-original-commit-integration/1",
+  "commits": [
+    {
+      "original": "374c24ddd9ee4960215777349449e52708b703f2",
+      "integrated": "a8ed26839a178ae93789b02859f27109cce02508",
+      "originalPurePatchID": "45aae60de7762c6763d14461135e69f7b16c3797",
+      "integratedPurePatchID": "45aae60de7762c6763d14461135e69f7b16c3797",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "3fb4a4bf3f43290745086e282a0bc526c7c3e1d7",
+      "integrated": "ac51683162b5ee4701797a2d1da77546069f28b0",
+      "originalPurePatchID": "94364d360c226fc62d643901a926648e54a9f101",
+      "integratedPurePatchID": "94364d360c226fc62d643901a926648e54a9f101",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+      "integrated": "633f091b809d3bd0e591a1803892171dfe7a7910",
+      "originalPurePatchID": "4e99ee01bec65824787d07cbce541ee98bae7602",
+      "integratedPurePatchID": "4e99ee01bec65824787d07cbce541ee98bae7602",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "b351b4f342a5530ef5ab4d12554abaa5739e5d13",
+      "integrated": "5d54429f66afe5956fb97c7b703504b60c949163",
+      "originalPurePatchID": "b8ba1cdef91df1f8783f51555fea3baffaef0bab",
+      "integratedPurePatchID": "b8ba1cdef91df1f8783f51555fea3baffaef0bab",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "42c97d66aabed22294c633c4cc1cc5586c157e7d",
+      "integrated": "2606965edd966ff0327f7ed18e60a4dd1cec347c",
+      "originalPurePatchID": "a2242a179f773d58305e8c257ad9f5b1a98a1364",
+      "integratedPurePatchID": "a2242a179f773d58305e8c257ad9f5b1a98a1364",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "ed6078f54352be5251a8208cbcef168b412d3e3a",
+      "integrated": "fe6fc58c2063603877c5f7752807d1af3470d12e",
+      "originalPurePatchID": "15fe8c73328af136876f6412aefc76b5152ad326",
+      "integratedPurePatchID": "15fe8c73328af136876f6412aefc76b5152ad326",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "4d30d1b580e85de1c675b60f877afdae17eb80fc",
+      "integrated": "d86186a5d4ef8e330e4c575fdb7abc3ab6ed780f",
+      "originalPurePatchID": "58a0af5a7fa07b8efc51e16833450f16e1fef520",
+      "integratedPurePatchID": "58a0af5a7fa07b8efc51e16833450f16e1fef520",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "8c4e11dc9d3a9df25a613881662eac32011f72a8",
+      "integrated": "0e75ed085c95c76811ac91542895419c751de7aa",
+      "originalPurePatchID": "daf0c7bd5faf07edaa0d91c69a7315a48ec8f5ff",
+      "integratedPurePatchID": "daf0c7bd5faf07edaa0d91c69a7315a48ec8f5ff",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "636ad9bec0d4e4d4fddd20b574fb723660fbfef8",
+      "integrated": "ad524767eab9416b3b0b01a0fd02bc194c2973ab",
+      "originalPurePatchID": "e237770b47ac38f34b1df726fa9566b19e0111f4",
+      "integratedPurePatchID": "e237770b47ac38f34b1df726fa9566b19e0111f4",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "22dd6456b6d2a1ea426b7aa8c33c840030b3403e",
+      "integrated": "5169ae2db883bba7124d439f08190f35ac7a9372",
+      "originalPurePatchID": "2507661c6a4c4868f7c320d88451de4871d3dc37",
+      "integratedPurePatchID": "2507661c6a4c4868f7c320d88451de4871d3dc37",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "6e557a0ce72af8a0a0cb4b85225539f6f14638cd",
+      "integrated": "9b471fbb8ef48ba6576214d332174c6acd445be5",
+      "originalPurePatchID": "f0bc5cefa2f0c672283e11a3fb7243ddbae31a24",
+      "integratedPurePatchID": "f0bc5cefa2f0c672283e11a3fb7243ddbae31a24",
+      "purePatchEquivalent": true
+    },
+    {
+      "original": "88e7c2a7611594b7fd3f24b3cfaa65e61aea4515",
+      "integrated": "988af109508dcf93255a063bc47b0a514c420b75",
+      "originalPurePatchID": "5bd1a3655a84a76ccdbf6428c73d83e25a4de396",
+      "integratedPurePatchID": "5bd1a3655a84a76ccdbf6428c73d83e25a4de396",
+      "purePatchEquivalent": true
+    }
+  ],
+  "infrastructureProvenance": [
+    {
+      "name": "Checked unsigned consumer for the composed Pure Apple Actions Pack",
+      "originalFirstForkCommit": "374c24ddd9ee4960215777349449e52708b703f2",
+      "integratedFirstForkCommit": "a8ed26839a178ae93789b02859f27109cce02508",
+      "originalEntry": {
+        "name": "Checked unsigned consumer for the composed Pure Apple Actions Pack",
+        "firstForkCommit": "374c24ddd9ee4960215777349449e52708b703f2",
+        "locations": [
+          "tools/pure-pack-consumer/compile_pack.py",
+          "tools/pure-pack-consumer/consumer.lock.json",
+          "tools/pure-pack-consumer/test_compile_pack.py",
+          "tools/pure-pack-consumer/fixtures",
+          "tools/pure-pack-consumer/qualification.json",
+          "tools/pure-pack-consumer/README.md"
+        ],
+        "reason": "The composed30-module Pack had a verified assembler and full-document gate but no checked authored-project consumer; the installed original wrapper still assumes20 modules.",
+        "change": "Stage unchanged source/index/modules beside the entry, invoke the pinned original compiler through the existing sealed executable/process helper, apply unchanged filter and composed gates to the whole output, and atomically publish only the validated bytes. Preserve old output on precommit failure and distinguish committed or unknown postcommit outcomes.",
+        "evidence": "One initial interpreter capability refusal made0compiler calls/0test runs and preserved its28-byte destination. A separate system-Python continuation made exactly3compiler calls(0/0/1), with consumer exits0/1/1;24unique focused methods passed once. The successful7-action/6UUID/4setter/5back-reference typed graph and whole baseline header matched. Original result2ac7ad75f26d8c9fde1fc0296e042389575be6d0ab7653da79d1a2994b148b29. Independent original-output peer8e81e48540f7d1536763b56da66048aeba0996c9671378345dc395aea02afa3e verified1182conditions/676files without replay.",
+        "note": "Infrastructure only. Original Pure/service/components/installed wrapper remain unchanged; no signing, deployment, native runtime, TestFlight or complete15-action coverage credit. Failure receipts remain failures and originals stay separate from public summaries."
+      }
+    },
+    {
+      "name": "Original Pure named-output Reminder Images setter extension",
+      "originalFirstForkCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+      "integratedFirstForkCommit": "633f091b809d3bd0e591a1803892171dfe7a7910",
+      "originalEntry": {
+        "name": "Original Pure named-output Reminder Images setter extension",
+        "firstForkCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
+        "locations": [
+          "tools/pure-pack-reminder-images/reminder_images_setter.cherri",
+          "tools/pure-pack-reminder-images/verify_reminder_images.py",
+          "tools/pure-pack-reminder-images/fixtures",
+          "tools/pure-pack-reminder-images/manifest.json",
+          "tools/pure-pack-reminder-images/qualification.json",
+          "tools/pure-pack-reminder-images/README.md"
+        ],
+        "reason": "The retained native Reminder Images property uses an attachment parameter, while the original Pure source lacks the editReminder callable and the closed composed package does not yet include an Images profile.",
+        "change": "Provide an opt-in original-DSL setter using the retained WFReminderContentItemImages/WFInput variable attachment contract, exact Images property and Set mode, without ValueLabel. Reuse the unchanged full-document named-output reference primitive and reject unsupported forms without rewriting output.",
+        "evidence": "Eight actual compiler calls include one preserved duplicate-basic parser failure and seven corrected calls with exits 0/0/1/1/1/0/0. The second qualification remained FAIL at a ShortcutInput-header oracle preflight before methods. A separate zero-compiler continuation used the same four original Plists and passed eleven distinct methods: full nine-action/four-setter/eight-UUID/eight-back-reference typed graph and whole headers; unsupported global/nil outputs remain rejected. Artifact result e9658eb44d588a073448b5d3d8009ba4d038039c7e513d9242a54ac847343d15; independent original-output peer 137cac1f5452d78a66797b0519a515cb73771bc3f62bfe5440d35bc26dec1457 checked 402 conditions/287 full-file reads without replay.",
+        "note": "Infrastructure component only; synthetic Reminder targets and compiled photo selectors do not prove Reminder/image content types. No native, signing, installed package or 31-module/17-profile release credit. Both original failure receipts remain unchanged."
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+// Synthetic source-authoring/import fixture; supplied entities are not enumerated.
+// Native platform and parameter boundaries remain in the canonical metadata.
+let savedShortcut=renameShortcut(ShortcutInput,name:"Cherri — קיצור <&> 🙂")
+addShortcutToHomeScreen(savedShortcut,title:"",image:ShortcutInput)
+changeShortcutIcon(savedShortcut)
+let enabled=getShortcutAttribute("showInShareSheet",shortcut:savedShortcut)
+setShortcutAttribute("turn",attribute:"showInShareSheet",shortcut:savedShortcut,state:enabled)
+moveShortcutsToFolder(savedShortcut,folder:ShortcutInput)
+openShortcutsFolder(ShortcutInput)

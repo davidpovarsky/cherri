@@ -2,10 +2,25 @@ import Foundation
 import CryptoKit
 
 struct NativeSourceParameterEdit: Sendable {
+    enum Origin: Sendable, Equatable {
+        case sourceBrowser
+        case nativeCard
+    }
+
     let compilationID: UUID
     let region: NativeSourceExpressionIndex.Region
     let expectedExpression: String
     let replacement: String
+    let origin: Origin
+
+    init(compilationID: UUID, region: NativeSourceExpressionIndex.Region,
+         expectedExpression: String, replacement: String, origin: Origin = .sourceBrowser) {
+        self.compilationID = compilationID
+        self.region = region
+        self.expectedExpression = expectedExpression
+        self.replacement = replacement
+        self.origin = origin
+    }
 }
 
 enum NativeSourceParameterTransaction {
@@ -28,6 +43,7 @@ enum NativeSourceParameterTransaction {
                               actions: [NativeShortcutAction]) -> [Int: [NativeSourceExpressionIndex.Region]] {
         guard compiled.actualMode == "v2", let map = compiled.previewSourceMap,
               map.supportsNativeSourceEditing, map.mode == compiled.actualMode,
+              CherriPreviewFunctionOrigins.declarationRanges(in: map, source: compiled.sourceRequest.source) != nil,
               map.name == compiled.name,
               map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
               map.document == compiled.sourceRequest.document,
@@ -45,7 +61,17 @@ enum NativeSourceParameterTransaction {
             guard let matches = entries[action.id], matches.count == 1, let entry = matches.first,
                   entry.actionIdentifier == action.identifier,
                   entry.callStart >= 0, entry.callStart < entry.callEnd, entry.callEnd <= sourceCount else { continue }
-            result[action.id] = byCall[entry.callStart..<entry.callEnd]
+            let regions = byCall[entry.callStart..<entry.callEnd]
+            if entry.function != nil {
+                result[action.id] = regions?.filter { region in
+                    entry.parameters.contains {
+                        $0.argumentStart == region.range.lowerBound
+                            && $0.argumentEnd == region.range.upperBound
+                    }
+                }
+            } else {
+                result[action.id] = regions
+            }
         }
         // Literal collection bindings are not necessarily direct action calls
         // and may therefore be absent from the call sidecar. A narrowly scoped
@@ -98,8 +124,9 @@ enum NativeSourceParameterTransaction {
                       publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
         let original = transaction.original
+        let availableRegions = regions(compiled: original, catalog: catalog)
         guard original.actualMode == "v2", edit.compilationID == original.id,
-              regions(compiled: original, catalog: catalog).contains(edit.region) else {
+              availableRegions.contains(edit.region) else {
             throw NativeSourceExpressionIndex.Failure.stale
         }
         let index = try NativeSourceExpressionIndex(original.sourceRequest.source)
@@ -107,11 +134,35 @@ enum NativeSourceParameterTransaction {
             throw NativeSourceExpressionIndex.Failure.stale
         }
         if edit.replacement.utf8.elementsEqual(edit.expectedExpression.utf8) { return false }
+        if edit.origin == .nativeCard {
+            // Card intent is captured by the UI, independently of this map.
+            // Recheck the existing call or named-collection join; missing
+            // metadata must not turn a card into a source-browser edit.
+            let mapped = mappedRegions(compiled: original, all: availableRegions,
+                                       actions: try NativeShortcutAction.decode(original.plist))
+            guard mapped.values.filter({ $0.contains(edit.region) }).count == 1 else {
+                throw NativeSourceExpressionIndex.Failure.stale
+            }
+        }
         try await validate(edit.replacement)
         guard !Task.isCancelled, isCurrent() else { return false }
         let source = try NativeSourceExpressionIndex.replacing(
             original.sourceRequest.source, range: edit.region.range, with: edit.replacement
         )
+        if let target = try mappedArgument(compiled: original, region: edit.region, origin: edit.origin) {
+            // Every card argument and every mapped v3 browser argument uses
+            // the original C validator. Older authentic card maps retain
+            // their original versioned bridge contract.
+            let response = try await CherriCompiler.editPreviewSource(
+                compiled: original, actionIndex: target.index,
+                parameterKey: target.key, newExpression: edit.replacement
+            )
+            guard !Task.isCancelled, isCurrent() else { return false }
+            guard response.ok, let validated = response.source,
+                  validated.utf8.elementsEqual(source.utf8) else {
+                throw NativeSourceExpressionIndex.Failure.stale
+            }
+        }
         let request = original.sourceRequest.replacingSource(source)
         let rebuilt = try await compile(request)
         guard !Task.isCancelled, isCurrent() else { return false }
@@ -120,6 +171,56 @@ enum NativeSourceParameterTransaction {
         }
         try publish(source, rebuilt)
         return true
+    }
+
+    /// Only a source-browser argument may be genuinely unmapped. Card intent
+    /// survives absent entries, parameters, owners and version downgrades.
+    /// Named collection bindings retain their separately verified source join.
+    private static func mappedArgument(
+        compiled: CompiledShortcut, region: NativeSourceExpressionIndex.Region,
+        origin: NativeSourceParameterEdit.Origin
+    ) throws -> (index: Int, key: String)? {
+        let requiresMapping = origin == .nativeCard
+        guard let map = compiled.previewSourceMap else {
+            guard !requiresMapping else { throw NativeSourceExpressionIndex.Failure.stale }
+            return nil
+        }
+        // A v3 owner cannot become an unchecked source-browser edit by
+        // downgrading its map version or supplying an unsupported version.
+        guard map.supportsNativeSourceEditing else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        guard map.version == 3 || requiresMapping else { return nil }
+        guard map.supportsNativeSourceEditing, compiled.actualMode == "v2",
+              map.mode == compiled.actualMode, map.name == compiled.name,
+              map.buildProfile == compiled.sourceRequest.buildProfile.rawValue,
+              map.document == compiled.sourceRequest.document,
+              map.sourceSHA256 == digest(Data(compiled.sourceRequest.source.utf8)),
+              map.plistSHA256 == digest(compiled.plist),
+              CherriPreviewFunctionOrigins.declarationRanges(in: map, source: compiled.sourceRequest.source) != nil else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        guard case .argument(let call) = region.origin else { return nil }
+        let entries = map.entries.filter { $0.callStart == call.lowerBound && $0.callEnd == call.upperBound }
+        guard !entries.isEmpty else {
+            guard !requiresMapping else { throw NativeSourceExpressionIndex.Failure.stale }
+            return nil
+        }
+        guard entries.count == 1, let entry = entries.first else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        let parameters = entry.parameters.filter {
+            $0.argumentStart == region.range.lowerBound && $0.argumentEnd == region.range.upperBound
+        }
+        guard !parameters.isEmpty else {
+            guard !requiresMapping else { throw NativeSourceExpressionIndex.Failure.stale }
+            return nil
+        }
+        guard parameters.count == 1, let parameter = parameters.first,
+              map.entries.filter({ $0.actionIndex == entry.actionIndex }).count == 1 else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        return (entry.actionIndex, parameter.wireKey)
     }
 
     private static func digest(_ data: Data) -> String {

@@ -1,0 +1,6 @@
+#include 'actions/calendar'
+
+// Original Pure does not declare editReminder; no extension is included.
+const reminder = "public synthetic reminder"
+const images = "public synthetic image placeholder"
+editReminder(reminder, "Images", images)

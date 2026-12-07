@@ -1,0 +1,279 @@
+{
+  "schema": "cherri-next-independent-peer-review/1",
+  "utc": "2026-12-06T00:33:31.166983+00:00",
+  "reviewerAgent": "agent-4d23f274d98447498018dd5e4b04da69",
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "component": "Pure Evernote standalone extension",
+  "status": "ACCEPT_SCOPED_SOURCE_AND_RETAINED_QUALIFICATION",
+  "sourcePins": {
+    "evernote.cherri": "32ec26cfe3eb5819fd795bc00c96974e913c45a98febbd59aa3eaff771287163",
+    "verify_evernote.py": "bb6d97fcb830a077f63401ccd982045719cd368d99f3084ca41c54c29b22849c",
+    "test_evernote.py": "6fc3aa3b9f7c436bbb314ff7290b9433f9369ffc216cf87491ef5de95e79940a",
+    "run_original_pure.py": "114419cbb936bae23280871eb775e74f21d0cf78ed8432652cdcf3202ccafe0e",
+    "native-contract.json": "ee13e51318204d9180c32b754c23b2e4d95ced0821b361a5e302043c9feda16a",
+    "README.md": "f5044ea49b77dceb484c9fa7cbf3bdbd349b79889d953485c744cff1ccb74c6f",
+    "manifest.json": "ec5e59814ac4e03c19b5500bd478ae5525da0e94587dee0b04bba8786c2c25ae"
+  },
+  "readSource": [
+    "All five original-Pure declarations",
+    "Complete guard and all17 test methods",
+    "Original-capture runner and frozen shared reference validator",
+    "Actual native metadata exact PR37 Git object",
+    "Both complete authored workflow fixtures and declared baseline/candidate exits"
+  ],
+  "independentChecks": {
+    "actualNamedMethods": 17,
+    "actualFailures": 0,
+    "actualSkipped": 0,
+    "retainedMembersVerified": 58,
+    "actualProducerTrackedFiles": 112,
+    "actualProducerBinarySHA256": "cb13cdbb1757783f21d81873fd2d907d6ad14ed0de5fe966ffffe7f2a8336046",
+    "sourceAndBinaryUnchanged": true,
+    "nativeFields": 10,
+    "nativeMetadataByteIdenticalToPR37": true,
+    "workflowSizes": [
+      12,
+      12
+    ],
+    "baselineOutcomes": 5,
+    "candidateOutcomes": 11,
+    "guardCLIExitCodes": [
+      0,
+      1
+    ]
+  },
+  "findings": [
+    "All five identifiers and ten exposed fields derive from actual bundled native metadata; uninstantiated notebook/tag fields are absent and rejected.",
+    "Tests compare strict recursively typed full workflow trees including original header, UUID/reference graph, Hebrew/astral UTF16 ranges, numeric/Boolean types and optional presence.",
+    "Dynamic string enum carrier is rejected, not rewritten or represented as supported; earlier unique named ActionOutput policy is explicit.",
+    "Guard is read-only and scoped: unrelated action parameters and runtime content subtypes remain unverified; original Pure Boolean producer is preserved."
+  ],
+  "limitations": [
+    "No reviewer compiler/test/native/provider/signing execution",
+    "No authenticated Evernote/deletion operation",
+    "Assembly/consumer integration and product acceptance remain separate owner gates"
+  ],
+  "reviewerExecutions": {
+    "compiler": 0,
+    "testSuite": 0,
+    "native": 0,
+    "provider": 0
+  },
+  "priorReviewAttempt": "job_966dd00e6364 failed Python SyntaxError before any verification/write; corrected reviewer-only syntax here",
+  "retainedMemberHashes": {
+    "evidence/baseline-01/fixtures/cases.json": "9d42f32a7e69676b90a40f6e82b1bc6bccd030cc63c6c4863affddb788484ff3",
+    "evidence/baseline-01/fixtures/missing-append.cherri": "61b5e7f57a5a1acebac2e153af8c6b502e83950fda237552f790b1425f6ba5db",
+    "evidence/baseline-01/fixtures/missing-create.cherri": "8d021287ba0917d8b050741200d42fda33887e2abe73c100fb502d0e74ab954f",
+    "evidence/baseline-01/fixtures/missing-delete.cherri": "9f4dde678ae2665b59744325ce3d8db7ce95ca277c028ae257554f3a520bd60c",
+    "evidence/baseline-01/fixtures/missing-get.cherri": "a1325533d20ef193b749362ec5813a357c7aeee891bbbfc26809ef7621e347a4",
+    "evidence/baseline-01/fixtures/missing-link.cherri": "e7ef95e32bc6a20b4722e01642b363efb72b81d4578fcba44ae72022c63f04f2",
+    "evidence/baseline-01/originals/missing-create.stdout.original": "5e957c4e9be63d36121ff772f9f85e230a7abb31a5af2a44826916e27bfa2480",
+    "evidence/baseline-01/originals/missing-create.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/originals/missing-append.stdout.original": "d50e4ecc093683ffedfce9a2e5c663ecffe231d506ab9628c2b6e78f33e2b243",
+    "evidence/baseline-01/originals/missing-append.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/originals/missing-get.stdout.original": "d097dfe0277a39eb530ef30092ae8c290d6d775710a1493b9c129615e9c4ea5e",
+    "evidence/baseline-01/originals/missing-get.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/originals/missing-link.stdout.original": "cb32090f3a5c25a593f10554f3cfc6dfcedca8bf4b1ecadaae10276c037e655a",
+    "evidence/baseline-01/originals/missing-link.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/baseline-01/originals/missing-delete.stdout.original": "0ca5763a07291944bc4618e86976b5a457f930ce7402858e70bcae287bbc3378",
+    "evidence/baseline-01/originals/missing-delete.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/evernote.cherri": "32ec26cfe3eb5819fd795bc00c96974e913c45a98febbd59aa3eaff771287163",
+    "evidence/candidate-01/fixtures/cases.json": "9d42f32a7e69676b90a40f6e82b1bc6bccd030cc63c6c4863affddb788484ff3",
+    "evidence/candidate-01/fixtures/full.cherri": "64d618403b1277fbafe8112a46a624d18ae3a572ee651c5fc1b486a23f7dfdc9",
+    "evidence/candidate-01/fixtures/optional.cherri": "0c69add52bb6425cd2cfe288f0e60d251e5b5d392b05a4cd4bd4a1e830bb556f",
+    "evidence/candidate-01/fixtures/original-header.cherri": "7e379add454cd347575f799c65dd2884ca94be971497cb44215d2245480b16f3",
+    "evidence/candidate-01/fixtures/reject-count-type.cherri": "910f323f44572296baf919ae5e02c36439a740904e15256097386a33ce9ce6e0",
+    "evidence/candidate-01/fixtures/reject-dynamic-mode.cherri": "69d4d1f4516e984c9655a06ee383333560d229f9dd9bffc95e07ecbd51a73e16",
+    "evidence/candidate-01/fixtures/reject-input-note.cherri": "0d1b15cb2ed3344b59eb70c4394abcbc235b36b553ca226921335960a0d1d8c3",
+    "evidence/candidate-01/fixtures/reject-link-type.cherri": "c12eb58be13d8f26947ca32ff89a73b0f47845cc464d44ed91bf91e8b7c40ac4",
+    "evidence/candidate-01/fixtures/reject-literal-note.cherri": "10624257862a57d4c7a50685ebef8545b2995a5d77d4c0ba255bdb6f97c642a0",
+    "evidence/candidate-01/fixtures/reject-mode.cherri": "6310743483f608e859dcc0d3b913c1b799436c5250101dbbee5959fba9c659bd",
+    "evidence/candidate-01/fixtures/reject-mutable-note.cherri": "9be49d507e6512f3d181e5b1db3ebafd302b946609d57f03d77ef183b0bcccad",
+    "evidence/candidate-01/fixtures/reject-required-nil.cherri": "aef83acb9fff7445fdf61d747b9fa8b5234cee0c120477e43ccbd4670927f1d0",
+    "evidence/candidate-01/originals/full.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/full.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/full_unsigned.shortcut": "d221195a90a5a91532639682b10e3cc862e30b61026b5e2e1b4f28c70987cd61",
+    "evidence/candidate-01/originals/optional.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/optional.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/optional_unsigned.shortcut": "f54b90152f439cc8bfe9321f1b06cee52f0073619f66e05c58575dcfc09d7e88",
+    "evidence/candidate-01/originals/original-header.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/original-header.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/original-header_unsigned.shortcut": "ded24d8c09428aaaa68c67ab06643df912228cbca0803282a3a3e2f59eb763d7",
+    "evidence/candidate-01/originals/reject-mode.stdout.original": "d370a436476d0db743d0f18ef5d1c4e07c188d96594f1490f372a3f079f2c373",
+    "evidence/candidate-01/originals/reject-mode.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-dynamic-mode.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-dynamic-mode.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/reject-dynamic-mode_unsigned.shortcut": "600328c7e95e0ddb3e4a46d2acfd07f167da402c6c602d1f70dc0fbd07fe3891",
+    "evidence/candidate-01/originals/reject-required-nil.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-required-nil.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/reject-required-nil_unsigned.shortcut": "caa747dc2a51e716f285725bd351152b710f88cdbe7846668f2202a31b0c1cb5",
+    "evidence/candidate-01/originals/reject-literal-note.stdout.original": "fe2e89849aa0b2360175ce24dd90c3d71a9ff40a216398fa79bab796e9969e0c",
+    "evidence/candidate-01/originals/reject-literal-note.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-input-note.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-input-note.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/reject-input-note_unsigned.shortcut": "2d54c2a8003f53956eefc6aac41c84b7495394f0244e616651cec2dcdc07cc62",
+    "evidence/candidate-01/originals/reject-mutable-note.stdout.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-mutable-note.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/fixtures/reject-mutable-note_unsigned.shortcut": "1c62ce5560db2bd2d035218a32da6429a3cce680424986ebc2282e3269d1320c",
+    "evidence/candidate-01/originals/reject-count-type.stdout.original": "44759a9a9cc1331b0edf9ed8c50e743f5feae0d5bc6208b791fef507e4c12f85",
+    "evidence/candidate-01/originals/reject-count-type.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/candidate-01/originals/reject-link-type.stdout.original": "69b5636bbf25502bdeef8d2a1a51ca13d3defb09680f909058dcabe7104d8c6f",
+    "evidence/candidate-01/originals/reject-link-type.stderr.original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "wireSummary": [
+    {
+      "fixture": "full",
+      "sha256": "d221195a90a5a91532639682b10e3cc862e30b61026b5e2e1b4f28c70987cd61",
+      "actions": 12,
+      "nativeRows": [
+        {
+          "index": 4,
+          "id": "is.workflow.actions.evernote.new",
+          "parameterTypes": {
+            "WFEvernoteNoteTitle": "dict",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 5,
+          "id": "is.workflow.actions.evernote.append",
+          "parameterTypes": {
+            "WFEvernoteNotesTitleSearch": "dict",
+            "WFEvernoteWriteMode": "str",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 6,
+          "id": "is.workflow.actions.evernote.get",
+          "parameterTypes": {
+            "WFEvernoteNotesCount": "float",
+            "WFEvernoteNotesTitleSearch": "dict"
+          }
+        },
+        {
+          "index": 7,
+          "id": "is.workflow.actions.evernote.getlink",
+          "parameterTypes": {
+            "WFEvernoteShareInAppLink": "bool",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 8,
+          "id": "is.workflow.actions.evernote.getlink",
+          "parameterTypes": {
+            "WFEvernoteShareInAppLink": "bool",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 9,
+          "id": "is.workflow.actions.evernote.get",
+          "parameterTypes": {
+            "WFEvernoteNotesCount": "dict",
+            "WFEvernoteNotesTitleSearch": "dict"
+          }
+        },
+        {
+          "index": 10,
+          "id": "is.workflow.actions.evernote.getlink",
+          "parameterTypes": {
+            "WFEvernoteShareInAppLink": "dict",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 11,
+          "id": "is.workflow.actions.evernote.delete",
+          "parameterTypes": {
+            "WFInput": "dict"
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "optional",
+      "sha256": "f54b90152f439cc8bfe9321f1b06cee52f0073619f66e05c58575dcfc09d7e88",
+      "actions": 12,
+      "nativeRows": [
+        {
+          "index": 1,
+          "id": "is.workflow.actions.evernote.new",
+          "parameterTypes": {
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 2,
+          "id": "is.workflow.actions.evernote.append",
+          "parameterTypes": {
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 3,
+          "id": "is.workflow.actions.evernote.get",
+          "parameterTypes": {}
+        },
+        {
+          "index": 4,
+          "id": "is.workflow.actions.evernote.getlink",
+          "parameterTypes": {
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 5,
+          "id": "is.workflow.actions.evernote.delete",
+          "parameterTypes": {
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 6,
+          "id": "is.workflow.actions.evernote.new",
+          "parameterTypes": {
+            "WFEvernoteNoteTitle": "str",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 7,
+          "id": "is.workflow.actions.evernote.append",
+          "parameterTypes": {
+            "WFEvernoteWriteMode": "str",
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 8,
+          "id": "is.workflow.actions.evernote.get",
+          "parameterTypes": {
+            "WFEvernoteNotesCount": "int",
+            "WFEvernoteNotesTitleSearch": "str"
+          }
+        },
+        {
+          "index": 9,
+          "id": "is.workflow.actions.evernote.get",
+          "parameterTypes": {
+            "WFEvernoteNotesCount": "int"
+          }
+        },
+        {
+          "index": 10,
+          "id": "is.workflow.actions.evernote.getlink",
+          "parameterTypes": {
+            "WFInput": "dict"
+          }
+        },
+        {
+          "index": 11,
+          "id": "is.workflow.actions.evernote.get",
+          "parameterTypes": {}
+        }
+      ]
+    }
+  ]
+}

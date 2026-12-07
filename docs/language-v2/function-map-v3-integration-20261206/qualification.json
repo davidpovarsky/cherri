@@ -1,0 +1,201 @@
+{
+  "status": "PASS_ORIGINAL_PR50_INTEGRATION",
+  "base": "d163dac4e3a9ffbac4499de0da5974de30f6f71d",
+  "integratedProductAndOriginalCustody": "43eb5e71b9428cf0cac459dc97917edab173c515",
+  "originalProduct": "4e60318efc0f7bd29973cf8e82aa57e43950e232",
+  "originalDelivery": "8c94533e9f758fc414f3d42c66a4b0ddb4e92467",
+  "sourceSemanticAdaptations": 0,
+  "sourceOriginals": {
+    "preview_source_mapping_version.go": "52c5446d3c9e9792e7c307dfa10544334350ecc6b359a1bf260ead96850c508f",
+    "preview_source_mapping.go": "69f66dd21de8c8bf8b9b48fd0d0d73944ce8bcb1e7bd8cac5a14f106ad203020",
+    "language_emit_adapter.go": "07e0e167efc2ddebc050b27d5ea328d111301651632eab5da1fbb6271481358d",
+    "internal/language/syntax/visual_source_function_calls.go": "bfc119837bf61ae00eec529ab295a43d2c6b7daf6f01a31dee8f584e36620cfc",
+    "internal/language/lower/visual_source_functions.go": "f6dc33886f3b700f49f135e40fd992dd42cfa94f668529c2f9d7866831383b1a",
+    "internal/language/service/visual_source_argument_functions.go": "5c0c7e68a63470660d8b4bb7b10e02d7a9240d7f210715e51ddd246478a472d8",
+    "preview_source_mapping_functions.go": "87ca067842bae86eb3c13db3952f25aa1a22aeee5505f65c7c24038957222b94",
+    "p15_nested_preview_source_map_test.go": "392ada2e34b663012e4505351a36409d643a8308823e30edb39763843c2b0cdf",
+    "p15_function_preview_source_map_test.go": "2c76d55569475a05caf4967c1852c8b02968f18c69a5061bbb9953ff709e8dfb",
+    "p15_function_preview_source_boundaries_test.go": "0bf1d83df02e0fcdfb9de5f937e73bb3f54b7c26ff87cd05ef0be9b132424793",
+    "internal/language/syntax/visual_source_function_calls_test.go": "7332d9b8a4e35979f24f814965309af3bec4cbbe9b395a0e2468dc6d92f63abe",
+    "internal/language/lower/visual_source_functions_test.go": "24a83239cccc8cc810731eaa296cbbcda401edb7bd594b62c2d6bb254c663c31",
+    "internal/language/service/visual_source_argument_functions_test.go": "448b8a0823827e854ba132119be5cc3c6ece05b1693b065da57f7d77082a0377"
+  },
+  "currentBasePreserved": {
+    "internal/language/syntax/ast.go": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+    "internal/language/syntax/visual_source_calls.go": "cb9f16b6af27255c476c1b28c9ba736a3824109f8283e166fbbdc7841d978426",
+    "internal/language/lower/lower.go": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+    "internal/language/lower/visual_source.go": "3714a043ef330e4c90719874decf3fd87cb41f006bca1bb12f7764f394a477e9",
+    "internal/language/lower/visual_source_nested.go": "9fe30a4fd9303675de3d516f4d8a7faa77b3a24878d6c78e42b434620deb52be",
+    "internal/language/service/visual_source_argument.go": "54ba96f8c06639263d6982352a3417a2365da7433e431cf447b9892cdf6b6cf8",
+    "internal/language/service/visual_source_argument_nested.go": "1f0b63bee6c01c828fa732370c54b4edb0f609d44cd5adca699a2894f1f7b765",
+    "mobile_compiler.go": "2e3b322d22d169e99c0accd2c062296a484648bbbf8cbcebbfc4335be0aecbc9",
+    "mobile_document_context.go": "3ee786b059a9781f8ae6a38fb4855a660842dea83e238fd542bbc71525769956",
+    "build_profile.go": "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c",
+    "language_backend_adapter.go": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+    "internal/language/schema/generated_registry.go": "e6ad293f8e1ac9aaee2b1e74fa9bafe3a6d300c7d5c606a3f43257c0dbe1eec5",
+    "docs/fork-action-provenance.json": "b90490796b146129a58312624abf718095ca393d059fb3a87c059248af08c679",
+    "ios/CherriApp/App/WorkspaceView.swift": "95f9ca1cb4a70ea374a8cb3d9cba68457beac4a3aa4f966ac8f9bfdff2695967"
+  },
+  "all21OriginalChangedFilesByteExact": true,
+  "sharedPreimagesExact": 4,
+  "originalQualification": {
+    "newIdentities": 100,
+    "compatibilityIdentities": 37,
+    "totalDistinctIdentities": 137,
+    "sha256": "e4e98e163bcb3bfdbb2e42b4919d46f92ba5bdd56e8ca06b246aed4e481f3022",
+    "scope": "Retained original PR50 qualification; not rerun or relabeled as current execution."
+  },
+  "preservedCurrentDelta": {
+    "mobile_compiler.go": "Existing hybrid decompile uses PlanHybridImportForMode(doc, m); no overlap with source-map compilation."
+  },
+  "actualIntegration": {
+    "command": [
+      "go",
+      "test",
+      "-count=1",
+      "-json",
+      "-timeout=120s",
+      "-run",
+      "^(TestNextFunctionPreviewDirectBodies|TestNextFunctionPreviewOldVersionBytesAndMetadata|TestNextNestedPreviewRejectsInvalidVersions)$",
+      "."
+    ],
+    "toolchainSHA256": "84a0e87421e4cc48036b48ee32374de17479b7f8592822dcc57c93aa3ff337a7",
+    "toolchainVersion": "go version go1.24.13 linux/amd64",
+    "exitCode": 0,
+    "timedOut": false,
+    "elapsedSeconds": 118.08656693599187,
+    "peakRSSKiB": 1236172,
+    "sourceFiles": 1418,
+    "sourceManifestSHA256": "878aac04f8f603eb1ee3b62716bdea49e60c88853a533f400ef92d4891227ee0",
+    "sourceChanges": [],
+    "counts": {
+      "run": 17,
+      "pass": 17,
+      "fail": 0,
+      "skip": 0
+    },
+    "tests": [
+      {
+        "test": "TestNextFunctionPreviewOldVersionBytesAndMetadata",
+        "status": "pass",
+        "elapsed": 0.14
+      },
+      {
+        "test": "TestNextFunctionPreviewDirectBodies/void",
+        "status": "pass",
+        "elapsed": 0.11
+      },
+      {
+        "test": "TestNextFunctionPreviewDirectBodies/named_default_twice",
+        "status": "pass",
+        "elapsed": 0.11
+      },
+      {
+        "test": "TestNextFunctionPreviewDirectBodies/nested_unicode_crlf",
+        "status": "pass",
+        "elapsed": 0.11
+      },
+      {
+        "test": "TestNextFunctionPreviewDirectBodies",
+        "status": "pass",
+        "elapsed": 0.33
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/-1",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/4",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/1.5",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/2",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/true",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/version2_requires_explicit_legacy",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/version2_requires_explicit_auto",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/version2_requires_explicit_",
+        "status": "pass",
+        "elapsed": 0
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/default_<nil>",
+        "status": "pass",
+        "elapsed": 0.03
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/default_0",
+        "status": "pass",
+        "elapsed": 0.02
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions/default_1",
+        "status": "pass",
+        "elapsed": 0.02
+      },
+      {
+        "test": "TestNextNestedPreviewRejectsInvalidVersions",
+        "status": "pass",
+        "elapsed": 0.08
+      }
+    ],
+    "streams": {
+      "stdout.original.jsonl": "4e7bb4fbecf5b31005f629205f0177a2a1e32648f541650f9ca95a8f53b3a565",
+      "stderr.original.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fixtureFiles": {
+      "TestNextFunctionPreviewDirectBodies__named_default_twice/edited-source.json": "83c49f4d38321eaaa3544c840b1ff83bb24f60a85b4a16fabce5effc4d6bb899",
+      "TestNextFunctionPreviewDirectBodies__named_default_twice/input.json": "e2e2ce60052d8951be9026876946200a4f06ef1ceb61a3ae5df9085a201c434a",
+      "TestNextFunctionPreviewDirectBodies__named_default_twice/version2.json": "db9cd2c89bfdf6f8f104652d0e9a8fb97179d18cfa06f2cf33ca066a6a08fcbc",
+      "TestNextFunctionPreviewDirectBodies__named_default_twice/version3-2.json": "526d6b64f3a516453dd17e18bb7b4f7b4b9aca7737c9c3ee83cd85ae1a39ae3c",
+      "TestNextFunctionPreviewDirectBodies__named_default_twice/version3.json": "7f2382874ab9bae5dd5342550d4ba814ee9de85a970abcadd449c99d85f1c738",
+      "TestNextFunctionPreviewDirectBodies__nested_unicode_crlf/edited-source.json": "ee84e6812ce62ca1f337bb2b41184d1bbf8e7cbc80ef4d2cb6071781435d2f76",
+      "TestNextFunctionPreviewDirectBodies__nested_unicode_crlf/input.json": "c57ca7a986690fd2daf11629ed9d4c332a98c7038c360ae920fe3160d0abd9fa",
+      "TestNextFunctionPreviewDirectBodies__nested_unicode_crlf/version2.json": "8e80f26348e9c18387b1a76dbd08211a5917fc4465c9572e1386c495e70d9f57",
+      "TestNextFunctionPreviewDirectBodies__nested_unicode_crlf/version3-2.json": "1530e9058a1c7eaf3ec8bae6b0ae9831ec94339ed8da8442ebdbe1740ca2cbe8",
+      "TestNextFunctionPreviewDirectBodies__nested_unicode_crlf/version3.json": "d980f87d751f3562c970e57202490bea0747fd2437cfd29c6fb7a591e0e34afb",
+      "TestNextFunctionPreviewDirectBodies__void/edited-source.json": "b0f7410f9675dde18d6eb6855638bda5134f44380e4d95e1030339d96218ffe7",
+      "TestNextFunctionPreviewDirectBodies__void/input.json": "ba4950ad4000b8192e0a99b62db2692c724318ada9a7ec22bcad6f91cbb99eea",
+      "TestNextFunctionPreviewDirectBodies__void/version2.json": "6296f06bc6da8d966683beb40daca320d864d985ae5847f68886763dc45985b6",
+      "TestNextFunctionPreviewDirectBodies__void/version3-2.json": "3556abcd7ac5c387da8a9a12eea89264cb30b83803d2a4474dee108682dcfdd4",
+      "TestNextFunctionPreviewDirectBodies__void/version3.json": "220d200e805235de51b6829a62c7b1ebb031aba7e21b0e193bd178489c250905",
+      "TestNextFunctionPreviewOldVersionBytesAndMetadata/version0.json": "10689c57336deeb4e0e4cacb1acddd48f85d55423422b11978a15636daf67c17",
+      "TestNextFunctionPreviewOldVersionBytesAndMetadata/version1.json": "10689c57336deeb4e0e4cacb1acddd48f85d55423422b11978a15636daf67c17",
+      "TestNextFunctionPreviewOldVersionBytesAndMetadata/version2.json": "6296f06bc6da8d966683beb40daca320d864d985ae5847f68886763dc45985b6",
+      "TestNextFunctionPreviewOldVersionBytesAndMetadata/version3.json": "220d200e805235de51b6829a62c7b1ebb031aba7e21b0e193bd178489c250905"
+    }
+  },
+  "originalReceipts": {
+    "sourceIntegrationSHA256": "9dc7ca6c3c116789f0b1abbf6b45164e3f07aeb91c58cfaa1e0923b5e91bfbc4",
+    "integrationRunSHA256": "66afbda5160492a53b35bcf73f9d622a39eec6a6feba8a5a3631d39934f11707",
+    "originalComponentABIReadOnlySHA256": "a707a518d08351ba8ff5161f745457f846890d73e8154205712fbf7b6517d3e0"
+  },
+  "limits": [
+    "The S native causal attempt stopped at unsupported source-map3 before intended assertions and grants no causal RED credit.",
+    "The original PR50 simulator core is separately suitable only for the original isolated Swift component, not the integrated634 app or References.",
+    "This delivery does not rebuild C ABI or refresh final source/consumer/56/179 acceptance.",
+    "Original137,143/41 and634 cohorts were not replayed."
+  ]
+}

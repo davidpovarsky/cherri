@@ -507,3 +507,19 @@ The existing reason and all complete historical Markdown bytes above are preserv
 The fork registry retains all 77 action entries and all 187 earlier infrastructure entries byte-equivalent in their existing order. Eight appended records attribute the exact union of 160 changed implementation paths to the actual introducing commits: `02dde0028e8fc08fb88d5040e036b3fb346b8ce0`, `1cdd232a7c6d7afe07d35bf3e292d4b07a3c3c47`, `8cfa92f2ec8e819dfa78cb84e6ece7ed428741ec`, `3ea4b55eba6cbc44f76dec62aaf0cf04679fb53c`, `18913e572d00a349d7a807d0e595faf63e9b7ebe`, `dcc34dcb6286d8c524b0bf7f3c8be051b8692e1a`, `32c8a74cec66aeb17b37dce961e56bf4977b2d28`, `9d6cb628f32f054f38d8a6ec18f8823be9935c3c`. The metadata child is unbound and contributes no implementation origin.
 
 The separately retained presentation-generation receipt `08aa955f2bbaf55c272ff2eb9ba635cd2d44f98b35cdf2d310e7dde914a85b30` records real byte equality for 106 generated resources. The single startup diagnostic Python control remains separately scoped. The original 56-method run remains a 55-pass/one-failure result with its separately corrected Git-fixture control; neither result is restamped. Thirteen complex unit methods are source-authored and remain unexecuted. Real focused startup UI, the complete native cohort, current canonical/ordinary/full-CI checks and release acceptance remain pending and must use their genuine source identities.
+
+## 2026-12-06 — current native source preservation successor
+
+Reviewed source: `9ae5578db47d9360b06ca46f1bf54b24acee20d3`.
+The immutable baseline remains `76d722502e20db977e84a095444d0172442655b8`; the preceding reviewed source was `9d6cb628f32f054f38d8a6ec18f8823be9935c3c`.
+
+Independent source-preservation receipt SHA-256: `4151359d7b4072fe9a2a5947c0e40ef662a33e4acf62d034af248d25342fa268`.
+Protected source diff SHA-256: `f5fd9d784ca998ff5fd365a4840ea6787560c2c045b250336583e03a6b302991`.
+
+All thirteen previously reviewed XCTest method bodies are byte-identical, and all nine original baseline identities remain. One additive test, `testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI`, uses the actual Build/Rename controls, exact complete UTF-8 source equality and original native Undo/Redo. It asserts preservation of the original implicit enum wire value after renaming, qualified/inferred member edits, and unchanged unrelated comment text.
+
+The reset helper permits one real horizontal swipe only when the unique enabled Clear Source control lies entirely outside the actual toolbar/app viewport. Other non-hittability fails. Current enabled and hittable state is still required before the sole Clear tap. The original two-second existence wait, actual confirmation, and shared five-second confirmation/empty-source deadline remain. Toolbar restoration follows exact empty-source proof.
+
+The reviewed UI blob is `ecef50c43ce1540a5096acb51403834b85a279c9` with SHA-256 `9dbe8b6d008975912aaae212199d1d8a79320cbb106d1b137a4d619a91361519`. The second protected path, `ios/CherriApp/Views/CodeEditorView.swift`, is absent in the baseline, preceding review and candidate; its null pins are preserved.
+
+This entry appends to all 35,494 preceding Markdown bytes (SHA-256 `02a1afc3e9257f6a79f26c1921426f46d8c6a89a08de196208530cab0116c96b`). It grants source-preservation review only. Native execution, ordinary CI, the other release gates and actual distribution are separate requirements.

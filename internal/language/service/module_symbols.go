@@ -46,6 +46,11 @@ func (s *Service) editorModuleIdentity(uri string, version int, text string) mod
 func (s *Service) editorDocument(uri string) *DocumentState {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	return s.editorDocumentLocked(uri)
+}
+
+// editorDocumentLocked retains the original resolver/cache path while a versioned request owns s.mu.
+func (s *Service) editorDocumentLocked(uri string) *DocumentState {
 	doc := s.documents[uri]
 	if doc == nil || doc.File == nil || doc.Program == nil || !modules.HasImports(doc.Program) {
 		return doc
@@ -371,7 +376,10 @@ func (s *Service) moduleCompletions(doc *DocumentState, line, column int) ([]Com
 // DefinitionLocation adds cross-file destinations without changing old mobile
 // and native callers of Definition, which still receive current-document spans.
 func (s *Service) DefinitionLocation(uri string, line, column int) *DefinitionResult {
-	doc := s.editorDocument(uri)
+	return s.definitionLocationDocument(s.editorDocument(uri), uri, line, column)
+}
+
+func (s *Service) definitionLocationDocument(doc *DocumentState, uri string, line, column int) *DefinitionResult {
 	if doc == nil {
 		return nil
 	}

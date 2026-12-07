@@ -221,7 +221,7 @@ func checkDuplicateOutputName(name string) string {
 	candidate := name
 	counter := 1
 	for isUsedOutputName(candidate) {
-		if args.Using("import") {
+		if args.Using("import") || semanticDecompileV2OutputIdentifiers {
 			candidate = fmt.Sprintf("%s%d", name, counter)
 		} else {
 			candidate = fmt.Sprintf("%s %d", name, counter)

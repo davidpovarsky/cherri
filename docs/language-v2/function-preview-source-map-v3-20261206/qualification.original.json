@@ -1,0 +1,335 @@
+{
+  "at": "2026-12-06T02:34:46.125971+00:00",
+  "agent_id": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "conversation_id": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "base": "3a67e1c622f27923df09487dbd97cf7e38f9f9f2",
+  "scope": "Opt-in version3 parameter-source mapping/editing of direct actual current-document function bodies; existing versions1/2 unchanged",
+  "source_manifest": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/frozen-source03/manifest.json",
+  "source_manifest_sha256": "e23dda0277ac90cca1f150740baa47b5b68c0384055a4c8828b5bc572b3db196",
+  "source_archive_sha256": "541be4fce08fb1a47f46e2ed25f9621d3ee35986dc9cfb56dd4a99972459a2a1",
+  "source_files": {
+    "preview_source_mapping_version.go": {
+      "sha256": "52c5446d3c9e9792e7c307dfa10544334350ecc6b359a1bf260ead96850c508f",
+      "bytes": 938
+    },
+    "preview_source_mapping.go": {
+      "sha256": "69f66dd21de8c8bf8b9b48fd0d0d73944ce8bcb1e7bd8cac5a14f106ad203020",
+      "bytes": 16474
+    },
+    "language_emit_adapter.go": {
+      "sha256": "07e0e167efc2ddebc050b27d5ea328d111301651632eab5da1fbb6271481358d",
+      "bytes": 19287
+    },
+    "internal/language/syntax/visual_source_function_calls.go": {
+      "sha256": "bfc119837bf61ae00eec529ab295a43d2c6b7daf6f01a31dee8f584e36620cfc",
+      "bytes": 1963
+    },
+    "internal/language/lower/visual_source_functions.go": {
+      "sha256": "f6dc33886f3b700f49f135e40fd992dd42cfa94f668529c2f9d7866831383b1a",
+      "bytes": 5644
+    },
+    "internal/language/service/visual_source_argument_functions.go": {
+      "sha256": "5c0c7e68a63470660d8b4bb7b10e02d7a9240d7f210715e51ddd246478a472d8",
+      "bytes": 3220
+    },
+    "preview_source_mapping_functions.go": {
+      "sha256": "87ca067842bae86eb3c13db3952f25aa1a22aeee5505f65c7c24038957222b94",
+      "bytes": 3335
+    },
+    "p15_nested_preview_source_map_test.go": {
+      "sha256": "392ada2e34b663012e4505351a36409d643a8308823e30edb39763843c2b0cdf",
+      "bytes": 14266
+    },
+    "p15_function_preview_source_map_test.go": {
+      "sha256": "2c76d55569475a05caf4967c1852c8b02968f18c69a5061bbb9953ff709e8dfb",
+      "bytes": 6236
+    },
+    "p15_function_preview_source_boundaries_test.go": {
+      "sha256": "0bf1d83df02e0fcdfb9de5f937e73bb3f54b7c26ff87cd05ef0be9b132424793",
+      "bytes": 15427
+    },
+    "internal/language/syntax/visual_source_function_calls_test.go": {
+      "sha256": "7332d9b8a4e35979f24f814965309af3bec4cbbe9b395a0e2468dc6d92f63abe",
+      "bytes": 2765
+    },
+    "internal/language/lower/visual_source_functions_test.go": {
+      "sha256": "24a83239cccc8cc810731eaa296cbbcda401edb7bd594b62c2d6bb254c663c31",
+      "bytes": 7856
+    },
+    "internal/language/service/visual_source_argument_functions_test.go": {
+      "sha256": "448b8a0823827e854ba132119be5cc3c6ece05b1693b065da57f7d77082a0377",
+      "bytes": 5440
+    }
+  },
+  "protected_originals": {
+    "internal/language/syntax/ast.go": {
+      "sha256": "0b6485bf9a522b909c1e7b968ff6996a5587f47111fb1f252c6361cbdc1c9115",
+      "equal_to_base": true
+    },
+    "internal/language/syntax/visual_source_calls.go": {
+      "sha256": "cb9f16b6af27255c476c1b28c9ba736a3824109f8283e166fbbdc7841d978426",
+      "equal_to_base": true
+    },
+    "internal/language/lower/lower.go": {
+      "sha256": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+      "equal_to_base": true
+    },
+    "internal/language/lower/visual_source.go": {
+      "sha256": "3714a043ef330e4c90719874decf3fd87cb41f006bca1bb12f7764f394a477e9",
+      "equal_to_base": true
+    },
+    "internal/language/lower/visual_source_nested.go": {
+      "sha256": "9fe30a4fd9303675de3d516f4d8a7faa77b3a24878d6c78e42b434620deb52be",
+      "equal_to_base": true
+    },
+    "internal/language/service/visual_source_argument.go": {
+      "sha256": "54ba96f8c06639263d6982352a3417a2365da7433e431cf447b9892cdf6b6cf8",
+      "equal_to_base": true
+    },
+    "internal/language/service/visual_source_argument_nested.go": {
+      "sha256": "1f0b63bee6c01c828fa732370c54b4edb0f609d44cd5adca699a2894f1f7b765",
+      "equal_to_base": true
+    },
+    "mobile_compiler.go": {
+      "sha256": "f6efeed6bf79322b9fab384aaddafca3dce432e75a08b47a6fc48e8fac066711",
+      "equal_to_base": true
+    },
+    "mobile_document_context.go": {
+      "sha256": "3ee786b059a9781f8ae6a38fb4855a660842dea83e238fd542bbc71525769956",
+      "equal_to_base": true
+    },
+    "build_profile.go": {
+      "sha256": "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c",
+      "equal_to_base": true
+    },
+    "language_backend_adapter.go": {
+      "sha256": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+      "equal_to_base": true
+    }
+  },
+  "cohorts": {
+    "baseline01": {
+      "receipt": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/baseline01/receipt.json",
+      "receipt_sha256": "8613f1cf37cfc9e50eaf58772ad26976042bfea728ad3abaa2ac2bc56897aa14",
+      "stdout_sha256": "91e494e70331d0d146a8723ceac27aa1e49c45fd4d3bb6ce507ee1723387b46a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "run": 4,
+        "pass": 0,
+        "fail": 4,
+        "skip": 0
+      },
+      "exit": 1,
+      "timed_out": false,
+      "source_changes": [],
+      "inputs_sha256": "d30348bfe08bfda302845bb5263e213cfce47db62feed394dce6bf2bb72572dd",
+      "source_archive_sha256": "80d5866b8f32291a17483b991b40269387b025e356d080122e61ba23dc15a956"
+    },
+    "candidate01": {
+      "receipt": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/candidate01/receipt.json",
+      "receipt_sha256": "f5e928a635e7b40e4348c05409a8bdc960f15f84a1ae4ceecade83d70b151523",
+      "stdout_sha256": "4fe584157269fe09c0d4186b4609eef89d5633d1f17e40803a9807274156658b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "run": 4,
+        "pass": 4,
+        "fail": 0,
+        "skip": 0
+      },
+      "exit": 0,
+      "timed_out": false,
+      "source_changes": [],
+      "inputs_sha256": "4e91dfc6c0c6eef427a0388127e1e19f3585337617e7f8d11cc4161ca1001477",
+      "source_archive_sha256": "cdcb0c120836b6a9d819392099f206c0405e047a0e21ac99829996f0f3623b8d"
+    },
+    "candidate02": {
+      "receipt": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/candidate02/receipt.json",
+      "receipt_sha256": "4306be017d90cf5c3a8eaa7673ed4f605806979174395e34036be28175db6103",
+      "stdout_sha256": "631f7072baf2e9a5bcce9bb7515becbcd5a46afdb69492b71129b7275e54d780",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "run": 96,
+        "pass": 96,
+        "fail": 0,
+        "skip": 0
+      },
+      "exit": 0,
+      "timed_out": false,
+      "source_changes": [],
+      "inputs_sha256": "fdf38512251338fe4a26d431e1269ffa4381e9bf207e026058317bb390daed4e",
+      "source_archive_sha256": "5af2ca9d2fcf149b72dcac980128f80f92cde7163cb5d6f88092bc3d6ddaf0b6"
+    },
+    "compatibility03": {
+      "receipt": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/compatibility03/receipt.json",
+      "receipt_sha256": "8ab93137b411c03d7654a59d854530011b387f5c0728cc10e077ad7cdc79e908",
+      "stdout_sha256": "db3c059d0b86ed92e813df382e841c3150c0d9cb65289b502f3635ee7c80bef9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "counts": {
+        "run": 37,
+        "pass": 37,
+        "fail": 0,
+        "skip": 0
+      },
+      "exit": 0,
+      "timed_out": false,
+      "source_changes": [],
+      "inputs_sha256": "fdf38512251338fe4a26d431e1269ffa4381e9bf207e026058317bb390daed4e",
+      "source_archive_sha256": "6cfaf3260cd1828c6c556388c1a02e940427995233f33395da40ce073fcaef67"
+    }
+  },
+  "accepted_counts": {
+    "new_distinct": 100,
+    "original_compatibility_distinct": 37,
+    "total_distinct": 137,
+    "top_level_methods": 21
+  },
+  "identity_file_sha256": "3b6af0a384094476d610d55dc3a3e78e6dc9c5bdd5f2f8833a21485c2efde10f",
+  "incremental": true,
+  "production_identical_across_all_three_accepted_cohorts": true,
+  "original_v2_full_response_comparison": "/mnt/development/cherri-next-compiler-4343abda/evidence/function-source/frozen-source03/original-v2-byte-comparison.json",
+  "complete_graph_comparisons": [
+    {
+      "case": "TestNextFunctionPreviewDirectBodies__void",
+      "cohort": "candidate01",
+      "before_response_sha256": "4c7402014c6422d7a8e7130e6f5d20b95070ece8b684852a3447141a60d792d1",
+      "after_response_sha256": "35c014799a98921ce5db89289279bb0aaf0106e0461240a0a44bdc3bbc31d74c",
+      "original_v2_response_sha256": "8adfcf8bca11d165f97173b9d59985400908d8fcb3c1a6312d960516ca88bf53",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 21,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewDirectBodies__nested_unicode_crlf",
+      "cohort": "candidate01",
+      "before_response_sha256": "87c1d9ee1c285ddfc3d0d77a815db9d42bb28e3184fd7764a84d1bb00e88da52",
+      "after_response_sha256": "de5d3f4fc957067871405eefb5a822fc09a9a90900c2bb8523fb4dab71d676c2",
+      "original_v2_response_sha256": "18cc8f0b15d36ef39410a4a62759851898fe19d8473e4ce3d4ac2c337584f7e5",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 23,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewDirectBodies__named_default_twice",
+      "cohort": "candidate01",
+      "before_response_sha256": "18a96c14db8abd4dee6a0f43eb26e52799fa677dee1f161db92a5680d8b1ac5e",
+      "after_response_sha256": "08463253e1634501def1f72f5a285384e5f9f8e9e4a8f2410efe32afe3cb5e68",
+      "original_v2_response_sha256": "d1c3676b319b15bb47352c349ff425b5a579772d425bdd2cbb78daac4ed6c3b0",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 27,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__direct_return",
+      "cohort": "candidate02",
+      "before_response_sha256": "8350391b2590b3134f1ecdae7c4fe5a94ea133bea646945371c93c1abd52563e",
+      "after_response_sha256": "97db1fe7f9692f6c4535e9e6e5b5fe34656d21ab54fdada34d4a6af188e092e2",
+      "original_v2_response_sha256": "639487bd4b2c368d6eb1c9cf98cd6e28ad227a85766bfb1898f6cd41ed6454ac",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 21,
+      "wire_key": "WFTextActionText",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__two_functions",
+      "cohort": "candidate02",
+      "before_response_sha256": "673413788179f403651df599884faa445b7613b3b061b7e434139da754cf0525",
+      "after_response_sha256": "3ef17b3bf13b097a9a06cba8f48809d95f7844209bfabee6edb3299bd53be1d6",
+      "original_v2_response_sha256": "94e4a54712514f924d52600714899370a8b9ad7c4087e5de05d3b9bee8bf43a5",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 21,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__menu",
+      "cohort": "candidate02",
+      "before_response_sha256": "3626cc1c82a8ad9c420c522972908e6127762ae1e1e3b51021a9731d6a3f7cdc",
+      "after_response_sha256": "a2e6f39d343800568d1eadd7d68fbfc81f872bcb16e279f454a0a12b5016ae63",
+      "original_v2_response_sha256": "90358c84010d8e56cfb18293dd9ed64da7d05742ec75b12fa144744f9b8b4f6a",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 23,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__else_if",
+      "cohort": "candidate02",
+      "before_response_sha256": "603be947d9ac6a07a0d0904f22b51814b6b5c63e9c5a4cbed7a0d274ee978730",
+      "after_response_sha256": "70e66f5fabd50f267b16d423ca236b8b6dee914eed3cf38ee9e30846f11301e0",
+      "original_v2_response_sha256": "04a25d7abf6be919a983f9908dafe2efbf90070851c506fa362bcba21bd1312b",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 23,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__return_control",
+      "cohort": "candidate02",
+      "before_response_sha256": "4e6cffee2656c554d8f280cf267de406abf44fc81a371c953eed5167b9b2a584",
+      "after_response_sha256": "7cfb6e16a239b443ea0614e461ca2da0b9e72c3f6b805ea92ff5e5c196cba8f3",
+      "original_v2_response_sha256": "9d22b4220afe319b8b6a9d882b44a1bb9abf01527a882706c38e0fe11b8961a5",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 23,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__unicode_function_name",
+      "cohort": "candidate02",
+      "before_response_sha256": "7c3beffc1627d317871b0b1c2ddbb40dfde21ea3b7acfde1a53f3ff525ad2376",
+      "after_response_sha256": "c9b5322f8fa77a812dc55f88ef0f6a0a6ca7b5194c8238922a129a74b18454d4",
+      "original_v2_response_sha256": "c4d305d9f7a22d20b0ca086abd2ff445c6dba34ce9665af59cc022ce641ba161",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 21,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__recursive",
+      "cohort": "candidate02",
+      "before_response_sha256": "e08e10af09cd00d44002f56e1ebbc0243a7e6a9cd64cc06fec350eada9659748",
+      "after_response_sha256": "a475c1df491e93ad085678479871f56d64094113fee571b5ecb05d502c18f35b",
+      "original_v2_response_sha256": "bc4753415bafc3c15a75539dc7e090d527550de3c46e537a986e857eb0fde807",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 23,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__repeat_for",
+      "cohort": "candidate02",
+      "before_response_sha256": "70fcc41cda1e318f171541272eb7dc70468505399938959e103917cbb1b15261",
+      "after_response_sha256": "1973ffddc6b64f613028e5821a3300f623eea588969f005653579c5f2505598e",
+      "original_v2_response_sha256": "8bc93710e0c815d62f12841abe97de2db4f285f6cbdd0cab86f02c5cc6d08570",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 22,
+      "wire_key": "WFDelayTime",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    },
+    {
+      "case": "TestNextFunctionPreviewReturnAndControlBodies__binding",
+      "cohort": "candidate02",
+      "before_response_sha256": "b4cb34d6960072b36a4e0f3ea2034480d4f0d4b9c3618634f5c581cb1685b058",
+      "after_response_sha256": "8343595453a0f942d310a13ee087d47c9703fd6b3a98a473266ed1a95f334eaf",
+      "original_v2_response_sha256": "f5c2a533008fdf85a41c061383f3440433a5c372f1032ef49a7d31b66ca4cc1e",
+      "old_and_new_map_plist_bytes_equal": true,
+      "action_index": 21,
+      "wire_key": "WFTextActionText",
+      "complete_recursive_scalar_type_graph_equal_except_exact_argument": true
+    }
+  ],
+  "test_changes": {
+    "old_test": "p15_nested_preview_source_map_test.go",
+    "only_change": "invalid version fixture3 ->4; old assertions unchanged",
+    "new_test_corrections": [],
+    "production_repairs_after_first_candidate": []
+  },
+  "limits": [
+    "No actual iOS/C archive build, Swift consumer adoption, UI interaction, Apple runtime/provider execution, signing, TestFlight, full56/179/performance/CI acceptance.",
+    "Function metadata is parameter provenance only. Native structural clients must reject function-body entries until separately proven.",
+    "Integrity digest detects accidental mutation; it does not authenticate a hostile direct C caller. Use only the original compiler-owned map with matching source/plist/document/profile."
+  ]
+}

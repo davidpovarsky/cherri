@@ -1,0 +1,17 @@
+"action" = "Find References";
+"stale" = "The source changed. Find references again.";
+"unavailable" = "References are not available for this document yet.";
+"invalid" = "The returned source locations could not be verified.";
+"untitled" = "Untitled";
+"conflictingWindows" = "Two windows contain different versions of this source. Save or close one before finding references.";
+"declarations" = "Include declarations";
+"scope" = "Searches this source and its authorized imports.";
+"empty" = "No references found.";
+"filter" = "Filter references";
+"done" = "Done";
+"declaration" = "Declaration";
+"usage" = "Usage";
+"importedSource" = "Imported source · Read only";
+"hint" = "Find symbol usages in the current source and its authorized imports";
+"cursor" = "Place the cursor on a symbol to find its references.";
+"location" = "%1$@ at %2$ld:%3$ld";

@@ -3,7 +3,7 @@ import Foundation
 /// Completion results are valid only for the exact source and caret that
 /// produced them. Swift String equality alone normalizes Unicode, whereas
 /// editor offsets and compiler diagnostics are measured in UTF-16.
-struct CherriCompletionRequest: Equatable {
+struct CherriCompletionRequest: Equatable, Sendable {
     let source: String
     let selection: NSRange?
 

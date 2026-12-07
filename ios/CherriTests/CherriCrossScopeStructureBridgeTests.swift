@@ -12,7 +12,7 @@ final class CherriCrossScopeStructureBridgeTests: XCTestCase {
     private func call(_ spelling: String, in compiled: CompiledShortcut) throws -> Int {
         let source = Array(compiled.sourceRequest.source.utf8)
         let map = try XCTUnwrap(compiled.previewSourceMap)
-        XCTAssertEqual(map.version, 2)
+        XCTAssertEqual(map.version, 3)
         let matches = map.entries.filter {
             $0.callStart >= 0 && $0.callEnd <= source.count &&
             String(decoding: source[$0.callStart..<$0.callEnd], as: UTF8.self) == spelling
@@ -51,7 +51,7 @@ final class CherriCrossScopeStructureBridgeTests: XCTestCase {
             }
             throw error
         }
-        XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+        XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
         XCTAssertNil(rebuilt.signedShortcut)
         XCTAssertEqual(try NativeShortcutAction.decode(original.plist).count,
                        try NativeShortcutAction.decode(rebuilt.plist).count)

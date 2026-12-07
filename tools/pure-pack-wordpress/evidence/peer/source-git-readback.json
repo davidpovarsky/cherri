@@ -1,0 +1,172 @@
+{
+  "at": "2026-12-06T01:55:18.948234+00:00",
+  "source_head": "c84548eb0e852e9bf938bcc582a27d3e97e87011",
+  "git_objects_verified": {
+    "tools/pure-pack-wordpress/README.md": {
+      "git_blob": "505639bf09e253edd37d63a0a20a6dbefb0986a7",
+      "sha256": "c887396b5931968b4435ed3f9f786707a1664ea3288a1b57ec8c1acb7232fff2",
+      "bytes": 10135
+    },
+    "tools/pure-pack-wordpress/encode_wordpress_fields.py": {
+      "git_blob": "a085a753742659e22f2c721e125102251ca14c42",
+      "sha256": "af8d6c67db03452234c2097c8c4588fa4483c3c2cd79605da3cdf956a535d8e2",
+      "bytes": 3172
+    },
+    "tools/pure-pack-wordpress/fixtures/cases.json": {
+      "git_blob": "cffb6fb6c1165b43f1642d15296685e6761345fc",
+      "sha256": "1371034c5419c89bd472370b380745aa3bf551d96f27c471b25199aa55ad44ac",
+      "bytes": 616
+    },
+    "tools/pure-pack-wordpress/fixtures/encoded-fields.cherri": {
+      "git_blob": "6e0f3f404c81b7034465c645285cf3330664f96b",
+      "sha256": "e040ce4be3bc8a4190cc77efa43cd2c1d0b0f27d18819f75d31a8c6c5ed9072f",
+      "bytes": 1075
+    },
+    "tools/pure-pack-wordpress/fixtures/encoded-fields.json": {
+      "git_blob": "2d590473e61f12e801bb4e9bdec19f8aebf557b2",
+      "sha256": "70169ef58f535bbf6107415040d4e3e2464128c610495c4a04bbfc283d30e6a2",
+      "bytes": 83
+    },
+    "tools/pure-pack-wordpress/fixtures/explicit-empty.cherri": {
+      "git_blob": "ede4a53c26ce796bd26df07f73c2e774e335f10b",
+      "sha256": "445aceb0066100f478a0a4a9350044f354f8b9cb86d8d53dec8ce1bc71d41e6d",
+      "bytes": 459
+    },
+    "tools/pure-pack-wordpress/fixtures/full.cherri": {
+      "git_blob": "4ae5651acd4b0acd2f0b386ddca71b3effda0cce",
+      "sha256": "26b610224be33d192249d227e2a8430862cdf14664ca04f504314298aa6c2aa4",
+      "bytes": 804
+    },
+    "tools/pure-pack-wordpress/fixtures/missing-1.cherri": {
+      "git_blob": "1b5bf60b6725b5e10808e07be811cff0a9ac7d1d",
+      "sha256": "add6307be951384a546d096e8a73d5baed309c336fb44039b91636ec09018493",
+      "bytes": 97
+    },
+    "tools/pure-pack-wordpress/fixtures/missing-2.cherri": {
+      "git_blob": "8bd9f37faa03cad7fddb76d35528146e7b7955b9",
+      "sha256": "02f9006a39e8ba08da4c21fa26d88a0f3a486855084dbbdc6c58d0e077a4be5c",
+      "bytes": 107
+    },
+    "tools/pure-pack-wordpress/fixtures/missing-3.cherri": {
+      "git_blob": "32b2058a1fbcaaeaede3d3bb1cbe8cb868eb8355",
+      "sha256": "80cc18e94458598c91ec800dfdaca709074f8b6ed27b801a6fbd62e672873edc",
+      "bytes": 108
+    },
+    "tools/pure-pack-wordpress/fixtures/missing-4.cherri": {
+      "git_blob": "77e6d6644cfe518f80bfebfb6ea4fe319e83b3a6",
+      "sha256": "2fdbec3b267184479e6c78161be557cbcdba50fef0d44ca99e2e0f5806af1dd6",
+      "bytes": 118
+    },
+    "tools/pure-pack-wordpress/fixtures/optional.cherri": {
+      "git_blob": "7c4471b5158514baad270dce8e9de89142f49738",
+      "sha256": "d26a8a0835cfc0e7ed6a12b2512c09d90d0254dfb1d293180ae0d732ad2083cf",
+      "bytes": 1485
+    },
+    "tools/pure-pack-wordpress/fixtures/original-header.cherri": {
+      "git_blob": "808d390d885696de60994fab47bf95fc37bc8fc6",
+      "sha256": "3a1a8fffc44e11bd90fb709aa4d1fba77605820340ee80e9c1504b2979ab8c03",
+      "bytes": 33
+    },
+    "tools/pure-pack-wordpress/fixtures/references.cherri": {
+      "git_blob": "4c95cf3211faf22e766d74c18cbf44a56e8b3d58",
+      "sha256": "0a7bdf65f24cfa296ed3f6443f33abb8b8a03e6214aad99f6039025395854c53",
+      "bytes": 1027
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-account-reference.cherri": {
+      "git_blob": "a9bbb29a03240b162d56f0ebc9a6f13147d88567",
+      "sha256": "12419a49fac7d3b945d859ba528bd6b7d256a9e50fef4ffdefb479c64da1a082",
+      "bytes": 126
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-auto-empty.cherri": {
+      "git_blob": "51545d015bf5bb42a67b7dd6192df3d8d6421e12",
+      "sha256": "daee42611c7ccc6301647d76ad4c57692b005b6bb82d0c291514cff584594ed9",
+      "bytes": 170
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-content-literal.cherri": {
+      "git_blob": "1832cbde081ef1923ed7f5fb84f8410742d69557",
+      "sha256": "20da36b316fa856ed80c544574667cd2349865c57ecbf305fceec40a1637051f",
+      "bytes": 112
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-control-number.cherri": {
+      "git_blob": "bb4f6e77c36eab6e738b97f98e4d0268fb9f5072",
+      "sha256": "272aee2cae4f85daf389e26a83ee61b583aee6e3d24541daa69f7749ec4d43e7",
+      "bytes": 171
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-control-reference.cherri": {
+      "git_blob": "6e4c202e110462a644fc762d704180d58584646c",
+      "sha256": "7364a830a83694fc29cd6e355e667e4449f16853bac706544eff98ca46a5a68b",
+      "bytes": 156
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-dict-number.cherri": {
+      "git_blob": "a20055823b0f6eabe11978b9877e3e3e8a1e4f15",
+      "sha256": "51487da08a3dd9411986d8341eeb4c9b1642e2f47d4e9cec75a8599989b1d646",
+      "bytes": 181
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-dict-shape.cherri": {
+      "git_blob": "2b67dec58364fd7539f38a90fc5e384e47ff4413",
+      "sha256": "b40ad3bdfe106067883d3954408b688f88d9cc466ccbaadf9005d196566638ef",
+      "bytes": 228
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-global.cherri": {
+      "git_blob": "7a4f853cd08e6081d3348f38a051cd4eb85385ef",
+      "sha256": "36f7bb10c49d1161b478e331d6b56ec2173618226ef24135b5729f867e7cc1f3",
+      "bytes": 66
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-mutable.cherri": {
+      "git_blob": "03d68add3b98c6e90bda947ec14e041f1ab8dfc2",
+      "sha256": "7a39feb45d37f481ed719a1c2d2e2e6c5f3d6260cbbb6749a4640ceda8c6b9c8",
+      "bytes": 82
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-picker-literal.cherri": {
+      "git_blob": "23e314d2681c96f9a5533997c7cae82d637dadec",
+      "sha256": "b59616b65d301d53bf40b1ab6d80db8b66064ff65ad3abbfacb5f38a1f13597a",
+      "bytes": 172
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-picker-token.cherri": {
+      "git_blob": "a029c6702b54ffffe81849165e6942c7e6679813",
+      "sha256": "315882cba099b1812106fb5eab1171707481640115712015cac0f87186c476e9",
+      "bytes": 133
+    },
+    "tools/pure-pack-wordpress/fixtures/reject-required-nil.cherri": {
+      "git_blob": "9e196fb2e0e196522ba6546f7719ccb1b189c004",
+      "sha256": "7f35f2932b01a5f429cd13bdb4a4f7c7eb29677fdd198b7dcfd2b3924b85b2f2",
+      "bytes": 56
+    },
+    "tools/pure-pack-wordpress/native-contract.json": {
+      "git_blob": "1ea22a83ca732a608fadb90cdda6147e7cccd5c7",
+      "sha256": "6e0de0e23780dba66d6d95a9cc5f581016191170486099db69f3a18316264962",
+      "bytes": 12694
+    },
+    "tools/pure-pack-wordpress/native-empty-observation.json": {
+      "git_blob": "e8fbfccaa50f7af897fd55c81c2f064c968954a4",
+      "sha256": "982162cfbfc0d42b6041e12509665d9329dfeb2220bf19f4c5f9acc2afb34c6a",
+      "bytes": 1246
+    },
+    "tools/pure-pack-wordpress/provenance.json": {
+      "git_blob": "1913e3ddde81abe502d0f181429651477b2a2aed",
+      "sha256": "c0dcf03af942eaa96d48e6af1ca720512ef83926aa7093c422b40b8ac5d234f4",
+      "bytes": 2348
+    },
+    "tools/pure-pack-wordpress/run_original_pure.py": {
+      "git_blob": "89e48a2313049aeee1a52dc7728429c6c65a9ec1",
+      "sha256": "3b7a7dd44bf600e77a30f9dbbd267e53e65bad7e2d83011f71a044470bfcaf60",
+      "bytes": 9843
+    },
+    "tools/pure-pack-wordpress/test_wordpress.py": {
+      "git_blob": "a93fb87bea815dcf327ec0aabead34709ae5e9cc",
+      "sha256": "a748e3af7a9bca19aec93547e80de84c889fcdce34681056620ff05af732e35b",
+      "bytes": 33099
+    },
+    "tools/pure-pack-wordpress/verify_wordpress.py": {
+      "git_blob": "fa2cb42f4bd1b88f58099fb45e5e93e5d155a4c7",
+      "sha256": "086f8d9f260c62e7510361aac51a9efada8ed6ed40229ddd8330ec2605013cd2",
+      "bytes": 8181
+    },
+    "tools/pure-pack-wordpress/wordpress.cherri": {
+      "git_blob": "34d64b9e1be68d2e623704ab4e1186fec5849200",
+      "sha256": "db7e37e2b2c1dc9faf3d029cee57505bc0f72b3124f59d274975acbe19d8f9e1",
+      "bytes": 1865
+    }
+  },
+  "provider_or_test_execution": false
+}

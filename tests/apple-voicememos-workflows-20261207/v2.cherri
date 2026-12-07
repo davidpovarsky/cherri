@@ -1,0 +1,6 @@
+// Authors references only; this example is compiled, never executed by tests.
+let VoiceMemosFixtureOutput=getVariable(ShortcutInput)
+openVoiceMemosFolder(folder: VoiceMemosFixtureOutput)
+selectVoiceMemo(recording: ShortcutInput)
+deleteVoiceMemosFolders(folders: [])
+deleteVoiceMemos(recordings: ShortcutInput)
