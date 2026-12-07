@@ -145,6 +145,50 @@ final class CherriSourceSelectionDeliveryTests: XCTestCase {
         await fulfillment(of: [drained], timeout: 5)
     }
 
+
+    func testRenderAuthorizationKeepsNativeNavigationIdentity() async throws {
+        let fixture = try SelectionDeliveryWindow()
+        defer { fixture.close() }
+        let retained = fixture.navigation(authorized: { false })
+        let rendered = retained.authorizing { true }
+        XCTAssertEqual(rendered.id, retained.id)
+        XCTAssertEqual(rendered.owner, retained.owner)
+        XCTAssertEqual(rendered.selection, retained.selection)
+        XCTAssertTrue(rendered.source.utf16.elementsEqual(retained.source.utf16))
+        XCTAssertFalse(retained.authorizesReveal?() == true)
+
+        let delivery = fixture.delivery(for: rendered)
+        let acknowledged = expectation(description: "Current render authorizes the retained native selection")
+        fixture.configure(rendered, delivery: delivery) { id, success in
+            XCTAssertEqual(id, retained.id)
+            XCTAssertTrue(success)
+            acknowledged.fulfill()
+        }
+        fixture.editor.selectedRange = rendered.selection
+        delivery.observe(fixture.editor, attached: true)
+        await fulfillment(of: [acknowledged], timeout: 5)
+        XCTAssertEqual(fixture.editor.revealedRanges, [retained.selection])
+    }
+
+    func testRenderAuthorizationRejectsActionSupersededBeforePublication() async throws {
+        let fixture = try SelectionDeliveryWindow()
+        defer { fixture.close() }
+        var document = CherriDocument(text: fixture.source)
+        let request = document.beginEditorAction()
+        let retained = fixture.navigation(authorized: { false })
+        let rendered = retained.authorizing { document.acceptsEditorAction(request) }
+        let delivery = fixture.delivery(for: rendered)
+        var completions = 0
+        fixture.configure(rendered, delivery: delivery) { _, _ in completions += 1 }
+        fixture.editor.selectedRange = rendered.selection
+        delivery.observe(fixture.editor, attached: true)
+        _ = document.beginEditorAction()
+        await drainQueuedPublication()
+        XCTAssertFalse(rendered.authorizesReveal?() == true)
+        XCTAssertEqual(completions, 0)
+        XCTAssertTrue(fixture.editor.revealedRanges.isEmpty)
+    }
+
     func testAnchorBeforeNativeSelectionDoesNotConsumeTheNavigation() async throws {
         let fixture = try SelectionDeliveryWindow()
         defer { fixture.close() }

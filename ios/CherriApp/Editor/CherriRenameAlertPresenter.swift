@@ -52,7 +52,8 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
         override func loadView() {
             let container = UIView()
             container.backgroundColor = .clear
-            container.isUserInteractionEnabled = false
+            // This zero-size controller presents interactive system content.
+            // Keep UIKit's default interaction enabled for the presentation chain.
             view = container
         }
 

@@ -445,7 +445,16 @@ struct WorkspaceView: View {
             diagnostics: diagnostics,
             actions: actionCatalog,
             beginAction: { document.beginEditorAction() },
-            acceptsAction: { document.acceptsEditorAction($0) },
+            acceptsAction: { request in
+                let accepted = document.acceptsEditorAction(request)
+#if DEBUG
+                if !accepted {
+                    CherriSourceSelectionTrace.record(.editorActionRejected,
+                        flags: document.editorActionValidity(request))
+                }
+#endif
+                return accepted
+            },
             startupObservationID: document.startupObservationID,
             providerCatalog: actionsProviderCatalog,
             providerSession: actionsProviderSession,

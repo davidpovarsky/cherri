@@ -30,7 +30,7 @@ struct CherriSourceNavigation {
 
     let messageOverride: String?
     let owner: Owner?
-    let authorizesReveal: (@MainActor () -> Bool)?
+    private(set) var authorizesReveal: (@MainActor () -> Bool)?
 
     struct Owner: Equatable {
         let documentID: UUID
@@ -52,6 +52,13 @@ struct CherriSourceNavigation {
     func owned(by owner: Owner, authorizesReveal: @escaping @MainActor () -> Bool) -> Self {
         Self(source: source, selection: selection, line: line, column: column,
              messageOverride: messageOverride, owner: owner, authorizesReveal: authorizesReveal)
+    }
+
+    /// Rebind the render-local validator without replacing this navigation's identity.
+    func authorizing(_ check: @escaping @MainActor () -> Bool) -> Self {
+        var copy = self
+        copy.authorizesReveal = check
+        return copy
     }
 
     enum Failure: Error, Equatable {

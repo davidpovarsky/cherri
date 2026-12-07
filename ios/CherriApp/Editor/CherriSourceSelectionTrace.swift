@@ -13,7 +13,7 @@ enum CherriSourceSelectionTrace {
         case deliveryAdmissionRejected, publicationQueued, queueSuperseded
         case queueAdmissionRejected, layoutAdmissionRejected, nativeRevealed
         case navigationAccepted, completionChanged, publicationRejected, published
-        case documentChanged, ownerChanged
+        case documentChanged, ownerChanged, editorActionRejected
         case renameSynchronization, renamePresented, renameFieldChanged, renameActionReceived, renameFinished
     }
 

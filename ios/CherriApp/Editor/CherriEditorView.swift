@@ -51,6 +51,13 @@ struct CherriEditorView: View {
     @State private var signatureText: String?
     @State private var definitionText: String?
     @State private var definitionNavigation: CherriSourceNavigation?
+    @State private var definitionAuthorization: DefinitionAuthorization?
+
+    private struct DefinitionAuthorization {
+        let navigationID: UUID
+        let action: CherriEditorActionRequest
+        let lookup: CherriNativeEditorLookup
+    }
     @State private var referenceSearch: CherriReferenceSearch?
     @State private var referenceAction: CherriEditorActionRequest?
     @State private var pendingReferenceSelection: (search: CherriReferenceSearch, target: CherriReferenceTarget)?
@@ -63,8 +70,9 @@ struct CherriEditorView: View {
 
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.editorBody, documentID: startupObservationID)
+        let navigation = renderedDefinitionNavigation
         let selectionDelivery = CherriSourceSelectionDelivery(
-            navigation: definitionNavigation, source: text,
+            navigation: navigation, source: text,
             selection: editPosition.selections.first, owner: nativeNavigationOwner)
         VStack(spacing: 0) {
             if !diagnostics.isEmpty {
@@ -107,6 +115,7 @@ struct CherriEditorView: View {
                     Button(CherriEditorNavigationText.dismiss) {
                         definitionText = nil
                         definitionNavigation = nil
+                        definitionAuthorization = nil
                     }
                         .font(.caption2)
                         .accessibilityIdentifier("dismissDefinitionButton")
@@ -144,11 +153,11 @@ struct CherriEditorView: View {
                 colorScheme == .dark ? Theme.defaultDark : Theme.defaultLight
             )
             .background {
-                CherriSourceNavigationReveal(navigation: definitionNavigation, source: text,
+                CherriSourceNavigationReveal(navigation: navigation, source: text,
                     nativeEditorDocumentID: nativeEditorDocumentID,
                     onNativeEditorResolved: onNativeEditorResolved,
                     selectionDelivery: selectionDelivery, nativeEditorOwner: nativeNavigationOwner) { id, revealed in
-                    guard let navigation = definitionNavigation, navigation.id == id,
+                    guard let navigation, definitionNavigation?.id == id, navigation.id == id,
                           navigation.owner == nativeNavigationOwner,
                           navigation.authorizesReveal?() == true,
                           navigation.matches(completionRequest) else {
@@ -213,6 +222,7 @@ struct CherriEditorView: View {
 #endif
             definitionText = nil
             definitionNavigation = nil
+            definitionAuthorization = nil
             importedDefinition = nil
             completedLanguageLookup = nil
             renameCapability = nil
@@ -228,6 +238,7 @@ struct CherriEditorView: View {
 #endif
             definitionText = nil
             definitionNavigation = nil
+            definitionAuthorization = nil
         }
         .onChange(of: completionRequest) { _, _ in
 #if DEBUG
@@ -245,6 +256,7 @@ struct CherriEditorView: View {
             if definitionNavigation?.matches(completionRequest) != true {
                 definitionText = nil
                 definitionNavigation = nil
+                definitionAuthorization = nil
             }
         }
         .sheet(isPresented: $showActionPalette, onDismiss: commitPaletteSelection) {
@@ -286,6 +298,30 @@ struct CherriEditorView: View {
         }
     }
 
+
+
+    private var renderedDefinitionNavigation: CherriSourceNavigation? {
+        guard let navigation = definitionNavigation else { return nil }
+        // References already bind their request after the result sheet dismisses.
+        guard let authorization = definitionAuthorization else { return navigation }
+        guard authorization.navigationID == navigation.id else { return nil }
+        // Store only immutable request/proof data. A retained closure can capture
+        // a preceding SwiftUI document Binding value during updateUIView.
+        return navigation.authorizing {
+            let actionIsCurrent = acceptsAction(authorization.action)
+            let languageIsCurrent = languageDocuments.isCurrent(authorization.lookup)
+#if DEBUG
+            if !actionIsCurrent || !languageIsCurrent {
+                CherriSourceSelectionTrace.record(.observationRejected,
+                    revision: authorization.lookup.generation, owner: navigation.owner,
+                    flags: ["authorizationGate": true, "editorActionCurrent": actionIsCurrent,
+                            "languageLookupCurrent": languageIsCurrent,
+                            "languageGenerationMatches": languageDocuments.revision == authorization.lookup.generation])
+            }
+#endif
+            return actionIsCurrent && languageIsCurrent
+        }
+    }
 
     private func languageQuery(_ method: CherriEditorMethod,
                                snapshot: CherriCompletionRequest,
@@ -340,6 +376,7 @@ struct CherriEditorView: View {
         let action = beginAction()
         let snapshot = completionRequest
         definitionNavigation = nil
+        definitionAuthorization = nil
         definitionText = nil
         languageFailure = nil
         Task {
@@ -356,23 +393,8 @@ struct CherriEditorView: View {
                     let navigation = CherriSourceNavigation(source: target.document.text,
                         selection: target.selection, line: target.location.range.start.line,
                         column: target.location.range.start.character,
-                        owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner),
-                        authorizesReveal: {
-                            let actionIsCurrent = acceptsAction(action)
-                            let languageIsCurrent = languageDocuments.isCurrent(lookup)
-#if DEBUG
-                            if !actionIsCurrent || !languageIsCurrent {
-                                CherriSourceSelectionTrace.record(.observationRejected,
-                                    revision: lookup.generation,
-                                    owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner),
-                                    flags: ["authorizationGate": true,
-                                            "editorActionCurrent": actionIsCurrent,
-                                            "languageLookupCurrent": languageIsCurrent,
-                                            "languageGenerationMatches": languageDocuments.revision == lookup.generation])
-                            }
-#endif
-                            return actionIsCurrent && languageIsCurrent
-                        })
+                        owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner))
+                    definitionAuthorization = .init(navigationID: navigation.id, action: action, lookup: lookup)
                     definitionNavigation = navigation
                     editPosition.selections = [navigation.selection]
 #if DEBUG
@@ -476,6 +498,7 @@ struct CherriEditorView: View {
             by: .init(documentID: action.documentID, languageOwnerID: search.owner),
             authorizesReveal: { acceptsAction(action) && languageDocuments.isCurrent(search) })
         definitionText = nil
+        definitionAuthorization = nil
         definitionNavigation = navigation
         editPosition.selections = [navigation.selection]
 #if DEBUG
