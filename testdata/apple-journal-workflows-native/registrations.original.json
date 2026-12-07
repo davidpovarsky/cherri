@@ -1,0 +1,203 @@
+{
+  "com.apple.journal.CreateEntryIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.journal",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Journal",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "CreateEntryIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Creates a new journal entry.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 16,
+    "hidden": false,
+    "identifier": "com.apple.journal.CreateEntryIntent",
+    "key": "com_apple_journal_create_entry",
+    "keywords": [],
+    "name": "Create Entry",
+    "outputName": "Journal Entry",
+    "outputNameSource": "outputType",
+    "outputTypeNames": [
+      "Journal Entry"
+    ],
+    "outputTypes": [
+      "com.apple.journal.JournalEntity"
+    ],
+    "parameters": [
+      {
+        "description": "Message to add to the entry",
+        "flags": 4,
+        "key": "message",
+        "kind": "text",
+        "name": "Message",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "richText"
+        }
+      },
+      {
+        "description": "Title to add to the entry",
+        "flags": 0,
+        "key": "title",
+        "kind": "text",
+        "name": "Title",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "New entry location name parameter",
+        "flags": 0,
+        "key": "locationName",
+        "kind": "text",
+        "name": "Location Name",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      },
+      {
+        "description": "New entry media items",
+        "flags": 0,
+        "key": "mediaItems",
+        "kind": "any",
+        "name": "Media Items",
+        "order": 3,
+        "type": {
+          "kind": "primitive",
+          "primitive": "file"
+        }
+      },
+      {
+        "description": "Current location to add to the entry",
+        "flags": 0,
+        "key": "location",
+        "kind": "any",
+        "name": "Location",
+        "order": 4,
+        "type": {
+          "bundleIdentifier": "com.apple.-GeoToolbox-AppIntents",
+          "kind": "entity",
+          "name": "GeoToolbox.PlaceDescriptorEntity"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": "Bookmark the entry.",
+        "flags": 0,
+        "key": "entryBookmark",
+        "kind": "bool",
+        "name": "Add Bookmark",
+        "order": 5,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      },
+      {
+        "description": "Date to add to the entry",
+        "flags": 0,
+        "key": "entryDate",
+        "kind": "any",
+        "name": "Date",
+        "order": 6,
+        "type": {
+          "kind": "primitive",
+          "primitive": "date"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "OpenWhenRun",
+        "kind": "bool",
+        "name": "Open When Run",
+        "order": 7,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "appIntentSchema.journal.CreateJournalEntryIntent",
+      "assistantInvocable",
+      "createEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.journal.SearchEntriesIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.journal",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Journal",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "SearchEntriesIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Searches journal entries.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.journal.SearchEntriesIntent",
+    "key": "com_apple_journal_search_entries",
+    "keywords": [],
+    "name": "Search Entries",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "Text to search within Journal.",
+        "flags": 0,
+        "key": "criteria",
+        "kind": "text",
+        "name": "Entry",
+        "order": 0,
+        "type": {
+          "kind": "primitive",
+          "primitive": "string"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "appIntentSchema.journal.SearchJournalEntriesIntent",
+      "assistantInvocable",
+      "showInAppStringSearchResults"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  }
+}

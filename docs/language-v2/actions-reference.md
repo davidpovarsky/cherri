@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `a4ce32df657cc5e885444c89146923e828757f99ec389d99b076284c411c54f4`  
-**Total Actions:** 717  
+**Schema Fingerprint:** `d66674e5fa940b1b49a5a1f4a791c58ea04ff5b712bb219f1c99314ef37f9e79`  
+**Total Actions:** 719  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -15,7 +15,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
-- [Documents](#module-documents) (49 actions)
+- [Documents](#module-documents) (51 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Location](#module-location) (4 actions)
@@ -1525,6 +1525,33 @@ createJournalAudioEntry()
 
 ---
 
+### `createJournalEntry`
+
+**Title:** Create Entry  
+**Apple Identifier:** `com.apple.journal.CreateEntryIntent`  
+**Returns:** `AnyContent`  
+
+Creates a new Journal entry. Media items and location require supplied native references; media items also accept an empty array. Dates accept text or a supplied date reference. Available on iOS 18 and macOS 26 or later. Unavailable on tvOS, visionOS and watchOS.
+
+```cherri
+createJournalEntry(message: Text, title?: Text, locationName?: Text, mediaItems?: List<AnyContent> = "[]", location?: AnyContent, entryBookmark?: Bool, entryDate?: Text, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `message` | `Text` | Yes | - | `message` | - |
+| `title` | `Text` | No | - | `title` | - |
+| `locationName` | `Text` | No | - | `locationName` | - |
+| `mediaItems` | `List<AnyContent>` | No | `[]` | `mediaItems` | - |
+| `location` | `AnyContent` | No | - | `location` | - |
+| `entryBookmark` | `Bool` | No | - | `entryBookmark` | - |
+| `entryDate` | `Text` | No | - | `entryDate` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateEntryIntent` (Bundle: `com.apple.journal`)
+
+---
+
 ### `createNotesFolder`
 
 **Title:** Create Notes Folder  
@@ -2187,6 +2214,25 @@ searchBooks(search: Text)
 | `search` | `Text` | Yes | - | `searchPhrase` | - |
 
 **App Intent:** `SearchBooksIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `searchJournalEntries`
+
+**Title:** Search Entries  
+**Apple Identifier:** `com.apple.journal.SearchEntriesIntent`  
+
+Searches entries in Journal. Available on iOS 18 and macOS 26 or later. Unavailable on tvOS, visionOS and watchOS.
+
+```cherri
+searchJournalEntries(criteria: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `criteria` | `Text` | Yes | - | `criteria` | - |
+
+**App Intent:** `SearchEntriesIntent` (Bundle: `com.apple.journal`)
 
 ---
 

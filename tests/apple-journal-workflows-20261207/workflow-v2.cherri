@@ -1,0 +1,6 @@
+shortcut "Journal native workflows" {
+    target: "ios"
+    minVersion: "18.0"
+}
+createJournalEntry(message: "Cherri — דוגמה <&> 🙂", title: "Journal fixture", locationName: "Synthetic location", mediaItems: ShortcutInput, location: ShortcutInput, entryBookmark: false, entryDate: "2026-12-07T12:34:56Z", open: false)
+searchJournalEntries(criteria: "Cherri — דוגמה <&> 🙂")
