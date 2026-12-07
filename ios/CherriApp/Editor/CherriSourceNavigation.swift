@@ -272,6 +272,7 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                                 "ticketAlreadyScheduled": scheduledDelivery == delivery.ticket,
                                 "documentMatches": documentID == nativeEditorOwner?.documentID,
                                 "hasWindow": window != nil])
+                    delivery.traceLocatorHierarchy(at: self)
                 }
 #endif
                 return
@@ -405,4 +406,62 @@ enum CherriNativeEditorLocator {
         }
         return nil
     }
+#if DEBUG
+    /// Observe the unchanged locator after a rejected admission. This never
+    /// supplies an editor, authorization, retries or completion to the product.
+    static func traceHierarchy(_ anchor: UIView, observedEditor: UITextView?,
+                               navigationID: UUID?, deliveryID: UUID,
+                               owner: CherriSourceNavigation.Owner?) {
+        guard CherriSourceSelectionTrace.canRecord else { return }
+        var levels: [[String: Any]] = []
+        var reason = "ancestorLimit"
+        var ancestor = anchor.superview
+        if anchor.window == nil { reason = "anchorWithoutWindow" }
+        else {
+            for depth in 1...12 {
+                guard let root = ancestor else { reason = "ancestorExhausted"; break }
+                var pending = [root]
+                var matches: [UITextView] = []
+                var visited = 0
+                while let view = pending.popLast() {
+                    visited += 1
+                    if visited > 512 { reason = "viewLimit"; break }
+                    if let editor = view as? UITextView {
+                        if editor.isSelectable, editor.window === anchor.window { matches.append(editor) }
+                        continue
+                    }
+                    pending.append(contentsOf: view.subviews)
+                }
+                let candidates: [[String: Any]] = matches.prefix(4).map { editor in
+                    ["viewID": String(describing: ObjectIdentifier(editor)),
+                     "class": String(describing: type(of: editor)),
+                     "isObservedEditor": editor === observedEditor,
+                     "hidden": editor.isHidden, "alpha": Double(editor.alpha),
+                     "editable": editor.isEditable, "selectable": editor.isSelectable,
+                     "emptyBounds": editor.bounds.isEmpty,
+                     "superviewClass": editor.superview.map { String(describing: type(of: $0)) } ?? "none"]
+                }
+                levels.append(["depth": depth, "visited": visited,
+                    "rootClass": String(describing: type(of: root)),
+                    "rootHidden": root.isHidden, "rootAlpha": Double(root.alpha),
+                    "containsObservedEditor": observedEditor?.isDescendant(of: root) == true,
+                    "candidateCount": matches.count, "candidates": candidates])
+                if visited > 512 { break }
+                if !matches.isEmpty {
+                    reason = matches.count == 1
+                        ? (matches[0] === observedEditor ? "sameEditor" : "differentEditor") : "ambiguousEditors"
+                    break
+                }
+                ancestor = root.superview
+            }
+        }
+        CherriSourceSelectionTrace.record(.locatorHierarchy, navigationID: navigationID,
+            deliveryID: deliveryID, view: observedEditor, anchor: anchor, owner: owner,
+            flags: ["afterAdmissionRejection": true,
+                    "observedWindowMatches": observedEditor?.window === anchor.window],
+            locator: ["reason": reason, "ancestorLimit": 12, "viewLimit": 512,
+                      "candidateDetailLimit": 4, "levels": levels])
+    }
+#endif
+
 }
