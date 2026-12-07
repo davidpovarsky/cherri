@@ -306,6 +306,7 @@ jobs:
           CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/native-paths
           CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
           CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control
+          CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production
         shell: bash
         run: |
           set -euo pipefail
@@ -324,7 +325,8 @@ jobs:
             "$CHERRI_RP16_EVIDENCE_OUTPUT" \
             "$CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT" \
             "$CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT" \
-            "$CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT" ; do
+            "$CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT" \
+            "$CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR" ; do
             test ! -e "$evidence"
             test ! -L "$evidence"
             mkdir -m 700 -p -- "$evidence"
@@ -350,6 +352,7 @@ jobs:
           CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/native-paths
           CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
           CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control
+          CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production
         run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/corpus-acceptance-suite/cherri-full-go-suite.json"
 
       - name: Preserve original shard discovery and all terminal events
@@ -390,6 +393,7 @@ jobs:
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-stderr.log
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-benchmark.json
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/ai-control/rp50-control/original-control-records.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/named-production/named-production-*/named-production-combined.original.log
           if-no-files-found: error
           retention-days: 14
 

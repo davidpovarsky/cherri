@@ -1,0 +1,61 @@
+{
+  "schema": "cherri-focused-named-production-custody/1",
+  "base": "e3ed6e8b4154ddd8a57f073cfe5ba4858b8187b5",
+  "reviewedRuntimePatchSHA256": "b5309feb908c06e057b52ccc46af36241839b531f7c6c7065afcc99b2449d7c9",
+  "startedUTC": "2026-12-07T17:10:10.872976+00:00",
+  "finishedUTC": "2026-12-07T17:11:08.737791+00:00",
+  "elapsedSeconds": 57.8554320060648,
+  "exitCode": 0,
+  "timedOut": false,
+  "parentResults": {
+    "TestNamedProductionOutputCaptureDisabled": "pass",
+    "TestNamedProductionOutputCaptureKeepsEveryInvocation": "pass",
+    "TestNamedProductionOutputCaptureRejectsInvalidParents": "pass",
+    "TestNamedProductionOriginalRefusesOverwrite": "pass",
+    "TestNamedProductionOutputCustodyFailureCannotPass": "pass"
+  },
+  "childResults": {
+    "TestNamedProductionOutputCustodyFailureCannotPass/actual_child_with_custody": "pass",
+    "TestNamedProductionOutputCustodyFailureCannotPass/same_actual_child_missing_custody": "pass"
+  },
+  "originalGoJSONLSHA256": "5baaeef7edd9b61fa73a92433310e4bf0757843af4710da2bdbc489699e34a84",
+  "originalStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "originalGoReceiptSHA256": "56eb5d7dd3bd59d3e5d8d75e278dec516a9535bb4f8b8e4ac6dd248a3d72723a",
+  "staticReceiptSHA256": "10eef49f4d87ba1f99f99e0521eb18c1480874e552b08ae4697ac5c3411fc2bb",
+  "runtimeAndWorkflowSourcePins": [
+    {
+      "path": ".github/workflows/shortcut-corpus.yml",
+      "bytes": 20090,
+      "sha256": "e1a71eaf288be00b83efc5f42851d6a69b07fb40212e684c6cd390ae361169e6"
+    },
+    {
+      "path": "tools/language-acceptance/execution_audit.go",
+      "bytes": 30156,
+      "sha256": "25960685fb39a3ea1f8df8912bd9e2cd99a9e8e02a405dae76d86a2dc328a43b"
+    },
+    {
+      "path": "tools/language-acceptance/named_production_output.go",
+      "bytes": 4101,
+      "sha256": "cf47b3a8562d1c3f46f0a7d62e9a540a7373955b98564e029c4d885c26cac6bd"
+    },
+    {
+      "path": "tools/language-acceptance/named_production_output_test.go",
+      "bytes": 7002,
+      "sha256": "bb1cd718e2c934d57d65ead7a7010bcf7efa3dc968e2518c178594b4829d4e19"
+    }
+  ],
+  "originalExecutionAndWorkflowByteReversalVerified": true,
+  "workflowNegativeControlsRejected": [
+    "missing-reservation-or-execution",
+    "missing-new-directory-reservation",
+    "missing-original-stream-upload",
+    "missing-process-metadata-upload",
+    "lost-failure-retention"
+  ],
+  "distinctInvocationGlobPairs": 2,
+  "maxIndividualChildRSSKiB": 648832,
+  "observedFreeSpaceDeltaBytes": 37040128,
+  "productProducerInvoked": false,
+  "hostedAcceptanceClaim": false,
+  "all179Closure": false
+}

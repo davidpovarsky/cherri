@@ -69,7 +69,9 @@ func executeNamedProductionTestsInPackage(packagePath string, required []string)
 	command := productionTestCommandInPackage(packagePath, required)
 	var cmd = exec.CommandContext(ctx, command[0], command[1:]...)
 	cmd.Dir = resolveRepoRoot()
+	var started = time.Now()
 	var output, err = cmd.CombinedOutput()
+	_, captureErr := captureNamedProductionOutput(os.Getenv(namedProductionEvidenceDirectory), cmd, required, output, err, started, time.Since(started))
 	var seen = make(map[string]bool)
 	var scanner = bufio.NewScanner(bytes.NewReader(output))
 	scanner.Buffer(make([]byte, 4096), 2*1024*1024)
@@ -95,7 +97,14 @@ func executeNamedProductionTestsInPackage(packagePath string, required []string)
 		if len(tail) > 8192 {
 			tail = tail[len(tail)-8192:]
 		}
-		return false, fmt.Sprintf("Production tests failed or were not discovered: process=%v; missing=%v; scanner=%v; output_tail=%s", err, missing, scanner.Err(), tail)
+		detail := fmt.Sprintf("Production tests failed or were not discovered: process=%v; missing=%v; scanner=%v; output_tail=%s", err, missing, scanner.Err(), tail)
+		if captureErr != nil {
+			detail += "; original output custody failed: " + captureErr.Error()
+		}
+		return false, detail
+	}
+	if captureErr != nil {
+		return false, "Original production output custody failed: " + captureErr.Error()
 	}
 	return true, "Executed production tests: " + strings.Join(required, ", ")
 }
