@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `2a7d20c2295d1c82996fd8fbe6d303d6824a63edf05a3c139c8d09ae29eb80cc`  
-**Total Actions:** 674  
+**Schema Fingerprint:** `d4e9204966900e5acfc985846043a4f1770232a88c93cdd0f48d268c981388b1`  
+**Total Actions:** 713  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -15,7 +15,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
-- [Documents](#module-documents) (47 actions)
+- [Documents](#module-documents) (49 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Location](#module-location) (4 actions)
@@ -23,7 +23,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Math](#module-math) (4 actions)
 - [Media](#module-media) (8 actions)
 - [Pdf](#module-pdf) (1 actions)
-- [Productivity](#module-productivity) (16 actions)
+- [Productivity](#module-productivity) (53 actions)
 - [Scripting](#module-scripting) (10 actions)
 - [Settings](#module-settings) (5 actions)
 - [Sharing](#module-sharing) (22 actions)
@@ -1663,6 +1663,52 @@ filterFiles(files: AnyContent, filter?: AnyContent, limit?: Number, sortBy?: Tex
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 | `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | File Size, File Extension, Creation Date, File Path, Last Modified Date, Name, Random |
 | `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | Smallest First, Biggest First, Latest First, Oldest First, A to Z, Z to A |
+
+---
+
+### `filterNotes`
+
+**Title:** Filter Notes  
+**Apple Identifier:** `is.workflow.actions.filter.notes`  
+**Returns:** `List<AnyContent>`  
+
+Get notes from the Notes library, sorted by sortBy in orderBy order, up to limit notes. Preserves the original upstream three-argument API. Use filterNotesNative for the separate explicit native predicate contract.
+
+```cherri
+filterNotes(sortBy?: Text, orderBy?: Text, limit?: Number) -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Creation Date, Folder, Last Modified Date, Name, Random |
+| `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | Latest First, Oldest First, A to Z, Z to A, Ascending, Descending |
+| `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
+
+---
+
+### `filterNotesNative`
+
+**Title:** Find Notes  
+**Apple Identifier:** `is.workflow.actions.filter.notes`  
+**Returns:** `AnyContent`  
+
+Finds Notes using a compile-time predicate table. Optional native fields remain omitted unless supplied; compoundType is 0 for Any or 1 for All.
+
+```cherri
+filterNotesNative(filter?: AnyContent, sortBy?: Text, sortOrder?: Text, limitEnabled?: Bool, limitNumber?: Number, compoundType?: Text, source?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Creation Date, Folder, Last Modified Date, Name, Random |
+| `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
+| `limitEnabled` | `Bool` | No | - | `WFContentItemLimitEnabled` | - |
+| `limitNumber` | `Number` | No | - | `WFContentItemLimitNumber` | - |
+| `compoundType` | `Text` | No | - | `WFCompoundType` | 0, 1 |
+| `source` | `Text` | No | - | `WFContentItemInputParameter` | Library |
+
+**App Intent:** `NoteEntity` (Bundle: `com.apple.mobilenotes`)
 
 ---
 
@@ -10084,6 +10130,29 @@ getPDFText(pdfFile: AnyContent, richText?: Bool = false, combinePages?: Bool = t
 
 ## Module: Productivity
 
+### `addFileToNote`
+
+**Title:** Add File to Note  
+**Apple Identifier:** `com.apple.Notes.AddFileAttachmentLinkAction`  
+**Returns:** `AnyContent`  
+
+Adds an attachment into a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+addFileToNote(name?: Text, file?: AnyContent, note: AnyContent, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `file` | `AnyContent` | No | - | `file` | - |
+| `note` | `AnyContent` | Yes | - | `note` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `AddFileAttachmentLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `addFreeformFiles`
 
 **Title:** Add Files to Freeform Board  
@@ -10235,6 +10304,182 @@ addFreeformURL(board: AnyContent, url: Text) -> AnyContent
 
 ---
 
+### `addLinkToNote`
+
+**Title:** Add Link  
+**Apple Identifier:** `com.apple.Notes.AddLinkAttachmentLinkAction`  
+**Returns:** `AnyContent`  
+
+Adds a link into a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+addLinkToNote(name?: Text, url?: Text, note: AnyContent, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `url` | `Text` | No | - | `url` | - |
+| `note` | `AnyContent` | Yes | - | `note` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `AddLinkAttachmentLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `addNotesChecklistItem`
+
+**Title:** Append Checklist Item  
+**Apple Identifier:** `com.apple.Notes.CreateChecklistItemLinkAction`  
+**Returns:** `AnyContent`  
+
+Adds a checklist item to the end of a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+addNotesChecklistItem(name?: Text, noteEntity?: AnyContent, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `noteEntity` | `AnyContent` | No | - | `noteEntity` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateChecklistItemLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `addTableToNote`
+
+**Title:** Add Table to Note  
+**Apple Identifier:** `com.apple.Notes.CreateTableLinkAction`  
+**Returns:** `AnyContent`  
+
+Adds a table into a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+addTableToNote(name?: Text, csvString?: Text, note: AnyContent, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `csvString` | `Text` | No | - | `csvString` | - |
+| `note` | `AnyContent` | Yes | - | `note` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateTableLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `addTagsToNotes`
+
+**Title:** Add Tags to Notes  
+**Apple Identifier:** `com.apple.Notes.AddTagsToNotesLinkAction`  
+**Returns:** `AnyContent`  
+
+Adds tags to notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+addTagsToNotes(notes: List<AnyContent>, tags: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `notes` | `List<AnyContent>` | Yes | - | `notes` | - |
+| `tags` | `List<AnyContent>` | Yes | - | `tags` | - |
+
+**App Intent:** `AddTagsToNotesLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `appendTextToNote`
+
+**Title:** Append to Note  
+**Apple Identifier:** `is.workflow.actions.appendnote`  
+**Returns:** `AnyContent`  
+
+Adds text to the end of a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+appendTextToNote(operation: Text, entity: AnyContent, text: Text, section?: Text, ignoreWhitespace: Bool, interpretAsMarkdown: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | append, prepend |
+| `entity` | `AnyContent` | Yes | - | `entity` | - |
+| `text` | `Text` | Yes | - | `text` | - |
+| `section` | `Text` | No | - | `section` | - |
+| `ignoreWhitespace` | `Bool` | Yes | - | `ignoreWhitespace` | - |
+| `interpretAsMarkdown` | `Bool` | Yes | - | `interpretAsMarkdown` | - |
+
+**App Intent:** `AppendToNoteLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `changeNoteLock`
+
+**Title:** Add or Remove Note Lock  
+**Apple Identifier:** `com.apple.Notes.AddOrRemoveNoteLockLinkAction`  
+**Returns:** `AnyContent`  
+
+Lock the given note so that viewing it requires a password, passcode, or biometric authentication, or remove the lock to allow unrestricted access. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+changeNoteLock(operation: Text, target?: AnyContent, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | add, remove, toggle |
+| `target` | `AnyContent` | No | - | `target` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `AddOrRemoveNoteLockLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `changeNotesTagSelection`
+
+**Title:** Change Tag Selection  
+**Apple Identifier:** `com.apple.Notes.ChangeTagSelectionIntent`  
+
+Changes the selected tags in the tag browser. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+changeNotesTagSelection(includedTags: List<AnyContent>, excludedTags: List<AnyContent>, selectionOperator: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `includedTags` | `List<AnyContent>` | Yes | - | `includedTags` | - |
+| `excludedTags` | `List<AnyContent>` | Yes | - | `excludedTags` | - |
+| `selectionOperator` | `Text` | Yes | - | `selectionOperator` | any, all |
+
+**App Intent:** `ChangeTagSelectionIntent` (Bundle: `com.apple.Notes`)
+
+---
+
+### `closeNote`
+
+**Title:** Close Note  
+**Apple Identifier:** `com.apple.Notes.CloseNoteLinkAction`  
+
+Closes an open note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+closeNote(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `CloseNoteLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `deleteFreeformBoards`
 
 **Title:** Delete Freeform Boards  
@@ -10251,6 +10496,183 @@ deleteFreeformBoards(entities: List<AnyContent>)
 | `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
 
 **App Intent:** `CRLDeleteBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `deleteNotes`
+
+**Title:** Delete Notes  
+**Apple Identifier:** `com.apple.Notes.DeleteNotesLinkAction`  
+
+Delete notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+deleteNotes(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteNotesLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `deleteNotesAttachments`
+
+**Title:** Delete Attachments  
+**Apple Identifier:** `com.apple.Notes.DeleteAttachmentsLinkAction`  
+
+Deletes attachments from a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+deleteNotesAttachments(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteAttachmentsLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `deleteNotesChecklistItems`
+
+**Title:** Delete Checklist Items  
+**Apple Identifier:** `com.apple.Notes.DeleteChecklistItemsLinkAction`  
+
+Deletes checklist items from a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+deleteNotesChecklistItems(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteChecklistItemsLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `deleteNotesFolders`
+
+**Title:** Delete Folders  
+**Apple Identifier:** `com.apple.Notes.DeleteFoldersLinkAction`  
+
+Deletes folders from Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+deleteNotesFolders(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteFoldersLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `deleteNotesTables`
+
+**Title:** Delete Tables  
+**Apple Identifier:** `com.apple.Notes.DeleteTablesLinkAction`  
+
+Delete tables from a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+deleteNotesTables(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteTablesLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `deleteNotesTags`
+
+**Title:** Delete Tags  
+**Apple Identifier:** `com.apple.Notes.DeleteTagsLinkAction`  
+
+Delete tags from Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+deleteNotesTags(entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteTagsLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `getLinkedNotes`
+
+**Title:** Get Linked Notes  
+**Apple Identifier:** `com.apple.Notes.GetLinkedNotesLinkAction`  
+**Returns:** `AnyContent`  
+
+Creates a list of notes that are linked to from the specified note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+getLinkedNotes(entity: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entity` | `AnyContent` | Yes | - | `entity` | - |
+
+**App Intent:** `GetLinkedNotesLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `insertMentionInNote`
+
+**Title:** Insert Mention  
+**Apple Identifier:** `com.apple.Notes.InsertMentionLinkAction`  
+**Returns:** `AnyContent`  
+
+Mentions another participant or all participants in a shared note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Mention uses the observed dynamic-option reference carrier; arbitrary mention text literals are unsupported.
+
+```cherri
+insertMentionInNote(target?: AnyContent, mentionText: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | No | - | `target` | - |
+| `mentionText` | `AnyContent` | Yes | - | `mentionText` | - |
+
+**App Intent:** `InsertMentionLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `insertNoteLink`
+
+**Title:** Insert Note Link  
+**Apple Identifier:** `com.apple.Notes.InsertNoteLinkLinkAction`  
+**Returns:** `AnyContent`  
+
+Adds a link to a note in a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+insertNoteLink(linkedNote: AnyContent, target?: AnyContent, useNoteTitleAsName: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `linkedNote` | `AnyContent` | Yes | - | `linkedNote` | - |
+| `target` | `AnyContent` | No | - | `target` | - |
+| `useNoteTitleAsName` | `Bool` | Yes | - | `useNoteTitleAsName` | - |
+
+**App Intent:** `InsertNoteLinkLinkAction` (Bundle: `com.apple.Notes`)
 
 ---
 
@@ -10289,6 +10711,70 @@ makeFreeformBoardIOS()
 
 ---
 
+### `makeNote`
+
+**Title:** Create Note  
+**Apple Identifier:** `com.apple.mobilenotes.SharingExtension`  
+**Returns:** `AnyContent`  
+
+Creates a new note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+makeNote(name?: Text, contents?: Text, folder?: AnyContent, interpretAsMarkdown: Bool, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `contents` | `Text` | No | - | `contents` | - |
+| `folder` | `AnyContent` | No | - | `folder` | - |
+| `interpretAsMarkdown` | `Bool` | Yes | - | `interpretAsMarkdown` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `CreateNoteLinkAction` (Bundle: `com.apple.mobilenotes`)
+
+---
+
+### `mentionAllInNote`
+
+**Title:** Insert All Mention  
+**Apple Identifier:** `com.apple.Notes.InsertAllMentionLinkAction`  
+**Returns:** `AnyContent`  
+
+Insert an all mention into the provided target note, notifying all collaborators. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+mentionAllInNote(target?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | No | - | `target` | - |
+
+**App Intent:** `InsertAllMentionLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `moveNotesToFolder`
+
+**Title:** Move Notes to Folder  
+**Apple Identifier:** `com.apple.Notes.MoveNotesToFolderLinkAction`  
+
+Moves notes into a folder in Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+moveNotesToFolder(container: AnyContent, entities: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `container` | `AnyContent` | Yes | - | `container` | - |
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `MoveNotesToFolderLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `openFreeformBoard`
 
 **Title:** Open Freeform Board  
@@ -10324,6 +10810,240 @@ openFreeformBoardIOS(board: AnyContent)
 | `board` | `AnyContent` | Yes | - | `board` | - |
 
 **App Intent:** `CRLiOSOpenBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `openNotesAccount`
+
+**Title:** Open Account  
+**Apple Identifier:** `com.apple.Notes.OpenAccountLinkAction`  
+
+Opens an existing account in Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+openNotesAccount(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenAccountLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesAttachment`
+
+**Title:** Open Attachment  
+**Apple Identifier:** `com.apple.Notes.OpenAttachmentLinkAction`  
+
+Opens an attachment that’s in a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+openNotesAttachment(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenAttachmentLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesChecklistItem`
+
+**Title:** Reveal Checklist Item  
+**Apple Identifier:** `com.apple.Notes.OpenChecklistItemLinkAction`  
+
+Opens the note that contains the specified checklist item. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+openNotesChecklistItem(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenChecklistItemLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesFolder`
+
+**Title:** Open Folder  
+**Apple Identifier:** `com.apple.Notes.OpenFolderLinkAction`  
+
+Opens an existing folder in Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+openNotesFolder(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenFolderLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesNote`
+
+**Title:** Open Note  
+**Apple Identifier:** `is.workflow.actions.shownote`  
+
+Opens the specified note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+openNotesNote(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenNoteLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesTable`
+
+**Title:** Reveal Table  
+**Apple Identifier:** `com.apple.Notes.OpenTableLinkAction`  
+
+Opens the note that contains the chosen table. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+openNotesTable(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenTableLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `openNotesTag`
+
+**Title:** Open Tag  
+**Apple Identifier:** `com.apple.Notes.OpenTagLinkAction`  
+
+Opens a list of notes that contain a specific tag. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+openNotesTag(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenTagLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `pinNotes`
+
+**Title:** Pin or Unpin Notes  
+**Apple Identifier:** `com.apple.Notes.PinNotesLinkAction`  
+**Returns:** `AnyContent`  
+
+Pins or unpins notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+pinNotes(operation: Text, entities: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | add, remove |
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `PinNotesLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `removeTagsFromNotes`
+
+**Title:** Remove Tags from Notes  
+**Apple Identifier:** `com.apple.Notes.RemoveTagsFromNotesLinkAction`  
+**Returns:** `AnyContent`  
+
+Removes tags from notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+removeTagsFromNotes(notes: List<AnyContent>, tags: List<AnyContent>) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `notes` | `List<AnyContent>` | Yes | - | `notes` | - |
+| `tags` | `List<AnyContent>` | Yes | - | `tags` | - |
+
+**App Intent:** `RemoveTagsFromNotesLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `renameNotesFolder`
+
+**Title:** Rename Folder  
+**Apple Identifier:** `com.apple.Notes.RenameFolderLinkAction`  
+**Returns:** `AnyContent`  
+
+Renames a folder in Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+renameNotesFolder(entity: AnyContent, name: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entity` | `AnyContent` | Yes | - | `entity` | - |
+| `name` | `Text` | Yes | - | `name` | - |
+
+**App Intent:** `RenameFolderLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `replaceNotesSelection`
+
+**Title:** Replace Selected Text  
+**Apple Identifier:** `com.apple.Notes.ReplaceSelectionLinkAction`  
+
+Replaces selected text with new text in a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on watchos.
+
+```cherri
+replaceNotesSelection(text: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `text` | `Text` | Yes | - | `text` | - |
+
+**App Intent:** `ReplaceSelectionLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `searchNotes`
+
+**Title:** Show Note and Attachment Search Result  
+**Apple Identifier:** `com.apple.Notes.ShowNotesAppSearchResultsLinkAction`  
+
+Searches for notes and attachments in Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+searchNotes(criteria: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `criteria` | `Text` | Yes | - | `criteria` | - |
+
+**App Intent:** `ShowNotesAppSearchResultsLinkAction` (Bundle: `com.apple.Notes`)
 
 ---
 
@@ -10389,6 +11109,64 @@ setFreeformObjectConnectors(entity: AnyContent, operation: Text) -> AnyContent
 
 ---
 
+### `setNotesAttachmentSize`
+
+**Title:** Set Attachment Size  
+**Apple Identifier:** `com.apple.Notes.SetAttachmentSizeLinkAction`  
+
+Sets the size of an attachment in a note. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+setNotesAttachmentSize(target: AnyContent, attachmentSize: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+| `attachmentSize` | `Text` | Yes | - | `attachmentSize` | defaultSize, small, medium, large |
+
+**App Intent:** `SetAttachmentSizeLinkAction` (Bundle: `com.apple.Notes`)
+
+---
+
+### `setNotesChecklistItemsChecked`
+
+**Title:** Set Checklist Items Checked  
+**Apple Identifier:** `com.apple.Notes.SetChecklistItemCheckedLinkActionv2`  
+**Returns:** `AnyContent`  
+
+Checks or unchecks items in a checklist. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+setNotesChecklistItemsChecked(changeOperation: Text, entities: List<AnyContent>, note?: AnyContent, open?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `changeOperation` | `Text` | Yes | - | `changeOperation` | check, uncheck, toggle |
+| `entities` | `List<AnyContent>` | Yes | - | `entities` | - |
+| `note` | `AnyContent` | No | - | `note` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `SetChecklistItemCheckedLinkActionv2` (Bundle: `com.apple.Notes`)
+
+---
+
+### `showNotesQuickNote`
+
+**Title:** Show Quick Note  
+**Apple Identifier:** `com.apple.Notes.ShowQuickNoteIntent`  
+
+Opens the Quick Note editor view. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately. Apple marks this intent unavailable on visionos, watchos.
+
+```cherri
+showNotesQuickNote()
+```
+
+**App Intent:** `ShowQuickNoteIntent` (Bundle: `com.apple.Notes`)
+
+---
+
 ### `updateFreeformBoard`
 
 **Title:** Update Freeform Board  
@@ -10407,6 +11185,30 @@ updateFreeformBoard(target: AnyContent, title?: Text) -> AnyContent
 | `title` | `Text` | No | - | `title` | - |
 
 **App Intent:** `CRLUpdateBoardIntent` (Bundle: `com.apple.freeform`)
+
+---
+
+### `updateNote`
+
+**Title:** Update Note  
+**Apple Identifier:** `com.apple.Notes.UpdateNoteIntent`  
+**Returns:** `AnyContent`  
+
+Updates a note in Notes. Authors the original Notes intent; supplied entity/file references are required, and collection fields also accept an explicit empty array. Optional parameters remain absent and native UI defaults are not injected. Compilation does not query user notes, launch Notes, or execute the action. Native enum context and compatible runtime entities are qualified separately.
+
+```cherri
+updateNote(name?: Text, attachments?: List<AnyContent>, isPinned?: Bool, target: AnyContent, folder?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `attachments` | `List<AnyContent>` | No | - | `attachments` | - |
+| `isPinned` | `Bool` | No | - | `isPinned` | - |
+| `target` | `AnyContent` | Yes | - | `target` | - |
+| `folder` | `AnyContent` | No | - | `folder` | - |
+
+**App Intent:** `UpdateNoteIntent` (Bundle: `com.apple.Notes`)
 
 ---
 

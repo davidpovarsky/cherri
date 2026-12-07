@@ -68,7 +68,7 @@ type catalogActionInfo struct {
 // AppIntentDescriptor; unspecified optional fields are omitted rather than
 // invented.
 type catalogAppIntent struct {
-	Name                    string `json:"name"`
+	Name                    string `json:"name,omitempty"`
 	BundleIdentifier        string `json:"bundleIdentifier"`
 	AppIntentIdentifier     string `json:"appIntentIdentifier"`
 	TeamIdentifier          string `json:"teamIdentifier,omitempty"`

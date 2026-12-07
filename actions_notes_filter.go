@@ -53,39 +53,39 @@ func notesFilterMetadataArgument(arg actionArgument) any {
 	case Variable:
 		ref, ok := arg.value.(varValue)
 		if !ok || (ref.variableType != "" && ref.variableType != "Variable") || !notesFilterPlainMetadataValue(ref) {
-			panic("filterNotes filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported")
+			panic("filterNotesNative filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported")
 		}
 		name, ok := ref.value.(string)
 		if !ok {
-			panic("filterNotes filter requires a direct immutable metadata binding")
+			panic("filterNotesNative filter requires a direct immutable metadata binding")
 		}
 		binding, ok := variables[name]
 		if !ok || !binding.constant || !notesFilterPlainMetadataValue(binding) ||
 			(binding.valueType != Dict && binding.valueType != Arr) {
-			panic("filterNotes filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported")
+			panic("filterNotesNative filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported")
 		}
 		value = binding.value
 		kind = binding.valueType
 	default:
-		panic("filterNotes filter requires a compile-time dictionary or predicate list")
+		panic("filterNotesNative filter requires a compile-time dictionary or predicate list")
 	}
 	switch v := value.(type) {
 	case map[string]any:
 		if kind != Dict {
-			panic("filterNotes filter dictionary metadata has an inconsistent declared type")
+			panic("filterNotesNative filter dictionary metadata has an inconsistent declared type")
 		}
 		if _, present := v["compound"]; present {
-			panic("filterNotes requires the separate compoundType argument: 0 is Any and 1 is All; embedded compound is unsupported")
+			panic("filterNotesNative requires the separate compoundType argument: 0 is Any and 1 is All; embedded compound is unsupported")
 		}
 		if _, present := v["WFCompoundType"]; present {
-			panic("filterNotes requires the separate compoundType argument; WFCompoundType must not be embedded in the filter table")
+			panic("filterNotesNative requires the separate compoundType argument; WFCompoundType must not be embedded in the filter table")
 		}
 	case []any, []map[string]any:
 		if kind != Arr {
-			panic("filterNotes filter list metadata has an inconsistent declared type")
+			panic("filterNotesNative filter list metadata has an inconsistent declared type")
 		}
 	default:
-		panic("filterNotes filter requires a compile-time dictionary or predicate list")
+		panic("filterNotesNative filter requires a compile-time dictionary or predicate list")
 	}
 	return value
 }

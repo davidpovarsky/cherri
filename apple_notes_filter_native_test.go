@@ -157,7 +157,7 @@ func TestAppleNotesFilterCatalog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, ok := byName["filterNotes"]
+	got, ok := byName["filterNotesNative"]
 	if !ok || got.ShortcutIdentifier != appleNotesFilterIdentifier || got.OutputType != string(Variable) ||
 		got.MacOnly || got.NonMacOnly || got.MinVersion != 0 || got.MaxVersion != 0 || len(got.PlatformVersions) != 0 ||
 		!slices.Equal(got.EmittedKeys, []string{"UUID"}) || len(got.StaticParameters) != 0 {
@@ -169,8 +169,12 @@ func TestAppleNotesFilterCatalog(t *testing.T) {
 			aliases++
 		}
 	}
-	if aliases != 1 {
-		t.Fatal("the new native identity was duplicated")
+	if aliases != 2 {
+		t.Fatal("expected distinct upstream library and native predicate callables")
+	}
+	library, present := byName["filterNotes"]
+	if !present || library.AppIntent != nil || library.OutputType != string(Arr) || len(library.Parameters) != 3 {
+		t.Fatal("upstream library identity was replaced by the native extension")
 	}
 	var descriptor = appleNotesFilterDescriptor(t)
 	if got.AppIntent == nil || got.AppIntent.Name != descriptor["Name"] ||
@@ -186,7 +190,7 @@ func TestAppleNotesFilterCatalog(t *testing.T) {
 	var enumNames = []string{"", "appleNotesFilterSortProperty", "", "", "", "appleNotesFilterCompoundType", "appleNotesFilterSource"}
 	var enumValues = [][]string{nil, {"Creation Date", "Folder", "Last Modified Date", "Name", "Random"}, nil, nil, nil, {"0", "1"}, {"Library"}}
 	nativeParameters, ok := fixture.Toolkit["parameters"].([]any)
-	typed, found := schema.DefaultRegistry().LookupAction("filterNotes")
+	typed, found := schema.DefaultRegistry().LookupAction("filterNotesNative")
 	if !ok || len(nativeParameters) != 7 || len(got.Parameters) != 7 ||
 		!found || typed.AppleIdentifier != got.ShortcutIdentifier || len(typed.Parameters) != 7 || typed.AppIntent == nil {
 		t.Fatal("seven native parameters did not reach the existing typed registry")
@@ -301,20 +305,20 @@ func TestAppleNotesFilterAuthoringAndRoundTrip(t *testing.T) {
 		serialized       bool
 		roundTrip        bool
 	}{
-		{name: "omitted", legacy: "filterNotes()", v2: "filterNotes()", expected: map[string]any{}},
-		{name: "all_nil", legacy: "filterNotes(nil,nil,nil,nil,nil,nil,nil)", v2: "filterNotes(nil,nil,nil,nil,nil,nil,nil)", expected: map[string]any{}},
-		{name: "empty_dictionary", legacy: "filterNotes({})", v2: "filterNotes({})", expected: map[string]any{"WFContentItemFilter": map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": int64(1), "WFContentPredicateBoundedDate": false, "WFActionParameterFilterTemplates": []any{}}}}},
-		{name: "empty_list", legacy: "filterNotes([])", v2: "filterNotes([])", expected: map[string]any{"WFContentItemFilter": map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": int64(1), "WFContentPredicateBoundedDate": false, "WFActionParameterFilterTemplates": []any{}}}}},
-		{name: "flat_dictionary", legacy: `filterNotes({"Name":"{literal}"})`, v2: `filterNotes({"Name":"{literal}"})`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(4, "{literal}")}, roundTrip: true},
-		{name: "flat_list", legacy: `filterNotes([{"property":"Name","operator":"contains","value":"plain"}])`, v2: `filterNotes([{"property":"Name","operator":"contains","value":"plain"}])`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(99, "plain")}},
-		{name: "false_integer_limit", legacy: "filterNotes(nil,nil,nil,false,0)", v2: "filterNotes(limitEnabled: false,limitNumber: 0)", expected: map[string]any{"WFContentItemLimitEnabled": false, "WFContentItemLimitNumber": int64(0)}, roundTrip: true},
-		{name: "true_real_limit", legacy: "filterNotes(nil,nil,nil,true,1.5)", v2: "filterNotes(limitEnabled: true,limitNumber: 1.5)", expected: map[string]any{"WFContentItemLimitEnabled": true, "WFContentItemLimitNumber": float64(1.5)}},
-		{name: "number_without_enabled", legacy: "filterNotes(nil,nil,nil,nil,2)", v2: "filterNotes(limitNumber: 2)", expected: map[string]any{"WFContentItemLimitNumber": int64(2)}},
-		{name: "real_zero_without_enabled", legacy: "filterNotes(nil,nil,nil,nil,0.0)", v2: "filterNotes(limitNumber: 0.0)", expected: map[string]any{"WFContentItemLimitNumber": float64(0)}},
-		{name: "sort_order_source", legacy: `filterNotes(nil,"Name","Ascending",nil,nil,nil,"Library")`, v2: `filterNotes(sortBy: "Name",sortOrder: "Ascending",source: "Library")`, expected: map[string]any{"WFContentItemSortProperty": "Name", "WFContentItemSortOrder": "Ascending", "WFContentItemInputParameter": "Library"}},
-		{name: "any", legacy: `filterNotes({"Name":"plain"},nil,nil,nil,nil,"0")`, v2: `filterNotes({"Name":"plain"},compoundType: "0")`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(4, "plain"), "WFCompoundType": "0"}},
-		{name: "all", legacy: `filterNotes({"Name":"plain"},nil,nil,nil,nil,"1")`, v2: `filterNotes({"Name":"plain"},compoundType: "1")`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(4, "plain"), "WFCompoundType": "1"}},
-		{name: "serialized_native_table", legacy: "filterNotes(" + serialized + ")", v2: "filterNotes(" + serialized + ")", serialized: true, roundTrip: true},
+		{name: "omitted", legacy: "filterNotesNative()", v2: "filterNotesNative()", expected: map[string]any{}},
+		{name: "all_nil", legacy: "filterNotesNative(nil,nil,nil,nil,nil,nil,nil)", v2: "filterNotesNative(nil,nil,nil,nil,nil,nil,nil)", expected: map[string]any{}},
+		{name: "empty_dictionary", legacy: "filterNotesNative({})", v2: "filterNotesNative({})", expected: map[string]any{"WFContentItemFilter": map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": int64(1), "WFContentPredicateBoundedDate": false, "WFActionParameterFilterTemplates": []any{}}}}},
+		{name: "empty_list", legacy: "filterNotesNative([])", v2: "filterNotesNative([])", expected: map[string]any{"WFContentItemFilter": map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": int64(1), "WFContentPredicateBoundedDate": false, "WFActionParameterFilterTemplates": []any{}}}}},
+		{name: "flat_dictionary", legacy: `filterNotesNative({"Name":"{literal}"})`, v2: `filterNotesNative({"Name":"{literal}"})`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(4, "{literal}")}, roundTrip: true},
+		{name: "flat_list", legacy: `filterNotesNative([{"property":"Name","operator":"contains","value":"plain"}])`, v2: `filterNotesNative([{"property":"Name","operator":"contains","value":"plain"}])`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(99, "plain")}},
+		{name: "false_integer_limit", legacy: "filterNotesNative(nil,nil,nil,false,0)", v2: "filterNotesNative(limitEnabled: false,limitNumber: 0)", expected: map[string]any{"WFContentItemLimitEnabled": false, "WFContentItemLimitNumber": int64(0)}, roundTrip: true},
+		{name: "true_real_limit", legacy: "filterNotesNative(nil,nil,nil,true,1.5)", v2: "filterNotesNative(limitEnabled: true,limitNumber: 1.5)", expected: map[string]any{"WFContentItemLimitEnabled": true, "WFContentItemLimitNumber": float64(1.5)}},
+		{name: "number_without_enabled", legacy: "filterNotesNative(nil,nil,nil,nil,2)", v2: "filterNotesNative(limitNumber: 2)", expected: map[string]any{"WFContentItemLimitNumber": int64(2)}},
+		{name: "real_zero_without_enabled", legacy: "filterNotesNative(nil,nil,nil,nil,0.0)", v2: "filterNotesNative(limitNumber: 0.0)", expected: map[string]any{"WFContentItemLimitNumber": float64(0)}},
+		{name: "sort_order_source", legacy: `filterNotesNative(nil,"Name","Ascending",nil,nil,nil,"Library")`, v2: `filterNotesNative(sortBy: "Name",sortOrder: "Ascending",source: "Library")`, expected: map[string]any{"WFContentItemSortProperty": "Name", "WFContentItemSortOrder": "Ascending", "WFContentItemInputParameter": "Library"}},
+		{name: "any", legacy: `filterNotesNative({"Name":"plain"},nil,nil,nil,nil,"0")`, v2: `filterNotesNative({"Name":"plain"},compoundType: "0")`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(4, "plain"), "WFCompoundType": "0"}},
+		{name: "all", legacy: `filterNotesNative({"Name":"plain"},nil,nil,nil,nil,"1")`, v2: `filterNotesNative({"Name":"plain"},compoundType: "1")`, expected: map[string]any{"WFContentItemFilter": appleNotesFilterExpectedTable(4, "plain"), "WFCompoundType": "1"}},
+		{name: "serialized_native_table", legacy: "filterNotesNative(" + serialized + ")", v2: "filterNotesNative(" + serialized + ")", serialized: true, roundTrip: true},
 	}
 	for _, tc := range cases {
 		for _, legacy := range []bool{true, false} {
@@ -368,14 +372,14 @@ func TestAppleNotesFilterLegacyMetadataBindings(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			if tc.name == "constant_list_unsupported" {
-				var bad = compileForMobileMode("const specification = "+tc.value+"\nfilterNotes(specification)\n", "Notes unsupported constant list", string(MobileCompileModeLegacy), false)
+				var bad = compileForMobileMode("const specification = "+tc.value+"\nfilterNotesNative(specification)\n", "Notes unsupported constant list", string(MobileCompileModeLegacy), false)
 				if bad.OK || bad.Mode != string(MobileCompileModeLegacy) || bad.PlistBase64 != "" || bad.SignedBase64 != "" ||
 					!strings.Contains(bad.Error, "Type array values cannot be constants") {
 					t.Fatalf("constant list escaped the original Legacy parser boundary: %s", bad.Error)
 				}
 				return
 			}
-			root, err := compileHybridSource("const specification = "+tc.value+"\nfilterNotes(specification)\n", true)
+			root, err := compileHybridSource("const specification = "+tc.value+"\nfilterNotesNative(specification)\n", true)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -388,7 +392,7 @@ func TestAppleNotesFilterDynamicV2(t *testing.T) {
 	// Only the producer identity/name are mapped to an explicitly authored
 	// text action. The original predicate token and all other fields are exact.
 	var source = `let query = text("NOTES_SYNTHETIC_QUERY")
-filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","Value":{"WFActionParameterFilterPrefix":1,"WFContentPredicateBoundedDate":false,"WFActionParameterFilterTemplates":[{"Operator":99,"Property":"Name","Removable":true,"Values":{"Unit":4,"String":f"{query}"}}]}})
+filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","Value":{"WFActionParameterFilterPrefix":1,"WFContentPredicateBoundedDate":false,"WFActionParameterFilterTemplates":[{"Operator":99,"Property":"Name","Removable":true,"Values":{"Unit":4,"String":f"{query}"}}]}})
 `
 	root, err := compileHybridSource(source, false)
 	if err != nil {
@@ -455,25 +459,25 @@ func appleNotesFilterMode(legacy bool) string {
 
 func TestAppleNotesFilterRejectsInvalidMetadata(t *testing.T) {
 	var cases = []struct{ name, legacy, v2, detail string }{
-		{"string_filter", `filterNotes("runtime")`, `filterNotes("runtime")`, "compile-time dictionary"},
-		{"number_filter", "filterNotes(1)", "filterNotes(1)", "compile-time dictionary"},
-		{"ask_filter", "filterNotes(Ask)", "filterNotes(Ask)", "runtime references and Ask"},
-		{"embedded_compound", `filterNotes({"compound":"or","predicates":[]})`, `filterNotes({"compound":"or","predicates":[]})`, "separate compoundType"},
-		{"embedded_wire_compound", `filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"1","Value":{"WFActionParameterFilterTemplates":[]}})`, `filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"1","Value":{"WFActionParameterFilterTemplates":[]}})`, "separate compoundType"},
-		{"bad_predicate_list", `filterNotes({"predicates":"invalid"})`, `filterNotes({"predicates":"invalid"})`, "invalid predicates specification"},
-		{"nested_predicate", `filterNotes({"predicates":[{"compound":"or","predicates":[]}]})`, `filterNotes({"predicates":[{"compound":"or","predicates":[]}]})`, "nested compound filters"},
-		{"unknown_operator", `filterNotes({"predicates":[{"property":"Name","operator":"unobserved","value":"x"}]})`, `filterNotes({"predicates":[{"property":"Name","operator":"unobserved","value":"x"}]})`, "unrecognized filter operator"},
-		{"missing_property", `filterNotes({"predicates":[{"operator":"equals","value":"x"}]})`, `filterNotes({"predicates":[{"operator":"equals","value":"x"}]})`, "missing required 'property'"},
-		{"bad_serialized_value", `filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","Value":"invalid"})`, `filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","Value":"invalid"})`, "Value must be a map"},
-		{"missing_templates", `filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","Value":{}})`, `filterNotes({"WFSerializationType":"WFContentPredicateTableTemplate","Value":{}})`, "missing WFActionParameterFilterTemplates"},
-		{"bad_compound_case", `filterNotes(nil,nil,nil,nil,nil,"Any")`, `filterNotes(compoundType: "Any")`, "compoundType"},
-		{"bad_sort_case", `filterNotes(nil,"Modification Date")`, `filterNotes(sortBy: "Modification Date")`, "sortBy"},
-		{"bad_source_case", `filterNotes(nil,nil,nil,nil,nil,nil,"Notes")`, `filterNotes(source: "Notes")`, "source"},
-		{"bad_limit_bool", `filterNotes(nil,nil,nil,"true")`, `filterNotes(limitEnabled: "true")`, "limitEnabled"},
+		{"string_filter", `filterNotesNative("runtime")`, `filterNotesNative("runtime")`, "compile-time dictionary"},
+		{"number_filter", "filterNotesNative(1)", "filterNotesNative(1)", "compile-time dictionary"},
+		{"ask_filter", "filterNotesNative(Ask)", "filterNotesNative(Ask)", "runtime references and Ask"},
+		{"embedded_compound", `filterNotesNative({"compound":"or","predicates":[]})`, `filterNotesNative({"compound":"or","predicates":[]})`, "separate compoundType"},
+		{"embedded_wire_compound", `filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"1","Value":{"WFActionParameterFilterTemplates":[]}})`, `filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"1","Value":{"WFActionParameterFilterTemplates":[]}})`, "separate compoundType"},
+		{"bad_predicate_list", `filterNotesNative({"predicates":"invalid"})`, `filterNotesNative({"predicates":"invalid"})`, "invalid predicates specification"},
+		{"nested_predicate", `filterNotesNative({"predicates":[{"compound":"or","predicates":[]}]})`, `filterNotesNative({"predicates":[{"compound":"or","predicates":[]}]})`, "nested compound filters"},
+		{"unknown_operator", `filterNotesNative({"predicates":[{"property":"Name","operator":"unobserved","value":"x"}]})`, `filterNotesNative({"predicates":[{"property":"Name","operator":"unobserved","value":"x"}]})`, "unrecognized filter operator"},
+		{"missing_property", `filterNotesNative({"predicates":[{"operator":"equals","value":"x"}]})`, `filterNotesNative({"predicates":[{"operator":"equals","value":"x"}]})`, "missing required 'property'"},
+		{"bad_serialized_value", `filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","Value":"invalid"})`, `filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","Value":"invalid"})`, "Value must be a map"},
+		{"missing_templates", `filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","Value":{}})`, `filterNotesNative({"WFSerializationType":"WFContentPredicateTableTemplate","Value":{}})`, "missing WFActionParameterFilterTemplates"},
+		{"bad_compound_case", `filterNotesNative(nil,nil,nil,nil,nil,"Any")`, `filterNotesNative(compoundType: "Any")`, "compoundType"},
+		{"bad_sort_case", `filterNotesNative(nil,"Modification Date")`, `filterNotesNative(sortBy: "Modification Date")`, "sortBy"},
+		{"bad_source_case", `filterNotesNative(nil,nil,nil,nil,nil,nil,"Notes")`, `filterNotesNative(source: "Notes")`, "source"},
+		{"bad_limit_bool", `filterNotesNative(nil,nil,nil,"true")`, `filterNotesNative(limitEnabled: "true")`, "limitEnabled"},
 	}
 	for _, legacy := range []bool{true, false} {
 		var mode = appleNotesFilterMode(legacy)
-		var good = compileForMobileMode("filterNotes()\n", "Notes negative control", mode, false)
+		var good = compileForMobileMode("filterNotesNative()\n", "Notes negative control", mode, false)
 		if !good.OK || good.PlistBase64 == "" {
 			t.Fatal(good.Error)
 		}
@@ -486,9 +490,9 @@ func TestAppleNotesFilterRejectsInvalidMetadata(t *testing.T) {
 				var detail = tc.detail
 				switch {
 				case legacy && tc.name == "ask_filter":
-					detail = "filterNotes filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported"
+					detail = "filterNotesNative filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported"
 				case !legacy && (tc.name == "string_filter" || tc.name == "number_filter"):
-					detail = "filterNotes filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported"
+					detail = "filterNotesNative filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported"
 				case !legacy && tc.name == "bad_sort_case":
 					detail = `semantic error [E_ENUM_MEMBER]: invalid enum value "Modification Date" for "appleNotesFilterSortProperty"`
 				}
@@ -521,7 +525,7 @@ func TestAppleNotesFilterRejectsRuntimeReferences(t *testing.T) {
 			if !good.OK || good.PlistBase64 == "" {
 				t.Fatalf("the producer control must parse and compile before testing refusal: %s", good.Error)
 			}
-			var bad = compileForMobileMode(tc.prefix+"filterNotes("+tc.argument+")\n", "Notes unsupported reference", mode, false)
+			var bad = compileForMobileMode(tc.prefix+"filterNotesNative("+tc.argument+")\n", "Notes unsupported reference", mode, false)
 			if bad.OK || bad.Mode != mode || bad.PlistBase64 != "" || bad.SignedBase64 != "" ||
 				!strings.Contains(strings.ToLower(bad.Error), "filter") {
 				t.Fatalf("unsupported metadata reference escaped the action/type boundary: %s", bad.Error)
