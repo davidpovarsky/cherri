@@ -204,16 +204,15 @@ struct WorkspaceView: View {
                 .accessibilityIdentifier("workspaceDisplayModeMenu")
                 .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
             }
-            buildToolbarItem
-
-            ToolbarItem(id: "workspace.sign", placement: .topBarTrailing) {
-                Button {
-                    showSigningConfirmation = true
-                } label: {
-                    Label("Sign", systemImage: "checkmark.seal.fill")
+            // One stable toolbar item owns these native controls. Separate
+            // items lost visibility and identity during compact-width reflow.
+            ToolbarItem(id: "workspace.primary", placement: pinnedTrailingPlacement) {
+                HStack(spacing: 0) {
+                    buildToolbarButton.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
+                    signToolbarButton.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
+                    workspaceOptionsMenu.frame(minWidth: 44, minHeight: 44)
                 }
-                .accessibilityIdentifier("signButton")
-                .disabled(isBusy || currentProviderBuildIssue != nil)
+                .fixedSize(horizontal: true, vertical: false)
             }
 
             if let signedURL {
@@ -223,85 +222,6 @@ struct WorkspaceView: View {
                     }
                     .accessibilityIdentifier("shareSignedShortcutButton")
                 }
-            }
-
-            // Preserve the native menu's identity while editor history changes
-            // and UIKit moves individual controls into or out of its overflow.
-            ToolbarItem(id: "workspace.options", placement: pinnedTrailingPlacement) {
-                Menu {
-                    Button { sourceEditor.undo() } label: {
-                        Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
-                    }
-                    .accessibilityIdentifier("undoSourceButton")
-                    .disabled(isBusy || !sourceEditor.canUndo)
-                    Button { sourceEditor.redo() } label: {
-                        Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
-                    }
-                    .accessibilityIdentifier("redoSourceButton")
-                    .disabled(isBusy || !sourceEditor.canRedo)
-                    Divider()
-                    Button { presentEditorFind(replacing: false) } label: {
-                        Label { Text("Find", tableName: "EditorNavigation") } icon: {
-                            Image(systemName: "magnifyingglass")
-                        }
-                    }
-                    .accessibilityIdentifier("findSourceButton")
-                    .keyboardShortcut("f", modifiers: .command)
-                    .disabled(isBusy || !sourceEditor.canFind)
-                    Button { presentEditorFind(replacing: true) } label: {
-                        Label { Text("Find and Replace", tableName: "EditorNavigation") } icon: {
-                            Image(systemName: "text.magnifyingglass")
-                        }
-                    }
-                    .accessibilityIdentifier("replaceSourceButton")
-                    .keyboardShortcut("f", modifiers: [.command, .option])
-                    .disabled(isBusy || !sourceEditor.canFind)
-                    Divider()
-
-                    Button {
-                        showDocumentation = true
-                    } label: {
-                        Label("Documentation", systemImage: "doc.text.magnifyingglass")
-                    }
-                    .accessibilityIdentifier("documentationButton")
-
-                    Button {
-                        showShortcutImporter = true
-                    } label: {
-                        Label("Import Shortcut Plist", systemImage: "square.and.arrow.down")
-                    }
-
-                    if sourceBeforePreviewEdits != nil {
-                        Button {
-                            restoreSourceBeforePreviewEdits()
-                        } label: {
-                            Label("Restore Source Before Visual Edits", systemImage: "arrow.uturn.backward")
-                        }
-                    }
-
-                    Picker("Language", selection: $languageMode) {
-                        Text("V2").tag(CherriLanguageMode.v2)
-                        Text("Legacy").tag(CherriLanguageMode.legacy)
-                        Text("Automatic").tag(CherriLanguageMode.auto)
-                    }
-                    .accessibilityIdentifier("languageModePicker")
-                    .disabled(isBusy)
-
-                    Button {
-                        Task { await formatSource() }
-                    } label: {
-                        Label("Format Source", systemImage: "text.alignleft")
-                    }
-                    .accessibilityIdentifier("formatSourceButton")
-                    .disabled(isBusy)
-
-                    Divider()
-                    Toggle("Live Preview", isOn: $livePreview)
-                        .accessibilityIdentifier("livePreviewToggle")
-                } label: {
-                    Label("Options", systemImage: "ellipsis.circle")
-                }
-                .accessibilityIdentifier("workspaceOptionsButton")
             }
         }
         .alert("Sign Shortcut with HubSign?", isPresented: $showSigningConfirmation) {
@@ -369,22 +289,6 @@ struct WorkspaceView: View {
         }
     }
 
-    @ToolbarContentBuilder
-    private var buildToolbarItem: some ToolbarContent {
-        // Keep one pinned source-history menu. Two separate pinned items left
-        // Options absent from both the bar and overflow in the real iOS 27 UI.
-        if #available(iOS 27.0, *) {
-            ToolbarItem(id: "workspace.build", placement: .topBarTrailing) {
-                buildToolbarButton
-            }
-            .visibilityPriority(.high)
-        } else {
-            ToolbarItem(id: "workspace.build", placement: .topBarTrailing) {
-                buildToolbarButton
-            }
-        }
-    }
-
     private var buildToolbarButton: some View {
         Button {
             Task { await build(signed: false) }
@@ -395,9 +299,97 @@ struct WorkspaceView: View {
         .disabled(isBusy || currentProviderBuildIssue != nil)
     }
 
+    private var signToolbarButton: some View {
+        Button {
+            showSigningConfirmation = true
+        } label: {
+            Label("Sign", systemImage: "checkmark.seal.fill")
+        }
+        .accessibilityIdentifier("signButton")
+        .disabled(isBusy || currentProviderBuildIssue != nil)
+    }
+
+    private var workspaceOptionsMenu: some View {
+        Menu {
+            Button { sourceEditor.undo() } label: {
+                Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
+            }
+            .accessibilityIdentifier("undoSourceButton")
+            .disabled(isBusy || !sourceEditor.canUndo)
+            Button { sourceEditor.redo() } label: {
+                Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
+            }
+            .accessibilityIdentifier("redoSourceButton")
+            .disabled(isBusy || !sourceEditor.canRedo)
+            Divider()
+            Button { presentEditorFind(replacing: false) } label: {
+                Label { Text("Find", tableName: "EditorNavigation") } icon: {
+                    Image(systemName: "magnifyingglass")
+                }
+            }
+            .accessibilityIdentifier("findSourceButton")
+            .keyboardShortcut("f", modifiers: .command)
+            .disabled(isBusy || !sourceEditor.canFind)
+            Button { presentEditorFind(replacing: true) } label: {
+                Label { Text("Find and Replace", tableName: "EditorNavigation") } icon: {
+                    Image(systemName: "text.magnifyingglass")
+                }
+            }
+            .accessibilityIdentifier("replaceSourceButton")
+            .keyboardShortcut("f", modifiers: [.command, .option])
+            .disabled(isBusy || !sourceEditor.canFind)
+            Divider()
+
+            Button {
+                showDocumentation = true
+            } label: {
+                Label("Documentation", systemImage: "doc.text.magnifyingglass")
+            }
+            .accessibilityIdentifier("documentationButton")
+
+            Button {
+                showShortcutImporter = true
+            } label: {
+                Label("Import Shortcut Plist", systemImage: "square.and.arrow.down")
+            }
+
+            if sourceBeforePreviewEdits != nil {
+                Button {
+                    restoreSourceBeforePreviewEdits()
+                } label: {
+                    Label("Restore Source Before Visual Edits", systemImage: "arrow.uturn.backward")
+                }
+            }
+
+            Picker("Language", selection: $languageMode) {
+                Text("V2").tag(CherriLanguageMode.v2)
+                Text("Legacy").tag(CherriLanguageMode.legacy)
+                Text("Automatic").tag(CherriLanguageMode.auto)
+            }
+            .accessibilityIdentifier("languageModePicker")
+            .disabled(isBusy)
+
+            Button {
+                Task { await formatSource() }
+            } label: {
+                Label("Format Source", systemImage: "text.alignleft")
+            }
+            .accessibilityIdentifier("formatSourceButton")
+            .disabled(isBusy)
+
+            Divider()
+            Toggle("Live Preview", isOn: $livePreview)
+                .accessibilityIdentifier("livePreviewToggle")
+        } label: {
+            Label("Options", systemImage: "ellipsis.circle")
+                .labelStyle(.iconOnly)
+        }
+        .accessibilityIdentifier("workspaceOptionsButton")
+    }
+
     private var pinnedTrailingPlacement: ToolbarItemPlacement {
-        // Preserve the single source-history anchor while lower-priority
-        // actions move into or out of the native toolbar overflow.
+        // Keep the original three editor actions in one native toolbar item;
+        // independent pinned items lost identity during compact-width reflow.
         if #available(iOS 27.0, *) {
             return .topBarPinnedTrailing
         }
