@@ -165,6 +165,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 	var iconGlyph string
 	var iconColor string
 	var versionVal string
+	var nativeClientVersion *string
 	var noinputVal string
 	var inputList []string
 	var outputList []string
@@ -208,6 +209,15 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			if len(parts) >= 2 {
 				key := parts[0]
 				val := strings.TrimSpace(rest[len(key):])
+				if key == "nativeClientVersion" {
+					var value string
+					if !strings.HasPrefix(val, "\"") || json.Unmarshal([]byte(val), &value) != nil {
+						addDiag(lineNum, 1, "nativeClientVersion requires a double-quoted string literal")
+					} else {
+						nativeClientVersion = &value
+					}
+					continue
+				}
 				val = strings.Trim(val, "\"")
 				switch key {
 				case "outputMode":
@@ -220,6 +230,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 					iconColor = val
 				case "version":
 					versionVal = val
+					nativeClientVersion = nil // Preserve Legacy last-writer header precedence.
 				case "noinput", "noInput":
 					noinputVal = val
 				case "inputs":
@@ -240,7 +251,9 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 					otherDefines[key] = val
 				}
 			} else if len(parts) == 1 {
-				if parts[0] == "outputMode" {
+				if parts[0] == "nativeClientVersion" {
+					addDiag(lineNum, 1, "nativeClientVersion requires a double-quoted string literal")
+				} else if parts[0] == "outputMode" {
 					addDiag(lineNum, 1, "outputMode is reserved V2 entry metadata; Legacy output is preserved by migration")
 				} else {
 					otherDefines[parts[0]] = "true"
@@ -554,7 +567,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 
 	// Build Header
 	var outHeader strings.Builder
-	hasHeader := shortcutName != "" || iconGlyph != "" || iconColor != "" || versionVal != "" ||
+	hasHeader := shortcutName != "" || iconGlyph != "" || iconColor != "" || versionVal != "" || nativeClientVersion != nil ||
 		noinputVal != "" || len(inputList) > 0 || len(outputList) > 0 || len(otherDefines) > 0 || len(triggers) > 0
 
 	if hasHeader {
@@ -574,6 +587,9 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 		}
 		if versionVal != "" {
 			outHeader.WriteString(fmt.Sprintf("    version: %s\n", versionVal))
+		}
+		if nativeClientVersion != nil {
+			outHeader.WriteString(fmt.Sprintf("    nativeClientVersion: %s\n", syntax.QuoteStringLiteral(*nativeClientVersion)))
 		}
 		if noinputVal != "" {
 			outHeader.WriteString(fmt.Sprintf("    noinput: %s\n", noinputVal))

@@ -44,17 +44,18 @@ const (
 
 /* Definitions */
 const (
-	Name         tokenType = "name"
-	Color        tokenType = "color"
-	Glyph        tokenType = "glyph"
-	Inputs       tokenType = "inputs"
-	Outputs      tokenType = "outputs"
-	From         tokenType = "from"
-	Version      tokenType = "version"
-	Mac          tokenType = "mac"
-	NonMac       tokenType = "!mac"
-	NoInput      tokenType = "noinput"
-	QuickActions tokenType = "quickactions"
+	Name                tokenType = "name"
+	Color               tokenType = "color"
+	Glyph               tokenType = "glyph"
+	Inputs              tokenType = "inputs"
+	Outputs             tokenType = "outputs"
+	From                tokenType = "from"
+	Version             tokenType = "version"
+	NativeClientVersion tokenType = "nativeClientVersion"
+	Mac                 tokenType = "mac"
+	NonMac              tokenType = "!mac"
+	NoInput             tokenType = "noinput"
+	QuickActions        tokenType = "quickactions"
 )
 
 /* No Inputs */

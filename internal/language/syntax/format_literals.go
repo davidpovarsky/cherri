@@ -34,6 +34,12 @@ func quoteStringLiteral(value string) string {
 	return out.String()
 }
 
+// QuoteStringLiteral encodes a value with the canonical Cherri escape vocabulary.
+// Source generators use the same literal spelling as the AST formatter.
+func QuoteStringLiteral(value string) string {
+	return quoteStringLiteral(value)
+}
+
 // Raw strings do not interpret backslashes. Quoting their content with Go's
 // %q therefore changes both bytes and subsequent formatting passes.
 func quoteRawStringLiteral(value string) string {

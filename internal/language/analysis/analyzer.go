@@ -745,6 +745,11 @@ func (a *Analyzer) analyzeShortcutDecl(sd *syntax.ShortcutDecl) {
 					a.isMacTarget = nil
 				}
 			}
+		case "nativeClientVersion":
+			literal, ok := f.Value.(*syntax.LiteralExpr)
+			if !ok || (literal.Type != syntax.TokenString && literal.Type != syntax.TokenRawString) {
+				a.error(CodeArgumentType, f.Value.NodeSpan(), "nativeClientVersion requires a string literal")
+			}
 		case "minVersion", "iosVersion", "clientVersion", "version":
 			a.analyzeTargetVersion(f.Name, f.Value, false)
 		case "maxVersion":

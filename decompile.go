@@ -875,6 +875,14 @@ func decompileWorkflowMetadata(rawHeader map[string]any) {
 	quick := metadataDefinitionValues(shortcut.WFQuickActionSurfaces, quickActions, quickActionOrder)
 
 	wroteDefinition := false
+	if nativeVersion, present := rawHeader["WFWorkflowClientVersion"].(string); present && nativeVersion != versions["27"] {
+		// Preserve the native string without guessing an OS target or replacing
+		// the rest of the editable semantic workflow header.
+		literal, literalErr := json.Marshal(nativeVersion)
+		handle(literalErr)
+		newCodeLine(fmt.Sprintf("#define nativeClientVersion %s\n", literal))
+		wroteDefinition = true
+	}
 	triggerSource, triggerErr := semanticNativeTriggerSource(rawHeader)
 	handle(triggerErr)
 	if triggerSource != "" {

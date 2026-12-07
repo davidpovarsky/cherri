@@ -1102,6 +1102,8 @@ func collectDefinition() {
 		collectTypeValues("quick action", quickActions, &definedQuickActions)
 	case tokenAhead(Version):
 		collectVersionDefinition()
+	case tokenAhead(NativeClientVersion):
+		collectNativeClientVersionDefinition()
 	}
 }
 
@@ -1123,6 +1125,18 @@ func collectVersionDefinition() {
 		var list = makeKeyList("Available versions:", versions, collectVersion)
 		parserError(fmt.Sprintf("Invalid minimum version '%s'\n\n%s", collectVersion, list))
 	}
+}
+
+// Native client build strings are header metadata, not iOS target versions.
+// Keep the existing #define version lookup and availability state unchanged.
+func collectNativeClientVersionDefinition() {
+	literal := strings.TrimSpace(collectUntil('\n'))
+	var value string
+	if !strings.HasPrefix(literal, "\"") || json.Unmarshal([]byte(literal), &value) != nil {
+		parserError("nativeClientVersion requires a double-quoted string literal")
+		return
+	}
+	clientVersion = value
 }
 
 func collectColorDefinition() {

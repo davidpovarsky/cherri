@@ -1026,6 +1026,17 @@ func (l *Lowerer) lowerShortcutHeader(d *syntax.ShortcutDecl) error {
 				} else if ident, ok := f.Value.(*syntax.IdentExpr); ok {
 					l.workflow.NoInputBehavior = ident.Name
 				}
+			case "nativeClientVersion":
+				literal, ok := f.Value.(*syntax.LiteralExpr)
+				if !ok || (literal.Type != syntax.TokenString && literal.Type != syntax.TokenRawString) {
+					return fmt.Errorf("nativeClientVersion requires a string literal")
+				}
+				l.workflow.ClientVersion = literal.Value
+				if l.session != nil {
+					// Write even the empty native string. This field never changes
+					// target-version availability or other workflow metadata.
+					l.session.SetMetadata("clientVersion", literal.Value)
+				}
 			case "version", "minVersion", "iosVersion", "clientVersion":
 				if lit, ok := f.Value.(*syntax.LiteralExpr); ok {
 					v := schema.LookupVersionValue(lit.Value)
