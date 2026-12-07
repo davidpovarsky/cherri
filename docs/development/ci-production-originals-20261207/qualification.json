@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-07T14:37:32.447048+00:00",
+  "baseSource": "a0b307806912a49fba2e4f98efedd26015087886",
+  "workflowSHA256": "e6de170e483581275e3b2c94e2fbda7877dfc67c62b100f13ab18a2a42a9abfa",
+  "controls": [
+    {
+      "name": "fresh-14-source-bound-hook-reservation",
+      "result": "PASS"
+    },
+    {
+      "name": "original-57-file-omission-and-complete-new-upload-eligibility",
+      "originalMatched": 0,
+      "candidateMatched": 57,
+      "result": "PASS",
+      "synthetic": true
+    },
+    {
+      "name": "unrelated-key-source-binary-archive-excluded",
+      "files": 5,
+      "result": "PASS"
+    },
+    {
+      "name": "existing-evidence-root-rejected-without-overwrite",
+      "exitCode": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "existing-symlink-root-rejected-without-following",
+      "exitCode": 1,
+      "result": "PASS"
+    },
+    {
+      "name": "all-original-Go-and-contract-source-bytes-unchanged",
+      "result": "PASS"
+    }
+  ],
+  "controlsPassed": 6,
+  "originalMissingFilesRestored": false,
+  "productProducerInvoked": false,
+  "hostedRetentionAcceptance": "PENDING_ROOT_REVIEW_AND_BATCHED_CI",
+  "controllerSHA256": "191486f58761e15f06d6661ed1264e029469bd191707b88f2941be0a6d52d0ec",
+  "originalControlFailurePreserved": true
+}

@@ -293,10 +293,36 @@ jobs:
         env:
           CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state
           CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52
+          CHERRI_EDITOR_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/editor
+          CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/extracted-install
+          CHERRI_RP33_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/migration
+          CHERRI_U01_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/upstream
+          CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/output-signing
+          CHERRI_BRG19_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/safe-import
+          CHERRI_LOOP_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/loop
+          CHERRI_RP11_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/number-wire
+          CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/packaged-skill
+          CHERRI_RP16_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/exhaustive-node
+          CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/native-paths
+          CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
         shell: bash
         run: |
           set -euo pipefail
-          for evidence in "$CHERRI_STATE_TEST_EVIDENCE_DIR" "$CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT"; do
+          for evidence in \
+            "$CHERRI_STATE_TEST_EVIDENCE_DIR" \
+            "$CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT" \
+            "$CHERRI_EDITOR_EVIDENCE_DIR" \
+            "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" \
+            "$CHERRI_RP33_EVIDENCE_OUTPUT" \
+            "$CHERRI_U01_EVIDENCE_OUTPUT" \
+            "$CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT" \
+            "$CHERRI_BRG19_EVIDENCE_OUTPUT" \
+            "$CHERRI_LOOP_EVIDENCE_OUTPUT" \
+            "$CHERRI_RP11_EVIDENCE_OUTPUT" \
+            "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT" \
+            "$CHERRI_RP16_EVIDENCE_OUTPUT" \
+            "$CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT" \
+            "$CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT" ; do
             test ! -e "$evidence"
             test ! -L "$evidence"
             mkdir -m 700 -p -- "$evidence"
@@ -309,6 +335,18 @@ jobs:
         env:
           CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/state
           CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52
+          CHERRI_EDITOR_EVIDENCE_DIR: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/editor
+          CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/extracted-install
+          CHERRI_RP33_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/migration
+          CHERRI_U01_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/upstream
+          CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/output-signing
+          CHERRI_BRG19_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/safe-import
+          CHERRI_LOOP_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/loop
+          CHERRI_RP11_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/number-wire
+          CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/packaged-skill
+          CHERRI_RP16_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/exhaustive-node
+          CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/native-paths
+          CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/pure-public
         run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/corpus-acceptance-suite/cherri-full-go-suite.json"
 
       - name: Preserve original shard discovery and all terminal events
@@ -320,7 +358,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Preserve original synthetic state and frontend producer evidence
+      - name: Preserve original synthetic production evidence
         if: always() && steps.reserve_acceptance_evidence.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
@@ -344,6 +382,10 @@ jobs:
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-process.json
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-go.jsonl
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-process.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-go.jsonl
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-stderr.log
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/**/*-benchmark.json
           if-no-files-found: error
           retention-days: 14
 
