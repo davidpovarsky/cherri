@@ -821,7 +821,8 @@ final class CherriEditorUITests: XCTestCase {
 
         let confirmRename = alert.buttons["confirmRenameButton"].exists ? alert.buttons["confirmRenameButton"] : alert.buttons["Rename"]
         XCTAssertTrue(confirmRename.waitForExistence(timeout: 5), "Confirm rename button must exist")
-        confirmRename.tap()
+        guard confirmNativeRename(alert, field: renameField, action: confirmRename,
+                                  expectedName: "messageGreeting") else { return }
 
         // Verify editor content reflects rename across declaration and reference
         _ = alert.waitForNonExistence(timeout: 5)
@@ -1131,27 +1132,8 @@ final class CherriEditorUITests: XCTestCase {
 
 
 extension CherriEditorUITests {
-    func testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI() throws {
-        let editor = ensureEditorReady()
-        let original = "// Ready remains text\nenum Mode { Ready, Done=\"done\" }\ntext(Mode.Ready)\nlet state:Mode=.Ready"
-        let expected = "// Ready remains text\nenum Mode { Available=\"Ready\", Done=\"done\" }\ntext(Mode.Available)\nlet state:Mode=.Available"
-        setEditorContent(editor, original)
-        let build = app.buttons["buildButton"]
-        XCTAssertTrue(build.waitForExistence(timeout: 5) && build.isEnabled && build.isHittable)
-        build.tap()
-        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 8))
-
-        let rename = app.buttons["renameButton"]
-        XCTAssertTrue(rename.waitForExistence(timeout: 5) && rename.isEnabled && rename.isHittable)
-        rename.tap()
-        let dialog = app.alerts["Rename Symbol"]
-        XCTAssertTrue(dialog.waitForExistence(timeout: 5))
-        let name = dialog.textFields["renameTextField"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5) && name.isHittable)
-        name.tap()
-        name.typeText("Available")
-        let confirm = dialog.buttons["Rename"]
-        XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
+    private func confirmNativeRename(_ dialog: XCUIElement, field name: XCUIElement,
+                                     action confirm: XCUIElement, expectedName: String) -> Bool {
         // typeText can temporarily hide the software keyboard. The original
         // recording shows this alert moving after the action frame was read.
         // Require its real keyboard and action geometry to settle before the
@@ -1169,7 +1151,7 @@ extension CherriEditorUITests {
                   application.alerts.matching(identifier: "Rename Symbol").count == 1,
                   dialog.buttons.matching(identifier: "Rename").count == 1,
                   application.keyboards.count == 1,
-                  name.value as? String == "Available",
+                  name.value as? String == expectedName,
                   confirm.isEnabled && confirm.isHittable else {
                 stableGeometry = nil
                 stableSince = nil
@@ -1197,7 +1179,7 @@ extension CherriEditorUITests {
         let settlement = XCTWaiter.wait(for: [settled], timeout: 5)
         guard settlement == .completed else {
             XCTFail("The real keyboard, exact field value and native Rename action must settle before the one touch")
-            return
+            return false
         }
         // Xcode 27 resolves the system action label through conflicting legacy
         // Button / modern StaticText attributes, then treats this same alert as
@@ -1217,10 +1199,10 @@ extension CherriEditorUITests {
               coordinates.allSatisfy({ $0.isFinite }),
               !actionFrame.isEmpty, !dialogFrame.isEmpty, !windowFrame.isEmpty,
               dialogFrame.contains(actionFrame), windowFrame.contains(dialogFrame),
-              name.value as? String == "Available",
+              name.value as? String == expectedName,
               stableGeometry == [keyboard.frame, dialogFrame, actionFrame, windowFrame] else {
             XCTFail("The exact native Rename action must have a finite frame inside its unique visible alert and application window")
-            return
+            return false
         }
         let actionReceipt: [String: Any] = [
             "schemaVersion": "1", "alert": "Rename Symbol", "action": "Rename",
@@ -1236,6 +1218,31 @@ extension CherriEditorUITests {
             print("[CHERRI_NATIVE_ALERT_ACTION] \(json)")
         }
         confirm.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        return true
+    }
+
+    func testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI() throws {
+        let editor = ensureEditorReady()
+        let original = "// Ready remains text\nenum Mode { Ready, Done=\"done\" }\ntext(Mode.Ready)\nlet state:Mode=.Ready"
+        let expected = "// Ready remains text\nenum Mode { Available=\"Ready\", Done=\"done\" }\ntext(Mode.Available)\nlet state:Mode=.Available"
+        setEditorContent(editor, original)
+        let build = app.buttons["buildButton"]
+        XCTAssertTrue(build.waitForExistence(timeout: 5) && build.isEnabled && build.isHittable)
+        build.tap()
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 8))
+
+        let rename = app.buttons["renameButton"]
+        XCTAssertTrue(rename.waitForExistence(timeout: 5) && rename.isEnabled && rename.isHittable)
+        rename.tap()
+        let dialog = app.alerts["Rename Symbol"]
+        XCTAssertTrue(dialog.waitForExistence(timeout: 5))
+        let name = dialog.textFields["renameTextField"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5) && name.isHittable)
+        name.tap()
+        name.typeText("Available")
+        let confirm = dialog.buttons["Rename"]
+        XCTAssertTrue(confirm.isEnabled && confirm.isHittable)
+        guard confirmNativeRename(dialog, field: name, action: confirm, expectedName: "Available") else { return }
         XCTAssertTrue(dialog.waitForNonExistence(timeout: 5))
         expectedSyntheticSource = expected
         XCTAssertTrue(waitForEditorValue(editor) {

@@ -1,0 +1,88 @@
+{
+  "schema": "cherri-native-enum-rename-acceptance/1",
+  "testedSource": "c50f08f3c9711c551982060bce52db519c1546dd",
+  "coreSource": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+  "originalCompilerImplementation": "6a9cbd4639e028b587aaa61811bc8997efffe28c",
+  "originalProductionFiles": [
+    {
+      "path": "internal/language/lsp/enum_member_rename.go",
+      "sha256": {
+        "6a9cbd4639e028b587aaa61811bc8997efffe28c": "78570d89020f5d209d1f03d8ae0e62cfcefce070ed313540359bf89a372cbcf3",
+        "4939c84014eb165ad7a47847ea970c74a604e0bd": "78570d89020f5d209d1f03d8ae0e62cfcefce070ed313540359bf89a372cbcf3",
+        "c50f08f3c9711c551982060bce52db519c1546dd": "78570d89020f5d209d1f03d8ae0e62cfcefce070ed313540359bf89a372cbcf3"
+      },
+      "exactAll": true
+    },
+    {
+      "path": "internal/language/lsp/server.go",
+      "sha256": {
+        "6a9cbd4639e028b587aaa61811bc8997efffe28c": "bf21d0bb01a56d7c014af9a909b2e3a0383710b44541dda364fc85c9f31673c4",
+        "4939c84014eb165ad7a47847ea970c74a604e0bd": "bf21d0bb01a56d7c014af9a909b2e3a0383710b44541dda364fc85c9f31673c4",
+        "c50f08f3c9711c551982060bce52db519c1546dd": "bf21d0bb01a56d7c014af9a909b2e3a0383710b44541dda364fc85c9f31673c4"
+      },
+      "exactAll": true
+    },
+    {
+      "path": "internal/language/service/editor_request.go",
+      "sha256": {
+        "6a9cbd4639e028b587aaa61811bc8997efffe28c": "6e1256f48f13a9e0558f9d971e863eea63ba623f92f2676f2522355a651df3f1",
+        "4939c84014eb165ad7a47847ea970c74a604e0bd": "6e1256f48f13a9e0558f9d971e863eea63ba623f92f2676f2522355a651df3f1",
+        "c50f08f3c9711c551982060bce52db519c1546dd": "6e1256f48f13a9e0558f9d971e863eea63ba623f92f2676f2522355a651df3f1"
+      },
+      "exactAll": true
+    },
+    {
+      "path": "internal/language/service/enum_member_rename.go",
+      "sha256": {
+        "6a9cbd4639e028b587aaa61811bc8997efffe28c": "68e0fd51920a6f4e94536bc76194db9c8cea187daf12aa7f19288a3d9439c8e2",
+        "4939c84014eb165ad7a47847ea970c74a604e0bd": "68e0fd51920a6f4e94536bc76194db9c8cea187daf12aa7f19288a3d9439c8e2",
+        "c50f08f3c9711c551982060bce52db519c1546dd": "68e0fd51920a6f4e94536bc76194db9c8cea187daf12aa7f19288a3d9439c8e2"
+      },
+      "exactAll": true
+    },
+    {
+      "path": "mobile_editor_request.go",
+      "sha256": {
+        "6a9cbd4639e028b587aaa61811bc8997efffe28c": "434f126d4aa32426430d3f3cb32f1640e6fdf4a425576f66ad9e1577a8c4abdb",
+        "4939c84014eb165ad7a47847ea970c74a604e0bd": "434f126d4aa32426430d3f3cb32f1640e6fdf4a425576f66ad9e1577a8c4abdb",
+        "c50f08f3c9711c551982060bce52db519c1546dd": "434f126d4aa32426430d3f3cb32f1640e6fdf4a425576f66ad9e1577a8c4abdb"
+      },
+      "exactAll": true
+    }
+  ],
+  "nativeCase": "CherriUITests/CherriEditorUITests/testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI",
+  "device": "iPhone 18 Pro / iOS Simulator 27.0",
+  "result": "PASS",
+  "caseSeconds": 74.29,
+  "perCaseTimeoutSeconds": 180,
+  "aggregateTimeoutSeconds": 600,
+  "originalExpectedSourceWireValueCompileUndoRedoAssertionsUnchanged": true,
+  "sourceFiles": 357,
+  "productFiles": 123,
+  "inputsAndXctestrunUnchanged": true,
+  "nativeConfirmedAuthorizedIdentityMatched": true,
+  "nativeTraceRecords": 24,
+  "originalRunReceiptSHA256": "1e245416579b82ede91383890e6af0608ad7a92b57774a74dd023ad4fef71fcd",
+  "originalLogSHA256": "3111492b01989736fd4d1911c8d5a246a781ffc5bfc63db0df1375f1216f06a1",
+  "originalSummarySHA256": "12bef1c067bd2eea84db8225c7bfb8648e74dcf71f2da9d898df5b67b41a54fd",
+  "originalTraceSHA256": "117ebb367d8cea6f5e480055a2ace6ea165226504dd7bad27d9aa0dc3d0b7ba8",
+  "rootCustodyReceiptSHA256": "26266dcab3dd4d2c47739ddc6c430eaea2f2c9c99fa4584f78c330dae406d9b7",
+  "rootSourceBindingSHA256": "2bce89a6f7ff1db7175391bc9cefba7bf2c4a4b882470356622c3923d979f056",
+  "copiedOriginalFiles": 22,
+  "copiedOriginalBytes": 136382,
+  "singleTransferWithUnchangedSourceReadback": true,
+  "movieRetainedByOriginalSuccessfulRun": false,
+  "originalFailuresPreserved": [
+    "UI01",
+    "UI02",
+    "UI03",
+    "UI04",
+    "UI05",
+    "UI06",
+    "UI07"
+  ],
+  "fullProductAccepted": false,
+  "iPadOrRTLAcceptedByThisCase": false,
+  "releaseAccepted": false,
+  "scope": "Actual native Enum-member rename only. Prior original46service/LSP/source and14nativeunit controls reused with exact five production source witnesses. Other editor, iPad, RTL, device, 56/179 and release gates remain separate."
+}
