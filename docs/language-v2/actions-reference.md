@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `d4e9204966900e5acfc985846043a4f1770232a88c93cdd0f48d268c981388b1`  
-**Total Actions:** 713  
+**Schema Fingerprint:** `23a070e672c098bb57a959ef4ec3bc235ce530e9583282a513ce4cb1da425e78`  
+**Total Actions:** 717  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -21,7 +21,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Location](#module-location) (4 actions)
 - [Mac](#module-mac) (1 actions)
 - [Math](#module-math) (4 actions)
-- [Media](#module-media) (8 actions)
+- [Media](#module-media) (12 actions)
 - [Pdf](#module-pdf) (1 actions)
 - [Productivity](#module-productivity) (53 actions)
 - [Scripting](#module-scripting) (10 actions)
@@ -10010,6 +10010,44 @@ createVoiceMemosFolder(name?: Text, showWhenRun?: Bool) -> AnyContent
 
 ---
 
+### `deleteVoiceMemos`
+
+**Title:** Delete Voice Memos  
+**Apple Identifier:** `com.apple.VoiceMemos.DeleteRecording`  
+
+Deletes the supplied Voice Memos recordings. Accepts a native collection reference or an explicit empty array.
+
+```cherri
+deleteVoiceMemos(recordings: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `recordings` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteRecording` (Bundle: `com.apple.VoiceMemos`)
+
+---
+
+### `deleteVoiceMemosFolders`
+
+**Title:** Delete Voice Memos Folders  
+**Apple Identifier:** `com.apple.VoiceMemos.DeleteFolder`  
+
+Deletes the supplied Voice Memos folders. Accepts a native collection reference or an explicit empty array. Unavailable on watchOS.
+
+```cherri
+deleteVoiceMemosFolders(folders: List<AnyContent>)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `folders` | `List<AnyContent>` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteFolder` (Bundle: `com.apple.VoiceMemos`)
+
+---
+
 ### `importToLightroom`
 
 **Title:** Import to Lightroom  
@@ -10028,6 +10066,25 @@ importToLightroom(photos: AnyContent, applyPreset?: Bool, presetGroup?: Text, pr
 | `applyPreset` | `Bool` | No | - | `applyPreset` | - |
 | `presetGroup` | `Text` | No | - | `presetGroup` | B&W, Color, Creative, Curve, Grain, Sharpening, Vignetting |
 | `preset` | `AnyContent` | No | - | `preset` | - |
+
+---
+
+### `openVoiceMemosFolder`
+
+**Title:** Open Voice Memos Folder  
+**Apple Identifier:** `com.apple.VoiceMemos.OpenFolder`  
+
+Opens the supplied folder in Voice Memos. Requires an existing native entity reference. Unavailable on watchOS.
+
+```cherri
+openVoiceMemosFolder(folder: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `folder` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenFolder` (Bundle: `com.apple.VoiceMemos`)
 
 ---
 
@@ -10087,6 +10144,25 @@ searchVoiceMemos(search: Text) -> List<AnyContent>
 | `search` | `Text` | Yes | - | `searchPhrase` | - |
 
 **App Intent:** `SearchRecordings` (Bundle: `com.apple.VoiceMemos`)
+
+---
+
+### `selectVoiceMemo`
+
+**Title:** Select Voice Memo  
+**Apple Identifier:** `com.apple.VoiceMemos.SelectRecording`  
+
+Opens the supplied recording in Voice Memos. Requires an existing native entity reference. Unavailable on watchOS.
+
+```cherri
+selectVoiceMemo(recording: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `recording` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `SelectRecording` (Bundle: `com.apple.VoiceMemos`)
 
 ---
 

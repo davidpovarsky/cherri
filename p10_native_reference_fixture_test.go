@@ -33,6 +33,11 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 	case "entity", "file", "arrayEntity", "arrayFile", "dynamicOption":
 		return "ShortcutInput", true
 	}
+	// Four Voice Memos fields use the original observed ExtensionInput carrier.
+	switch appleVoiceMemosWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "arrayEntity":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),

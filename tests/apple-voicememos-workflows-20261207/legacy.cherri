@@ -1,0 +1,6 @@
+// Authors references only; this example is compiled, never executed by tests.
+const VoiceMemosFixtureOutput=getVariable(ShortcutInput)
+openVoiceMemosFolder(VoiceMemosFixtureOutput)
+selectVoiceMemo(ShortcutInput)
+deleteVoiceMemosFolders([])
+deleteVoiceMemos(ShortcutInput)

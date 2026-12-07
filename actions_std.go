@@ -876,6 +876,10 @@ var actions = map[string]*actionDefinition{
 		appendParamsFunc: func([]actionArgument) map[string]any { return actionInstanceUUID() },
 		emittedKeys:      []string{"UUID"},
 	},
+	"deleteVoiceMemosFolders": newAppleVoiceMemosWorkflowAction("DeleteFolder"),
+	"deleteVoiceMemos":        newAppleVoiceMemosWorkflowAction("DeleteRecording"),
+	"openVoiceMemosFolder":    newAppleVoiceMemosWorkflowAction("OpenFolder"),
+	"selectVoiceMemo":         newAppleVoiceMemosWorkflowAction("SelectRecording"),
 	"createVoiceMemosFolder": {
 		doc: selfDoc{
 			title:       "Create Voice Memos Folder",

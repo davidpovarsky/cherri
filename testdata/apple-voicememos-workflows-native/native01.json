@@ -1,0 +1,531 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "actions" : [
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWATCHOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "DeleteFolder",
+        "BundleIdentifier" : "com.apple.VoiceMemos",
+        "Name" : "Voice Memos",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.VoiceMemos.DeleteFolder",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "entities",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "DeleteRecording",
+        "BundleIdentifier" : "com.apple.VoiceMemos",
+        "Name" : "Voice Memos",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.VoiceMemos.DeleteRecording",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "entities",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWATCHOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "OpenFolder",
+        "BundleIdentifier" : "com.apple.VoiceMemos",
+        "Name" : "Voice Memos",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.VoiceMemos.OpenFolder",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWATCHOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "SelectRecording",
+        "BundleIdentifier" : "com.apple.VoiceMemos",
+        "Name" : "Voice Memos",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.VoiceMemos.SelectRecording",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "VoiceMemosFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "VoiceMemosFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    }
+  ],
+  "descriptorRequests" : 4,
+  "entityOptionsQuery" : "NOT_RUN",
+  "helperRequests" : 4,
+  "plannedActions" : 4,
+  "plannedParameters" : 4,
+  "plannedStates" : 14,
+  "providerExecution" : "NOT_RUN",
+  "schemaVersion" : 1,
+  "scope" : "Original Voice Memos four public folder\/recording workflows; fourteen synthetic parameter states; no user data\/actions",
+  "shortcutRead" : "NOT_RUN",
+  "ShortcutsLaunch" : "NOT_REQUESTED",
+  "stateAttempts" : 14,
+  "status" : "OBSERVED"
+}
