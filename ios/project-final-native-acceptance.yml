@@ -1,0 +1,24 @@
+# Build the original app and the next exact affected controls together.
+# Runtime selection remains in the retained bounded controller.
+include:
+  - project-native-collection-draft-acceptance.yml
+
+schemes:
+  CherriFinalNativeAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriCollectionDraftTests: [test]
+        CherriSymbolReferencesUITests: [test]
+        CherriUITests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: CherriCollectionDraftTests
+          parallelizable: false
+        - name: CherriSymbolReferencesUITests
+          parallelizable: false
+        - name: CherriUITests
+          parallelizable: false
+    run:
+      config: Debug
