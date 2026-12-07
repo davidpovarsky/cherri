@@ -358,7 +358,20 @@ struct CherriEditorView: View {
                         column: target.location.range.start.character,
                         owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner),
                         authorizesReveal: {
-                            acceptsAction(action) && languageDocuments.isCurrent(lookup)
+                            let actionIsCurrent = acceptsAction(action)
+                            let languageIsCurrent = languageDocuments.isCurrent(lookup)
+#if DEBUG
+                            if !actionIsCurrent || !languageIsCurrent {
+                                CherriSourceSelectionTrace.record(.observationRejected,
+                                    revision: lookup.generation,
+                                    owner: .init(documentID: action.documentID, languageOwnerID: lookup.owner),
+                                    flags: ["authorizationGate": true,
+                                            "editorActionCurrent": actionIsCurrent,
+                                            "languageLookupCurrent": languageIsCurrent,
+                                            "languageGenerationMatches": languageDocuments.revision == lookup.generation])
+                            }
+#endif
+                            return actionIsCurrent && languageIsCurrent
                         })
                     definitionNavigation = navigation
                     editPosition.selections = [navigation.selection]

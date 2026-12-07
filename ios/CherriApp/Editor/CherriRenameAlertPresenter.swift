@@ -71,6 +71,29 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
         private var synchronizationScheduled = false
         private var invalidated = false
 
+#if DEBUG
+        private func traceRename(_ event: CherriSourceSelectionTrace.Event,
+                                 flags: [String: Bool] = [:]) {
+            guard configuration?.isPresented == true || alert != nil || presentedIdentity != nil
+                || event == .renameActionReceived || event == .renameFinished else { return }
+            let identity = presentedIdentity ?? configuration?.identity
+            let owner = identity.map {
+                CherriSourceNavigation.Owner(documentID: $0.documentID, languageOwnerID: $0.ownerID)
+            }
+            var state = flags
+            state["invalidated"] = invalidated
+            state["hasConfiguration"] = configuration != nil
+            state["isPresented"] = configuration?.isPresented == true
+            state["authorized"] = configuration?.isAuthorized() == true
+            state["hasAlert"] = alert != nil
+            state["presenterHasWindow"] = presenter?.viewIfLoaded?.window != nil
+            state["presenterInteractionEnabled"] = presenter?.viewIfLoaded?.isUserInteractionEnabled == true
+            state["alertHasWindow"] = alert?.viewIfLoaded?.window != nil
+            CherriSourceSelectionTrace.record(event, revision: identity?.revision,
+                view: alert?.viewIfLoaded, owner: owner, flags: state)
+        }
+#endif
+
         func update(_ configuration: CherriRenameAlertPresenter, presenter: Presenter) {
             guard !invalidated else { return }
             self.configuration = configuration
@@ -98,6 +121,9 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
         }
 
         private func synchronize() {
+#if DEBUG
+            traceRename(.renameSynchronization)
+#endif
             guard let configuration else { return }
             guard configuration.isPresented else {
                 dismissOwnedAlert(animated: true)
@@ -145,10 +171,19 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
             })
             self.alert = alert
             presentedIdentity = identity
+#if DEBUG
+            presenter.present(alert, animated: true) { [weak self] in
+                self?.traceRename(.renamePresented)
+            }
+#else
             presenter.present(alert, animated: true)
+#endif
         }
 
         @objc private func nameChanged(_ field: UITextField) {
+#if DEBUG
+            traceRename(.renameFieldChanged, flags: ["ownedField": alert?.textFields?.first === field])
+#endif
             guard !invalidated, let configuration, configuration.isPresented,
                   configuration.identity == presentedIdentity, configuration.isAuthorized(),
                   alert?.textFields?.first === field else { return }
@@ -156,11 +191,18 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
         }
 
         private func finish(_ finished: UIAlertController, identity: Identity, confirmed: Bool) {
+#if DEBUG
+            traceRename(.renameActionReceived, flags: ["confirmed": confirmed,
+                "ownedAlert": alert === finished, "identityMatches": presentedIdentity == identity])
+#endif
             guard !invalidated, alert === finished, presentedIdentity == identity else { return }
             alert = nil
             presentedIdentity = nil
             guard let configuration, configuration.identity == identity else { return }
             configuration.isPresented = false
+#if DEBUG
+            traceRename(.renameFinished, flags: ["confirmed": confirmed])
+#endif
             guard configuration.isAuthorized() else {
                 configuration.cancel()
                 return
