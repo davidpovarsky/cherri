@@ -176,6 +176,16 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
         var selectionDelivery: CherriSourceSelectionDelivery? {
             didSet {
                 if oldValue !== selectionDelivery {
+#if DEBUG
+                    if navigation != nil || oldValue?.traceNavigationID != nil {
+                        CherriSourceSelectionTrace.record(.anchorDeliveryChanged,
+                            navigationID: navigation?.id ?? oldValue?.traceNavigationID,
+                            deliveryID: selectionDelivery?.traceID, previousDeliveryID: oldValue?.traceID,
+                            anchor: self, owner: nativeEditorOwner, target: navigation?.selection,
+                            flags: ["hasPendingPublication": scheduledDelivery != nil,
+                                    "alreadyCompleted": navigation?.id == completedID])
+                    }
+#endif
                     oldValue?.detach(from: self)
                     scheduledDelivery = nil
                 }
@@ -192,6 +202,14 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
+#if DEBUG
+            if navigation != nil {
+                CherriSourceSelectionTrace.record(.anchorWindowChanged,
+                    navigationID: navigation?.id, deliveryID: selectionDelivery?.traceID,
+                    anchor: self, owner: nativeEditorOwner, target: navigation?.selection,
+                    flags: ["hasWindow": window != nil])
+            }
+#endif
             if window == nil {
                 resetResolution()
                 selectionDelivery?.detach(from: self)
@@ -235,25 +253,84 @@ struct CherriSourceNavigationReveal: UIViewRepresentable {
                   documentID == nativeEditorOwner?.documentID,
                   let editor = delivery.nativeEditor(for: ticket, navigation: navigation,
                       source: source, owner: nativeEditorOwner, anchor: self),
-                  CherriNativeEditorLocator.enclosing(self) === editor else { return }
+                  CherriNativeEditorLocator.enclosing(self) === editor else {
+#if DEBUG
+                if navigation != nil {
+                    CherriSourceSelectionTrace.record(.deliveryAdmissionRejected,
+                        navigationID: navigation?.id, deliveryID: delivery.traceID,
+                        anchor: self, owner: nativeEditorOwner, target: navigation?.selection,
+                        flags: ["sameDelivery": selectionDelivery === delivery,
+                                "alreadyCompleted": navigation?.id == completedID,
+                                "hasTicket": delivery.ticket != nil,
+                                "ticketAlreadyScheduled": scheduledDelivery == delivery.ticket,
+                                "documentMatches": documentID == nativeEditorOwner?.documentID,
+                                "hasWindow": window != nil])
+                }
+#endif
+                return
+            }
             scheduledDelivery = ticket
+#if DEBUG
+            CherriSourceSelectionTrace.record(.publicationQueued, navigationID: navigation.id,
+                deliveryID: delivery.traceID, revision: ticket.revision, view: editor,
+                anchor: self, owner: nativeEditorOwner, selection: editor.selectedRange,
+                target: navigation.selection)
+#endif
             // Defer SwiftUI publication, not selection delivery. Revalidate the
             // same receipt and current native editor when this block executes.
             DispatchQueue.main.async { [weak self, weak delivery, weak editor] in
                 guard let self, let delivery, let editor,
-                      self.selectionDelivery === delivery, self.scheduledDelivery == ticket else { return }
+                      self.selectionDelivery === delivery, self.scheduledDelivery == ticket else {
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.queueSuperseded, navigationID: navigation.id,
+                        deliveryID: ticket.deliveryID, revision: ticket.revision,
+                        view: editor, anchor: self, target: navigation.selection,
+                        flags: ["anchorAlive": self != nil, "deliveryAlive": delivery != nil,
+                                "editorAlive": editor != nil,
+                                "sameDelivery": self?.selectionDelivery === delivery,
+                                "sameScheduledTicket": self?.scheduledDelivery == ticket])
+#endif
+                    return
+                }
                 self.scheduledDelivery = nil
                 guard self.navigation?.id == navigation.id,
                       navigation.id != self.completedID,
                       self.documentID == self.nativeEditorOwner?.documentID,
                       delivery.nativeEditor(for: ticket, navigation: navigation,
                           source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
-                      CherriNativeEditorLocator.enclosing(self) === editor else { return }
+                      CherriNativeEditorLocator.enclosing(self) === editor else {
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.queueAdmissionRejected,
+                        navigationID: navigation.id, deliveryID: delivery.traceID,
+                        revision: ticket.revision, view: editor, anchor: self,
+                        owner: self.nativeEditorOwner, selection: editor.selectedRange,
+                        target: navigation.selection,
+                        flags: ["navigationMatches": self.navigation?.id == navigation.id,
+                                "alreadyCompleted": navigation.id == self.completedID,
+                                "documentMatches": self.documentID == self.nativeEditorOwner?.documentID])
+#endif
+                    return
+                }
                 editor.layoutIfNeeded()
                 guard delivery.nativeEditor(for: ticket, navigation: navigation,
                           source: self.source, owner: self.nativeEditorOwner, anchor: self) === editor,
-                      CherriNativeEditorLocator.enclosing(self) === editor else { return }
+                      CherriNativeEditorLocator.enclosing(self) === editor else {
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.layoutAdmissionRejected,
+                        navigationID: navigation.id, deliveryID: delivery.traceID,
+                        revision: ticket.revision, view: editor, anchor: self,
+                        owner: self.nativeEditorOwner, selection: editor.selectedRange,
+                        target: navigation.selection)
+#endif
+                    return
+                }
                 editor.scrollRangeToVisible(navigation.selection)
+#if DEBUG
+                CherriSourceSelectionTrace.record(.nativeRevealed, navigationID: navigation.id,
+                    deliveryID: delivery.traceID, revision: ticket.revision, view: editor,
+                    anchor: self, owner: self.nativeEditorOwner, selection: editor.selectedRange,
+                    target: navigation.selection)
+#endif
                 self.completedID = navigation.id
                 self.completed?(navigation.id, true)
             }
