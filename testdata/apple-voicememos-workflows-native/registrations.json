@@ -1,0 +1,215 @@
+{
+  "com.apple.VoiceMemos.DeleteFolder": {
+    "app": {
+      "bundleIdentifier": "com.apple.VoiceMemos",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Voice Memos",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteFolder",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Deletes the specified folders.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.VoiceMemos.DeleteFolder",
+    "key": "voice_memos_delete_folders",
+    "keywords": [],
+    "name": "Delete Folders",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": null,
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Folders",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.VoiceMemos",
+          "kind": "entity",
+          "name": "RCFolderEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.VoiceMemos.DeleteRecording": {
+    "app": {
+      "bundleIdentifier": "com.apple.VoiceMemos",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Voice Memos",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "DeleteRecording",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Deletes the specified recordings.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 0,
+    "hidden": false,
+    "identifier": "com.apple.VoiceMemos.DeleteRecording",
+    "key": "voice_memos_delete_recordings",
+    "keywords": [],
+    "name": "Delete Recordings",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": null,
+        "flags": 0,
+        "key": "entities",
+        "kind": "any",
+        "name": "Recordings",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.VoiceMemos",
+          "kind": "entity",
+          "name": "RCRecordingEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "deleteEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 15
+  },
+  "com.apple.VoiceMemos.OpenFolder": {
+    "app": {
+      "bundleIdentifier": "com.apple.VoiceMemos",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Voice Memos",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenFolder",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens a specific folder in Voice Memos.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.VoiceMemos.OpenFolder",
+    "key": "voice_memos_open_folder",
+    "keywords": [],
+    "name": "Open Folder",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": null,
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Folder",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.VoiceMemos",
+          "kind": "entity",
+          "name": "RCFolderEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "foregroundContinuable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 7
+  },
+  "com.apple.VoiceMemos.SelectRecording": {
+    "app": {
+      "bundleIdentifier": "com.apple.VoiceMemos",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Voice Memos",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "SelectRecording",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens a specific recording in Voice Memos.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.VoiceMemos.SelectRecording",
+    "key": "voice_memos_select_recording",
+    "keywords": [],
+    "name": "Select Recording",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": null,
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Recording",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.VoiceMemos",
+          "kind": "entity",
+          "name": "RCRecordingEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable",
+      "openEntity"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 7
+  }
+}
