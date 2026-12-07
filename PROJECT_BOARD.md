@@ -613,3 +613,8 @@ with kernel creation time before sampling. Twelve portable controls and a
 read-only Darwin identity check passed; the original witness and acceptance
 guards are unchanged. Native stack evidence and Apple AX acceptance remain open.
 See tools/inspector-native-diagnostics/routing-qualification.json.
+
+
+## 2026-12-07 — Observe the owned Inspector launcher
+
+The retained phase03 log has an 8.652856-second client event gap before SimLaunchHost, which appeared at+11.644727s of the original12s invocation. Current shim/version metadata does not establish a signing fault or justify an alternate route. A separate adapter reuses the original identity/retention helpers and exact witness bytes, observing only one newly-owned route-resolved simctl PID while no witness has appeared. Fifteen new Linux process-lifetime controls pass; all original sources/tests remain exact. Source review and root-owned Mac allocation precede any native run. Original strict model rejection and real AX acceptance stay open. See tools/inspector-native-diagnostics/LAUNCHER_OBSERVATION.md.
