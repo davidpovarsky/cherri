@@ -6376,6 +6376,70 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "createJournalEntry",
+      "identifier": "com.apple.journal.CreateEntryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_journal_workflows.go",
+        "actions_std.go",
+        "action.go",
+        "internal/language/analysis/apple_journal_reference_args.go",
+        "internal/language/analysis/analyzer.go",
+        "apple_journal_workflows_native_test.go",
+        "apple_journal_catalog_execution_test.go",
+        "p10_native_reference_fixture_test.go",
+        "testdata/apple-journal-workflows-native",
+        "tests/apple-journal-workflows-20261207",
+        "docs/apple-runtime/journal-workflows-20261207.md"
+      ],
+      "firstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "change": "Add the original public Journal registration through the shared action factory, preserving native descriptor fields, exact parameter carriers, required/optional/default boundaries and source-declared iOS18/macOS26 availability.",
+      "reason": "Original installed Apple metadata, independent public ToolKit registration and a bounded finite native helper observation identify this missing callable; the existing Journal audio action is unchanged.",
+      "evidence": "Pinned installed source, registrations and all40 original parameter states: testdata/apple-journal-workflows-native. docs/apple-runtime/journal-workflows-20261207.md records37 native-valid states/3 refusals,501 distinct component passes,34 strict CLI commands/16 full typed roots, original failures and the open semantic header defect under task1221253682798753.",
+      "notes": [
+        "All717 prior exported catalog objects are unchanged; native descriptors/parameter-state serialization are separate from action execution.",
+        "Source-only candidate publication: Legacy-to-Legacy and Legacy-to-V2 semantic graphs pass; V2-to-Legacy fails the exact WFWorkflowClientVersion header, and V2-to-V2 is NOT_RUN. No full semantic/integrated719/device/UI/release acceptance is claimed.",
+        "No accepted Notes/Voice/global migration cohort was replayed. Qualified source originals, failed fixture and semantic process streams remain retained; encrypted custody and root integration are pending."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "searchJournalEntries",
+      "identifier": "com.apple.journal.SearchEntriesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_journal_workflows.go",
+        "actions_std.go",
+        "action.go",
+        "internal/language/analysis/apple_journal_reference_args.go",
+        "internal/language/analysis/analyzer.go",
+        "apple_journal_workflows_native_test.go",
+        "apple_journal_catalog_execution_test.go",
+        "p10_native_reference_fixture_test.go",
+        "testdata/apple-journal-workflows-native",
+        "tests/apple-journal-workflows-20261207",
+        "docs/apple-runtime/journal-workflows-20261207.md"
+      ],
+      "firstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "change": "Add the original public Journal registration through the shared action factory, preserving native descriptor fields, exact parameter carriers, required/optional/default boundaries and source-declared iOS18/macOS26 availability.",
+      "reason": "Original installed Apple metadata, independent public ToolKit registration and a bounded finite native helper observation identify this missing callable; the existing Journal audio action is unchanged.",
+      "evidence": "Pinned installed source, registrations and all40 original parameter states: testdata/apple-journal-workflows-native. docs/apple-runtime/journal-workflows-20261207.md records37 native-valid states/3 refusals,501 distinct component passes,34 strict CLI commands/16 full typed roots, original failures and the open semantic header defect under task1221253682798753.",
+      "notes": [
+        "All717 prior exported catalog objects are unchanged; native descriptors/parameter-state serialization are separate from action execution.",
+        "Source-only candidate publication: Legacy-to-Legacy and Legacy-to-V2 semantic graphs pass; V2-to-Legacy fails the exact WFWorkflowClientVersion header, and V2-to-V2 is NOT_RUN. No full semantic/integrated719/device/UI/release acceptance is claimed.",
+        "No accepted Notes/Voice/global migration cohort was replayed. Qualified source originals, failed fixture and semantic process streams remain retained; encrypted custody and root integration are pending."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
