@@ -7,7 +7,8 @@
     "recoveredNotesFilterBase": "cafec595a576afe333968076968b713fe09e8649",
     "observedUpstream": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
     "implementationRecord": "docs/fork-action-provenance.json",
-    "branch": "final/apple-notes-workflows-af233cf2"
+    "branch": "final/apple-notes-workflows-af233cf2",
+    "implementationCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
   },
   "catalog": {
     "count": 713,
@@ -45,7 +46,13 @@
     "targetedSkips": 0,
     "fullSuiteReplayed": false,
     "sourcePins": 2077,
-    "nativeFilterParentsPassed": 8
+    "nativeFilterParentsPassed": 8,
+    "sharedDescriptorOriginalGateDistinctPasses": 5,
+    "provenanceOriginalGate": "PASS after exact2originalcommitobject restoration; initialFAIL retained, no assertion/metadata change",
+    "restoredHistoricalCommitBytes": 1809,
+    "provenanceEntriesPreserved": 190,
+    "provenanceEntriesAdded": 39,
+    "refOrHistoryRewrite": false
   },
   "actualCLI": {
     "strictCommands": 34,
@@ -148,6 +155,21 @@
       "path": "evidence/upstream-notes01-11243ca6/receipt.json",
       "sha256": "54d822584a52141d1193d8d0844bd5eea060db21ca6f2973e64dec1c48566224",
       "status": "RECORD"
+    },
+    {
+      "path": "evidence/provenance-and-descriptor01-11243ca6/receipt.json",
+      "sha256": "04718dbb969dcbedf2d8d1f8ee0f44ceb75749dc0dfada6a493dea66751394b0",
+      "status": "FAIL"
+    },
+    {
+      "path": "evidence/history-repair01-11243ca6/receipt.json",
+      "sha256": "ee1589c3c4caf816db26cbbdf89cd4fd84b0a046df29addd240f9bb08d030731",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/provenance02-11243ca6/receipt.json",
+      "sha256": "12f7d83fb5af3fadf17783b05f2c435e6cb2dd96c7a6831b1f1fb36c43996173",
+      "status": "PASS"
     }
   ],
   "limitations": [

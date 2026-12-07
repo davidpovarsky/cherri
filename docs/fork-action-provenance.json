@@ -5326,6 +5326,947 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "addFileToNote",
+      "identifier": "com.apple.Notes.AddFileAttachmentLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "addLinkToNote",
+      "identifier": "com.apple.Notes.AddLinkAttachmentLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "changeNoteLock",
+      "identifier": "com.apple.Notes.AddOrRemoveNoteLockLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "addTagsToNotes",
+      "identifier": "com.apple.Notes.AddTagsToNotesLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "appendTextToNote",
+      "identifier": "is.workflow.actions.appendnote",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit.",
+        "Upstream already references the related intent or classic identifier in actions/documents.cherri; this entry records the additional exact current-native parameter surface, not an invented or wholly new Apple identifier."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "changeNotesTagSelection",
+      "identifier": "com.apple.Notes.ChangeTagSelectionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "closeNote",
+      "identifier": "com.apple.Notes.CloseNoteLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "addNotesChecklistItem",
+      "identifier": "com.apple.Notes.CreateChecklistItemLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "makeNote",
+      "identifier": "com.apple.mobilenotes.SharingExtension",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "addTableToNote",
+      "identifier": "com.apple.Notes.CreateTableLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteNotesAttachments",
+      "identifier": "com.apple.Notes.DeleteAttachmentsLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteNotesChecklistItems",
+      "identifier": "com.apple.Notes.DeleteChecklistItemsLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteNotesFolders",
+      "identifier": "com.apple.Notes.DeleteFoldersLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteNotes",
+      "identifier": "com.apple.Notes.DeleteNotesLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteNotesTables",
+      "identifier": "com.apple.Notes.DeleteTablesLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "deleteNotesTags",
+      "identifier": "com.apple.Notes.DeleteTagsLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getLinkedNotes",
+      "identifier": "com.apple.Notes.GetLinkedNotesLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "mentionAllInNote",
+      "identifier": "com.apple.Notes.InsertAllMentionLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "insertMentionInNote",
+      "identifier": "com.apple.Notes.InsertMentionLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "insertNoteLink",
+      "identifier": "com.apple.Notes.InsertNoteLinkLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "moveNotesToFolder",
+      "identifier": "com.apple.Notes.MoveNotesToFolderLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesAccount",
+      "identifier": "com.apple.Notes.OpenAccountLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesAttachment",
+      "identifier": "com.apple.Notes.OpenAttachmentLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesChecklistItem",
+      "identifier": "com.apple.Notes.OpenChecklistItemLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesFolder",
+      "identifier": "com.apple.Notes.OpenFolderLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesNote",
+      "identifier": "is.workflow.actions.shownote",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit.",
+        "Upstream already references the related intent or classic identifier in actions/documents.cherri; this entry records the additional exact current-native parameter surface, not an invented or wholly new Apple identifier."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesTable",
+      "identifier": "com.apple.Notes.OpenTableLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openNotesTag",
+      "identifier": "com.apple.Notes.OpenTagLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "pinNotes",
+      "identifier": "com.apple.Notes.PinNotesLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "removeTagsFromNotes",
+      "identifier": "com.apple.Notes.RemoveTagsFromNotesLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "renameNotesFolder",
+      "identifier": "com.apple.Notes.RenameFolderLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "replaceNotesSelection",
+      "identifier": "com.apple.Notes.ReplaceSelectionLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "setNotesAttachmentSize",
+      "identifier": "com.apple.Notes.SetAttachmentSizeLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "setNotesChecklistItemsChecked",
+      "identifier": "com.apple.Notes.SetChecklistItemCheckedLinkActionv2",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "searchNotes",
+      "identifier": "com.apple.Notes.ShowNotesAppSearchResultsLinkAction",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "showNotesQuickNote",
+      "identifier": "com.apple.Notes.ShowQuickNoteIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit.",
+        "Upstream already references the related intent or classic identifier in actions/documents.cherri; this entry records the additional exact current-native parameter surface, not an invented or wholly new Apple identifier."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "updateNote",
+      "identifier": "com.apple.Notes.UpdateNoteIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_notes_workflows.go",
+        "actions_std.go",
+        "internal/language/analysis/apple_notes_reference_args.go",
+        "testdata/apple-notes-workflows-native"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
+      "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
+      "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
+      "notes": [
+        "This callable is absent from the observed upstream source; its native identifier and descriptor come from original Apple evidence.",
+        "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "filterNotes",
+      "identifier": "is.workflow.actions.filter.notes",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-extended",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "actions_notes_library_filter.go",
+        "actions_std.go",
+        "apple_notes_upstream_filter_test.go",
+        "tests/apple-notes-upstream-filter.cherri"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "change": "Reintroduce the exact upstream3argument sortBy/orderBy/limit API as a canonical built-in Go factory, preserving original optional fields, limit-enable helper, enums and array result while exposing generated schema and both frontends.",
+      "reason": "The recovered native7field predicate extension had reused the upstream public name incompatibly; preserve existing upstream authored programs and give the native extension a distinct callable.",
+      "evidence": "Five exact upstream tests/documents.cherri examples, strict XML/binary import/recompile and invalid-call rejection; testdata/apple-notes-workflows-native/qualification.json.",
+      "notes": [
+        "No native identifier or upstream parameter behavior is changed.",
+        "Upstream current internal DSL declaration is represented by the existing Cherri actionDefinition factory; no alternate engine."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "filterNotesNative",
+      "identifier": "is.workflow.actions.filter.notes",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "actions_notes_filter.go",
+        "actions_std.go",
+        "apple_notes_filter_native_test.go",
+        "docs/apple-runtime/notes-filter-20261204.md"
+      ],
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "originalFirstForkCommit": "7b723d54878b9e2224d9aa7ab5ebbf952f9549c1",
+      "adoptedForkCommit": "e741f9668daa8b7bdc7aab5d014023fac83e13d5",
+      "change": "Expose the recovered original native7field predicate action as filterNotesNative, retaining its factory, exact descriptor and independently optional fields while preserving upstream filterNotes3.",
+      "reason": "The original native Notes gallery contract extends an existing Apple filter identifier and requires its own nonbreaking public API.",
+      "evidence": "Original gallery and metadata hashes in tests/apple-notes-filter-metadata-20261204.json; eight renamed-API parents passed in evidence/scoped03-11243ca6; docs/apple-runtime/notes-filter-20261204.md.",
+      "notes": [
+        "The public callable is new; the Apple filter identifier already exists upstream.",
+        "The original implementation and corrected earlier failures are retained; no new filter engine and no native runtime replay."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -9201,6 +10142,23 @@
       "note": "Infrastructure component only; synthetic Reminder targets and compiled photo selectors do not prove Reminder/image content types. No native, signing, installed package or 31-module/17-profile release credit. Both original failure receipts remain unchanged.",
       "originalFirstForkCommit": "acbd7c73aa11b37f47d6ed3331d086c7a51704bb",
       "integrationEvidence": "docs/pure-pack/integration-20261206/qualification.json"
+    },
+    {
+      "name": "Original Notes descriptor presence and exact shared-alias dispatch",
+      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "locations": [
+        "action.go",
+        "actions_catalog.go",
+        "decompile.go",
+        "semantic_import_planner.go",
+        "text_parameter_codec.go",
+        "actions_apple_notes_workflows.go",
+        "apple_notes_descriptor_dispatch_test.go"
+      ],
+      "reason": "Original CreateNote descriptor omits Name and TeamIdentifier, and three current native Notes intents share older outer identifiers. Native Notes enum references also require their observed attachment carrier during natural import.",
+      "change": "Preserve optional descriptor absence, choose current Notes aliases only on complete original descriptor equality, retain unknown descriptors as raw, and connect Notes enum reference carriers to existing typed import/emit hooks. Other families and descriptor-free old forms retain their original route.",
+      "evidence": "Original37descriptor fixtures,54failed-leaf repairs, new descriptor-corruption tests, affected opaque-enum controls,16strict fulltyped roots and4semantic wholegraphs; testdata/apple-notes-workflows-native/qualification.json.",
+      "note": "No provider/user Notes operation, noApple workflow execution, no fullproduct orrelease acceptance."
     }
   ]
 }
