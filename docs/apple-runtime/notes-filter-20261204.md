@@ -1,6 +1,6 @@
 # Find Notes: native metadata and authoring
 
-Status: implementation candidate. Focused compiler and import tests have not yet run. This page records source evidence; it does not claim Notes, Apple Shortcuts, signing, or device execution.
+Status: implementation candidate. The first focused CI run recorded 137 named passes, six failed leaf checks and three failed parent checks; all 64 strict Plist round-trip cells passed. The failed checks are preserved while a test and documentation correction awaits focused qualification. This page does not claim Notes, Apple Shortcuts, signing, or device execution.
 
 ## Callable
 
@@ -40,7 +40,7 @@ Omitting `compoundType` leaves WFCompoundType absent, including when a filter is
 
 Omitting `limitEnabled` leaves that field absent even when limitNumber is present. Pass true explicitly to enable a limit; explicit false remains false. The action does not invent a native sort-order enum, minimum OS, integer-only range, or default value.
 
-Both dialects accept inline literal maps and lists. Legacy also accepts directly bound immutable metadata; V2 dictionary/list bindings are runtime values and are rejected as filter specifications. Runtime filter dictionaries, Ask, selected/coerced references, mutable bindings and deeper aliases are rejected locally. The shared builder remains responsible for predicate validation; nested compound authoring retains its existing unsupported status. Dynamic values *inside* a V2 literal predicate use the existing semantic value/reference bridge. Legacy's existing JSON-number and text representation remains unchanged.
+Both dialects accept inline literal maps and lists. Legacy also accepts directly bound immutable dictionary metadata. The original Legacy parser rejects constant array bindings, so a predicate list must be supplied inline. V2 dictionary/list bindings are runtime values and are rejected as filter specifications. Runtime filter dictionaries, Ask, selected/coerced references, mutable bindings and deeper aliases are rejected locally. The shared builder remains responsible for predicate validation; nested compound authoring retains its existing unsupported status. Dynamic values *inside* a V2 literal predicate use the existing semantic value/reference bridge. Legacy's existing JSON-number and text representation remains unchanged.
 
 ## Native source evidence
 
