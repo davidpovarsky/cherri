@@ -364,9 +364,17 @@ func TestAppleNotesFilterLegacyMetadataBindings(t *testing.T) {
 		operator    int64
 	}{
 		{"dictionary", `{"Name":"plain"}`, 4},
-		{"list", `[{"property":"Name","operator":"contains","value":"plain"}]`, 99},
+		{"constant_list_unsupported", `[{"property":"Name","operator":"contains","value":"plain"}]`, 99},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			if tc.name == "constant_list_unsupported" {
+				var bad = compileForMobileMode("const specification = "+tc.value+"\nfilterNotes(specification)\n", "Notes unsupported constant list", string(MobileCompileModeLegacy), false)
+				if bad.OK || bad.Mode != string(MobileCompileModeLegacy) || bad.PlistBase64 != "" || bad.SignedBase64 != "" ||
+					!strings.Contains(bad.Error, "Type array values cannot be constants") {
+					t.Fatalf("constant list escaped the original Legacy parser boundary: %s", bad.Error)
+				}
+				return
+			}
 			root, err := compileHybridSource("const specification = "+tc.value+"\nfilterNotes(specification)\n", true)
 			if err != nil {
 				t.Fatal(err)
@@ -475,9 +483,18 @@ func TestAppleNotesFilterRejectsInvalidMetadata(t *testing.T) {
 				if legacy {
 					source = tc.legacy
 				}
+				var detail = tc.detail
+				switch {
+				case legacy && tc.name == "ask_filter":
+					detail = "filterNotes filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported"
+				case !legacy && (tc.name == "string_filter" || tc.name == "number_filter"):
+					detail = "filterNotes filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported"
+				case !legacy && tc.name == "bad_sort_case":
+					detail = `semantic error [E_ENUM_MEMBER]: invalid enum value "Modification Date" for "appleNotesFilterSortProperty"`
+				}
 				var bad = compileForMobileMode(source+"\n", "Notes invalid metadata", mode, false)
 				if bad.OK || bad.Mode != mode || bad.PlistBase64 != "" || bad.SignedBase64 != "" ||
-					!strings.Contains(strings.ToLower(bad.Error), strings.ToLower(tc.detail)) {
+					!strings.Contains(strings.ToLower(bad.Error), strings.ToLower(detail)) {
 					t.Fatalf("invalid input did not reach its intended Notes refusal: %s", bad.Error)
 				}
 			})
@@ -490,7 +507,7 @@ func TestAppleNotesFilterRejectsRuntimeReferences(t *testing.T) {
 		name, prefix, argument string
 		legacy                 bool
 	}{
-		{"legacy_mutable", "specification = {\"Name\":\"plain\"}\n", "specification", true},
+		{"legacy_mutable", "@specification = {\"Name\":\"plain\"}\n", "@specification", true},
 		{"legacy_alias", "const specification = {\"Name\":\"plain\"}\nconst alias = specification\n", "alias", true},
 		{"legacy_coerced", "const specification = {\"Name\":\"plain\"}\n", "specification.text", true},
 		{"v2_let_runtime", "let specification = {\"Name\":\"plain\"}\n", "specification", false},
