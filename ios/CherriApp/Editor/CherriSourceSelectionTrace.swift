@@ -16,6 +16,7 @@ enum CherriSourceSelectionTrace {
         case documentChanged, ownerChanged, editorActionRejected
         case renameSynchronization, renamePresented, renameFieldChanged, renameActionReceived, renameFinished
         case renameCallbackEntered, renamePresentationHost
+        case locatorHierarchy
     }
 
     private static let enabled = ProcessInfo.processInfo.arguments.contains("--uitesting")
@@ -28,12 +29,16 @@ enum CherriSourceSelectionTrace {
     private static var handle: FileHandle?
     private static var unavailable = false
 
+    static var canRecord: Bool {
+        enabled && !unavailable && records < maximumRecords && bytes < maximumBytes
+    }
+
     static func record(_ event: Event, navigationID: UUID? = nil, deliveryID: UUID? = nil,
                        previousDeliveryID: UUID? = nil, revision: UInt64? = nil,
                        view: UIView? = nil, anchor: UIView? = nil,
                        owner: CherriSourceNavigation.Owner? = nil,
                        selection: NSRange? = nil, target: NSRange? = nil,
-                       flags: [String: Bool] = [:]) {
+                       flags: [String: Bool] = [:], locator: [String: Any]? = nil) {
         guard enabled, !unavailable, records < maximumRecords else { return }
         var value: [String: Any] = [
             "schemaVersion": 1, "sessionID": sessionID.uuidString,
@@ -41,6 +46,7 @@ enum CherriSourceSelectionTrace {
             "event": event.rawValue, "sequence": records,
             "uptime": ProcessInfo.processInfo.systemUptime, "flags": flags
         ]
+        if let locator { value["locator"] = locator }
         if let navigationID { value["navigationID"] = navigationID.uuidString }
         if let deliveryID { value["deliveryID"] = deliveryID.uuidString }
         if let previousDeliveryID { value["previousDeliveryID"] = previousDeliveryID.uuidString }
