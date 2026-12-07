@@ -36,7 +36,7 @@ permissions:
 jobs:
   corpus:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Live Activity · refresh
@@ -97,7 +97,9 @@ jobs:
           github_token: ${{ github.token }}
       - name: Corpus and iCloud resolver tests
         run: |
-          go test ./tools/... -v
+          # The acceptance package now includes 452 tests with bounded child producers.
+          # Give their aggregate execution a budget without changing individual limits.
+          go test -timeout 20m ./tools/... -v
           go test ./internal/icloudshortcut/... -v
 
       - name: Live Activity · refresh
