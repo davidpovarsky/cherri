@@ -1,0 +1,69 @@
+{
+  "schema": "cherri-ci-ai-original-retention-qualification/v1",
+  "at": "2026-12-07T15:05:33.840758+00:00",
+  "baseCommit": "4781a1fd3827167ef15632b972aeb82672d13cc2",
+  "workflowSHA256": "72cc664f0ab22e7f46884cb55b74ee3361d85cbc3595cb3753cc143a71600f4c",
+  "controls": [
+    {
+      "name": "actual guarded shell creates all15 fresh0700 roots including new AI root",
+      "passed": true
+    },
+    {
+      "name": "existing AI root rejected without reuse",
+      "passed": true
+    },
+    {
+      "name": "dangling AI symlink rejected without following it",
+      "passed": true
+    },
+    {
+      "name": "original RP50 record plus all3 nested originals included;5 unrelated key/archive/binary/JSON names excluded",
+      "passed": true,
+      "positiveFiles": 4,
+      "excludedFiles": 5
+    },
+    {
+      "name": "existing hook and original assertions/producers unchanged;20min step/30min job/four shards unchanged",
+      "passed": true
+    }
+  ],
+  "processes": [
+    {
+      "case": "fresh-owned-roots",
+      "exitCode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "existing-ai-root-rejected",
+      "exitCode": 1,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "symlink-ai-root-rejected",
+      "exitCode": 1,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "tools/language-acceptance/ai_measurement_execution_test.go",
+      "sha256": "37ace3ba470a9f1acf4b5a030105fdc65eb6bfa9ac53497d8da502af78bfd890"
+    },
+    {
+      "path": "tools/language-acceptance/ai_evaluation_execution_test.go",
+      "sha256": "565dec86a1f6bb142fa55a431f25010805815fe3f5b0fefcc5caecdbc9a6d23b"
+    },
+    {
+      "path": "tools/language-acceptance/ai_measurement_execution.go",
+      "sha256": "5e21de13f1c9526ab8ecc4f252ae26ffeb136e2f7854652ca288a46c065c0c4a"
+    }
+  ],
+  "productProducerInvoked": false,
+  "goTestsInvoked": false,
+  "actualHostedRetentionAccepted": false,
+  "externalAIQualityMeasured": false,
+  "complete179Accepted": false
+}
