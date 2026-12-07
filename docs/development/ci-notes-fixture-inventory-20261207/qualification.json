@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1",
+  "sourceBase": "9ed88b8982856d9547cffb4f151bc9864d6cb4fe",
+  "originalHostedRun": 47859897279,
+  "originalHostedMerge": "ae43d9534494625da31c337cff15ebb4e0e1237d",
+  "hostedFailure": {
+    "parent": "TestGate_RepositoryFixtureInventory",
+    "package": "github.com/electrikmilk/cherri/tools/legacy-parity",
+    "logSHA256": "40b6a6366a18f3be263d742616e439ef4d74e34c127a36ebc9b96163a5473ff6"
+  },
+  "change": {
+    "path": "tests/fixtures-manifest.json",
+    "added": "apple-notes-upstream-filter.cherri",
+    "beforeCount": 59,
+    "afterCount": 60,
+    "beforeSHA256": "c2e3cbeea00a46a10e570f9eb23c46ac6a00bdae88c517ae82087d1b8c5e8f03",
+    "afterSHA256": "6fbb8ea8352f5b7714a0477b0bf743e0778dd3076c2ec8daff743c8615988a8e",
+    "allPriorEntriesPreservedInOrder": true
+  },
+  "fixture": {
+    "path": "tests/apple-notes-upstream-filter.cherri",
+    "bytes": 300,
+    "sha256": "36eb0f058abd0de9b0625e161087d46fc05449bca362f54403785e02aa8c8563",
+    "language": "original legacy positional filterNotes compatibility"
+  },
+  "qualification": {
+    "startedUTC": "2026-12-07T16:06:21.783883+00:00",
+    "finishedUTC": "2026-12-07T16:06:43.953946+00:00",
+    "elapsedSeconds": 22.17006395990029,
+    "command": [
+      "/mnt/development/tooling/cherri-go1.24.13-linux-amd64/go/bin/go",
+      "test",
+      "-count=1",
+      "-json",
+      "-run",
+      "^TestGate_RepositoryFixtureInventory$",
+      "-timeout",
+      "60s",
+      "./tools/legacy-parity"
+    ],
+    "exitCode": 0,
+    "timedOut": false,
+    "sourceBase": "9ed88b8982856d9547cffb4f151bc9864d6cb4fe",
+    "originalHostedFailureRun": 47859897279,
+    "originalHostedMerge": "ae43d9534494625da31c337cff15ebb4e0e1237d",
+    "onlySourceChange": "tests/fixtures-manifest.json",
+    "manifestBeforeSHA256": "c2e3cbeea00a46a10e570f9eb23c46ac6a00bdae88c517ae82087d1b8c5e8f03",
+    "manifestAfterSHA256": "6fbb8ea8352f5b7714a0477b0bf743e0778dd3076c2ec8daff743c8615988a8e",
+    "terminalTests": [
+      {
+        "Time": "2026-12-07T16:06:43.892487154Z",
+        "Action": "pass",
+        "Package": "github.com/electrikmilk/cherri/tools/legacy-parity",
+        "Test": "TestGate_RepositoryFixtureInventory",
+        "Elapsed": 0
+      }
+    ],
+    "all60OriginalFixturesUnchanged": true,
+    "allOriginalAssertionsUnchanged": true,
+    "compilerRerun": false,
+    "scope": "Only the original repository inventory gate after enrolling one proven legacy fixture. No full corpus, full179, Apple or release acceptance.",
+    "files": [
+      {
+        "path": "go-test.jsonl",
+        "bytes": 1406,
+        "sha256": "9323818988feb3aa5f1979197cd5a3bf2355767c7beda10f7637a4cf4601dd6e"
+      },
+      {
+        "path": "go-test.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "consumerSourcePins": [
+    {
+      "path": "tools/legacy-parity/main.go",
+      "bytes": 18786,
+      "sha256": "0e78fe35677a599d3fdc37ba750bf6be64c43f1ccf1aba9655e04bce5432382d",
+      "unchanged": true
+    },
+    {
+      "path": "tools/legacy-parity/repository_inventory_test.go",
+      "bytes": 1631,
+      "sha256": "629455721f4d926cb949e018a36f41e7d06b060cabddaa52d7cd28ac33a3a1d3",
+      "unchanged": true
+    },
+    {
+      "path": "cherri_test.go",
+      "bytes": 7923,
+      "sha256": "39e405186184a028a64ca3e79c4aae78dcbf413a5cb115daf481b1cae49ec6b7",
+      "unchanged": true
+    }
+  ],
+  "scope": "Original repository inventory gate only. Existing fixtures/assertions/frontends remain unchanged. Full corpus and original acceptance remain due on integrated successor."
+}
