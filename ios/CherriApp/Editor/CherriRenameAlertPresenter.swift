@@ -62,6 +62,7 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
         }
     }
 
+    @MainActor
     final class Coordinator: NSObject {
         private var configuration: CherriRenameAlertPresenter?
         private weak var presenter: Presenter?
