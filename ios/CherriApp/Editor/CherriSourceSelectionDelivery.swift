@@ -31,18 +31,52 @@ final class CherriSourceSelectionDelivery {
         self.source = source
         self.selection = selection
         self.owner = owner
+#if DEBUG
+        trace(.deliveryCreated)
+#endif
     }
+
+#if DEBUG
+    var traceID: UUID { id }
+    var traceNavigationID: UUID? { navigation?.id }
+
+    private func trace(_ event: CherriSourceSelectionTrace.Event, view: UITextView? = nil,
+                       flags: [String: Bool] = [:]) {
+        guard navigation != nil else { return }
+        CherriSourceSelectionTrace.record(event, navigationID: navigation?.id, deliveryID: id,
+            revision: revision, view: view ?? editor, anchor: anchor, owner: owner,
+            selection: view?.selectedRange ?? selection, target: navigation?.selection, flags: flags)
+    }
+#endif
 
     private var requestIsCurrent: Bool {
         guard let navigation, let owner, navigation.owner == owner,
               navigation.matches(CherriCompletionRequest(source: source, selection: selection)),
-              navigation.authorizesReveal?() == true else { return false }
+              navigation.authorizesReveal?() == true else {
+#if DEBUG
+            trace(.observationRejected, flags: [
+                "requestGate": true, "ownerPresent": owner != nil,
+                "ownerMatches": navigation?.owner == owner,
+                "sourceMatches": navigation?.source.utf16.elementsEqual(source.utf16) == true,
+                "selectionMatches": navigation?.selection == selection
+            ])
+#endif
+            return false
+        }
         return true
     }
 
     /// This existing observer runs after CodeEditor.Position has been applied.
     /// It never sets native selection or replaces the editor's delegate.
     func observe(_ view: UITextView, attached: Bool) {
+#if DEBUG
+        trace(attached ? .nativeObserved : .nativeDetached, view: view, flags: [
+            "dismantled": dismantled, "selectable": view.isSelectable,
+            "hasWindow": view.window != nil,
+            "sourceMatches": (view.text ?? "").utf16.elementsEqual(source.utf16),
+            "selectionMatches": view.selectedRange == navigation?.selection
+        ])
+#endif
         guard !dismantled else { return }
         if !attached {
             guard editor === view else { return }
@@ -64,7 +98,12 @@ final class CherriSourceSelectionDelivery {
         guard requestIsCurrent, let navigation, let window = view.window,
               view.isSelectable,
               (view.text ?? "").utf16.elementsEqual(source.utf16),
-              view.selectedRange == navigation.selection else { return }
+              view.selectedRange == navigation.selection else {
+#if DEBUG
+            trace(.observationRejected, view: view, flags: ["nativeObservationGate": true])
+#endif
+            return
+        }
         if hasBoundWindow, observedWindow !== window {
             dismantled = true
             return
@@ -72,16 +111,25 @@ final class CherriSourceSelectionDelivery {
         hasBoundWindow = true
         observedWindow = window
         ready = true
+#if DEBUG
+        trace(.nativeReady, view: view, flags: ["hasAnchor": anchor != nil])
+#endif
         anchor?.selectionWasDelivered(self)
     }
 
     func attach(to anchor: CherriSourceNavigationReveal.Anchor) {
         if let previous = self.anchor, previous !== anchor, previous.window != nil { return }
         self.anchor = anchor
+#if DEBUG
+        trace(.anchorAttached, flags: ["ready": ready, "hasTicket": ticket != nil])
+#endif
         anchor.selectionWasDelivered(self)
     }
 
     func detach(from anchor: CherriSourceNavigationReveal.Anchor) {
+#if DEBUG
+        trace(.anchorDetached, flags: ["sameAnchor": self.anchor === anchor])
+#endif
         if self.anchor === anchor { self.anchor = nil }
     }
 
@@ -101,7 +149,17 @@ final class CherriSourceSelectionDelivery {
               anchor.window === window, editor.window === window,
               editor.isSelectable,
               (editor.text ?? "").utf16.elementsEqual(navigation.source.utf16),
-              editor.selectedRange == navigation.selection else { return nil }
+              editor.selectedRange == navigation.selection else {
+#if DEBUG
+            trace(.observationRejected, flags: [
+                "nativeEditorGate": true, "ticketMatches": self.ticket == ticket,
+                "sameAnchor": self.anchor === anchor, "navigationMatches": self.navigation?.id == navigation.id,
+                "ownerMatches": self.owner == owner, "hasEditor": editor != nil,
+                "hasObservedWindow": observedWindow != nil
+            ])
+#endif
+            return nil
+        }
         return editor
     }
 }

@@ -151,9 +151,25 @@ struct CherriEditorView: View {
                     guard let navigation = definitionNavigation, navigation.id == id,
                           navigation.owner == nativeNavigationOwner,
                           navigation.authorizesReveal?() == true,
-                          navigation.matches(completionRequest) else { return }
+                          navigation.matches(completionRequest) else {
+#if DEBUG
+                        CherriSourceSelectionTrace.record(.publicationRejected, navigationID: id,
+                            owner: nativeNavigationOwner, selection: completionRequest.selection,
+                            target: definitionNavigation?.selection,
+                            flags: ["navigationMatches": definitionNavigation?.id == id,
+                                    "ownerMatches": definitionNavigation?.owner == nativeNavigationOwner,
+                                    "snapshotMatches": definitionNavigation?.matches(completionRequest) == true,
+                                    "nativeRevealed": revealed])
+#endif
+                        return
+                    }
                     let message = revealed ? navigation.message : CherriEditorNavigationText.revealFailed
                     definitionText = message
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.published, navigationID: id,
+                        owner: nativeNavigationOwner, selection: completionRequest.selection,
+                        target: navigation.selection, flags: ["nativeRevealed": revealed])
+#endif
                     CherriSourceNavigation.announce(message)
                 }
                 .frame(width: 0, height: 0)
@@ -188,6 +204,13 @@ struct CherriEditorView: View {
             await refreshContextualCompletions(for: completionRequest)
         }
         .onChange(of: nativeEditorDocumentID) { _, _ in
+#if DEBUG
+            if let navigation = definitionNavigation {
+                CherriSourceSelectionTrace.record(.documentChanged, navigationID: navigation.id,
+                    owner: nativeNavigationOwner, selection: completionRequest.selection,
+                    target: navigation.selection)
+            }
+#endif
             definitionText = nil
             definitionNavigation = nil
             importedDefinition = nil
@@ -196,10 +219,25 @@ struct CherriEditorView: View {
             languageFailure = nil
         }
         .onChange(of: languageDocumentOwner) { _, _ in
+#if DEBUG
+            if let navigation = definitionNavigation {
+                CherriSourceSelectionTrace.record(.ownerChanged, navigationID: navigation.id,
+                    owner: nativeNavigationOwner, selection: completionRequest.selection,
+                    target: navigation.selection)
+            }
+#endif
             definitionText = nil
             definitionNavigation = nil
         }
         .onChange(of: completionRequest) { _, _ in
+#if DEBUG
+            if let navigation = definitionNavigation {
+                CherriSourceSelectionTrace.record(.completionChanged, navigationID: navigation.id,
+                    owner: nativeNavigationOwner, selection: completionRequest.selection,
+                    target: navigation.selection,
+                    flags: ["snapshotMatches": navigation.matches(completionRequest)])
+            }
+#endif
             // Already displayed information belongs to the previous source or
             // caret just as an in-flight response does.
             hoverText = nil
@@ -235,15 +273,16 @@ struct CherriEditorView: View {
         .sheet(item: $importedDefinition) { target in
             CherriImportedReferenceSourceView(target: target)
         }
-        .alert("Rename Symbol", isPresented: $showRenameAlert) {
-            TextField("New Name", text: $renameNewName)
-                .accessibilityIdentifier("renameTextField")
-            Button("Rename") { commitRename() }
-            // Preserve the native alert action as one accessible control.
-            Button("Cancel", role: .cancel) {
-                renameCapability = nil
-                renameRequest = nil
-            }
+        .background {
+            CherriRenameAlertPresenter(
+                isPresented: $showRenameAlert, name: $renameNewName,
+                identity: renamePresentationIdentity, isAuthorized: renamePresentationIsCurrent,
+                confirm: commitRename,
+                cancel: {
+                    renameCapability = nil
+                    renameRequest = nil
+                })
+                .frame(width: 0, height: 0)
         }
     }
 
@@ -323,6 +362,11 @@ struct CherriEditorView: View {
                         })
                     definitionNavigation = navigation
                     editPosition.selections = [navigation.selection]
+#if DEBUG
+                    CherriSourceSelectionTrace.record(.navigationAccepted, navigationID: navigation.id,
+                        owner: navigation.owner, selection: completionRequest.selection,
+                        target: navigation.selection, flags: ["definition": true])
+#endif
                 } else {
                     importedDefinition = target
                 }
@@ -360,6 +404,17 @@ struct CherriEditorView: View {
                 CherriSourceNavigation.announce(error.localizedDescription)
             }
         }
+    }
+
+    private var renamePresentationIdentity: CherriRenameAlertPresenter.Identity? {
+        guard let capability = renameCapability, let action = renameRequest else { return nil }
+        return .init(request: action, ownerID: capability.owner)
+    }
+
+    private func renamePresentationIsCurrent() -> Bool {
+        guard let capability = renameCapability, let action = renameRequest else { return false }
+        return acceptsAction(action) && capability.owner == languageDocumentOwner
+            && languageDocuments.isCurrent(capability)
     }
 
     private func commitRename() {
@@ -410,6 +465,11 @@ struct CherriEditorView: View {
         definitionText = nil
         definitionNavigation = navigation
         editPosition.selections = [navigation.selection]
+#if DEBUG
+        CherriSourceSelectionTrace.record(.navigationAccepted, navigationID: navigation.id,
+            owner: navigation.owner, selection: completionRequest.selection,
+            target: navigation.selection, flags: ["references": true])
+#endif
     }
 
     private func findReferences() {

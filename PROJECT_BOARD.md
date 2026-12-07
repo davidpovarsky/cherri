@@ -866,3 +866,8 @@ Source 4939 passed 53 original Linux release gates and six local language clause
 - Added exact UTF-8 snapshot admission to the original Collection helper and both existing Browser Add/Remove controls, from current native source9ae5578d.
 - Eight new focused Foundation XCTest controls and a narrow original-app acceptance overlay are authored; runtime NOT_RUN at source publication. All pre-existing tests remain unchanged.
 - The unpublished supplementary draft's seven controls remain unrecovered/NOT_RUN; its historical source hashes are preserved in the recovery note. No recovered-test or UIKit acceptance claim is made.
+
+
+## Native rename identity and definition observation — 2026-12-07
+
+The unchanged enum UI exposed a real system alert field with its expected placeholder and focus but no requested accessibility identifier. The isolated native presenter now sets that identifier on the actual UIKit field while retaining original service/action authorization. The separate E03 case selected the correct declaration but did not publish its banner; bounded source-free DEBUG delivery records preserve the original guards and will identify the causal event in the next original run. Native acceptance is pending. See docs/ios/native-editor-presentation-20261207.md.
