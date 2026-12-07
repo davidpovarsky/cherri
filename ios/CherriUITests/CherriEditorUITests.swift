@@ -1156,6 +1156,9 @@ extension CherriEditorUITests {
         // recording shows this alert moving after the action frame was read.
         // Require its real keyboard and action geometry to settle before the
         // single touch; failure never falls through to a guessed coordinate.
+        // The first enumerated keyboard key is not the action being tested.
+        // UI07 shows a visible keyboard while that unrelated key is not hittable.
+        // Admit the keyboard frame and the actual Rename action instead.
         let keyboard = app.keyboards.firstMatch
         var stableGeometry: [CGRect]?
         var stableSince: TimeInterval?
@@ -1167,8 +1170,7 @@ extension CherriEditorUITests {
                   dialog.buttons.matching(identifier: "Rename").count == 1,
                   application.keyboards.count == 1,
                   name.value as? String == "Available",
-                  confirm.isEnabled && confirm.isHittable,
-                  keyboard.keys.firstMatch.exists && keyboard.keys.firstMatch.isHittable else {
+                  confirm.isEnabled && confirm.isHittable else {
                 stableGeometry = nil
                 stableSince = nil
                 return false
@@ -1179,7 +1181,6 @@ extension CherriEditorUITests {
             }
             guard finite, geometry[3].contains(geometry[0]),
                   geometry[3].contains(geometry[1]), geometry[1].contains(geometry[2]),
-                  geometry[0].contains(keyboard.keys.firstMatch.frame),
                   geometry[1].maxY <= geometry[0].minY else {
                 stableGeometry = nil
                 stableSince = nil
@@ -1211,6 +1212,8 @@ extension CherriEditorUITests {
         guard app.state == .runningForeground,
               app.alerts.matching(identifier: "Rename Symbol").count == 1,
               dialog.buttons.matching(identifier: "Rename").count == 1,
+              app.keyboards.count == 1,
+              confirm.isEnabled && confirm.isHittable,
               coordinates.allSatisfy({ $0.isFinite }),
               !actionFrame.isEmpty, !dialogFrame.isEmpty, !windowFrame.isEmpty,
               dialogFrame.contains(actionFrame), windowFrame.contains(dialogFrame),
