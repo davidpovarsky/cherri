@@ -1,0 +1,52 @@
+{
+  "boundaries": {
+    "ShortcutsLaunch": "NOT_REQUESTED",
+    "actionExecution": "NOT_RUN",
+    "deviceRuntime": "BLOCKED_DEVICE",
+    "entityOptionsQuery": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "providerExecution": "NOT_RUN",
+    "shortcutRead": "NOT_RUN",
+    "wholeProduct": "NOT_ACCEPTED"
+  },
+  "family": "Journal",
+  "fixtureSources": {
+    "installed-actions.original.json": {
+      "bytes": 18147,
+      "origin": "/mnt/development/cherri-continuous-apple-journal-11243ca6/prepared/frozen-installed-metadata.original.json",
+      "sha256": "2c4430646a4a5424de2e243e7b7b89413eb0d1db8221093013459227010c4871"
+    },
+    "native01.original.json": {
+      "bytes": 45380,
+      "origin": "/mnt/development/cherri-continuous-apple-journal-11243ca6/evidence/mac-native01/native.original.json",
+      "sha256": "3608531c26fed647375a8c1f4307ecece25a9063dbfa6ced6d6ad8eb4b67ce4f"
+    },
+    "registrations.original.json": {
+      "bytes": 5059,
+      "origin": "/mnt/development/cherri-continuous-apple-journal-11243ca6/prepared/frozen-registrations.original.json",
+      "sha256": "2a13c2a49d31eea4d09ae8e4d20694bd49015af991865106de07f92b460d6c21"
+    }
+  },
+  "observation": {
+    "attemptedStates": 40,
+    "descriptorRequests": 2,
+    "helperFields": 8,
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "independentProbeSourceReviewSHA256": "141a7860c8bba3ffd180fd9372150a93c030a224c3a1c0e18240c01cd31c1a7e",
+    "job": "job_e874cc4d4d2c",
+    "observedAtUTC": "2026-12-07T16:29:06.356+00:00",
+    "receiptSHA256": "4656555ad6e5086c60c51b4b649c9f605f6ef34b6785b35cf5cb413a7b868162",
+    "refusedDirectDateAttachmentStates": 3,
+    "validExactSerializedStates": 37
+  },
+  "originalInfoSHA256": "91f6292fc4198e86f4f9cdbdc3ff1221bdbdfea17db37f2d35af52f9a821a766",
+  "originalInstalledMetadataSHA256": "01c93a56d765ec603042032d58c54be4f30ec869a4bdd7cc8bc2ec26e37860b4",
+  "separateUIField": {
+    "intent": "CreateEntryIntent",
+    "key": "OpenWhenRun",
+    "source": "original ToolKit registration, not an LN field or one of the observed eight helpers"
+  },
+  "source": "installed Journal3.0 build99.1.2, two public discoverable original registrations",
+  "status": "ORIGINAL_NATIVE_PARAMETER_OBSERVATION",
+  "toolkitRegistrySHA256": "f2f5765641e6700c29f481fa6d589ccd8a378adb8b231ddfab2fcbbef95a34b0"
+}

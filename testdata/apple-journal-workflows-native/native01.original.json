@@ -1,0 +1,1272 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "actions" : [
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameIOS" : {
+          "introducedVersion" : "18.0"
+        },
+        "LNPlatformNameMACOS" : {
+          "introducedVersion" : "26.0"
+        },
+        "LNPlatformNameTVOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameVISIONOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWATCHOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CreateEntryIntent",
+        "BundleIdentifier" : "com.apple.journal",
+        "Name" : "Journal",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.journal.CreateEntryIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+          "key" : "message",
+          "optional" : false,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "richText",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "title",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "locationName",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "mediaItems",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "array-file",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WorkflowKit.WFLinkActionPlaceDescriptorParameterDefinition",
+          "key" : "location",
+          "optional" : true,
+          "parameterClass" : "WFLocationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLocationParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLocationParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLocationParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLocationParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionBoolParameterDefinition",
+          "key" : "entryBookmark",
+          "optional" : true,
+          "parameterClass" : "WFSwitchParameter",
+          "profile" : "bool",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : false,
+              "input" : false,
+              "name" : "boolean-false",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : false
+            },
+            {
+              "actualStateClass" : "WFBooleanSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : true,
+              "input" : true,
+              "name" : "boolean-true",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : true
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDateParameterDefinition",
+          "key" : "entryDate",
+          "optional" : true,
+          "parameterClass" : "WFDateFieldParameter",
+          "profile" : "date",
+          "stateClass" : "WFDateFieldParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFDateFieldParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFDateFieldParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFDateFieldParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFDateFieldParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFDateFieldParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "2026-12-07T12:34:56Z",
+              "input" : "2026-12-07T12:34:56Z",
+              "name" : "literal-date-iso",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "2026-12-07T12:34:56Z"
+            },
+            {
+              "constructed" : false,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "route" : "whole-parameter-state"
+            },
+            {
+              "constructed" : false,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "route" : "whole-parameter-state"
+            },
+            {
+              "constructed" : false,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "route" : "whole-parameter-state"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameIOS" : {
+          "introducedVersion" : "18.0"
+        },
+        "LNPlatformNameMACOS" : {
+          "introducedVersion" : "26.0"
+        },
+        "LNPlatformNameTVOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameVISIONOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWATCHOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "SearchEntriesIntent",
+        "BundleIdentifier" : "com.apple.journal",
+        "Name" : "Journal",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.journal.SearchEntriesIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringSearchCriteriaParameterDefinition",
+          "key" : "criteria",
+          "optional" : false,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "criteria",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "JournalFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "JournalFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    }
+  ],
+  "descriptorRequests" : 2,
+  "entityOptionsQuery" : "NOT_RUN",
+  "helperRequests" : 8,
+  "plannedActions" : 2,
+  "plannedParameters" : 8,
+  "plannedStates" : 40,
+  "providerExecution" : "NOT_RUN",
+  "schemaVersion" : 1,
+  "scope" : "Journal2 original registered descriptors and eight helpers \/ forty synthetic states; no Journal content, options or action execution",
+  "shortcutRead" : "NOT_RUN",
+  "ShortcutsLaunch" : "NOT_REQUESTED",
+  "stateAttempts" : 40,
+  "status" : "OBSERVED"
+}

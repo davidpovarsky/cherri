@@ -38,6 +38,11 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 	case "entity", "arrayEntity":
 		return "ShortcutInput", true
 	}
+	// Journal native media, location and date helpers retain the input carrier.
+	switch appleJournalWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "arrayFile", "date":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),
