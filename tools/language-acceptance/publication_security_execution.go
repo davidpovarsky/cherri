@@ -1015,7 +1015,7 @@ func publicationHelperHashes(ctx context.Context, in *finalProvenanceInputs, fil
 // original gate/script and public recipient. They are not runtime evidence.
 var publicationR22ProducerSources = map[string]finalProvenanceFile{
 	".github/workflows/ios27-shortcuts-runtime-poc.yml":                      {SHA256: "9f26a37521a399b924b5e2f4171d0d2ec350f3eaf8d0639262adef019160c675", Bytes: 5252},
-	"tools/p10r3/observe_r22_native_gate.py":                                 {SHA256: "cdc34c4024993ecdc4d69230a841782653c615c29aca5562019a712b6efc1776", Bytes: 22802},
+	"tools/p10r3/observe_r22_native_gate.py":                                 {SHA256: "968163cdcc13adf12d3e9cb2fbb235be569842355cdc6debe54049a40586256e", Bytes: 22983},
 	"tools/p10r3/run_release_gates.py":                                       {SHA256: "9cba82f54ec4fa6715fb8fe7b38c3fa238f96fd45d8ba12d5eb1cedf112bacf3", Bytes: 44298},
 	"scripts/ios27_runtime_poc.sh":                                           {SHA256: "06a2225c0b13ef85a1701237ef6ea97ab5ed0480623f2ccfe0800dd82f8b6e1a", Bytes: 53467},
 	"tools/shortcuts-simulator-qa/project_prerequisite_observation.py":       {SHA256: "65148ffb9d2df8fd83c2887d1e56060d96ff2e7a978b9718753b74ab6ffdc24e", Bytes: 69826},
