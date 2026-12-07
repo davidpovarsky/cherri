@@ -2,7 +2,7 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `23a070e672c098bb57a959ef4ec3bc235ce530e9583282a513ce4cb1da425e78`  
+**Schema Fingerprint:** `a4ce32df657cc5e885444c89146923e828757f99ec389d99b076284c411c54f4`  
 **Total Actions:** 717  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
