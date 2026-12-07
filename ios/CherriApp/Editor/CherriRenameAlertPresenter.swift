@@ -52,9 +52,28 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
         override func loadView() {
             let container = UIView()
             container.backgroundColor = .clear
-            // This zero-size controller presents interactive system content.
-            // Keep UIKit's default interaction enabled for the presentation chain.
+            container.isUserInteractionEnabled = false
             view = container
+        }
+
+
+        /// Present only through this editor's existing, same-window parent chain.
+        /// A zero-size representable remains an anchor, not the modal content host.
+        func ownedPresentationHost() -> UIViewController? {
+            guard let window = viewIfLoaded?.window else { return nil }
+            var candidate: UIViewController? = self
+            var host: UIViewController?
+            while let current = candidate {
+                guard let currentView = current.viewIfLoaded,
+                      currentView.window === window,
+                      current.presentedViewController == nil,
+                      !current.isBeingDismissed, !current.isBeingPresented else { return nil }
+                if !currentView.bounds.isEmpty && currentView.isUserInteractionEnabled {
+                    host = current
+                }
+                candidate = current.parent
+            }
+            return host
         }
 
         override func viewDidAppear(_ animated: Bool) {
@@ -144,7 +163,16 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
             }
             guard let presenter, presenter.viewIfLoaded?.window != nil,
                   presenter.presentedViewController == nil,
-                  !presenter.isBeingDismissed else { return }
+                  !presenter.isBeingDismissed,
+                  let host = presenter.ownedPresentationHost() else { return }
+#if DEBUG
+            CherriSourceSelectionTrace.record(.renamePresentationHost, revision: identity.revision,
+                view: host.viewIfLoaded,
+                owner: .init(documentID: identity.documentID, languageOwnerID: identity.ownerID),
+                flags: ["usesAncestor": host !== presenter,
+                        "sameWindow": host.viewIfLoaded?.window === presenter.viewIfLoaded?.window,
+                        "hostInteractionEnabled": host.viewIfLoaded?.isUserInteractionEnabled == true])
+#endif
 
             let alert = UIAlertController(
                 title: NSLocalizedString("Rename Symbol", comment: "Rename source symbol"),
@@ -161,23 +189,33 @@ struct CherriRenameAlertPresenter: UIViewControllerRepresentable {
             alert.addAction(UIAlertAction(
                 title: NSLocalizedString("Rename", comment: "Confirm symbol rename"), style: .default
             ) { [weak self, weak alert] _ in
-                guard let alert else { return }
-                self?.finish(alert, identity: identity, confirmed: true)
+#if DEBUG
+                CherriSourceSelectionTrace.record(.renameCallbackEntered, revision: identity.revision,
+                    owner: .init(documentID: identity.documentID, languageOwnerID: identity.ownerID),
+                    flags: ["confirmed": true, "hasCoordinator": self != nil, "hasAlert": alert != nil])
+#endif
+                guard let self, let alert else { return }
+                self.finish(alert, identity: identity, confirmed: true)
             })
             alert.addAction(UIAlertAction(
                 title: NSLocalizedString("Cancel", comment: "Cancel symbol rename"), style: .cancel
             ) { [weak self, weak alert] _ in
-                guard let alert else { return }
-                self?.finish(alert, identity: identity, confirmed: false)
+#if DEBUG
+                CherriSourceSelectionTrace.record(.renameCallbackEntered, revision: identity.revision,
+                    owner: .init(documentID: identity.documentID, languageOwnerID: identity.ownerID),
+                    flags: ["confirmed": false, "hasCoordinator": self != nil, "hasAlert": alert != nil])
+#endif
+                guard let self, let alert else { return }
+                self.finish(alert, identity: identity, confirmed: false)
             })
             self.alert = alert
             presentedIdentity = identity
 #if DEBUG
-            presenter.present(alert, animated: true) { [weak self] in
+            host.present(alert, animated: true) { [weak self] in
                 self?.traceRename(.renamePresented)
             }
 #else
-            presenter.present(alert, animated: true)
+            host.present(alert, animated: true)
 #endif
         }
 

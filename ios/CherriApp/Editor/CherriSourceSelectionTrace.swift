@@ -15,6 +15,7 @@ enum CherriSourceSelectionTrace {
         case navigationAccepted, completionChanged, publicationRejected, published
         case documentChanged, ownerChanged, editorActionRejected
         case renameSynchronization, renamePresented, renameFieldChanged, renameActionReceived, renameFinished
+        case renameCallbackEntered, renamePresentationHost
     }
 
     private static let enabled = ProcessInfo.processInfo.arguments.contains("--uitesting")
