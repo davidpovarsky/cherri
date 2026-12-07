@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-07T13:30:29.988865+00:00",
+  "scope": "Notes source/CLI qualification; no native workflow execution or product/release closure",
+  "source": {
+    "base674": "4939c84014eb165ad7a47847ea970c74a604e0bd",
+    "recoveredNotesFilterBase": "cafec595a576afe333968076968b713fe09e8649",
+    "observedUpstream": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+    "implementationRecord": "docs/fork-action-provenance.json",
+    "branch": "final/apple-notes-workflows-af233cf2"
+  },
+  "catalog": {
+    "count": 713,
+    "sha256": "2682581639177c719820c91ea7b398a9aead5f06f5aac63663d8cc1f6ddd1438",
+    "priorCandidateObjectsPreservedExceptPublicFilterSplit": 711,
+    "newNotesIntents": 37,
+    "canonicalActionReferenceSHA256": "1a61a2ade2763d8e4429e5c68d486587dccb1cde2c24192923ab41d5036ddb6a"
+  },
+  "nativeObservation": {
+    "originalReused": true,
+    "descriptors": 37,
+    "parameterHelpers": 69,
+    "states": 279,
+    "nativeValid": 261,
+    "refused": 18,
+    "enumContextOpen": 16,
+    "unsupportedLiteralMentionStates": 2,
+    "separatelyObservedOptionalUIFields": 7,
+    "actionExecution": false,
+    "providerExecution": false,
+    "userNotesQueries": false,
+    "replayed": false
+  },
+  "sourceTests": {
+    "initialParentCount": 25,
+    "initialPassingParents": 16,
+    "initialFailingParents": 9,
+    "initialDistinctNamedPasses": 3136,
+    "initialFailedLeaves": 54,
+    "targetedFailedLeavesResolved": 54,
+    "targetedDistinctNamedPasses": 576,
+    "targetedNamedPassAppearances": 621,
+    "distinctPassNameUnion": 3259,
+    "targetedFailures": 0,
+    "targetedSkips": 0,
+    "fullSuiteReplayed": false,
+    "sourcePins": 2077,
+    "nativeFilterParentsPassed": 8
+  },
+  "actualCLI": {
+    "strictCommands": 34,
+    "strictFullTypedRootComparisons": 16,
+    "newNotesActionsPerGraph": 37,
+    "explicitOriginalFieldsPerGraph": 76,
+    "outputLabelsPerGraph": 17,
+    "earlierProducerEdgesPerGraph": 23,
+    "ShortcutInputReferencesPerGraph": 9,
+    "hybridNaturalVerifiedPerGraph": 37,
+    "strictNormalizationExclusions": [],
+    "semanticCommands": 8,
+    "semanticFullGraphComparisons": 4,
+    "semanticNormalization": "UUID bijection/unreferenced UUID and nonsemantic CustomOutputName/ActionOutput.OutputName only",
+    "binarySHA256": "0782fc97ae4981e3a7a485e26eedf146dab1dfbe199afe472c9e4fae06fef90a",
+    "originalFailuresRetained": true
+  },
+  "fixtures": {
+    "native01.json": "71c48dba0e334b23453c16f7007cf39815a10eec3353e5f1e71e93fffcb9ec56",
+    "extract.actionsdata.json": "cc3a2b31da7ef9b878479865d93f475798ea9e1c5c14b9cf37f74b506a21fbfc",
+    "registrations.json": "370d4da316cad0987a1c708a31288abf95a10b7a8e5831086f6f32f82e926e67"
+  },
+  "receipts": [
+    {
+      "path": "evidence/successor-intake11243ca6/receipt.json",
+      "sha256": "dffc4a4c2f6d5b473c6bd6993c01f691fbc7ca7e4f87f47b95f9023ff44532cc",
+      "status": "RECORD"
+    },
+    {
+      "path": "evidence/build01/receipt.json",
+      "sha256": "a9ca63b8ffa1c3e33fae67d376ac70503b44df66a5e3e5fcd9cedb970e5face8",
+      "status": "FAILED"
+    },
+    {
+      "path": "evidence/build02/receipt.json",
+      "sha256": "4b7168ae03d61eed29a03ada45c1199c2469b4d80aa4fe64e725a1d397c41a53",
+      "status": "FAILED"
+    },
+    {
+      "path": "evidence/build03-11243ca6/receipt.json",
+      "sha256": "64369b657c13dfe8507ff41579b9ef161fa674f04ca87949fa4651e2ead06790",
+      "status": "FAILED"
+    },
+    {
+      "path": "evidence/build04-11243ca6/receipt.json",
+      "sha256": "be17ecc294a7adfb4fbd4ce4ab99f2a7bca6cba1ee14b1cf38a4054f7b74dd11",
+      "status": "FAILED"
+    },
+    {
+      "path": "evidence/build06-11243ca6/receipt.json",
+      "sha256": "1df3f2a2df96c83c2137aff579f07b38ff95ec834cc664360e19853b653ee181",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/build07-11243ca6/receipt.json",
+      "sha256": "d06c3c216e06b2dc5a89c2f47ef3fe36c3b57656c50a2c9c77798c456ad2e205",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/repair01-11243ca6/receipt.json",
+      "sha256": "55c19dc736a78098e5c6bd551de9e318e33a81abd95b5312b8ed6fd74c815703",
+      "status": "RECORD"
+    },
+    {
+      "path": "evidence/scoped03-11243ca6/receipt.json",
+      "sha256": "46412b830c2f0cc223aa21c05964852cc6f192f023d21fd998fa4c100d2dfbb6",
+      "status": "FAILED"
+    },
+    {
+      "path": "evidence/scoped04-11243ca6/receipt.json",
+      "sha256": "24f58bd1f2c19a69ba03969e4be81c9630d1957bd2c407c965bcbed702febe68",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/final-cli01-11243ca6/receipt.json",
+      "sha256": "6b31624f7f3fb50cb90390c3f958eccbfbfd6b69e3680225d98189041b8bf153",
+      "status": "FAIL"
+    },
+    {
+      "path": "evidence/cli-example-correction01-11243ca6/receipt.json",
+      "sha256": "6902a076774222940709b8682421c30203259de6e17e201fb53956f89cf53c0c",
+      "status": "RECORD"
+    },
+    {
+      "path": "evidence/final-cli02-11243ca6/receipt.json",
+      "sha256": "7cd9e0464eaa6e4027e32efb0ea1889453a9961888fc0bc70a7dd848cd8f2c6e",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/semantic-cli01-11243ca6/receipt.json",
+      "sha256": "fb661ffc7950436db8d6fac4462df123bdf84defab8233e1f1ecc75f05929ace",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/docs01-11243ca6/receipt.json",
+      "sha256": "d1a066b606aa1134503bbc96952f83e3a6c355247dc74c9571aa3a99958aa062",
+      "status": "PASS"
+    },
+    {
+      "path": "evidence/upstream-notes01-11243ca6/receipt.json",
+      "sha256": "54d822584a52141d1193d8d0844bd5eea060db21ca6f2973e64dec1c48566224",
+      "status": "RECORD"
+    }
+  ],
+  "limitations": [
+    "47 older Preview/Freeform/Shortcuts enum-context gates remain open.",
+    "16 Notes enum-context gates remain open.",
+    "Two literal mention states unsupported.",
+    "No native provider/action execution, UI acceptance, signing, device run, TestFlight or deployment credit.",
+    "No closure of all56gates or179requirements."
+  ]
+}

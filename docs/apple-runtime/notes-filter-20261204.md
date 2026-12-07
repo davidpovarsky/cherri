@@ -4,7 +4,7 @@ Status: implementation candidate. The first focused CI run recorded 137 named pa
 
 ## Callable
 
-The canonical action registry exposes one new callable, `filterNotes`, for `is.workflow.actions.filter.notes`. It uses the existing App Intent descriptor emitter, predicate builder, numeric/reference serializers, and Legacy/V2 compiler paths.
+The canonical action registry exposes one new callable, `filterNotesNative`, for `is.workflow.actions.filter.notes`. It uses the existing App Intent descriptor emitter, predicate builder, numeric/reference serializers, and Legacy/V2 compiler paths.
 
 All seven parameters are optional and have no compiler default:
 
@@ -23,17 +23,17 @@ The result uses the compiler's opaque native-value type. The ToolKit result is a
 V2:
 
 ```cherri
-filterNotes()
-filterNotes(sortBy: "Name", limitEnabled: true, limitNumber: 10, source: "Library")
-filterNotes(filter: {"predicates":[{"property":"Name","operator":"contains","value":{"String":"Planning","Unit":4}}]}, compoundType: "1")
+filterNotesNative()
+filterNotesNative(sortBy: "Name", limitEnabled: true, limitNumber: 10, source: "Library")
+filterNotesNative(filter: {"predicates":[{"property":"Name","operator":"contains","value":{"String":"Planning","Unit":4}}]}, compoundType: "1")
 ```
 
 Legacy uses the same positional order:
 
 ```cherri
-filterNotes()
-filterNotes(nil, "Name", nil, true, 10, nil, "Library")
-filterNotes({"predicates":[{"property":"Name","operator":"contains","value":{"String":"Planning","Unit":4}}]}, nil, nil, nil, nil, "1")
+filterNotesNative()
+filterNotesNative(nil, "Name", nil, true, 10, nil, "Library")
+filterNotesNative({"predicates":[{"property":"Name","operator":"contains","value":{"String":"Planning","Unit":4}}]}, nil, nil, nil, nil, "1")
 ```
 
 Omitting `compoundType` leaves WFCompoundType absent, including when a filter is supplied. Pass the separate compoundType argument to select Any or All. A top-level `compound` shorthand or an embedded WFCompoundType is rejected: silently using the generic filter mapping would reverse Notes' native case identifiers.
@@ -61,3 +61,8 @@ The original importer intentionally keeps nonempty filter tables as exact native
 Authored output receives new identities from the existing compiler. Any comparison to the native dynamic specimen must disclose its exact producer UUID/OutputName mapping. No whole-native equality claim may silently ignore extra fields or Legacy's existing numeric-kind difference.
 
 This component does not alter Pure, generic filter semantics, native codecs, Nothing/outputMode, SwiftUI, Preview, or the primary release/acceptance paths. Generated schema, documentation and consumer packages are refreshed from the canonical producer after the component is qualified; there is no second manual action catalog.
+
+
+## Upstream source compatibility (2026-12-07)
+
+The upstream `filterNotes(sortBy?, orderBy?, limit?)` API retains its original name, Notes sort/order enums, array output, and derived limit-enabled behavior. The recovered seven-field native predicate contract is exposed separately as `filterNotesNative(filter?, sortBy?, sortOrder?, limitEnabled?, limitNumber?, compoundType?, source?)`. Both reuse the original Cherri action machinery and the original `is.workflow.actions.filter.notes` identifier. The upstream library form omits the App Intent descriptor; the native form preserves the observed descriptor and independent optional fields. Calls are never guessed or reinterpreted by argument type. Historical acceptance receipts predate this public-name repair and remain source-bound; current acceptance covers the renamed surface.

@@ -3089,6 +3089,9 @@ func matchAction(action *ShortcutAction) (name string, definition actionDefiniti
 	if !matchActionCacheValid() {
 		rebuildMatchActionCache()
 	}
+	if name, definition, handled := matchAppleNotesWorkflowAlias(action); handled {
+		return name, definition
+	}
 	entry, found := matchActionByID[action.WFWorkflowActionIdentifier]
 	if !found {
 		return

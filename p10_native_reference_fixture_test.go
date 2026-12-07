@@ -28,6 +28,11 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 	case "entity", "file", "arrayEntity":
 		return "ShortcutInput", true
 	}
+	// Notes native entity/file/Mention helpers accept supplied input references.
+	switch appleNotesWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "file", "arrayEntity", "arrayFile", "dynamicOption":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),
