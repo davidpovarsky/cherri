@@ -262,7 +262,7 @@ func TestFinalEditorRequestOriginalCapabilitiesAndRename(t *testing.T) {
 		{"parameter", "value", "rename", "input", "parameter", false},
 		{"type", "Label", "renameTypeSymbol", "Caption", "type", false},
 		{"enum", "Mode", "renameTypeSymbol", "State", "enum", false},
-		{"enum_member", "Ready", "", "", "enumMember", false},
+		{"enum_member", "Ready", "renameEnumMember", "Available", "enumMember", false},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -301,6 +301,8 @@ func TestFinalEditorRequestOriginalCapabilitiesAndRename(t *testing.T) {
 				expected, expectedEdits, err = s.Rename(uri, finalEditorOffsetLine(source, offset), finalEditorOffsetColumn(source, offset)+1, tc.newName)
 			case "renameTypeSymbol":
 				expected, expectedEdits, err = s.RenameTypeSymbol(uri, 3, finalEditorOffsetLine(source, offset), finalEditorOffsetColumn(source, offset)+1, tc.newName)
+			case "renameEnumMember":
+				expected, expectedEdits, err = s.RenameEnumMember(uri, 3, finalEditorOffsetLine(source, offset), finalEditorOffsetColumn(source, offset)+1, tc.newName)
 			}
 			if err != nil || expected != edit.Source || !reflect.DeepEqual(expectedEdits, edit.Edits) {
 				t.Fatalf("existing operation changed: %v", err)

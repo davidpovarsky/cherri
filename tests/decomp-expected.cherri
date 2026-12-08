@@ -2,6 +2,8 @@
 #define color red
 #define glyph apple
 
+#define nativeClientVersion "4033.0.4.3"
+
 const hello = prompt("Hello?")
 @confirm = prompt("What do you want?", "Number")
 const location = location(Ask)
