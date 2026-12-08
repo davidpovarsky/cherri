@@ -48,24 +48,25 @@ const AcceptedFormMetadata = "metadata"
 
 // ParameterSchema defines an argument accepted by an action.
 type ParameterSchema struct {
-	ID             string         `json:"id"`
-	Label          string         `json:"label"`       // Public named argument label
-	DisplayName    string         `json:"displayName"` // Human title
-	Type           types.Type     `json:"-"`
-	TypeName       string         `json:"type"`
-	RawType        string         `json:"rawType,omitempty"`
-	Optional       bool           `json:"optional"` // Whether argument may be omitted
-	Reference      bool           `json:"reference,omitempty"`
-	Literal        bool           `json:"literal,omitempty"`
-	AcceptedForms  []string       `json:"acceptedForms,omitempty"`
-	DefaultValue   *string        `json:"default,omitempty"` // nil means absent; a pointer to "" is an explicit empty default
-	OmissionPolicy OmissionPolicy `json:"omissionPolicy,omitempty"`
-	WireKey        string         `json:"wireKey,omitempty"`
-	Codec          string         `json:"codec,omitempty"`
-	EnumValues     []string       `json:"enumValues,omitempty"`
-	EnumName       string         `json:"enumName,omitempty"`
-	Variadic       bool           `json:"variadic,omitempty"`
-	EvidenceStatus EvidenceStatus `json:"evidenceStatus,omitempty"`
+	ID                  string         `json:"id"`
+	Label               string         `json:"label"`       // Public named argument label
+	DisplayName         string         `json:"displayName"` // Human title
+	Type                types.Type     `json:"-"`
+	TypeName            string         `json:"type"`
+	RawType             string         `json:"rawType,omitempty"`
+	Optional            bool           `json:"optional"` // Whether argument may be omitted
+	Reference           bool           `json:"reference,omitempty"`
+	Literal             bool           `json:"literal,omitempty"`
+	CompileTimeMetadata bool           `json:"compileTimeMetadata,omitempty"` // Outer compiler-input metadata; AcceptedForms retains its validation contract.
+	AcceptedForms       []string       `json:"acceptedForms,omitempty"`
+	DefaultValue        *string        `json:"default,omitempty"` // nil means absent; a pointer to "" is an explicit empty default
+	OmissionPolicy      OmissionPolicy `json:"omissionPolicy,omitempty"`
+	WireKey             string         `json:"wireKey,omitempty"`
+	Codec               string         `json:"codec,omitempty"`
+	EnumValues          []string       `json:"enumValues,omitempty"`
+	EnumName            string         `json:"enumName,omitempty"`
+	Variadic            bool           `json:"variadic,omitempty"`
+	EvidenceStatus      EvidenceStatus `json:"evidenceStatus,omitempty"`
 }
 
 // ActionDocs contains user documentation metadata for an action.

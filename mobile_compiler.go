@@ -558,16 +558,17 @@ func currentMobileActionCatalog() []mobileActionInfo {
 				paramType = strings.ToLower(p.TypeName)
 			}
 			params = append(params, catalogParameter{
-				Name:       p.Label,
-				Key:        p.WireKey,
-				Type:       paramType,
-				Optional:   p.Optional,
-				Infinite:   p.Variadic,
-				Reference:  p.Reference,
-				Literal:    p.Literal,
-				Enum:       p.EnumName,
-				EnumValues: p.EnumValues,
-				Default:    p.DefaultValue,
+				Name:                p.Label,
+				Key:                 p.WireKey,
+				Type:                paramType,
+				Optional:            p.Optional,
+				Infinite:            p.Variadic,
+				Reference:           p.Reference,
+				Literal:             p.Literal,
+				CompileTimeMetadata: p.CompileTimeMetadata,
+				Enum:                p.EnumName,
+				EnumValues:          p.EnumValues,
+				Default:             p.DefaultValue,
 			})
 		}
 		var intent *catalogAppIntent

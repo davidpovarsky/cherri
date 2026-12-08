@@ -10197,6 +10197,7 @@ func initDefaultRegistry() *Registry {
 					TypeName: "AnyContent",
 					RawType: "variable",
 					Optional: true,
+					CompileTimeMetadata: true,
 					AcceptedForms: []string{"metadata"},
 					WireKey: "WFContentItemFilter",
 					Codec: "token",

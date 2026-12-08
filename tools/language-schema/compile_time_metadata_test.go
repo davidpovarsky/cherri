@@ -23,6 +23,17 @@ func TestCompileTimeMetadataPreservesCompilerConstraint(t *testing.T) {
 			t.Fatalf("native attachment inference overrode the compiler metadata boundary: %v %s", forms, evidence)
 		}
 	}
+	generated := generateGoCode(&LegacyCatalog{Actions: []LegacyAction{action}})
+	if strings.Count(generated, "CompileTimeMetadata: true,") != 1 ||
+		!strings.Contains(generated, `AcceptedForms: []string{"metadata"}`) {
+		t.Fatal("generated source dropped the declared metadata fact or its existing input constraint")
+	}
+	ordinary := action
+	ordinary.Parameters = append([]LegacyParameter(nil), action.Parameters...)
+	ordinary.Parameters[0].CompileTimeMetadata = false
+	if strings.Contains(generateGoCode(&LegacyCatalog{Actions: []LegacyAction{ordinary}}), "CompileTimeMetadata:") {
+		t.Fatal("generator invented a metadata declaration on an ordinary runtime input")
+	}
 	if err := validateCatalogFacts(&LegacyCatalog{Actions: []LegacyAction{action}}); err != nil {
 		t.Fatal(err)
 	}

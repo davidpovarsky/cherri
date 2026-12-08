@@ -871,6 +871,9 @@ func initDefaultRegistry() *Registry {
 			if p.Literal {
 				fmt.Fprintf(&b, "\t\t\t\t\tLiteral: true,\n")
 			}
+			if p.CompileTimeMetadata {
+				fmt.Fprintf(&b, "\t\t\t\t\tCompileTimeMetadata: true,\n")
+			}
 			if len(forms) > 0 {
 				b.WriteString("\t\t\t\t\tAcceptedForms: []string{")
 				for i, af := range forms {

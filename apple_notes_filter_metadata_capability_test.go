@@ -30,7 +30,7 @@ func TestAppleNotesFilterMetadataCapability(t *testing.T) {
 		t.Fatalf("expected the one original Notes metadata input, got %d", metadataCount)
 	}
 	typed, found := registry.LookupAction("filterNotesNative")
-	if !found || !slices.Equal(typed.Parameters[0].AcceptedForms, []string{schema.AcceptedFormMetadata}) ||
+	if !found || !typed.Parameters[0].CompileTimeMetadata || !slices.Equal(typed.Parameters[0].AcceptedForms, []string{schema.AcceptedFormMetadata}) ||
 		typed.Parameters[0].Codec != backend.CodecToken || typed.Parameters[0].Literal || typed.Parameters[0].Reference ||
 		typed.Parameters[0].EvidenceStatus != schema.EvidenceInferred {
 		t.Fatal("typed metadata capability invented an attachment, pure literal, codec or native-evidence claim")

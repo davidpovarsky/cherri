@@ -62,7 +62,8 @@ func p10SchemaCatalogFacts(action *schema.ActionSchema) catalogActionInfo {
 		entry.Parameters = append(entry.Parameters, catalogParameter{
 			Name: p.Label, Key: p.WireKey, Type: p.RawType, Optional: p.Optional,
 			Infinite: p.Variadic, Reference: p.Reference, Literal: p.Literal,
-			Enum: p.EnumName, EnumValues: p.EnumValues, Default: p.DefaultValue,
+			CompileTimeMetadata: p.CompileTimeMetadata,
+			Enum:                p.EnumName, EnumValues: p.EnumValues, Default: p.DefaultValue,
 		})
 	}
 	return entry
@@ -101,6 +102,13 @@ func p10CatalogConsumerIdentityError(want map[string]string, cli, mobile []catal
 	cliByName := make(map[string]catalogActionInfo, len(cli))
 	for _, entry := range cli {
 		cliByName[entry.Name] = entry
+	}
+	// Preserve the original parity caller's complete parameter comparison here
+	// as well, so consumer-drift controls exercise the same mobile contract.
+	for _, entry := range mobile {
+		if !reflect.DeepEqual(cliByName[entry.Name].Parameters, entry.Parameters) {
+			return fmt.Errorf("mobile parameters differ for %s", entry.Name)
+		}
 	}
 	for _, entry := range projected {
 		expected, err := json.Marshal(cliByName[entry.Name])
@@ -194,6 +202,33 @@ func TestP10_CatalogConsumerIdentityRejectsDrift(t *testing.T) {
 			*c = slices.DeleteFunc(*c, func(a catalogActionInfo) bool { return a.Name == name })
 			*m = slices.DeleteFunc(*m, func(a catalogActionInfo) bool { return a.Name == name })
 			*s = slices.DeleteFunc(*s, func(a *schema.ActionSchema) bool { return a.CallableName == name })
+		}},
+		{"schema_missing_compile_time_metadata", func(c, m *[]catalogActionInfo, s *[]*schema.ActionSchema) {
+			for index, action := range *s {
+				for parameterIndex, parameter := range action.Parameters {
+					if parameter.CompileTimeMetadata {
+						copy := *action
+						copy.Parameters = slices.Clone(action.Parameters)
+						copy.Parameters[parameterIndex].CompileTimeMetadata = false
+						(*s)[index] = &copy
+						return
+					}
+				}
+			}
+			t.Fatal("canonical compile-time metadata parameter is required")
+		}},
+		{"mobile_missing_compile_time_metadata", func(c, m *[]catalogActionInfo, s *[]*schema.ActionSchema) {
+			for index, action := range *m {
+				for parameterIndex, parameter := range action.Parameters {
+					if parameter.CompileTimeMetadata {
+						action.Parameters = slices.Clone(action.Parameters)
+						action.Parameters[parameterIndex].CompileTimeMetadata = false
+						(*m)[index] = action
+						return
+					}
+				}
+			}
+			t.Fatal("canonical compile-time metadata parameter is required")
 		}},
 		{"schema_parameter_key_drift", func(c, m *[]catalogActionInfo, s *[]*schema.ActionSchema) {
 			copy := *(*s)[parameterIndex]
