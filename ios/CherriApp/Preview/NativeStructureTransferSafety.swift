@@ -173,6 +173,18 @@ enum NativeStructureTransferSafety {
             return knownExplicitValue(p["Text"])
         // Get Clipboard has no workflow input in the same original metadata.
         case "is.workflow.actions.getclipboard": return true
+        // Original List metadata has no workflow input and returns its explicit
+        // literal items. Admit only the retained text-item writer contract.
+        case "is.workflow.actions.list":
+            guard let items = p["WFItems"] as? [Any] else { return false }
+            return items.allSatisfy { item in
+                if item is String { return true }
+                guard let row = item as? [String: Any],
+                      Set(row.keys) == Set(["WFItemType", "WFValue"]),
+                      let type = row["WFItemType"] as? NSNumber,
+                      CFGetTypeID(type) != CFBooleanGetTypeID(), type.doubleValue == 0 else { return false }
+                return knownText(row["WFValue"])
+            }
         case "is.workflow.actions.nothing": return true
         default:
             // Even a field named WFInput cannot establish the input contract
