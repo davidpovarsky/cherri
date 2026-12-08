@@ -539,7 +539,12 @@ type QuantityType struct {
 }
 
 func (q QuantityType) Kind() TypeKind { return KindQuantity }
-func (q QuantityType) Name() string   { return fmt.Sprintf("Quantity<%s>", q.UnitFamily) }
+func (q QuantityType) Name() string {
+	if q.UnitFamily == "" {
+		return "Quantity"
+	}
+	return fmt.Sprintf("Quantity<%s>", q.UnitFamily)
+}
 func (q QuantityType) String() string { return q.Name() }
 func (q QuantityType) Equals(other Type) bool {
 	if o, ok := other.(QuantityType); ok {
@@ -571,6 +576,8 @@ func ParseNamedType(name string) (Type, bool) {
 		return URL, true
 	case "Date", "date":
 		return Date, true
+	case "Quantity", "quantity":
+		return QuantityType{}, true
 	case "Contact", "contact":
 		return Contact, true
 	case "CalendarEvent", "calendarEvent", "event":

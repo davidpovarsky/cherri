@@ -190,6 +190,10 @@ func TestQuantityCatalogDynamicParameters(t *testing.T) {
 				if err != nil || len(diagnostics) != 0 {
 					t.Fatalf("quantity fixture migration: %v %v", err, diagnostics)
 				}
+				if parameter.Literal {
+					checkLiteralQuantityCatalogParameter(t, entry, parameter, source, migrated, unit)
+					return
+				}
 				for _, legacy := range []bool{true, false} {
 					var fixture = migrated
 					if legacy {

@@ -496,6 +496,8 @@ func mapType(legacyType string) string {
 		return "URL"
 	case "date":
 		return "Date"
+	case "qty":
+		return "Quantity"
 	case "image":
 		return "Image"
 	case "contact":
@@ -951,6 +953,8 @@ func mapGoType(t string) string {
 		return "types.URL"
 	case "Date":
 		return "types.Date"
+	case "Quantity":
+		return "types.QuantityType{}"
 	case "Contact":
 		return "types.Contact"
 	case "CalendarEvent":

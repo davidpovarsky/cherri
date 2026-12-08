@@ -2,7 +2,7 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `6bf6801a7c3b9c9030e1f2deb889c85091a2c8eca4f8f96403426e4fe24112e2`  
+**Schema Fingerprint:** `988162264c3a9c32c91e7b9444cca147a3e9fd36cdef3800f34ca453907996d0`  
 **Total Actions:** 722  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
@@ -2304,13 +2304,13 @@ searchPreviewDocuments(documents: List<AnyContent>, criteria: Text)
 Sets the audiobook sleep timer in Books. A custom duration uses a finite, nonnegative literal quantity in minutes, such as qty(15, "min"). Omitting duration leaves the original field unset.
 
 ```cherri
-setAudiobookSleepTimer(option: Text, duration?: Unknown, show?: Bool)
+setAudiobookSleepTimer(option: Text, duration?: Quantity, show?: Bool)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `option` | `Text` | Yes | - | `option` | timerOff, timerWhenCurrentChapterEnds, timerCustom |
-| `duration` | `Unknown` | No | - | `duration` | min |
+| `duration` | `Quantity` | No | - | `duration` | min |
 | `show` | `Bool` | No | - | `ShowWhenRun` | - |
 
 **App Intent:** `AudiobookSleepTimerIntent` (Bundle: `com.apple.iBooksX`)
@@ -2595,14 +2595,14 @@ addWeatherLocation(location: AnyContent)
 Adjust a date or get the start of a time period.
 
 ```cherri
-adjustDate(date: Date, operation: Text, unit?: Unknown) -> Date
+adjustDate(date: Date, operation: Text, unit?: Quantity) -> Date
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `date` | `Date` | Yes | - | `WFDate` | - |
 | `operation` | `Text` | Yes | - | `WFAdjustOperation` | Add, Subtract, Get Start of Minute, Get Start of Hour, Get Start of Day, Get Start of Week, Get Start of Month, Get Start of Year |
-| `unit` | `Unknown` | No | - | `WFDuration` | sec, min, hr, days, weeks, months, yr |
+| `unit` | `Quantity` | No | - | `WFDuration` | sec, min, hr, days, weeks, months, yr |
 
 ---
 
@@ -6539,14 +6539,14 @@ makeQRCode(input: Text, errorCorrection?: Text = "Medium", foregroundColor?: Unk
 Create a new disk image of a specific size.
 
 ```cherri
-makeSizedDiskImage(name: Text, contents: AnyContent, diskSize?: Unknown = "[{number 1} {text GB}]", encrypt?: Bool = false) -> File
+makeSizedDiskImage(name: Text, contents: AnyContent, diskSize?: Quantity = "[{number 1} {text GB}]", encrypt?: Bool = false) -> File
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `name` | `Text` | Yes | - | `VolumeName` | - |
 | `contents` | `AnyContent` | Yes | - | `WFInput` | - |
-| `diskSize` | `Unknown` | No | `[{number 1} {text GB}]` | `ImageSize` | bytes, KB, MB, GB, TB, PB, EB, ZB, Y |
+| `diskSize` | `Quantity` | No | `[{number 1} {text GB}]` | `ImageSize` | bytes, KB, MB, GB, TB, PB, EB, ZB, Y |
 | `encrypt` | `Bool` | No | `false` | `EncryptImage` | - |
 
 ---
@@ -7873,12 +7873,12 @@ searchiTunes(query: Text, limit?: Number, country?: Text, attribute?: Text, enti
 Seek the currently playing media.
 
 ```cherri
-seek(timeInterval?: Unknown = "[{number 0} {text sec}]", behavior?: Text = "To Time", route?: AnyContent)
+seek(timeInterval?: Quantity = "[{number 0} {text sec}]", behavior?: Text = "To Time", route?: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `timeInterval` | `Unknown` | No | `[{number 0} {text sec}]` | `WFTimeInterval` | hr, min, sec |
+| `timeInterval` | `Quantity` | No | `[{number 0} {text sec}]` | `WFTimeInterval` | hr, min, sec |
 | `behavior` | `Text` | No | `To Time` | `WFSeekBehavior` | To Time, Forward By, Backward By |
 | `route` | `AnyContent` | No | - | `WFMediaRoute` | - |
 
@@ -9075,12 +9075,12 @@ startShazam(show?: Bool = true, showError?: Bool = true)
 Creates a new timer.
 
 ```cherri
-startTimer(duration?: Unknown = "[{number 0} {text min}]")
+startTimer(duration?: Quantity = "[{number 0} {text min}]")
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `duration` | `Unknown` | No | `[{number 0} {text min}]` | `WFDuration` | hr, min, sec |
+| `duration` | `Quantity` | No | `[{number 0} {text min}]` | `WFDuration` | hr, min, sec |
 
 ---
 
@@ -9893,14 +9893,14 @@ generateImage(prompt: Text, image?: AnyContent, style?: Text = "animation", save
 Finds nearby places using Maps. Omitting location uses the current location; omitting radius preserves the native locale-dependent default. Radius applies when sorting by distance.
 
 ```cherri
-findPlaces(query: Text, location?: AnyContent, radius?: Unknown, sortBy?: Text = "Relevance") -> List<AnyContent>
+findPlaces(query: Text, location?: AnyContent, radius?: Quantity, sortBy?: Text = "Relevance") -> List<AnyContent>
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `query` | `Text` | Yes | - | `WFSearchQuery` | - |
 | `location` | `AnyContent` | No | - | `WFInput` | - |
-| `radius` | `Unknown` | No | - | `WFSearchRadius` | Mm, km, hm, dam, m, dm, cm, mm, µm, nm, pm, in, ft, yd, mi, smi, ly, NM, ftm, fur, ua, pc |
+| `radius` | `Quantity` | No | - | `WFSearchRadius` | Mm, km, hm, dam, m, dm, cm, mm, µm, nm, pm, in, ft, yd, mi, smi, ly, NM, ftm, fur, ua, pc |
 | `sortBy` | `Text` | No | `Relevance` | `WFSearchSortOrder` | Relevance, Distance |
 
 ---

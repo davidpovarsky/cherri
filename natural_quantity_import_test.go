@@ -128,6 +128,9 @@ func TestNaturalQuantityCatalogImport(t *testing.T) {
 					source += "#include 'actions/" + category + "'\n"
 				}
 				source += "const quantityMagnitude = 2 + 3\n" + entry.Name + "(" + strings.Join(arguments, ", ") + ")\n"
+				if parameter.Literal {
+					source = literalNaturalQuantityCatalogFixture(t, entry, parameter, source, unit)
+				}
 				var raw = compileHybridDialectStrict(t, entry.Name, source, true)
 				var doc = naturalQuantityDocument(t, entry.Name, raw)
 				assertNaturalQuantityImport(t, entry.Name, doc, entry.ShortcutIdentifier)
