@@ -12,6 +12,7 @@ import (
 // Nested calls, control bodies, function bodies and copy bodies are not enrolled.
 func (l *Lowerer) EnableVisualSourceOrigins(program *syntax.Program) {
 	l.visualSourceCalls = make(map[*syntax.CallExpr]source.Span)
+	l.visualSourceStatements = nil
 	if program == nil {
 		return
 	}
@@ -36,5 +37,9 @@ func (l *Lowerer) visualSourceOrigin(call *syntax.CallExpr) *backend.VisualSourc
 	if !ok || call.Span != span {
 		return nil
 	}
-	return &backend.VisualSourceOrigin{CallSpan: span}
+	origin := &backend.VisualSourceOrigin{CallSpan: span}
+	if statement, exists := l.visualSourceStatements[call]; exists && functionVisualSpanContains(statement, span) {
+		origin.StatementSpan = &statement
+	}
+	return origin
 }

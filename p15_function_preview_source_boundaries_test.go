@@ -38,12 +38,30 @@ func TestNextFunctionPreviewReturnAndControlBodies(t *testing.T) {
 				t.Fatal("function provenance altered the original compiler graph")
 			}
 			var found = make(map[string]previewSourceEntry)
+			var structuralResultCalls = 0
+			var expectsStructuralResult = test.name == "direct_return" || test.name == "binding" || test.name == "return_control"
 			for _, entry := range current.PreviewSourceMap.Entries {
 				var call = test.source[entry.CallStart:entry.CallEnd]
 				if call == "wait(9)" {
 					if entry.Function != nil {
 						t.Fatal("top-level origin inherited a function owner")
 					}
+					continue
+				}
+				// These three fixtures have one ordinary reference-valued call
+				// outside the function. V3 now preserves its structural statement,
+				// while no scalar inverse or function-body ownership is granted.
+				if expectsStructuralResult && call == "text(result)" {
+					if entry.Function != nil || len(entry.Parameters) != 0 || entry.Statement == nil ||
+						entry.Statement.Start != entry.CallStart || entry.Statement.End != entry.CallEnd ||
+						test.source[entry.Statement.Start:entry.Statement.End] != "text(result)" {
+						t.Fatal("ordinary result reference lacks exact structural-only provenance")
+					}
+					var request = nextNestedEditRequest(t, test.source, current, entry.ActionIndex, "WFTextActionText", "\"changed\"", 3)
+					if okay, preserved, message := nextNestedEdit(t, request); okay || preserved != test.source || !strings.Contains(message, "read-only") {
+						t.Fatal("structural result reference acquired a scalar inverse")
+					}
+					structuralResultCalls++
 					continue
 				}
 				if entry.Function == nil {
@@ -53,6 +71,9 @@ func TestNextFunctionPreviewReturnAndControlBodies(t *testing.T) {
 					t.Fatal("repeated invocation duplicated editable body origin")
 				}
 				found[call] = entry
+			}
+			if expectsStructuralResult && structuralResultCalls != 1 {
+				t.Fatal("expected exactly one independently editable ordinary result statement")
 			}
 			if len(found) != len(test.calls) {
 				t.Fatalf("body mappings=%d want=%d: %+v", len(found), len(test.calls), found)

@@ -133,6 +133,7 @@ enum NativeMenuWrapping {
                       transaction: CherriPreviewEditTransaction,
                       operations: CherriPreviewEditTransaction.Operations,
                       isCurrent: () -> Bool,
+                      prepared: ((NativeShortcutStructureEditor.Plan) -> Void)? = nil,
                       publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         guard !Task.isCancelled, isCurrent() else { return false }
         let original = transaction.original
@@ -154,6 +155,7 @@ enum NativeMenuWrapping {
         }
         try proposed.verify(rebuilt.plist)
         guard !Task.isCancelled, isCurrent() else { return false }
+        prepared?(proposed)
         try publish(source, rebuilt)
         return true
     }

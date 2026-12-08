@@ -306,7 +306,7 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 	}
 	debugMarkCanonicalProducer(&action, ident, call.SourceResultType, s.shortcut.WFWorkflowActions)
 	s.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, action)
-	if capturePreviewOrigin {
+	if capturePreviewOrigin || (ident != "rawAction" && call.VisualSourceOrigin != nil && call.VisualSourceOrigin.StatementSpan != nil) {
 		s.rememberPreviewSourceCall(call, params, fullIdent, previewPositions, previewWrites)
 	}
 	if len(s.importQuestionBindings) > 0 && call.NodeID != "" {

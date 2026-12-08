@@ -4,8 +4,17 @@ import CoreFoundation
 
 enum NativeStructureOperation: Equatable, Sendable {
     case move(Int, relativeTo: Int, after: Bool)
+    case moveTo(Int, boundary: NativeStructureInsertionBoundary)
     case remove(Int)
     case duplicate(Int)
+}
+
+/// Explicit document boundaries distinguish dropping beside a group from
+/// entering one of its branches. Indices belong to the same compiled revision.
+enum NativeStructureInsertionBoundary: Equatable, Sendable {
+    case before(Int)
+    case after(Int)
+    case inside(Int, branch: Int, atEnd: Bool)
 }
 
 enum NativeStructureError: LocalizedError {
@@ -30,10 +39,23 @@ struct NativeShortcutStructureEditor {
         let identifier: String
         let start: Int
         let end: Int
+        let statement: Range<Int>?
+
+        init(index: Int, identifier: String, start: Int, end: Int,
+             statement: Range<Int>? = nil) {
+            self.index = index
+            self.identifier = identifier
+            self.start = start
+            self.end = end
+            self.statement = statement
+        }
     }
     struct Plan {
         let source: String?
         let candidatePlist: Data
+        /// Old action index at each new position; nil denotes a new wrapper or
+        /// duplicate. Document identity is retained without matching values.
+        let identityOrder: [Int?]
         fileprivate let expected: NativeWireValue
 
         func verify(_ rebuilt: Data) throws {
@@ -76,11 +98,25 @@ struct NativeShortcutStructureEditor {
               try Self.actionArray(Self.read(compiled.plist)).count == map.actionCount else {
             throw NativeStructureError.stale
         }
+        let bytes = Array(compiled.sourceRequest.source.utf8)
+        let mappedOrigins = try map.entries.map { entry -> Origin in
+            var statement: Range<Int>?
+            if let authored = entry.statement {
+                guard map.version == 3, entry.function == nil,
+                      authored.start >= 0, authored.start <= entry.callStart,
+                      entry.callStart < entry.callEnd, entry.callEnd <= authored.end,
+                      authored.end <= bytes.count,
+                      bytes[authored.start] & 0xc0 != 0x80,
+                      authored.end == bytes.count || bytes[authored.end] & 0xc0 != 0x80 else {
+                    throw NativeStructureError.stale
+                }
+                statement = authored.start..<authored.end
+            }
+            return Origin(index: entry.actionIndex, identifier: entry.actionIdentifier,
+                          start: entry.callStart, end: entry.callEnd, statement: statement)
+        }
         try self.init(plist: compiled.plist, source: compiled.sourceRequest.source,
-                      mode: compiled.actualMode, origins: map.entries.map {
-                          Origin(index: $0.actionIndex, identifier: $0.actionIdentifier,
-                                 start: $0.callStart, end: $0.callEnd)
-                       }, sourceRequired: true,
+                      mode: compiled.actualMode, origins: mappedOrigins, sourceRequired: true,
                        parameterOnlyIndices: Set(map.entries.filter { $0.function != nil }.map(\.actionIndex)),
                        parameterOnlyDeclarations: functionDeclarations)
     }
@@ -152,6 +188,12 @@ struct NativeShortcutStructureEditor {
                   origin.start < origin.end, origin.end <= source.utf8.count,
                   try Self.identifier(actions[origin.index]) == origin.identifier,
                   unique[origin.index] == nil else { throw NativeStructureError.stale }
+            if let statement = origin.statement {
+                guard statement.lowerBound >= 0, statement.lowerBound <= origin.start,
+                      statement.upperBound >= origin.end, statement.upperBound <= source.utf8.count else {
+                    throw NativeStructureError.stale
+                }
+            }
             unique[origin.index] = origin
         }
         var bytes = Array(source.utf8)
@@ -219,6 +261,27 @@ struct NativeShortcutStructureEditor {
                 ranges[opener] = start..<groupRange.upperBound
             }
         }
+        // A directly authored call may materialize nested input expressions.
+        // Retain only contiguous, unmapped, same-scope producers whose outputs
+        // are used exclusively by this statement. They are never independent
+        // draggable actions; exact source and the full rebuilt graph still
+        // have to agree with the entire atomic region.
+        if mode == "v2" {
+            let refs = try actions.map { try Self.outputReferences(Self.parameters($0), isActionParameters: true) }
+            for index in unique.keys.sorted() where unique[index]?.statement != nil && ordinary.contains(index) {
+                var start = index
+                while start > 0 {
+                    let prior = start - 1
+                    guard unique[prior] == nil, ordinary.contains(prior),
+                          scopes[prior] == scopes[index],
+                          let uuid = try Self.parameters(actions[prior])["UUID"] as? String else { break }
+                    let users = refs.indices.filter { refs[$0].contains(uuid.lowercased()) }
+                    guard !users.isEmpty, users.allSatisfy({ (start...index).contains($0) }) else { break }
+                    start = prior
+                }
+                ranges[index] = start..<(index + 1)
+            }
+        }
         self.groupRegions = groupRegions
         self.root = root
         self.actions = actions
@@ -248,17 +311,17 @@ struct NativeShortcutStructureEditor {
             return true
         }
         guard mode == "v2" || mode == "legacy" else { return false }
-        if range.count > 1 { return groupRegions[index] != nil }
+        if groupRegions[index] != nil { return true }
         guard ordinary.contains(index) else { return false }
         return (try? line(index)) != nil
     }
 
     func canDuplicate(_ index: Int) -> Bool {
         guard canEdit(index), let range = ranges[index] else { return false }
-        if range.count > 1 {
+        if range.count > 1, groupRegions[index] != nil {
             // A group is duplicated as one exact authored region, including
             // branches and any exclusively owned generated header values.
-            return groupRegions[index] != nil
+            return true
         }
         guard ordinary.contains(index),
               let params = try? Self.parameters(actions[index]),
@@ -277,57 +340,152 @@ struct NativeShortcutStructureEditor {
         return after ? candidates.min() : candidates.max()
     }
 
+    /// Row hit testing chooses before/after by pointer location. Group markers
+    /// resolve to actual branches, including an empty branch with proven source.
+    func insertionBoundary(at actionIndex: Int, after: Bool) -> NativeStructureInsertionBoundary? {
+        guard actions.indices.contains(actionIndex), let values = try? Self.parameters(actions[actionIndex]) else { return nil }
+        let boundary: NativeStructureInsertionBoundary
+        if let mode = (values["WFControlFlowMode"] as? NSNumber)?.intValue,
+           let id = values["GroupingIdentifier"] as? String,
+           let opener = ranges.keys.first(where: {
+               guard ranges[$0]!.count > 1, let p = try? Self.parameters(actions[$0]) else { return false }
+               return (p["WFControlFlowMode"] as? NSNumber)?.intValue == 0 && p["GroupingIdentifier"] as? String == id
+           }) {
+            switch mode {
+            case 0:
+                let firstBranch = (try? Self.identifier(actions[opener])) == "is.workflow.actions.choosefrommenu" ? 1 : 0
+                boundary = after ? .inside(opener, branch: firstBranch, atEnd: false) : .before(opener)
+            case 1:
+                guard let previous = scopes[actionIndex].last?.branch else { return nil }
+                boundary = .inside(opener, branch: after ? previous + 1 : previous, atEnd: !after)
+            case 2:
+                guard let last = scopes[actionIndex].last?.branch else { return nil }
+                boundary = after ? .after(opener) : .inside(opener, branch: last, atEnd: true)
+            default: return nil
+            }
+        } else {
+            boundary = after ? .after(actionIndex) : .before(actionIndex)
+        }
+        return (try? insertionPoint(boundary)) == nil ? nil : boundary
+    }
+
+    private struct InsertionPoint {
+        let action: Int
+        let byte: Int?
+        let scope: [Frame]
+        let indent: [UInt8]?
+    }
+
+    private func insertionPoint(_ boundary: NativeStructureInsertionBoundary) throws -> InsertionPoint {
+        switch boundary {
+        case .before(let target), .after(let target):
+            guard canEdit(target), let range = ranges[target] else { throw NativeStructureError.unsupported }
+            let after: Bool
+            if case .after = boundary { after = true } else { after = false }
+            let region: (range: Range<Int>, indent: [UInt8])?
+            if mode == "v2" || sourceRequired { region = try sourceRegion(target) }
+            else { region = nil }
+            return InsertionPoint(action: after ? range.upperBound : range.lowerBound,
+                                  byte: region.map { after ? $0.range.upperBound : $0.range.lowerBound },
+                                  scope: scopes[target], indent: region?.indent)
+        case .inside(let opener, let requestedBranch, let atEnd):
+            guard mode == "v2", sourceRequired, canEdit(opener),
+                  let region = groupRegions[opener], let range = ranges[opener],
+                  let id = try Self.parameters(actions[opener])["GroupingIdentifier"] as? String else {
+                throw NativeStructureError.unsupported
+            }
+            let isMenu = try Self.identifier(actions[opener]) == "is.workflow.actions.choosefrommenu"
+            guard requestedBranch >= (isMenu ? 1 : 0) else { throw NativeStructureError.unsupported }
+            var branch = 0, start = opener + 1
+            var branches: [Range<Int>] = []
+            for index in (opener + 1)..<range.upperBound {
+                let p = try Self.parameters(actions[index])
+                guard p["GroupingIdentifier"] as? String == id,
+                      let mode = (p["WFControlFlowMode"] as? NSNumber)?.intValue else { continue }
+                if mode == 1 || mode == 2 {
+                    branches.append(start..<index)
+                    branch += 1
+                    start = index + 1
+                }
+            }
+            guard branches.indices.contains(requestedBranch), branch == branches.count else {
+                throw NativeStructureError.unsupported
+            }
+            let native = branches[requestedBranch]
+            let byte = try NativeStructureInsertionRegion.byteOffset(
+                in: region, branch: requestedBranch, branchCount: branches.count,
+                atEnd: atEnd, source: sourceBytes)
+            return InsertionPoint(action: atEnd ? native.upperBound : native.lowerBound,
+                                  byte: byte, scope: scopes[opener] + [Frame(id: id, branch: requestedBranch)],
+                                  indent: nil)
+        }
+    }
+
+    private func planMove(_ index: Int, boundary: NativeStructureInsertionBoundary) throws -> Plan {
+        guard canEdit(index), let moved = ranges[index] else { throw NativeStructureError.unsupported }
+        let destination = try insertionPoint(boundary)
+        guard destination.action < moved.lowerBound || destination.action > moved.upperBound else {
+            // Includes exact no-op boundaries and moving a parent into itself.
+            throw NativeStructureError.unsupported
+        }
+        let crossesScope = scopes[index] != destination.scope
+        if crossesScope {
+            guard mode == "v2", sourceRequired else { throw NativeStructureError.unsupported }
+            try NativeStructureTransferSafety.requireClosedRegion(actions, range: moved)
+        }
+        var reordered = actions
+        let slice = Array(reordered[moved])
+        reordered.removeSubrange(moved)
+        let offset = destination.action > moved.lowerBound ? destination.action - moved.count : destination.action
+        reordered.insert(contentsOf: slice, at: offset)
+        var originalIndices = Array(actions.indices)
+        let movedIndices = Array(originalIndices[moved])
+        originalIndices.removeSubrange(moved)
+        originalIndices.insert(contentsOf: movedIndices, at: offset)
+        try rebaseMovedGeneratedNumberNames(&reordered, originalIndices: originalIndices)
+        var updatedSource: String?
+        if mode == "v2" || sourceRequired {
+            let region = try sourceRegion(index)
+            guard let targetByte = destination.byte,
+                  targetByte < region.range.lowerBound || targetByte > region.range.upperBound,
+                  (destination.action < moved.lowerBound) == (targetByte < region.range.lowerBound),
+                  crossesScope || destination.indent == nil || region.indent == destination.indent else {
+                throw NativeStructureError.unsafeSource
+            }
+            let block = Array(sourceBytes[region.range])
+            var bytes = sourceBytes
+            bytes.removeSubrange(region.range)
+            let insertion = targetByte > region.range.lowerBound ? targetByte - region.range.count : targetByte
+            bytes.insert(contentsOf: block, at: insertion)
+            updatedSource = try decodeSource(bytes)
+        }
+        var expectedRoot = root
+        expectedRoot["WFWorkflowActions"] = reordered
+        let expected = try Self.canonical(expectedRoot)
+        let plist = try PropertyListSerialization.data(fromPropertyList: expectedRoot, format: .binary, options: 0)
+        return Plan(source: updatedSource, candidatePlist: plist,
+                    identityOrder: originalIndices.map(Optional.some), expected: expected)
+    }
+
     func plan(_ operation: NativeStructureOperation) throws -> Plan {
         var reordered = actions
+        var identityOrder = actions.indices.map { Optional($0) }
         var updatedSource: String?
         switch operation {
         case .move(let index, let target, let after):
-            guard canEdit(index), canEdit(target), index != target,
-                  let moved = ranges[index], let destination = ranges[target],
-                  !moved.overlaps(destination) else {
-                throw NativeStructureError.unsupported
-            }
-            let crossesScope = scopes[index] != scopes[target]
-            if crossesScope {
-                // Cross-scope edits require the authenticated same-build V2
-                // source map and a closed dependency region. Graph-only and
-                // legacy callers retain their original same-scope contract.
-                guard mode == "v2", sourceRequired else { throw NativeStructureError.unsupported }
-                try NativeStructureTransferSafety.requireClosedRegion(actions, range: moved)
-            }
-            let boundary = after ? destination.upperBound : destination.lowerBound
-            guard boundary != moved.lowerBound, boundary != moved.upperBound else {
-                throw NativeStructureError.unsupported
-            }
-            let slice = Array(reordered[moved])
-            reordered.removeSubrange(moved)
-            let offset = boundary > moved.lowerBound ? boundary - moved.count : boundary
-            reordered.insert(contentsOf: slice, at: offset)
-            var originalIndices = Array(actions.indices)
-            let movedIndices = Array(originalIndices[moved])
-            originalIndices.removeSubrange(moved)
-            originalIndices.insert(contentsOf: movedIndices, at: offset)
-            try rebaseMovedGeneratedNumberNames(&reordered, originalIndices: originalIndices)
-            if mode == "v2" || sourceRequired {
-                let a = try sourceRegion(index), b = try sourceRegion(target)
-                guard !a.range.overlaps(b.range), (crossesScope || a.indent == b.indent),
-                      (index < target) == (a.range.lowerBound < b.range.lowerBound) else {
-                    throw NativeStructureError.unsafeSource
-                }
-                let targetByte = after ? b.range.upperBound : b.range.lowerBound
-                // Keep every authored byte, including indentation, comments
-                // and multiline literal contents. The original compiler must
-                // prove the resulting graph before the document is changed.
-                let block = Array(sourceBytes[a.range])
-                var bytes = sourceBytes
-                bytes.removeSubrange(a.range)
-                let insertion = targetByte > a.range.lowerBound ? targetByte - a.range.count : targetByte
-                bytes.insert(contentsOf: block, at: insertion)
-                updatedSource = try decodeSource(bytes)
-            }
+            return try planMove(index, boundary: after ? .after(target) : .before(target))
+        case .moveTo(let index, let boundary):
+            return try planMove(index, boundary: boundary)
         case .remove(let index):
             guard canEdit(index), let range = ranges[index] else { throw NativeStructureError.unsupported }
             reordered.removeSubrange(range)
+            identityOrder.removeSubrange(range)
+            if let numbered = try provenGeneratedNumberIndices() {
+                let retained = numbered.filter { !range.contains($0) }.map {
+                    $0 >= range.upperBound ? $0 - range.count : $0
+                }
+                try rebaseGeneratedNumberNames(&reordered, at: retained)
+            }
             if mode == "v2" || sourceRequired {
                 var bytes = sourceBytes
                 bytes.removeSubrange(try sourceRegion(index).range)
@@ -338,6 +496,7 @@ struct NativeShortcutStructureEditor {
                 throw NativeStructureError.unsupported
             }
             reordered.insert(contentsOf: try duplicatedActions(in: range), at: range.upperBound)
+            identityOrder.insert(contentsOf: Array(repeating: nil, count: range.count), at: range.upperBound)
             try rebaseGeneratedNumberNames(&reordered, duplicating: range)
             if mode == "v2" || sourceRequired {
                 let region = try sourceRegion(index).range
@@ -350,7 +509,7 @@ struct NativeShortcutStructureEditor {
         expectedRoot["WFWorkflowActions"] = reordered
         let expected = try Self.canonical(expectedRoot)
         let plist = try PropertyListSerialization.data(fromPropertyList: expectedRoot, format: .binary, options: 0)
-        return Plan(source: updatedSource, candidatePlist: plist, expected: expected)
+        return Plan(source: updatedSource, candidatePlist: plist, identityOrder: identityOrder, expected: expected)
     }
 
     /// The new wrapper is compiled independently by the original bridge.
@@ -426,7 +585,12 @@ struct NativeShortcutStructureEditor {
         let expected = try Self.canonical(expectedRoot)
         let plist = try PropertyListSerialization.data(fromPropertyList: expectedRoot,
                                                        format: .binary, options: 0)
-        return Plan(source: source, candidatePlist: plist, expected: expected)
+        var identityOrder = (0..<selected.lowerBound).map { Optional($0) }
+        identityOrder += Array(repeating: nil, count: prefix.count)
+        identityOrder += selected.map { Optional($0) }
+        identityOrder += Array(repeating: nil, count: suffix.count)
+        identityOrder += (selected.upperBound..<actions.count).map { Optional($0) }
+        return Plan(source: source, candidatePlist: plist, identityOrder: identityOrder, expected: expected)
     }
 
     /// This graph is only the expected result for verification. The app still
@@ -615,15 +779,16 @@ struct NativeShortcutStructureEditor {
               origin.end <= sourceBytes.count, origin.start < origin.end else {
             throw NativeStructureError.unsafeSource
         }
-        let start = sourceBytes[..<origin.start].lastIndex(of: 10).map { $0 + 1 } ?? 0
-        let indent = Array(sourceBytes[start..<origin.start])
+        let statement = origin.statement ?? (origin.start..<origin.end)
+        let start = sourceBytes[..<statement.lowerBound].lastIndex(of: 10).map { $0 + 1 } ?? 0
+        let indent = Array(sourceBytes[start..<statement.lowerBound])
         guard indent.allSatisfy({ $0 == 32 || $0 == 9 }) else { throw NativeStructureError.unsafeSource }
         // Require a whole statement and line ending; never move partial expressions.
-        guard String(bytes: sourceBytes[origin.start..<origin.end], encoding: .utf8) != nil,
-              let newline = sourceBytes[origin.end...].firstIndex(of: 10) else {
+        guard String(bytes: sourceBytes[statement], encoding: .utf8) != nil,
+              let newline = sourceBytes[statement.upperBound...].firstIndex(of: 10) else {
             throw NativeStructureError.unsafeSource
         }
-        let suffix = sourceBytes[origin.end..<newline].drop(while: { $0 == 32 || $0 == 9 || $0 == 13 })
+        let suffix = sourceBytes[statement.upperBound..<newline].drop(while: { $0 == 32 || $0 == 9 || $0 == 13 })
         guard suffix.isEmpty || suffix.starts(with: [47, 47]) else {
             throw NativeStructureError.unsafeSource
         }

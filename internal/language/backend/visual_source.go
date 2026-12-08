@@ -7,4 +7,7 @@ import "github.com/electrikmilk/cherri/internal/language/source"
 type VisualSourceOrigin struct {
 	CallSpan      source.Span
 	ArgumentSpans []source.Span
+	// StatementSpan is present only for an unchanged, unique v3 authored statement.
+	// It grants structural source provenance, not a scalar inverse transform.
+	StatementSpan *source.Span
 }
