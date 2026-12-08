@@ -8,8 +8,11 @@ final class NativeSourceParameterUITests: XCTestCase {
     private var app: XCUIApplication!
 
     private func wait(_ seconds: TimeInterval = 8, _ predicate: @escaping () -> Bool) -> Bool {
+        let deadline = ProcessInfo.processInfo.systemUptime + seconds
+        if predicate() { return ProcessInfo.processInfo.systemUptime <= deadline }
         let e = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in predicate() }, object: nil)
-        return XCTWaiter.wait(for: [e], timeout: seconds) == .completed
+        return XCTWaiter.wait(for: [e], timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)) == .completed
+            && ProcessInfo.processInfo.systemUptime <= deadline
     }
 
     private func visible(_ query: XCUIElementQuery) -> XCUIElement? {
@@ -88,13 +91,18 @@ final class NativeSourceParameterUITests: XCTestCase {
             XCTFail("The real local Cherri document destination must be ready within the shared startup budget")
             throw CocoaError(.userCancelled)
         }
+        // Keep the exact successful readiness observation; repeating these
+        // remote AX queries consumes the same absolute startup deadline.
+        var initialEditors: [XCUIElement] = []
+        var initialCreation: [XCUIElement] = []
         let initialReady = wait(min(16, max(0, deadline - ProcessInfo.processInfo.systemUptime))) {
             guard ProcessInfo.processInfo.systemUptime < deadline,
                   self.app.state == .runningForeground else { return false }
-            let current = editors.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
-            if current.count == 1 { return true }
-            guard current.isEmpty else { return false }
-            return creation.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }.count == 1
+            initialEditors = editors.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
+            if initialEditors.count == 1 { return true }
+            guard initialEditors.isEmpty else { return false }
+            initialCreation = creation.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
+            return initialCreation.count == 1
         }
         guard initialReady, ProcessInfo.processInfo.systemUptime < deadline else {
             let attachment = XCTAttachment(string: app.debugDescription)
@@ -104,13 +112,13 @@ final class NativeSourceParameterUITests: XCTestCase {
             XCTFail("One real editor or one real Create Document control is required")
             throw CocoaError(.userCancelled)
         }
-        let current = editors.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
+        let current = initialEditors
         guard current.count <= 1 else {
             XCTFail("The production editor must be unambiguous")
             throw CocoaError(.userCancelled)
         }
         if current.isEmpty {
-            let candidates = creation.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
+            let candidates = initialCreation
             guard candidates.count == 1, let create = candidates.first,
                   ProcessInfo.processInfo.systemUptime < deadline, create.isHittable else {
                 XCTFail("A single real Create Document action must remain available within the startup budget")
