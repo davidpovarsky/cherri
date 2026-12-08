@@ -310,6 +310,21 @@ jobs:
           CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values
           CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport
           CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison
+          CHERRI_CAPTURE_ORDER_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/capture-order
+          CHERRI_COMBINED_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-arithmetic
+          CHERRI_COMBINED_EDITOR_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-editor
+          CHERRI_COMBINED_INDEX_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-index-arithmetic
+          CHERRI_COMBINED_UNICODE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-unicode
+          CHERRI_COMBINED_VALUE_BLOCK_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-value-block
+          CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/editor-contract
+          CHERRI_EXPLICIT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/explicit-signing
+          CHERRI_FUNCTION_DEFAULT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default
+          CHERRI_DISTINCT_FUNCTION_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/distinct-function
+          CHERRI_FUNCTION_RETURN_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-return
+          CHERRI_MAIN_OUTPUT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/main-output
+          CHERRI_PARAMETER_FORMS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/parameter-forms
+          CHERRI_PREVIEW_EDIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/preview-edit
+          CHERRI_SHORT_CIRCUIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/short-circuit
         shell: bash
         run: |
           set -euo pipefail
@@ -332,7 +347,22 @@ jobs:
             "$CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR" \
             "$CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS" \
             "$CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT" \
-            "$CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT" ; do
+            "$CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT" \
+            "$CHERRI_CAPTURE_ORDER_EVIDENCE_OUTPUT" \
+            "$CHERRI_COMBINED_ARITHMETIC_EVIDENCE_OUTPUT" \
+            "$CHERRI_COMBINED_EDITOR_EVIDENCE_OUTPUT" \
+            "$CHERRI_COMBINED_INDEX_ARITHMETIC_EVIDENCE_OUTPUT" \
+            "$CHERRI_COMBINED_UNICODE_EVIDENCE_OUTPUT" \
+            "$CHERRI_COMBINED_VALUE_BLOCK_EVIDENCE_OUTPUT" \
+            "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
+            "$CHERRI_EXPLICIT_SIGNING_EVIDENCE_OUTPUT" \
+            "$CHERRI_FUNCTION_DEFAULT_EVIDENCE_OUTPUT" \
+            "$CHERRI_DISTINCT_FUNCTION_EVIDENCE_OUTPUT" \
+            "$CHERRI_FUNCTION_RETURN_EVIDENCE_OUTPUT" \
+            "$CHERRI_MAIN_OUTPUT_EVIDENCE_OUTPUT" \
+            "$CHERRI_PARAMETER_FORMS_EVIDENCE_OUTPUT" \
+            "$CHERRI_PREVIEW_EDIT_EVIDENCE_OUTPUT" \
+            "$CHERRI_SHORT_CIRCUIT_EVIDENCE_OUTPUT" ; do
             test ! -e "$evidence"
             test ! -L "$evidence"
             mkdir -m 700 -p -- "$evidence"
@@ -362,7 +392,36 @@ jobs:
           CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values
           CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport
           CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison
+          CHERRI_CAPTURE_ORDER_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/capture-order
+          CHERRI_COMBINED_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-arithmetic
+          CHERRI_COMBINED_EDITOR_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-editor
+          CHERRI_COMBINED_INDEX_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-index-arithmetic
+          CHERRI_COMBINED_UNICODE_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-unicode
+          CHERRI_COMBINED_VALUE_BLOCK_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-value-block
+          CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/editor-contract
+          CHERRI_EXPLICIT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/explicit-signing
+          CHERRI_FUNCTION_DEFAULT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default
+          CHERRI_DISTINCT_FUNCTION_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/distinct-function
+          CHERRI_FUNCTION_RETURN_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-return
+          CHERRI_MAIN_OUTPUT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/main-output
+          CHERRI_PARAMETER_FORMS_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/parameter-forms
+          CHERRI_PREVIEW_EDIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/preview-edit
+          CHERRI_SHORT_CIRCUIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/short-circuit
         run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/corpus-acceptance-suite/cherri-full-go-suite.json"
+
+      - name: Collect bounded public editor diagnostic tuples
+        id: capture_acceptance_editor_diagnostics
+        if: always() && steps.reserve_acceptance_evidence.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/corpus-acceptance-${{ matrix.shard }}/additional/editor-contract"
+          if [ -n "$(find "$root" -type f -print -quit)" ]; then
+            python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+              --root "$root" \
+              --output "$RUNNER_TEMP/corpus-acceptance-editor-capture-${{ matrix.shard }}" \
+              --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --tuples-only
+          fi
 
       - name: Preserve original shard discovery and all terminal events
         if: always()
@@ -408,7 +467,48 @@ jobs:
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json
             ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/capture-order/capture-order-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/capture-order/typed-capture/capture-order-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-arithmetic/combined-arithmetic-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-editor/combined-editor-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-editor/combined-editor-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-index-arithmetic/combined-index-arithmetic-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-unicode/combined-unicode-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-value-block/combined-value-block-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/combined-value-block/combined-value-block-f04-observation.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/explicit-signing/explicit-signing-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/explicit-signing/explicit-signing-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default/function-default-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default/function-default-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default/function-manifest.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default/function-report.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-default/function-execution-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/distinct-function/rp26/caller-input-void-rp26-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/distinct-function/rp26/caller-input-void-rp26-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/distinct-function/brg15/joined-transport-brg15-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/distinct-function/brg15/joined-transport-brg15-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-return/function-return-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/function-return/function-return-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/main-output/main-output-manifest.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/main-output/main-output-report.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/main-output/main-output-execution-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/parameter-forms/parameter-forms-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/parameter-forms/parameter-forms-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/preview-edit/preview-edit-evidence.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/preview-edit/preview-edit-audit.json
+            ${{ runner.temp }}/corpus-acceptance-${{ matrix.shard }}/additional/short-circuit/short-circuit-evidence.json
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve original editor diagnostic tuples
+        if: always() && steps.capture_acceptance_editor_diagnostics.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-corpus-editor-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/corpus-acceptance-editor-capture-${{ matrix.shard }}/inventory.json
+            ${{ runner.temp }}/corpus-acceptance-editor-capture-${{ matrix.shard }}/public-editor-evidence.zip
+          if-no-files-found: warn
           retention-days: 14
 
   acceptance-coverage:
