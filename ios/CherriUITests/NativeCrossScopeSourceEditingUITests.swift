@@ -1014,3 +1014,159 @@ extension NativeCrossScopeSourceEditingUITests {
         try recoveryInlineEdits(hebrew: true)
     }
 }
+
+
+// Candidate-only regressions for the source-map gaps found during independent
+// recovery. The baseline source/build is retained separately on the native host.
+extension NativeCrossScopeSourceEditingUITests {
+    private func recoverySynchronizedPreviewKeepingKeyboard() throws {
+        let synchronized = app.descendants(matching: .any)
+            .matching(identifier: "nativePreviewSynchronizedSource").firstMatch
+        let pending = app.descendants(matching: .any)
+            .matching(identifier: "nativePreviewPendingSource").firstMatch
+        XCTAssertTrue(wait(15) {
+            synchronized.exists && !pending.exists
+                && self.app.staticTexts["compiledStatusText"].exists
+                && !self.app.staticTexts["pendingPreviewStatusText"].exists
+                && !self.app.staticTexts["diagnosticStatusText"].exists
+        }, "The current document request must reach the actual synchronized preview")
+        XCTAssertTrue(app.keyboards.firstMatch.exists,
+                      "Waiting for real compilation must retain the scalar first responder")
+    }
+
+    private func recoveryEmptyIfDrag(hebrew: Bool) throws {
+        original = "if true {\n  wait(1)\n}\n"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        // Original compiler graph: Number0, If1, Wait2, End3, Nothing4.
+        try recoveryDrag(from: 2, to: 1, after: false)
+        try recoveryBoth()
+        let outside = "  wait(1)\nif true {\n}\n"
+        try recoveryObserve("Only If payload moved out, preserving indentation", expected: outside)
+        try recoveryCompiled()
+        try selectPane("preview")
+        app.scrollViews["nativeShortcutPreview"].swipeDown()
+        // Recompiled graph: Wait0, Number1, empty If2, End3, Nothing4.
+        // Its lower insertion half means inside the empty authored branch,
+        // immediately before End3. This is a real header drag, not a move API.
+        try recoveryDrag(from: 0, to: 2, after: true)
+        try recoveryBoth()
+        try recoveryObserve("Actual drag restored the sole payload into empty If", expected: original)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField("nativeParameter_2_WFDelayTime").value as? String, "1")
+        try recoveryHistory("undoSourceButton", expected: outside)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: original)
+        try recoveryCompiled()
+    }
+
+    func testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish() throws {
+        try recoveryEmptyIfDrag(hebrew: false)
+    }
+
+    func testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew() throws {
+        try recoveryEmptyIfDrag(hebrew: true)
+    }
+
+    private func recoveryAngleLiteral(hebrew: Bool) throws {
+        original = "show(\"Seed\")"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        let field = try recoveryField("nativeParameter_0_Text")
+        field.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeKey("a", modifierFlags: .command)
+        let literal = hebrew ? "שלום a<b> דוד" : "a<b>"
+        app.typeText(literal)
+        let source = "show(\"\(literal)\")"
+        try recoveryObserve("Literal angle text is immediate source, not a token", expected: source)
+        try recoverySynchronizedPreviewKeepingKeyboard()
+        try recoveryObserve("Angle text after actual preview synchronization", expected: source)
+        XCTAssertTrue(field.exists && field.isEnabled && field.isHittable,
+                      "The recompiled literal must retain its editable native scalar")
+        XCTAssertEqual(field.value as? String, literal)
+        // These inputs go to the existing first responder after compilation.
+        // Retapping the field here would hide focus loss or revoked editability.
+        app.typeText("!")
+        try recoveryObserve("Append after angle-literal compilation",
+                            expected: "show(\"\(literal)!\")")
+        try recoverySynchronizedPreviewKeepingKeyboard()
+        app.typeText(XCUIKeyboardKey.delete.rawValue)
+        try recoveryObserve("Backspace after angle-literal compilation", expected: source)
+        try recoverySynchronizedPreviewKeepingKeyboard()
+        let suffix = hebrew ? "ך" : "Z"
+        app.typeText(suffix)
+        try recoveryObserve("Subsequent scalar edit remains authorized",
+                            expected: "show(\"\(literal)\(suffix)\")")
+        try recoverySynchronizedPreviewKeepingKeyboard()
+        app.typeText(XCUIKeyboardKey.delete.rawValue)
+        try recoveryObserve("Final exact literal and EOF retained", expected: source)
+    }
+
+    func testRecoveryAngleLiteralRemainsEditableAfterCompilationEnglish() throws {
+        try recoveryAngleLiteral(hebrew: false)
+    }
+
+    func testRecoveryAngleLiteralRemainsEditableAfterCompilationHebrew() throws {
+        try recoveryAngleLiteral(hebrew: true)
+    }
+
+    private func recoveryRepeatEachWrap(hebrew: Bool) throws {
+        let text = hebrew ? "שלום דוד" : "Hello David"
+        original = "show(\"\(text)\")"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        try recoveryObserve("Authored show before actual Repeat Each sheet", expected: original)
+        try reveal("nativeActionOptions_0").tap()
+        try button(hebrew ? "עטיפה בחזרה על כל פריט" : "Wrap in Repeat Each").tap()
+        let apply = app.buttons["nativeWrapApply"]
+        XCTAssertTrue(apply.waitForExistence(timeout: 5))
+        let fields = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "nativeWrapRepeatEachItem_"))
+        let first = try XCTUnwrap(visible(fields))
+        XCTAssertEqual(first.value as? String, hebrew ? "פריט 1" : "Item 1")
+        attach("Original Repeat Each list sheet and localized default item")
+        first.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeKey("a", modifierFlags: .command)
+        let firstItem = hebrew ? "א" : "A"
+        let secondItem = hebrew ? "ב" : "B"
+        app.typeText(firstItem)
+        XCTAssertEqual(first.value as? String, firstItem)
+        try button("nativeWrapRepeatEachAddItem").tap()
+        let addedItems = fields.matching(NSPredicate(format: "identifier != %@", first.identifier))
+        XCTAssertTrue(wait(5) { self.visible(addedItems) != nil })
+        let second = try XCTUnwrap(visible(addedItems))
+        XCTAssertNotEqual(second.identifier, first.identifier)
+        second.tap()
+        app.typeText(secondItem)
+        XCTAssertEqual(second.value as? String, secondItem)
+        XCTAssertEqual(first.value as? String, firstItem)
+        attach("Two list items entered through actual Repeat Each controls")
+        XCTAssertTrue(apply.isEnabled && apply.isHittable)
+        apply.tap()
+        XCTAssertTrue(wait(20) { !apply.exists },
+                      "The real Repeat Each wrapping transaction must dismiss the sheet")
+        XCTAssertFalse(app.staticTexts["nativeWrapError"].exists)
+        let wrapped = "for _ in [\"\(firstItem)\", \"\(secondItem)\"] {\nshow(\"\(text)\")\n}"
+        try recoveryObserve("Actual Repeat Each uses discard binding and exact source", expected: wrapped)
+        try recoveryCompiled()
+        // Real compiler: List0, RepeatEach1, authored Show2, End3, Nothing4.
+        XCTAssertEqual(try recoveryField("nativeParameter_2_Text").value as? String, text)
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: wrapped)
+        try recoveryCompiled()
+    }
+
+    func testRecoveryShowRepeatEachWrapEnglish() throws {
+        try recoveryRepeatEachWrap(hebrew: false)
+    }
+
+    func testRecoveryShowRepeatEachWrapHebrew() throws {
+        try recoveryRepeatEachWrap(hebrew: true)
+    }
+}
