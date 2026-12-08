@@ -72,29 +72,51 @@ enum CherriLocalDocumentBrowserStartup {
             )).firstMatch
         }
 
-        guard current() else { return false }
-        // Resolve just the two known existing destinations together. Two
-        // independent negative queries needlessly consume the same startup
-        // budget when the browser is initially showing its Locations screen.
-        let existing = app.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier == %@ OR (identifier BEGINSWITH %@ AND identifier CONTAINS %@ AND identifier ENDSWITH %@)",
-            "cherriCodeEditor", "DOC.browsingRoot Source: ", "com.apple.FileProvider.LocalStorage", "Title: Cherri"
-        )).allElementsBoundByAccessibilityElement
-        if let editor = existing.first(where: {
-            $0.elementType == .textView && $0.identifier == "cherriCodeEditor"
-        }), editor.isHittable, current() {
-            record("existing-editor", true)
-            return true
+        func existingDestinationReady() -> Bool {
+            guard current() else { return false }
+            // Resolve just the two known existing destinations together. Two
+            // independent negative queries needlessly consume the same startup
+            // budget when the browser is initially showing its Locations screen.
+            let existing = app.descendants(matching: .any).matching(NSPredicate(
+                format: "identifier == %@ OR (identifier BEGINSWITH %@ AND identifier CONTAINS %@ AND identifier ENDSWITH %@)",
+                "cherriCodeEditor", "DOC.browsingRoot Source: ", "com.apple.FileProvider.LocalStorage", "Title: Cherri"
+            )).allElementsBoundByAccessibilityElement
+            if let editor = existing.first(where: {
+                $0.elementType == .textView && $0.identifier == "cherriCodeEditor"
+            }), editor.isHittable, current() {
+                record("existing-editor", true)
+                return true
+            }
+            if let destination = existing.first(where: {
+                let identifier = $0.identifier
+                return $0.elementType == .other && identifier.hasPrefix("DOC.browsingRoot Source: ") &&
+                    identifier.contains("com.apple.FileProvider.LocalStorage") && identifier.hasSuffix("Title: Cherri")
+            }), destination.isHittable, current() {
+                record("existing-local-folder", true)
+                return true
+            }
+            return false
         }
-        if let destination = existing.first(where: {
-            let identifier = $0.identifier
-            return $0.elementType == .other && identifier.hasPrefix("DOC.browsingRoot Source: ") &&
-                identifier.contains("com.apple.FileProvider.LocalStorage") && identifier.hasSuffix("Title: Cherri")
-        }), destination.isHittable, current() {
-            record("existing-local-folder", true)
-            return true
+
+        if existingDestinationReady() { return true }
+        guard let browse = waitFor({
+            app.buttons.matching(NSPredicate(format: "label == %@", "Browse")).firstMatch
+        }), current() else {
+            record("browse", false)
+            return false
         }
-        guard tap("browse", { app.buttons.matching(NSPredicate(format: "label == %@", "Browse")).firstMatch }),
+        // The document browser can restore its real local destination while
+        // Browse becomes ready. Recheck the same exact predicate before a tap
+        // that would leave that destination and repeat its navigation.
+        if existingDestinationReady() { return true }
+        guard current() else {
+            record("browse", false)
+            return false
+        }
+        browse.tap()
+        let browsed = current()
+        record("browse", browsed)
+        guard browsed,
               tap("local-device", {
                   app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", ["On My iPhone", "On My iPad"] as NSArray)).firstMatch
               }),
