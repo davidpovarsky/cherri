@@ -1,0 +1,4 @@
+shortcut "Cherri Books — ספרים" {}
+setAudiobookSleepTimer(option: "timerCustom", duration: qty(value: 15, unit: "min"), show: false)
+changeBookTextSize(changeOperation: "increase", target: ShortcutInput, book: ShortcutInput)
+openBookTableOfContents(book: ShortcutInput)

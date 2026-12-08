@@ -1,0 +1,933 @@
+{
+  "actions": {
+    "AudiobookSleepTimerIntent": {
+      "actionConfiguration": {
+        "switchStatement": {
+          "wrapper": {
+            "cases": [
+              {
+                "configuration": {
+                  "actionSummary": {
+                    "wrapper": {
+                      "otherParameterIdentifiers": [],
+                      "summaryString": {
+                        "formatString": "Set audiobook sleep timer to ${option} ${duration}",
+                        "parameterIdentifiers": [
+                          "option",
+                          "duration"
+                        ]
+                      },
+                      "table": "AppIntents"
+                    }
+                  }
+                },
+                "isDefaultCase": false,
+                "value": {
+                  "array": {
+                    "valueType": {
+                      "linkEnumeration": {
+                        "wrapper": {
+                          "identifier": "SleepTimerOption"
+                        }
+                      }
+                    },
+                    "values": [
+                      {
+                        "enumeration": {
+                          "identifier": "SleepTimerOption",
+                          "value": "timerCustom"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "configuration": {
+                  "actionSummary": {
+                    "wrapper": {
+                      "otherParameterIdentifiers": [],
+                      "summaryString": {
+                        "formatString": "Set audiobook sleep timer to ${option}",
+                        "parameterIdentifiers": [
+                          "option"
+                        ]
+                      },
+                      "table": "AppIntents"
+                    }
+                  }
+                },
+                "isDefaultCase": true
+              }
+            ],
+            "parameterIdentifier": "option"
+          }
+        }
+      },
+      "assistantDefinedSchemaTraits": [],
+      "assistantDefinedSchemas": [],
+      "authenticationPolicy": 0,
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "descriptionMetadata": {
+        "descriptionText": {
+          "alternatives": [],
+          "key": "Sets a sleep timer in the Books app from available sleep timer options."
+        },
+        "searchKeywords": []
+      },
+      "effectiveBundleIdentifiers": [],
+      "fullyQualifiedTypeName": "Books.AudiobookSleepTimerIntent",
+      "identifier": "AudiobookSleepTimerIntent",
+      "isAuthPolExplicit": false,
+      "isDiscoverable": true,
+      "mangledTypeName": "5Books25AudiobookSleepTimerIntentV",
+      "mangledTypeNameByBundleIdentifier": {},
+      "mangledTypeNameByBundleIdentifierV2": {},
+      "mangledTypeNameV2": "5Books25AudiobookSleepTimerIntentV",
+      "openAppWhenRun": false,
+      "outputFlags": 4,
+      "parameters": [
+        {
+          "capabilities": 0,
+          "dynamicOptionsSupport": 0,
+          "inputConnectionBehavior": 0,
+          "isInput": false,
+          "isOptional": false,
+          "name": "option",
+          "parameterDescription": {
+            "alternatives": [],
+            "key": "Audiobook sleep timer setting to use"
+          },
+          "resolvableInputTypes": [],
+          "title": {
+            "alternatives": [],
+            "key": "Timer"
+          },
+          "typeSpecificMetadata": [],
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "SleepTimerOption"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "dynamicOptionsSupport": 0,
+          "inputConnectionBehavior": 0,
+          "isInput": false,
+          "isOptional": true,
+          "name": "duration",
+          "resolvableInputTypes": [
+            {
+              "kindValue": 0,
+              "valueType": {
+                "measurement": {
+                  "wrapper": {
+                    "unitType": 7
+                  }
+                }
+              }
+            }
+          ],
+          "title": {
+            "alternatives": [],
+            "key": "Duration"
+          },
+          "typeSpecificMetadata": [
+            "LNValueTypeMetadataKeyMeasurementUnitAdjustsForLocale",
+            {
+              "int": {
+                "wrapper": 0
+              }
+            },
+            "LNValueTypeMetadataKeyMeasurementSupportsNegativeNumbers",
+            {
+              "int": {
+                "wrapper": 0
+              }
+            },
+            "LNValueTypeMetadataKeyMeasurementUnitType",
+            {
+              "int": {
+                "wrapper": 7
+              }
+            },
+            "LNValueTypeMetadataKeyMeasurementDefaultUnitSymbol",
+            {
+              "string": {
+                "wrapper": "min"
+              }
+            }
+          ],
+          "valueType": {
+            "measurement": {
+              "wrapper": {
+                "unitType": 7
+              }
+            }
+          }
+        }
+      ],
+      "presentationStyle": 0,
+      "requiredCapabilities": [],
+      "supportedModes": 1,
+      "systemProtocolMetadata": [],
+      "systemProtocolMetadataV2": [],
+      "systemProtocols": [],
+      "title": {
+        "alternatives": [],
+        "key": "Set Audiobook Sleep Timer"
+      },
+      "typeSpecificMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "ChangeFontSizeIntent": {
+      "actionConfiguration": {
+        "actionSummary": {
+          "wrapper": {
+            "otherParameterIdentifiers": [],
+            "summaryString": {
+              "formatString": "${changeOperation} Text Size and open ${book}",
+              "parameterIdentifiers": [
+                "changeOperation",
+                "book"
+              ]
+            },
+            "table": "AppIntents"
+          }
+        }
+      },
+      "assistantDefinedSchemaTraits": [
+        {
+          "entityUpdating": {
+            "entityIdentifier": "BookSettingsEntity"
+          }
+        }
+      ],
+      "assistantDefinedSchemas": [
+        {
+          "domain": "books",
+          "name": "UpdateBookFontSizeIntent",
+          "version": "1.0.0"
+        }
+      ],
+      "authenticationPolicy": 0,
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "effectiveBundleIdentifiers": [],
+      "fullyQualifiedTypeName": "Books.ChangeFontSizeIntent",
+      "identifier": "ChangeFontSizeIntent",
+      "isAuthPolExplicit": false,
+      "isDiscoverable": true,
+      "mangledTypeName": "5Books20ChangeFontSizeIntentV",
+      "mangledTypeNameByBundleIdentifier": {},
+      "mangledTypeNameByBundleIdentifierV2": {},
+      "mangledTypeNameV2": "5Books20ChangeFontSizeIntentV",
+      "openAppWhenRun": true,
+      "outputFlags": 0,
+      "parameters": [
+        {
+          "capabilities": 0,
+          "dynamicOptionsSupport": 0,
+          "inputConnectionBehavior": 0,
+          "isInput": false,
+          "isOptional": false,
+          "name": "changeOperation",
+          "resolvableInputTypes": [],
+          "typeSpecificMetadata": [],
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "BooksValueSizeChange"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "dynamicOptionsSupport": 1,
+          "inputConnectionBehavior": 0,
+          "isInput": false,
+          "isOptional": false,
+          "name": "target",
+          "resolvableInputTypes": [],
+          "typeSpecificMetadata": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "BookSettingsEntity"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "dynamicOptionsSupport": 2,
+          "inputConnectionBehavior": 0,
+          "isInput": false,
+          "isOptional": true,
+          "name": "book",
+          "parameterDescription": {
+            "alternatives": [],
+            "key": "Specific book from your library to open"
+          },
+          "resolvableInputTypes": [],
+          "title": {
+            "alternatives": [],
+            "key": "Book"
+          },
+          "typeSpecificMetadata": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "BookAppEntity"
+              }
+            }
+          }
+        }
+      ],
+      "presentationStyle": 0,
+      "requiredCapabilities": [],
+      "supportedModes": 2,
+      "systemProtocolMetadata": [
+        "com.apple.link.systemProtocol.AssistantIntent",
+        {
+          "empty": {}
+        }
+      ],
+      "systemProtocolMetadataV2": [
+        "com.apple.link.systemProtocol.AssistantIntent",
+        {
+          "empty": {}
+        }
+      ],
+      "systemProtocols": [
+        "com.apple.link.systemProtocol.AssistantIntent"
+      ],
+      "title": {
+        "alternatives": [],
+        "key": "Change Text Size"
+      },
+      "typeSpecificMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "OpenTableOfContentsIntent": {
+      "actionConfiguration": {
+        "actionSummary": {
+          "wrapper": {
+            "otherParameterIdentifiers": [],
+            "summaryString": {
+              "formatString": "Open table of contents in ${target}",
+              "parameterIdentifiers": [
+                "target"
+              ]
+            },
+            "table": "AppIntents"
+          }
+        }
+      },
+      "assistantDefinedSchemaTraits": [],
+      "assistantDefinedSchemas": [],
+      "authenticationPolicy": 0,
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "descriptionMetadata": {
+        "descriptionText": {
+          "alternatives": [],
+          "key": "Opens the table of contents in the Books app for a book you specify."
+        },
+        "searchKeywords": []
+      },
+      "effectiveBundleIdentifiers": [],
+      "fullyQualifiedTypeName": "Books.OpenTableOfContentsIntent",
+      "identifier": "OpenTableOfContentsIntent",
+      "isAuthPolExplicit": false,
+      "isDiscoverable": true,
+      "mangledTypeName": "5Books25OpenTableOfContentsIntentV",
+      "mangledTypeNameByBundleIdentifier": {},
+      "mangledTypeNameByBundleIdentifierV2": {},
+      "mangledTypeNameV2": "5Books25OpenTableOfContentsIntentV",
+      "openAppWhenRun": true,
+      "outputFlags": 0,
+      "parameters": [
+        {
+          "capabilities": 0,
+          "dynamicOptionsSupport": 2,
+          "inputConnectionBehavior": 0,
+          "isInput": false,
+          "isOptional": false,
+          "name": "target",
+          "parameterDescription": {
+            "alternatives": [],
+            "key": "Specific book from your library to open table of contents in"
+          },
+          "resolvableInputTypes": [],
+          "title": {
+            "alternatives": [],
+            "key": "Book"
+          },
+          "typeSpecificMetadata": [],
+          "valueType": {
+            "entity": {
+              "wrapper": {
+                "typeName": "BookAppEntity"
+              }
+            }
+          }
+        }
+      ],
+      "presentationStyle": 0,
+      "requiredCapabilities": [],
+      "supportedModes": 2,
+      "systemProtocolMetadata": [],
+      "systemProtocolMetadataV2": [],
+      "systemProtocols": [],
+      "title": {
+        "alternatives": [],
+        "key": "Open Table of Contents"
+      },
+      "typeSpecificMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    }
+  },
+  "entities": {
+    "BookAppEntity": {
+      "allowedTargets": [
+        {
+          "type": 1
+        }
+      ],
+      "assistantDefinedSchemas": [
+        {
+          "domain": "books",
+          "name": "BookEntity",
+          "version": "1.0.0"
+        }
+      ],
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "defaultQueryIdentifier": "Books.BookEntityStringQuery",
+      "displayTypeName": {
+        "alternatives": [],
+        "key": ""
+      },
+      "effectiveBundleIdentifiers": [],
+      "entitySyncMetadata": {
+        "entitySyncType": 1
+      },
+      "fullyQualifiedTypeName": "Books.BookAppEntity",
+      "mangledTypeName": "5Books13BookAppEntityV",
+      "mangledTypeNameByBundleIdentifier": {},
+      "properties": [
+        {
+          "capabilities": 0,
+          "identifier": "title",
+          "isOptional": true,
+          "spotlightAttributeKey": "title",
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "identifier": "seriesTitle",
+          "isOptional": true,
+          "spotlightAttributeKey": "containerTitle",
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "identifier": "author",
+          "isOptional": true,
+          "spotlightAttributeKey": "authorNames",
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "identifier": "genre",
+          "isOptional": true,
+          "spotlightAttributeKey": "genre",
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 0
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "identifier": "purchaseDate",
+          "isOptional": true,
+          "spotlightAttributeKey": "purchasedDate",
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 8
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 0,
+          "identifier": "contentType",
+          "isOptional": true,
+          "title": {
+            "alternatives": [],
+            "key": "Content Type"
+          },
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "BookAppEntityContentType"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 2,
+          "identifier": "url",
+          "isOptional": true,
+          "spotlightAttributeKey": "url",
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 11
+              }
+            }
+          }
+        }
+      ],
+      "requiredCapabilities": [],
+      "systemProtocolMetadata": [
+        "com.apple.appintents.entity.URLRepresentable",
+        {
+          "empty": {}
+        },
+        "com.apple.appintents.entity.Indexed",
+        {
+          "empty": {}
+        },
+        "com.apple.appintents.entity.Syncable",
+        {
+          "empty": {}
+        }
+      ],
+      "systemProtocolMetadataV2": [
+        "com.apple.appintents.entity.URLRepresentable",
+        {
+          "empty": {}
+        },
+        "com.apple.appintents.entity.Indexed",
+        {
+          "empty": {}
+        },
+        "com.apple.appintents.entity.Syncable",
+        {
+          "empty": {}
+        }
+      ],
+      "transferableContentTypes": {
+        "exportableTypes": [
+          {
+            "contentType": "public.url"
+          },
+          {
+            "contentType": "public.text"
+          }
+        ],
+        "importableTypes": []
+      },
+      "transient": false,
+      "typeName": "BookAppEntity",
+      "typeSpecificMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "BookSettingsEntity": {
+      "assistantDefinedSchemas": [
+        {
+          "domain": "books",
+          "name": "BookSettingsEntity",
+          "version": "1.0.0"
+        }
+      ],
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "defaultQueryIdentifier": "Books.BookSettingsEntity.BookSettingsEntityQuery",
+      "displayTypeName": {
+        "alternatives": [],
+        "key": ""
+      },
+      "effectiveBundleIdentifiers": [],
+      "entitySyncMetadata": {
+        "entitySyncType": 0
+      },
+      "fullyQualifiedTypeName": "Books.BookSettingsEntity",
+      "mangledTypeName": "5Books18BookSettingsEntityV",
+      "mangledTypeNameByBundleIdentifier": {},
+      "properties": [
+        {
+          "capabilities": 3,
+          "identifier": "font",
+          "isOptional": false,
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "updateActionIdentifier": "UpdateIntent_font",
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "StubBookFont"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 3,
+          "identifier": "fontSize",
+          "isOptional": false,
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "updateActionIdentifier": "UpdateIntent_fontSize",
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "StubBookFontSize"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 3,
+          "identifier": "theme",
+          "isOptional": false,
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "updateActionIdentifier": "UpdateIntent_theme",
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "BookThemeSetting"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 3,
+          "identifier": "pageNavigationSetting",
+          "isOptional": false,
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "updateActionIdentifier": "UpdateIntent_pageNavigationSetting",
+          "valueType": {
+            "linkEnumeration": {
+              "wrapper": {
+                "identifier": "BookPageNavigationSetting"
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 3,
+          "identifier": "isTextJustified",
+          "isOptional": false,
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "updateActionIdentifier": "UpdateIntent_isTextJustified",
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 1
+              }
+            }
+          }
+        },
+        {
+          "capabilities": 3,
+          "identifier": "isAllowMultipleColumns",
+          "isOptional": false,
+          "title": {
+            "alternatives": [],
+            "key": ""
+          },
+          "updateActionIdentifier": "UpdateIntent_isAllowMultipleColumns",
+          "valueType": {
+            "primitive": {
+              "wrapper": {
+                "typeIdentifier": 1
+              }
+            }
+          }
+        }
+      ],
+      "requiredCapabilities": [],
+      "systemProtocolMetadata": [
+        "com.apple.appintents.entity.SingleEntity",
+        {
+          "empty": {}
+        }
+      ],
+      "systemProtocolMetadataV2": [
+        "com.apple.appintents.entity.SingleEntity",
+        {
+          "empty": {}
+        }
+      ],
+      "transient": false,
+      "typeName": "BookSettingsEntity",
+      "typeSpecificMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    }
+  },
+  "enums": {
+    "BooksValueSizeChange": {
+      "assistantDefinedSchemas": [
+        {
+          "domain": "books",
+          "name": "BookRelativeFontChange",
+          "version": "1.0.0"
+        }
+      ],
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "cases": [
+        {
+          "displayRepresentation": {
+            "image": {
+              "systemImageName": {
+                "_0": "plus"
+              }
+            },
+            "imageV2": {
+              "systemImageName": {
+                "_0": "plus"
+              }
+            },
+            "synonyms": [
+              {
+                "alternatives": [],
+                "key": "Raise"
+              },
+              {
+                "alternatives": [],
+                "key": "Enlarge"
+              },
+              {
+                "alternatives": [],
+                "key": "Bigger"
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "key": "Increase"
+            }
+          },
+          "identifier": "increase"
+        },
+        {
+          "displayRepresentation": {
+            "image": {
+              "systemImageName": {
+                "_0": "minus"
+              }
+            },
+            "imageV2": {
+              "systemImageName": {
+                "_0": "minus"
+              }
+            },
+            "synonyms": [
+              {
+                "alternatives": [],
+                "key": "Lower"
+              },
+              {
+                "alternatives": [],
+                "key": "Smaller"
+              },
+              {
+                "alternatives": [],
+                "key": "Shrink"
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "key": "Decrease"
+            }
+          },
+          "identifier": "decrease"
+        }
+      ],
+      "displayTypeName": {
+        "alternatives": [],
+        "key": ""
+      },
+      "effectiveBundleIdentifiers": [],
+      "fullyQualifiedTypeName": "Books.BooksValueSizeChange",
+      "identifier": "BooksValueSizeChange",
+      "isSystem": false,
+      "mangledTypeName": "5Books0A15ValueSizeChangeO",
+      "mangledTypeNameByBundleIdentifier": {},
+      "systemProtocolMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    },
+    "SleepTimerOption": {
+      "assistantDefinedSchemas": [],
+      "availabilityAnnotations": {
+        "LNPlatformNameWildcard": {
+          "introducedVersion": "*"
+        }
+      },
+      "cases": [
+        {
+          "displayRepresentation": {
+            "synonyms": [
+              {
+                "alternatives": [],
+                "key": "Disabled"
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "key": "Off"
+            }
+          },
+          "identifier": "timerOff"
+        },
+        {
+          "displayRepresentation": {
+            "synonyms": [
+              {
+                "alternatives": [],
+                "key": "When the current chapter ends"
+              }
+            ],
+            "title": {
+              "alternatives": [],
+              "key": "When Current Chapter Ends"
+            }
+          },
+          "identifier": "timerWhenCurrentChapterEnds"
+        },
+        {
+          "displayRepresentation": {
+            "title": {
+              "alternatives": [],
+              "key": "Custom"
+            }
+          },
+          "identifier": "timerCustom"
+        }
+      ],
+      "displayTypeName": {
+        "alternatives": [],
+        "key": "Sleep Timer"
+      },
+      "effectiveBundleIdentifiers": [],
+      "fullyQualifiedTypeName": "Books.SleepTimerOption",
+      "identifier": "SleepTimerOption",
+      "isSystem": false,
+      "mangledTypeName": "5Books16SleepTimerOptionO",
+      "mangledTypeNameByBundleIdentifier": {},
+      "numericFormatTypeName": {
+        "alternatives": [],
+        "key": "${int} minutes"
+      },
+      "systemProtocolMetadata": [],
+      "visibilityMetadata": {
+        "assistantOnly": false,
+        "isDiscoverable": true
+      }
+    }
+  },
+  "objectIdentity": "exact selected original objects; JSON projection is derived, full source bytes retained",
+  "sourceSHA256": "e1ddff9c5f5f277621781e28f802e4062ac5a86d70fc1707fe4f5bbf06e7e74e"
+}

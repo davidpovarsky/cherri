@@ -276,8 +276,11 @@ var actions = map[string]*actionDefinition{
 	"pingMyIPhone": newAppleWatchSiriKitAction(
 		"NPRFPingMyPhoneIntent", "Ping My iPhone",
 		"Plays a sound on the paired iPhone. Lights controls whether its flashlight pulses.", false),
-	"createJournalEntry":   newAppleJournalWorkflowAction("CreateEntryIntent"),
-	"searchJournalEntries": newAppleJournalWorkflowAction("SearchEntriesIntent"),
+	"createJournalEntry":      newAppleJournalWorkflowAction("CreateEntryIntent"),
+	"searchJournalEntries":    newAppleJournalWorkflowAction("SearchEntriesIntent"),
+	"setAudiobookSleepTimer":  newAppleBooksWorkflowAction("AudiobookSleepTimerIntent"),
+	"changeBookTextSize":      newAppleBooksWorkflowAction("ChangeFontSizeIntent"),
+	"openBookTableOfContents": newAppleBooksWorkflowAction("OpenTableOfContentsIntent"),
 	"createJournalAudioEntry": {
 		doc: selfDoc{
 			title:       "Create Audio Journal Entry",

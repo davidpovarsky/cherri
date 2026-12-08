@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `d66674e5fa940b1b49a5a1f4a791c58ea04ff5b712bb219f1c99314ef37f9e79`  
-**Total Actions:** 719  
+**Schema Fingerprint:** `6bf6801a7c3b9c9030e1f2deb889c85091a2c8eca4f8f96403426e4fe24112e2`  
+**Total Actions:** 722  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -15,7 +15,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
-- [Documents](#module-documents) (51 actions)
+- [Documents](#module-documents) (54 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Location](#module-location) (4 actions)
@@ -1396,6 +1396,27 @@ changeBookAppearance(changeOperation?: Text, setting?: Text = "lightMode")
 
 ---
 
+### `changeBookTextSize`
+
+**Title:** Change Text Size  
+**Apple Identifier:** `com.apple.iBooksX.ChangeFontSizeIntent`  
+
+Changes text size using a supplied Books settings reference and an optional book reference. The settings target remains required; no default book or settings entity is synthesized.
+
+```cherri
+changeBookTextSize(changeOperation: Text, target: AnyContent, book?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `changeOperation` | `Text` | Yes | - | `changeOperation` | increase, decrease |
+| `target` | `AnyContent` | Yes | - | `target` | - |
+| `book` | `AnyContent` | No | - | `book` | - |
+
+**App Intent:** `ChangeFontSizeIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
 ### `changeNotesFolderView`
 
 **Title:** Change Notes Folder View  
@@ -1920,6 +1941,25 @@ openBook(target: AnyContent)
 
 ---
 
+### `openBookTableOfContents`
+
+**Title:** Open Table of Contents  
+**Apple Identifier:** `com.apple.iBooksX.OpenTableOfContentsIntent`  
+
+Opens the table of contents for a supplied Books book reference.
+
+```cherri
+openBookTableOfContents(book: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenTableOfContentsIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
 ### `openBooksCollection`
 
 **Title:** Open Books Collection  
@@ -2253,6 +2293,27 @@ searchPreviewDocuments(documents: List<AnyContent>, criteria: Text)
 | `criteria` | `Text` | Yes | - | `criteria` | - |
 
 **App Intent:** `SearchIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `setAudiobookSleepTimer`
+
+**Title:** Set Audiobook Sleep Timer  
+**Apple Identifier:** `com.apple.iBooksX.AudiobookSleepTimerIntent`  
+
+Sets the audiobook sleep timer in Books. A custom duration uses a finite, nonnegative literal quantity in minutes, such as qty(15, "min"). Omitting duration leaves the original field unset.
+
+```cherri
+setAudiobookSleepTimer(option: Text, duration?: Unknown, show?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `option` | `Text` | Yes | - | `option` | timerOff, timerWhenCurrentChapterEnds, timerCustom |
+| `duration` | `Unknown` | No | - | `duration` | min |
+| `show` | `Bool` | No | - | `ShowWhenRun` | - |
+
+**App Intent:** `AudiobookSleepTimerIntent` (Bundle: `com.apple.iBooksX`)
 
 ---
 

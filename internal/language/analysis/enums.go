@@ -140,7 +140,7 @@ func (a *Analyzer) validateEnumValue(expression syntax.Expression, name string, 
 func (a *Analyzer) analyzeEnumArgument(param *schema.ParameterSchema, expression syntax.Expression, scope *Scope, callName string) types.Type {
 	a.markEnumContext(expression, param.EnumName)
 	result := a.analyzeExpression(expression, scope)
-	a.checkAcceptedForms(param, expression, callName)
+	a.checkAcceptedForms(param, expression, callName, scope)
 	if param.EnumName != "" || len(param.EnumValues) > 0 {
 		a.validateEnumValue(expression, param.EnumName, param.EnumValues)
 	}

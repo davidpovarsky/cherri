@@ -43,6 +43,11 @@ func p10NativeReferenceFixture(actionName string, p catalogParameter) (string, b
 	case "entity", "arrayFile", "date":
 		return "ShortcutInput", true
 	}
+	// Books original enum/entity helpers preserve the observed input carrier.
+	switch appleBooksWorkflowParameterProfile(identifier, p.Key) {
+	case "entity", "timerOption", "sizeChange":
+		return "ShortcutInput", true
+	}
 	profiles := []string{
 		appleMailWorkflowParameterProfile(identifier, p.Key),
 		appleMapsNavigationParameterProfile(identifier, p.Key),

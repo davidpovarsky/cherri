@@ -1,0 +1,236 @@
+{
+  "com.apple.iBooksX.AudiobookSleepTimerIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.iBooksX",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Books",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "AudiobookSleepTimerIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Sets a sleep timer in the Books app from available sleep timer options.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 64,
+    "hidden": false,
+    "identifier": "com.apple.iBooksX.AudiobookSleepTimerIntent",
+    "key": "books_set_audiobook_sleep_timer",
+    "keywords": [],
+    "name": "Set Audiobook Sleep Timer",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "Audiobook sleep timer setting to use",
+        "flags": 0,
+        "key": "option",
+        "kind": "string",
+        "name": "Timer",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.iBooksX",
+          "cases": [
+            {
+              "id": "timerCustom",
+              "title": "Custom"
+            },
+            {
+              "id": "timerOff",
+              "title": "Off"
+            },
+            {
+              "id": "timerWhenCurrentChapterEnds",
+              "title": "When Current Chapter Ends"
+            }
+          ],
+          "kind": "enum",
+          "name": "SleepTimerOption"
+        }
+      },
+      {
+        "description": null,
+        "flags": 0,
+        "key": "duration",
+        "kind": "any",
+        "name": "Duration",
+        "order": 1,
+        "type": {
+          "kind": "primitive",
+          "primitive": "primitive_0x60"
+        }
+      },
+      {
+        "booleanLabels": {
+          "false": "Off",
+          "true": "On"
+        },
+        "description": null,
+        "flags": 2,
+        "key": "ShowWhenRun",
+        "kind": "bool",
+        "name": "Show When Run",
+        "order": 2,
+        "type": {
+          "kind": "primitive",
+          "primitive": "bool"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.iBooksX.ChangeFontSizeIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.iBooksX",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Books",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "ChangeFontSizeIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Updates the font size for a book.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.iBooksX.ChangeFontSizeIntent",
+    "key": "books_change_text_size",
+    "keywords": [],
+    "name": "Change Text Size",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "Font size to update to",
+        "flags": 0,
+        "key": "changeOperation",
+        "kind": "string",
+        "name": "Font Change",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.iBooksX",
+          "cases": [
+            {
+              "id": "decrease",
+              "title": "Decrease"
+            },
+            {
+              "id": "increase",
+              "title": "Increase"
+            }
+          ],
+          "kind": "enum",
+          "name": "BooksValueSizeChange"
+        }
+      },
+      {
+        "description": "Settings of the book to update",
+        "flags": 1,
+        "key": "target",
+        "kind": "any",
+        "name": "Settings",
+        "order": 1,
+        "type": {
+          "bundleIdentifier": "com.apple.iBooksX",
+          "kind": "entity",
+          "name": "BookSettingsEntity"
+        }
+      },
+      {
+        "description": "Specific book from your library to open",
+        "flags": 0,
+        "key": "book",
+        "kind": "any",
+        "name": "Book",
+        "order": 2,
+        "type": {
+          "bundleIdentifier": "com.apple.iBooksX",
+          "kind": "entity",
+          "name": "BookAppEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "appIntentSchema.books.UpdateBookFontSizeIntent",
+      "assistantInvocable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  },
+  "com.apple.iBooksX.OpenTableOfContentsIntent": {
+    "app": {
+      "bundleIdentifier": "com.apple.iBooksX",
+      "containerType": 1,
+      "isApple": true,
+      "name": "Books",
+      "origin": -1,
+      "teamId": null
+    },
+    "appIntentIdentifier": "OpenTableOfContentsIntent",
+    "attribution": null,
+    "classification": "apple_link_runnable",
+    "configuration": false,
+    "description": "Opens the table of contents in the Books app for a book you specify.",
+    "descriptionNote": null,
+    "descriptionResult": null,
+    "flags": 1,
+    "hidden": false,
+    "identifier": "com.apple.iBooksX.OpenTableOfContentsIntent",
+    "key": "books_open_table_of_contents",
+    "keywords": [],
+    "name": "Open Table of Contents",
+    "outputName": null,
+    "outputNameSource": null,
+    "outputTypeNames": [],
+    "outputTypes": [
+      "none"
+    ],
+    "parameters": [
+      {
+        "description": "Specific book from your library to open table of contents in",
+        "flags": 0,
+        "key": "target",
+        "kind": "any",
+        "name": "Book",
+        "order": 0,
+        "type": {
+          "bundleIdentifier": "com.apple.iBooksX",
+          "kind": "entity",
+          "name": "BookAppEntity"
+        }
+      }
+    ],
+    "protocols": [
+      "appIntent",
+      "batchable"
+    ],
+    "provider": "WFLinkActionProvider",
+    "synthesized": false,
+    "toolType": "appIntent",
+    "visibilityFlags": 3
+  }
+}

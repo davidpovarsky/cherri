@@ -1848,6 +1848,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 			a.checkAppleNotesWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkAppleVoiceMemosWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkAppleJournalWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
+			a.checkAppleBooksWorkflowArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg, scope)
 			argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, primParam, call.PrimaryArg, scope, callName))
 			a.loopResultCountBody = previousLoopResultBody
 			if isVoidValue(argType) {
@@ -1938,6 +1939,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		a.checkAppleNotesWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkAppleVoiceMemosWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkAppleJournalWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
+		a.checkAppleBooksWorkflowArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value, scope)
 		argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, param, nArg.Value, scope, callName))
 		if isVoidValue(argType) {
 			a.error(CodeArgumentType, nArg.Value.NodeSpan(), "Void cannot be passed as an argument value")
@@ -1986,7 +1988,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 	return types.Unknown
 }
 
-func (a *Analyzer) checkAcceptedForms(param *schema.ParameterSchema, arg syntax.Expression, callName string) {
+func (a *Analyzer) checkAcceptedForms(param *schema.ParameterSchema, arg syntax.Expression, callName string, scope *Scope) {
 	if param == nil || a.enumErrors[arg] {
 		return
 	}
@@ -1997,7 +1999,7 @@ func (a *Analyzer) checkAcceptedForms(param *schema.ParameterSchema, arg syntax.
 	// support runtime leaf values. Preserve that established codec contract.
 	dictionaryContainer := param.WireKey == "WFJSONValues" || param.WireKey == "WFFormValues" || param.WireKey == "WFHTTPHeaders"
 	if !dictionaryContainer && requiresLiteralArgument(param) {
-		if !eligibleLiteralArgument(arg) && !acceptsLiteralTokenString(param, arg) {
+		if !eligibleLiteralArgument(arg) && !acceptsLiteralTokenString(param, arg) && !acceptsLiteralQuantity(param, arg, scope) {
 			a.error(CodeLiteralRequired, arg.NodeSpan(), fmt.Sprintf("parameter %q in call to %q requires a literal value or an eligible pure literal expression; runtime bindings and actions are not literals", param.Label, callName))
 		}
 		return

@@ -1,0 +1,767 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "actions" : [
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "AudiobookSleepTimerIntent",
+        "BundleIdentifier" : "com.apple.iBooksX",
+        "Name" : "Books",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.iBooksX.AudiobookSleepTimerIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "option",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "timerOff",
+              "input" : "timerOff",
+              "name" : "original-enum-timerOff",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "timerOff"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "timerWhenCurrentChapterEnds",
+              "input" : "timerWhenCurrentChapterEnds",
+              "name" : "original-enum-timerWhenCurrentChapterEnds",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "timerWhenCurrentChapterEnds"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "timerCustom",
+              "input" : "timerCustom",
+              "name" : "original-enum-timerCustom",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "timerCustom"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionMeasurementParameterDefinition",
+          "key" : "duration",
+          "optional" : true,
+          "parameterClass" : "WFUnitQuantityFieldParameter",
+          "profile" : "measurement",
+          "stateClass" : "WFQuantityParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFQuantityParameterState",
+              "constructed" : true,
+              "constructionClass" : "NSMeasurement",
+              "input" : {
+                "magnitude" : 0,
+                "unit" : "min"
+              },
+              "name" : "native-minutes-0",
+              "nativeInputMagnitude" : 0,
+              "nativeInputUnitSymbol" : "min",
+              "nativeValid" : true,
+              "route" : "foundation-measurement",
+              "serialized" : {
+                "Value" : {
+                  "Magnitude" : "0",
+                  "Unit" : "min"
+                },
+                "WFSerializationType" : "WFQuantityFieldValue"
+              }
+            },
+            {
+              "actualStateClass" : "WFQuantityParameterState",
+              "constructed" : true,
+              "constructionClass" : "NSMeasurement",
+              "input" : {
+                "magnitude" : 15,
+                "unit" : "min"
+              },
+              "name" : "native-minutes-15",
+              "nativeInputMagnitude" : 15,
+              "nativeInputUnitSymbol" : "min",
+              "nativeValid" : true,
+              "route" : "foundation-measurement",
+              "serialized" : {
+                "Value" : {
+                  "Magnitude" : "15",
+                  "Unit" : "min"
+                },
+                "WFSerializationType" : "WFQuantityFieldValue"
+              }
+            },
+            {
+              "actualStateClass" : "WFQuantityParameterState",
+              "constructed" : true,
+              "constructionClass" : "NSMeasurement",
+              "input" : {
+                "magnitude" : -1,
+                "unit" : "min"
+              },
+              "name" : "native-minutes--1",
+              "nativeInputMagnitude" : -1,
+              "nativeInputUnitSymbol" : "min",
+              "nativeValid" : true,
+              "route" : "foundation-measurement",
+              "serialized" : {
+                "Value" : {
+                  "Magnitude" : "-1",
+                  "Unit" : "min"
+                },
+                "WFSerializationType" : "WFQuantityFieldValue"
+              }
+            },
+            {
+              "actualStateClass" : "WFQuantityParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : false,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+
+                },
+                "WFSerializationType" : "WFQuantityFieldValue"
+              }
+            },
+            {
+              "actualStateClass" : "WFQuantityParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : false,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+
+                },
+                "WFSerializationType" : "WFQuantityFieldValue"
+              }
+            },
+            {
+              "actualStateClass" : "WFQuantityParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : false,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+
+                },
+                "WFSerializationType" : "WFQuantityFieldValue"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "ChangeFontSizeIntent",
+        "BundleIdentifier" : "com.apple.iBooksX",
+        "Name" : "Books",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.iBooksX.ChangeFontSizeIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "changeOperation",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "increase",
+              "input" : "increase",
+              "name" : "original-enum-increase",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "increase"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "decrease",
+              "input" : "decrease",
+              "name" : "original-enum-decrease",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "decrease"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "book",
+          "optional" : true,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "OpenTableOfContentsIntent",
+        "BundleIdentifier" : "com.apple.iBooksX",
+        "Name" : "Books",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorBundleMatchesRegisteredApp" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "descriptorIntentMatchesOriginalMetadata" : true,
+      "identifier" : "com.apple.iBooksX.OpenTableOfContentsIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "JournalFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "JournalFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ]
+    }
+  ],
+  "descriptorRequests" : 3,
+  "entityOptionsQuery" : "NOT_RUN",
+  "helperRequests" : 6,
+  "plannedActions" : 3,
+  "plannedParameters" : 6,
+  "plannedStates" : 26,
+  "providerExecution" : "NOT_RUN",
+  "schemaVersion" : 1,
+  "scope" : "Books3 original registered descriptors and six helpers \/ twenty-six finite synthetic states; no Books content, options, entity query or action execution",
+  "shortcutRead" : "NOT_RUN",
+  "ShortcutsLaunch" : "NOT_REQUESTED",
+  "stateAttempts" : 26,
+  "status" : "OBSERVED"
+}

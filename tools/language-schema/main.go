@@ -606,6 +606,11 @@ func determineAcceptedFormsAndEvidence(a *LegacyAction, p LegacyParameter, codec
 		// Keep the existing codec and original action-builder validation.
 		return []string{schema.AcceptedFormMetadata}, "EvidenceInferred"
 	}
+	if p.Literal && p.Type == "qty" {
+		// A literal quantity constrains the complete constructor, even when
+		// its unit enum codec normally permits runtime attachments.
+		return []string{"literal"}, "EvidenceInferred"
+	}
 	if appleEnc != nil && a.ShortcutIdentifier != "" {
 		if params, ok := appleEnc.ActionParameters[a.ShortcutIdentifier]; ok {
 			for i := range params {

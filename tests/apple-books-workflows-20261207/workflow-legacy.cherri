@@ -1,0 +1,4 @@
+#define name "Cherri Books — ספרים"
+setAudiobookSleepTimer("timerCustom", qty(15, "min"), false)
+changeBookTextSize("increase", ShortcutInput, ShortcutInput)
+openBookTableOfContents(ShortcutInput)
