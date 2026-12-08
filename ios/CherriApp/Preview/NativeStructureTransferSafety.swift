@@ -7,7 +7,8 @@ import CoreFoundation
 enum NativeStructureTransferSafety {
     private static let maximumNesting = 128
 
-    static func requireClosedRegion(_ actions: [[String: Any]], range: Range<Int>) throws {
+    static func requireClosedRegion(_ actions: [[String: Any]], range: Range<Int>,
+                                    dominatingInputs: Set<String> = []) throws {
         guard !range.isEmpty, range.lowerBound >= 0, range.upperBound <= actions.count else {
             throw NativeStructureError.invalidGraph
         }
@@ -45,6 +46,22 @@ enum NativeStructureTransferSafety {
             // Named writes can be consumed without an ActionOutput UUID.
             // Their external effects cannot be proved closed by this contract.
             guard values["WFVariableName"] == nil else { throw NativeStructureError.unsupported }
+        }
+        // The source planner may prove an existing authored definition
+        // dominates the destination. No missing/internal producer can be
+        // introduced by this set, and outgoing dependencies remain closed.
+        if !dominatingInputs.isEmpty {
+            var externalCounts: [String: Int] = [:]
+            for index in actions.indices where !range.contains(index) {
+                if let id = try parameters(actions[index])["UUID"] as? String {
+                    externalCounts[id.lowercased(), default: 0] += 1
+                }
+            }
+            guard dominatingInputs.allSatisfy({ UUID(uuidString: $0) != nil && externalCounts[$0] == 1 }),
+                  dominatingInputs.isDisjoint(with: owned),
+                  dominatingInputs.isDisjoint(with: implicitOutputs) else {
+                throw NativeStructureError.unsupported
+            }
         }
         var visited = 0
         func references(_ value: Any, depth: Int = 0,
@@ -96,7 +113,7 @@ enum NativeStructureTransferSafety {
             // observed anywhere, including inside the moved region.
             guard refs.isDisjoint(with: implicitOutputs) else { throw NativeStructureError.unsupported }
             if inside {
-                guard refs.isSubset(of: owned) else { throw NativeStructureError.unsupported }
+                guard refs.isSubset(of: owned.union(dominatingInputs)) else { throw NativeStructureError.unsupported }
             } else {
                 guard refs.isDisjoint(with: owned) else { throw NativeStructureError.unsupported }
             }
