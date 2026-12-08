@@ -54,6 +54,7 @@ final class NativeSourceParameterUITests: XCTestCase {
                 screenshot.name = "Missing toolbar action \(identifier) screenshot"
                 screenshot.lifetime = .keepAlways
                 add(screenshot)
+                attachFullSourceObservation("Full editor source at missing toolbar action \(identifier)")
                 XCTFail("Missing unique visible production toolbar action: \(identifier)")
                 throw CocoaError(.userCancelled)
             }
@@ -64,6 +65,32 @@ final class NativeSourceParameterUITests: XCTestCase {
         }, "Missing unique visible button: \(identifier)")
         guard ProcessInfo.processInfo.systemUptime < end else { throw CocoaError(.userCancelled) }
         return try XCTUnwrap(current())
+    }
+
+    private func attachFullSourceObservation(_ name: String) {
+        // Failure-only evidence: hidden editors may still expose their value.
+        // Read the complete value instead of debugDescription's truncated text.
+        let editors = app.textViews.matching(identifier: "cherriCodeEditor")
+            .allElementsBoundByAccessibilityElement.filter { $0.exists }
+        let sources: [[String: Any]] = editors.map { element in
+            let source = element.value as? String
+            return ["identifier": element.identifier,
+                    "source": source.map { $0 as Any } ?? NSNull(),
+                    "utf16Length": source.map { $0.utf16.count as Any } ?? NSNull()]
+        }
+        let observation: [String: Any] = [
+            "navigationBarIdentifiers": app.navigationBars.allElementsBoundByAccessibilityElement
+                .filter { $0.exists }.map(\.identifier),
+            "editors": sources,
+            "documentURLObservation": "The app does not expose its file URL in AX; the host collector pairs the observed document identity with the real app container."
+        ]
+        if let data = try? JSONSerialization.data(withJSONObject: observation, options: [.sortedKeys, .prettyPrinted]),
+           let text = String(data: data, encoding: .utf8) {
+            let attachment = XCTAttachment(string: text)
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
     }
 
     private func paneButton(_ mode: String) throws -> XCUIElement {
@@ -209,6 +236,86 @@ final class NativeSourceParameterUITests: XCTestCase {
         }, "The actual code editor must show the exact expected source")
     }
 
+    private func fileThumbnailTarget(_ query: XCUIElementQuery, in fileView: XCUIElement)
+        -> (cell: XCUIElement, point: CGVector)? {
+        let cells = query.allElementsBoundByAccessibilityElement.filter {
+            $0.exists && $0.isEnabled && $0.isHittable
+        }
+        guard cells.count == 1, let cell = cells.first else { return nil }
+        let frame = cell.frame
+        let viewport = app.frame.intersection(fileView.frame)
+        let images = cell.images.allElementsBoundByIndex.filter {
+            $0.exists && !$0.frame.isEmpty && viewport.contains($0.frame)
+        }
+        guard images.count == 1, let thumbnail = images.first else { return nil }
+        let imageFrame = thumbnail.frame
+        guard frame.width > 0, frame.height > 0, frame.contains(imageFrame) else { return nil }
+        return (cell, CGVector(dx: (imageFrame.midX - frame.minX) / frame.width,
+                              dy: (imageFrame.midY - frame.minY) / frame.height))
+    }
+
+    private func closeAndReopenDocument(expecting expected: String) throws {
+        // Use the existing native Back route and the original document-browser
+        // thumbnail target. No source or document is written during reopening.
+        let deadline = ProcessInfo.processInfo.systemUptime + 28
+        let documentName = try XCTUnwrap(visible(app.navigationBars),
+                                       "One real document navigation bar is required").identifier
+        guard !documentName.isEmpty else {
+            XCTFail("The actual document must have an observable identity before closing")
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        let identity: [String: Any] = [
+            "phase": "before-native-close", "documentName": documentName,
+            "fileBrowserIdentifier": "\(documentName), cherri",
+            "expectedUTF16Length": expected.utf16.count
+        ]
+        let identityData = try JSONSerialization.data(withJSONObject: identity, options: [.sortedKeys])
+        print("[CHERRI_NATIVE_COLLECTION_DOCUMENT] \(try XCTUnwrap(String(data: identityData, encoding: .utf8)))")
+        try button("BackButton", deadline: deadline).tap()
+        let fileView = app.collectionViews["File View"]
+        let editors = app.textViews.matching(identifier: "cherriCodeEditor")
+        guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
+            editors.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }.isEmpty
+                && fileView.exists && fileView.isHittable
+        }), ProcessInfo.processInfo.systemUptime < deadline else {
+            attachFullSourceObservation("Document did not close to the native browser")
+            XCTFail("The real document must close to its local file browser within the reopening budget")
+            throw CocoaError(.userCancelled)
+        }
+        let savedDocument = fileView.cells.matching(identifier: "\(documentName), cherri")
+        // The filename renames; only the observed thumbnail opens the file.
+        // The original File View lazily realizes offscreen rows.
+        var target = fileThumbnailTarget(savedDocument, in: fileView)
+        while target == nil, ProcessInfo.processInfo.systemUptime < deadline {
+            guard fileView.exists && fileView.isHittable else { break }
+            fileView.swipeUp()
+            target = fileThumbnailTarget(savedDocument, in: fileView)
+        }
+        guard ProcessInfo.processInfo.systemUptime < deadline, let target else {
+            attachFullSourceObservation("Exact saved document missing from native browser")
+            XCTFail("Exactly one enabled, hittable saved document and its observed thumbnail are required")
+            throw CocoaError(.fileNoSuchFile)
+        }
+        target.cell.coordinate(withNormalizedOffset: target.point).tap()
+        guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
+            self.visible(editors) != nil
+        }), ProcessInfo.processInfo.systemUptime < deadline,
+              let reopenedEditor = visible(editors) else {
+            attachFullSourceObservation("Exact saved document failed to reopen")
+            XCTFail("Opening the exact saved document must restore its real editor within the same 28-second budget")
+            throw CocoaError(.userCancelled)
+        }
+        XCTAssertEqual(try XCTUnwrap(visible(app.navigationBars)).identifier, documentName,
+                       "The reopened editor must belong to the same actual document")
+        let persisted = wait(12) {
+            guard let source = reopenedEditor.value as? String else { return false }
+            return source.utf16.elementsEqual(expected.utf16)
+        }
+        if !persisted { attachFullSourceObservation("Full reopened source at persistence mismatch") }
+        XCTAssertTrue(persisted, "Closing and reopening the same real document must preserve every edited UTF-16 unit")
+        print("[CHERRI_NATIVE_COLLECTION_PERSISTENCE] nativeCloseAndReopen=true exactSourcePreserved=true")
+    }
+
     func testEditNestedListFromDictionaryCardPublishesExactSource() throws {
         continueAfterFailure = false
         app = XCUIApplication()
@@ -285,6 +392,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         }
         code.tap()
         expectSource(editor, fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
+        try closeAndReopenDocument(expecting: fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\""))
     }
 
     func testNativeUndoRedoRestoresVisualEditAndClearSourceUI() throws {
