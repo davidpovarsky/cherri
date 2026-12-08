@@ -21,7 +21,8 @@ import (
 const p15NativeCompleteSupplementHistoricalSchema = "cherri-native-complete-supplement-fixture/1"
 const p15NativeCompleteSupplementSchema = "cherri-native-complete-supplement-fixture/2"
 const p15NativeCompleteSupplementTriggerInputAuthorityProfile = "cherri-native-supplement-trigger-input/1"
-const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-source-symbols/1"
+const p15NativeCompleteSupplementSourceSymbolsAuthorityProfile = "cherri-native-supplement-source-symbols/1"
+const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-visual-source-maps/1"
 const p15NativeCompleteSupplementInputPath = "tests/language-v2/rp26-partial-marker-inputs.json"
 const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1f118b0161e029ab337b6c8dbd8433"
 
@@ -60,13 +61,26 @@ var p15NativeCompleteSupplementTriggerInputAuthorities = func() map[string]strin
 // The reviewed source-symbols change adds a request-owned optional output sink.
 // The original scenario programs, graph oracles and event authorities are exact.
 // Fresh exports identify these actual compiler files under a distinct profile.
-var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+var p15NativeCompleteSupplementSourceSymbolsAuthorities = func() map[string]string {
 	var current = make(map[string]string, len(p15NativeCompleteSupplementTriggerInputAuthorities))
 	for path, digest := range p15NativeCompleteSupplementTriggerInputAuthorities {
 		current[path] = digest
 	}
 	current["build_profile.go"] = "5c7b65dd3ef50a3be1e3f375eb1858d02d1b12a09f223ef574b97654ee08bf7e"
 	current["language_emit_adapter.go"] = "f42cdf1c287bd646575c5852c170f0c5aebe57885e70c9fcfa8246ffa8b48d30"
+	return current
+}()
+
+// The reviewed nested/function preview maps are opt-in request outputs. Keep the
+// source-symbols profile intact; fresh exports bind the actual later compiler
+// files without changing the original programs, graph oracles or event sets.
+var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+	var current = make(map[string]string, len(p15NativeCompleteSupplementSourceSymbolsAuthorities))
+	for path, digest := range p15NativeCompleteSupplementSourceSymbolsAuthorities {
+		current[path] = digest
+	}
+	current["build_profile.go"] = "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c"
+	current["language_emit_adapter.go"] = "07e0e167efc2ddebc050b27d5ea328d111301651632eab5da1fbb6271481358d"
 	return current
 }()
 
