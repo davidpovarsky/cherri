@@ -34,11 +34,11 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         }
     }
 
-    private func launch(_ language: String) {
+    private func launch(_ language: String, livePreview: Bool = false) {
         self.language = language
         app.launchArguments = ["--uitesting", "-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "he" ? "he_IL" : "en_US",
-                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')", "-Cherri.livePreview", "NO"]
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')", "-Cherri.livePreview", livePreview ? "YES" : "NO"]
         app.launch()
     }
 
@@ -167,10 +167,10 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                       "The actual local Cherri folder must open")
     }
 
-    private func prepareDocument(hebrew: Bool) throws {
+    private func prepareDocument(hebrew: Bool, livePreview: Bool = false) throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        launch("en")
+        launch("en", livePreview: livePreview)
         let deadline = ProcessInfo.processInfo.systemUptime + 28
         let editor = app.textViews["cherriCodeEditor"]
         // The recorded cold-launch AX tree stayed on Recents after an unscoped
@@ -232,7 +232,7 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                 .first(where: { $0.exists && $0.isHittable })).identifier
             XCTAssertFalse(documentName.isEmpty)
             app.terminate()
-            launch("he")
+            launch("he", livePreview: livePreview)
             let reopenDeadline = ProcessInfo.processInfo.systemUptime + 28
             let fileView = app.collectionViews["File View"]
             let savedDocument = fileView.cells.matching(identifier: "\(documentName), cherri")
@@ -685,5 +685,332 @@ extension NativeCrossScopeSourceEditingUITests {
         retained.tap()
         try expectSource("")
         XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists })
+    }
+}
+
+
+// Owner-reported native editor regressions. These controls exercise the shipped
+// document browser, UITextView, original action cards and real system gestures.
+// Screenshots and full source are retained before any code-focus transition.
+extension NativeCrossScopeSourceEditingUITests {
+    private func recoveryBoth() throws {
+        try button("workspaceDisplayModeMenu").tap()
+        try button("workspaceMode_both").tap()
+        let editor = app.textViews["cherriCodeEditor"]
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        XCTAssertTrue(wait(8) { editor.exists && editor.isHittable && preview.exists && preview.isHittable },
+                      "Both production editors must be visible together")
+    }
+
+    private func recoveryCompiled() throws {
+        XCTAssertTrue(wait(15) {
+            self.app.staticTexts["compiledStatusText"].exists
+                && !self.app.staticTexts["pendingPreviewStatusText"].exists
+                && !self.app.staticTexts["diagnosticStatusText"].exists
+        }, "The current source must compile automatically without a Build tap")
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    private func recoveryObserve(_ stage: String, expected: String, seconds: TimeInterval = 2) throws {
+        let editor = app.textViews["cherriCodeEditor"]
+        let started = ProcessInfo.processInfo.systemUptime
+        let matched = wait(seconds) {
+            editor.exists && editor.isHittable
+                && (editor.value as? String)?.utf16.elementsEqual(expected.utf16) == true
+        }
+        let actual = editor.exists ? (editor.value as? String ?? "<missing value>") : "<missing editor>"
+        let row: [String: Any] = [
+            "schema": "cherri-native-recovery-ui/1", "stage": stage, "language": language,
+            "expectedSource": expected, "observedSource": actual,
+            "sourceMatchedUTF16": matched, "observationSeconds": ProcessInfo.processInfo.systemUptime - started,
+            "keyboardVisible": app.keyboards.firstMatch.exists,
+            "editorFrame": editor.exists ? String(describing: editor.frame) : "<missing>",
+            "appFrame": String(describing: app.frame),
+            "compiledCurrent": app.staticTexts["compiledStatusText"].exists
+                && !app.staticTexts["pendingPreviewStatusText"].exists,
+        ]
+        let bytes = try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys, .prettyPrinted])
+        let proof = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+        proof.name = stage + " — complete source observation"
+        proof.lifetime = .keepAlways
+        add(proof)
+        attach(stage)
+        XCTAssertTrue(matched, "Visible source must change before code focus, submit, save or manual compilation")
+    }
+
+    private func recoveryField(_ identifier: String, scroll: Bool = true) throws -> XCUIElement {
+        let query = app.descendants(matching: .any).matching(identifier: identifier)
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        for attempt in 0..<6 {
+            if let field = visible(query) { return field }
+            guard scroll, attempt < 5, preview.exists && preview.isHittable else { break }
+            preview.swipeUp()
+        }
+        attach("Recovery missing actual field " + identifier)
+        XCTFail("The actual native field must be visible: \(identifier)")
+        throw CocoaError(.userCancelled)
+    }
+
+    private func recoveryHistory(_ identifier: String, expected: String) throws {
+        func row() -> XCUIElement? {
+            visible(app.descendants(matching: .any).matching(identifier: identifier))
+        }
+        let options = try button("workspaceOptionsButton")
+        let overflow = options.identifier != "workspaceOptionsButton"
+        options.tap()
+        if overflow {
+            let anchor = app.navigationBars.descendants(matching: .any)
+                .matching(identifier: "workspaceOptionsButton")
+            XCTAssertTrue(wait(4) { row() != nil || self.visible(anchor) != nil })
+            if row() == nil { try XCTUnwrap(visible(anchor)).tap() }
+        }
+        XCTAssertTrue(wait(8) { row() != nil })
+        let action = try XCTUnwrap(row())
+        XCTAssertTrue(action.isEnabled && action.isHittable)
+        action.tap()
+        try recoveryObserve("Shared " + identifier, expected: expected)
+    }
+
+    private func recoveryDrag(from source: Int, to target: Int, after: Bool) throws {
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        let headerQuery = app.descendants(matching: .any).matching(identifier: "nativeActionDrag_\(source)")
+        let targetQuery = app.descendants(matching: .any).matching(identifier: "nativeAction_\(target)")
+        XCTAssertTrue(preview.exists && preview.isHittable)
+        XCTAssertTrue(headerQuery.firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(targetQuery.firstMatch.waitForExistence(timeout: 8))
+        let header = headerQuery.firstMatch
+        let card = targetQuery.firstMatch
+        var ready = false
+        var start = CGPoint.zero
+        var end = CGPoint.zero
+        for _ in 0..<6 {
+            let viewport = app.frame.intersection(preview.frame).insetBy(dx: 6, dy: 6)
+            start = CGPoint(x: header.frame.midX, y: header.frame.midY)
+            end = CGPoint(x: card.frame.midX,
+                          y: after ? card.frame.maxY - 8 : card.frame.minY + 8)
+            if header.exists && header.isHittable && card.exists
+                && viewport.contains(start) && viewport.contains(end) {
+                ready = true
+                break
+            }
+            if max(start.y, end.y) > viewport.maxY { preview.swipeUp() }
+            else if min(start.y, end.y) < viewport.minY { preview.swipeDown() }
+            else { break }
+        }
+        XCTAssertTrue(ready, "The measured header and insertion edge must be visible before a real drag")
+        XCTAssertGreaterThan(header.frame.width, 80, "The whole title area must lift, not a tiny drag handle")
+        XCTAssertGreaterThanOrEqual(header.frame.height, 44, "The native header must provide a touch-sized lift target")
+        attach("Full native header before actual insertion-edge drag")
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: start.x, dy: start.y))
+            .press(forDuration: 1.0,
+                   thenDragTo: origin.withOffset(CGVector(dx: end.x, dy: end.y)),
+                   withVelocity: .slow, thenHoldForDuration: 0.15)
+        attach("Actual native state after insertion-edge drag")
+    }
+
+    private func recoveryCloseReopen(expected: String) throws {
+        let deadline = ProcessInfo.processInfo.systemUptime + 28
+        let documentName = try XCTUnwrap(visible(app.navigationBars)).identifier
+        XCTAssertFalse(documentName.isEmpty)
+        try button("BackButton", deadline: deadline).tap()
+        let fileView = app.collectionViews["File View"]
+        let editor = app.textViews["cherriCodeEditor"]
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+            (!editor.exists || !editor.isHittable) && fileView.exists && fileView.isHittable
+        })
+        let row = fileView.cells.matching(identifier: "\(documentName), cherri")
+        var target = fileThumbnailTarget(row, in: fileView)
+        while target == nil && ProcessInfo.processInfo.systemUptime < deadline {
+            guard fileView.exists && fileView.isHittable else { break }
+            fileView.swipeUp()
+            target = fileThumbnailTarget(row, in: fileView)
+        }
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+        let saved = try XCTUnwrap(target, "The exact saved document must exist in the native browser")
+        saved.cell.coordinate(withNormalizedOffset: saved.point).tap()
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+            editor.exists && editor.isHittable
+        })
+        XCTAssertEqual(try XCTUnwrap(visible(app.navigationBars)).identifier, documentName)
+        try recoveryObserve("Native close and reopen preserved every source byte", expected: expected, seconds: 12)
+    }
+
+    private func recoveryShowWrap(hebrew: Bool) throws {
+        let text = hebrew ? "שלום דוד" : "Hello David"
+        original = "show(\"\(text)\")"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        try recoveryObserve("One authored show with no trailing newline", expected: original)
+        try openWrap("Wrap in If")
+        XCTAssertTrue(app.buttons["nativeWrapApply"].isEnabled)
+        app.buttons["nativeWrapApply"].tap()
+        XCTAssertTrue(wait(20) { !self.app.buttons["nativeWrapApply"].exists },
+                      "A normal authored show must wrap through the real sheet")
+        XCTAssertFalse(app.staticTexts["nativeWrapError"].exists)
+        let wrapped = "if true {\nshow(\"\(text)\")\n}"
+        try recoveryObserve("Actual show wrapped in If without EOF newline", expected: wrapped)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: wrapped)
+        try recoveryCompiled()
+    }
+
+    func testRecoveryShowWrapWithoutFinalNewlineEnglish() throws {
+        try recoveryShowWrap(hebrew: false)
+    }
+
+    func testRecoveryShowWrapWithoutFinalNewlineHebrew() throws {
+        try recoveryShowWrap(hebrew: true)
+    }
+
+    private func recoveryThreeActionDrag(hebrew: Bool) throws {
+        original = "wait(1)\nwait(2)\nwait(3)\n"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        try recoveryDrag(from: 0, to: 2, after: true)
+        try recoveryBoth()
+        let moved = "wait(2)\nwait(3)\nwait(1)\n"
+        try recoveryObserve("First actual action moved after third", expected: moved)
+        try recoveryCompiled()
+        try selectPane("preview")
+        for (index, value) in ["2", "3", "1"].enumerated() {
+            XCTAssertEqual(try recoveryField("nativeParameter_\(index)_WFDelayTime").value as? String, value)
+        }
+        app.scrollViews["nativeShortcutPreview"].swipeDown()
+        try recoveryDrag(from: 2, to: 0, after: false)
+        try recoveryBoth()
+        try recoveryObserve("Last actual action returned before first", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: moved)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: original)
+        try recoveryCompiled()
+    }
+
+    func testRecoveryThreeActionHeaderDragEnglish() throws {
+        try recoveryThreeActionDrag(hebrew: false)
+    }
+
+    func testRecoveryThreeActionHeaderDragHebrew() throws {
+        try recoveryThreeActionDrag(hebrew: true)
+    }
+
+    private func recoveryCrossScopeDrag(hebrew: Bool) throws {
+        original = "wait(9)\nif true {\n  wait(11)\n}\nwait(7)\n"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        // Original compiler: Wait0, generated Number1, If2, Wait3, End4, Wait5.
+        try recoveryDrag(from: 0, to: 3, after: false)
+        try recoveryBoth()
+        let inside = "if true {\nwait(9)\n  wait(11)\n}\nwait(7)\n"
+        try recoveryObserve("Actual action inserted inside If", expected: inside)
+        try recoveryCompiled()
+        try selectPane("preview")
+        app.scrollViews["nativeShortcutPreview"].swipeDown()
+        // Current graph: generated Number0, If1, Wait2, Wait3, End4, Wait5.
+        try recoveryDrag(from: 2, to: 1, after: false)
+        try recoveryBoth()
+        try recoveryObserve("Actual action moved outside If", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: inside)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: original)
+        try recoveryCompiled()
+    }
+
+    func testRecoveryHeaderDragIntoAndOutOfIfEnglish() throws {
+        try recoveryCrossScopeDrag(hebrew: false)
+    }
+
+    func testRecoveryHeaderDragIntoAndOutOfIfHebrew() throws {
+        try recoveryCrossScopeDrag(hebrew: true)
+    }
+
+    private func recoveryInlineEdits(hebrew: Bool) throws {
+        original = "show(\"Seed\")\nwait(2)\n"
+        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        let field = try recoveryField("nativeParameter_0_Text")
+        field.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        // Dispatch to the current first responder. Repeated field.typeText or
+        // tap calls could reacquire focus and conceal the reported regression.
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText("A")
+        try recoveryObserve("First scalar input before any focus transition",
+                            expected: "show(\"A\")\nwait(2)\n")
+        for (suffix, expected) in [("ב", "Aב"), ("\u{05B0}", "Aב\u{05B0}"), ("🙂", "Aב\u{05B0}🙂")] {
+            app.typeText(suffix)
+            try recoveryObserve("One Unicode input event " + expected,
+                                expected: "show(\"\(expected)\")\nwait(2)\n")
+            XCTAssertTrue(app.keyboards.firstMatch.exists)
+        }
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(XCUIKeyboardKey.delete.rawValue)
+        let emptied = "show(\"\")\nwait(2)\n"
+        try recoveryObserve("Empty scalar source while its keyboard remains open", expected: emptied)
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
+
+        let rapid = hebrew ? "שלום דוד🙂e\u{0301} 0123456789" : "Rapid David🙂e\u{0301} 0123456789"
+        app.typeText(rapid)
+        try recoveryObserve("Rapid scalar typing retained all Unicode units",
+                            expected: "show(\"\(rapid)\")\nwait(2)\n")
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
+        app.typeText(XCUIKeyboardKey.delete.rawValue + "!")
+        let changed = String(rapid.dropLast()) + "!"
+        try recoveryObserve("Backspace and replacement without leaving scalar",
+                            expected: "show(\"\(changed)\")\nwait(2)\n")
+        let secondLine = hebrew ? "שורה שנייה" : "Second line"
+        app.typeText("\n" + secondLine)
+        try recoveryObserve("Multiline scalar source before focus transition",
+                            expected: "show(\"\(changed)\\n\(secondLine)\")\nwait(2)\n")
+        XCTAssertTrue(app.keyboards.firstMatch.exists)
+
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(XCUIKeyboardKey.delete.rawValue)
+        try recoveryObserve("Second empty edit before deletion", expected: emptied)
+        try recoveryCompiled()
+        try reveal("nativeActionOptions_0").tap()
+        try button(hebrew ? "מחיקה" : "Delete").tap()
+        let confirmation = app.alerts.firstMatch
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        let apply = confirmation.buttons[hebrew ? "החלה" : "Apply"]
+        XCTAssertTrue(apply.exists && apply.isHittable && apply.isEnabled)
+        apply.tap()
+        let deleted = "wait(2)\n"
+        try recoveryObserve("Confirmed action deletion updates visible code immediately", expected: deleted)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: emptied)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: deleted)
+        try recoveryCompiled()
+
+        let editor = app.textViews["cherriCodeEditor"]
+        editor.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeKey("a", modifierFlags: .command)
+        let fromCode = hebrew ? "קוד אל אריח" : "Code to tile"
+        let finalSource = "show(\"\(fromCode)\")\nwait(7)"
+        app.typeText(finalSource)
+        try recoveryObserve("Actual code input preserved without trailing newline", expected: finalSource)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField("nativeParameter_0_Text").value as? String, fromCode,
+                       "Typing code must update the actual native tile automatically")
+        try recoveryObserve("Code-to-tile result before save or focus-dependent rebuild", expected: finalSource)
+        try recoveryCloseReopen(expected: finalSource)
+    }
+
+    func testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish() throws {
+        try recoveryInlineEdits(hebrew: false)
+    }
+
+    func testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew() throws {
+        try recoveryInlineEdits(hebrew: true)
     }
 }
