@@ -40,27 +40,19 @@ struct NativeShortcutPreview: View {
     @State private var showStructureConfirmation = false
     @State private var structureError: String?
     @StateObject private var dragSession = NativeStructureDragSession()
+    @StateObject private var renderCache = NativeShortcutRenderCache()
 
     private let presentation = NativeShortcutPresentation.bundled
 
-    private struct ActionMetadata: Decodable {
-        let title: String?
-        let params: [String: String]?
-    }
-
-    private var metadata: [String: ActionMetadata] {
-        guard let data = actionMetadataJSON?.data(using: .utf8) else { return [:] }
-        return (try? JSONDecoder().decode([String: ActionMetadata].self, from: data)) ?? [:]
-    }
-
     var body: some View {
-        if let actions = try? NativeShortcutAction.decode(compiled.plist),
-           let root = try? PropertyListSerialization.propertyList(from: compiled.plist, options: [], format: nil),
-           let workflow = root as? [String: Any] {
-            let planner = try? NativeShortcutStructureEditor(compiled: compiled)
-            let sourceRegions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
-            let mapped = NativeSourceParameterTransaction.mappedRegions(compiled: compiled, all: sourceRegions, actions: actions)
-            let referenceContext = NativeRichValue.Context(actions: actions)
+        if let snapshot = renderCache.value(compiled: compiled, catalog: catalog,
+                                            metadataJSON: actionMetadataJSON) {
+            let actions = snapshot.actions
+            let workflow = snapshot.workflow
+            let planner = snapshot.planner
+            let sourceRegions = snapshot.sourceRegions
+            let mapped = snapshot.mapped
+            let referenceContext = snapshot.referenceContext
             ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 10) {
@@ -79,6 +71,8 @@ struct NativeShortcutPreview: View {
                     ForEach(actions.map { IdentifiedAction(id: actionIdentity($0.id), action: $0) }) { item in
                         let action = item.action
                         card(action, planner: planner, mapped: mapped[action.id] ?? [],
+                             actionMetadata: snapshot.metadata[action.identifier],
+                             entries: snapshot.catalogByIdentifier[action.identifier] ?? [],
                              referenceContext: referenceContext, onJump: { index in
                                 withAnimation { proxy.scrollTo(actionIdentity(index), anchor: .center) }
                              })
@@ -188,12 +182,11 @@ struct NativeShortcutPreview: View {
 
     private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?,
                       mapped: [NativeSourceExpressionIndex.Region],
+                      actionMetadata: NativePreviewActionMetadata?, entries: [CherriActionInfo],
                       referenceContext: NativeRichValue.Context, onJump: @escaping (Int) -> Void) -> some View {
         let model = WorkflowAction(identifier: action.identifier,
                                    controlFlowMode: action.controlMode.flatMap(WorkflowAction.ControlFlowMode.init(rawValue:)))
         let definition = presentation?.descriptor(for: action.identifier)
-        let entries = catalog.filter { $0.shortcutIdentifier == action.identifier }
-        let actionMetadata = metadata[action.identifier]
         let title = groupTitle(definition, mode: action.controlMode)
             ?? definition?.title
             ?? actionMetadata?.title
@@ -286,7 +279,7 @@ struct NativeShortcutPreview: View {
 
     private func actionParameters(_ action: NativeShortcutAction, keys: [String],
                                   definition: NativeShortcutPresentation.Descriptor?,
-                                  actionMetadata: ActionMetadata?, entries: [CherriActionInfo],
+                                  actionMetadata: NativePreviewActionMetadata?, entries: [CherriActionInfo],
                                   mapped: [NativeSourceExpressionIndex.Region],
                                   referenceContext: NativeRichValue.Context,
                                   onJump: @escaping (Int) -> Void) -> some View {
@@ -391,7 +384,7 @@ struct NativeShortcutPreview: View {
     }
 
     private func parameterTitle(_ key: String, descriptor: NativeShortcutPresentation.Descriptor?,
-                                metadata: ActionMetadata?, entries: [CherriActionInfo]) -> String {
+                                metadata: NativePreviewActionMetadata?, entries: [CherriActionInfo]) -> String {
         if let label = descriptor?.parameters?[key] { return label }
         if let label = metadata?.params?[key] { return label }
         let labels = Set(entries.flatMap { $0.parameters ?? [] }.filter { $0.key == key }.map(\.name))
