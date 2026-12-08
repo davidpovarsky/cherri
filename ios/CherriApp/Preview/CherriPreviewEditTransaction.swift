@@ -67,7 +67,7 @@ struct CherriPreviewEditTransaction {
         return true
     }
 
-    private static func expression(for value: ShortcutPreviewValue) -> String {
+    static func expression(for value: ShortcutPreviewValue) -> String {
         switch value {
         case .string(let value):
             // Match syntax/format_literals.go's Cherri vocabulary. JSON and

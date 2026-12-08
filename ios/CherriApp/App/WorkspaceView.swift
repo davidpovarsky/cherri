@@ -61,6 +61,10 @@ struct WorkspaceView: View {
     @State private var preferredDisplayMode: CherriWorkspaceDisplayMode?
     @AppStorage("Cherri.workspaceCodeFraction") private var codeFraction = 0.5
     @State private var compiled: CompiledShortcut?
+    @State private var actionIdentities: [Int: UUID] = [:]
+    @State private var liveSourceEdits: CherriLiveSourceEdits?
+    @State private var sourceEditAuthorizations: [CherriLiveSourceEdits] = []
+    @State private var structuralValidation: PendingStructureValidation?
     @State private var diagnostic: CompilationDiagnostic?
     @State private var diagnostics: [CompilationDiagnostic] = []
     @State private var actionCatalog: [CherriActionInfo] = []
@@ -82,6 +86,13 @@ struct WorkspaceView: View {
     @State private var actionsProviderSession = ActionsProviderSession()
     @State private var actionsProviderNotice: String?
     @State private var isActivatingActionsProvider = false
+
+    private struct PendingStructureValidation {
+        let request: CherriEditorBuildRequest
+        let actualMode: String
+        let identityOrder: [Int?]
+        let verify: (Data) throws -> Void
+    }
 
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.workspaceBody, documentID: document.startupObservationID)
@@ -219,13 +230,20 @@ struct WorkspaceView: View {
             }
         }
         .onChange(of: currentBuildRequest) { _, request in
-            // Results describe one exact UTF-16 source, mode and name even when
-            // live preview is disabled. A visual edit may already have published
-            // a rebuilt result for this new request; preserve that matching result.
+            // Retain the mounted preview while this document is being rebuilt.
+            // Its explicit pending state must never present stale output as a
+            // current compilation or remove a field that is receiving input.
             if compiled?.sourceRequest != request {
-                compiled = nil
                 signedURL = nil
+                if compiled?.sourceRequest.document?.documentID != request.document?.documentID
+                    || compiled?.sourceRequest.mode != request.mode {
+                    compiled = nil
+                    actionIdentities = [:]
+                    sourceEditAuthorizations = []
+                }
             }
+            if liveSourceEdits?.request != request { liveSourceEdits = nil }
+            if structuralValidation?.request != request { structuralValidation = nil }
             if publishedBuildRequest != request {
                 diagnostic = nil
                 diagnostics = []
@@ -237,7 +255,8 @@ struct WorkspaceView: View {
             request: CherriLivePreviewRequest(request: currentBuildRequest, isApplyingPreviewEdit: isApplyingPreviewEdit),
             generation: actionsProviderSession.generation
         )) {
-            guard livePreview, !isImporting, !isApplyingPreviewEdit else { return }
+            guard livePreview || liveSourceEdits != nil,
+                  !isImporting, !isApplyingPreviewEdit else { return }
             // An empty document has no preview to render. Keep editor metadata
             // available without starting the compiler or WebKit during opening.
             guard !document.text.isEmpty else {
@@ -253,6 +272,9 @@ struct WorkspaceView: View {
             // A committed visual edit already rebuilt this exact request.
             // A changed source paused by that edit still resumes through task identity.
             guard compiled?.sourceRequest != currentBuildRequest else { return }
+            // A failed structural graph check remains authoritative for this
+            // exact draft; ending its task must not retry through a weaker path.
+            guard publishedBuildRequest != currentBuildRequest || diagnostic == nil else { return }
             try? await Task.sleep(for: .milliseconds(650))
             guard !Task.isCancelled else { return }
             await build(signed: false, liveBuild: true)
@@ -276,7 +298,7 @@ struct WorkspaceView: View {
             Label("Sign", systemImage: "checkmark.seal.fill")
         }
         .accessibilityIdentifier("signButton")
-        .disabled(isBusy || currentProviderBuildIssue != nil)
+        .disabled(isBusy || currentProviderBuildIssue != nil || structuralValidation != nil)
     }
 
     private var workspaceDisplayModeMenu: some View {
@@ -318,11 +340,13 @@ struct WorkspaceView: View {
                 Label("Undo Source Edit", systemImage: "arrow.uturn.backward")
             }
             .accessibilityIdentifier("undoSourceButton")
+            .keyboardShortcut("z", modifiers: .command)
             .disabled(isBusy || !sourceEditor.canUndo)
             Button { sourceEditor.redo() } label: {
                 Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
             }
             .accessibilityIdentifier("redoSourceButton")
+            .keyboardShortcut("z", modifiers: [.command, .shift])
             .disabled(isBusy || !sourceEditor.canRedo)
             Divider()
             Button { presentEditorFind(replacing: false) } label: {
@@ -433,7 +457,45 @@ struct WorkspaceView: View {
     }
 
     private var isBusy: Bool {
-        isCompiling || isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
+        isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
+    }
+
+    private var previewCanEdit: Bool {
+        guard !isBusy, let compiled else { return false }
+        return compiled.sourceRequest == currentBuildRequest
+            || liveSourceEdits?.matches(compiled: compiled, request: currentBuildRequest) == true
+    }
+
+    @MainActor
+    private func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil) {
+        if let edits = liveSourceEdits, edits.request == result.sourceRequest {
+            rememberSourceAuthorization(edits)
+        }
+        let actions = (try? NativeShortcutAction.decode(result.plist)) ?? []
+        let previous = compiled.flatMap { try? NativeShortcutAction.decode($0.plist) }
+        let sameLayout = previous?.map(\.identifier) == actions.map(\.identifier)
+        var identities: [Int: UUID] = [:]
+        for action in actions {
+            if let order = identityOrder, order.count == actions.count,
+               action.id < order.count, let oldIndex = order[action.id] {
+                identities[action.id] = actionIdentities[oldIndex] ?? UUID()
+            } else if identityOrder == nil, sameLayout {
+                identities[action.id] = actionIdentities[action.id] ?? UUID()
+            } else {
+                identities[action.id] = UUID()
+            }
+        }
+        actionIdentities = identities
+        compiled = result
+    }
+
+    @MainActor
+    private func rememberSourceAuthorization(_ edits: CherriLiveSourceEdits) {
+        sourceEditAuthorizations.removeAll { $0.original.id == edits.original.id }
+        sourceEditAuthorizations.append(edits)
+        if sourceEditAuthorizations.count > 8 {
+            sourceEditAuthorizations.removeFirst(sourceEditAuthorizations.count - 8)
+        }
     }
 
     private var languageDocumentRegistration: CherriLanguageDocumentRegistration {
@@ -495,16 +557,31 @@ struct WorkspaceView: View {
     private var previewPane: some View {
         VStack(spacing: 0) {
             if let compiled {
+                // Keep the status row mounted at one height. Finishing a
+                // compilation must not move the focused field or its scroll view.
+                let pending = compiled.sourceRequest != currentBuildRequest
+                Label(NativePreviewControlText.text(pending
+                    ? (diagnostic == nil ? "Updating preview…" : "Preview is from the last valid source")
+                    : "Source synchronized"),
+                      systemImage: pending
+                        ? (diagnostic == nil ? "arrow.triangle.2.circlepath" : "exclamationmark.triangle")
+                        : "checkmark.circle")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .accessibilityIdentifier(pending ? "nativePreviewPendingSource" : "nativePreviewSynchronizedSource")
                 NativeShortcutPreview(
                     compiled: compiled,
                     catalog: actionCatalog,
                     actionMetadataJSON: previewActionMetadataJSON,
                     isPresented: displayMode.showsPreview,
                     onEdit: { edit in
-                        Task { @MainActor in
-                            handlePreviewEdit(edit, rendered: compiled)
-                        }
+                        handlePreviewEdit(edit, rendered: compiled)
                     },
+                    actionIdentities: actionIdentities,
+                    scalarValues: liveSourceEdits?.scalarValues ?? [:],
                     onStructureEdit: { operation in
                         handleStructureEdit(operation, rendered: compiled)
                     },
@@ -515,9 +592,10 @@ struct WorkspaceView: View {
                         try await handleSourceParameterEdit(edit, rendered: compiled)
                     }
                 )
-                // Draft values and focus belong to this immutable compilation.
-                .id(compiled.id)
-                .allowsHitTesting(!isBusy)
+                // The document owns focus and draft identity. A compilation is
+                // replaceable derived data, not a new editor instance.
+                .id(document.sourceUndoSnapshot.documentID)
+                .allowsHitTesting(previewCanEdit)
             } else {
                 // A placeholder must not instantiate an invisible WKWebView.
                 // The editor remains the same sibling when compiled data arrives.
@@ -581,6 +659,10 @@ struct WorkspaceView: View {
                     .accessibilityIdentifier("diagnosticStatusText")
                     .accessibilityValue(lastBuildOutcome)
                     .lineLimit(2)
+            } else if let compiled, compiled.sourceRequest != currentBuildRequest {
+                Image(systemName: "arrow.triangle.2.circlepath")
+                Text(NativePreviewControlText.text("Preview is updating…"))
+                    .accessibilityIdentifier("pendingPreviewStatusText")
             } else if let compiled {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(.green)
@@ -761,6 +843,9 @@ struct WorkspaceView: View {
     @MainActor
     private func build(signed: Bool, liveBuild: Bool = false) async {
         guard !Task.isCancelled, !isApplyingPreviewEdit, !isActivatingActionsProvider else { return }
+        // A structural draft whose verification has not finished cannot be
+        // submitted to signing. A successful ordinary Build clears this gate.
+        guard !signed || structuralValidation == nil else { return }
         if let issue = currentProviderBuildIssue {
             compiled = nil
             signedURL = nil
@@ -818,7 +903,17 @@ struct WorkspaceView: View {
                   providerBuildIssue(source: request.source) == nil
             else { return }
 
-            compiled = result
+            let identityOrder: [Int?]?
+            if let validation = structuralValidation, validation.request == request {
+                guard result.actualMode == validation.actualMode else { throw NativeStructureError.stale }
+                try validation.verify(result.plist)
+                identityOrder = validation.identityOrder
+            } else {
+                identityOrder = nil
+            }
+            adoptCompilation(result, identityOrder: identityOrder)
+            structuralValidation = nil
+            liveSourceEdits = nil
             publishedBuildRequest = request
             lastBuildOutcome = signed ? "Signing succeeded" : "Build succeeded"
             diagnostic = nil
@@ -860,7 +955,6 @@ struct WorkspaceView: View {
                 return
             }
 
-            compiled = nil
             publishedBuildRequest = request
             lastBuildOutcome = signed ? "Signing failed" : "Build failed"
             diagnostic = compilerError
@@ -900,7 +994,6 @@ struct WorkspaceView: View {
                 line: 1,
                 column: 1
             )
-            compiled = nil
             publishedBuildRequest = request
             lastBuildOutcome = signed ? "Signing failed" : "Build failed"
             diagnostic = diag
@@ -971,21 +1064,38 @@ struct WorkspaceView: View {
     private func handlePreviewEdit(_ edit: ShortcutPreviewEdit, rendered: CompiledShortcut? = nil) {
         guard !isBusy, currentProviderBuildIssue == nil, let current = compiled else { return }
         let original = rendered ?? current
-        guard original.id == current.id, original.sourceRequest == currentBuildRequest else {
-            diagnostic = CompilationDiagnostic(message: "The preview is out of date. Build the current source before editing it.", line: 1, column: 1)
-            return
-        }
-
-        previewEditGeneration += 1
-        buildRequestGeneration += 1
-        let transaction = CherriPreviewEditTransaction(
-            original: original, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
-        )
-        // Claim the edit before scheduling work. The old source, plist and
-        // signed export remain committed while mapping/rebuilding is in flight.
-        isApplyingPreviewEdit = true
-        Task { @MainActor in
-            await syncPreviewEditToSource(edit, transaction: transaction)
+        guard original.id == current.id else { return }
+        do {
+            let edits: CherriLiveSourceEdits
+            if let pending = liveSourceEdits,
+               pending.matches(compiled: original, request: currentBuildRequest) {
+                edits = pending
+            } else {
+                guard original.sourceRequest == currentBuildRequest else {
+                    throw CherriLiveSourceEdits.Failure.stale
+                }
+                edits = CherriLiveSourceEdits(original: original)
+            }
+            let updated = try edits.applying(edit, current: currentBuildRequest)
+            guard updated.request != currentBuildRequest else { return }
+            // No await separates validation, the document write, and the actual
+            // CodeEditor text-storage update. Recompilation is derived work.
+            try sourceEditor.publish(updated.request.source, actionName: "Edit Parameter")
+            guard updated.request == currentBuildRequest else {
+                throw CherriLiveSourceEdits.Failure.stale
+            }
+            previewEditGeneration += 1
+            buildRequestGeneration += 1
+            isCompiling = false
+            liveSourceEdits = updated
+            if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = original.sourceRequest.source }
+            signedURL = nil
+            diagnostic = nil
+            diagnostics = []
+            publishedBuildRequest = nil
+            lastBuildOutcome = ""
+        } catch {
+            diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
         }
     }
 
@@ -1012,7 +1122,7 @@ struct WorkspaceView: View {
             publish: { source, rebuilt in
                 try sourceEditor.publish(source, actionName: "Edit Parameter")
                 if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                compiled = rebuilt
+                adoptCompilation(rebuilt)
                 diagnostic = nil
                 diagnostics = []
                 signedURL = nil
@@ -1031,40 +1141,63 @@ struct WorkspaceView: View {
             diagnostic = CompilationDiagnostic(message: NativeStructureError.stale.localizedDescription, line: 1, column: 1)
             return
         }
-        previewEditGeneration += 1
-        buildRequestGeneration += 1
-        let transaction = CherriPreviewEditTransaction(
-            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
-        )
-        isApplyingPreviewEdit = true
-        Task { @MainActor in
-            defer {
-                if transaction.editGeneration == previewEditGeneration {
-                    isApplyingPreviewEdit = false
+        do {
+            // The original planner checks the complete current graph, ownership
+            // and source spans before any mutation. Publish its exact source now.
+            let plan = try NativeShortcutStructureEditor(compiled: rendered).plan(operation)
+            guard let source = plan.source else { throw NativeStructureError.unsafeSource }
+            guard try sourceEditor.publish(source, actionName: "Edit Actions") else { return }
+            let request = currentBuildRequest
+            structuralValidation = PendingStructureValidation(request: request,
+                actualMode: rendered.actualMode, identityOrder: plan.identityOrder, verify: plan.verify)
+            previewEditGeneration += 1
+            buildRequestGeneration += 1
+            let generation = previewEditGeneration
+            let buildGeneration = buildRequestGeneration
+            liveSourceEdits = nil
+            isApplyingPreviewEdit = true
+            isCompiling = false
+            signedURL = nil
+            diagnostic = nil
+            diagnostics = []
+            publishedBuildRequest = nil
+            if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
+            Task { @MainActor in
+                defer {
+                    if generation == previewEditGeneration { isApplyingPreviewEdit = false }
+                }
+                func isCurrent() -> Bool {
+                    !Task.isCancelled && generation == previewEditGeneration
+                        && buildGeneration == buildRequestGeneration
+                        && request == currentBuildRequest && currentProviderBuildIssue == nil
+                }
+                do {
+                    let rebuilt = try await CherriCompiler.compile(request: request)
+                    guard isCurrent() else { return }
+                    guard rebuilt.sourceRequest == request, rebuilt.actualMode == rendered.actualMode else {
+                        throw NativeStructureError.stale
+                    }
+                    // Retain the original full graph verification. An invalid
+                    // result never becomes the preview or a signed export.
+                    try plan.verify(rebuilt.plist)
+                    guard isCurrent() else { return }
+                    adoptCompilation(rebuilt, identityOrder: plan.identityOrder)
+                    structuralValidation = nil
+                    publishedBuildRequest = request
+                    lastBuildOutcome = "Build succeeded"
+                    await refreshActionCatalog()
+                } catch {
+                    guard isCurrent() else { return }
+                    // The authored draft remains visible and undoable, just as
+                    // invalid source typed in the code pane does.
+                    diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
+                    diagnostics = [diagnostic!]
+                    publishedBuildRequest = request
+                    lastBuildOutcome = "Build failed"
                 }
             }
-            do {
-                let published = try await NativeShortcutStructureEditor.apply(
-                    operation, transaction: transaction, operations: .live,
-                    isCurrent: { previewEditIsCurrent(transaction) },
-                    publish: { source, rebuilt in
-                        try sourceEditor.publish(source, actionName: "Edit Actions")
-                        if sourceBeforePreviewEdits == nil {
-                            sourceBeforePreviewEdits = rendered.sourceRequest.source
-                        }
-                        compiled = rebuilt
-                        diagnostic = nil
-                        diagnostics = []
-                        signedURL = nil
-                        publishedBuildRequest = rebuilt.sourceRequest
-                        lastBuildOutcome = "Build succeeded"
-                    }
-                )
-                if published { await refreshActionCatalog() }
-            } catch {
-                guard !Task.isCancelled, previewEditIsCurrent(transaction) else { return }
-                diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
-            }
+        } catch {
+            diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
         }
     }
 
@@ -1086,19 +1219,21 @@ struct WorkspaceView: View {
                 isApplyingPreviewEdit = false
             }
         }
+        var identityOrder: [Int?]?
         let published = try await request.apply(
             actionIndex: actionIndex, transaction: transaction,
             isCurrent: { previewEditIsCurrent(transaction) },
             publish: { source, rebuilt in
                 try sourceEditor.publish(source, actionName: NativeStructureWrapText.text("Wrap"))
                 if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                compiled = rebuilt
+                adoptCompilation(rebuilt, identityOrder: identityOrder)
                 diagnostic = nil
                 diagnostics = []
                 signedURL = nil
                 publishedBuildRequest = rebuilt.sourceRequest
                 lastBuildOutcome = "Build succeeded"
-            }
+            },
+            prepared: { identityOrder = $0.identityOrder }
         )
         if published { await refreshActionCatalog() }
         return published
@@ -1110,40 +1245,6 @@ struct WorkspaceView: View {
             compiled: compiled, request: currentBuildRequest,
             buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
         )
-    }
-
-    @MainActor
-    private func syncPreviewEditToSource(_ edit: ShortcutPreviewEdit, transaction: CherriPreviewEditTransaction) async {
-        defer {
-            if transaction.editGeneration == previewEditGeneration {
-                isApplyingPreviewEdit = false
-            }
-        }
-
-        do {
-            let published = try await transaction.perform(
-                edit, operations: .live,
-                isCurrent: { previewEditIsCurrent(transaction) },
-                publish: { source, rebuilt in
-                    // This synchronous MainActor block is the only publication.
-                    try sourceEditor.publish(source, actionName: "Edit Parameter")
-                    if sourceBeforePreviewEdits == nil {
-                        sourceBeforePreviewEdits = transaction.original.sourceRequest.source
-                    }
-                    compiled = rebuilt
-                    diagnostic = nil
-                    diagnostics = []
-                    signedURL = nil
-                }
-            )
-            if published { await refreshActionCatalog() }
-        } catch let compilerError as CompilationDiagnostic {
-            guard !Task.isCancelled, previewEditIsCurrent(transaction) else { return }
-            diagnostic = compilerError
-        } catch {
-            guard !Task.isCancelled, previewEditIsCurrent(transaction) else { return }
-            diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
-        }
     }
 
     @MainActor
@@ -1165,7 +1266,21 @@ struct WorkspaceView: View {
         isCompiling = false
         isSigning = false
         sourceBeforePreviewEdits = nil
-        compiled = nil
+        // Only this callback follows a completed, verified source-history
+        // restoration. Ordinary code edits never reactivate an older map.
+        // Restore authorization synchronously so Undo followed by immediate
+        // typing does not wait for a compiler result or lose the next character.
+        if let edits = liveSourceEdits { rememberSourceAuthorization(edits) }
+        let restored = sourceEditAuthorizations.reversed().lazy.compactMap {
+            $0.restoringVerifiedHistory(currentBuildRequest)
+        }.first
+        if let restored {
+            adoptCompilation(restored.original)
+            liveSourceEdits = restored
+        } else {
+            liveSourceEdits = nil
+        }
+        structuralValidation = nil
         diagnostic = nil
         diagnostics = []
         signedURL = nil

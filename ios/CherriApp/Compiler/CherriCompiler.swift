@@ -116,15 +116,18 @@ struct CherriPreviewSourceMap: Codable, Sendable {
         let callEnd: Int
         let parameters: [Parameter]
         let function: FunctionOwner?
+        let statement: StatementOrigin?
 
         init(actionIndex: Int, actionIdentifier: String, callStart: Int, callEnd: Int,
-             parameters: [Parameter], function: FunctionOwner? = nil) {
+             parameters: [Parameter], function: FunctionOwner? = nil,
+             statement: StatementOrigin? = nil) {
             self.actionIndex = actionIndex
             self.actionIdentifier = actionIdentifier
             self.callStart = callStart
             self.callEnd = callEnd
             self.parameters = parameters
             self.function = function
+            self.statement = statement
         }
     }
 
@@ -589,6 +592,17 @@ enum CherriCompiler {
     /// Native preview indices are not AST statement indices. Preserve the
     /// existing editSourceNode API for callers that actually own AST indices.
     static func editPreviewSource(compiled: CompiledShortcut, actionIndex: Int, parameterKey: String, newExpression: String) async throws -> CherriSourceEditResponse {
+        try await Task.detached(priority: .userInitiated) {
+            try editPreviewSourceImmediately(compiled: compiled, actionIndex: actionIndex,
+                                             parameterKey: parameterKey, newExpression: newExpression)
+        }.value
+    }
+
+    /// The existing source-edit ABI validates the immutable map and parses one
+    /// replacement; it does not compile, sign, or resolve document assets. Native
+    /// typing uses it synchronously so source publication precedes recompilation.
+    static func editPreviewSourceImmediately(compiled: CompiledShortcut, actionIndex: Int,
+                                             parameterKey: String, newExpression: String) throws -> CherriSourceEditResponse {
         guard compiled.actualMode == "v2" || compiled.actualMode == "legacy",
               let map = compiled.previewSourceMap, map.supportsNativeSourceEditing,
               map.mode == compiled.actualMode else {
@@ -608,19 +622,17 @@ enum CherriCompiler {
             newExpression: newExpression
         )
         let json = String(decoding: try JSONEncoder().encode(request), as: UTF8.self)
-        return try await Task.detached(priority: .userInitiated) {
-            let pointer = json.withCString {
-                CherriEditPreviewSource(UnsafeMutablePointer(mutating: $0))
-            }
-            guard let pointer else {
-                throw CompilationDiagnostic(message: "Cherri editPreviewSource returned no response.", line: 1, column: 1)
-            }
-            defer { CherriFree(pointer) }
-            return try JSONDecoder().decode(
-                CherriSourceEditResponse.self,
-                from: Data(String(cString: pointer).utf8)
-            )
-        }.value
+        let pointer = json.withCString {
+            CherriEditPreviewSource(UnsafeMutablePointer(mutating: $0))
+        }
+        guard let pointer else {
+            throw CompilationDiagnostic(message: "Cherri editPreviewSource returned no response.", line: 1, column: 1)
+        }
+        defer { CherriFree(pointer) }
+        return try JSONDecoder().decode(
+            CherriSourceEditResponse.self,
+            from: Data(String(cString: pointer).utf8)
+        )
     }
 
     private static func callCompileBridge(source: String, name: String, mode: String, signed: Bool, buildProfile: CherriBuildProfile) throws -> CompiledShortcut {

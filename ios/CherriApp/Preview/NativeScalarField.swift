@@ -1,0 +1,78 @@
+import SwiftUI
+
+/// A field survives recompilation. Every valid input event publishes to the
+/// shared source document; recompilation never owns the field's focus or draft.
+struct NativeScalarField: View {
+    let label: String
+    let identifier: String
+    let value: ShortcutPreviewValue
+    let isPresented: Bool
+    let onCommit: (ShortcutPreviewValue) -> Void
+    @State private var text: String
+    @State private var boolean: Bool
+    @FocusState private var focused: Bool
+
+    init(label: String, identifier: String, value: ShortcutPreviewValue,
+         isPresented: Bool, onCommit: @escaping (ShortcutPreviewValue) -> Void) {
+        self.label = label
+        self.identifier = identifier
+        self.value = value
+        self.isPresented = isPresented
+        self.onCommit = onCommit
+        _text = State(initialValue: NativePreviewScalar.text(value))
+        if case .bool(let enabled) = value { _boolean = State(initialValue: enabled) }
+        else { _boolean = State(initialValue: false) }
+    }
+
+    var body: some View {
+        Group {
+            if case .bool = value {
+                Toggle(label, isOn: Binding(get: { boolean }, set: { edited in
+                    guard edited != boolean else { return }
+                    boolean = edited
+                    onCommit(.bool(edited))
+                }))
+                .accessibilityIdentifier(identifier)
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(label).foregroundStyle(.secondary)
+                    TextField(label, text: immediateText, axis: .vertical)
+                        .textFieldStyle(.roundedBorder)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .focused($focused)
+                        .accessibilityLabel(label)
+                        .accessibilityIdentifier(identifier)
+                    if NativePreviewScalar.parse(text, as: value) == nil {
+                        Text(NativePreviewControlText.text("Enter a valid number. Your draft is preserved."))
+                            .font(.caption).foregroundStyle(.secondary)
+                            .accessibilityIdentifier(identifier + "_draftNotice")
+                    }
+                }
+            }
+        }
+        .accessibilityHint(NativePreviewControlText.text("Changes are checked against the source; generated values may be rejected."))
+        .onChange(of: Data(NativePreviewScalar.text(value).utf8)) { _, _ in
+            let updated = NativePreviewScalar.text(value)
+            guard !focused || NativePreviewScalar.parse(text, as: value) != nil else { return }
+            // Equal bytes require no assignment; in particular, do not replace
+            // marked text or move the caret when the compiler catches up.
+            if !text.utf8.elementsEqual(updated.utf8) { text = updated }
+            if case .bool(let enabled) = value { boolean = enabled }
+        }
+        .onChange(of: isPresented) { _, visible in
+            if !visible { focused = false }
+        }
+    }
+
+    private var immediateText: Binding<String> {
+        Binding(get: { text }, set: { updated in
+            guard !text.utf8.elementsEqual(updated.utf8) else { return }
+            text = updated
+            guard let candidate = NativePreviewScalar.parse(updated, as: value) else { return }
+            // Compare with the previous draft, not with a still-rebuilding value.
+            // Returning to that value is itself a real source edit.
+            onCommit(candidate)
+        })
+    }
+}

@@ -29,6 +29,29 @@ final class CherriSourceEditorSession: ObservableObject {
             offset = view.contentOffset
         }
 
+        private init(selection: NSRange, offset: CGPoint) {
+            self.selection = selection
+            self.offset = offset
+        }
+
+        func replacing(_ before: String, with after: String) -> Position {
+            let old = Array(before.utf16), new = Array(after.utf16)
+            var prefix = 0
+            while prefix < min(old.count, new.count), old[prefix] == new[prefix] { prefix += 1 }
+            var suffix = 0
+            while suffix < min(old.count, new.count) - prefix,
+                  old[old.count - suffix - 1] == new[new.count - suffix - 1] { suffix += 1 }
+            let oldEnd = old.count - suffix, newEnd = new.count - suffix
+            func adjusted(_ position: Int) -> Int {
+                if position <= prefix { return position }
+                if position >= oldEnd { return position + newEnd - oldEnd }
+                return newEnd
+            }
+            let start = adjusted(selection.location)
+            let end = adjusted(NSMaxRange(selection))
+            return Position(selection: NSRange(location: start, length: max(0, end - start)), offset: offset)
+        }
+
         func clamped(to source: String) -> NSRange {
             let count = source.utf16.count
             let location = min(max(0, selection.location), count)
@@ -158,7 +181,8 @@ final class CherriSourceEditorSession: ObservableObject {
             }
         )
         do {
-            try replace(after, in: view, using: manager, position: positions.before)
+            try replace(after, in: view, using: manager,
+                        position: positions.before.replacing(before.source, with: after.source))
             positions.after = Position(view)
             notice = nil
             return true
@@ -239,13 +263,19 @@ final class CherriSourceEditorSession: ObservableObject {
             // This preserves UIKit's manager and existing keyboard undo targets.
             // The pinned storage delegate still updates highlighting and binding.
             if !native.utf8.elementsEqual(snapshot.source.utf8) {
-                view.textStorage.replaceCharacters(in: NSRange(location: 0, length: view.textStorage.length),
-                                                   with: snapshot.source)
+                replaceNativeStorage(snapshot.source, in: view)
             }
             guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw Failure.publicationRejected }
             // Only now, against the new storage, restore a valid UTF-16 selection.
             // The real delegate propagates it back to CodeEditor.Position.
             view.selectedRange = position.clamped(to: snapshot.source)
+            // CodeEditor uses TextKit 2. Source storage equality alone does not
+            // establish that its unfocused viewport has painted the new text.
+            view.setNeedsLayout()
+            if !view.isHidden, !view.bounds.isEmpty {
+                view.layoutIfNeeded()
+                view.textLayoutManager?.textViewportLayoutController.layoutViewport()
+            }
             view.setContentOffset(position.offset, animated: false)
             guard let final = currentSnapshot(), final.matches(snapshot) else { throw Failure.publicationRejected }
         } catch {
@@ -256,8 +286,7 @@ final class CherriSourceEditorSession: ObservableObject {
                 writeSource(current.source)
                 if let restored = readSource?(), restored.matches(current),
                    editor === view, self.manager === manager, view.undoManager === manager {
-                    view.textStorage.replaceCharacters(in: NSRange(location: 0, length: view.textStorage.length),
-                                                       with: current.source)
+                    replaceNativeStorage(current.source, in: view)
                     if let verified = currentSnapshot(), verified.matches(current) {
                         view.selectedRange = previousPosition.clamped(to: current.source)
                         view.setContentOffset(previousPosition.offset, animated: false)
@@ -266,6 +295,23 @@ final class CherriSourceEditorSession: ObservableObject {
             }
             throw error
         }
+    }
+
+    private func replaceNativeStorage(_ source: String, in view: UITextView) {
+        let replace = {
+            view.textStorage.replaceCharacters(in: NSRange(location: 0, length: view.textStorage.length),
+                                               with: source)
+        }
+        if let content = view.textLayoutManager?.textContentManager {
+            // TextKit 2 synchronizes its element store at the transaction
+            // boundary, including when the code pane is not first responder.
+            content.performEditingTransaction(replace)
+        } else {
+            view.textStorage.beginEditing()
+            replace()
+            view.textStorage.endEditing()
+        }
+        NotificationCenter.default.post(name: UITextView.textDidChangeNotification, object: view)
     }
 
     private func refreshAvailability() {
