@@ -678,6 +678,15 @@ func normalizeV2RawParamValue(value any) any {
 }
 
 func (s *CanonicalBackendSession) emitRaw(appleIdentifier string, params map[string]any, outputUUID, outputName, groupingID string) (string, error) {
+	return s.emitRawWithSourceControl(appleIdentifier, params, outputUUID, outputName, groupingID, nil)
+}
+
+func (s *CanonicalBackendSession) EmitVisualSourceControl(appleIdentifier string, params map[string]any, outputUUID, outputName, groupingID string, origin backend.VisualControlSourceOrigin) error {
+	_, err := s.emitRawWithSourceControl(appleIdentifier, params, outputUUID, outputName, groupingID, &origin)
+	return err
+}
+
+func (s *CanonicalBackendSession) emitRawWithSourceControl(appleIdentifier string, params map[string]any, outputUUID, outputName, groupingID string, origin *backend.VisualControlSourceOrigin) (string, error) {
 	if strings.TrimSpace(appleIdentifier) == "" {
 		return "", fmt.Errorf("action identifier must not be empty")
 	}
@@ -961,6 +970,12 @@ func (s *CanonicalBackendSession) emitRaw(appleIdentifier string, params map[str
 		WFWorkflowActionIdentifier: appleIdentifier,
 		WFWorkflowActionParameters: cleanParams,
 	})
+	if origin != nil && origin.Identifier == appleIdentifier && groupingID != "" && fmt.Sprint(cleanParams["WFControlFlowMode"]) == "0" {
+		statement := origin.StatementSpan
+		s.previewSourceCandidates = append(s.previewSourceCandidates, previewSourceCandidate{
+			parameters: cleanParams, identifier: appleIdentifier, callSpan: origin.HeaderSpan, statementSpan: &statement,
+		})
+	}
 	return outputUUID, nil
 }
 

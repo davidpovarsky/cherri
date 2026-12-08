@@ -118,7 +118,8 @@ struct NativeShortcutStructureEditor {
         try self.init(plist: compiled.plist, source: compiled.sourceRequest.source,
                       mode: compiled.actualMode, origins: mappedOrigins, sourceRequired: true,
                        parameterOnlyIndices: Set(map.entries.filter { $0.function != nil }.map(\.actionIndex)),
-                       parameterOnlyDeclarations: functionDeclarations)
+                       parameterOnlyDeclarations: functionDeclarations,
+                       requiresControlOrigin: map.version == 3)
     }
 
     /// Low-level graph planning with caller-supplied UTF-8 origins. Legacy
@@ -131,7 +132,7 @@ struct NativeShortcutStructureEditor {
 
     private init(plist: Data, source: String, mode: String, origins: [Origin],
                  sourceRequired: Bool, parameterOnlyIndices: Set<Int> = [],
-                 parameterOnlyDeclarations: [Range<Int>] = []) throws {
+                 parameterOnlyDeclarations: [Range<Int>] = [], requiresControlOrigin: Bool = false) throws {
         let root = try Self.read(plist)
         let actions = try Self.actionArray(root)
         if let questions = root["WFWorkflowImportQuestions"] {
@@ -213,6 +214,17 @@ struct NativeShortcutStructureEditor {
         for (start, range) in ranges where range.count > 1 {
             guard let kind = NativeStructureSourceRegion.Kind(identifier: try Self.identifier(actions[start])) else { continue }
             let members = unique.values.filter { range.contains($0.index) }
+            if requiresControlOrigin {
+                guard let statement = unique[start]?.statement,
+                      let authored = NativeStructureSourceRegion.authored(kind: kind, statement: statement, bytes: bytes),
+                      members.allSatisfy({ authored.range.lowerBound <= $0.start && $0.end <= authored.range.upperBound }),
+                      unique.values.allSatisfy({
+                          !authored.range.overlaps($0.start..<$0.end) || range.contains($0.index)
+                      }) else { continue }
+                groupRegions[start] = authored
+                continue
+            }
+            // Older and graph-only callers keep their bounded lexical proof.
             // The shipped map omits some nested calls. When there is no
             // mapped interior, two same-scope surrounding anchors and a
             // unique lexical region are required. The entire graph is still

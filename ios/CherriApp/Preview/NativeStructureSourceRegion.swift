@@ -21,6 +21,21 @@ struct NativeStructureSourceRegion: Equatable {
     let range: Range<Int>
     let indent: [UInt8]
 
+    /// A v3 control statement comes from the original AST and actual native
+    /// opener append. Expand only its line trivia; never infer ownership from
+    /// the presence/absence or ordering of child actions.
+    static func authored(kind: Kind, statement: Range<Int>, bytes: [UInt8]) -> Self? {
+        guard statement.lowerBound >= 0, !statement.isEmpty, statement.upperBound <= bytes.count,
+              String(bytes: bytes[statement], encoding: .utf8) != nil else { return nil }
+        let start = bytes[..<statement.lowerBound].lastIndex(of: 10).map { $0 + 1 } ?? 0
+        let indent = Array(bytes[start..<statement.lowerBound])
+        guard indent.allSatisfy({ $0 == 32 || $0 == 9 }),
+              let newline = bytes[statement.upperBound...].firstIndex(of: 10) else { return nil }
+        let suffix = bytes[statement.upperBound..<newline].drop(while: { $0 == 32 || $0 == 9 || $0 == 13 })
+        guard suffix.isEmpty || suffix.starts(with: [47, 47]) else { return nil }
+        return Self(kind: kind, range: start..<(newline + 1), indent: indent)
+    }
+
     static func scan(_ bytes: [UInt8]) -> [Self] {
         guard let pairs = bracePairs(bytes) else { return [] }
         let byOpen = Dictionary(uniqueKeysWithValues: pairs.map { ($0.open, $0.close) })
