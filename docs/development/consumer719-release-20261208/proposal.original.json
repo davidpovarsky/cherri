@@ -1,0 +1,52 @@
+{
+  "capabilities": {
+    "bytes": 70598,
+    "command": "026",
+    "sha256": "b1078c7e6ebda81c7c7e8bc6ce5da8cd3e84904022c0209c1dff19dddfdbc533"
+  },
+  "commands": 50,
+  "compiler": {
+    "compilerCommit": "257acc2365e636fbac9f3671f0fec3828fdaf48f",
+    "goarch": "amd64",
+    "goos": "linux",
+    "modulePath": "github.com/electrikmilk/cherri",
+    "sha256": "2a92a9c997f71bf9c6954c46be24564717ef356811235cabd5470d5b17025a54",
+    "vcsModified": false
+  },
+  "compilerCommit": "257acc2365e636fbac9f3671f0fec3828fdaf48f",
+  "consumerBaseCommit": "257acc2365e636fbac9f3671f0fec3828fdaf48f",
+  "docsCommit": "b1c4b057fd32597522e684772557624054e449ce",
+  "documentation": {
+    "actions": {
+      "docsPath": "fork-language/actions.md",
+      "frontmatterSha256": "7643be0aad0d02037fada3a51d10abacd41cf1f36d182461ca5bdb7e2fbee268",
+      "referenceSha256": "f0573281c057860589b53f847c6eba905c5c03094a0a15ac2fd2ab1dc8949b00",
+      "sourcePath": "docs/language-v2/actions-reference.md"
+    },
+    "triggers": {
+      "docsPath": "fork-language/triggers.md",
+      "frontmatterSha256": "70ec505fabfecedf35aa6e82e50d51b2187b4cca825fb2d09cc5d3d21bf9064b",
+      "referenceSha256": "437171c719513195c11124614ca5eaa8429c81cb79a891d2ff8a4668258cec53",
+      "sourcePath": "docs/language-v2/triggers-reference.md"
+    }
+  },
+  "finalSkillCommit": null,
+  "finishedAt": "2026-12-08T03:32:35.426879+00:00",
+  "goSha256": "84a0e87421e4cc48036b48ee32374de17479b7f8592822dcc57c93aa3ff337a7",
+  "manifestProposal": {
+    "bytes": 723,
+    "sha256": "0812c56aa7ee6570c8386ba704405a7f24c371552cd5370ba60802b02fc12ba2"
+  },
+  "nativeArchitecture": "amd64",
+  "patchProposal": {
+    "bytes": 1219,
+    "sha256": "5b41afc60bed681291e486ab51d03bdc6fb8d25598a0dd4a601b1c9ae8162876"
+  },
+  "processOwnerSha256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+  "releaseAcceptance": false,
+  "schema": "cherri-consumer-manifest-proposal/1",
+  "scope": "Source/capability/documentation binding and proposal only; no acceptance or installation.",
+  "sourcesUnchanged": true,
+  "status": "PROPOSAL_CAPTURED_NO_RELEASE_ACCEPTANCE",
+  "wholeSeconds": 300
+}
