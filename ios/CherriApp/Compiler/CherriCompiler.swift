@@ -212,7 +212,8 @@ struct CherriActionParameter: Decodable, Hashable, Sendable {
 }
 
 struct CherriAppIntent: Decodable, Hashable, Sendable {
-    let name: String
+    // The canonical AppIntentDescriptor omits an unavailable display name.
+    let name: String?
     let bundleIdentifier: String
     let appIntentIdentifier: String
     let teamIdentifier: String?

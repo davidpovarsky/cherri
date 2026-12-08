@@ -19,6 +19,11 @@ final class CherriReleaseCoreIntegrationTests: XCTestCase {
         let actions = try await CherriCompiler.actionCatalog()
         XCTAssertEqual(actions.count, catalogCount)
         XCTAssertEqual(Set(actions.map(\.name)).count, catalogCount)
+        // The accepted Notes descriptor deliberately has no display name.
+        let notes = try XCTUnwrap(actions.first { $0.name == "makeNote" }?.appIntent)
+        XCTAssertNil(notes.name)
+        XCTAssertEqual(notes.bundleIdentifier, "com.apple.mobilenotes")
+        XCTAssertEqual(notes.appIntentIdentifier, "CreateNoteLinkAction")
         let rows = actions.sorted { $0.name.utf8.lexicographicallyPrecedes($1.name.utf8) }
         var identity = Data()
         for action in rows {
