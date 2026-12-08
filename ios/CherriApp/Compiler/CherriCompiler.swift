@@ -189,6 +189,48 @@ struct CherriActionParameter: Decodable, Hashable, Sendable {
     let enumValues: [String]?
     let `default`: String?
 
+    // Omitted in older catalogs and for ordinary runtime parameters.
+    let compileTimeMetadata: Bool
+
+    init(name: String, key: String?, type: String, optional: Bool?,
+         infinite: Bool?, reference: Bool?, literal: Bool?, `enum`: String?,
+         enumValues: [String]?, `default`: String?, compileTimeMetadata: Bool = false) {
+        self.name = name
+        self.key = key
+        self.type = type
+        self.optional = optional
+        self.infinite = infinite
+        self.reference = reference
+        self.literal = literal
+        self.`enum` = `enum`
+        self.enumValues = enumValues
+        self.`default` = `default`
+        self.compileTimeMetadata = compileTimeMetadata
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case name, key, type, optional, infinite, reference, literal
+        case `enum`, enumValues, `default`, compileTimeMetadata
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            name: try values.decode(String.self, forKey: .name),
+            key: try values.decodeIfPresent(String.self, forKey: .key),
+            type: try values.decode(String.self, forKey: .type),
+            optional: try values.decodeIfPresent(Bool.self, forKey: .optional),
+            infinite: try values.decodeIfPresent(Bool.self, forKey: .infinite),
+            reference: try values.decodeIfPresent(Bool.self, forKey: .reference),
+            literal: try values.decodeIfPresent(Bool.self, forKey: .literal),
+            enum: try values.decodeIfPresent(String.self, forKey: .enum),
+            enumValues: try values.decodeIfPresent([String].self, forKey: .enumValues),
+            default: try values.decodeIfPresent(String.self, forKey: .default),
+            compileTimeMetadata: values.contains(.compileTimeMetadata)
+                ? try values.decode(Bool.self, forKey: .compileTimeMetadata) : false
+        )
+    }
+
     var displayType: String {
         let base = (`enum`?.isEmpty == false ? `enum` : nil) ?? type
         return (reference == true ? "&" : "") + base

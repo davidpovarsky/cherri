@@ -40,6 +40,24 @@ final class CherriReleaseCoreIntegrationTests: XCTestCase {
         print("[CHERRI_RELEASE_CORE] catalog=\(actions.count) identity=\(digest)")
     }
 
+    func testCompileTimeMetadataSurvivesLiveCatalogBridge() async throws {
+        let actions = try await CherriCompiler.actionCatalog()
+        let notes = try XCTUnwrap(actions.first { $0.name == "filterNotesNative" })
+        let filter = try XCTUnwrap(notes.parameters?.first { $0.name == "filter" })
+        XCTAssertEqual(filter.key, "WFContentItemFilter")
+        XCTAssertEqual(filter.type, "variable")
+        XCTAssertEqual(filter.optional, true)
+        XCTAssertTrue(filter.compileTimeMetadata,
+                      "The real C export must preserve the canonical compile-time metadata flag")
+        let sort = try XCTUnwrap(notes.parameters?.first { $0.name == "sortBy" })
+        XCTAssertFalse(sort.compileTimeMetadata)
+        let wait = try XCTUnwrap(actions.first { $0.name == "wait" })
+        let seconds = try XCTUnwrap(wait.parameters?.first { $0.name == "seconds" })
+        XCTAssertEqual(seconds.key, "WFDelayTime")
+        XCTAssertFalse(seconds.compileTimeMetadata)
+        print("[CHERRI_RELEASE_CORE] compile-time-metadata=PASS filterNotesNative.filter=true wait.seconds=false")
+    }
+
     func testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge() async throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("CherriRelease-" + UUID().uuidString, isDirectory: true)
