@@ -130,6 +130,15 @@ final class NativeSourceParameterUITests: XCTestCase {
             ProcessInfo.processInfo.systemUptime < deadline &&
                 editors.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }.count == 1
         }), ProcessInfo.processInfo.systemUptime <= deadline else {
+            // The readiness result has already failed its original deadline.
+            // Retain the actual editor/AX state without retrying the predicate.
+            XCTContext.runActivity(named: "Native source fixture editor readiness failure") { activity in
+                for attachment in [XCTAttachment(string: app.debugDescription),
+                                   XCTAttachment(screenshot: app.screenshot())] {
+                    attachment.lifetime = .keepAlways
+                    activity.add(attachment)
+                }
+            }
             XCTFail("The real editor must become interactive within the shared startup budget")
             throw CocoaError(.userCancelled)
         }
