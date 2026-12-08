@@ -117,6 +117,10 @@ final class NativeSourceParameterUITests: XCTestCase {
     }
 
     private func openFixture() throws -> XCUIElement {
+        try openFixture(source: fixture)
+    }
+
+    private func openFixture(source: String) throws -> XCUIElement {
         let deadline = ProcessInfo.processInfo.systemUptime + 28
         let editors = app.textViews.matching(identifier: "cherriCodeEditor")
         let creation = app.buttons.matching(NSPredicate(
@@ -225,7 +229,7 @@ final class NativeSourceParameterUITests: XCTestCase {
             XCTFail("A real keyboard is required to type the synthetic source")
             throw CocoaError(.userCancelled)
         }
-        editor.typeText(fixture)
+        editor.typeText(source)
         return editor
     }
 
@@ -314,6 +318,87 @@ final class NativeSourceParameterUITests: XCTestCase {
         if !persisted { attachFullSourceObservation("Full reopened source at persistence mismatch") }
         XCTAssertTrue(persisted, "Closing and reopening the same real document must preserve every edited UTF-16 unit")
         print("[CHERRI_NATIVE_COLLECTION_PERSISTENCE] nativeCloseAndReopen=true exactSourcePreserved=\(persisted)")
+    }
+
+    func testFunctionBodyParameterCardPreservesDeclarationCallAndUndo() throws {
+        // The exact accepted original bridge fixture contains one function-body
+        // delay and a different top-level delay; only the former may change.
+        let source = "function helper() -> Void { wait(11) }\nhelper()\nwait(9)\n"
+        let edited = "function helper() -> Void { wait(23) }\nhelper()\nwait(9)\n"
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
+                               "-Cherri.livePreview", "NO"]
+        app.launch()
+        let editor = try openFixture(source: source)
+        expectSource(editor, source)
+        let build = try button("buildButton")
+        XCTAssertTrue(wait { build.isEnabled })
+        build.tap()
+        XCTAssertTrue(wait(15) { self.app.staticTexts["compiledStatusText"].exists })
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].label.contains("V2"))
+        try paneButton("preview").tap()
+
+        // Derive the card identity from the actual visible delay parameter,
+        // not a guessed ordinal in the compiler's function expansion.
+        let bodyDelay = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier MATCHES %@ AND value == %@",
+            "nativeParameter_[0-9]+_WFDelayTime", "11"
+        ))
+        let cardDeadline = ProcessInfo.processInfo.systemUptime + 10
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        var observedDelay = visible(bodyDelay)
+        while observedDelay == nil, ProcessInfo.processInfo.systemUptime < cardDeadline {
+            guard preview.exists && preview.isHittable else { break }
+            preview.swipeUp()
+            observedDelay = visible(bodyDelay)
+        }
+        guard ProcessInfo.processInfo.systemUptime < cardDeadline, let observedDelay else {
+            attachFullSourceObservation("Missing original function-body action card")
+            XCTFail("One actual function-body delay with value 11 must be visible within the original card budget")
+            throw CocoaError(.userCancelled)
+        }
+        let parts = observedDelay.identifier.split(separator: "_")
+        guard parts.count == 3, parts[0] == "nativeParameter",
+              parts[2] == "WFDelayTime", let actionIndex = Int(parts[1]), actionIndex >= 0 else {
+            XCTFail("The observed delay must identify its actual native action card")
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        try button("nativeSourceAction_\(actionIndex)").tap()
+        let inputs = app.descendants(matching: .any).matching(identifier: "nativeSourceScalarInput")
+        XCTAssertTrue(wait { self.visible(inputs) != nil })
+        let input = try XCTUnwrap(visible(inputs))
+        XCTAssertEqual(input.value as? String, "11")
+        input.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 2) + "23")
+        XCTAssertTrue(wait { (input.value as? String)?.utf16.elementsEqual("23".utf16) == true })
+        let save = try button("nativeSourceSave")
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+        XCTAssertTrue(wait(15) {
+            self.app.staticTexts["compiledStatusText"].exists
+                && !self.app.buttons["nativeSourceSave"].exists
+        }, "The actual function-card edit must compile and publish before the sheet closes")
+        try paneButton("code").tap()
+        expectSource(editor, edited)
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].label.contains("V2"))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+
+        try button("workspaceOptionsButton").tap()
+        let undo = try button("undoSourceButton")
+        XCTAssertTrue(undo.isEnabled)
+        undo.tap()
+        expectSource(editor, source)
+        XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists },
+                      "Undo must invalidate the preview of the edited function")
+        try button("workspaceOptionsButton").tap()
+        let redo = try button("redoSourceButton")
+        XCTAssertTrue(redo.isEnabled)
+        redo.tap()
+        expectSource(editor, edited)
+        XCTAssertFalse(app.staticTexts["compiledStatusText"].exists)
     }
 
     func testEditNestedListFromDictionaryCardPublishesExactSource() throws {
