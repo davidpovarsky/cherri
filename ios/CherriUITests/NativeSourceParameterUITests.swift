@@ -18,6 +18,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         // the same segmented button. Coalesce only identical frames and
         // labels; distinct visible controls remain ambiguous.
         guard let first = matches.first else { return nil }
+        if matches.count == 1 { return first }
         guard matches.allSatisfy({ $0.frame == first.frame && $0.label == first.label }) else { return nil }
         return matches.last
     }
