@@ -1,0 +1,28 @@
+{
+  "schema": "cherri-native-doc-index-execution/1",
+  "status": "GENERATED_AND_VERIFIED",
+  "compilerCommit": "c48862524e65682d56b70dbe52d0a8431751ddf3",
+  "docsCommit": "d77785373ba4a3c9aff9ebde593c2c087d942168",
+  "skillVersion": "2.1.6-56e4fbd8",
+  "manifestSHA256": "f81858b1c2f547a73fc4256719ab4939cf75ddf91b9b4c2d397cccf1d7eb1224",
+  "indexSHA256": "9583b149c40a790ffaff9ad4c3aff3999c45a670d9504885977787643b32174f",
+  "receiptSHA256": "fbe6e9c52e01086e5f0ef386202281b05c97c0e798a27f74b381e778f5791727",
+  "producerSHA256": "301838c9b710d28392696a51ba4816ddac397ceacd3d64047df1cb29e8a7e861",
+  "generationInvocations": 1,
+  "verificationInvocations": 1,
+  "nativeIndexSections": 822,
+  "nativeIndexSourceFiles": 5,
+  "previousInitialIndexSHA256": "ccd4945b0f618af66d315b461ec7c78df34f7396bb30f26f7cc6a068e4428234",
+  "equivalence": {
+    "exactByteEqualityAfterSixDocsSHASubstitutions": true,
+    "topLevelPinChanges": 1,
+    "immutableLinkChanges": 5,
+    "changedSectionIndexes": [
+      2,
+      25
+    ],
+    "allOtherBytesIdentical": true,
+    "sourceFileRecordsIdentical": true
+  },
+  "indexGitTracking": "Original generated resource remains excluded; deliver external exact bytes for native staging."
+}
