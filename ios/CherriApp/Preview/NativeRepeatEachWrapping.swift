@@ -2,27 +2,23 @@ import Foundation
 import CoreFoundation
 
 /// A literal list wrapper built by the original compiler, including its real
-/// generated loop binding. No native action or language behavior is invented.
+/// discard binding. No native action or language behavior is invented.
 enum NativeRepeatEachWrapping {
-    private static func header(original: CompiledShortcut, items: [String]) throws -> (source: String, name: String) {
+    private static func header(items: [String]) throws -> String {
         guard (1...64).contains(items.count), items.allSatisfy({ $0.utf8.count <= 4_096 }) else {
             throw NativeStructureError.unsupported
         }
-        var name = "cherriRepeatItem"
-        var suffix = 2
-        while original.sourceRequest.source.contains(name) {
-            name = "cherriRepeatItem" + String(suffix)
-            suffix += 1
-        }
+        // The existing payload has no use of a new loop variable. Original
+        // Cherri's discard binding emits the loop without an unused named write.
         let values = items.map(NativeSourceExpressionIndex.quoted).joined(separator: ", ")
-        return ("for \(name) in [\(values)] {", name)
+        return "for _ in [\(values)] {"
     }
 
     static func templateRequest(for original: CompiledShortcut, items: [String]) throws -> CherriEditorBuildRequest {
         guard original.actualMode == "v2" else { throw NativeStructureError.unsupported }
         _ = try NativeShortcutStructureEditor(compiled: original)
-        let authored = try header(original: original, items: items)
-        let replaced = original.sourceRequest.replacingSource(authored.source + "\nwait(0)\n}\n")
+        let authored = try header(items: items)
+        let replaced = original.sourceRequest.replacingSource(authored + "\nwait(0)\n}\n")
         return CherriEditorBuildRequest(source: replaced.source, mode: "v2", name: replaced.name,
                                         buildProfile: replaced.buildProfile, document: replaced.document)
     }
@@ -30,39 +26,37 @@ enum NativeRepeatEachWrapping {
     static func plan(original: CompiledShortcut, actionIndex: Int, items: [String],
                      compiledTemplate: CompiledShortcut) throws -> NativeShortcutStructureEditor.Plan {
         let request = try templateRequest(for: original, items: items)
-        let authored = try header(original: original, items: items)
+        let authored = try header(items: items)
         guard compiledTemplate.sourceRequest == request, compiledTemplate.actualMode == "v2" else {
             throw NativeStructureError.stale
         }
         _ = try NativeShortcutStructureEditor(compiled: compiledTemplate)
         guard let root = try PropertyListSerialization.propertyList(
             from: compiledTemplate.plist, options: [], format: nil) as? [String: Any],
-              let actions = root["WFWorkflowActions"] as? [[String: Any]], actions.count == 6,
+              let actions = root["WFWorkflowActions"] as? [[String: Any]], actions.count == 5,
               let map = compiledTemplate.previewSourceMap else { throw NativeStructureError.invalidGraph }
         func identifier(_ index: Int) -> String? { actions[index]["WFWorkflowActionIdentifier"] as? String }
         func parameters(_ index: Int) -> [String: Any]? { actions[index]["WFWorkflowActionParameters"] as? [String: Any] }
         let bytes = Array(request.source.utf8)
         let payload = map.entries.filter {
-            $0.actionIndex == 3 && $0.callStart >= 0 && $0.callStart < $0.callEnd && $0.callEnd <= bytes.count &&
+            $0.actionIndex == 2 && $0.callStart >= 0 && $0.callStart < $0.callEnd && $0.callEnd <= bytes.count &&
                 bytes[$0.callStart..<$0.callEnd].elementsEqual("wait(0)".utf8)
         }
         guard payload.count == 1,
               identifier(0) == "is.workflow.actions.list",
               identifier(1) == "is.workflow.actions.repeat.each",
-              identifier(2) == "is.workflow.actions.setvariable",
-              identifier(3) == "is.workflow.actions.delay",
-              identifier(4) == "is.workflow.actions.repeat.each",
-              identifier(5) == "is.workflow.actions.nothing",
-              let opener = parameters(1), let closer = parameters(4),
+              identifier(2) == "is.workflow.actions.delay",
+              identifier(3) == "is.workflow.actions.repeat.each",
+              identifier(4) == "is.workflow.actions.nothing",
+              let opener = parameters(1), let closer = parameters(3),
               let group = opener["GroupingIdentifier"] as? String, !group.isEmpty,
               closer["GroupingIdentifier"] as? String == group,
-              controlMode(opener) == 0, controlMode(closer) == 2,
-              parameters(2)?["WFVariableName"] as? String == authored.name else {
+              controlMode(opener) == 0, controlMode(closer) == 2 else {
             throw NativeStructureError.invalidGraph
         }
         return try NativeShortcutStructureEditor(compiled: original).planWrapping(
-            actionIndex, header: authored.source, prefix: Array(actions[0..<3]),
-            suffix: [actions[4]], generatedNumberPositions: [])
+            actionIndex, header: authored, prefix: Array(actions[0..<2]),
+            suffix: [actions[3]], generatedNumberPositions: [])
     }
 
     private static func controlMode(_ p: [String: Any]) -> Int? {

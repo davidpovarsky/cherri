@@ -207,8 +207,8 @@ final class CherriNativeRecoveryStructureBridgeTests: XCTestCase {
         let plan = try NativeRepeatEachWrapping.plan(original: original, actionIndex: call(source, in: original),
                                                      items: items, compiledTemplate: template)
         _ = try await verify(plan, original: original,
-                             expected: "for cherriRepeatItem in [\"א\", \"ב\"] {\n" + source + "\n}")
-        XCTAssertEqual(plan.identityOrder.filter { $0 == nil }.count, 4)
+                             expected: "for _ in [\"א\", \"ב\"] {\n" + source + "\n}")
+        XCTAssertEqual(plan.identityOrder.filter { $0 == nil }.count, 3)
     }
 
     func testRepeatEachNeverShadowsAnExistingSourceName() async throws {
@@ -220,7 +220,7 @@ final class CherriNativeRecoveryStructureBridgeTests: XCTestCase {
         let plan = try NativeRepeatEachWrapping.plan(original: original, actionIndex: call("show(\"inside\")", in: original),
                                                      items: items, compiledTemplate: template)
         _ = try await verify(plan, original: original,
-                             expected: "let cherriRepeatItem = text(\"existing\")\nfor cherriRepeatItem2 in [\"one\"] {\nshow(\"inside\")\n}")
+                             expected: "let cherriRepeatItem = text(\"existing\")\nfor _ in [\"one\"] {\nshow(\"inside\")\n}")
     }
 
     func testRepeatEachRejectsInvalidListBeforeCompilerRequest() async throws {
@@ -228,6 +228,38 @@ final class CherriNativeRecoveryStructureBridgeTests: XCTestCase {
         XCTAssertThrowsError(try NativeRepeatEachWrapping.templateRequest(for: original, items: []))
         XCTAssertThrowsError(try NativeRepeatEachWrapping.templateRequest(for: original, items: Array(repeating: "one", count: 65)))
         XCTAssertThrowsError(try NativeRepeatEachWrapping.templateRequest(for: original, items: [String(repeating: "x", count: 4097)]))
+    }
+
+    func testWholeDiscardRepeatEachMovesIntoAndOutOfConditional() async throws {
+        let region = "for _ in [\"A\", \"ב\"] {\n  show(\"item\")\n}\n"
+        let source = region + "if true {\n  show(\"other\")\n}\n"
+        let original = try await compile(source)
+        let groups = try NativeShortcutAction.decode(original.plist).filter { $0.controlMode == 0 }
+        XCTAssertEqual(groups.count, 2)
+        let editor = try NativeShortcutStructureEditor(compiled: original)
+        let moveIn = try editor.plan(.moveTo(groups[0].id, boundary: .inside(groups[1].id, branch: 0, atEnd: false)))
+        let inside = try await verify(moveIn, original: original,
+                                     expected: "if true {\n" + region + "  show(\"other\")\n}\n")
+        let nestedGroups = try NativeShortcutAction.decode(inside.plist).filter { $0.controlMode == 0 }
+        XCTAssertEqual(nestedGroups.count, 2)
+        let nestedEditor = try NativeShortcutStructureEditor(compiled: inside)
+        let moveOut = try nestedEditor.plan(.moveTo(nestedGroups[1].id, boundary: .after(nestedGroups[0].id)))
+        _ = try await verify(moveOut, original: inside,
+                             expected: "if true {\n  show(\"other\")\n}\n" + region)
+    }
+
+    func testShowMovesIntoAndOutOfDiscardRepeatEach() async throws {
+        let source = "show(\"move\")\nfor _ in [\"A\"] {\n  show(\"inside\")\n}\n"
+        let original = try await compile(source)
+        let editor = try NativeShortcutStructureEditor(compiled: original)
+        let plan = try editor.plan(.moveTo(call("show(\"move\")", in: original),
+                                          boundary: .inside(group(in: original), branch: 0, atEnd: false)))
+        let inside = try await verify(plan, original: original,
+                                     expected: "for _ in [\"A\"] {\nshow(\"move\")\n  show(\"inside\")\n}\n")
+        let nested = try NativeShortcutStructureEditor(compiled: inside)
+        let outside = try nested.plan(.moveTo(call("show(\"move\")", in: inside), boundary: .after(group(in: inside))))
+        _ = try await verify(outside, original: inside,
+                             expected: "for _ in [\"A\"] {\n  show(\"inside\")\n}\nshow(\"move\")\n")
     }
 
     func testSyntheticNothingRemainsProtected() async throws {
