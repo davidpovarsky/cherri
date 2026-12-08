@@ -1,0 +1,5 @@
+let board = createTrelloBoard("Synthetic board", description: "תיאור")
+let list = createTrelloList("Synthetic list", board: board, position: "Bottom")
+let card = addTrelloCard("Synthetic card", board: board, list: list, dueDate: CurrentDate, position: ShortcutInput, attachments: ShortcutInput, description: ShortcutInput)
+let items = getTrelloItems(ShortcutInput, board: board, list: list)
+let details = getDetailsOfTrelloItem(card, property: ShortcutInput)
