@@ -24,6 +24,7 @@ struct CherriEditorView: View {
     var onProviderDisable: (() -> Void)? = nil
     var onProviderMessage: ((String) -> Void)? = nil
     var nativeEditorDocumentID: UUID? = nil
+    var nativeEditorIsPresented = true
     var languageDocumentOwner: UUID? = nil
     var onNativeEditorResolved: ((UITextView) -> Void)? = nil
     var onNativeEditor: (@MainActor (UITextView, Bool) -> Void)? = nil
@@ -145,6 +146,13 @@ struct CherriEditorView: View {
             )
             .accessibilityIdentifier("cherriCodeEditor")
             .environment(\.codeEditorNativeViewObserver, { view, attached in
+                // The original UIKit editor remains alive across pane changes.
+                // Hide its native hit/AX surface as well as the SwiftUI drawing.
+                if attached {
+                    view.isHidden = !nativeEditorIsPresented
+                    view.isUserInteractionEnabled = nativeEditorIsPresented
+                    view.accessibilityElementsHidden = !nativeEditorIsPresented
+                }
                 onNativeEditor?(view, attached)
                 selectionDelivery.observe(view, attached: attached)
             })

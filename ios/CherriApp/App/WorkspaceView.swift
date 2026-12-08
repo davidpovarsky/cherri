@@ -471,6 +471,7 @@ struct WorkspaceView: View {
             },
             onProviderMessage: { actionsProviderNotice = $0 },
             nativeEditorDocumentID: document.sourceUndoSnapshot.documentID,
+            nativeEditorIsPresented: displayMode.showsCode,
             languageDocumentOwner: languageDocumentOwner,
             onNativeEditor: { view, attached in
                 sourceEditor.bind(view, attached: attached,
