@@ -13,6 +13,8 @@ import (
 func (l *Lowerer) EnableVisualSourceOrigins(program *syntax.Program) {
 	l.visualSourceCalls = make(map[*syntax.CallExpr]source.Span)
 	l.visualSourceStatements = nil
+	l.visualSourceControls = nil
+	l.visualSourceControlGroups = nil
 	if program == nil {
 		return
 	}
@@ -37,7 +39,7 @@ func (l *Lowerer) visualSourceOrigin(call *syntax.CallExpr) *backend.VisualSourc
 	if !ok || call.Span != span {
 		return nil
 	}
-	origin := &backend.VisualSourceOrigin{CallSpan: span}
+	origin := &backend.VisualSourceOrigin{CallSpan: span, AllowLiteralText: l.visualSourceStatements != nil}
 	if statement, exists := l.visualSourceStatements[call]; exists && functionVisualSpanContains(statement, span) {
 		origin.StatementSpan = &statement
 	}

@@ -16,6 +16,7 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/service"
 	"github.com/electrikmilk/cherri/internal/language/source"
+	"github.com/electrikmilk/cherri/internal/language/syntax"
 )
 
 // previewSourceMap is an immutable companion to one mobile compile result.
@@ -58,11 +59,12 @@ type previewSourceParameter struct {
 }
 
 type previewSourceCandidate struct {
-	parameters    map[string]any
-	identifier    string
-	callSpan      source.Span
-	arguments     map[string]source.Span
-	statementSpan *source.Span
+	parameters       map[string]any
+	identifier       string
+	callSpan         source.Span
+	arguments        map[string]source.Span
+	statementSpan    *source.Span
+	allowLiteralText bool
 }
 
 // These writes come from makeActionParamsWithOrigins, after its skip guards.
@@ -83,7 +85,7 @@ func (s *CanonicalBackendSession) rememberPreviewSourceCall(call backend.Resolve
 	}
 	var candidate *previewSourceCandidate
 	if len(origin.ArgumentSpans) == len(call.Arguments) && len(canonicalPositions) == len(call.Arguments) {
-		candidate = previewCandidateFromWrites(parameters, identifier, origin.CallSpan, origin.ArgumentSpans, canonicalPositions, writes)
+		candidate = previewCandidateFromWritesWithLiteralPolicy(parameters, identifier, origin.CallSpan, origin.ArgumentSpans, canonicalPositions, writes, origin.AllowLiteralText)
 	}
 	// Structural source provenance is independent of scalar editability. Custom
 	// builders, references and no-argument actions still retain their statement;
@@ -103,6 +105,10 @@ func (s *CanonicalBackendSession) rememberPreviewSourceCall(call backend.Resolve
 // Both frontends report actual argument positions and ordinary wire writes.
 // The observer never derives a source join from a native value or action order.
 func previewCandidateFromWrites(parameters map[string]any, identifier string, callSpan source.Span, argumentSpans []source.Span, canonicalPositions []int, writes []previewParameterWrite) *previewSourceCandidate {
+	return previewCandidateFromWritesWithLiteralPolicy(parameters, identifier, callSpan, argumentSpans, canonicalPositions, writes, false)
+}
+
+func previewCandidateFromWritesWithLiteralPolicy(parameters map[string]any, identifier string, callSpan source.Span, argumentSpans []source.Span, canonicalPositions []int, writes []previewParameterWrite, allowLiteralText bool) *previewSourceCandidate {
 	if parameters == nil || len(argumentSpans) != len(canonicalPositions) {
 		return nil
 	}
@@ -133,14 +139,17 @@ func previewCandidateFromWrites(parameters map[string]any, identifier string, ca
 			continue
 		}
 		value, exists := parameters[key]
-		if exists && previewEditableScalar(value) {
+		// Retain only a private candidate until the original parser can
+		// compare this precise authored literal with the actual scalar wire.
+		_, plainString := value.(string)
+		if exists && (previewEditableScalar(value) || (allowLiteralText && plainString)) {
 			arguments[key] = span
 		}
 	}
 	if len(arguments) == 0 {
 		return nil
 	}
-	return &previewSourceCandidate{parameters: parameters, identifier: identifier, callSpan: callSpan, arguments: arguments}
+	return &previewSourceCandidate{parameters: parameters, identifier: identifier, callSpan: callSpan, arguments: arguments, allowLiteralText: allowLiteralText}
 }
 
 // finalizePreviewSourceMap follows the same compiler-private parameter-map
@@ -183,7 +192,8 @@ func finalizePreviewSourceMap(filePath, content string, profile BuildProfile, pl
 			entry := previewSourceEntry{ActionIndex: index, ActionIdentifier: candidate.identifier,
 				CallStart: span.Start.ByteOffset, CallEnd: span.End.ByteOffset, Parameters: []previewSourceParameter{}}
 			for key, argument := range candidate.arguments {
-				if value, exists := action.WFWorkflowActionParameters[key]; exists && previewEditableScalar(value) {
+				if value, exists := action.WFWorkflowActionParameters[key]; exists &&
+					(previewEditableScalar(value) || (candidate.allowLiteralText && previewAuthoredLiteralText(content, argument.Start.ByteOffset, argument.End.ByteOffset, value))) {
 					entry.Parameters = append(entry.Parameters, previewSourceParameter{
 						WireKey: key, ArgumentStart: argument.Start.ByteOffset, ArgumentEnd: argument.End.ByteOffset,
 					})
@@ -252,6 +262,29 @@ func previewEditableScalar(value any) bool {
 		return !math.IsNaN(reflected.Float()) && !math.IsInf(reflected.Float(), 0)
 	}
 	return false
+}
+
+// V3 can distinguish an authored angle-containing literal from a native token
+// string. Reuse the original parser and require complete span/value equality;
+// variables, f-strings, escapes with a different value and native carriers fail.
+func previewAuthoredLiteralText(content string, start, end int, value any) bool {
+	text, ok := value.(string)
+	if !ok || !strings.ContainsAny(text, "<>") || start < 0 || start >= end || end > len(content) {
+		return false
+	}
+	fragment := content[start:end]
+	parser := syntax.NewParser(source.NewFile("preview-literal", "preview-literal", 1, fragment))
+	program := parser.ParseProgram()
+	if len(parser.Errors()) != 0 || len(program.Statements) != 1 || len(program.Declarations) != 0 {
+		return false
+	}
+	statement, ok := program.Statements[0].(*syntax.ExprStmt)
+	if !ok || statement.Span.Start.ByteOffset != 0 || statement.Span.End.ByteOffset != len(fragment) {
+		return false
+	}
+	literal, ok := statement.Expr.(*syntax.LiteralExpr)
+	return ok && (literal.Type == syntax.TokenString || literal.Type == syntax.TokenRawString) &&
+		literal.Span.Start.ByteOffset == 0 && literal.Span.End.ByteOffset == len(fragment) && literal.Value == text
 }
 
 type previewSourceEditRequest struct {
@@ -366,7 +399,8 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 			}
 			previousKey = parameter.WireKey
 			value, exists := parameters[parameter.WireKey]
-			if !exists || !previewEditableScalar(value) {
+			if !exists || !(previewEditableScalar(value) || (version == functionPreviewSourceMapVersion &&
+				previewAuthoredLiteralText(request.Source, parameter.ArgumentStart, parameter.ArgumentEnd, value))) {
 				return request.Source, fmt.Errorf("native preview mapped parameter is missing or read-only")
 			}
 		}

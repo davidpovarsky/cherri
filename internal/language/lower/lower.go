@@ -127,6 +127,8 @@ type Lowerer struct {
 	nativeResultReferences         map[*ir.NativeActionNode]*ir.AttachmentToken
 	visualSourceCalls              map[*syntax.CallExpr]source.Span
 	visualSourceStatements         map[*syntax.CallExpr]source.Span
+	visualSourceControls           map[syntax.Expression]capturedVisualControl
+	visualSourceControlGroups      map[string]backend.VisualControlSourceOrigin
 }
 
 // NewLowerer creates a new AST lowerer.
@@ -269,6 +271,13 @@ func (l *Lowerer) emitAction(node *ir.NativeActionNode) {
 				if err := exactSession.EmitExactRawAction(node.AppleIdentifier, node.Parameters, node.HasExactRawParameters); err != nil {
 					l.emitErr = err
 				}
+				l.workflow.AddAction(node)
+				return
+			}
+		}
+		if origin, exists := l.visualSourceControlGroups[node.GroupingIdentifier]; exists && node.ControlFlowMode == 0 && node.AppleIdentifier == origin.Identifier {
+			if target, ok := l.session.(backend.VisualControlSourceSession); ok {
+				l.emitErr = target.EmitVisualSourceControl(node.AppleIdentifier, node.Parameters, node.OutputUUID, node.OutputName, node.GroupingIdentifier, origin)
 				l.workflow.AddAction(node)
 				return
 			}
@@ -3073,6 +3082,7 @@ func (l *Lowerer) lowerIf(stmt *syntax.IfStmt) error {
 func (l *Lowerer) lowerIfWithOutput(stmt *syntax.IfStmt, withOutput bool) (*ir.AttachmentToken, error) {
 	bindingName := l.detachBindingName()
 	groupUUID := l.GenerateUUID()
+	l.rememberVisualControlGroup(stmt, groupUUID)
 	if stmt.Modern || stmt.Legacy {
 		l.markNativeTextComparisonScope(stmt.Condition)
 	}
@@ -3444,6 +3454,7 @@ func (l *Lowerer) lowerRepeatWithOutput(stmt *syntax.RepeatStmt, withOutput bool
 	bindingName := l.detachBindingName()
 
 	groupUUID := l.GenerateUUID()
+	l.rememberVisualControlGroup(stmt, groupUUID)
 	var countVal any
 	if stmt.Count != nil {
 		if lit, ok := stmt.Count.(*syntax.LiteralExpr); !ok || lit.Type != syntax.TokenNone {
@@ -3525,6 +3536,7 @@ func (l *Lowerer) lowerForWithOutput(stmt *syntax.ForStmt, withOutput bool) (*ir
 	bindingName := l.detachBindingName()
 
 	groupUUID := l.GenerateUUID()
+	l.rememberVisualControlGroup(stmt, groupUUID)
 	iterVal, err := l.lowerExpression(stmt.Iterable)
 	if err != nil {
 		return nil, err
@@ -3642,6 +3654,7 @@ func (l *Lowerer) lowerMenuWithOutput(stmt *syntax.MenuStmt, withOutput bool) (*
 	}
 	bindingName := l.detachBindingName()
 	groupUUID := l.GenerateUUID()
+	l.rememberVisualControlGroup(stmt, groupUUID)
 	var promptVal any
 	if stmt.Prompt != nil {
 		var err error

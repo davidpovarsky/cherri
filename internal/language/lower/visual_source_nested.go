@@ -10,10 +10,12 @@ import (
 type NestedVisualSourceOrigins struct {
 	calls      map[*syntax.CallExpr]source.Span
 	statements map[*syntax.CallExpr]source.Span
+	controls   map[syntax.Expression]capturedVisualControl
 }
 
 func CaptureNestedVisualSourceOrigins(program *syntax.Program) *NestedVisualSourceOrigins {
 	var origins = &NestedVisualSourceOrigins{calls: make(map[*syntax.CallExpr]source.Span), statements: make(map[*syntax.CallExpr]source.Span)}
+	origins.controls = captureVisualControlOrigins(program)
 	if program == nil {
 		return origins
 	}
@@ -43,6 +45,8 @@ func CaptureNestedVisualSourceOrigins(program *syntax.Program) *NestedVisualSour
 func (l *Lowerer) EnableNestedVisualSourceOrigins(origins *NestedVisualSourceOrigins) {
 	l.visualSourceCalls = make(map[*syntax.CallExpr]source.Span)
 	l.visualSourceStatements = nil
+	l.visualSourceControls = nil
+	l.visualSourceControlGroups = nil
 	if origins != nil {
 		for call, span := range origins.calls {
 			l.visualSourceCalls[call] = span
