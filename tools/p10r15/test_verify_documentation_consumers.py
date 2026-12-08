@@ -294,6 +294,170 @@ class DocumentationCollectorTests(unittest.TestCase):
             self.collect("occupied")
         self.assertEqual((output / "keep.txt").read_text(), "unchanged")
 
+    def enable_current_site_model(self, *, preview=False):
+        # Additional synthetic receipts model the original site's 19 controls;
+        # none of the historical fixture or its original tests is replaced.
+        (self.docs / "fork-language/actions.md").write_text(
+            "# Actions\n\n## Module: General\n\n### `show`\n\nshow(\"synthetic public control\")\n")
+        search = json.loads(self.bodies["assets/js/search-data.json"])
+        search["action-overview"] = {"doc": "Actions", "title": "Actions", "content": "Current show action",
+                                     "relUrl": "/fork-language/actions", "url": "/cherrilang.org/fork-language/actions"}
+        self.build.update(actionHeadingCount=1, actionSearchSectionCount=1,
+                          actionPageSearchEntries=1, actionAnchorBindingsVerified=True, actionSearchEntries=2)
+        added = [
+            ("missing-action-heading-with-text-retained", "rendered action page lost canonical heading identities"),
+            ("missing-action-anchor-with-text-retained", "rendered action page lost unique action anchors"),
+            ("broken-action-heading-self-link", "rendered action page has an unbound action heading link"),
+            ("broken-action-heading-accessible-label", "rendered action page has an unbound action heading link"),
+            ("duplicate-action-anchor-with-text-retained", "rendered action page lost unique action anchors"),
+            ("changed-action-heading-with-signature-retained", "rendered action page lost canonical heading identities"),
+            ("broken-action-search-anchor-with-text-retained", "action search index lost canonical section anchors"),
+            ("duplicate-action-search-module-with-text-retained", "action search index lost canonical section anchors"),
+            ("unbound-action-search-page-title", "action search index lost canonical section anchors"),
+            ("action-search-name-prefix-is-not-identity", "action search index lost action identity in its canonical section"),
+        ]
+        if preview:
+            source = b"---\ntitle: Shortcut Preview\npermalink: /fork-language/preview\n---\n\n# Shortcut Preview\n"
+            (self.docs / "fork-language/preview.md").write_bytes(source)
+            self.bodies["fork-language/preview"] = b"<h1>Shortcut Preview</h1><p>Synthetic modeled public page</p>"
+            search["preview-overview"] = {"doc": "Shortcut Preview", "title": "Shortcut Preview", "content": "Local shortcut selection",
+                                          "relUrl": "/fork-language/preview", "url": "/cherrilang.org/fork-language/preview"}
+            self.build["currentSearchRoutes"] = sorted(self.build["currentSearchRoutes"] + ["/cherrilang.org/fork-language/preview"])
+            self.build.update(sourcePreviewPageSha256=GATE.digest(source), renderedPreviewPage="fork-language/preview.html",
+                              renderedPreviewPageSha256=GATE.digest(self.bodies["fork-language/preview"]),
+                              previewSearchEntries=1, previewEntryPointBindingsVerified=True)
+            added += [
+                ("missing-preview-search-route", "Default search omits a current documentation route"),
+                ("duplicate-preview-search-overview", "preview search index lost its canonical page identity"),
+                ("unbound-preview-search-title", "preview search index lost its canonical page identity"),
+                ("broken-preview-frame-target-with-text-retained", "rendered preview page has an unbound interactive frame"),
+                ("missing-preview-fallback-with-text-retained", "rendered preview page has an unbound standalone entry"),
+                ("missing-preview-navigation-entry", "rendered preview page is absent from current navigation"),
+            ]
+        self.docs_commit = self.commit(self.docs)
+        self.pins["docsCommit"] = self.docs_commit
+        manifest = self.encode(self.pins)
+        (self.source / "skills/cherri-shortcuts/compatibility-manifest.json").write_bytes(manifest)
+        (self.skill / "compatibility-manifest.json").write_bytes(manifest)
+        self.implementation = self.commit(self.source)
+        self.bodies["assets/js/search-data.json"] = self.encode(search)
+        self.build.update(docsCommit=self.docs_commit, searchEntries=len(search),
+                          searchIndexSha256=GATE.digest(self.bodies["assets/js/search-data.json"]),
+                          sourceReferenceSha256=GATE.digest((self.docs / "fork-language/actions.md").read_bytes()))
+        self.controls["controls"] += [{"name": name, "rejected": True, "diagnostic": diagnostic}
+                                      for name, diagnostic in added]
+        self.controls.update(docsCommit=self.docs_commit, passed=len(self.controls["controls"]))
+        self.deployment["headSha"] = self.docs_commit
+        self.write_metadata()
+
+    def test_current_nineteen_site_controls_keep_original_consumer_shape(self):
+        self.enable_current_site_model()
+        report, record = self.collect()
+        self.assertEqual(len(self.controls["controls"]), 19)
+        self.assertEqual(len(report["httpObservations"]), 8)
+        self.assertEqual(len(record["artifacts"]), 39)
+        self.assertNotIn("previewSourceFile", report)
+
+    def test_preview_is_additive_to_all_original_source_and_http_artifacts(self):
+        self.enable_current_site_model(preview=True)
+        report, record = self.collect()
+        self.assertEqual(len(self.controls["controls"]), 25)
+        self.assertEqual([row["path"] for row in report["sourceFiles"]], list(GATE.SOURCE_PATHS))
+        self.assertEqual([row["route"] for row in report["httpObservations"][:8]], [route for route, _ in GATE.ROUTES])
+        self.assertEqual(len(report["httpObservations"]), 9)
+        self.assertEqual(len(record["artifacts"]), 41)
+        self.assertEqual(report["previewSourceFile"]["path"], "fork-language/preview.md")
+        self.assertEqual(report["before"], report["after"])
+        self.assertEqual(report["before"]["docs/fork-language/preview.md"], self.build["sourcePreviewPageSha256"])
+
+    def test_preview_cannot_drop_action_identities_or_legacy_routes(self):
+        self.enable_current_site_model(preview=True)
+        original = copy.deepcopy(self.build)
+        for field in ("actionHeadingCount", "actionSearchSectionCount", "actionPageSearchEntries", "actionAnchorBindingsVerified"):
+            del self.build[field]
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "cannot omit action identity controls"):
+            self.collect("downgrade")
+        for route in original["currentSearchRoutes"]:
+            self.build = copy.deepcopy(original)
+            self.build["currentSearchRoutes"].remove(route)
+            self.write_metadata()
+            with self.subTest(route=route), self.assertRaisesRegex(ValueError, "Site current routes differ"):
+                self.collect("missing-route-" + route.rsplit("/", 1)[-1])
+
+    def test_preview_metadata_is_mandatory_typed_and_source_bound(self):
+        self.enable_current_site_model(preview=True)
+        original = copy.deepcopy(self.build)
+        fields = ("sourcePreviewPageSha256", "renderedPreviewPage", "renderedPreviewPageSha256",
+                  "previewSearchEntries", "previewEntryPointBindingsVerified")
+        changes = [("missing-" + field, lambda d, f=field: d.pop(f)) for field in fields]
+        changes += [("null-" + field, lambda d, f=field: d.update({f: None})) for field in fields]
+        changes += [("source-drift", lambda d: d.update(sourcePreviewPageSha256="0" * 64)),
+                    ("string-count", lambda d: d.update(previewSearchEntries="1")),
+                    ("boolean-count", lambda d: d.update(previewSearchEntries=True)),
+                    ("duplicate-count", lambda d: d.update(previewSearchEntries=2)),
+                    ("false-binding", lambda d: d.update(previewEntryPointBindingsVerified=False))]
+        for name, change in changes:
+            self.build = copy.deepcopy(original)
+            change(self.build)
+            self.write_metadata()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Preview build metadata"):
+                self.collect(name)
+
+    def test_preview_controls_preserve_all_nineteen_and_observed_diagnostics(self):
+        self.enable_current_site_model(preview=True)
+        original = copy.deepcopy(self.controls)
+        for index in range(25):
+            self.controls = copy.deepcopy(original)
+            self.controls["controls"].pop(index)
+            self.controls["passed"] -= 1
+            self.write_metadata()
+            with self.subTest(missing=index), self.assertRaisesRegex(ValueError, "site causal controls"):
+                self.collect("missing-control-" + str(index))
+        for name, change in (
+                ("duplicate", lambda d: d["controls"].__setitem__(24, copy.deepcopy(d["controls"][23]))),
+                ("unrelated-diagnostic", lambda d: d["controls"][24].update(diagnostic="unrelated failure")),
+                ("did-not-reject", lambda d: d["controls"][24].update(rejected=False))):
+            self.controls = copy.deepcopy(original)
+            change(self.controls)
+            self.write_metadata()
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                self.collect(name)
+
+    def test_preview_live_html_cannot_be_replaced(self):
+        self.enable_current_site_model(preview=True)
+        self.bodies["fork-language/preview"] += b"altered public body"
+        with self.assertRaisesRegex(ValueError, "Live Preview page differs"):
+            self.collect()
+
+    def test_preview_search_identity_survives_rehashed_corruption(self):
+        self.enable_current_site_model(preview=True)
+        original = json.loads(self.bodies["assets/js/search-data.json"])
+        for name, change in (
+                ("missing", lambda d: d.pop("preview-overview")),
+                ("duplicate", lambda d: d.update(duplicate=dict(d["preview-overview"]))),
+                ("wrong-title", lambda d: d["preview-overview"].update(title="unbound")),
+                ("wrong-doc", lambda d: d["preview-overview"].update(doc="unbound")),
+                ("empty-content", lambda d: d["preview-overview"].update(content=" ")),
+                ("unbound-anchor", lambda d: d["preview-overview"].update(
+                    relUrl="/fork-language/preview#unbound", url="/cherrilang.org/fork-language/preview#unbound"))):
+            search = copy.deepcopy(original)
+            change(search)
+            self.bodies["assets/js/search-data.json"] = self.encode(search)
+            self.build.update(searchEntries=len(search), searchIndexSha256=GATE.digest(self.bodies["assets/js/search-data.json"]))
+            self.write_metadata()
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Preview search identity"):
+                self.collect(name)
+
+    def test_preview_git_failure_and_link_are_never_historical_absence(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            GATE.pinned_preview(self.docs, "0" * 40)
+        target = self.docs / "fork-language/preview.md"
+        target.symlink_to("guide.md")
+        commit = self.commit(self.docs)
+        with self.assertRaisesRegex(ValueError, "not one regular Git blob"):
+            GATE.pinned_preview(self.docs, commit)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -871,3 +871,15 @@ Source 4939 passed 53 original Linux release gates and six local language clause
 ## Native rename identity and definition observation — 2026-12-07
 
 The unchanged enum UI exposed a real system alert field with its expected placeholder and focus but no requested accessibility identifier. The isolated native presenter now sets that identifier on the actual UIKit field while retaining original service/action authorization. The separate E03 case selected the correct declaration but did not publish its banner; bounded source-free DEBUG delivery records preserve the original guards and will identify the causal event in the next original run. Native acceptance is pending. See docs/ios/native-editor-presentation-20261207.md.
+
+### 2026-12-08 — D03 source-bound Preview route contract (proposal)
+
+The isolated D03 proposal selects the Preview extension from the exact pinned
+Docs Git tree. It retains all five native documentation inputs, the original
+39 consumer artifacts, six earlier routes and nineteen current site controls;
+Preview adds its pinned source and live HTML, typed producer metadata and six
+actual-artifact rejection controls. Git errors cannot imply historical absence.
+All fourteen original collector test methods and the original Go intake tests
+are unchanged. Only Python syntax, Go formatting and source-preservation checks
+have run; behavioral/production D03 acceptance is pending. See
+[the contract and next-tuple dependencies](docs/language-v2/p15-d03-preview-contract-20261208.md).

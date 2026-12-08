@@ -11,12 +11,16 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 	"unicode/utf8"
 )
 
 const documentationSite = "https://davidpovarsky.github.io/cherrilang.org/"
+const documentationPreviewSource = "fork-language/preview.md"
+const documentationPreviewArtifact = "docs-preview.md"
+const documentationPreviewHTTPArtifact = "published-current-preview.html"
 
 var documentationSourceArtifacts = []string{"docs-index.md", "docs-guide.md", "docs-actions.md", "docs-migration.md", "docs-triggers.md"}
 var documentationSkillPaths = []string{"scripts/search-docs.sh", "scripts/common.sh", "scripts/json-object.awk", "compatibility-manifest.json"}
@@ -70,6 +74,7 @@ type documentationConsumerReport struct {
 	InstalledSkill     string                         `json:"installedSkill"`
 	DocsDirectory      string                         `json:"docsDirectory"`
 	SourceFiles        []documentationSourceFile      `json:"sourceFiles"`
+	PreviewSourceFile  *documentationSourceFile       `json:"previewSourceFile,omitempty"`
 	SkillFiles         []documentationSourceFile      `json:"skillFiles"`
 	SearchCases        []documentationSearchCase      `json:"searchCases"`
 	HTTPObservations   []documentationHTTPObservation `json:"httpObservations"`
@@ -112,6 +117,11 @@ type documentationSiteBuild struct {
 	ActionSearchSectionCount     json.RawMessage `json:"actionSearchSectionCount,omitempty"`
 	ActionPageSearchEntries      json.RawMessage `json:"actionPageSearchEntries,omitempty"`
 	ActionAnchorBindingsVerified json.RawMessage `json:"actionAnchorBindingsVerified,omitempty"`
+	SourcePreviewPageSHA256      json.RawMessage `json:"sourcePreviewPageSha256,omitempty"`
+	RenderedPreviewPage          json.RawMessage `json:"renderedPreviewPage,omitempty"`
+	RenderedPreviewPageSHA256    json.RawMessage `json:"renderedPreviewPageSha256,omitempty"`
+	PreviewSearchEntries         json.RawMessage `json:"previewSearchEntries,omitempty"`
+	PreviewEntryPointsVerified   json.RawMessage `json:"previewEntryPointBindingsVerified,omitempty"`
 }
 
 type documentationActionIdentityCounts struct {
@@ -166,6 +176,83 @@ func documentationDocsRepository(pins documentationPins) (string, error) {
 		return "", fmt.Errorf("canonical pinned docs Git objects are unavailable; configure CHERRI_D03_DOCS_REPO")
 	}
 	return root, nil
+}
+
+// Select the additional consumer contract from the immutable Docs tree. A
+// missing path is historical; a failed Git command or linked path is not.
+func documentationPinnedPreview(root string, pins documentationPins) ([]byte, error) {
+	var ctx, cancel = context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	var command = exec.CommandContext(ctx, "git", "-C", root, "ls-tree", "-z", pins.DocsCommit, "--", documentationPreviewSource)
+	command.WaitDelay = 2 * time.Second
+	var entry, err = command.Output()
+	if err != nil {
+		return nil, fmt.Errorf("D03 pinned Preview tree cannot be inspected: %w", err)
+	}
+	if len(entry) == 0 {
+		return nil, nil
+	}
+	if !regexp.MustCompile("^100(?:644|755) blob [0-9a-f]{40}\\tfork-language/preview\\.md\\x00$").Match(entry) {
+		return nil, fmt.Errorf("D03 pinned Preview source is not one regular Git blob")
+	}
+	var raw, blobErr = documentationGitBlob(root, pins.DocsCommit, documentationPreviewSource)
+	if blobErr != nil {
+		return nil, fmt.Errorf("D03 pinned Preview source is unavailable: %w", blobErr)
+	}
+	if _, err := documentationPreviewTitle(raw); err != nil {
+		return nil, err
+	}
+	return raw, nil
+}
+
+func documentationPreviewTitle(raw []byte) (string, error) {
+	var source = bytes.ReplaceAll(raw, []byte("\r\n"), []byte("\n"))
+	var frontmatter = regexp.MustCompile("(?s)^---\\n(.*?)\\n---(?:\\n|$)").FindSubmatch(source)
+	if !utf8.Valid(raw) || len(frontmatter) != 2 {
+		return "", fmt.Errorf("D03 pinned Preview source has no unique canonical title and route")
+	}
+	var titles = regexp.MustCompile(`(?m)^title:[ \t]*(\S[^\r\n]*?)[ \t]*$`).FindAllSubmatch(frontmatter[1], -1)
+	var routes = regexp.MustCompile(`(?m)^permalink:[ \t]*(/\S+)[ \t]*$`).FindAllSubmatch(frontmatter[1], -1)
+	if len(titles) != 1 || len(routes) != 1 || string(routes[0][1]) != "/fork-language/preview" {
+		return "", fmt.Errorf("D03 pinned Preview source has no unique canonical title and route")
+	}
+	return string(titles[0][1]), nil
+}
+
+type documentationPreviewIdentity struct {
+	Title          string
+	RenderedSHA256 string
+}
+
+func documentationSitePreview(build documentationSiteBuild, source []byte) (*documentationPreviewIdentity, error) {
+	var present int
+	for _, raw := range []json.RawMessage{build.SourcePreviewPageSHA256, build.RenderedPreviewPage,
+		build.RenderedPreviewPageSHA256, build.PreviewSearchEntries, build.PreviewEntryPointsVerified} {
+		if len(raw) != 0 {
+			present++
+		}
+	}
+	if source == nil {
+		if present != 0 {
+			return nil, fmt.Errorf("D03 site claims unpinned Preview metadata")
+		}
+		return nil, nil
+	}
+	var sourceSHA, page, renderedSHA string
+	var entries int
+	var verified bool
+	if present != 5 || json.Unmarshal(build.SourcePreviewPageSHA256, &sourceSHA) != nil ||
+		json.Unmarshal(build.RenderedPreviewPage, &page) != nil || json.Unmarshal(build.RenderedPreviewPageSHA256, &renderedSHA) != nil ||
+		json.Unmarshal(build.PreviewSearchEntries, &entries) != nil || json.Unmarshal(build.PreviewEntryPointsVerified, &verified) != nil ||
+		sourceSHA != nativeEncodingDigest(source) || page != "fork-language/preview.html" ||
+		!documentationHash(renderedSHA, 64) || entries != 1 || !verified {
+		return nil, fmt.Errorf("D03 Preview build metadata is incomplete or unbound")
+	}
+	var title, err = documentationPreviewTitle(source)
+	if err != nil {
+		return nil, err
+	}
+	return &documentationPreviewIdentity{Title: title, RenderedSHA256: renderedSHA}, nil
 }
 
 func validateDocumentationSearch(row documentationSearchCase, expectedName string, report documentationConsumerReport, artifacts map[string][]byte, identities map[string]EvidenceArtifact) error {
@@ -266,8 +353,26 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	if actionIdentityErr != nil {
 		return actionIdentityErr
 	}
+	var previewSource []byte
+	if report.PreviewSourceFile != nil {
+		previewSource = artifacts[documentationPreviewArtifact]
+		if len(previewSource) == 0 {
+			return fmt.Errorf("D03 Preview source artifact is missing")
+		}
+	}
+	var preview, previewErr = documentationSitePreview(build, previewSource)
+	if previewErr != nil {
+		return previewErr
+	}
+	if preview != nil && actionIdentities == nil {
+		return fmt.Errorf("D03 current Preview cannot omit action identity controls")
+	}
 	var routes = []string{"/cherrilang.org", "/cherrilang.org/fork-language", "/cherrilang.org/fork-language/actions",
 		"/cherrilang.org/fork-language/guide", "/cherrilang.org/fork-language/migration", "/cherrilang.org/fork-language/triggers"}
+	if preview != nil {
+		routes = append(routes, "/cherrilang.org/fork-language/preview")
+		sort.Strings(routes)
+	}
 	if build.FormatVersion != 2 || build.BaseURL != "/cherrilang.org" || build.PublicationOrigin != "https://davidpovarsky.github.io" ||
 		!reflect.DeepEqual(build.CurrentSearchRoutes, routes) || build.VerifiedLocalLinks <= 0 ||
 		build.HistoricalSearchEntries == nil || *build.HistoricalSearchEntries != 0 ||
@@ -335,6 +440,16 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 			{"action-search-name-prefix-is-not-identity", "action search index lost action identity in its canonical section"},
 		}...)
 	}
+	if preview != nil {
+		requiredControls = append(requiredControls, []struct{ name, diagnostic string }{
+			{"missing-preview-search-route", "Default search omits a current documentation route"},
+			{"duplicate-preview-search-overview", "preview search index lost its canonical page identity"},
+			{"unbound-preview-search-title", "preview search index lost its canonical page identity"},
+			{"broken-preview-frame-target-with-text-retained", "rendered preview page has an unbound interactive frame"},
+			{"missing-preview-fallback-with-text-retained", "rendered preview page has an unbound standalone entry"},
+			{"missing-preview-navigation-entry", "rendered preview page is absent from current navigation"},
+		}...)
+	}
 	var controls struct {
 		FormatVersion            int    `json:"formatVersion"`
 		DocsCommit               string `json:"docsCommit"`
@@ -390,10 +505,14 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	if expectedJobs["build"] != 1 || expectedJobs["deploy"] != 1 {
 		return fmt.Errorf("D03 deployment jobs are missing or duplicated")
 	}
-	if len(report.HTTPObservations) != len(documentationHTTPRoutes) {
+	var httpRoutes = append([]struct{ route, artifact string }{}, documentationHTTPRoutes...)
+	if preview != nil {
+		httpRoutes = append(httpRoutes, struct{ route, artifact string }{"fork-language/preview", documentationPreviewHTTPArtifact})
+	}
+	if len(report.HTTPObservations) != len(httpRoutes) {
 		return fmt.Errorf("D03 public routes were not all observed")
 	}
-	for i, expected := range documentationHTTPRoutes {
+	for i, expected := range httpRoutes {
 		var observed = report.HTTPObservations[i]
 		var raw, exists = artifacts[expected.artifact]
 		if !exists || len(raw) == 0 || observed.Route != expected.route ||
@@ -419,13 +538,20 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		identities["published-search-data.json"].SHA256 != build.SearchIndexSHA256 {
 		return fmt.Errorf("D03 live action/search bytes differ from the pinned deployment build")
 	}
+	if preview != nil && identities[documentationPreviewHTTPArtifact].SHA256 != preview.RenderedSHA256 {
+		return fmt.Errorf("D03 live Preview bytes differ from the pinned deployment build")
+	}
 	var search, searchErr = decodeNativeEncodingObject(artifacts["published-search-data.json"])
 	if searchErr != nil || len(search) != build.SearchEntries {
 		return fmt.Errorf("D03 published default search count differs from its build")
 	}
 	var allowed = map[string]bool{"": true, "/fork-language": true, "/fork-language/actions": true,
 		"/fork-language/guide": true, "/fork-language/migration": true, "/fork-language/triggers": true}
+	if preview != nil {
+		allowed["/fork-language/preview"] = true
+	}
 	var actionRows, triggerRows int
+	var previewRows int
 	var actionSections, actionPages int
 	for _, value := range search {
 		var row, ok = value.(map[string]any)
@@ -454,6 +580,13 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 		if route == "/fork-language/triggers" {
 			triggerRows++
 		}
+		if route == "/fork-language/preview" {
+			previewRows++
+			if preview == nil || relative != "/fork-language/preview" || row["title"] != preview.Title ||
+				row["doc"] != preview.Title || strings.TrimSpace(row["content"].(string)) == "" {
+				return fmt.Errorf("D03 published Preview search identity differs from its pinned source")
+			}
+		}
 	}
 	if actionRows != build.ActionSearchEntries || triggerRows != build.TriggerSearchEntries {
 		return fmt.Errorf("D03 published generated-action search count differs")
@@ -461,12 +594,27 @@ func validateDocumentationSite(report documentationConsumerReport, artifacts map
 	if actionIdentities != nil && (actionSections != actionIdentities.Sections || actionPages != actionIdentities.Pages) {
 		return fmt.Errorf("D03 published action search section or overview count differs from the current build receipt")
 	}
+	if preview != nil && previewRows != 1 {
+		return fmt.Errorf("D03 published Preview search identity is missing or duplicated")
+	}
 	return nil
 }
 
 func validateDocumentationConsumers(record EvidenceRecord, artifacts map[string][]byte, identities map[string]EvidenceArtifact, pins documentationPins) error {
-	if len(artifacts) != 39 {
-		return fmt.Errorf("D03 docs proof requires the complete 39 real consumer artifacts")
+	var docsRoot, rootErr = documentationDocsRepository(pins)
+	if rootErr != nil {
+		return rootErr
+	}
+	var preview, previewErr = documentationPinnedPreview(docsRoot, pins)
+	if previewErr != nil {
+		return previewErr
+	}
+	var artifactCount = 39
+	if preview != nil {
+		artifactCount += 2
+	}
+	if len(artifacts) != artifactCount {
+		return fmt.Errorf("D03 docs proof requires the complete %d real consumer artifacts", artifactCount)
 	}
 	var report documentationConsumerReport
 	if err := decodeDocumentationJSON(artifacts["documentation-consumers.json"], &report); err != nil {
@@ -506,10 +654,6 @@ func validateDocumentationConsumers(record EvidenceRecord, artifacts map[string]
 	if err != nil {
 		return err
 	}
-	var docsRoot, rootErr = documentationDocsRepository(pins)
-	if rootErr != nil {
-		return rootErr
-	}
 	var before = make(map[string]string)
 	for i, name := range documentationSourcePaths {
 		var original, objectErr = documentationGitBlob(docsRoot, pins.DocsCommit, name)
@@ -518,6 +662,18 @@ func validateDocumentationConsumers(record EvidenceRecord, artifacts map[string]
 			return fmt.Errorf("D03 installed docs source differs from the pinned canonical Git blob: %s", name)
 		}
 		before["docs/"+name] = sources[name]
+	}
+	if preview == nil {
+		if report.PreviewSourceFile != nil {
+			return fmt.Errorf("D03 consumer claims an unpinned Preview source")
+		}
+	} else {
+		var source = report.PreviewSourceFile
+		if source == nil || source.Path != documentationPreviewSource || source.SHA256 != nativeEncodingDigest(preview) ||
+			!bytes.Equal(artifacts[documentationPreviewArtifact], preview) || identities[documentationPreviewArtifact].SHA256 != source.SHA256 {
+			return fmt.Errorf("D03 Preview source differs from the pinned canonical Git blob")
+		}
+		before["docs/"+documentationPreviewSource] = source.SHA256
 	}
 	if len(report.SkillFiles) != len(documentationSkillPaths) {
 		return fmt.Errorf("D03 installed wrapper/common/manifest source identities are missing")
