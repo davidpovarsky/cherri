@@ -2,8 +2,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 import CoreTransferable
 
-/// Only a drag from the current compilation can mutate the source.
-struct NativeStructureDragPayload: Codable, Transferable, Sendable {
+/// The payload authorizes only a source-mapped action from this compilation.
+struct NativeStructureDragPayload: Codable, Transferable, Sendable, Equatable {
     let compilationID: UUID
     let index: Int
     static let contentType = UTType(exportedAs: "org.cherrilang.native-structure-action", conformingTo: .json)
@@ -12,29 +12,243 @@ struct NativeStructureDragPayload: Codable, Transferable, Sendable {
     }
 }
 
-struct NativeStructureDropTarget: ViewModifier {
-    let compilationID: UUID
+struct NativeStructureDropMarker: Equatable {
     let index: Int
+    let after: Bool
+}
+
+/// Shared by the native header, insertion targets and viewport. This is transient
+/// gesture state, not a second workflow/document model.
+@MainActor
+final class NativeStructureDragSession: ObservableObject {
+    @Published private(set) var payload: NativeStructureDragPayload?
+    @Published private(set) var hover: NativeStructureDropMarker?
+    @Published private(set) var scrollDirection = 0
+    private var sessionID: UUID?
+    private var dropPending = false
+    var frames: [Int: CGRect] = [:]
+    var viewportHeight: CGFloat = 0
+
+    func begin(_ value: NativeStructureDragPayload) -> NSItemProvider {
+        let id = UUID()
+        sessionID = id
+        dropPending = false
+        payload = value
+        hover = nil
+        scrollDirection = 0
+        let provider = NativeStructureItemProvider()
+        let data = try? JSONEncoder().encode(value)
+        provider.registerDataRepresentation(
+            forTypeIdentifier: NativeStructureDragPayload.contentType.identifier,
+            visibility: .ownProcess
+        ) { completion in
+            completion(data, nil)
+            return nil
+        }
+        provider.onRelease = { [weak self] in
+            DispatchQueue.main.async { self?.finish(id: id) }
+        }
+        return provider
+    }
+
+    func finish(id: UUID? = nil) {
+        guard id == nil || (id == sessionID && !dropPending) else { return }
+        sessionID = nil
+        dropPending = false
+        payload = nil
+        hover = nil
+        scrollDirection = 0
+    }
+
+    func setHover(index: Int, after: Bool, location: CGPoint) {
+        hover = .init(index: index, after: after)
+        if let frame = frames[index] { updateViewportLocation(frame.minY + location.y) }
+    }
+
+    func clearHover(index: Int) {
+        if hover?.index == index { hover = nil }
+    }
+
+    func updateViewportLocation(_ y: CGFloat) {
+        guard payload != nil, viewportHeight > 0 else {
+            scrollDirection = 0
+            return
+        }
+        let edge = min(72, viewportHeight / 4)
+        let next = y < edge ? -1 : (y > viewportHeight - edge ? 1 : 0)
+        if next != scrollDirection { scrollDirection = next }
+    }
+
+    func leaveViewport() { scrollDirection = 0; hover = nil }
+
+    func nextScrollTarget(actionCount: Int) -> Int? {
+        guard scrollDirection != 0, actionCount > 0 else { return nil }
+        let visible = frames.filter { $0.value.maxY > 0 && $0.value.minY < viewportHeight }
+            .keys.sorted()
+        if scrollDirection < 0, let first = visible.first, first > 0 { return first - 1 }
+        if scrollDirection > 0, let last = visible.last, last + 1 < actionCount { return last + 1 }
+        return nil
+    }
+
+    func beginDrop(_ value: NativeStructureDragPayload, compilationID: UUID) -> Bool {
+        guard accepts(value, compilationID: compilationID) else { return false }
+        dropPending = true
+        return true
+    }
+
+    func accepts(_ value: NativeStructureDragPayload, compilationID: UUID) -> Bool {
+        value.compilationID == compilationID && payload == value
+    }
+}
+
+/// NSItemProvider is retained by the system throughout a drag, including a
+/// cancelled drag outside all targets. Its release closes only its own session.
+private final class NativeStructureItemProvider: NSItemProvider {
+    var onRelease: (() -> Void)?
+    deinit { onRelease?() }
+}
+
+struct NativeStructureRowFrames: PreferenceKey {
+    static var defaultValue: [Int: CGRect] = [:]
+    static func reduce(value: inout [Int: CGRect], nextValue: () -> [Int: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, latest in latest })
+    }
+}
+
+struct NativeStructureViewportHeight: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
+struct NativeStructureDragSource: ViewModifier {
+    let payload: NativeStructureDragPayload
     let enabled: Bool
-    let receive: (NativeStructureOperation) -> Bool
-    @State private var targeted = false
+    @ObservedObject var session: NativeStructureDragSession
 
     @ViewBuilder
     func body(content: Content) -> some View {
         if enabled {
             content
-                .overlay {
-                    RoundedRectangle(cornerRadius: 15)
-                        .strokeBorder(targeted ? Color.accentColor : .clear, lineWidth: 2)
-                        .allowsHitTesting(false)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+                .onDrag { session.begin(payload) } preview: {
+                    content.padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                 }
-                .dropDestination(for: NativeStructureDragPayload.self) { items, _ in
-                    guard items.count == 1, let item = items.first,
-                          item.compilationID == compilationID, item.index != index else { return false }
-                    return receive(.move(item.index, relativeTo: index, after: item.index < index))
-                } isTargeted: { targeted = $0 }
+                .accessibilityElement(children: .combine)
+                .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
+                .accessibilityIdentifier("nativeActionDrag_\(payload.index)")
         } else {
             content
         }
     }
+}
+
+struct NativeStructureDropTarget: ViewModifier {
+    let compilationID: UUID
+    let index: Int
+    let before: NativeStructureInsertionBoundary?
+    let after: NativeStructureInsertionBoundary?
+    @ObservedObject var session: NativeStructureDragSession
+    let receive: (NativeStructureOperation) -> Bool
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                GeometryReader { geometry in
+                    Color.clear.preference(key: NativeStructureRowFrames.self,
+                        value: [index: geometry.frame(in: .named("nativeShortcutViewport"))])
+                }
+                .accessibilityHidden(true)
+            }
+            .overlay(alignment: session.hover?.after == true ? .bottom : .top) {
+                if session.hover?.index == index {
+                    Capsule()
+                        .fill(Color.accentColor)
+                        .frame(height: 4)
+                        .padding(.horizontal, 3)
+                        .offset(y: session.hover?.after == true ? 5 : -5)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            .opacity(session.payload?.index == index ? 0.55 : 1)
+            .animation(.easeInOut(duration: 0.15), value: session.hover)
+            .onDrop(of: [NativeStructureDragPayload.contentType], delegate:
+                NativeStructureActionDropDelegate(compilationID: compilationID, index: index,
+                    before: before, after: after, session: session, receive: receive))
+    }
+}
+
+@MainActor
+private struct NativeStructureActionDropDelegate: DropDelegate {
+    let compilationID: UUID
+    let index: Int
+    let before: NativeStructureInsertionBoundary?
+    let after: NativeStructureInsertionBoundary?
+    let session: NativeStructureDragSession
+    let receive: (NativeStructureOperation) -> Bool
+
+    func validateDrop(info: DropInfo) -> Bool {
+        guard before != nil || after != nil,
+              let payload = session.payload, payload.compilationID == compilationID,
+              info.hasItemsConforming(to: [NativeStructureDragPayload.contentType]) else { return false }
+        return true
+    }
+
+    func dropEntered(info: DropInfo) { update(info) }
+    func dropExited(info: DropInfo) { session.clearHover(index: index) }
+
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        guard validateDrop(info: info), boundary(info) != nil else { return DropProposal(operation: .cancel) }
+        update(info)
+        return DropProposal(operation: .move)
+    }
+
+    func performDrop(info: DropInfo) -> Bool {
+        guard validateDrop(info: info), let boundary = boundary(info),
+              let expected = session.payload else { return false }
+        let providers = info.itemProviders(for: [NativeStructureDragPayload.contentType])
+        guard providers.count == 1, let provider = providers.first,
+              session.beginDrop(expected, compilationID: compilationID) else { return false }
+        provider.loadDataRepresentation(forTypeIdentifier: NativeStructureDragPayload.contentType.identifier) { data, _ in
+            DispatchQueue.main.async {
+                guard let data, let payload = try? JSONDecoder().decode(NativeStructureDragPayload.self, from: data),
+                      payload == expected, session.accepts(payload, compilationID: compilationID) else {
+                    session.finish()
+                    return
+                }
+                _ = receive(.moveTo(payload.index, boundary: boundary))
+                session.finish()
+            }
+        }
+        return true
+    }
+
+    private func isAfter(_ info: DropInfo) -> Bool {
+        info.location.y >= (session.frames[index]?.height ?? 44) / 2
+    }
+
+    private func boundary(_ info: DropInfo) -> NativeStructureInsertionBoundary? {
+        isAfter(info) ? after : before
+    }
+
+    private func update(_ info: DropInfo) {
+        guard validateDrop(info: info), boundary(info) != nil else { return }
+        session.setHover(index: index, after: isAfter(info), location: info.location)
+    }
+}
+
+@MainActor
+struct NativeStructureViewportDropDelegate: DropDelegate {
+    let session: NativeStructureDragSession
+    func validateDrop(info: DropInfo) -> Bool {
+        session.payload != nil && info.hasItemsConforming(to: [NativeStructureDragPayload.contentType])
+    }
+    func dropEntered(info: DropInfo) { session.updateViewportLocation(info.location.y) }
+    func dropUpdated(info: DropInfo) -> DropProposal? {
+        session.updateViewportLocation(info.location.y)
+        return DropProposal(operation: .move)
+    }
+    func dropExited(info: DropInfo) { session.leaveViewport() }
+    func performDrop(info: DropInfo) -> Bool { session.leaveViewport(); return false }
 }

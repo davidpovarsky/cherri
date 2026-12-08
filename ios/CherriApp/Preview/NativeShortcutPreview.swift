@@ -10,10 +10,20 @@ struct NativeShortcutPreview: View {
     let actionMetadataJSON: String?
     let isPresented: Bool
     let onEdit: (ShortcutPreviewEdit) -> Void
+    var actionIdentities: [Int: UUID] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
     var onStructureWrap: (Int, NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
     var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
+
+    private struct IdentifiedAction: Identifiable {
+        let id: String
+        let action: NativeShortcutAction
+    }
+
+    private func actionIdentity(_ index: Int) -> String {
+        actionIdentities[index]?.uuidString ?? "index:\(index)"
+    }
 
     private struct SourceSelection: Identifiable {
         let id = UUID()
@@ -28,6 +38,7 @@ struct NativeShortcutPreview: View {
     @State private var pendingStructureCompilationID: UUID?
     @State private var showStructureConfirmation = false
     @State private var structureError: String?
+    @StateObject private var dragSession = NativeStructureDragSession()
 
     private let presentation = NativeShortcutPresentation.bundled
 
@@ -64,15 +75,18 @@ struct NativeShortcutPreview: View {
                         .accessibilityHint(NativePreviewControlText.text("Open the parameters found in the original script."))
                         .accessibilityIdentifier("nativeSourceParameters")
                     }
-                    ForEach(actions) { action in
+                    ForEach(actions.map { IdentifiedAction(id: actionIdentity($0.id), action: $0) }) { item in
+                        let action = item.action
                         card(action, planner: planner, mapped: mapped[action.id] ?? [],
                              referenceContext: referenceContext, onJump: { index in
-                                withAnimation { proxy.scrollTo(index, anchor: .center) }
+                                withAnimation { proxy.scrollTo(actionIdentity(index), anchor: .center) }
                              })
-                            .id(action.id)
+                            .id(item.id)
                             .modifier(NativeStructureDropTarget(
                                 compilationID: compiled.id, index: action.id,
-                                enabled: planner?.canEdit(action.id) == true,
+                                before: planner?.insertionBoundary(at: action.id, after: false),
+                                after: planner?.insertionBoundary(at: action.id, after: true),
+                                session: dragSession,
                                 receive: { requestStructureEdit($0, planner: planner) }
                             ))
                             .padding(.leading, CGFloat(min(action.depth, 5)) * 15)
@@ -80,6 +94,28 @@ struct NativeShortcutPreview: View {
                 }
                 .padding(16)
             }
+            .coordinateSpace(name: "nativeShortcutViewport")
+            .background {
+                GeometryReader { geometry in
+                    Color.clear.preference(key: NativeStructureViewportHeight.self, value: geometry.size.height)
+                }
+                .accessibilityHidden(true)
+            }
+            .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
+            .onPreferenceChange(NativeStructureViewportHeight.self) { dragSession.viewportHeight = $0 }
+            .onDrop(of: [NativeStructureDragPayload.contentType],
+                    delegate: NativeStructureViewportDropDelegate(session: dragSession))
+            .task(id: dragSession.scrollDirection) {
+                while !Task.isCancelled, dragSession.payload != nil, dragSession.scrollDirection != 0 {
+                    guard let target = dragSession.nextScrollTarget(actionCount: actions.count) else { break }
+                    let anchor: UnitPoint = dragSession.scrollDirection < 0 ? .top : .bottom
+                    withAnimation(.linear(duration: 0.12)) { proxy.scrollTo(actionIdentity(target), anchor: anchor) }
+                    try? await Task.sleep(for: .milliseconds(140))
+                }
+            }
+            .onChange(of: compiled.id) { _, _ in dragSession.finish() }
+            .onChange(of: isPresented) { _, visible in if !visible { dragSession.finish() } }
+            .onDisappear { dragSession.finish() }
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
             }
@@ -164,16 +200,37 @@ struct NativeShortcutPreview: View {
             ?? model.displayName
         let hidden = Set(presentation?.structuralParameterKeys ?? ["UUID", "GroupingIdentifier", "WFControlFlowMode", "CustomOutputName"])
         let keys = action.parameters.keys.filter { !hidden.contains($0) }.sorted()
-        return VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                NativeActionIcon(identifier: action.identifier)
-                Text(title).font(.headline)
-                Spacer(minLength: 0)
+        return ActionBlockView(
+            action: model,
+            title: title,
+            headerMinimumHeight: 44,
+            icon: AnyView(NativeActionIcon(identifier: action.identifier)),
+            accessory: AnyView(actionControls(action, planner: planner, mapped: mapped)),
+            content: keys.isEmpty && mapped.isEmpty ? nil : AnyView(
+                actionParameters(action, keys: keys, definition: definition,
+                                 actionMetadata: actionMetadata, entries: entries,
+                                 mapped: mapped, referenceContext: referenceContext, onJump: onJump)
+            ),
+            transformHeader: { header in
+                AnyView(header.modifier(NativeStructureDragSource(
+                    payload: NativeStructureDragPayload(compilationID: compiled.id, index: action.id),
+                    enabled: planner?.canEdit(action.id) == true, session: dragSession)))
+            }
+        )
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("nativeAction_\(action.id)")
+    }
+
+    private func actionControls(_ action: NativeShortcutAction,
+                                planner: NativeShortcutStructureEditor?,
+                                mapped: [NativeSourceExpressionIndex.Region]) -> some View {
+        HStack(spacing: 0) {
                 if !mapped.isEmpty {
                     Button {
                         sourceSelection = .init(compiled: compiled, regions: mapped, direct: true)
                     } label: {
-                        Image(systemName: "curlybraces")
+                        Image(systemName: "curlybraces").frame(minWidth: 44, minHeight: 44)
                     }
                     .modifier(CherriEditorControlStyle())
                     .accessibilityLabel(NativePreviewControlText.text("Edit script parameters"))
@@ -181,15 +238,6 @@ struct NativeShortcutPreview: View {
                     .accessibilityIdentifier("nativeSourceAction_\(action.id)")
                 }
                 if let planner, planner.canEdit(action.id) {
-                    Image(systemName: "line.3.horizontal")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(8)
-                        .contentShape(Rectangle())
-                        .draggable(NativeStructureDragPayload(compilationID: compiled.id, index: action.id))
-                        .accessibilityLabel(NativePreviewControlText.text("Drag action"))
-                        .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
-                        .accessibilityIdentifier("nativeActionDrag_\(action.id)")
                     Menu {
                         if let previous = planner.neighbor(of: action.id, after: false) {
                             Button(NativePreviewControlText.text("Move Up"), systemImage: "arrow.up") {
@@ -225,14 +273,23 @@ struct NativeShortcutPreview: View {
                     } label: {
                         Image(systemName: "ellipsis")
                             .font(.body.weight(.semibold))
-                            .padding(6)
+                            .frame(minWidth: 44, minHeight: 44)
                     }
                     .modifier(CherriEditorControlStyle())
                     .accessibilityLabel(NativePreviewControlText.text("Action options"))
                     .accessibilityHint(NativePreviewControlText.text("Move, duplicate, or delete this action when its source allows editing."))
                     .accessibilityIdentifier("nativeActionOptions_\(action.id)")
                 }
-            }
+        }
+    }
+
+    private func actionParameters(_ action: NativeShortcutAction, keys: [String],
+                                  definition: NativeShortcutPresentation.Descriptor?,
+                                  actionMetadata: ActionMetadata?, entries: [CherriActionInfo],
+                                  mapped: [NativeSourceExpressionIndex.Region],
+                                  referenceContext: NativeRichValue.Context,
+                                  onJump: @escaping (Int) -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
             if let binding = mapped.first, mapped.count == 1, binding.origin == .binding,
                let collection = NativeSourceCollection(String(decoding: Array(compiled.sourceRequest.source.utf8)[binding.range], as: UTF8.self)) {
                 Button {
@@ -302,12 +359,6 @@ struct NativeShortcutPreview: View {
             }
             .font(.subheadline)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background, in: RoundedRectangle(cornerRadius: 15))
-        .overlay { RoundedRectangle(cornerRadius: 15).strokeBorder(.quaternary, lineWidth: 1) }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("nativeAction_\(action.id)")
     }
 
     private func richEdit(action: NativeShortcutAction, key: String,
@@ -344,69 +395,6 @@ struct NativeShortcutPreview: View {
         if let label = metadata?.params?[key] { return label }
         let labels = Set(entries.flatMap { $0.parameters ?? [] }.filter { $0.key == key }.map(\.name))
         return labels.count == 1 ? labels.first! : key
-    }
-}
-
-/// The value is a draft for one immutable compilation. Its parent is keyed by
-/// compiled.id. A blur or submit resets the draft before requesting publication,
-/// so a rejected edit never leaves an optimistic value in the visible graph.
-private struct NativeScalarField: View {
-    let label: String
-    let identifier: String
-    let value: ShortcutPreviewValue
-    let isPresented: Bool
-    let onCommit: (ShortcutPreviewValue) -> Void
-    @State private var text: String
-    @FocusState private var focused: Bool
-
-    init(label: String, identifier: String, value: ShortcutPreviewValue,
-         isPresented: Bool, onCommit: @escaping (ShortcutPreviewValue) -> Void) {
-        self.label = label
-        self.identifier = identifier
-        self.value = value
-        self.isPresented = isPresented
-        self.onCommit = onCommit
-        _text = State(initialValue: NativePreviewScalar.text(value))
-    }
-
-    var body: some View {
-        if case .bool(let enabled) = value {
-            Toggle(label, isOn: Binding(get: { enabled }, set: { edited in
-                if edited != enabled { onCommit(.bool(edited)) }
-            }))
-            .accessibilityIdentifier(identifier)
-            .accessibilityHint(NativePreviewControlText.text("Changes are checked against the source; generated values may be rejected."))
-        } else {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(label).foregroundStyle(.secondary)
-                TextField(label, text: $text, axis: .vertical)
-                    .textFieldStyle(.roundedBorder)
-                    .autocorrectionDisabled()
-                    .textInputAutocapitalization(.never)
-                    .focused($focused)
-                    .accessibilityLabel(label)
-                    .accessibilityIdentifier(identifier)
-                    .accessibilityHint(NativePreviewControlText.text("Changes are checked against the source; generated values may be rejected."))
-                    .onSubmit { commit() }
-                    .onChange(of: focused) { wasFocused, isFocused in
-                        if wasFocused && !isFocused { commit() }
-                    }
-                    .onChange(of: isPresented) { _, visible in
-                        if !visible { focused = false }
-                    }
-            }
-        }
-    }
-
-    private func commit() {
-        let original = NativePreviewScalar.text(value)
-        guard !text.utf16.elementsEqual(original.utf16) else { return }
-        let candidate = NativePreviewScalar.parse(text, as: value)
-        text = original
-        guard let candidate, NativePreviewScalar.isChange(candidate, from: value) else { return }
-        // Generated/unmapped scalar attempts deliberately reach the same checked
-        // transaction as mapped edits, which explains rejection without mutation.
-        onCommit(candidate)
     }
 }
 

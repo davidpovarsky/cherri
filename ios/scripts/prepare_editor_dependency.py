@@ -25,7 +25,8 @@ def git_value(checkout: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
-def apply_patch(checkout: Path, manifest: dict, *, check_only: bool = False) -> dict:
+def apply_patch(checkout: Path, manifest: dict, *, check_only: bool = False,
+                allowed_prefix: str = "Sources/CodeEditorView/") -> dict:
     checkout = checkout.resolve()
     revision = manifest.get("revision", "")
     if manifest.get("schemaVersion") != 1 or not re.fullmatch(r"[0-9a-f]{40}", revision):
@@ -39,7 +40,7 @@ def apply_patch(checkout: Path, manifest: dict, *, check_only: bool = False) -> 
     for entry in manifest.get("files", []):
         relative = entry.get("path", "")
         path = (checkout / relative).resolve()
-        if (not relative.startswith("Sources/CodeEditorView/") or ".." in Path(relative).parts
+        if (not relative.startswith(allowed_prefix) or ".." in Path(relative).parts
                 or path in seen or not path.is_relative_to(checkout)):
             raise PatchError("Unsafe or repeated patch path")
         seen.add(path)
