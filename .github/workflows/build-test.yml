@@ -628,10 +628,75 @@ jobs:
         CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill
         CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/editor
+        CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/rp52
+        CHERRI_EDITOR_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/editor
+        CHERRI_RP33_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/migration
+        CHERRI_U01_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/upstream
+        CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/output-signing
+        CHERRI_BRG19_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/safe-import
+        CHERRI_LOOP_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/loop
+        CHERRI_RP11_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/number-wire
+        CHERRI_RP16_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/exhaustive-node
+        CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/native-paths
+        CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/pure-public
+        CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/ai-control
+        CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/named-production
+        CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/structured-values
+        CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-transport
+        CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/text-comparison
+        CHERRI_CAPTURE_ORDER_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/capture-order
+        CHERRI_COMBINED_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-arithmetic
+        CHERRI_COMBINED_EDITOR_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-editor
+        CHERRI_COMBINED_INDEX_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-index-arithmetic
+        CHERRI_COMBINED_UNICODE_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-unicode
+        CHERRI_COMBINED_VALUE_BLOCK_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-value-block
+        CHERRI_EXPLICIT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/explicit-signing
+        CHERRI_FUNCTION_DEFAULT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default
+        CHERRI_DISTINCT_FUNCTION_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/distinct-function
+        CHERRI_FUNCTION_RETURN_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-return
+        CHERRI_MAIN_OUTPUT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/main-output
+        CHERRI_PARAMETER_FORMS_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/parameter-forms
+        CHERRI_PREVIEW_EDIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/preview-edit
+        CHERRI_SHORT_CIRCUIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/short-circuit
       shell: bash
       run: |
         set -euo pipefail
-        for evidence in "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT" "$CHERRI_STATE_TEST_EVIDENCE_DIR" "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT"; do
+        for evidence in \
+          "$CHERRI_EXTRACTED_INSTALL_EVIDENCE_OUTPUT" \
+          "$CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT" \
+          "$CHERRI_STATE_TEST_EVIDENCE_DIR" \
+          "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
+          "$CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT" \
+          "$CHERRI_EDITOR_EVIDENCE_DIR" \
+          "$CHERRI_RP33_EVIDENCE_OUTPUT" \
+          "$CHERRI_U01_EVIDENCE_OUTPUT" \
+          "$CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT" \
+          "$CHERRI_BRG19_EVIDENCE_OUTPUT" \
+          "$CHERRI_LOOP_EVIDENCE_OUTPUT" \
+          "$CHERRI_RP11_EVIDENCE_OUTPUT" \
+          "$CHERRI_RP16_EVIDENCE_OUTPUT" \
+          "$CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT" \
+          "$CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT" \
+          "$CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT" \
+          "$CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR" \
+          "$CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS" \
+          "$CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT" \
+          "$CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT" \
+          "$CHERRI_CAPTURE_ORDER_EVIDENCE_OUTPUT" \
+          "$CHERRI_COMBINED_ARITHMETIC_EVIDENCE_OUTPUT" \
+          "$CHERRI_COMBINED_EDITOR_EVIDENCE_OUTPUT" \
+          "$CHERRI_COMBINED_INDEX_ARITHMETIC_EVIDENCE_OUTPUT" \
+          "$CHERRI_COMBINED_UNICODE_EVIDENCE_OUTPUT" \
+          "$CHERRI_COMBINED_VALUE_BLOCK_EVIDENCE_OUTPUT" \
+          "$CHERRI_EXPLICIT_SIGNING_EVIDENCE_OUTPUT" \
+          "$CHERRI_FUNCTION_DEFAULT_EVIDENCE_OUTPUT" \
+          "$CHERRI_DISTINCT_FUNCTION_EVIDENCE_OUTPUT" \
+          "$CHERRI_FUNCTION_RETURN_EVIDENCE_OUTPUT" \
+          "$CHERRI_MAIN_OUTPUT_EVIDENCE_OUTPUT" \
+          "$CHERRI_PARAMETER_FORMS_EVIDENCE_OUTPUT" \
+          "$CHERRI_PREVIEW_EDIT_EVIDENCE_OUTPUT" \
+          "$CHERRI_SHORT_CIRCUIT_EVIDENCE_OUTPUT" \
+        ; do
           test ! -e "$evidence"
           test ! -L "$evidence"
           mkdir -m 700 -p -- "$evidence"
@@ -643,6 +708,36 @@ jobs:
         CHERRI_PACKAGED_SKILL_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/packaged-skill
         CHERRI_STATE_TEST_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state
         CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/editor
+        CHERRI_PUBLIC_FRONTEND_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/rp52
+        CHERRI_EDITOR_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/editor
+        CHERRI_RP33_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/migration
+        CHERRI_U01_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/upstream
+        CHERRI_OUTPUT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/output-signing
+        CHERRI_BRG19_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/safe-import
+        CHERRI_LOOP_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/loop
+        CHERRI_RP11_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/number-wire
+        CHERRI_RP16_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/exhaustive-node
+        CHERRI_NATIVE_PATHS_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/native-paths
+        CHERRI_PURE_PUBLIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/pure-public
+        CHERRI_AI_ACCEPTANCE_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/ai-control
+        CHERRI_NAMED_PRODUCTION_EVIDENCE_DIR: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/named-production
+        CHERRI_STRUCTURED_ACCEPTANCE_ARTIFACTS: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/structured-values
+        CHERRI_FUNCTION_TRANSPORT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-transport
+        CHERRI_TEXT_COMPARISON_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/text-comparison
+        CHERRI_CAPTURE_ORDER_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/capture-order
+        CHERRI_COMBINED_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-arithmetic
+        CHERRI_COMBINED_EDITOR_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-editor
+        CHERRI_COMBINED_INDEX_ARITHMETIC_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-index-arithmetic
+        CHERRI_COMBINED_UNICODE_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-unicode
+        CHERRI_COMBINED_VALUE_BLOCK_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-value-block
+        CHERRI_EXPLICIT_SIGNING_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/explicit-signing
+        CHERRI_FUNCTION_DEFAULT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default
+        CHERRI_DISTINCT_FUNCTION_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/distinct-function
+        CHERRI_FUNCTION_RETURN_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-return
+        CHERRI_MAIN_OUTPUT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/main-output
+        CHERRI_PARAMETER_FORMS_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/parameter-forms
+        CHERRI_PREVIEW_EDIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/preview-edit
+        CHERRI_SHORT_CIRCUIT_EVIDENCE_OUTPUT: ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/short-circuit
       run: python3 -B tools/p10r15/run_full_go_suite.py --mode acceptance --shard-index ${{ matrix.shard }} --report "$RUNNER_TEMP/acceptance-suite/cherri-full-go-suite.json"
 
     - name: Upload original shard discovery, events, and receipt
@@ -734,6 +829,59 @@ jobs:
           ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/go-test.stderr
           ${{ runner.temp }}/acceptance-editor-capture/inventory.json
           ${{ runner.temp }}/acceptance-editor-capture/public-editor-evidence.zip
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/runner.stdout.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-race-*/runner.stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/editor-rp51-*/editor-rp51-benchmark.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-security-*/state-security-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-security-*/state-security-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/state/state-security-*/state-security-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/rp52/rp52-*/rp52-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/**/*-process.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/**/*-go.jsonl
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/**/*-stderr.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/**/*-benchmark.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/ai-control/rp50-control/original-control-records.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/named-production/named-production-*/named-production-combined.original.log
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/evidence-manifest.original.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/intake-report.original.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/structured-values/structured-values-intake-*/execution-audit.original.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-transport/function-transport-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/text-comparison/n03-complete-local-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/capture-order/capture-order-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/capture-order/typed-capture/capture-order-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-arithmetic/combined-arithmetic-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-editor/combined-editor-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-editor/combined-editor-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-index-arithmetic/combined-index-arithmetic-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-unicode/combined-unicode-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-value-block/combined-value-block-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/combined-value-block/combined-value-block-f04-observation.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/explicit-signing/explicit-signing-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/explicit-signing/explicit-signing-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default/function-default-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default/function-default-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default/function-manifest.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default/function-report.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-default/function-execution-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/distinct-function/rp26/caller-input-void-rp26-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/distinct-function/rp26/caller-input-void-rp26-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/distinct-function/brg15/joined-transport-brg15-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/distinct-function/brg15/joined-transport-brg15-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-return/function-return-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/function-return/function-return-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/main-output/main-output-manifest.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/main-output/main-output-report.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/main-output/main-output-execution-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/parameter-forms/parameter-forms-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/parameter-forms/parameter-forms-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/preview-edit/preview-edit-evidence.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/preview-edit/preview-edit-audit.json
+          ${{ runner.temp }}/acceptance-${{ matrix.shard }}/additional/short-circuit/short-circuit-evidence.json
         if-no-files-found: error
         retention-days: 14
 
