@@ -6529,6 +6529,114 @@
       "history": [],
       "originalFirstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
       "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
+    },
+    {
+      "name": "setAudiobookSleepTimer",
+      "identifier": "com.apple.iBooksX.AudiobookSleepTimerIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_books_workflows.go",
+        "actions_std.go",
+        "action.go",
+        "internal/language/analysis/apple_books_reference_args.go",
+        "internal/language/analysis/literal_quantities.go",
+        "internal/language/analysis/analyzer.go",
+        "internal/language/analysis/enums.go",
+        "semantic_import_planner.go",
+        "text_parameter_codec.go",
+        "apple_books_workflows_native_test.go",
+        "apple_books_catalog_execution_test.go",
+        "p10_native_reference_fixture_test.go",
+        "testdata/apple-books-workflows-native",
+        "tests/apple-books-workflows-20261207",
+        "docs/apple-runtime/books-workflows-20261207.md"
+      ],
+      "firstForkCommit": "f18e73e83f200578cf821b1ce5ec39b05f71d2c6",
+      "change": "Add the original public Books App Intent through the canonical action factory, exact native descriptor and observed parameter carriers. Preserve optional omission, output absence, original availability and declaration-limited quantity authoring.",
+      "reason": "Installed Apple metadata and independent ToolKit registration identify these three missing public callables. Their exact names and identifiers remain absent from observed upstream main 0a56df7d.",
+      "evidence": "Pinned original source, registrations and 26 native parameter states are in testdata/apple-books-workflows-native. The retained native helper observed 18 valid states and 8 refusals. Qualification receipt6a7a12e25242402438eb7a058b070d4773622c2063e68ee5e8d6b6747b1e4530 under /mnt/development/projects/cherri-release-books-56e4fbd8/evidence/qualification02 covers all nine original parents:438 newly executed named passes plus21 source-equivalent original passes, with no failed/skipped qualification cases. All719 prior catalog objects are unchanged.",
+      "notes": [
+        "The original five enum literal refusals and three whole-duration attachment refusals remain explicit. The helper accepted -1 minutes while the source declares supportsNegativeNumbers=false; authoring follows that declaration and strict import retains exact fallback.",
+        "The original20-file packet is preserved byte-exact. A narrow original schema-generator repair restricts literal qty acceptedForms to literal; the canonical generated schema and action reference contain722 actions.",
+        "This is isolated source/component qualification on the unified257 baseline. No Books action execution, physical iPad, complete product, consumer tuple, native editor or TestFlight acceptance is inferred. ROOT owns post-beta integration and subsequent consumer alignment."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "changeBookTextSize",
+      "identifier": "com.apple.iBooksX.ChangeFontSizeIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_books_workflows.go",
+        "actions_std.go",
+        "action.go",
+        "internal/language/analysis/apple_books_reference_args.go",
+        "internal/language/analysis/literal_quantities.go",
+        "internal/language/analysis/analyzer.go",
+        "internal/language/analysis/enums.go",
+        "semantic_import_planner.go",
+        "text_parameter_codec.go",
+        "apple_books_workflows_native_test.go",
+        "apple_books_catalog_execution_test.go",
+        "p10_native_reference_fixture_test.go",
+        "testdata/apple-books-workflows-native",
+        "tests/apple-books-workflows-20261207",
+        "docs/apple-runtime/books-workflows-20261207.md"
+      ],
+      "firstForkCommit": "f18e73e83f200578cf821b1ce5ec39b05f71d2c6",
+      "change": "Add the original public Books App Intent through the canonical action factory, exact native descriptor and observed parameter carriers. Preserve optional omission, output absence, original availability and declaration-limited quantity authoring.",
+      "reason": "Installed Apple metadata and independent ToolKit registration identify these three missing public callables. Their exact names and identifiers remain absent from observed upstream main 0a56df7d.",
+      "evidence": "Pinned original source, registrations and 26 native parameter states are in testdata/apple-books-workflows-native. The retained native helper observed 18 valid states and 8 refusals. Qualification receipt6a7a12e25242402438eb7a058b070d4773622c2063e68ee5e8d6b6747b1e4530 under /mnt/development/projects/cherri-release-books-56e4fbd8/evidence/qualification02 covers all nine original parents:438 newly executed named passes plus21 source-equivalent original passes, with no failed/skipped qualification cases. All719 prior catalog objects are unchanged.",
+      "notes": [
+        "The original five enum literal refusals and three whole-duration attachment refusals remain explicit. The helper accepted -1 minutes while the source declares supportsNegativeNumbers=false; authoring follows that declaration and strict import retains exact fallback.",
+        "The original20-file packet is preserved byte-exact. A narrow original schema-generator repair restricts literal qty acceptedForms to literal; the canonical generated schema and action reference contain722 actions.",
+        "This is isolated source/component qualification on the unified257 baseline. No Books action execution, physical iPad, complete product, consumer tuple, native editor or TestFlight acceptance is inferred. ROOT owns post-beta integration and subsequent consumer alignment."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openBookTableOfContents",
+      "identifier": "com.apple.iBooksX.OpenTableOfContentsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "0a56df7d2072f61b94cc2be3ffd0486ce33678c3",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_apple_books_workflows.go",
+        "actions_std.go",
+        "action.go",
+        "internal/language/analysis/apple_books_reference_args.go",
+        "internal/language/analysis/literal_quantities.go",
+        "internal/language/analysis/analyzer.go",
+        "internal/language/analysis/enums.go",
+        "semantic_import_planner.go",
+        "text_parameter_codec.go",
+        "apple_books_workflows_native_test.go",
+        "apple_books_catalog_execution_test.go",
+        "p10_native_reference_fixture_test.go",
+        "testdata/apple-books-workflows-native",
+        "tests/apple-books-workflows-20261207",
+        "docs/apple-runtime/books-workflows-20261207.md"
+      ],
+      "firstForkCommit": "f18e73e83f200578cf821b1ce5ec39b05f71d2c6",
+      "change": "Add the original public Books App Intent through the canonical action factory, exact native descriptor and observed parameter carriers. Preserve optional omission, output absence, original availability and declaration-limited quantity authoring.",
+      "reason": "Installed Apple metadata and independent ToolKit registration identify these three missing public callables. Their exact names and identifiers remain absent from observed upstream main 0a56df7d.",
+      "evidence": "Pinned original source, registrations and 26 native parameter states are in testdata/apple-books-workflows-native. The retained native helper observed 18 valid states and 8 refusals. Qualification receipt6a7a12e25242402438eb7a058b070d4773622c2063e68ee5e8d6b6747b1e4530 under /mnt/development/projects/cherri-release-books-56e4fbd8/evidence/qualification02 covers all nine original parents:438 newly executed named passes plus21 source-equivalent original passes, with no failed/skipped qualification cases. All719 prior catalog objects are unchanged.",
+      "notes": [
+        "The original five enum literal refusals and three whole-duration attachment refusals remain explicit. The helper accepted -1 minutes while the source declares supportsNegativeNumbers=false; authoring follows that declaration and strict import retains exact fallback.",
+        "The original20-file packet is preserved byte-exact. A narrow original schema-generator repair restricts literal qty acceptedForms to literal; the canonical generated schema and action reference contain722 actions.",
+        "This is isolated source/component qualification on the unified257 baseline. No Books action execution, physical iPad, complete product, consumer tuple, native editor or TestFlight acceptance is inferred. ROOT owns post-beta integration and subsequent consumer alignment."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -10446,6 +10554,21 @@
       "note": "Source/component/local-gate qualification only. The actual Linux binary records Go1.24.13 and base2260 plus reviewed dirty source; program/fixture pins are byte-exact to the implementation commit. Clean integrated S consumer packaging, hosted acceptance, native action/device/UI and release remain separate. Original60s cold-cache failure and20s transport-wrapper failure retained; continuation15.136s CLI/54.510s test build/31.623s gate preserved original limits. No Apple producer or broader Notes/Voice replay.",
       "originalFirstForkCommit": "30d6b3bea76a60033fbe28f44c66a6fb968cede2",
       "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
+    },
+    {
+      "name": "Literal quantity constructor metadata boundary",
+      "firstForkCommit": "f18e73e83f200578cf821b1ce5ec39b05f71d2c6",
+      "locations": [
+        "tools/language-schema/main.go",
+        "internal/language/schema/generated_registry.go",
+        "internal/language/analysis/literal_quantities.go",
+        "internal/language/analysis/literal_quantities_test.go",
+        "apple_books_workflows_native_test.go"
+      ],
+      "reason": "The original Books catalog qualification rejected duration acceptedForms because the existing enum unit codec incorrectly broadened a literal quantity to output/variable attachments.",
+      "change": "Use the existing Literal and qty parameter contract in the original schema generator to emit literal-only acceptedForms. Retain the existing evidence status and runtime behavior of ordinary quantity parameters. Exactly one current catalog parameter matches this new boundary.",
+      "evidence": "Original failure receipt1db677988b79e6b8b09e1faa56a3a79b9c919f740c2a965ccf8a5bdb74c1bc5a remains retained. Qualification02 receipt6a7a12e25242402438eb7a058b070d4773622c2063e68ee5e8d6b6747b1e4530 passed the original metadata assertion, regenerated schema/reference and checked all719 pre-existing catalog objects unchanged.",
+      "note": "No expected-value relaxation, alternate compiler, native-runtime simulation, new action count beyond the three original Books registrations, or beta source change."
     }
   ]
 }
