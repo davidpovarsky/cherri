@@ -105,6 +105,41 @@ final class CherriReleaseCoreIntegrationTests: XCTestCase {
         }
     }
 
+    func testNewJournalActionsCompileAndRoundTripThroughLinkedCore() async throws {
+        // These are the original Journal factory's required literal fields;
+        // no media, entity, picker value or native execution is synthesized.
+        let fixtures = [
+            ("createJournalEntry", "CreateEntryIntent", "message"),
+            ("searchJournalEntries", "SearchEntriesIntent", "criteria")
+        ]
+        for mode in ["legacy", "v2"] {
+            for (name, intent, key) in fixtures {
+                let compiled = try await CherriCompiler.compile(
+                    source: "\(name)(\"Journal fixture\")\n", name: "Release Journal", mode: mode)
+                XCTAssertEqual(compiled.actualMode, mode)
+                let actions = try NativeShortcutAction.decode(compiled.plist)
+                let journal = actions.filter { $0.identifier == "com.apple.journal." + intent }
+                XCTAssertEqual(journal.count, 1)
+                let action = try XCTUnwrap(journal.first)
+                XCTAssertEqual(action.parameters[key] as? String, "Journal fixture")
+                let descriptor = try XCTUnwrap(action.parameters["AppIntentDescriptor"] as? [String: Any])
+                XCTAssertTrue(NSDictionary(dictionary: descriptor).isEqual(to: [
+                    "Name": "Journal", "BundleIdentifier": "com.apple.journal",
+                    "AppIntentIdentifier": intent, "TeamIdentifier": "0000000000"
+                ]))
+                XCTAssertFalse(try XCTUnwrap(action.parameters["UUID"] as? String).isEmpty)
+                XCTAssertEqual(action.parameters.count, 3,
+                               "Optional native values and default media must not be fabricated")
+                let source = try await CherriCompiler.decompile(
+                    plist: compiled.plist, name: "Release Journal")
+                let roundTrip = try await CherriCompiler.compile(
+                    source: source, name: "Release Journal", mode: "legacy")
+                XCTAssertTrue(NSDictionary(dictionary: try dictionary(roundTrip.plist))
+                    .isEqual(to: try dictionary(compiled.plist)), "\(mode)/\(name)")
+            }
+        }
+    }
+
     private func dictionary(_ data: Data) throws -> [String: Any] {
         try XCTUnwrap(PropertyListSerialization.propertyList(
             from: data, options: [], format: nil) as? [String: Any])
