@@ -268,6 +268,7 @@ jobs:
           xcodebuild -project Cherri.xcodeproj -scheme Cherri -resolvePackageDependencies \
             -clonedSourcePackagesDirPath .build/SourcePackages
           python3 scripts/prepare_editor_dependency.py --receipt .build/editor-dependency-receipt.json
+          python3 scripts/prepare_shortcuts_dependency.py --receipt .build/shortcuts-dependency-receipt.json
           python3 -m unittest discover -s scripts -p 'test_prepare_editor_dependency.py' -v
 
       - name: Live Activity · refresh
@@ -283,6 +284,7 @@ jobs:
         run: |
           set +e
           python3 scripts/prepare_editor_dependency.py --check-only || exit $?
+          python3 scripts/prepare_shortcuts_dependency.py --check-only || exit $?
           xcodebuild \
             -project Cherri.xcodeproj \
             -clonedSourcePackagesDirPath .build/SourcePackages \
@@ -405,6 +407,7 @@ jobs:
 
           set +e
           python3 scripts/prepare_editor_dependency.py --check-only || exit $?
+          python3 scripts/prepare_shortcuts_dependency.py --check-only || exit $?
           xcodebuild \
             -project Cherri.xcodeproj \
             -clonedSourcePackagesDirPath .build/SourcePackages \
@@ -594,6 +597,7 @@ jobs:
         run: |
           set +e
           python3 scripts/prepare_editor_dependency.py --check-only || exit $?
+          python3 scripts/prepare_shortcuts_dependency.py --check-only || exit $?
           xcodebuild \
             -project Cherri.xcodeproj \
             -clonedSourcePackagesDirPath .build/SourcePackages \

@@ -11,6 +11,7 @@ struct NativeShortcutPreview: View {
     let isPresented: Bool
     let onEdit: (ShortcutPreviewEdit) -> Void
     var actionIdentities: [Int: UUID] = [:]
+    var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
     var onStructureWrap: (Int, NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
@@ -334,7 +335,7 @@ struct NativeShortcutPreview: View {
                     if let scalar = NativePreviewScalar.decode(value) {
                         NativeScalarField(label: label,
                                           identifier: "nativeParameter_\(action.id)_\(key)",
-                                          value: scalar, isPresented: isPresented) { edited in
+                                          value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar, isPresented: isPresented) { edited in
                             onEdit(.actionParameter(actionIndex: action.id, key: key, value: edited))
                         }
                     } else if key != "WFItems", let rich = NativeRichValue.decode(value, context: referenceContext) {
