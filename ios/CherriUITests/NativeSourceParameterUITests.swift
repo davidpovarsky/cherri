@@ -207,7 +207,22 @@ final class NativeSourceParameterUITests: XCTestCase {
         XCTAssertTrue(wait(15) { self.app.staticTexts["compiledStatusText"].exists })
         try paneButton("preview").tap()
         let collection = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "nativeSourceCollection_"))
-        XCTAssertTrue(wait(10) { self.visible(collection) != nil }, "The native Dictionary must link directly to its authored source")
+        let collectionReady = wait(10) { self.visible(collection) != nil }
+        if !collectionReady {
+            // The original ten-second result is already false. Capture the
+            // real control state without retrying or changing that outcome.
+            XCTContext.runActivity(named: "Native collection hit-testing failure") { activity in
+                let controls = collection.allElementsBoundByAccessibilityElement.map { element in
+                    "exists=\(element.exists) enabled=\(element.isEnabled) hittable=\(element.isHittable) frame=\(element.frame)\n\(element.debugDescription)"
+                }.joined(separator: "\n\n")
+                for attachment in [XCTAttachment(string: controls + "\n\n" + app.debugDescription),
+                                   XCTAttachment(screenshot: app.screenshot())] {
+                    attachment.lifetime = .keepAlways
+                    activity.add(attachment)
+                }
+            }
+        }
+        XCTAssertTrue(collectionReady, "The native Dictionary must link directly to its authored source")
         try XCTUnwrap(visible(collection)).tap()
         try button("Value: [\"first\", \"second\"]").tap()
         try button("Value: \"first\"").tap()
