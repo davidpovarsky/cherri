@@ -421,6 +421,31 @@ struct NativeShortcutStructureEditor {
         }
     }
 
+    /// A definition is visible at the destination only when original source,
+    /// native order and lexical control scope independently agree. This admits
+    /// explicit captured inputs without admitting sibling/forward definitions,
+    /// function-only maps, unknown generated outputs or implicit Previous.
+    private func dominatingAuthoredInputs(before nativeIndex: Int, sourceByte: Int,
+                                          scope: [Frame], excluding moved: Range<Int>) throws -> Set<String> {
+        var result = Set<String>()
+        var referenced = Set<String>()
+        for index in moved {
+            referenced.formUnion(try Self.outputReferences(Self.parameters(actions[index]), isActionParameters: true))
+        }
+        for (index, origin) in origins {
+            guard !moved.contains(index), index < nativeIndex,
+                  origin.statement != nil, ordinary.contains(index),
+                  !parameterOnlyIndices.contains(index), canEdit(index),
+                  scopes[index].count <= scope.count,
+                  Array(scope.prefix(scopes[index].count)) == scopes[index],
+                  try sourceRegion(index).range.upperBound <= sourceByte,
+                  let uuid = try Self.parameters(actions[index])["UUID"] as? String,
+                  UUID(uuidString: uuid) != nil, referenced.contains(uuid.lowercased()) else { continue }
+            result.insert(uuid.lowercased())
+        }
+        return result
+    }
+
     private func planMove(_ index: Int, boundary: NativeStructureInsertionBoundary) throws -> Plan {
         guard canEdit(index), let moved = ranges[index] else { throw NativeStructureError.unsupported }
         let destination = try insertionPoint(boundary)
@@ -431,7 +456,10 @@ struct NativeShortcutStructureEditor {
         let crossesScope = scopes[index] != destination.scope
         if crossesScope {
             guard mode == "v2", sourceRequired else { throw NativeStructureError.unsupported }
-            try NativeStructureTransferSafety.requireClosedRegion(actions, range: moved)
+            guard let destinationByte = destination.byte else { throw NativeStructureError.unsafeSource }
+            let inputs = try dominatingAuthoredInputs(before: destination.action, sourceByte: destinationByte,
+                                                      scope: destination.scope, excluding: moved)
+            try NativeStructureTransferSafety.requireClosedRegion(actions, range: moved, dominatingInputs: inputs)
         }
         var reordered = actions
         let slice = Array(reordered[moved])
@@ -533,8 +561,10 @@ struct NativeShortcutStructureEditor {
               }) else { throw NativeStructureError.unsafeSource }
         guard mode == "v2", sourceRequired, canEdit(index),
               let selected = ranges[index] else { throw NativeStructureError.unsupported }
-        try NativeStructureTransferSafety.requireClosedRegion(actions, range: selected)
         let region = try sourceRegion(index)
+        let inputs = try dominatingAuthoredInputs(before: selected.lowerBound, sourceByte: region.range.lowerBound,
+                                                  scope: scopes[index], excluding: selected)
+        try NativeStructureTransferSafety.requireClosedRegion(actions, range: selected, dominatingInputs: inputs)
         let originalGroups = Set(try actions.compactMap {
             try Self.parameters($0)["GroupingIdentifier"] as? String
         })
