@@ -1,6 +1,14 @@
 # Cherri P10 — Complete Task-by-Task Evidence & Release Track Matrix
 
-## Current qualification — 2026-12-06
+## Current catalog qualification — 2026-12-08
+
+The original complete catalog producer executed all `722` entries (`714` callable actions and `8` compiler constructs) at `510e35e41a3c76da5bd3a542ee15085dfca29098`. Every entry passed Legacy compilation, V2 compilation, native identifier validation, parameter contracts, decompilation and structural round-trip. The [original execution evidence](p10-505-execution-evidence.json) is bound by the [execution receipt](../p10r15/action-contract-execution.json), with evidence SHA-256 `fa2a58475c59a39102ad0c8088fc9c86dc2f2be0bc7e2744cb5ad26d4c0ac0a4`; the [canonical contract report](../p10r15/action-contract-coverage.json) preserves each dimension separately.
+
+The original historical ledger projection retains the Pure baseline of `441` entries and separately accounts for `217` later fork catalog extensions. This catalog invocation reports `0` native specimen comparisons and `0` Apple runtime executions. It does not establish installed-provider, signed-editor, signed-runtime or physical-iPad acceptance, or completion of all 56 gates and 179 requirements.
+
+The earlier qualification below retains its original counts, source commits and consumer tuple; it does not describe this new catalog invocation.
+
+## Retained qualification — 2026-12-06
 
 The current catalog contains `634` entries (`626` callable actions and `8` compiler constructs). The original complete catalog producer passed Legacy compilation, V2 compilation, native identifier validation, parameter contracts, decompilation and structural round-trip for every entry at `e7b8956ec86b0809fb87bc11ae41db672da68a5d`. Its exact evidence is delivered by `a3b2e5a63a688ad7792deab59c32795f87f25dab`; see [the source-bound qualification](../../language-v2/integrated-634-compiler-20261206/qualification.json). This producer reports zero native specimen and Apple runtime executions.
 
