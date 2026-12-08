@@ -61,3 +61,53 @@ func p10AssertNativeDecompilerRoundTrip(t *testing.T, source, natural string) {
 		t.Fatalf("whole workflow changed: %+v\n%s", comparison.Differences, decompiled.Source)
 	}
 }
+
+func TestP10NativeMobileImportPreservesExactWorkflow(t *testing.T) {
+	var cases = []struct{ name, source, mode, natural string }{
+		{"create_legacy", "createJournalEntry(\"Journal fixture\")\n", "legacy", "createJournalEntry("},
+		{"create_v2", "createJournalEntry(\"Journal fixture\")\n", "v2", "createJournalEntry("},
+		{"search_legacy", "searchJournalEntries(\"Journal fixture\")\n", "legacy", "searchJournalEntries("},
+		{"search_v2", "searchJournalEntries(\"Journal fixture\")\n", "v2", "searchJournalEntries("},
+		{"metadata", "#define from sharesheet, search, quickactions\n#define quickactions finder, services\nshow(\"Metadata\")\n", "legacy", "#define quickactions finder, services"},
+		{"wait_legacy", "wait(5)\n", "legacy", "wait("},
+		{"wait_v2", "wait(5)\n", "v2", "wait("},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			var compiled = compileForMobileMode(tc.source, "Release Journal", tc.mode, false)
+			if !compiled.OK {
+				t.Fatal(compiled.Error)
+			}
+			var original, err = base64.StdEncoding.DecodeString(compiled.PlistBase64)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var decoded = decompileForMobilePreservingWorkflow(original, "Release Journal")
+			if !decoded.OK {
+				t.Fatal(decoded.Error)
+			}
+			if !strings.Contains(decoded.Source, tc.natural) {
+				t.Fatalf("original editable source form lost: %s", decoded.Source)
+			}
+			var rebuilt = compileForMobileMode(decoded.Source, "Release Journal", "legacy", false)
+			if !rebuilt.OK {
+				t.Fatal(rebuilt.Error)
+			}
+			var final, decodeErr = base64.StdEncoding.DecodeString(rebuilt.PlistBase64)
+			if decodeErr != nil {
+				t.Fatal(decodeErr)
+			}
+			var before, beforeErr = decodeShortcutRawMap(original)
+			var after, afterErr = decodeShortcutRawMap(final)
+			if beforeErr != nil || afterErr != nil {
+				t.Fatal(beforeErr, afterErr)
+			}
+			if !plistValuesStrictlyEqual(before, after) {
+				t.Fatalf("native mobile import changed complete workflow: %s", decoded.Source)
+			}
+			if compiled.SignedBase64 != "" || rebuilt.SignedBase64 != "" {
+				t.Fatal("native import verification unexpectedly signed")
+			}
+		})
+	}
+}

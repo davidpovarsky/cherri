@@ -94,7 +94,7 @@ func CherriDecompilePlist(plistBase64 *C.char, requestedName *C.char) *C.char {
 	if err != nil {
 		return encodeMobileResponse(mobileCompileResponse{OK: false, Error: "Invalid base64 Shortcut data."})
 	}
-	return encodeMobileResponse(decompileForMobile(plistBytes, C.GoString(requestedName)))
+	return encodeMobileResponse(decompileForMobilePreservingWorkflow(plistBytes, C.GoString(requestedName)))
 }
 
 // CherriActionCatalog returns the action definitions currently available to the compiler.

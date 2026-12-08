@@ -1019,19 +1019,16 @@ func decompileWorkflowMetadata(rawHeader map[string]any) {
 }
 
 func metadataDefinitionValues(selected []string, definitions map[string]string, order []string) []string {
-	selectedSet := make(map[string]struct{}, len(selected))
-	for _, value := range selected {
-		selectedSet[value] = struct{}{}
-	}
-
-	values := make([]string, 0, len(selected))
-	for _, cherriValue := range order {
-		shortcutValue, found := definitions[cherriValue]
-		if !found {
-			continue
-		}
-		if _, selected := selectedSet[shortcutValue]; selected {
-			values = append(values, cherriValue)
+	var values = make([]string, 0, len(selected))
+	// Keep native array order; the declared order only chooses a stable name
+	// when more than one source spelling represents the same native value.
+	for _, selectedValue := range selected {
+		for _, cherriValue := range order {
+			var shortcutValue, found = definitions[cherriValue]
+			if found && shortcutValue == selectedValue {
+				values = append(values, cherriValue)
+				break
+			}
 		}
 	}
 	return values

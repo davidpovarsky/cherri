@@ -377,6 +377,30 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	return response
 }
 
+// Native editing keeps the familiar semantic source when it reproduces the
+// complete workflow. Otherwise the original verified hybrid importer preserves
+// native identities and metadata while retaining qualified natural calls.
+func decompileForMobilePreservingWorkflow(plistBytes []byte, requestedName string) mobileCompileResponse {
+	var original, err = DecodeNativeShortcutDocument(plistBytes)
+	if err != nil {
+		return mobileCompileResponse{OK: false, Name: normalizedMobileName(requestedName), Error: err.Error()}
+	}
+	var semantic = decompileForMobile(plistBytes, requestedName)
+	if semantic.OK {
+		var rebuilt = compileForMobileMode(semantic.Source, requestedName, string(MobileCompileModeLegacy), false)
+		if rebuilt.OK {
+			var data, decodeErr = base64.StdEncoding.DecodeString(rebuilt.PlistBase64)
+			if decodeErr == nil {
+				var compiled, parseErr = decodeShortcutRawMap(data)
+				if parseErr == nil && plistValuesStrictlyEqual(compiled, original.RawRoot) {
+					return semantic
+				}
+			}
+		}
+	}
+	return decompileForMobileWithOptions(plistBytes, requestedName, string(MobileCompileModeLegacy), "hybrid")
+}
+
 func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode string, fidelity string) mobileCompileResponse {
 	f := strings.ToLower(strings.TrimSpace(fidelity))
 	if f == "" {
