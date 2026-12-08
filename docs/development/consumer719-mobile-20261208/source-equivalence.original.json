@@ -1,0 +1,124 @@
+{
+  "compilerBase": "257acc2365e636fbac9f3671f0fec3828fdaf48f",
+  "compilerChangedFiles": [
+    "decompile.go",
+    "docs/development/consumer719-release-20261208/README.md",
+    "docs/development/consumer719-release-20261208/proposal.original.json",
+    "ios/CherriApp/Compiler/CherriCompiler.swift",
+    "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+    "ios/CherriUITests/LocalDocumentBrowserStartup.swift",
+    "ios_bridge.go",
+    "mobile_compiler.go",
+    "p10_native_decompiler_regression_test.go",
+    "skills/cherri-shortcuts/compatibility-manifest.json"
+  ],
+  "compilerChangedProductionGo": [
+    "decompile.go",
+    "ios_bridge.go",
+    "mobile_compiler.go"
+  ],
+  "compilerTarget": "ed6458ab076a371e82f67a37d0b9b38e5827b9c2",
+  "completeUnchangedSubtrees": [
+    {
+      "newGitObject": "ba9bf047f2a9cd6476d80fac71695f10ed9c5e03",
+      "oldGitObject": "ba9bf047f2a9cd6476d80fac71695f10ed9c5e03",
+      "path": "tools/language-docs",
+      "unchanged": true
+    },
+    {
+      "newGitObject": "1cc078206f987d9cc39265f634bf7d58f3cc97af",
+      "oldGitObject": "1cc078206f987d9cc39265f634bf7d58f3cc97af",
+      "path": "internal/language/schema",
+      "unchanged": true
+    }
+  ],
+  "createdUTC": "2026-12-08T04:18:22.343896+00:00",
+  "docsBase": "b1c4b057fd32597522e684772557624054e449ce",
+  "docsChangedFiles": [
+    "scripts/smoke_test_snippets.py",
+    "scripts/verify_generated_reference.py"
+  ],
+  "docsDiffSHA256": "ba4e9ba5d1ee163481537cd2ae36f11e975f3edf6627b8912ccd574de83ebcfd",
+  "docsTarget": "c1d8824dfb7cdb4f131124e38866f3052e7844f1",
+  "freshRuntimeComparison": {
+    "actionsSHA256": "2d5925b596ce6dc2c2e3618bbc82083ee8ec552c45068071252fd3e1a996f21c",
+    "actualActionCount": 719,
+    "bothExportsByteIdenticalTo257": true,
+    "capabilitiesSHA256": "b1078c7e6ebda81c7c7e8bc6ce5da8cd3e84904022c0209c1dff19dddfdbc533",
+    "compiler": "/mnt/development/projects/agent-evidence/cherri-release-first-56e4fbd8/compiler-core/rebuild-ed6458ab/cherri-linux",
+    "compilerReceipt": "/mnt/development/projects/agent-evidence/cherri-release-first-56e4fbd8/compiler-core/rebuild-ed6458ab/linux-cli-receipt.json",
+    "compilerReceiptSHA256": "0fb821b9fc2339b4cfb7c6fc026d5367e0897859b2d565f2acc66cdad06c9f62",
+    "compilerSHA256": "3aee9658bea4d7f8d34e08a4e20d700f0cb773302b6948230a7b51f600dff58c",
+    "indexExecutionSHA256": "e6e7e6c911be7fa46ee83755c541f2afbd55cc6292d4eea0c5716e0d90d1ecc3",
+    "manifestProposalSHA256": "b03cecfea7c4d248f81385509311ab66c57c6601ca5adb2a46e8bda44aa5b68e"
+  },
+  "generatorPinnedFiles": [
+    {
+      "bytes": 1752,
+      "path": "go.mod",
+      "sha256": "34c29861931deaf11572abd63be752e5edbad045fad721f9d7c7b33dce016f53",
+      "unchanged": true
+    },
+    {
+      "bytes": 11884,
+      "path": "go.sum",
+      "sha256": "8128f7aca3ed35d26eced1b2b2e3fc2f0e942f1c46b94c27d6c023991e1d3f5c",
+      "unchanged": true
+    },
+    {
+      "bytes": 8381,
+      "path": "tools/language-docs/main.go",
+      "sha256": "2ea2bdf736429a9fc3004b8ff69538610016b7ed45f0cbbdfca148faf98a97a1",
+      "unchanged": true
+    },
+    {
+      "bytes": 973,
+      "path": "tools/language-docs/macro_metadata_test.go",
+      "sha256": "9c2593d0325637d8eb29f801938048b84dec036247414e76496370b4854402f1",
+      "unchanged": true
+    },
+    {
+      "bytes": 15809,
+      "path": "tools/language-docs/p15_contract_test.go",
+      "sha256": "aed9eda6791cddd9ce63f857f523edc563c235e4add402e628ac2ef8f64c8109",
+      "unchanged": true
+    },
+    {
+      "bytes": 439692,
+      "path": "docs/language-v2/actions-reference.md",
+      "sha256": "f0573281c057860589b53f847c6eba905c5c03094a0a15ac2fd2ab1dc8949b00",
+      "unchanged": true
+    },
+    {
+      "bytes": 2525,
+      "path": "tools/language-docs/triggers.go",
+      "sha256": "a02b2a244fb1005b32665c6d3327c6ae1f2b37720151e1249f831d4fb5f74dd6",
+      "unchanged": true
+    },
+    {
+      "bytes": 3426,
+      "path": "internal/language/schema/trigger_catalog.go",
+      "sha256": "f815e5549b11e12659cf555db8f37295705e4b0329f2a6924b7433fb68c7bb4f",
+      "unchanged": true
+    },
+    {
+      "bytes": 12752,
+      "path": "docs/language-v2/triggers-reference.md",
+      "sha256": "437171c719513195c11124614ca5eaa8429c81cb79a891d2ff8a4668258cec53",
+      "unchanged": true
+    }
+  ],
+  "newGoTestsRun": 0,
+  "previousGenerationReport": {
+    "docsSource": "b1c4b057fd32597522e684772557624054e449ce",
+    "passedNamedControls": 19,
+    "path": "/mnt/development/projects/cherri-release-first-docs-56e4fbd8/evidence/generation719/generation-report.json",
+    "rerun": false,
+    "sha256": "37feefbbd77a9fc01a30d77fbd7c6a7b5a4a1fbd08853196f7161594058a71bb",
+    "source": "257acc2365e636fbac9f3671f0fec3828fdaf48f"
+  },
+  "publication": false,
+  "schema": "cherri-docs-mobile-source-equivalence/1",
+  "scope": "Original19 generation control evidence remains scoped to unchanged generator/schema code and canonical reference bytes. No new complete compiler or formal BRG29 execution is claimed. New mobile production changes are qualified separately by Core owner. Fresh target actions/capabilities and original manifest/index generation remain required.",
+  "status": "SOURCE_AND_ACTUAL_EXPORT_EQUIVALENCE_CONFIRMED"
+}
