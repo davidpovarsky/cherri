@@ -8,6 +8,7 @@ enum CherriLocalDocumentBrowserStartup {
         func current() -> Bool {
             ProcessInfo.processInfo.systemUptime < deadline && app.state == .runningForeground
         }
+        var capturedFailure = false
         func record(_ stage: String, _ completed: Bool) {
             let row: [String: Any] = [
                 "schemaVersion": "1", "stage": stage, "completed": completed,
@@ -18,6 +19,18 @@ enum CherriLocalDocumentBrowserStartup {
             if let bytes = try? JSONSerialization.data(withJSONObject: row, options: [.sortedKeys]),
                let json = String(data: bytes, encoding: .utf8) {
                 print("[CHERRI_LOCAL_DOCUMENT_STARTUP] \(json)")
+            }
+            // Preserve the actual failing navigation state after the stage
+            // has already failed; this never changes its deadline or result.
+            if !completed, !capturedFailure {
+                capturedFailure = true
+                XCTContext.runActivity(named: "Local document startup failure: \(stage)") { activity in
+                    for attachment in [XCTAttachment(string: app.debugDescription),
+                                       XCTAttachment(screenshot: app.screenshot())] {
+                        attachment.lifetime = .keepAlways
+                        activity.add(attachment)
+                    }
+                }
             }
         }
         func waitFor(_ query: @escaping () -> XCUIElement) -> XCUIElement? {
