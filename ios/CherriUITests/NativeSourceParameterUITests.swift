@@ -46,6 +46,14 @@ final class NativeSourceParameterUITests: XCTestCase {
                 ProcessInfo.processInfo.systemUptime < end && (current() != nil || overflow() != nil)
             }
             guard available, ProcessInfo.processInfo.systemUptime < end else {
+                let hierarchy = XCTAttachment(string: app.debugDescription)
+                hierarchy.name = "Missing toolbar action \(identifier)"
+                hierarchy.lifetime = .keepAlways
+                add(hierarchy)
+                let screenshot = XCTAttachment(screenshot: app.screenshot())
+                screenshot.name = "Missing toolbar action \(identifier) screenshot"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
                 XCTFail("Missing unique visible production toolbar action: \(identifier)")
                 throw CocoaError(.userCancelled)
             }
