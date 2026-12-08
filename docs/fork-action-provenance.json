@@ -5340,7 +5340,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5349,7 +5349,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "addLinkToNote",
@@ -5364,7 +5366,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5373,7 +5375,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "changeNoteLock",
@@ -5388,7 +5392,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5397,7 +5401,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "addTagsToNotes",
@@ -5412,7 +5418,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5421,7 +5427,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "appendTextToNote",
@@ -5436,7 +5444,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5446,7 +5454,9 @@
         "Upstream already references the related intent or classic identifier in actions/documents.cherri; this entry records the additional exact current-native parameter surface, not an invented or wholly new Apple identifier."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "changeNotesTagSelection",
@@ -5461,7 +5471,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5470,7 +5480,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "closeNote",
@@ -5485,7 +5497,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5494,7 +5506,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "addNotesChecklistItem",
@@ -5509,7 +5523,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5518,7 +5532,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "makeNote",
@@ -5533,7 +5549,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5542,7 +5558,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "addTableToNote",
@@ -5557,7 +5575,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5566,7 +5584,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteNotesAttachments",
@@ -5581,7 +5601,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5590,7 +5610,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteNotesChecklistItems",
@@ -5605,7 +5627,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5614,7 +5636,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteNotesFolders",
@@ -5629,7 +5653,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5638,7 +5662,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteNotes",
@@ -5653,7 +5679,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5662,7 +5688,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteNotesTables",
@@ -5677,7 +5705,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5686,7 +5714,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteNotesTags",
@@ -5701,7 +5731,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5710,7 +5740,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "getLinkedNotes",
@@ -5725,7 +5757,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5734,7 +5766,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "mentionAllInNote",
@@ -5749,7 +5783,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5758,7 +5792,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "insertMentionInNote",
@@ -5773,7 +5809,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5782,7 +5818,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "insertNoteLink",
@@ -5797,7 +5835,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5806,7 +5844,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "moveNotesToFolder",
@@ -5821,7 +5861,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5830,7 +5870,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesAccount",
@@ -5845,7 +5887,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5854,7 +5896,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesAttachment",
@@ -5869,7 +5913,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5878,7 +5922,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesChecklistItem",
@@ -5893,7 +5939,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5902,7 +5948,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesFolder",
@@ -5917,7 +5965,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5926,7 +5974,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesNote",
@@ -5941,7 +5991,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5951,7 +6001,9 @@
         "Upstream already references the related intent or classic identifier in actions/documents.cherri; this entry records the additional exact current-native parameter surface, not an invented or wholly new Apple identifier."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesTable",
@@ -5966,7 +6018,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5975,7 +6027,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openNotesTag",
@@ -5990,7 +6044,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -5999,7 +6053,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "pinNotes",
@@ -6014,7 +6070,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6023,7 +6079,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "removeTagsFromNotes",
@@ -6038,7 +6096,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6047,7 +6105,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "renameNotesFolder",
@@ -6062,7 +6122,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6071,7 +6131,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "replaceNotesSelection",
@@ -6086,7 +6148,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6095,7 +6157,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "setNotesAttachmentSize",
@@ -6110,7 +6174,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6119,7 +6183,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "setNotesChecklistItemsChecked",
@@ -6134,7 +6200,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6143,7 +6209,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "searchNotes",
@@ -6158,7 +6226,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6167,7 +6235,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "showNotesQuickNote",
@@ -6182,7 +6252,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6192,7 +6262,9 @@
         "Upstream already references the related intent or classic identifier in actions/documents.cherri; this entry records the additional exact current-native parameter surface, not an invented or wholly new Apple identifier."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "updateNote",
@@ -6207,7 +6279,7 @@
         "internal/language/analysis/apple_notes_reference_args.go",
         "testdata/apple-notes-workflows-native"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Add the original Notes intent with exact native descriptor/outer alias, optionality, metadata enum spellings, platform bounds, references and original collection-state handling through the shared Cherri engine.",
       "reason": "Original installed Notes metadata and ToolKit registrations expose this missing canonical callable.",
       "evidence": "testdata/apple-notes-workflows-native/qualification.json; docs/apple-runtime/notes-workflows-20261207.md; original37descriptors/69helpers/279states and scoped source/CLI full-root comparisons.",
@@ -6216,7 +6288,9 @@
         "Native enum-context qualification remains open for16Notes states; two literal mention states are unsupported. No action/provider/device execution credit."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "filterNotes",
@@ -6231,7 +6305,7 @@
         "apple_notes_upstream_filter_test.go",
         "tests/apple-notes-upstream-filter.cherri"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "change": "Reintroduce the exact upstream3argument sortBy/orderBy/limit API as a canonical built-in Go factory, preserving original optional fields, limit-enable helper, enums and array result while exposing generated schema and both frontends.",
       "reason": "The recovered native7field predicate extension had reused the upstream public name incompatibly; preserve existing upstream authored programs and give the native extension a distinct callable.",
       "evidence": "Five exact upstream tests/documents.cherri examples, strict XML/binary import/recompile and invalid-call rejection; testdata/apple-notes-workflows-native/qualification.json.",
@@ -6240,7 +6314,9 @@
         "Upstream current internal DSL declaration is represented by the existing Cherri actionDefinition factory; no alternate engine."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "filterNotesNative",
@@ -6258,7 +6334,7 @@
         "p10_catalog_metadata_contract_test.go",
         "docs/language-v2/compile-time-metadata.md"
       ],
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "originalFirstForkCommit": "7b723d54878b9e2224d9aa7ab5ebbf952f9549c1",
       "adoptedForkCommit": "e741f9668daa8b7bdc7aab5d014023fac83e13d5",
       "change": "Expose the recovered original native7field predicate action as filterNotesNative, retaining its factory, exact descriptor and independently optional fields while preserving upstream filterNotes3.",
@@ -6271,7 +6347,8 @@
       "supersededByUpstream": null,
       "history": [
         "2026-12-07, implementation 30d6b3bea76a60033fbe28f44c66a6fb968cede2: expose compileTimeMetadata on the existing filter input and the typed metadata form, without changing native identifiers, token codec, builder, Legacy direct-const dictionary boundary or V2 binding refusals. Add actual metadata rejection controls alongside all six original catalog dimensions and retain sortOrder runtime-token proof. Original failing migration and cold-cache build failures remain retained."
-      ]
+      ],
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteVoiceMemosFolders",
@@ -6288,7 +6365,7 @@
         "testdata/apple-voicememos-workflows-native",
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
-      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
       "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
       "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
       "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
@@ -6297,7 +6374,9 @@
         "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "deleteVoiceMemos",
@@ -6314,7 +6393,7 @@
         "testdata/apple-voicememos-workflows-native",
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
-      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
       "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
       "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
       "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
@@ -6323,7 +6402,9 @@
         "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "openVoiceMemosFolder",
@@ -6340,7 +6421,7 @@
         "testdata/apple-voicememos-workflows-native",
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
-      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
       "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
       "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
       "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
@@ -6349,7 +6430,9 @@
         "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "selectVoiceMemo",
@@ -6366,7 +6449,7 @@
         "testdata/apple-voicememos-workflows-native",
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
-      "firstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
       "change": "Add the original public Voice Memos intent through the shared canonical factory, preserving exact native descriptor fields, required entity references, original collection states, no-output contract and declared platform exclusions.",
       "reason": "Independent installed Apple metadata, ToolKit registration and an original finite native parameter observation qualify this missing public callable.",
       "evidence": "testdata/apple-voicememos-workflows-native/README.md and pinned originals; docs/apple-runtime/voicememos-workflows-20261207.md records four descriptors/four helpers/fourteen native states, eight focused parents, original C0 checks, sixteen full typed-root CLI and four semantic comparisons.",
@@ -6375,7 +6458,9 @@
         "All prior 713 catalog objects remain exact; native specimen export and Apple action/device/UI execution are not accepted by metadata or compiler success."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "createJournalEntry",
@@ -6397,7 +6482,7 @@
         "tests/apple-journal-workflows-20261207",
         "docs/apple-runtime/journal-workflows-20261207.md"
       ],
-      "firstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "firstForkCommit": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
       "change": "Add the original public Journal registration through the shared action factory, preserving native descriptor fields, exact parameter carriers, required/optional/default boundaries and source-declared iOS18/macOS26 availability.",
       "reason": "Original installed Apple metadata, independent public ToolKit registration and a bounded finite native helper observation identify this missing callable; the existing Journal audio action is unchanged.",
       "evidence": "Pinned installed source, registrations and all40 original parameter states: testdata/apple-journal-workflows-native. docs/apple-runtime/journal-workflows-20261207.md records37 native-valid states/3 refusals,501 distinct component passes,34 strict CLI commands/16 full typed roots, original failures and the open semantic header defect under task1221253682798753.",
@@ -6407,7 +6492,9 @@
         "No accepted Notes/Voice/global migration cohort was replayed. Qualified source originals, failed fixture and semantic process streams remain retained; encrypted custody and root integration are pending."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "searchJournalEntries",
@@ -6429,7 +6516,7 @@
         "tests/apple-journal-workflows-20261207",
         "docs/apple-runtime/journal-workflows-20261207.md"
       ],
-      "firstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "firstForkCommit": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
       "change": "Add the original public Journal registration through the shared action factory, preserving native descriptor fields, exact parameter carriers, required/optional/default boundaries and source-declared iOS18/macOS26 availability.",
       "reason": "Original installed Apple metadata, independent public ToolKit registration and a bounded finite native helper observation identify this missing callable; the existing Journal audio action is unchanged.",
       "evidence": "Pinned installed source, registrations and all40 original parameter states: testdata/apple-journal-workflows-native. docs/apple-runtime/journal-workflows-20261207.md records37 native-valid states/3 refusals,501 distinct component passes,34 strict CLI commands/16 full typed roots, original failures and the open semantic header defect under task1221253682798753.",
@@ -6439,7 +6526,9 @@
         "No accepted Notes/Voice/global migration cohort was replayed. Qualified source originals, failed fixture and semantic process streams remain retained; encrypted custody and root integration are pending."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [],
+      "originalFirstForkCommit": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     }
   ],
   "infrastructure": [
@@ -10318,7 +10407,7 @@
     },
     {
       "name": "Original Notes descriptor presence and exact shared-alias dispatch",
-      "firstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
       "locations": [
         "action.go",
         "actions_catalog.go",
@@ -10331,11 +10420,13 @@
       "reason": "Original CreateNote descriptor omits Name and TeamIdentifier, and three current native Notes intents share older outer identifiers. Native Notes enum references also require their observed attachment carrier during natural import.",
       "change": "Preserve optional descriptor absence, choose current Notes aliases only on complete original descriptor equality, retain unknown descriptors as raw, and connect Notes enum reference carriers to existing typed import/emit hooks. Other families and descriptor-free old forms retain their original route.",
       "evidence": "Original37descriptor fixtures,54failed-leaf repairs, new descriptor-corruption tests, affected opaque-enum controls,16strict fulltyped roots and4semantic wholegraphs; testdata/apple-notes-workflows-native/qualification.json.",
-      "note": "No provider/user Notes operation, noApple workflow execution, no fullproduct orrelease acceptance."
+      "note": "No provider/user Notes operation, noApple workflow execution, no fullproduct orrelease acceptance.",
+      "originalFirstForkCommit": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     },
     {
       "name": "Canonical compile-time metadata parameter capability",
-      "firstForkCommit": "30d6b3bea76a60033fbe28f44c66a6fb968cede2",
+      "firstForkCommit": "2ef8123e7bebbf3a34e2c843a9b602ef11b9a282",
       "locations": [
         "action.go",
         "actions_catalog.go",
@@ -10352,7 +10443,9 @@
       "reason": "The original717 catalog migration selected filterNotesNative.filter as a generic runtime variable because its existing compile-time input constraint was missing from canonical metadata. The original Notes builder correctly refused that value.",
       "change": "Declare the single original filter slot as compileTimeMetadata and export acceptedForms metadata while retaining the existing token codec and inferred evidence status. Require actual dictionary/scalar runtime rejection controls, keep all six original parameter dimensions, and select a declared runtime-capable field for dynamic-token verification. No guard, analyzer, lowerer or fingerprint algorithm change.",
       "evidence": "Original failed migration receipt aa024f9f077f72cf28a0df104ef806fe47e1a0a44899dbc7faaa287133883f2a, full report ea0431183e0964b7c9b94c04db537f0e58b93533da911386b1dcd105f7a5f107. Independent11-file source review c115bb9293c501567df5203a72ededfa071eed4d41d4a8f61b96e65dc5397e9f. Qualification receipt0a797267bdaa25ebe2bf81beb807dda0ccc1641e872227ad97db728f4d6066c3:161 distinct named passes; all716 other catalog objects exact;2,093 source pins stable; original failed parent PASS with1,434 captures/717 structural roundtrips. Full report d60eee9a902b3ffd1831f94d7c835adc3439c6347bdb2c05eb3d8ebeab0fe47f. Evidence root /mnt/development/cherri-continuous-catalog-integration-11243ca6/evidence/metadata-qualification02.",
-      "note": "Source/component/local-gate qualification only. The actual Linux binary records Go1.24.13 and base2260 plus reviewed dirty source; program/fixture pins are byte-exact to the implementation commit. Clean integrated S consumer packaging, hosted acceptance, native action/device/UI and release remain separate. Original60s cold-cache failure and20s transport-wrapper failure retained; continuation15.136s CLI/54.510s test build/31.623s gate preserved original limits. No Apple producer or broader Notes/Voice replay."
+      "note": "Source/component/local-gate qualification only. The actual Linux binary records Go1.24.13 and base2260 plus reviewed dirty source; program/fixture pins are byte-exact to the implementation commit. Clean integrated S consumer packaging, hosted acceptance, native action/device/UI and release remain separate. Original60s cold-cache failure and20s transport-wrapper failure retained; continuation15.136s CLI/54.510s test build/31.623s gate preserved original limits. No Apple producer or broader Notes/Voice replay.",
+      "originalFirstForkCommit": "30d6b3bea76a60033fbe28f44c66a6fb968cede2",
+      "integrationEvidence": "docs/provenance/integration-20261208/source-equivalence.json"
     }
   ]
 }

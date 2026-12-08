@@ -1,0 +1,1167 @@
+{
+  "base": "7e1d6054cd52a490abd1ec3b01314df4bc4cf14f",
+  "changedEntries": [
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "addFileToNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "addLinkToNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "changeNoteLock",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "addTagsToNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "appendTextToNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "changeNotesTagSelection",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "closeNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "addNotesChecklistItem",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "makeNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "addTableToNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "deleteNotesAttachments",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "deleteNotesChecklistItems",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "deleteNotesFolders",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "deleteNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "deleteNotesTables",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "deleteNotesTags",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "getLinkedNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "mentionAllInNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "insertMentionInNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "insertNoteLink",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "moveNotesToFolder",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesAccount",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesAttachment",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesChecklistItem",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesFolder",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesTable",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "openNotesTag",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "pinNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "removeTagsFromNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "renameNotesFolder",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "replaceNotesSelection",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "setNotesAttachmentSize",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "setNotesChecklistItemsChecked",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "searchNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "showNotesQuickNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "updateNote",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "filterNotes",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "actions",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "filterNotesNative",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "preexistingOriginalFirstForkCommitPreserved": "7b723d54878b9e2224d9aa7ab5ebbf952f9549c1"
+    },
+    {
+      "group": "actions",
+      "integrated": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
+      "name": "deleteVoiceMemosFolders",
+      "original": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea"
+    },
+    {
+      "group": "actions",
+      "integrated": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
+      "name": "deleteVoiceMemos",
+      "original": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea"
+    },
+    {
+      "group": "actions",
+      "integrated": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
+      "name": "openVoiceMemosFolder",
+      "original": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea"
+    },
+    {
+      "group": "actions",
+      "integrated": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
+      "name": "selectVoiceMemo",
+      "original": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea"
+    },
+    {
+      "group": "actions",
+      "integrated": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
+      "name": "createJournalEntry",
+      "original": "469dfd52dae3da291c91d26fad78dbb8769f4437"
+    },
+    {
+      "group": "actions",
+      "integrated": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
+      "name": "searchJournalEntries",
+      "original": "469dfd52dae3da291c91d26fad78dbb8769f4437"
+    },
+    {
+      "group": "infrastructure",
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "name": "Original Notes descriptor presence and exact shared-alias dispatch",
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7"
+    },
+    {
+      "group": "infrastructure",
+      "integrated": "2ef8123e7bebbf3a34e2c843a9b602ef11b9a282",
+      "name": "Canonical compile-time metadata parameter capability",
+      "original": "30d6b3bea76a60033fbe28f44c66a6fb968cede2"
+    }
+  ],
+  "method": {
+    "ancestry": "Every integrated commit is an ancestor of the frozen canonical source.",
+    "commitTrailer": "Every integrated commit records the exact original SHA in its cherry-pick trailer.",
+    "failureEquivalence": "All47 changed entry objects exactly match the entries observed by the retained original full-history failure before correction. That failure was observed in the isolated Books lane; it is not relabeled as a full canonical run.",
+    "fileComparisons": "All74 original/integrated post-commit complete file byte comparisons are equal.",
+    "originalFirstForkCommit": "Preserve every pre-existing originalFirstForkCommit verbatim, including filterNotesNative7b723d54; add the previous current anchor only when that field was absent. All previous anchors remain explicitly mapped here.",
+    "patchComparisons": "73of74 zero-context changed-line comparisons match. Journal generated actions-reference has a different preimage; its final complete file is byte-identical and the original integration receipt records the generated717-to719 header conflict resolution.",
+    "paths": "Original and integrated commits touch identical path sets."
+  },
+  "originalReceipts": [
+    {
+      "name": "source-integration03.json",
+      "sha256": "33b839c3a408cdd3bf83eafabb536b9543e178e6bcd4fb2fb0b49303b82f2691"
+    },
+    {
+      "name": "integration-canonical717-source01/receipt.json",
+      "sha256": "561cfc2dab2ddbd953502d7c7aaf75c6da6bd48ae8786891d127f9340844fddd"
+    },
+    {
+      "name": "Books provenance-test01/receipt.json",
+      "sha256": "19ef9bc22f74326b3eab5744e4756c41f13c7a30f9ccebd6d24a48a58494a462"
+    }
+  ],
+  "qualification": "Run the unchanged original registry, R26 and A18 parents on corrected metadata; results retained separately. No whole56/179 or native/runtime acceptance is inferred.",
+  "recordedAtUTC": "2026-12-08T04:44:12.691879+00:00",
+  "scope": "Correct provenance ancestry anchors after retained original implementations were cherry-picked into the canonical integration history. No product code, action contracts, tests or original evidence fields change.",
+  "sourcePairs": [
+    {
+      "cherryPickTrailerVerified": true,
+      "files": [
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "647b05d2a1403fd2cc5d93858e4b7baccb5332fcce21ca8529c8df3324f8de32",
+          "integratedChangeSHA256": "050863302a818bded6127e9b68813ae06038c3867334fc4600963a3709943d6d",
+          "integratedPatchID": "0ed063e071728246c9117fb41882f938ee7d9321",
+          "originalBlobSHA256": "647b05d2a1403fd2cc5d93858e4b7baccb5332fcce21ca8529c8df3324f8de32",
+          "originalChangeSHA256": "050863302a818bded6127e9b68813ae06038c3867334fc4600963a3709943d6d",
+          "originalPatchID": "0ed063e071728246c9117fb41882f938ee7d9321",
+          "path": "action.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "eb5183d21856ed6810c993b73ce6fcf12eacc9f6c39e3d09844f11c834f323a0",
+          "integratedChangeSHA256": "43b85f9096f81c3811a0606e46087d1028a375d10db19f6884311a09d175e2e4",
+          "integratedPatchID": "c2ee6f79d1a5e7a9c6e439560c584211fb1aa197",
+          "originalBlobSHA256": "eb5183d21856ed6810c993b73ce6fcf12eacc9f6c39e3d09844f11c834f323a0",
+          "originalChangeSHA256": "43b85f9096f81c3811a0606e46087d1028a375d10db19f6884311a09d175e2e4",
+          "originalPatchID": "c2ee6f79d1a5e7a9c6e439560c584211fb1aa197",
+          "path": "actions_apple_notes_workflows.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "7843e2ad39a8d4a9a91ca8009e86d9ed7787918774ffba207690e90e869c6ec7",
+          "integratedChangeSHA256": "df899a7fa08f25797ed841bbd099b671e1e4e6c1016bc3fa8a70dcaf6b4408ea",
+          "integratedPatchID": "36fb9d5fe19196f123e1200d592a640cd5992afd",
+          "originalBlobSHA256": "7843e2ad39a8d4a9a91ca8009e86d9ed7787918774ffba207690e90e869c6ec7",
+          "originalChangeSHA256": "df899a7fa08f25797ed841bbd099b671e1e4e6c1016bc3fa8a70dcaf6b4408ea",
+          "originalPatchID": "36fb9d5fe19196f123e1200d592a640cd5992afd",
+          "path": "actions_catalog.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "1ae9f8f9f66bf3149ea508cf338e65553e55591466ecc5058d7dfd6537cc9e67",
+          "integratedChangeSHA256": "d6175f49ff88a7cfbc340d1d982ef1bf54767cd9ed6efd0811402f98293747c3",
+          "integratedPatchID": "14d936724b406b0dd3cdde5b1f0fc50fb916c361",
+          "originalBlobSHA256": "1ae9f8f9f66bf3149ea508cf338e65553e55591466ecc5058d7dfd6537cc9e67",
+          "originalChangeSHA256": "d6175f49ff88a7cfbc340d1d982ef1bf54767cd9ed6efd0811402f98293747c3",
+          "originalPatchID": "14d936724b406b0dd3cdde5b1f0fc50fb916c361",
+          "path": "actions_notes_filter.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "eb8668f993e6e208b4138f973afe6a16cae5c36a616d34ccc2ac87ec745864a6",
+          "integratedChangeSHA256": "e815649c6820e6e3698ea045318fcba7b01b36a34a4c91b25e2f9f4c15b18486",
+          "integratedPatchID": "0ba01d60e2317426b046a84a0bbac33534663512",
+          "originalBlobSHA256": "eb8668f993e6e208b4138f973afe6a16cae5c36a616d34ccc2ac87ec745864a6",
+          "originalChangeSHA256": "e815649c6820e6e3698ea045318fcba7b01b36a34a4c91b25e2f9f4c15b18486",
+          "originalPatchID": "0ba01d60e2317426b046a84a0bbac33534663512",
+          "path": "actions_notes_library_filter.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "b155017db4d18c895b5aacbea10dd87367589a95f78fec19feb7bab195aa0f49",
+          "integratedChangeSHA256": "048889182aca2161a610cbdbec2cc49be2151f8cb42707c124bae2f228cf0f93",
+          "integratedPatchID": "d67d4f453a753a12a46a689793facc5e916ceda8",
+          "originalBlobSHA256": "b155017db4d18c895b5aacbea10dd87367589a95f78fec19feb7bab195aa0f49",
+          "originalChangeSHA256": "048889182aca2161a610cbdbec2cc49be2151f8cb42707c124bae2f228cf0f93",
+          "originalPatchID": "d67d4f453a753a12a46a689793facc5e916ceda8",
+          "path": "actions_std.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "0dba7c65e0c1a78d8bcbbbbbc25243258a227778c6c283d9b4999703287d11fa",
+          "integratedChangeSHA256": "8b0d28a74b1c3ff6054e810de58e3a20b5d450e2225beeb66dfa5168e9b46b2c",
+          "integratedPatchID": "6005b983421943e94eb095787932ec261ead5896",
+          "originalBlobSHA256": "0dba7c65e0c1a78d8bcbbbbbc25243258a227778c6c283d9b4999703287d11fa",
+          "originalChangeSHA256": "8b0d28a74b1c3ff6054e810de58e3a20b5d450e2225beeb66dfa5168e9b46b2c",
+          "originalPatchID": "6005b983421943e94eb095787932ec261ead5896",
+          "path": "apple_notes_catalog_execution_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "717a141dce414ac94075bde7a11d9a55fa8930a6aba9fb8f0f5845e914ac3e1c",
+          "integratedChangeSHA256": "8795be4b2f0942f1a76781e674961b61b1c75aa71e4514e68ab40ef67c48a85b",
+          "integratedPatchID": "963dbdbbcd4ad756f48b91d1a67f9cf96c943ece",
+          "originalBlobSHA256": "717a141dce414ac94075bde7a11d9a55fa8930a6aba9fb8f0f5845e914ac3e1c",
+          "originalChangeSHA256": "8795be4b2f0942f1a76781e674961b61b1c75aa71e4514e68ab40ef67c48a85b",
+          "originalPatchID": "963dbdbbcd4ad756f48b91d1a67f9cf96c943ece",
+          "path": "apple_notes_descriptor_dispatch_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "8925fe0e30b18a7b1618c0b26ce09fe805e8b3da8871855e13cced3b004b16af",
+          "integratedChangeSHA256": "597c290f378cda2c5acfa1469e56b6fe7006d43fe5085464323a18985775d3e3",
+          "integratedPatchID": "88971c82bd360d04a8ab89bed881ddb5381af55b",
+          "originalBlobSHA256": "8925fe0e30b18a7b1618c0b26ce09fe805e8b3da8871855e13cced3b004b16af",
+          "originalChangeSHA256": "597c290f378cda2c5acfa1469e56b6fe7006d43fe5085464323a18985775d3e3",
+          "originalPatchID": "88971c82bd360d04a8ab89bed881ddb5381af55b",
+          "path": "apple_notes_factory_identity_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "f20b663536e30299c4f469df944c38cd87a581a5c6102ad8ba44e265ed8a12cc",
+          "integratedChangeSHA256": "e614c9eb75715e42163cfbe62d0758037e0033705d1478bdc3a03698c1a85e75",
+          "integratedPatchID": "7596c62a0c87815d635a9e01d17340c4e274d276",
+          "originalBlobSHA256": "f20b663536e30299c4f469df944c38cd87a581a5c6102ad8ba44e265ed8a12cc",
+          "originalChangeSHA256": "e614c9eb75715e42163cfbe62d0758037e0033705d1478bdc3a03698c1a85e75",
+          "originalPatchID": "7596c62a0c87815d635a9e01d17340c4e274d276",
+          "path": "apple_notes_filter_native_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "7412fb7fdcb38152824c4b93114b344efafa494b811e97258593e152e9941df0",
+          "integratedChangeSHA256": "c929215a4b2308dbe117f0c02b638d7f36518b1ecfea88bb0c97ec7dc4d98a12",
+          "integratedPatchID": "1e47ae6291dbbd89474c7cd83218a869360478a9",
+          "originalBlobSHA256": "7412fb7fdcb38152824c4b93114b344efafa494b811e97258593e152e9941df0",
+          "originalChangeSHA256": "c929215a4b2308dbe117f0c02b638d7f36518b1ecfea88bb0c97ec7dc4d98a12",
+          "originalPatchID": "1e47ae6291dbbd89474c7cd83218a869360478a9",
+          "path": "apple_notes_upstream_filter_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "f60743984d0cbee0e4e37bfff7cb85666f35fd3f034f40cd09b60d6421994030",
+          "integratedChangeSHA256": "e9e7490e76975d90c00d461e6c2d89241e4d02a28a1a46ba98cd0cab2f755089",
+          "integratedPatchID": "acbbac8caaa9e4b5d16b1a7952a91f884a932cdb",
+          "originalBlobSHA256": "f60743984d0cbee0e4e37bfff7cb85666f35fd3f034f40cd09b60d6421994030",
+          "originalChangeSHA256": "e9e7490e76975d90c00d461e6c2d89241e4d02a28a1a46ba98cd0cab2f755089",
+          "originalPatchID": "acbbac8caaa9e4b5d16b1a7952a91f884a932cdb",
+          "path": "apple_notes_workflows_native_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "c67ebd43be617362392d47152db50ac8b9f422b30d6b41931f01d3a6446a91fa",
+          "integratedChangeSHA256": "58aca2b019bb02b41365b68c448743ca33e81e34f37e6c9205ef9f6373a99a54",
+          "integratedPatchID": "12b9bb1be7afb9b7674ef8ff1cd452bfdaa82498",
+          "originalBlobSHA256": "c67ebd43be617362392d47152db50ac8b9f422b30d6b41931f01d3a6446a91fa",
+          "originalChangeSHA256": "58aca2b019bb02b41365b68c448743ca33e81e34f37e6c9205ef9f6373a99a54",
+          "originalPatchID": "12b9bb1be7afb9b7674ef8ff1cd452bfdaa82498",
+          "path": "decompile.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "2f497bd005bba7c2ecabc3cca68edba420146fe23398b12663e751e17915c1e9",
+          "integratedChangeSHA256": "fad2419c2b75145cbf9c5ab6708723c0db07ee91e7175231340d4114877ee4ae",
+          "integratedPatchID": "d250debfd03fad4e0da2e1a0b9324740177eb6f4",
+          "originalBlobSHA256": "2f497bd005bba7c2ecabc3cca68edba420146fe23398b12663e751e17915c1e9",
+          "originalChangeSHA256": "fad2419c2b75145cbf9c5ab6708723c0db07ee91e7175231340d4114877ee4ae",
+          "originalPatchID": "d250debfd03fad4e0da2e1a0b9324740177eb6f4",
+          "path": "docs/apple-runtime/notes-filter-20261204.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "df9e53ed41610b702d37c331aa377109dfd3f8ffa5a6daa7a936ffe65c58a780",
+          "integratedChangeSHA256": "97e0f67df2ff74c2b84b84653e5bae3dfbc1670fa5a1fcd4dc1eebdacb83caaa",
+          "integratedPatchID": "764db389440bef94febae2db397f7b034de8ac41",
+          "originalBlobSHA256": "df9e53ed41610b702d37c331aa377109dfd3f8ffa5a6daa7a936ffe65c58a780",
+          "originalChangeSHA256": "97e0f67df2ff74c2b84b84653e5bae3dfbc1670fa5a1fcd4dc1eebdacb83caaa",
+          "originalPatchID": "764db389440bef94febae2db397f7b034de8ac41",
+          "path": "docs/apple-runtime/notes-workflows-20261207.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "1a61a2ade2763d8e4429e5c68d486587dccb1cde2c24192923ab41d5036ddb6a",
+          "integratedChangeSHA256": "f9cd1905cdf5c8e5738094dda788dd5d43bdccd386ff2efc015a9ba7734b4063",
+          "integratedPatchID": "473433eeb87083f7e929ef9b0c22166fccd09880",
+          "originalBlobSHA256": "1a61a2ade2763d8e4429e5c68d486587dccb1cde2c24192923ab41d5036ddb6a",
+          "originalChangeSHA256": "f9cd1905cdf5c8e5738094dda788dd5d43bdccd386ff2efc015a9ba7734b4063",
+          "originalPatchID": "473433eeb87083f7e929ef9b0c22166fccd09880",
+          "path": "docs/language-v2/actions-reference.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "1fac77259f7defc59779270d08092cb871136e018d9291bb356489968d2fe282",
+          "integratedChangeSHA256": "350292183ce01d7dfec34dd04659eb618e9a3ac7a501be29bf2378616a1cde5b",
+          "integratedPatchID": "fbb51252eb4877ad373317797c943457083d2a6c",
+          "originalBlobSHA256": "1fac77259f7defc59779270d08092cb871136e018d9291bb356489968d2fe282",
+          "originalChangeSHA256": "350292183ce01d7dfec34dd04659eb618e9a3ac7a501be29bf2378616a1cde5b",
+          "originalPatchID": "fbb51252eb4877ad373317797c943457083d2a6c",
+          "path": "internal/language/analysis/analyzer.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "ea86dc5284596c51a085d6efe7dbe7561a6f14af896abb195846855c88b2cb53",
+          "integratedChangeSHA256": "1f323e07cf7bf823effeb9fbea78fb834ea9d01f57c7a1e3c0f8ed835866c7cc",
+          "integratedPatchID": "5f6e4588f4ac62772d50e3959c16b462fb7ebd19",
+          "originalBlobSHA256": "ea86dc5284596c51a085d6efe7dbe7561a6f14af896abb195846855c88b2cb53",
+          "originalChangeSHA256": "1f323e07cf7bf823effeb9fbea78fb834ea9d01f57c7a1e3c0f8ed835866c7cc",
+          "originalPatchID": "5f6e4588f4ac62772d50e3959c16b462fb7ebd19",
+          "path": "internal/language/analysis/apple_notes_reference_args.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "304ab1f20576e3405b50afd7c925c839528e4a1a393f480989a566fcbf8324c0",
+          "integratedChangeSHA256": "99f054e4be39d9246cbe88ce39ce411c9e6c9a836f59111cb5a7162318641ddb",
+          "integratedPatchID": "35aadf76553924027bb7fdaeba557557c5c77e30",
+          "originalBlobSHA256": "304ab1f20576e3405b50afd7c925c839528e4a1a393f480989a566fcbf8324c0",
+          "originalChangeSHA256": "99f054e4be39d9246cbe88ce39ce411c9e6c9a836f59111cb5a7162318641ddb",
+          "originalPatchID": "35aadf76553924027bb7fdaeba557557c5c77e30",
+          "path": "internal/language/schema/generated_registry.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "54f3c9bcacff34a92f6c7a349699cdb445e808824332f4172c235a5ec2461976",
+          "integratedChangeSHA256": "677fe59693992ceb96f10eb404e494b0b0850446f96544555fe4d3b7580ba8e5",
+          "integratedPatchID": "5a88dc07374ee3598cfeb7624e7eefa7d12b6aa5",
+          "originalBlobSHA256": "54f3c9bcacff34a92f6c7a349699cdb445e808824332f4172c235a5ec2461976",
+          "originalChangeSHA256": "677fe59693992ceb96f10eb404e494b0b0850446f96544555fe4d3b7580ba8e5",
+          "originalPatchID": "5a88dc07374ee3598cfeb7624e7eefa7d12b6aa5",
+          "path": "p10_native_reference_fixture_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "0c4d72e72fa86b28e4756b3201c522956792613b59c740c8bfb0f97eb6d4d857",
+          "integratedChangeSHA256": "eb704cf92545198251e04067427a9e4293538e3a7205fb05f21bf7cddb8b76f6",
+          "integratedPatchID": "21f9df36f906776fa5dd8a5e607dd7cd03df25fd",
+          "originalBlobSHA256": "0c4d72e72fa86b28e4756b3201c522956792613b59c740c8bfb0f97eb6d4d857",
+          "originalChangeSHA256": "eb704cf92545198251e04067427a9e4293538e3a7205fb05f21bf7cddb8b76f6",
+          "originalPatchID": "21f9df36f906776fa5dd8a5e607dd7cd03df25fd",
+          "path": "semantic_import_planner.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "1a8d33424e25a65acdc103b91530f5a86c2ca78e78341eb473e3830d3f6ea316",
+          "integratedChangeSHA256": "a738f89329e66114d89ddb92e964fb167fc2b99afa8c8a879d0c358631f6fc97",
+          "integratedPatchID": "5c136a9d2ab9a7fd0e904eda25d78e4fbaa1e033",
+          "originalBlobSHA256": "1a8d33424e25a65acdc103b91530f5a86c2ca78e78341eb473e3830d3f6ea316",
+          "originalChangeSHA256": "a738f89329e66114d89ddb92e964fb167fc2b99afa8c8a879d0c358631f6fc97",
+          "originalPatchID": "5c136a9d2ab9a7fd0e904eda25d78e4fbaa1e033",
+          "path": "testdata/apple-notes-workflows-native/README.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "cc3a2b31da7ef9b878479865d93f475798ea9e1c5c14b9cf37f74b506a21fbfc",
+          "integratedChangeSHA256": "81acd0175878b24ccb4b59f52efa4a5c5e7595bee32916bea747b0e3f59adc62",
+          "integratedPatchID": "d0e7e36f1d65f0f6e662290761d51f119533ac51",
+          "originalBlobSHA256": "cc3a2b31da7ef9b878479865d93f475798ea9e1c5c14b9cf37f74b506a21fbfc",
+          "originalChangeSHA256": "81acd0175878b24ccb4b59f52efa4a5c5e7595bee32916bea747b0e3f59adc62",
+          "originalPatchID": "d0e7e36f1d65f0f6e662290761d51f119533ac51",
+          "path": "testdata/apple-notes-workflows-native/extract.actionsdata.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "71c48dba0e334b23453c16f7007cf39815a10eec3353e5f1e71e93fffcb9ec56",
+          "integratedChangeSHA256": "bfc82b1b337ff1c41e5cd4353b7936476ab5c035d729f20eed14a61ebecd62f6",
+          "integratedPatchID": "3bc3a85db929be6808d286dfa5a710c2825f60da",
+          "originalBlobSHA256": "71c48dba0e334b23453c16f7007cf39815a10eec3353e5f1e71e93fffcb9ec56",
+          "originalChangeSHA256": "bfc82b1b337ff1c41e5cd4353b7936476ab5c035d729f20eed14a61ebecd62f6",
+          "originalPatchID": "3bc3a85db929be6808d286dfa5a710c2825f60da",
+          "path": "testdata/apple-notes-workflows-native/native01.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "31c2eea3193be9b3cfcbe29fe4ace2d9eda5a5faaa3b564b532c9576ed6087e9",
+          "integratedChangeSHA256": "67d1e0cee61679efed0cb6cade73efcb9c9d6f7395ae939d6f3b6bafd23b740f",
+          "integratedPatchID": "37eb4b5a4a3249dbd7fa927a25dbe8e5049d5bd0",
+          "originalBlobSHA256": "31c2eea3193be9b3cfcbe29fe4ace2d9eda5a5faaa3b564b532c9576ed6087e9",
+          "originalChangeSHA256": "67d1e0cee61679efed0cb6cade73efcb9c9d6f7395ae939d6f3b6bafd23b740f",
+          "originalPatchID": "37eb4b5a4a3249dbd7fa927a25dbe8e5049d5bd0",
+          "path": "testdata/apple-notes-workflows-native/qualification.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "370d4da316cad0987a1c708a31288abf95a10b7a8e5831086f6f32f82e926e67",
+          "integratedChangeSHA256": "e25152e84aa7aafe95097ed348008a163f21cdb646b5caa5a00a14dba6c85e9b",
+          "integratedPatchID": "08d88ceb9e3325d0ff910a8fd16175e1a37b2670",
+          "originalBlobSHA256": "370d4da316cad0987a1c708a31288abf95a10b7a8e5831086f6f32f82e926e67",
+          "originalChangeSHA256": "e25152e84aa7aafe95097ed348008a163f21cdb646b5caa5a00a14dba6c85e9b",
+          "originalPatchID": "08d88ceb9e3325d0ff910a8fd16175e1a37b2670",
+          "path": "testdata/apple-notes-workflows-native/registrations.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "36eb0f058abd0de9b0625e161087d46fc05449bca362f54403785e02aa8c8563",
+          "integratedChangeSHA256": "fed77b68c56048082a0c0edf7bbd0124171622e0d7278176a72305ac0176e385",
+          "integratedPatchID": "2e669e423f9ad313f079dcb11dc9ec7564c867d7",
+          "originalBlobSHA256": "36eb0f058abd0de9b0625e161087d46fc05449bca362f54403785e02aa8c8563",
+          "originalChangeSHA256": "fed77b68c56048082a0c0edf7bbd0124171622e0d7278176a72305ac0176e385",
+          "originalPatchID": "2e669e423f9ad313f079dcb11dc9ec7564c867d7",
+          "path": "tests/apple-notes-upstream-filter.cherri",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "de5fdb5e3f6efaaadc3e9fc0be6094703018dd8aa0fcb6d9729f7b03e8be1fff",
+          "integratedChangeSHA256": "54452f8bf6cac211b0b52a5f088c31c2a463ab67004d2bcb05f05afa4f7f5722",
+          "integratedPatchID": "11f9f90708c3f640e405d440110a083ff5fcec32",
+          "originalBlobSHA256": "de5fdb5e3f6efaaadc3e9fc0be6094703018dd8aa0fcb6d9729f7b03e8be1fff",
+          "originalChangeSHA256": "54452f8bf6cac211b0b52a5f088c31c2a463ab67004d2bcb05f05afa4f7f5722",
+          "originalPatchID": "11f9f90708c3f640e405d440110a083ff5fcec32",
+          "path": "tests/apple-notes-workflows-20261207/workflow-legacy.cherri",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "4aea3884c7c2792bbe830e80acb455f0c56a45c2e94822b8e7746f28a4b701e1",
+          "integratedChangeSHA256": "da00efbdab7e4fee06e418dfcaf0efade884f66d47e019771b5c74ed064088d9",
+          "integratedPatchID": "584a72fe88c16c290e503d56cce553ef79f0008d",
+          "originalBlobSHA256": "4aea3884c7c2792bbe830e80acb455f0c56a45c2e94822b8e7746f28a4b701e1",
+          "originalChangeSHA256": "da00efbdab7e4fee06e418dfcaf0efade884f66d47e019771b5c74ed064088d9",
+          "originalPatchID": "584a72fe88c16c290e503d56cce553ef79f0008d",
+          "path": "tests/apple-notes-workflows-20261207/workflow-v2.cherri",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "460dc93272f6d8d72ddee90c0a06784ccb69cfa192b50c6657354164e8a3fdca",
+          "integratedChangeSHA256": "5214b96a264a7d8ba3bbc125f15f431d5b45fd34b57c3637c923aa50e3653f69",
+          "integratedPatchID": "f4c9c2c3685f7ae659f4ca306ee3ed687532146e",
+          "originalBlobSHA256": "460dc93272f6d8d72ddee90c0a06784ccb69cfa192b50c6657354164e8a3fdca",
+          "originalChangeSHA256": "5214b96a264a7d8ba3bbc125f15f431d5b45fd34b57c3637c923aa50e3653f69",
+          "originalPatchID": "f4c9c2c3685f7ae659f4ca306ee3ed687532146e",
+          "path": "text_parameter_codec.go",
+          "wholeFileEqual": true
+        }
+      ],
+      "integrated": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
+      "integratedAncestorOfBase": true,
+      "original": "af204a7aa6e7f0025f637ba81fd94e851de174c7",
+      "sameAffectedPaths": true
+    },
+    {
+      "cherryPickTrailerVerified": true,
+      "files": [
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "eaaffd50e07fe781ff86289bc462688e4634b127ea007a3fc1b17aa233202258",
+          "integratedChangeSHA256": "4967b29a02fcd8720ac18baf208ac8687e6641da7178ddcd64e168dd041ccbe6",
+          "integratedPatchID": "16e111392a95c649c469870488c04a4498702c56",
+          "originalBlobSHA256": "eaaffd50e07fe781ff86289bc462688e4634b127ea007a3fc1b17aa233202258",
+          "originalChangeSHA256": "4967b29a02fcd8720ac18baf208ac8687e6641da7178ddcd64e168dd041ccbe6",
+          "originalPatchID": "16e111392a95c649c469870488c04a4498702c56",
+          "path": "action.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "adc3999a8998a0250e48b0a0a6a739db2e4ccc9a5c44f2b3bca6ada97f420153",
+          "integratedChangeSHA256": "0fc9c5510322e1b89c80b11a2a960ebcfb16541fa46769fa8d76e2b3d770e5fb",
+          "integratedPatchID": "10f3bed3383d8fd9db06a76083b1a6fc201988fd",
+          "originalBlobSHA256": "adc3999a8998a0250e48b0a0a6a739db2e4ccc9a5c44f2b3bca6ada97f420153",
+          "originalChangeSHA256": "0fc9c5510322e1b89c80b11a2a960ebcfb16541fa46769fa8d76e2b3d770e5fb",
+          "originalPatchID": "10f3bed3383d8fd9db06a76083b1a6fc201988fd",
+          "path": "actions_apple_voicememos_workflows.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "f5bcbcfa3912332f28c556afb1b53210c0829ced70bae46fa799b0da16fa40c1",
+          "integratedChangeSHA256": "7906f1dbef310d5b5a79672aab4fd013a29397e78f9e04302d9e686982721ea3",
+          "integratedPatchID": "086d96b9e809ad44eed2f8e6ce26be9e2e3e7ff5",
+          "originalBlobSHA256": "f5bcbcfa3912332f28c556afb1b53210c0829ced70bae46fa799b0da16fa40c1",
+          "originalChangeSHA256": "7906f1dbef310d5b5a79672aab4fd013a29397e78f9e04302d9e686982721ea3",
+          "originalPatchID": "086d96b9e809ad44eed2f8e6ce26be9e2e3e7ff5",
+          "path": "actions_std.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "22f194b0c5ce2cdbefdcc2bc0f5a186a34e28771f842a166a9f4ef5b220a4e83",
+          "integratedChangeSHA256": "7598cc08575cc4ba744be410678ab4f18b2c6dbe280de80ab19effe82ec0d145",
+          "integratedPatchID": "de80844018809bef8b40564f56347ae79bff4907",
+          "originalBlobSHA256": "22f194b0c5ce2cdbefdcc2bc0f5a186a34e28771f842a166a9f4ef5b220a4e83",
+          "originalChangeSHA256": "7598cc08575cc4ba744be410678ab4f18b2c6dbe280de80ab19effe82ec0d145",
+          "originalPatchID": "de80844018809bef8b40564f56347ae79bff4907",
+          "path": "apple_voicememos_workflows_native_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "0dcc954ffb3ac7732dbcefe1de5099cd67e95ed867e64668a3de4984b091d6dd",
+          "integratedChangeSHA256": "553df5aec6e75d75490527cc22e4fab6e251e565b1c1577a0dacc8fbc92127ea",
+          "integratedPatchID": "66ad6a1c89bb83f80436170fbec3d5c3b0458ca5",
+          "originalBlobSHA256": "0dcc954ffb3ac7732dbcefe1de5099cd67e95ed867e64668a3de4984b091d6dd",
+          "originalChangeSHA256": "553df5aec6e75d75490527cc22e4fab6e251e565b1c1577a0dacc8fbc92127ea",
+          "originalPatchID": "66ad6a1c89bb83f80436170fbec3d5c3b0458ca5",
+          "path": "docs/apple-runtime/voicememos-workflows-20261207.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "2622b93f8c29201349985a99383909be29576376f0c4ddc4ce251ad82ce4d4c6",
+          "integratedChangeSHA256": "9ec60457563289fe204147e41ab505fa1ea0717ff4466c308351f2e946c2c760",
+          "integratedPatchID": "1da9128fd023634e78c2e701fe88aadcfde99cc1",
+          "originalBlobSHA256": "2622b93f8c29201349985a99383909be29576376f0c4ddc4ce251ad82ce4d4c6",
+          "originalChangeSHA256": "9ec60457563289fe204147e41ab505fa1ea0717ff4466c308351f2e946c2c760",
+          "originalPatchID": "1da9128fd023634e78c2e701fe88aadcfde99cc1",
+          "path": "docs/language-v2/actions-reference.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "0c583f2992fd8e0cb974311d99cedb0d2575cdbaf3fdce4c9051ce396cce8663",
+          "integratedChangeSHA256": "15c69f69b6e8b4f72858fc10b2d6fc53f0f487407f65afbe3d07ad654c972aaf",
+          "integratedPatchID": "68cab5ee57521b468c7d143abb9f54c52ca027f4",
+          "originalBlobSHA256": "0c583f2992fd8e0cb974311d99cedb0d2575cdbaf3fdce4c9051ce396cce8663",
+          "originalChangeSHA256": "15c69f69b6e8b4f72858fc10b2d6fc53f0f487407f65afbe3d07ad654c972aaf",
+          "originalPatchID": "68cab5ee57521b468c7d143abb9f54c52ca027f4",
+          "path": "internal/language/analysis/analyzer.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "03017b8828fcb2586b1fbc2e948376f8a7be1cf3c66638736c0a1f1ed24ce8f4",
+          "integratedChangeSHA256": "268fd586a4b88eed87f3b1e3f4abed46af96cef0d05366c8eaf41fb5a0abb821",
+          "integratedPatchID": "9287bb39efecc3636576bf16db863f0f1b7f1e1a",
+          "originalBlobSHA256": "03017b8828fcb2586b1fbc2e948376f8a7be1cf3c66638736c0a1f1ed24ce8f4",
+          "originalChangeSHA256": "268fd586a4b88eed87f3b1e3f4abed46af96cef0d05366c8eaf41fb5a0abb821",
+          "originalPatchID": "9287bb39efecc3636576bf16db863f0f1b7f1e1a",
+          "path": "internal/language/analysis/apple_voicememos_reference_args.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "4028b822d7e7f9890f296fe44e5bdf133f5bd96c3ab6b78d115e0dc0af1543f3",
+          "integratedChangeSHA256": "a8b8f139482619a933e86ac56c1d2130ae253b2e380ee171534a098022ed1725",
+          "integratedPatchID": "0f90ca6ab671f59d958342c6eb2363b782ccd024",
+          "originalBlobSHA256": "4028b822d7e7f9890f296fe44e5bdf133f5bd96c3ab6b78d115e0dc0af1543f3",
+          "originalChangeSHA256": "a8b8f139482619a933e86ac56c1d2130ae253b2e380ee171534a098022ed1725",
+          "originalPatchID": "0f90ca6ab671f59d958342c6eb2363b782ccd024",
+          "path": "internal/language/schema/generated_registry.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "93649f664fb124aab46f74378cdfccc662a3bccc2a8a2b9665f2e8f856598ca9",
+          "integratedChangeSHA256": "588b178e7525188558ea9cb778a80dda7eef1b55f6c52570117bf81af4135f40",
+          "integratedPatchID": "3ee9bfe5f367c4125b25136ad7c7f7a7f1d5e842",
+          "originalBlobSHA256": "93649f664fb124aab46f74378cdfccc662a3bccc2a8a2b9665f2e8f856598ca9",
+          "originalChangeSHA256": "588b178e7525188558ea9cb778a80dda7eef1b55f6c52570117bf81af4135f40",
+          "originalPatchID": "3ee9bfe5f367c4125b25136ad7c7f7a7f1d5e842",
+          "path": "p10_native_reference_fixture_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "4f9be5e90d66301cb9f8b4dbe18d4b9618364da5601cd93eda33bbf1478791e8",
+          "integratedChangeSHA256": "3136ba7d914d9ac787baba54f85456e2ad30b809425a089b54eb8d47ef035ad2",
+          "integratedPatchID": "f84b2d631a3bd27b898ab6398a449a401b6ded67",
+          "originalBlobSHA256": "4f9be5e90d66301cb9f8b4dbe18d4b9618364da5601cd93eda33bbf1478791e8",
+          "originalChangeSHA256": "3136ba7d914d9ac787baba54f85456e2ad30b809425a089b54eb8d47ef035ad2",
+          "originalPatchID": "f84b2d631a3bd27b898ab6398a449a401b6ded67",
+          "path": "testdata/apple-voicememos-workflows-native/README.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "bb3c175f113df5efeed5feef8d13303b278d9226f2b0a595ef0e1d42a3f108a6",
+          "integratedChangeSHA256": "99f0f52f87122ce90e83951d22465be1562f4d29d88b8a5a173fe6fa12710741",
+          "integratedPatchID": "560bdcd98f7eb610e72b49952c3c766ebd74085a",
+          "originalBlobSHA256": "bb3c175f113df5efeed5feef8d13303b278d9226f2b0a595ef0e1d42a3f108a6",
+          "originalChangeSHA256": "99f0f52f87122ce90e83951d22465be1562f4d29d88b8a5a173fe6fa12710741",
+          "originalPatchID": "560bdcd98f7eb610e72b49952c3c766ebd74085a",
+          "path": "testdata/apple-voicememos-workflows-native/extract.actionsdata.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "2c7735815199d5497075f187739c6079257e25549734c15fdbf156bbfba1db50",
+          "integratedChangeSHA256": "ae4bb71425e51c62664c88f7d5186a5de256750d1130fbeb9ea1d01849215e4d",
+          "integratedPatchID": "ff735d91d10912c7a634a3b083f14847384ef126",
+          "originalBlobSHA256": "2c7735815199d5497075f187739c6079257e25549734c15fdbf156bbfba1db50",
+          "originalChangeSHA256": "ae4bb71425e51c62664c88f7d5186a5de256750d1130fbeb9ea1d01849215e4d",
+          "originalPatchID": "ff735d91d10912c7a634a3b083f14847384ef126",
+          "path": "testdata/apple-voicememos-workflows-native/native01.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "0d37667816617e161cbe8917a96a06818f55b35bc5e63131e7d7abd6490f2b3f",
+          "integratedChangeSHA256": "81423f5163a6c4ff50cadbb939767dac3d360e9327b1cd4cacc8b7a8df4afaf1",
+          "integratedPatchID": "94d6c9c9f457de7c0e4ec8f53a3f229cea07757b",
+          "originalBlobSHA256": "0d37667816617e161cbe8917a96a06818f55b35bc5e63131e7d7abd6490f2b3f",
+          "originalChangeSHA256": "81423f5163a6c4ff50cadbb939767dac3d360e9327b1cd4cacc8b7a8df4afaf1",
+          "originalPatchID": "94d6c9c9f457de7c0e4ec8f53a3f229cea07757b",
+          "path": "testdata/apple-voicememos-workflows-native/registrations.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "af72ff1941a7d0116039cfe4eeee57f26abd54ad7616fb81298a8bda9da96563",
+          "integratedChangeSHA256": "3141a78e395a9f9af0d50bae5847c8abdf1c1df6b166bbab9624a4fe6321aa64",
+          "integratedPatchID": "e87b0824b422642ec2aeb2b42d23d1bc7c27101d",
+          "originalBlobSHA256": "af72ff1941a7d0116039cfe4eeee57f26abd54ad7616fb81298a8bda9da96563",
+          "originalChangeSHA256": "3141a78e395a9f9af0d50bae5847c8abdf1c1df6b166bbab9624a4fe6321aa64",
+          "originalPatchID": "e87b0824b422642ec2aeb2b42d23d1bc7c27101d",
+          "path": "tests/apple-voicememos-workflows-20261207/legacy.cherri",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "26322da0b628a26ab8b08c6adc4074b1ab0d0f4d62755f0646509c7e03a17906",
+          "integratedChangeSHA256": "3277482546d67fb5923e264e191adc659598a47a0c5cd31c36f9ec179eba32f7",
+          "integratedPatchID": "98dcd2910bd2f929822fbe00166617ea2344e3d7",
+          "originalBlobSHA256": "26322da0b628a26ab8b08c6adc4074b1ab0d0f4d62755f0646509c7e03a17906",
+          "originalChangeSHA256": "3277482546d67fb5923e264e191adc659598a47a0c5cd31c36f9ec179eba32f7",
+          "originalPatchID": "98dcd2910bd2f929822fbe00166617ea2344e3d7",
+          "path": "tests/apple-voicememos-workflows-20261207/v2.cherri",
+          "wholeFileEqual": true
+        }
+      ],
+      "integrated": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
+      "integratedAncestorOfBase": true,
+      "original": "6da1e69b9f26c6b474017aeefb6164b1daacf9ea",
+      "sameAffectedPaths": true
+    },
+    {
+      "cherryPickTrailerVerified": true,
+      "files": [
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "3871f00149da41a5aaea0ca1144adf83f39e8992fe744413e5fa95e313795953",
+          "integratedChangeSHA256": "80d4a6121c1ac86cf92086c32bd57f644714b1e9d5da291d31c13ed6f2a04178",
+          "integratedPatchID": "12c49a343bb0e094bbf5926ccbe29ec4b75e5d54",
+          "originalBlobSHA256": "3871f00149da41a5aaea0ca1144adf83f39e8992fe744413e5fa95e313795953",
+          "originalChangeSHA256": "80d4a6121c1ac86cf92086c32bd57f644714b1e9d5da291d31c13ed6f2a04178",
+          "originalPatchID": "12c49a343bb0e094bbf5926ccbe29ec4b75e5d54",
+          "path": "action.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "91b9e09402eab576c75b1dd7f82396f1f5aec19cfd57864c055f4381831377ef",
+          "integratedChangeSHA256": "b166e1dd603106b77b66e96d77125568d20dbf4be643e0dff18082edff4a4b37",
+          "integratedPatchID": "165cfa36b7bba032d632749fc6384bbdd4a29d8e",
+          "originalBlobSHA256": "91b9e09402eab576c75b1dd7f82396f1f5aec19cfd57864c055f4381831377ef",
+          "originalChangeSHA256": "b166e1dd603106b77b66e96d77125568d20dbf4be643e0dff18082edff4a4b37",
+          "originalPatchID": "165cfa36b7bba032d632749fc6384bbdd4a29d8e",
+          "path": "actions_apple_journal_workflows.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "ca3b602e187ce824d5033df9649014e7713f356305d8e49322e52e6f58d9da6c",
+          "integratedChangeSHA256": "63c88c4f9eb592c0132ccdefda5db0150d5e40e65d0dba74f5079b1854a1063e",
+          "integratedPatchID": "d52017f6009a2e2ad4e38036ddf74b18cf272276",
+          "originalBlobSHA256": "ca3b602e187ce824d5033df9649014e7713f356305d8e49322e52e6f58d9da6c",
+          "originalChangeSHA256": "63c88c4f9eb592c0132ccdefda5db0150d5e40e65d0dba74f5079b1854a1063e",
+          "originalPatchID": "d52017f6009a2e2ad4e38036ddf74b18cf272276",
+          "path": "actions_std.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "b04c542b85eccfc3de218b28823a1b8013ba759e752e6afa1ad3f2f170866f99",
+          "integratedChangeSHA256": "8335c43b1e1abc6ca19cd09ad813aee61c9e51c9734afb519f607a97977e7aad",
+          "integratedPatchID": "c4c010a3e5d456dec0a98fd1bbb3d3042bceb78f",
+          "originalBlobSHA256": "b04c542b85eccfc3de218b28823a1b8013ba759e752e6afa1ad3f2f170866f99",
+          "originalChangeSHA256": "8335c43b1e1abc6ca19cd09ad813aee61c9e51c9734afb519f607a97977e7aad",
+          "originalPatchID": "c4c010a3e5d456dec0a98fd1bbb3d3042bceb78f",
+          "path": "apple_journal_catalog_execution_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "cd394cff8bc5c415d97470ca232cde055e96b1eae724f239ca5a625e4ba84914",
+          "integratedChangeSHA256": "a0060f65f1e448cee702cd32986c97cc2669dbf0440c0f5aabf6443ac6416701",
+          "integratedPatchID": "42e6dd8b484f1cae27456e2d3b76f183d6087564",
+          "originalBlobSHA256": "cd394cff8bc5c415d97470ca232cde055e96b1eae724f239ca5a625e4ba84914",
+          "originalChangeSHA256": "a0060f65f1e448cee702cd32986c97cc2669dbf0440c0f5aabf6443ac6416701",
+          "originalPatchID": "42e6dd8b484f1cae27456e2d3b76f183d6087564",
+          "path": "apple_journal_workflows_native_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "80f956cc562716817a72db564f0fb9ffb094b116fc39b90fac80c4bc1f213064",
+          "integratedChangeSHA256": "8031c50077a34e0fc9e64e0e75502ef0ab1659b3cb62f10d3d7ac5387e9e3cec",
+          "integratedPatchID": "3ebf3b5f677c59c9394caf6cc7246f0c337df737",
+          "originalBlobSHA256": "80f956cc562716817a72db564f0fb9ffb094b116fc39b90fac80c4bc1f213064",
+          "originalChangeSHA256": "8031c50077a34e0fc9e64e0e75502ef0ab1659b3cb62f10d3d7ac5387e9e3cec",
+          "originalPatchID": "3ebf3b5f677c59c9394caf6cc7246f0c337df737",
+          "path": "docs/apple-runtime/journal-workflows-20261207.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": false,
+          "integratedBlobSHA256": "f0573281c057860589b53f847c6eba905c5c03094a0a15ac2fd2ab1dc8949b00",
+          "integratedChangeSHA256": "115cc03448887c0bae6de1bf73c890ddcbba5d298870eb643641761dd3070fde",
+          "integratedPatchID": "1f68ad8fb20de99d7bdf162ae2120b377f792a60",
+          "originalBlobSHA256": "f0573281c057860589b53f847c6eba905c5c03094a0a15ac2fd2ab1dc8949b00",
+          "originalChangeSHA256": "5314751028abb432c9a9cbf1abe4613307748c0eac343c73ad77bf6704a2c82f",
+          "originalPatchID": "44a5002960c0fd22316fa1a9079d7deb80b93297",
+          "path": "docs/language-v2/actions-reference.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "2172936ec875a1f828f2d25a7757acfd4ae1cbe5ac1a689d1e19f5d86299aa66",
+          "integratedChangeSHA256": "9e17fa70bb5a37f7716713a050d583577b56f16696903f28db0961260629049a",
+          "integratedPatchID": "9aabccb230426c621158d992c5e54acf7d26c412",
+          "originalBlobSHA256": "2172936ec875a1f828f2d25a7757acfd4ae1cbe5ac1a689d1e19f5d86299aa66",
+          "originalChangeSHA256": "9e17fa70bb5a37f7716713a050d583577b56f16696903f28db0961260629049a",
+          "originalPatchID": "9aabccb230426c621158d992c5e54acf7d26c412",
+          "path": "internal/language/analysis/analyzer.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "6aca08b305b7ad182c8c22cf893a6bcedce323c438637d9ab12bbbeb026ba741",
+          "integratedChangeSHA256": "542568290ce586a627aaa045baa8af25b2efa6a72d7771a6659cc5199f4200d1",
+          "integratedPatchID": "ea7d4973163415f17c18afccd48d7ae19db22e1f",
+          "originalBlobSHA256": "6aca08b305b7ad182c8c22cf893a6bcedce323c438637d9ab12bbbeb026ba741",
+          "originalChangeSHA256": "542568290ce586a627aaa045baa8af25b2efa6a72d7771a6659cc5199f4200d1",
+          "originalPatchID": "ea7d4973163415f17c18afccd48d7ae19db22e1f",
+          "path": "internal/language/analysis/apple_journal_reference_args.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "db4813b59c50ec2ceeb30c6481877cc1127ff309f8bf3b25ede783043c25e270",
+          "integratedChangeSHA256": "3bf517f6dc9e2fe0796f6b59efa9ae9833b6f30dd73fb203c91f775931fa5d21",
+          "integratedPatchID": "5b4662c925e7d7e620e0b234029c2010bf217954",
+          "originalBlobSHA256": "db4813b59c50ec2ceeb30c6481877cc1127ff309f8bf3b25ede783043c25e270",
+          "originalChangeSHA256": "3bf517f6dc9e2fe0796f6b59efa9ae9833b6f30dd73fb203c91f775931fa5d21",
+          "originalPatchID": "5b4662c925e7d7e620e0b234029c2010bf217954",
+          "path": "internal/language/schema/generated_registry.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "6080485f1236859ce693764be5732592dea0f99d63a295829d0588c89563c7c3",
+          "integratedChangeSHA256": "493f65a1bcb815e5f4d46828280834a56f1aa0f977917395a024b9fba2e1cd47",
+          "integratedPatchID": "76f3b6eb782c3805ec9443486565c74d50c48411",
+          "originalBlobSHA256": "6080485f1236859ce693764be5732592dea0f99d63a295829d0588c89563c7c3",
+          "originalChangeSHA256": "493f65a1bcb815e5f4d46828280834a56f1aa0f977917395a024b9fba2e1cd47",
+          "originalPatchID": "76f3b6eb782c3805ec9443486565c74d50c48411",
+          "path": "p10_native_reference_fixture_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "2c4430646a4a5424de2e243e7b7b89413eb0d1db8221093013459227010c4871",
+          "integratedChangeSHA256": "bd17d84c96bffa112a78f5cbe440c2ff3506705483811b8459961e46da4f6916",
+          "integratedPatchID": "811937a7093c10c99118a864c253e033d03135d6",
+          "originalBlobSHA256": "2c4430646a4a5424de2e243e7b7b89413eb0d1db8221093013459227010c4871",
+          "originalChangeSHA256": "bd17d84c96bffa112a78f5cbe440c2ff3506705483811b8459961e46da4f6916",
+          "originalPatchID": "811937a7093c10c99118a864c253e033d03135d6",
+          "path": "testdata/apple-journal-workflows-native/installed-actions.original.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "3608531c26fed647375a8c1f4307ecece25a9063dbfa6ced6d6ad8eb4b67ce4f",
+          "integratedChangeSHA256": "1cb820483e2ef12e311f4af801237fdd1ad456399f82b2e3ca07962107bbfcf3",
+          "integratedPatchID": "6a06734d96b300caa8d8699dd4becee635a08655",
+          "originalBlobSHA256": "3608531c26fed647375a8c1f4307ecece25a9063dbfa6ced6d6ad8eb4b67ce4f",
+          "originalChangeSHA256": "1cb820483e2ef12e311f4af801237fdd1ad456399f82b2e3ca07962107bbfcf3",
+          "originalPatchID": "6a06734d96b300caa8d8699dd4becee635a08655",
+          "path": "testdata/apple-journal-workflows-native/native01.original.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "8560733e43853d889d58517c953ad46a501e4ec7296da086e53b844f4251908f",
+          "integratedChangeSHA256": "e1f394d51a70fee0366b08ec3d6eb7e912ba9d2e444d35a6e7e280c42fb5268e",
+          "integratedPatchID": "311abbfd64f181a72e4623237923fa8ada073c98",
+          "originalBlobSHA256": "8560733e43853d889d58517c953ad46a501e4ec7296da086e53b844f4251908f",
+          "originalChangeSHA256": "e1f394d51a70fee0366b08ec3d6eb7e912ba9d2e444d35a6e7e280c42fb5268e",
+          "originalPatchID": "311abbfd64f181a72e4623237923fa8ada073c98",
+          "path": "testdata/apple-journal-workflows-native/qualification.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "2a13c2a49d31eea4d09ae8e4d20694bd49015af991865106de07f92b460d6c21",
+          "integratedChangeSHA256": "f42f8d2f7b75b86c86a28b7378b6220cb996e96a4bd1ad942a75db276b885235",
+          "integratedPatchID": "6ba1f23304d3edf92ac2c7d22d0a4c4169dff7fc",
+          "originalBlobSHA256": "2a13c2a49d31eea4d09ae8e4d20694bd49015af991865106de07f92b460d6c21",
+          "originalChangeSHA256": "f42f8d2f7b75b86c86a28b7378b6220cb996e96a4bd1ad942a75db276b885235",
+          "originalPatchID": "6ba1f23304d3edf92ac2c7d22d0a4c4169dff7fc",
+          "path": "testdata/apple-journal-workflows-native/registrations.original.json",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "7f23426ac164d1dcaf6b53050161d582040e500e3af7433c64cb03833f9e4443",
+          "integratedChangeSHA256": "072d87af9223101491b4c7c79b0f426132c798370a6c80872a462022eba28607",
+          "integratedPatchID": "823a0edd46a3357bb01c6b04b19829c7bee087ba",
+          "originalBlobSHA256": "7f23426ac164d1dcaf6b53050161d582040e500e3af7433c64cb03833f9e4443",
+          "originalChangeSHA256": "072d87af9223101491b4c7c79b0f426132c798370a6c80872a462022eba28607",
+          "originalPatchID": "823a0edd46a3357bb01c6b04b19829c7bee087ba",
+          "path": "tests/apple-journal-workflows-20261207/workflow-legacy.cherri",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "f8a95bf3037b3883de5e5f98469a026ea4977fad06a59917c12d4afde6c84257",
+          "integratedChangeSHA256": "af182788cbc2d4863ab4bb8b422780122f6052ca5e67c505747ec1837c3977d8",
+          "integratedPatchID": "5e57fc325cc6e5c035ee124f30a141bb933c75ce",
+          "originalBlobSHA256": "f8a95bf3037b3883de5e5f98469a026ea4977fad06a59917c12d4afde6c84257",
+          "originalChangeSHA256": "af182788cbc2d4863ab4bb8b422780122f6052ca5e67c505747ec1837c3977d8",
+          "originalPatchID": "5e57fc325cc6e5c035ee124f30a141bb933c75ce",
+          "path": "tests/apple-journal-workflows-20261207/workflow-v2.cherri",
+          "wholeFileEqual": true
+        }
+      ],
+      "integrated": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
+      "integratedAncestorOfBase": true,
+      "original": "469dfd52dae3da291c91d26fad78dbb8769f4437",
+      "sameAffectedPaths": true
+    },
+    {
+      "cherryPickTrailerVerified": true,
+      "files": [
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "cc6e80612e23386e35d06651bad3aa10585a317c14ff3eae08ba7219d4b66ce6",
+          "integratedChangeSHA256": "3d3b3aff04d88ed625bc3db17cdce60be30bd70d5cae3d2fe78affd45557f897",
+          "integratedPatchID": "6582a457f2e533ad81a84dda63a8497a6518bd01",
+          "originalBlobSHA256": "cc6e80612e23386e35d06651bad3aa10585a317c14ff3eae08ba7219d4b66ce6",
+          "originalChangeSHA256": "3d3b3aff04d88ed625bc3db17cdce60be30bd70d5cae3d2fe78affd45557f897",
+          "originalPatchID": "6582a457f2e533ad81a84dda63a8497a6518bd01",
+          "path": "action.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "531fd9c069a97b3e257952a724b73827d258bfa8bccf8d7cd4fb7f016e3398a4",
+          "integratedChangeSHA256": "8679cb5ddd657a70a6bf9dfb3504e07de76e6d52b766ecd705eca24b08c66864",
+          "integratedPatchID": "ffd3cc1b621566592bc1659148d5b9620ef03337",
+          "originalBlobSHA256": "531fd9c069a97b3e257952a724b73827d258bfa8bccf8d7cd4fb7f016e3398a4",
+          "originalChangeSHA256": "8679cb5ddd657a70a6bf9dfb3504e07de76e6d52b766ecd705eca24b08c66864",
+          "originalPatchID": "ffd3cc1b621566592bc1659148d5b9620ef03337",
+          "path": "actions_catalog.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "8c9253446ddc5b3b02f08ee2b93576df88c2782d274a5fff1d374004fe53fdf5",
+          "integratedChangeSHA256": "51c66f622dedb01c50e7e6740d5d36cd461981fca363bc2c0772ded232582cba",
+          "integratedPatchID": "91984f953f6cb9e660a1005b06acb79aaeade7ff",
+          "originalBlobSHA256": "8c9253446ddc5b3b02f08ee2b93576df88c2782d274a5fff1d374004fe53fdf5",
+          "originalChangeSHA256": "51c66f622dedb01c50e7e6740d5d36cd461981fca363bc2c0772ded232582cba",
+          "originalPatchID": "91984f953f6cb9e660a1005b06acb79aaeade7ff",
+          "path": "actions_notes_filter.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "ebd32c9262c6fb0294ac7dffcf76244e8576ffe048f1df295d945546c6b7e686",
+          "integratedChangeSHA256": "2ee1e37e2583943e8b0f4dca95d10bba8cc5d2f20ac05abc53537e217f19a1b6",
+          "integratedPatchID": "7292d75651c02b667fd0f07fe2c323dedd08a2cd",
+          "originalBlobSHA256": "ebd32c9262c6fb0294ac7dffcf76244e8576ffe048f1df295d945546c6b7e686",
+          "originalChangeSHA256": "2ee1e37e2583943e8b0f4dca95d10bba8cc5d2f20ac05abc53537e217f19a1b6",
+          "originalPatchID": "7292d75651c02b667fd0f07fe2c323dedd08a2cd",
+          "path": "apple_notes_filter_metadata_capability_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "3937ca7eabd3528885e560148e54aad442a10895d637f8f22eb285a52f44fd82",
+          "integratedChangeSHA256": "351040e6e11333adb4901138c2df43081528a20bdf648f26b6b069ef933d406a",
+          "integratedPatchID": "813ae9676307d5f1e78e3c08896035578c20c980",
+          "originalBlobSHA256": "3937ca7eabd3528885e560148e54aad442a10895d637f8f22eb285a52f44fd82",
+          "originalChangeSHA256": "351040e6e11333adb4901138c2df43081528a20bdf648f26b6b069ef933d406a",
+          "originalPatchID": "813ae9676307d5f1e78e3c08896035578c20c980",
+          "path": "docs/language-v2/compile-time-metadata.md",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "3060930a1cb2ccabaa0012ca434f1b802e1df1ead6f97937b7ea64041484ae81",
+          "integratedChangeSHA256": "9128168729e98a7bab36573ab5de67e0f23574259c441f534107d268d26dca3d",
+          "integratedPatchID": "595c040e6436528a8288210f620a5cb692df4e2e",
+          "originalBlobSHA256": "3060930a1cb2ccabaa0012ca434f1b802e1df1ead6f97937b7ea64041484ae81",
+          "originalChangeSHA256": "9128168729e98a7bab36573ab5de67e0f23574259c441f534107d268d26dca3d",
+          "originalPatchID": "595c040e6436528a8288210f620a5cb692df4e2e",
+          "path": "internal/language/schema/generated_registry.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "ad926b86b2ebae9944c7f8de92f0e6d521b94f0ef64b5ff02dcad6c5ee19919e",
+          "integratedChangeSHA256": "24ebda469a60e8da02be06dedd5a97fc1e96f3e7019fee2ea81095712331516c",
+          "integratedPatchID": "d9c6b2a45fb41b5289d0c41e99c6a5ff262a932c",
+          "originalBlobSHA256": "ad926b86b2ebae9944c7f8de92f0e6d521b94f0ef64b5ff02dcad6c5ee19919e",
+          "originalChangeSHA256": "24ebda469a60e8da02be06dedd5a97fc1e96f3e7019fee2ea81095712331516c",
+          "originalPatchID": "d9c6b2a45fb41b5289d0c41e99c6a5ff262a932c",
+          "path": "internal/language/schema/schema.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "4258e1b9b9030b21525c0b359e60a9ce74c24b58c8638a56bebf2c761e8dd898",
+          "integratedChangeSHA256": "12ac90b3ed998b328a743787b4c1008e7663e09e4b3982cad535de6357997721",
+          "integratedPatchID": "3805b051722cabbf1e464b163fa0cf3ac339440c",
+          "originalBlobSHA256": "4258e1b9b9030b21525c0b359e60a9ce74c24b58c8638a56bebf2c761e8dd898",
+          "originalChangeSHA256": "12ac90b3ed998b328a743787b4c1008e7663e09e4b3982cad535de6357997721",
+          "originalPatchID": "3805b051722cabbf1e464b163fa0cf3ac339440c",
+          "path": "p10_catalog_metadata_contract_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "ccf08069a5e7082eab8d1ecebb2e396f68e2704f6847ab006158216447cfb131",
+          "integratedChangeSHA256": "63a813abfa6f2109c2ca74187523a9e339e298a6e99a7631e5cd08705b77331a",
+          "integratedPatchID": "86fe5e1f46e7757918426e9095169d6345ea26cf",
+          "originalBlobSHA256": "ccf08069a5e7082eab8d1ecebb2e396f68e2704f6847ab006158216447cfb131",
+          "originalChangeSHA256": "63a813abfa6f2109c2ca74187523a9e339e298a6e99a7631e5cd08705b77331a",
+          "originalPatchID": "86fe5e1f46e7757918426e9095169d6345ea26cf",
+          "path": "p10_structural_roundtrip_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "cab763a7d0759583a3a7a30c2f7c29aec7e71db27769d1400dd636e21ca894e1",
+          "integratedChangeSHA256": "ae8f9078bd9454009f71f15c942904d49af0c5f9f3d24c29930d3f6f643e03df",
+          "integratedPatchID": "5a01ee3066acd9026e282448aa0ffeae2de90117",
+          "originalBlobSHA256": "cab763a7d0759583a3a7a30c2f7c29aec7e71db27769d1400dd636e21ca894e1",
+          "originalChangeSHA256": "ae8f9078bd9454009f71f15c942904d49af0c5f9f3d24c29930d3f6f643e03df",
+          "originalPatchID": "5a01ee3066acd9026e282448aa0ffeae2de90117",
+          "path": "tools/language-schema/compile_time_metadata_test.go",
+          "wholeFileEqual": true
+        },
+        {
+          "changedLinesEqual": true,
+          "integratedBlobSHA256": "fb0fe9ae776946bcb272c91733d4c8ccc32eb652814558dbe5389043e3a79d34",
+          "integratedChangeSHA256": "3d1a838b5d5caef9d73d04ee8b1658bd0f3c5e372f731521888652a1afc5987a",
+          "integratedPatchID": "c36234eff329ba811ee262ea4742edb452e1a90e",
+          "originalBlobSHA256": "fb0fe9ae776946bcb272c91733d4c8ccc32eb652814558dbe5389043e3a79d34",
+          "originalChangeSHA256": "3d1a838b5d5caef9d73d04ee8b1658bd0f3c5e372f731521888652a1afc5987a",
+          "originalPatchID": "c36234eff329ba811ee262ea4742edb452e1a90e",
+          "path": "tools/language-schema/main.go",
+          "wholeFileEqual": true
+        }
+      ],
+      "integrated": "2ef8123e7bebbf3a34e2c843a9b602ef11b9a282",
+      "integratedAncestorOfBase": true,
+      "original": "30d6b3bea76a60033fbe28f44c66a6fb968cede2",
+      "sameAffectedPaths": true
+    }
+  ],
+  "status": "PASS_INTEGRATED_IMPLEMENTATION_SOURCE_EQUIVALENCE"
+}
