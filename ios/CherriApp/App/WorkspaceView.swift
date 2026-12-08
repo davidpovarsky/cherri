@@ -172,42 +172,12 @@ struct WorkspaceView: View {
             invalidateProviderResults()
         }
         .toolbar {
-            ToolbarItem(id: "workspace.layout", placement: .topBarLeading) {
-                Menu {
-                    ForEach(CherriWorkspaceDisplayMode.allCases) { mode in
-                        Button {
-                            selectDisplayMode(mode)
-                        } label: {
-                            Label {
-                                Text(mode.title, tableName: "WorkspaceLayout")
-                            } icon: {
-                                Image(systemName: mode == displayMode ? "checkmark" : mode.symbol)
-                            }
-                        }
-                        .keyboardShortcut(mode.shortcut, modifiers: .command)
-                        .accessibilityIdentifier("workspaceMode_\(mode.rawValue)")
-                    }
-                    if displayMode == .both {
-                        Divider()
-                        Button { codeFraction = 0.5 } label: {
-                            Text("Equal Split", tableName: "WorkspaceLayout")
-                        }
-                        .accessibilityIdentifier("workspaceEqualSplit")
-                    }
-                } label: {
-                    Label {
-                        Text("Workspace View", tableName: "WorkspaceLayout")
-                    } icon: {
-                        Image(systemName: displayMode.symbol)
-                    }
-                }
-                .accessibilityIdentifier("workspaceDisplayModeMenu")
-                .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
-            }
-            // One stable toolbar item owns these native controls. Separate
-            // items lost visibility and identity during compact-width reflow.
+            // Keep layout with the stable native controls: a separate leading
+            // item disappeared after returning from a collection editor in
+            // DocumentGroup, leaving Preview without its Code navigation.
             ToolbarItem(id: "workspace.primary", placement: pinnedTrailingPlacement) {
                 HStack(spacing: 0) {
+                    workspaceDisplayModeMenu.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
                     buildToolbarButton.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
                     signToolbarButton.labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
                     workspaceOptionsMenu.frame(minWidth: 44, minHeight: 44)
@@ -309,6 +279,39 @@ struct WorkspaceView: View {
         .disabled(isBusy || currentProviderBuildIssue != nil)
     }
 
+    private var workspaceDisplayModeMenu: some View {
+        Menu {
+            ForEach(CherriWorkspaceDisplayMode.allCases) { mode in
+                Button {
+                    selectDisplayMode(mode)
+                } label: {
+                    Label {
+                        Text(mode.title, tableName: "WorkspaceLayout")
+                    } icon: {
+                        Image(systemName: mode == displayMode ? "checkmark" : mode.symbol)
+                    }
+                }
+                .keyboardShortcut(mode.shortcut, modifiers: .command)
+                .accessibilityIdentifier("workspaceMode_\(mode.rawValue)")
+            }
+            if displayMode == .both {
+                Divider()
+                Button { codeFraction = 0.5 } label: {
+                    Text("Equal Split", tableName: "WorkspaceLayout")
+                }
+                .accessibilityIdentifier("workspaceEqualSplit")
+            }
+        } label: {
+            Label {
+                Text("Workspace View", tableName: "WorkspaceLayout")
+            } icon: {
+                Image(systemName: displayMode.symbol)
+            }
+        }
+        .accessibilityIdentifier("workspaceDisplayModeMenu")
+        .accessibilityValue(Text(displayMode.title, tableName: "WorkspaceLayout"))
+    }
+
     private var workspaceOptionsMenu: some View {
         Menu {
             Button { sourceEditor.undo() } label: {
@@ -388,7 +391,7 @@ struct WorkspaceView: View {
     }
 
     private var pinnedTrailingPlacement: ToolbarItemPlacement {
-        // Keep the original three editor actions in one native toolbar item;
+        // Keep layout and editor actions in one native toolbar item;
         // independent pinned items lost identity during compact-width reflow.
         if #available(iOS 27.0, *) {
             return .topBarPinnedTrailing
