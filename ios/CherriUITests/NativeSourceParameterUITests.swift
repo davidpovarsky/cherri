@@ -313,7 +313,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         }
         if !persisted { attachFullSourceObservation("Full reopened source at persistence mismatch") }
         XCTAssertTrue(persisted, "Closing and reopening the same real document must preserve every edited UTF-16 unit")
-        print("[CHERRI_NATIVE_COLLECTION_PERSISTENCE] nativeCloseAndReopen=true exactSourcePreserved=true")
+        print("[CHERRI_NATIVE_COLLECTION_PERSISTENCE] nativeCloseAndReopen=true exactSourcePreserved=\(persisted)")
     }
 
     func testEditNestedListFromDictionaryCardPublishesExactSource() throws {
