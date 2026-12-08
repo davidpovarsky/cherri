@@ -19,6 +19,94 @@ final class CherriSourceEditorSession: ObservableObject {
         }
     }
 
+    /// The smallest changed span with endpoints shared by both strings' extended
+    /// grapheme boundaries. The native storage range may include one unchanged
+    /// neighboring grapheme so CodeStorage never treats a source transaction as
+    /// a one-character keyboard insertion or paired-bracket deletion.
+    struct SourceReplacement {
+        let range: NSRange
+        let text: String
+        private let changedRange: NSRange
+        private let changedReplacementLength: Int
+        private let oldLength: Int
+        private let newLength: Int
+
+        init(from before: String, to after: String) {
+            let old = Array(before.utf16), new = Array(after.utf16)
+            let oldString = before as NSString, newString = after as NSString
+            oldLength = old.count
+            newLength = new.count
+            var prefix = 0
+            while prefix < min(old.count, new.count), old[prefix] == new[prefix] { prefix += 1 }
+            var suffix = 0
+            while suffix < min(old.count, new.count) - prefix,
+                  old[old.count - suffix - 1] == new[new.count - suffix - 1] { suffix += 1 }
+
+            func boundaryBefore(_ string: NSString, _ offset: Int) -> Int {
+                guard offset > 0, offset < string.length else { return offset }
+                return string.rangeOfComposedCharacterSequence(at: offset).location
+            }
+            func boundaryAfter(_ string: NSString, _ offset: Int) -> Int {
+                guard offset > 0, offset < string.length else { return offset }
+                return NSMaxRange(string.rangeOfComposedCharacterSequence(at: offset - 1))
+            }
+            func commonPrefixBoundary(_ proposed: Int) -> Int {
+                var boundary = proposed
+                while boundary > 0 {
+                    let previous = min(boundaryBefore(oldString, boundary), boundaryBefore(newString, boundary))
+                    guard previous < boundary else { break }
+                    boundary = previous
+                }
+                return boundary
+            }
+            func commonSuffixBoundary(_ proposed: Int) -> Int {
+                var boundary = proposed
+                while boundary > 0 {
+                    let previous = min(old.count - boundaryAfter(oldString, old.count - boundary),
+                                       new.count - boundaryAfter(newString, new.count - boundary))
+                    guard previous < boundary else { break }
+                    boundary = previous
+                }
+                return boundary
+            }
+
+            prefix = commonPrefixBoundary(prefix)
+            suffix = commonSuffixBoundary(suffix)
+            changedRange = NSRange(location: prefix, length: old.count - prefix - suffix)
+            changedReplacementLength = new.count - prefix - suffix
+
+            // The upstream editor intentionally completes keyboard input and
+            // deletes adjacent bracket pairs. Including one existing grapheme
+            // prevents either keyboard heuristic without replacing its delegate.
+            let singleInsertion = changedRange.length == 0 && changedReplacementLength == 1
+            let singleDeletion = changedRange.length == 1 && changedReplacementLength == 0
+            if singleInsertion || singleDeletion {
+                if prefix > 0 {
+                    prefix = commonPrefixBoundary(prefix - 1)
+                } else if suffix > 0 {
+                    suffix = commonSuffixBoundary(suffix - 1)
+                }
+            }
+            range = NSRange(location: prefix, length: old.count - prefix - suffix)
+            text = newString.substring(with: NSRange(location: prefix, length: new.count - prefix - suffix))
+        }
+
+        func adjusting(_ selection: NSRange) -> NSRange {
+            func adjusted(_ offset: Int) -> Int {
+                if offset <= changedRange.location { return offset }
+                if offset >= NSMaxRange(changedRange) {
+                    return offset + changedReplacementLength - changedRange.length
+                }
+                return changedRange.location + changedReplacementLength
+            }
+            let beforeStart = min(max(0, selection.location), oldLength)
+            let beforeLength = min(max(0, selection.length), oldLength - beforeStart)
+            let start = min(newLength, adjusted(beforeStart))
+            let end = min(newLength, adjusted(beforeStart + beforeLength))
+            return NSRange(location: start, length: max(0, end - start))
+        }
+    }
+
     @MainActor
     private struct Position {
         let selection: NSRange
@@ -35,21 +123,7 @@ final class CherriSourceEditorSession: ObservableObject {
         }
 
         func replacing(_ before: String, with after: String) -> Position {
-            let old = Array(before.utf16), new = Array(after.utf16)
-            var prefix = 0
-            while prefix < min(old.count, new.count), old[prefix] == new[prefix] { prefix += 1 }
-            var suffix = 0
-            while suffix < min(old.count, new.count) - prefix,
-                  old[old.count - suffix - 1] == new[new.count - suffix - 1] { suffix += 1 }
-            let oldEnd = old.count - suffix, newEnd = new.count - suffix
-            func adjusted(_ position: Int) -> Int {
-                if position <= prefix { return position }
-                if position >= oldEnd { return position + newEnd - oldEnd }
-                return newEnd
-            }
-            let start = adjusted(selection.location)
-            let end = adjusted(NSMaxRange(selection))
-            return Position(selection: NSRange(location: start, length: max(0, end - start)), offset: offset)
+            Position(selection: SourceReplacement(from: before, to: after).adjusting(selection), offset: offset)
         }
 
         func clamped(to source: String) -> NSRange {
@@ -298,9 +372,10 @@ final class CherriSourceEditorSession: ObservableObject {
     }
 
     private func replaceNativeStorage(_ source: String, in view: UITextView) {
+        let change = SourceReplacement(from: view.textStorage.string, to: source)
+        guard change.range.length > 0 || !change.text.isEmpty else { return }
         let replace = {
-            view.textStorage.replaceCharacters(in: NSRange(location: 0, length: view.textStorage.length),
-                                               with: source)
+            view.textStorage.replaceCharacters(in: change.range, with: change.text)
         }
         if let content = view.textLayoutManager?.textContentManager {
             // TextKit 2 synchronizes its element store at the transaction
