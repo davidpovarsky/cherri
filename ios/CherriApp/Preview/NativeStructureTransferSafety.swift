@@ -27,7 +27,8 @@ enum NativeStructureTransferSafety {
             guard values["WFVariableName"] == nil,
                   let identifier = action["WFWorkflowActionIdentifier"] as? String,
                   knownInputContract(identifier, values) else { throw NativeStructureError.unsupported }
-            if values["WFControlFlowMode"] != nil || identifier == "is.workflow.actions.delay",
+            if values["WFControlFlowMode"] != nil || identifier == "is.workflow.actions.delay"
+                || identifier == "is.workflow.actions.showresult",
                let id = values["UUID"] as? String {
                 implicitOutputs.insert(id.lowercased())
             }
@@ -90,7 +91,7 @@ enum NativeStructureTransferSafety {
         for (index, action) in actions.enumerated() {
             let inside = range.contains(index)
             let refs = try references(parameters(action), isActionParameters: true)
-            // Controls and Delay can relay implicit Previous through their
+            // Controls, Delay and Show Result can relay implicit Previous through their
             // own UUIDs even outside the moved region. No such result may be
             // observed anywhere, including inside the moved region.
             guard refs.isDisjoint(with: implicitOutputs) else { throw NativeStructureError.unsupported }
@@ -147,6 +148,14 @@ enum NativeStructureTransferSafety {
         case "is.workflow.actions.delay": return knownNumber(p["WFDelayTime"])
         case "is.workflow.actions.number": return knownNumber(p["WFNumberActionNumber"])
         case "is.workflow.actions.gettext": return knownText(p["WFTextActionText"])
+        // Retained Apple builtin metadata declares Show Result's Text as its
+        // explicit input and InputPassthrough=true. Its implicit output is
+        // separately protected above, just like controls and Delay.
+        case "is.workflow.actions.showresult":
+            if let number = p["Text"] as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() { return true }
+            return knownExplicitValue(p["Text"])
+        // Get Clipboard has no workflow input in the same original metadata.
+        case "is.workflow.actions.getclipboard": return true
         case "is.workflow.actions.nothing": return true
         default:
             // Even a field named WFInput cannot establish the input contract

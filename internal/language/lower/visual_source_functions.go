@@ -113,10 +113,12 @@ func CaptureFunctionVisualSourceOrigins(program *syntax.Program) *FunctionVisual
 func (l *Lowerer) EnableFunctionVisualSourceOrigins(program *syntax.Program, captured *FunctionVisualSourceOrigins) *FunctionVisualSourceOwners {
 	var owners = &FunctionVisualSourceOwners{calls: make(map[source.Span]FunctionVisualSourceOwner)}
 	l.visualSourceCalls = make(map[*syntax.CallExpr]source.Span)
+	l.visualSourceStatements = nil
 	if captured == nil || program == nil || program != captured.program || program.Span.Document != captured.document {
 		return owners
 	}
 	l.EnableNestedVisualSourceOrigins(captured.nested)
+	l.enableVisualStatementOrigins(program, captured.nested)
 	var declarations, names, calls, spans = functionVisualMembership(program)
 	var currentOwners = make(map[*syntax.CallExpr]*syntax.FunctionDecl)
 	syntax.VisitFunctionVisualSourceCalls(program, func(function *syntax.FunctionDecl, call *syntax.CallExpr) {

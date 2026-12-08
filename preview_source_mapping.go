@@ -41,6 +41,14 @@ type previewSourceEntry struct {
 	CallEnd          int                         `json:"callEnd"`
 	Parameters       []previewSourceParameter    `json:"parameters"`
 	Function         *previewSourceFunctionOwner `json:"function,omitempty"`
+	Statement        *previewSourceStatement     `json:"statement,omitempty"`
+}
+
+// previewSourceStatement is an original, unique authored statement, including
+// a binding prefix when present. Its offsets are UTF-8 bytes like CallStart/End.
+type previewSourceStatement struct {
+	Start int `json:"start"`
+	End   int `json:"end"`
 }
 
 type previewSourceParameter struct {
@@ -50,10 +58,11 @@ type previewSourceParameter struct {
 }
 
 type previewSourceCandidate struct {
-	parameters map[string]any
-	identifier string
-	callSpan   source.Span
-	arguments  map[string]source.Span
+	parameters    map[string]any
+	identifier    string
+	callSpan      source.Span
+	arguments     map[string]source.Span
+	statementSpan *source.Span
 }
 
 // These writes come from makeActionParamsWithOrigins, after its skip guards.
@@ -69,10 +78,24 @@ type previewParameterWrite struct {
 // No native payload, UUID or action-count heuristic is used to infer a join.
 func (s *CanonicalBackendSession) rememberPreviewSourceCall(call backend.ResolvedCall, parameters map[string]any, identifier string, canonicalPositions []int, writes []previewParameterWrite) {
 	origin := call.VisualSourceOrigin
-	if origin == nil || parameters == nil || len(origin.ArgumentSpans) != len(call.Arguments) || len(canonicalPositions) != len(call.Arguments) {
+	if origin == nil || parameters == nil {
 		return
 	}
-	if candidate := previewCandidateFromWrites(parameters, identifier, origin.CallSpan, origin.ArgumentSpans, canonicalPositions, writes); candidate != nil {
+	var candidate *previewSourceCandidate
+	if len(origin.ArgumentSpans) == len(call.Arguments) && len(canonicalPositions) == len(call.Arguments) {
+		candidate = previewCandidateFromWrites(parameters, identifier, origin.CallSpan, origin.ArgumentSpans, canonicalPositions, writes)
+	}
+	// Structural source provenance is independent of scalar editability. Custom
+	// builders, references and no-argument actions still retain their statement;
+	// no argument-to-wire inverse is inferred for them.
+	if origin.StatementSpan != nil {
+		if candidate == nil {
+			candidate = &previewSourceCandidate{parameters: parameters, identifier: identifier, callSpan: origin.CallSpan}
+		}
+		statement := *origin.StatementSpan
+		candidate.statementSpan = &statement
+	}
+	if candidate != nil {
 		s.previewSourceCandidates = append(s.previewSourceCandidates, *candidate)
 	}
 }
@@ -166,8 +189,13 @@ func finalizePreviewSourceMap(filePath, content string, profile BuildProfile, pl
 					})
 				}
 			}
+			if statement := candidate.statementSpan; statement != nil && statement.Document == span.Document &&
+				statement.Start.ByteOffset >= 0 && statement.Start.ByteOffset <= span.Start.ByteOffset &&
+				statement.End.ByteOffset >= span.End.ByteOffset && statement.End.ByteOffset <= len(content) {
+				entry.Statement = &previewSourceStatement{Start: statement.Start.ByteOffset, End: statement.End.ByteOffset}
+			}
 			sort.Slice(entry.Parameters, func(i, j int) bool { return entry.Parameters[i].WireKey < entry.Parameters[j].WireKey })
-			if len(entry.Parameters) != 0 {
+			if len(entry.Parameters) != 0 || entry.Statement != nil {
 				result.Entries = append(result.Entries, entry)
 			}
 		}
@@ -208,7 +236,7 @@ func previewEditableWireKey(key string) bool {
 
 func previewEditableScalar(value any) bool {
 	if text, ok := value.(string); ok {
-		return text != "" && !strings.ContainsAny(text, "<>")
+		return !strings.ContainsAny(text, "<>")
 	}
 	if value == nil {
 		return false
@@ -312,8 +340,14 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 			return request.Source, fmt.Errorf("native preview function ownership requires version 3; source preserved")
 		}
 		if entry.ActionIndex <= previousIndex || entry.ActionIndex < 0 || entry.ActionIndex >= len(actions) ||
-			entry.CallStart < 0 || entry.CallStart >= entry.CallEnd || entry.CallEnd > len(request.Source) || len(entry.Parameters) == 0 {
+			entry.CallStart < 0 || entry.CallStart >= entry.CallEnd || entry.CallEnd > len(request.Source) ||
+			(len(entry.Parameters) == 0 && entry.Statement == nil) {
 			return request.Source, fmt.Errorf("native preview source map contains an invalid or ambiguous action origin")
+		}
+		if statement := entry.Statement; statement != nil &&
+			(version != functionPreviewSourceMapVersion || entry.Function != nil || statement.Start < 0 ||
+				statement.Start > entry.CallStart || statement.End < entry.CallEnd || statement.End > len(request.Source)) {
+			return request.Source, fmt.Errorf("native preview has an invalid authored statement origin; source preserved")
 		}
 		previousIndex = entry.ActionIndex
 		action, ok := actions[entry.ActionIndex].(map[string]any)

@@ -166,11 +166,11 @@ struct NativeStructureSourceRegion: Equatable {
         return result
     }
 
-    private struct Pair { let open: Int; let close: Int }
+    struct Pair { let open: Int; let close: Int }
 
     /// Ignore strings and comments; if lexical balance is uncertain, return no
     /// candidates instead of guessing a source boundary.
-    private static func bracePairs(_ bytes: [UInt8]) -> [Pair]? {
+    static func bracePairs(_ bytes: [UInt8]) -> [Pair]? {
         var stack: [Int] = [], result: [Pair] = []
         var quote: UInt8?
         var commentDepth = 0

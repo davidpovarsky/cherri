@@ -26,6 +26,7 @@ struct NativeStructureWrapSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var condition = true
     @State private var repeatCount = 2
+    @State private var repeatItems: [Choice]
     @State private var prompt: String
     @State private var choices: [Choice]
     @State private var selectedChoice: UUID
@@ -38,6 +39,7 @@ struct NativeStructureWrapSheet: View {
         self.onApply = onApply
         let first = Choice(id: UUID(), title: NativeStructureWrapText.text("Option 1"))
         let second = Choice(id: UUID(), title: NativeStructureWrapText.text("Option 2"))
+        _repeatItems = State(initialValue: [Choice(id: UUID(), title: NativeStructureWrapText.text("Item 1"))])
         _prompt = State(initialValue: NativeStructureWrapText.text("Choose an option"))
         _choices = State(initialValue: [first, second])
         _selectedChoice = State(initialValue: first.id)
@@ -50,6 +52,10 @@ struct NativeStructureWrapSheet: View {
         case .repeatCount:
             guard (1...1_000_000).contains(repeatCount) else { return nil }
             return .repeatCount(repeatCount)
+        case .repeatEach:
+            guard (1...64).contains(repeatItems.count),
+                  repeatItems.allSatisfy({ $0.title.utf8.count <= 4_096 }) else { return nil }
+            return .repeatEach(repeatItems.map(\.title))
         case .menu:
             guard (1...64).contains(choices.count),
                   let selected = choices.firstIndex(where: { $0.id == selectedChoice }),
@@ -80,6 +86,36 @@ struct NativeStructureWrapSheet: View {
                             .accessibilityIdentifier("nativeWrapRepeatStepper")
                     } footer: {
                         Text(NativeStructureWrapText.text("Enter a whole number from 1 to 1,000,000."))
+                    }
+                case .repeatEach:
+                    Section {
+                        ForEach($repeatItems) { $item in
+                            HStack(alignment: .top) {
+                                TextField(NativeStructureWrapText.text("Item"), text: $item.title, axis: .vertical)
+                                    .accessibilityIdentifier("nativeWrapRepeatEachItem_\(item.id.uuidString)")
+                                Button(role: .destructive) {
+                                    let id = item.id
+                                    repeatItems.removeAll { $0.id == id }
+                                } label: {
+                                    Image(systemName: "minus.circle")
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityLabel(NativeStructureWrapText.text("Remove item"))
+                                .disabled(repeatItems.count <= 1)
+                            }
+                        }
+                        .onMove { offsets, destination in
+                            repeatItems.move(fromOffsets: offsets, toOffset: destination)
+                        }
+                        Button(NativeStructureWrapText.text("Add item"), systemImage: "plus") {
+                            repeatItems.append(Choice(id: UUID(), title: ""))
+                        }
+                        .disabled(repeatItems.count >= 64)
+                        .accessibilityIdentifier("nativeWrapRepeatEachAddItem")
+                    } header: {
+                        Text(NativeStructureWrapText.text("Items"))
+                    } footer: {
+                        Text(NativeStructureWrapText.text("The selected actions run once for each item, in list order."))
                     }
                 case .menu:
                     Section(NativeStructureWrapText.text("Prompt")) {
@@ -139,7 +175,7 @@ struct NativeStructureWrapSheet: View {
                         .disabled(isApplying)
                         .accessibilityIdentifier("nativeWrapCancel")
                 }
-                if selection.kind == .menu {
+                if selection.kind == .menu || selection.kind == .repeatEach {
                     ToolbarItem(placement: .secondaryAction) {
                         EditButton().disabled(isApplying)
                     }

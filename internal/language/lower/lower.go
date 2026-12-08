@@ -126,6 +126,7 @@ type Lowerer struct {
 	literalTextCarriers            map[*ir.NativeActionNode]bool
 	nativeResultReferences         map[*ir.NativeActionNode]*ir.AttachmentToken
 	visualSourceCalls              map[*syntax.CallExpr]source.Span
+	visualSourceStatements         map[*syntax.CallExpr]source.Span
 }
 
 // NewLowerer creates a new AST lowerer.
