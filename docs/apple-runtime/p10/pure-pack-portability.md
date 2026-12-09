@@ -1,10 +1,10 @@
 # Pure Original (`bcc0095`) vs Pure+Pack (`141b9cc`) vs P10 Native Portability Report
 
-- **Source Commit**: `510e35e41a3c76da5bd3a542ee15085dfca29098`
-- **Input Dependency Fingerprint**: `75ea17fa9dd1dabb5402b57f1fc11964ac54da5dcd6b130c743160d8c4e1e018`
+- **Source Commit**: `07325904861c96628d1b136f92c3ef69ef95ec01`
+- **Input Dependency Fingerprint**: `b8f3dc178f07e3ab8e0bc443a833e22ce1915cc5e5e74d3863790e5877a2140d`
 - **Upstream Pure Baseline Commit**: `bcc0095754e2cc0baaeb4d93dae172b8153b4716` (`441` catalog entries: `433` callable actions + `8` compiler constructs)
 - **Pure+Pack Overlay Commit**: `141b9cc96cf1df3f9d1593548dc49ae8a46a256a` (`441` Pure Original names + `102` declarative Pack entries [`48` new actions + `54` `*Advanced` aliases]; `487` of the `722` P10 catalog entries are supported in Pure+Pack)
-- **P10 Native Branch Commit**: `510e35e41a3c76da5bd3a542ee15085dfca29098` (`722` catalog entries). 722 current P10 catalog entries = 441 names from Pure Original at bcc0095754e2cc0baaeb4d93dae172b8153b4716 + 48 additional names supported by Pure+Pack at 141b9cc96cf1df3f9d1593548dc49ae8a46a256a + 233 further P10 names. Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution.
+- **P10 Native Branch Commit**: `07325904861c96628d1b136f92c3ef69ef95ec01` (`722` catalog entries). 722 current P10 catalog entries = 441 names from Pure Original at bcc0095754e2cc0baaeb4d93dae172b8153b4716 + 48 additional names supported by Pure+Pack at 141b9cc96cf1df3f9d1593548dc49ae8a46a256a + 233 further P10 names. Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution.
 
 - **Later Fork Catalog Extensions**: `217` current names are absent from both pinned historical definition sets. Their exact current source locations and compiler execution evidence are recorded in the complete coverage matrix. This does not classify their portability in any later separately qualified Pack.
 

@@ -220,7 +220,7 @@
         "declaration": "action 'statistics' statistic(statisticOperations operation: 'WFStatisticsOperation', variable input: 'WFInput')"
       },
       "currentSource": {
-        "sourceCommit": "510e35e41a3c76da5bd3a542ee15085dfca29098",
+        "sourceCommit": "07325904861c96628d1b136f92c3ef69ef95ec01",
         "path": "actions/math.cherri",
         "sha256": "848fee5edfed787466065b20cbf3005e5ff129c78740b914f878d255390b34e2",
         "line": 44,
@@ -229,7 +229,7 @@
       "p10Status": "Current synthetic compiler sample emits [\"Input\", \"WFStatisticsOperation\"]; this does not establish every optional variant, fresh Apple execution or complete upstream equivalence.",
       "currentSample": {
         "path": "docs/apple-runtime/p10/p10-505-execution-evidence.json",
-        "sha256": "fa2a58475c59a39102ad0c8088fc9c86dc2f2be0bc7e2744cb5ad26d4c0ac0a4",
+        "sha256": "070a2154d217af8469b4daaeb469ccb5240bbf55726c7efc283b684b067aaf26",
         "entry": "statistic",
         "emittedKeysSample": [
           "Input",
@@ -250,7 +250,7 @@
         "declaration": "action 'math' calculate(\n    calculationOperation operation: 'WFScientificMathOperation',\n    number operandOne: 'WFInput',\n    number ?operandTwo: 'WFMathOperand'\n)"
       },
       "currentSource": {
-        "sourceCommit": "510e35e41a3c76da5bd3a542ee15085dfca29098",
+        "sourceCommit": "07325904861c96628d1b136f92c3ef69ef95ec01",
         "path": "actions/math.cherri",
         "sha256": "848fee5edfed787466065b20cbf3005e5ff129c78740b914f878d255390b34e2",
         "line": 24,
@@ -259,7 +259,7 @@
       "p10Status": "Current synthetic compiler sample emits [\"WFInput\", \"WFMathOperation\", \"WFScientificMathOperation\"]; this does not establish every optional variant, fresh Apple execution or complete upstream equivalence.",
       "currentSample": {
         "path": "docs/apple-runtime/p10/p10-505-execution-evidence.json",
-        "sha256": "fa2a58475c59a39102ad0c8088fc9c86dc2f2be0bc7e2744cb5ad26d4c0ac0a4",
+        "sha256": "070a2154d217af8469b4daaeb469ccb5240bbf55726c7efc283b684b067aaf26",
         "entry": "calculate",
         "emittedKeysSample": [
           "WFInput",
@@ -281,7 +281,7 @@
         "declaration": "action 'properties.files' getFileDetail(variable file: 'WFFolder', fileDetail detail: 'WFContentItemPropertyName')"
       },
       "currentSource": {
-        "sourceCommit": "510e35e41a3c76da5bd3a542ee15085dfca29098",
+        "sourceCommit": "07325904861c96628d1b136f92c3ef69ef95ec01",
         "path": "actions/documents.cherri",
         "sha256": "b7d86a9a420fdb9d159a45d73164097c0c13c637fe0ffe5d0febacd3d1a5c70c",
         "line": 104,
@@ -290,7 +290,7 @@
       "p10Status": "Current synthetic compiler sample emits [\"WFContentItemPropertyName\", \"WFInput\"]; this does not establish every optional variant, fresh Apple execution or complete upstream equivalence.",
       "currentSample": {
         "path": "docs/apple-runtime/p10/p10-505-execution-evidence.json",
-        "sha256": "fa2a58475c59a39102ad0c8088fc9c86dc2f2be0bc7e2744cb5ad26d4c0ac0a4",
+        "sha256": "070a2154d217af8469b4daaeb469ccb5240bbf55726c7efc283b684b067aaf26",
         "entry": "getFileDetail",
         "emittedKeysSample": [
           "WFContentItemPropertyName",
@@ -311,7 +311,7 @@
         "declaration": "enum calculationOperation {\n    'x^2',\n    '\u0445^3',\n    'x^\u0443',\n    'e^x',\n    '10^x',\n    'In(x)',\n    'log(x)',\n    '\u221ax',\n    '\u221bx',\n    'x!',\n    'sin(x)',\n    'cos(X)',\n    'tan(x)',\n    'abs(x)',\n}"
       },
       "currentSource": {
-        "sourceCommit": "510e35e41a3c76da5bd3a542ee15085dfca29098",
+        "sourceCommit": "07325904861c96628d1b136f92c3ef69ef95ec01",
         "path": "actions/math.cherri",
         "sha256": "848fee5edfed787466065b20cbf3005e5ff129c78740b914f878d255390b34e2",
         "line": 5,

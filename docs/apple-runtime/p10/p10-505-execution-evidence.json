@@ -5113,7 +5113,7 @@
       "parameterContractVerified": true,
       "decompileSupported": true,
       "decompileMode": "native_cherri_call",
-      "decompiledSource": "#include 'actions/shortcuts'\n#define from watch, search\n\nconst __cherri_inline_85689313fdd648978e070c1fbc7d51ce = getShortcuts()\ndeleteShortcuts(__cherri_inline_85689313fdd648978e070c1fbc7d51ce)",
+      "decompiledSource": "#include 'actions/shortcuts'\n#define from watch, search\n\nconst __cherri_inline_7d6f39f0d50f452495df4ab26ef9902d = getShortcuts()\ndeleteShortcuts(__cherri_inline_7d6f39f0d50f452495df4ab26ef9902d)",
       "roundTripVerified": true,
       "structuralRoundTripPass": true,
       "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",
