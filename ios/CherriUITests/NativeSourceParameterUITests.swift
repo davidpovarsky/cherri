@@ -546,7 +546,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         XCTAssertFalse(app.webViews.firstMatch.exists)
     }
 
-    private func openCollectionControlFixture() throws -> (XCUIElement, XCUIElementQuery) {
+    private func openCollectionControlFixture(showBoth: Bool = false) throws -> (XCUIElement, XCUIElementQuery) {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
@@ -559,7 +559,12 @@ final class NativeSourceParameterUITests: XCTestCase {
         XCTAssertTrue(wait { build.isEnabled })
         build.tap()
         XCTAssertTrue(wait(15) { self.app.staticTexts["compiledStatusText"].exists })
-        try paneButton("preview").tap()
+        if showBoth {
+            try button("workspaceDisplayModeMenu").tap()
+            try button("workspaceMode_both").tap()
+        } else {
+            try paneButton("preview").tap()
+        }
         let collections = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@", "nativeSourceCollection_"
         ))
@@ -654,16 +659,32 @@ final class NativeSourceParameterUITests: XCTestCase {
 
         XCTAssertTrue(wait { self.named(["Value: [\"שלום🍒\",  \"\"]"]) != nil })
         try expectCollectionDraft("{\"age\": 25, \"values\": [\"שלום🍒\",  \"\"]}")
-        attachCollectionState("Parent dictionary before document commit")
-        try button("Cancel").tap()
+        attachCollectionState("Parent dictionary after immediate child publications")
+        // Keep this historical selector and its original exact-source target.
+        // Close retains valid edits already published to the document.
+        // The existing one-Undo/one-Redo transaction contract remains required.
+        try button("Close").tap()
         XCTAssertTrue(wait(8) { self.visible(collections) != nil },
-                      "Cancel must dismiss the uncommitted parent draft")
+                      "Close must dismiss the live parameter sheet")
         try paneButton("code").tap()
+        let changed = "let settings = {\"age\": 25, \"values\": [\"שלום🍒\",  \"\"]}\nshow(settings[\"age\"])\n"
+        expectCollectionDocument(editor, changed)
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 15))
+        try button("workspaceOptionsButton").tap()
+        let undo = try button("undoSourceButton")
+        XCTAssertTrue(undo.isEnabled)
+        undo.tap()
         expectCollectionDocument(editor, fixture)
-        XCTAssertTrue(app.staticTexts["compiledStatusText"].exists,
-                      "Cancelling draft-only changes must preserve the original compilation")
+        XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists })
+        attachCollectionState("Exact original document after native collection Undo")
+        try button("workspaceOptionsButton").tap()
+        let redo = try button("redoSourceButton")
+        XCTAssertTrue(redo.isEnabled)
+        redo.tap()
+        expectCollectionDocument(editor, changed)
+        XCTAssertFalse(app.staticTexts["compiledStatusText"].exists)
         XCTAssertFalse(app.webViews.firstMatch.exists)
-        attachCollectionState("Exact original document after collection cancellation")
+        attachCollectionState("Exact live collection edit restored by one Redo")
     }
 
     func testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo() throws {
@@ -719,4 +740,75 @@ final class NativeSourceParameterUITests: XCTestCase {
         XCTAssertFalse(app.webViews.firstMatch.exists)
         attachCollectionState("One Redo restores the complete nested collection edit")
     }
+    func testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused() throws {
+        let (editor, collections) = try openCollectionControlFixture(showBoth: true)
+        try button("Value: [\"first\", \"second\"]").tap()
+        try button("Value: \"first\"").tap()
+        let inputs = app.descendants(matching: .any).matching(identifier: "nativeSourceScalarInput")
+        XCTAssertTrue(wait { self.visible(inputs) != nil })
+        let input = try XCTUnwrap(visible(inputs))
+        XCTAssertEqual(input.value as? String, "first")
+        input.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 5) + "changed")
+        XCTAssertTrue(wait { (input.value as? String)?.utf8.elementsEqual("changed".utf8) == true })
+        let changed = fixture.replacingOccurrences(of: "\"first\"", with: "\"changed\"")
+        expectCollectionDocument(editor, changed)
+        XCTAssertTrue(input.exists && input.isHittable && app.keyboards.firstMatch.exists,
+                      "The parameter field and keyboard must remain open before any Done or source-editor tap")
+        attachFullSourceObservation("Exact nested publication while the native parameter keeps focus")
+        attachCollectionState("Nested parameter updates Both source before Done")
+
+        // The second edit has no focus transfer or additional field tap.
+        input.typeText("!")
+        let continued = fixture.replacingOccurrences(of: "\"first\"", with: "\"changed!\"")
+        XCTAssertTrue(wait { (input.value as? String)?.utf8.elementsEqual("changed!".utf8) == true })
+        expectCollectionDocument(editor, continued)
+        XCTAssertTrue(input.exists && input.isHittable && app.keyboards.firstMatch.exists)
+        attachFullSourceObservation("Second exact publication without focus transfer")
+        attachCollectionState("Second nested edit retains the keyboard and source")
+
+        try button("nativeSourceChangeType").tap()
+        try button("Expression").tap()
+        let expressions = app.textViews.matching(identifier: "nativeSourceExpression")
+        XCTAssertTrue(wait { self.visible(expressions) != nil })
+        let expression = try XCTUnwrap(visible(expressions))
+        XCTAssertEqual(expression.value as? String, "\"changed!\"")
+        expression.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.1)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        expression.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue,
+                                   count: "\"changed!\"".count) + "\"latest")
+        XCTAssertTrue(wait {
+            (expression.value as? String)?.utf8.elementsEqual("\"latest".utf8) == true
+        })
+        let incomplete = fixture.replacingOccurrences(of: "\"first\"", with: "\"latest")
+        expectCollectionDocument(editor, incomplete)
+        XCTAssertTrue(app.staticTexts["Enter a single valid Cherri expression."].waitForExistence(timeout: 5))
+        XCTAssertTrue(expression.exists && expression.isHittable && app.keyboards.firstMatch.exists,
+                      "An unfinished raw source expression must publish without losing keyboard focus")
+        attachFullSourceObservation("Exact incomplete raw expression before Done")
+        attachCollectionState("Incomplete raw expression retains source and keyboard")
+
+        expression.typeText("\"")
+        let final = fixture.replacingOccurrences(of: "\"first\"", with: "\"latest\"")
+        XCTAssertTrue(wait {
+            (expression.value as? String)?.utf8.elementsEqual("\"latest\"".utf8) == true
+        })
+        expectCollectionDocument(editor, final)
+        XCTAssertTrue(wait { !self.app.staticTexts["Enter a single valid Cherri expression."].exists })
+        XCTAssertTrue(expression.exists && expression.isHittable && app.keyboards.firstMatch.exists)
+        attachFullSourceObservation("Exact repaired raw expression without focus transfer")
+        attachCollectionState("Repaired raw expression publishes before Done")
+
+        try saveCollectionDraft()
+        XCTAssertTrue(wait { self.named(["Value: \"latest\""]) != nil })
+        try saveCollectionDraft()
+        XCTAssertTrue(wait { self.named(["Value: [\"latest\", \"second\"]"]) != nil })
+        try saveCollectionDraft()
+        XCTAssertTrue(wait(15) { self.visible(collections) != nil })
+        try paneButton("code").tap()
+        expectCollectionDocument(editor, final)
+        try closeAndReopenDocument(expecting: final)
+    }
+
 }
