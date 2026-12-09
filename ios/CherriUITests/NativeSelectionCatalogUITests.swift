@@ -474,10 +474,18 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         original = "wait(9)\nwait(7)\n"
         try prepareDocument(hebrew: false, livePreview: true)
         try recoveryCompiled()
+        // End the setup code-keyboard session by an actual pane transition,
+        // then establish Both before opening the catalog. There are no pane,
+        // focus, submit, save or Build actions after the real row drop.
         try selectPane("preview")
+        try recoveryBoth()
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        try recoveryObserve("Both editors before catalog presentation", expected: original)
         let preview = app.scrollViews["nativeShortcutPreview"]
+        let editor = app.textViews["cherriCodeEditor"]
         let first = try recoveryField("nativeAction_0")
-        let target = CGPoint(x: first.frame.midX, y: first.frame.minY + 8)
+        let firstFrame = first.frame
+        let target = CGPoint(x: firstFrame.midX, y: firstFrame.minY + 8)
         XCTAssertTrue(app.frame.intersection(preview.frame).contains(target))
         try button("nativeCatalogOpen").tap()
         let search = app.searchFields.firstMatch
@@ -491,14 +499,55 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
             .press(forDuration: 1, thenDragTo: origin.withOffset(CGVector(dx: target.x, dy: target.y)),
                    withVelocity: .slow, thenHoldForDuration: 0.2)
-        attach("Actual native editor after catalog drop")
-        try recoveryCompiled()
-        try recoveryBoth()
         let inserted = "getClipboard()\n" + original
-        try recoveryObserve("Catalog insertion exact source without a code tap", expected: inserted)
+        try recoveryObserve("Catalog drop changed visible Both source before any compile wait", expected: inserted)
+        XCTAssertTrue(editor.exists && editor.isHittable && preview.exists && preview.isHittable)
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "Validated row lift must finish catalog search")
+        XCTAssertTrue(wait(2) { !self.app.buttons["actionPaletteDoneButton"].exists })
+        XCTAssertTrue(app.frame.intersection(preview.frame).contains(target))
+        let geometry: [String: Any] = [
+            "stage": "actual catalog drop geometry",
+            "appFrame": String(describing: app.frame),
+            "editorFrame": String(describing: editor.frame),
+            "previewFrame": String(describing: preview.frame),
+            "originalFirstCardFrame": String(describing: firstFrame),
+            "requestedDropPoint": String(describing: target),
+            "duringGestureSheetGeometry": "Requires synchronized runtime video; this XCTest records real endpoints"
+        ]
+        let geometryProof = XCTAttachment(data: try JSONSerialization.data(
+            withJSONObject: geometry, options: [.sortedKeys, .prettyPrinted]), uniformTypeIdentifier: "public.json")
+        geometryProof.name = "Real Both catalog drop endpoint geometry"
+        geometryProof.lifetime = .keepAlways
+        add(geometryProof)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField("nativeAction_0").frame.minY, firstFrame.minY, accuracy: 3,
+                       "The measured first insertion boundary must remain in the same visible canvas position")
         try recoveryHistory("undoSourceButton", expected: original)
         try recoveryCompiled()
         try recoveryHistory("redoSourceButton", expected: inserted)
+        try recoveryCompiled()
+    }
+
+    func testHebrewShowWrapPublishesVisibleBothSourceBeforeCompilationWait() throws {
+        original = "show(\"שלום דוד\")"
+        try prepareDocument(hebrew: true, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        try recoveryObserve("Original Hebrew action and source before wrapping", expected: original)
+        try recoveryField("nativeActionOptions_0").tap()
+        try button("עטיפה בתנאי").tap()
+        let apply = try button("nativeWrapApply")
+        XCTAssertTrue(apply.isEnabled)
+        apply.tap()
+        let wrapped = "if true {\nshow(\"שלום דוד\")\n}"
+        // Source is observed immediately, while the original template/source
+        // compilation can still be pending. No sheet-dismiss or compile wait.
+        try recoveryObserve("Wrapper source visible before any compile wait", expected: wrapped)
+        XCTAssertFalse(app.staticTexts["nativeWrapError"].exists)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: wrapped)
         try recoveryCompiled()
     }
 

@@ -906,6 +906,12 @@ struct WorkspaceView: View {
         let request = currentBuildRequest
 
         do {
+            let validation = structuralValidation.flatMap { $0.request == request ? $0 : nil }
+            if let validation { try await validation.prepareVerification() }
+            guard !Task.isCancelled, generation == buildRequestGeneration,
+                  request == currentBuildRequest,
+                  providerGeneration == actionsProviderSession.generation,
+                  providerBuildIssue(source: request.source) == nil else { return }
             let result = try await CherriCompiler.compile(request: request, signed: signed)
 
             guard !Task.isCancelled, generation == buildRequestGeneration,
@@ -916,7 +922,7 @@ struct WorkspaceView: View {
 
             let restoredIdentities: [Int: UUID]?
             let restoredSelection: Set<String>?
-            if let validation = structuralValidation, validation.request == request {
+            if let validation {
                 let identities = try validation.identities(for: result,
                     documentID: document.sourceUndoSnapshot.documentID)
                 restoredIdentities = identities
@@ -1189,10 +1195,12 @@ struct WorkspaceView: View {
     @MainActor
     @discardableResult
     private func publishStructureEdit(_ source: String, rendered: CompiledShortcut, actionName: String,
+                                      prepareVerification: @escaping @MainActor () async throws -> Void = {},
                                       identityOrder: @escaping (Data) throws -> [Int?],
                                       verify: @escaping (Data) throws -> Void) throws -> Bool {
         guard let revision = try publishSourceWithIdentityHistory(source, rendered: rendered,
-            actionName: actionName, identityOrder: identityOrder, verify: verify) else { return false }
+            actionName: actionName, prepareVerification: prepareVerification,
+            identityOrder: identityOrder, verify: verify) else { return false }
         let request = currentBuildRequest
         structuralValidation = revision
         previewEditGeneration += 1
@@ -1217,6 +1225,8 @@ struct WorkspaceView: View {
                     && request == currentBuildRequest && currentProviderBuildIssue == nil
             }
             do {
+                try await revision.prepareVerification()
+                guard isCurrent() else { return }
                 let rebuilt = try await CherriCompiler.compile(request: request)
                 guard isCurrent() else { return }
                 guard rebuilt.sourceRequest == request, rebuilt.actualMode == rendered.actualMode else {
@@ -1246,6 +1256,7 @@ struct WorkspaceView: View {
     @MainActor
     private func publishSourceWithIdentityHistory(_ source: String, rendered: CompiledShortcut,
                                                  actionName: String,
+                                                 prepareVerification: @escaping @MainActor () async throws -> Void = {},
                                                  identityOrder: @escaping (Data) throws -> [Int?],
                                                  verify: @escaping (Data) throws -> Void) throws -> CherriActionIdentityRevision? {
         let snapshot = document.sourceUndoSnapshot
@@ -1254,7 +1265,7 @@ struct WorkspaceView: View {
         let change = try CherriActionIdentityChange(documentID: snapshot.documentID,
             original: rendered, identities: actionIdentities, selectedActionIDs: selectedActionIDs,
             updatedRequest: rendered.sourceRequest.replacingSource(source),
-            identityOrder: identityOrder, verify: verify)
+            prepareVerification: prepareVerification, identityOrder: identityOrder, verify: verify)
         let published = try sourceEditor.publish(source, actionName: actionName, historyRestored: { restored in
             guard document.sourceUndoSnapshot.matches(restored) else { return }
             restoredActionIdentityRevision = change.revision(restoring: restored)
@@ -1269,41 +1280,12 @@ struct WorkspaceView: View {
               current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
             throw NativeStructureError.stale
         }
-        previewEditGeneration += 1
-        buildRequestGeneration += 1
-        let transaction = CherriPreviewEditTransaction(
-            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
-        )
-        isApplyingPreviewEdit = true
-        defer {
-            if transaction.editGeneration == previewEditGeneration {
-                isApplyingPreviewEdit = false
-            }
-        }
-        var preparedPlan: NativeShortcutStructureEditor.Plan?
-        let published = try await request.apply(
-            actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
-            isCurrent: { previewEditIsCurrent(transaction) },
-            prepared: { preparedPlan = $0 },
-            publish: { source, rebuilt in
-                guard let plan = preparedPlan else { throw NativeStructureError.unsafeSource }
-                guard let revision = try publishSourceWithIdentityHistory(source, rendered: rendered,
-                    actionName: NativeStructureWrapText.text("Wrap"),
-                    identityOrder: { _ in plan.identityOrder }, verify: plan.verify) else { return }
-                let identities = try revision.identities(for: rebuilt,
-                    documentID: document.sourceUndoSnapshot.documentID)
-                if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                adoptCompilation(rebuilt, restoredIdentities: identities,
-                    restoredSelection: revision.selection(for: identities))
-                diagnostic = nil
-                diagnostics = []
-                signedURL = nil
-                publishedBuildRequest = rebuilt.sourceRequest
-                lastBuildOutcome = "Build succeeded"
-            }
-        )
-        if published { await refreshActionCatalog() }
-        return published
+        let prepared = try request.prepareSource(actionIndex: actionIndex, actionIndices: actionIndices,
+                                                 original: rendered)
+        return try publishStructureEdit(prepared.source, rendered: rendered,
+            actionName: NativeStructureWrapText.text("Wrap"),
+            prepareVerification: prepared.prepareVerification,
+            identityOrder: prepared.identityOrder(for:), verify: prepared.verify)
     }
 
     @MainActor

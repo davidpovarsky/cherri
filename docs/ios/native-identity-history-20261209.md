@@ -38,8 +38,10 @@ neighbor using unverified identities.
 
 The existing pending structural validation slot carries this revision into the
 original compiler. Structural history also schedules validation when optional
-live preview is off. Current wrap transactions receive the same history binding;
-their existing compile-before-publication timing is a separate follow-up.
+live preview is off. Native wrapping now publishes its guarded source through
+this same entry binding before asynchronously preparing the original template
+proof. Its after revision owns that one preparation; before revisions require
+no wrapper template. Legacy apply adapters retain their existing contract.
 
 The selection lives beside the current UUID map in Workspace and is bound to
 the native view. Each existing Undo entry captures its own before/after

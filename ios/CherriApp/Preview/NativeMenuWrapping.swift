@@ -44,6 +44,14 @@ enum NativeMenuWrapping {
         }
     }
 
+    static func prepareSource(original: CompiledShortcut, actionIndices: [Int],
+                              configuration: Configuration) throws -> String {
+        try configuration.validate()
+        return try NativeShortcutStructureEditor(compiled: original).prepareWrappingSource(
+            actionIndices, openingLines: configuration.openingLines, closingLines: configuration.closingLines,
+            introducesGeneratedNumber: false).source
+    }
+
     static func templateRequest(for original: CompiledShortcut,
                                 configuration: Configuration) throws -> CherriEditorBuildRequest {
         try configuration.validate()

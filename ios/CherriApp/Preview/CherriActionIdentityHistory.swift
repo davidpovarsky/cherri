@@ -8,6 +8,7 @@ final class CherriActionIdentityRevision {
     let request: CherriEditorBuildRequest
     let actualMode: String
     private let verify: (Data) throws -> Void
+    private let prepare: @MainActor () async throws -> Void
     private let resolveOrder: (Data) throws -> [Int?]
     private let originalIdentities: [Int: UUID]
     private let selectedActionIDs: Set<String>
@@ -19,6 +20,7 @@ final class CherriActionIdentityRevision {
 
     init(documentID: UUID, request: CherriEditorBuildRequest, actualMode: String,
          originalIdentities: [Int: UUID], selectedActionIDs: Set<String> = [],
+         prepareVerification: @escaping @MainActor () async throws -> Void = {},
          identityOrder: @escaping (Data) throws -> [Int?],
          verify: @escaping (Data) throws -> Void, acceptedIdentities: [Int: UUID]? = nil) {
         snapshot = .init(documentID: documentID, source: request.source)
@@ -28,6 +30,7 @@ final class CherriActionIdentityRevision {
         self.selectedActionIDs = selectedActionIDs.intersection(originalIdentities.values.map(\.uuidString))
         resolveOrder = identityOrder
         self.verify = verify
+        prepare = prepareVerification
         allocation = Allocation(acceptedIdentities)
     }
 
@@ -39,6 +42,7 @@ final class CherriActionIdentityRevision {
         selectedActionIDs = revision.selectedActionIDs
         resolveOrder = revision.resolveOrder
         verify = revision.verify
+        prepare = revision.prepare
         allocation = revision.allocation
     }
 
@@ -62,6 +66,8 @@ final class CherriActionIdentityRevision {
         }
         return CherriActionIdentityRevision(rebinding: self, to: restored)
     }
+
+    func prepareVerification() async throws { try await prepare() }
 
     /// Only the selected identities visible in this exact revision enter UI
     /// state. Removed selections live only in their existing native Undo entry.
@@ -110,6 +116,7 @@ final class CherriActionIdentityChange {
     init(documentID: UUID, original: CompiledShortcut, identities: [Int: UUID],
          selectedActionIDs: Set<String> = [],
          updatedRequest: CherriEditorBuildRequest,
+         prepareVerification: @escaping @MainActor () async throws -> Void = {},
          identityOrder: @escaping (Data) throws -> [Int?], verify: @escaping (Data) throws -> Void) throws {
         let actions = try NativeShortcutAction.decode(original.plist)
         guard original.sourceRequest.document == nil || original.sourceRequest.document?.documentID == documentID,
@@ -123,7 +130,7 @@ final class CherriActionIdentityChange {
             identityOrder: { _ in originalOrder }, verify: originalVerifier, acceptedIdentities: identities)
         after = CherriActionIdentityRevision(documentID: documentID, request: updatedRequest,
             actualMode: original.actualMode, originalIdentities: identities, selectedActionIDs: selectedActionIDs,
-            identityOrder: identityOrder, verify: verify)
+            prepareVerification: prepareVerification, identityOrder: identityOrder, verify: verify)
     }
 
     func revision(restoring snapshot: CherriSourceUndoHistory.Snapshot) -> CherriActionIdentityRevision? {

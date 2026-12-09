@@ -52,8 +52,11 @@ The existing whole-header structural drag remains in use. Selection controls
 are separate accessibility children, so they are not merged into a single
 header drag element. Selection controls and catalog entry occupy separate
 rows to reduce compact-width crowding. Long-pressing an actual catalog row
-starts a copy drag. The medium native sheet allows background interaction;
-search keyboard dismissal and detent collapse happen when the drag begins.
+starts a copy drag. Normal native-sheet browsing uses medium and large detents.
+Only a validated current catalog-row lift admits and selects a 160-point compact
+detent and dismisses catalog search. Stale rows return an empty provider without
+altering search or geometry; cancelling restores normal medium browsing. The
+sheet allows background interaction through its medium detent.
 The same transient drag owner, drop targets and edge-scroll task handle both
 structural and catalog payloads. The visible end-of-document target is a real
 scroll anchor, including during stationary-edge drags.
@@ -75,10 +78,11 @@ Six focused drag/session cases cover the declared UTI, exact local payload
 and compilation authorization, two superseded-completion races, pending-drop
 provider cleanup, and bounded action/footer edge-scroll anchors.
 
-Four new full-app UI cases exercise actual gestures and exact complete source:
+Five new full-app UI cases exercise actual gestures and exact complete source:
 selected-header movement plus shared Undo/Redo; Hebrew selection deletion;
-a catalog-row long-press drop; and sustained edge autoscroll through eighteen
-actions. The existing frozen QA file is unchanged. Its real browser/navigation
+a catalog-row long-press drop with Both already visible; sustained edge
+autoscroll through eighteen actions; and Hebrew wrapping with visible source
+observation before any sheet-dismiss or compilation wait. The existing frozen QA file is unchanged. Its real browser/navigation
 helpers were copied privately into this new class to preserve isolation rather
 than altering visibility or setup in the active candidate. Screenshots, AX
 state and source observations are retained by the new tests. No app-state or
@@ -99,11 +103,14 @@ credited only if its exact receipt reports completion.
 
 The new Core bridge tests, session tests and UI cases have NOT been executed.
 An actual Build for Testing, XCTest, iPhone/iPad light/dark execution, screenshot
-inspection and video where possible remain required. The palette's medium
-sheet, search-keyboard collapse, actual visible drop canvas and edge geometry
-must be observed on both device classes. Catalog UI acceptance deliberately
-starts in Visual mode; Both-mode sheet overlap requires an explicit device
-check. IME source review found the existing code-editor markedTextRange guard
-and equal-byte scalar no-replacement guard; real composing-keyboard behavior
-remains unproven. Multi-action wrapping retains the existing compile-then-
-publish adapter contract. No runtime, performance or release PASS is claimed.
+inspection and video where possible remain required. The compact drag sheet,
+search-keyboard collapse, actual visible drop canvas and edge geometry must be
+observed on both device classes. The catalog test now establishes Both before
+opening the sheet and observes exact visible source immediately after the real
+drop, before a compilation wait or pane/focus change. It records actual endpoint
+geometry; synchronized runtime video is still needed to inspect the sheet
+during the blocking XCTest drag gesture. IME source review found the existing
+code-editor markedTextRange guard and equal-byte scalar no-replacement guard;
+real composing-keyboard behavior remains unproven. Native wrapping now uses
+guarded immediate source publication; legacy apply adapters preserve their
+existing contracts. No runtime, performance or release PASS is claimed.

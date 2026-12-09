@@ -23,8 +23,11 @@ struct NativeCatalogRowDragSource: ViewModifier {
             content
                 .contentShape(Rectangle())
                 .onDrag {
-                    dismissSearch()
-                    return provider()
+                    let item = provider()
+                    if item.hasItemConformingToTypeIdentifier(NativeCatalogDragPayload.contentType.identifier) {
+                        dismissSearch()
+                    }
+                    return item
                 }
         } else {
             content

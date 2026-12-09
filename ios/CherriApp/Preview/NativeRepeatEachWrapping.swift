@@ -14,6 +14,12 @@ enum NativeRepeatEachWrapping {
         return "for _ in [\(values)] {"
     }
 
+    static func prepareSource(original: CompiledShortcut, actionIndices: [Int], items: [String]) throws -> String {
+        try NativeShortcutStructureEditor(compiled: original).prepareWrappingSource(
+            actionIndices, openingLines: [header(items: items)], closingLines: ["}"],
+            introducesGeneratedNumber: false).source
+    }
+
     static func templateRequest(for original: CompiledShortcut, items: [String]) throws -> CherriEditorBuildRequest {
         guard original.actualMode == "v2" else { throw NativeStructureError.unsupported }
         _ = try NativeShortcutStructureEditor(compiled: original)

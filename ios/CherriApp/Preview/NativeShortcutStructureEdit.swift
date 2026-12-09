@@ -764,9 +764,17 @@ struct NativeShortcutStructureEditor {
                          prefix: prefix, suffix: suffix, generatedNumberPositions: generatedNumberPositions)
     }
 
-    func planWrapping(_ indices: [Int], openingLines: [String], closingLines: [String],
-                      prefix: [[String: Any]], suffix: [[String: Any]],
-                      generatedNumberPositions: [Int]) throws -> Plan {
+    struct PreparedWrappingSource {
+        let source: String
+        fileprivate let selected: Range<Int>
+        fileprivate let generatedNumbers: [Int]?
+    }
+
+    /// Author only the validated delimiters around the exact source-mapped
+    /// payload. All origin, selection, scope, reference and Number-name guards
+    /// run before publication; native template proof remains asynchronous.
+    func prepareWrappingSource(_ indices: [Int], openingLines: [String], closingLines: [String],
+                               introducesGeneratedNumber: Bool) throws -> PreparedWrappingSource {
         guard !openingLines.isEmpty, !closingLines.isEmpty,
               (openingLines + closingLines).allSatisfy({
                   !$0.utf8.contains(10) && !$0.utf8.contains(13)
@@ -778,18 +786,8 @@ struct NativeShortcutStructureEditor {
         let inputs = try dominatingAuthoredInputs(before: selected.lowerBound, sourceByte: region.range.lowerBound,
                                                   scope: selection.scope, excluding: selected)
         try NativeStructureTransferSafety.requireClosedRegion(actions, range: selected, dominatingInputs: inputs)
-        let originalGroups = Set(try actions.compactMap {
-            try Self.parameters($0)["GroupingIdentifier"] as? String
-        })
-        let templateGroups = Set(try (prefix + suffix).compactMap {
-            try Self.parameters($0)["GroupingIdentifier"] as? String
-        })
-        guard originalGroups.isDisjoint(with: templateGroups) else {
-            throw NativeStructureError.invalidGraph
-        }
-        var reordered = Array(actions[..<selected.lowerBound]) + prefix
-            + Array(actions[selected]) + suffix + Array(actions[selected.upperBound...])
-        if !generatedNumberPositions.isEmpty {
+        let generatedNumbers: [Int]?
+        if introducesGeneratedNumber {
             let originalNumbers = try provenGeneratedNumberIndices()
             // No existing generated Number is also a complete (empty) proof.
             // Otherwise use only the existing authenticated header-owner proof.
@@ -803,13 +801,9 @@ struct NativeShortcutStructureEditor {
             guard originalNumbers != nil || !anyNumberName else {
                 throw NativeStructureError.unsafeSource
             }
-            let shift = prefix.count + suffix.count
-            var positions = (originalNumbers ?? []).map {
-                $0 < selected.lowerBound ? $0 :
-                    ($0 < selected.upperBound ? $0 + prefix.count : $0 + shift)
-            }
-            positions += generatedNumberPositions.map { selected.lowerBound + $0 }
-            try rebaseGeneratedNumberNames(&reordered, at: positions.sorted())
+            generatedNumbers = originalNumbers ?? []
+        } else {
+            generatedNumbers = nil
         }
         let firstNewline = sourceBytes[region.range].firstIndex(of: 10)
         let crlf = firstNewline.map { $0 > 0 && sourceBytes[$0 - 1] == 13 } ?? false
@@ -822,7 +816,39 @@ struct NativeShortcutStructureEditor {
         var bytes = sourceBytes
         bytes.insert(contentsOf: closing, at: region.range.upperBound)
         bytes.insert(contentsOf: opening, at: region.range.lowerBound)
-        let source = try decodeSource(bytes)
+        return PreparedWrappingSource(source: try decodeSource(bytes), selected: selected,
+                                      generatedNumbers: generatedNumbers)
+    }
+
+    func planWrapping(_ indices: [Int], openingLines: [String], closingLines: [String],
+                      prefix: [[String: Any]], suffix: [[String: Any]],
+                      generatedNumberPositions: [Int]) throws -> Plan {
+        let prepared = try prepareWrappingSource(indices, openingLines: openingLines, closingLines: closingLines,
+                                                  introducesGeneratedNumber: !generatedNumberPositions.isEmpty)
+        let selected = prepared.selected
+        let originalGroups = Set(try actions.compactMap {
+            try Self.parameters($0)["GroupingIdentifier"] as? String
+        })
+        let templateGroups = Set(try (prefix + suffix).compactMap {
+            try Self.parameters($0)["GroupingIdentifier"] as? String
+        })
+        guard originalGroups.isDisjoint(with: templateGroups) else {
+            throw NativeStructureError.invalidGraph
+        }
+        var reordered = Array(actions[..<selected.lowerBound]) + prefix
+            + Array(actions[selected]) + suffix + Array(actions[selected.upperBound...])
+        if !generatedNumberPositions.isEmpty {
+            guard let originalNumbers = prepared.generatedNumbers else {
+                throw NativeStructureError.unsafeSource
+            }
+            let shift = prefix.count + suffix.count
+            var positions = originalNumbers.map {
+                $0 < selected.lowerBound ? $0 :
+                    ($0 < selected.upperBound ? $0 + prefix.count : $0 + shift)
+            }
+            positions += generatedNumberPositions.map { selected.lowerBound + $0 }
+            try rebaseGeneratedNumberNames(&reordered, at: positions.sorted())
+        }
         var expectedRoot = root
         expectedRoot["WFWorkflowActions"] = reordered
         let expected = try Self.canonical(expectedRoot)
@@ -833,7 +859,7 @@ struct NativeShortcutStructureEditor {
         identityOrder += selected.map { Optional($0) }
         identityOrder += Array(repeating: nil, count: suffix.count)
         identityOrder += (selected.upperBound..<actions.count).map { Optional($0) }
-        return Plan(source: source, candidatePlist: plist, identityOrder: identityOrder, expected: expected)
+        return Plan(source: prepared.source, candidatePlist: plist, identityOrder: identityOrder, expected: expected)
     }
 
     /// This graph is only the expected result for verification. The app still

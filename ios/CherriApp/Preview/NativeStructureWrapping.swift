@@ -58,6 +58,15 @@ enum NativeStructureWrapping {
         }
     }
 
+    static func prepareSource(original: CompiledShortcut, actionIndices: [Int],
+                              wrapper: Wrapper) throws -> String {
+        let introducesNumber: Bool
+        if case .conditional = wrapper { introducesNumber = true } else { introducesNumber = false }
+        return try NativeShortcutStructureEditor(compiled: original).prepareWrappingSource(
+            actionIndices, openingLines: [wrapper.header], closingLines: ["}"],
+            introducesGeneratedNumber: introducesNumber).source
+    }
+
     static func templateRequest(for original: CompiledShortcut,
                                 wrapper: Wrapper) throws -> CherriEditorBuildRequest {
         guard original.actualMode == "v2" else { throw NativeStructureError.unsupported }

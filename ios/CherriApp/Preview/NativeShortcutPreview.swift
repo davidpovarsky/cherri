@@ -203,15 +203,32 @@ struct NativeShortcutPreview: View {
 
     private func catalogSheet(_ item: CatalogSelection) -> some View {
         ActionPaletteView(actions: catalog, onDragAction: { action in
-            catalogDetent = .medium
-            return dragSession.begin(NativeCatalogDragPayload(compilationID: item.compilationID,
-                                                              actionID: action.id))
+            // A stale lifted row must neither start a drag nor change browsing
+            // geometry. The host repeats current document/catalog guards at drop.
+            guard item.compilationID == compiled.id,
+                  catalog.filter({ $0.id == action.id }).count == 1 else { return NSItemProvider() }
+            let provider = dragSession.begin(NativeCatalogDragPayload(compilationID: item.compilationID,
+                                                                       actionID: action.id))
+            catalogDetent = .height(160)
+            return provider
         }, onSelect: { action in
             _ = requestCatalogInsert(.init(compilationID: item.compilationID, actionID: action.id), .end)
         })
-        .presentationDetents([.medium, .large], selection: $catalogDetent)
+        .presentationDetents(catalogPresentationDetents, selection: $catalogDetent)
         .presentationBackgroundInteraction(.enabled(upThrough: .medium))
         .presentationDragIndicator(.visible)
+        .onChange(of: dragSession.catalogPayload) { _, payload in
+            if payload == nil { catalogDetent = .medium }
+        }
+    }
+
+    private var catalogPresentationDetents: Set<PresentationDetent> {
+        // Keep the selected compact detent admitted for the one render in which
+        // cancellation clears its payload; onChange then restores normal browse.
+        if dragSession.catalogPayload != nil || catalogDetent == .height(160) {
+            return [.height(160), .medium, .large]
+        }
+        return [.medium, .large]
     }
 
     @discardableResult
