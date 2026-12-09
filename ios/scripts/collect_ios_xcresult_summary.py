@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Seal a bounded, source-owned iOS xcresult summary without interpreting issues."""
+"""Seal bounded, source-owned xcresult summary and test-tree originals."""
 import argparse
 import contextlib
 import ctypes
@@ -19,7 +19,7 @@ import time
 import types
 import zipfile
 
-SCHEMA = "cherri-ios-xcresult-summary/1"
+SCHEMA = "cherri-ios-xcresult-summary/2"
 REPOSITORY = "davidpovarsky/cherri"
 WORKFLOW = ".github/workflows/ios-build.yml"
 WORKFLOW_NAME = "iOS Build"
@@ -28,12 +28,12 @@ RECIPIENT = "tools/shortcuts-simulator-qa/xcode_environment_inventory_recipient.
 RECIPIENT_SHA256 = "55956e825597a2e60acca4045e4ea8040ae27f17caa7964e9b4493824fa0c1f1"
 STREAM_LIMIT = 1024 * 1024
 METADATA_LIMIT = 32 * 1024
-ARCHIVE_LIMIT = 3 * 1024 * 1024
+ARCHIVE_LIMIT = 5 * 1024 * 1024
 CIPHER_LIMIT = ARCHIVE_LIMIT + 64 * 1024
 OUTER_ZIP_LIMIT = ARCHIVE_LIMIT + 128 * 1024
 SOURCE_LIMIT = 1024 * 1024
-BUDGETS = {"preflightMs": 15000, "summaryMs": 20000,
-           "encryptionMs": 20000, "postTestMs": 60000}
+BUDGETS = {"preflightMs": 15000, "summaryMs": 20000, "testsMs": 20000,
+           "encryptionMs": 20000, "postTestMs": 80000}
 HELPERS = (
     "simulator_session_recovery", "qa_terminal_receipts",
     "project_prerequisite", "project_prerequisite_observation",
@@ -51,7 +51,8 @@ SOURCE_FILES = (
 )
 ABSENT_SOURCE = "ios/CherriApp/Views/CodeEditorView.swift"
 PAYLOAD = ("identity.json", "command.json", "xcresult-summary.stdout",
-           "xcresult-summary.stderr", "xcodebuild.exitcode")
+           "xcresult-summary.stderr", "xcodebuild.exitcode", "tests-command.json",
+           "xcresult-tests.stdout", "xcresult-tests.stderr")
 MEMBERS = (*PAYLOAD, "manifest.json")
 PUBLIC_FILES = {"ios-xcresult-summary.zip.p7m", "receipt.json"}
 RESULTS = {"PASS", "EXIT_NONZERO", "TIMEOUT", "DEADLINE_EXHAUSTED",
@@ -665,6 +666,51 @@ def summary_command(bundle):
     return ["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(bundle)]
 
 
+def tests_command(bundle):
+    return ["xcrun", "xcresulttool", "get", "test-results", "tests", "--path", str(bundle)]
+
+
+def capture_result(private, bundle, helper, component, deadline):
+    require(component in {"summary", "tests"}, "DIAGNOSTIC_REJECTED")
+    argv = summary_command(bundle) if component == "summary" else tests_command(bundle)
+    allowance = BUDGETS[component + "Ms"]
+    started = time.monotonic()
+    capture_deadline = min(deadline, started + allowance / 1000)
+    prefix = "xcresult-" + component
+    with (private / (prefix + ".stdout")).open("xb") as stdout, \
+            (private / (prefix + ".stderr")).open("xb") as stderr:
+        observed, details = helper.capture(
+            argv, max(0, capture_deadline - started),
+            output=stdout, error_output=stderr, hard_deadline=capture_deadline,
+            stream_limit=STREAM_LIMIT)
+    if any(details[x]["overflow"] or details[x]["bytes"] > STREAM_LIMIT for x in ("stdout", "stderr")):
+        raise Rejected("CAPTURE_OVERFLOW")
+    streams, originals = {}, {}
+    for name in ("stdout", "stderr"):
+        raw = read_regular(private / (prefix + "." + name), STREAM_LIMIT)
+        require(len(raw) == details[name]["bytes"] and sha(raw) == details[name]["sha256"],
+                "DIAGNOSTIC_REJECTED")
+        originals[name] = raw
+        streams[name] = digest_record(raw, complete=bool(details[name]["eof"] and
+                                                       not details[name]["overflow"]))
+    parse = "NOT_CHECKED"
+    if observed["result"] == "PASS" and all(x["complete"] for x in streams.values()):
+        try:
+            require(type(json_value(originals["stdout"])) is dict, "JSON_REJECTED")
+            parse = "JSON_OBJECT"
+        except Rejected:
+            parse = "INVALID_JSON"
+    command = {"schema": SCHEMA, "argv": argv, "allowanceMs": allowance,
+               **observed, "capture": details}
+    capture = {"captureResult": observed["result"], "jsonStatus": parse, "streams": streams}
+    return command, capture, originals
+
+
+def complete_capture(capture):
+    return (capture["captureResult"] == "PASS" and capture["jsonStatus"] == "JSON_OBJECT"
+            and all(x["complete"] for x in capture["streams"].values()))
+
+
 def make_archive(payload, complete):
     require(set(payload) == set(PAYLOAD), "ARCHIVE_REJECTED")
     rows = []
@@ -689,13 +735,15 @@ def make_archive(payload, complete):
 
 def public_receipt(context, sources, reservation_sha, *, elapsed, native=None,
                    rejection=None, result=None, parse="NOT_CHECKED", streams=None,
-                   archive=None, cipher=None, members=None):
+                   archive=None, cipher=None, members=None, tests=None):
     disposition = "REJECTED" if rejection else (
-        "SEALED_COMPLETE" if result == "PASS" and parse == "JSON_OBJECT" else "SEALED_INCOMPLETE")
+        "SEALED_COMPLETE" if result == "PASS" and parse == "JSON_OBJECT"
+        and tests is not None and complete_capture(tests) else "SEALED_INCOMPLETE")
     value = {"schema": SCHEMA, "disposition": disposition, "context": context,
              "sources": sources, "reservationSha256": reservation_sha,
              "nativeExitCode": native, "captureResult": result, "jsonStatus": parse,
-             "rejectionCode": rejection, "streams": streams, "members": members or [],
+             "rejectionCode": rejection, "streams": streams, "tests": tests,
+             "members": members or [],
              "plaintextArchive": archive, "ciphertext": cipher,
              "recipientSha256": RECIPIENT_SHA256, "budgets": BUDGETS,
              "elapsedMs": elapsed, "formalAcceptanceGranted": False}
@@ -707,13 +755,13 @@ def public_receipt(context, sources, reservation_sha, *, elapsed, native=None,
 def validate_receipt(value):
     exact_keys(value, {"schema", "disposition", "context", "sources", "reservationSha256",
                        "nativeExitCode", "captureResult", "jsonStatus", "rejectionCode",
-                       "streams", "members", "plaintextArchive", "ciphertext",
+                       "streams", "tests", "members", "plaintextArchive", "ciphertext",
                        "recipientSha256", "budgets", "elapsedMs", "formalAcceptanceGranted"})
     require(value["schema"] == SCHEMA and value["formalAcceptanceGranted"] is False and
             value["recipientSha256"] == RECIPIENT_SHA256 and value["budgets"] == BUDGETS
             and type(value["budgets"]) is dict and
             all(type(v) is int for v in value["budgets"].values()) and
-            integer(value["elapsedMs"], 0, 60000), "RECEIPT_REJECTED")
+            integer(value["elapsedMs"], 0, BUDGETS["postTestMs"]), "RECEIPT_REJECTED")
     validate_context(value["context"])
     validate_sources(value["sources"], value["context"]["sourceSha"])
     require(type(value["reservationSha256"]) is str and HEX64.fullmatch(value["reservationSha256"])
@@ -722,7 +770,8 @@ def validate_receipt(value):
     if value["disposition"] == "REJECTED":
         require(value["rejectionCode"] in REJECTIONS and value["plaintextArchive"] is None
                 and value["ciphertext"] is None and value["members"] == []
-                and value["streams"] is None and value["captureResult"] is None
+                and value["streams"] is None and value["tests"] is None
+                and value["captureResult"] is None
                 and value["jsonStatus"] == "NOT_CHECKED", "RECEIPT_REJECTED")
         return value
     require(value["disposition"] in {"SEALED_COMPLETE", "SEALED_INCOMPLETE"} and
@@ -735,6 +784,14 @@ def validate_receipt(value):
             "RECEIPT_REJECTED")
     exact_keys(value["streams"], {"stdout", "stderr"})
     for stream in value["streams"].values():
+        validate_digest(stream, STREAM_LIMIT, complete=True)
+    tests = value["tests"]
+    exact_keys(tests, {"captureResult", "jsonStatus", "streams"})
+    require(tests["captureResult"] in RESULTS - {"OUTPUT_OVERFLOW"} and
+            tests["jsonStatus"] in {"JSON_OBJECT", "INVALID_JSON", "NOT_CHECKED"},
+            "RECEIPT_REJECTED")
+    exact_keys(tests["streams"], {"stdout", "stderr"})
+    for stream in tests["streams"].values():
         validate_digest(stream, STREAM_LIMIT, complete=True)
     require(type(value["members"]) is list and
             [x.get("name") for x in value["members"] if type(x) is dict] == list(MEMBERS),
@@ -749,10 +806,15 @@ def validate_receipt(value):
         row = next(x for x in value["members"] if x["name"] == "xcresult-summary." + name)
         require({k: row[k] for k in ("bytes", "sha256", "complete")} == value["streams"][name],
                 "RECEIPT_REJECTED")
-    full = (value["captureResult"] == "PASS" and value["jsonStatus"] == "JSON_OBJECT"
-            and all(x["complete"] for x in value["streams"].values()))
-    require((value["disposition"] == "SEALED_COMPLETE") == full, "RECEIPT_REJECTED")
-    require(value["jsonStatus"] != "JSON_OBJECT" or full, "RECEIPT_REJECTED")
+    for name in ("stdout", "stderr"):
+        row = next(x for x in value["members"] if x["name"] == "xcresult-tests." + name)
+        require({k: row[k] for k in ("bytes", "sha256", "complete")} == tests["streams"][name],
+                "RECEIPT_REJECTED")
+    full_summary, full_tests = complete_capture(value), complete_capture(tests)
+    require((value["disposition"] == "SEALED_COMPLETE") == (full_summary and full_tests),
+            "RECEIPT_REJECTED")
+    require(value["jsonStatus"] != "JSON_OBJECT" or full_summary, "RECEIPT_REJECTED")
+    require(tests["jsonStatus"] != "JSON_OBJECT" or full_tests, "RECEIPT_REJECTED")
     return value
 
 
@@ -760,7 +822,7 @@ def publish_rejection(root, marker, reservation_sha, start, code, native=None):
     # Only a previously authenticated reservation may authorize this fixed receipt.
     require(code in REJECTIONS, "DIAGNOSTIC_REJECTED")
     elapsed = round((time.monotonic() - start) * 1000)
-    require(elapsed <= 60000, "DIAGNOSTIC_DEADLINE")
+    require(elapsed <= BUDGETS["postTestMs"], "DIAGNOSTIC_DEADLINE")
     receipt = public_receipt(marker["context"], marker["sources"], reservation_sha,
                              elapsed=elapsed, native=native, rejection=code)
     stage = root / "private/rejected-public"
@@ -774,7 +836,7 @@ def publish_rejection(root, marker, reservation_sha, start, code, native=None):
 
 def collect(repo, context, root, expected_reservation, *, started=None):
     start = time.monotonic() if started is None else started
-    deadline = start + 60
+    deadline = start + BUDGETS["postTestMs"] / 1000
     repo, root = Path(repo).absolute(), Path(root).absolute()
     validate_context(context)
     require(root.name == root_name(context), "RESERVATION_INVALID")
@@ -794,45 +856,25 @@ def collect(repo, context, root, expected_reservation, *, started=None):
         except Exception:
             raise Rejected("NATIVE_EXIT_INVALID") from None
         require(time.monotonic() < min(deadline, start + 15), "DIAGNOSTIC_DEADLINE")
-        summary_start = time.monotonic()
-        summary_deadline = min(deadline, summary_start + 20)
-        with (private / "xcresult-summary.stdout").open("xb") as stdout, \
-                (private / "xcresult-summary.stderr").open("xb") as stderr:
-            observed, details = helper.capture(
-                summary_command(bundle), max(0, summary_deadline - summary_start),
-                output=stdout, error_output=stderr, hard_deadline=summary_deadline,
-                stream_limit=STREAM_LIMIT)
+        command, summary, raw_streams = capture_result(private, bundle, helper, "summary", deadline)
+        test_command, tests, test_streams = capture_result(private, bundle, helper, "tests", deadline)
         require(directory_identity(root) == marker["rootIdentity"] and
                 directory_identity(bundle) == bundle_before, "RESULT_INVALID")
-        if any(details[x]["overflow"] or details[x]["bytes"] > STREAM_LIMIT for x in ("stdout", "stderr")):
-            raise Rejected("CAPTURE_OVERFLOW")
-        streams, raw_streams = {}, {}
-        for name in ("stdout", "stderr"):
-            raw = read_regular(private / ("xcresult-summary." + name), STREAM_LIMIT)
-            require(len(raw) == details[name]["bytes"] and sha(raw) == details[name]["sha256"],
-                    "DIAGNOSTIC_REJECTED")
-            raw_streams[name] = raw
-            streams[name] = digest_record(raw, complete=bool(details[name]["eof"] and
-                                                           not details[name]["overflow"]))
-        parse = "NOT_CHECKED"
-        if observed["result"] == "PASS" and all(x["complete"] for x in streams.values()):
-            try:
-                require(type(json_value(raw_streams["stdout"])) is dict, "JSON_REJECTED")
-                parse = "JSON_OBJECT"
-            except Rejected:
-                parse = "INVALID_JSON"
         after = source_binding(repo, context["sourceSha"], deadline)
         require(after == sources, "SOURCE_CHANGED")
-        command = {"schema": SCHEMA, "argv": summary_command(bundle),
-                   "allowanceMs": 20000, **observed, "capture": details}
         identity = {"schema": SCHEMA, "reservation": marker,
                     "reservationSha256": expected_reservation, "sourcesAfter": after}
         payload = {"identity.json": canonical(identity), "command.json": canonical(command),
                    "xcresult-summary.stdout": raw_streams["stdout"],
                    "xcresult-summary.stderr": raw_streams["stderr"],
-                   "xcodebuild.exitcode": exit_raw}
+                   "xcodebuild.exitcode": exit_raw, "tests-command.json": canonical(test_command),
+                   "xcresult-tests.stdout": test_streams["stdout"],
+                   "xcresult-tests.stderr": test_streams["stderr"]}
         completion = {name: True for name in PAYLOAD}
-        completion.update({"xcresult-summary." + n: v["complete"] for n, v in streams.items()})
+        completion.update({"xcresult-summary." + n: v["complete"]
+                           for n, v in summary["streams"].items()})
+        completion.update({"xcresult-tests." + n: v["complete"]
+                           for n, v in tests["streams"].items()})
         encoded, members = make_archive(payload, completion)
         archive = private / "ios-xcresult-summary.zip"
         write_new(archive, encoded, ARCHIVE_LIMIT)
@@ -854,7 +896,8 @@ def collect(repo, context, root, expected_reservation, *, started=None):
                 "SOURCE_CHANGED")
         receipt = public_receipt(
             context, sources, expected_reservation, elapsed=round((time.monotonic() - start) * 1000),
-            native=native, result=observed["result"], parse=parse, streams=streams,
+            native=native, result=summary["captureResult"], parse=summary["jsonStatus"],
+            streams=summary["streams"], tests=tests,
             archive=digest_record(encoded), cipher=cipher, members=members)
         old_cipher.rename(stage / "ios-xcresult-summary.zip.p7m")
         write_json(stage / "receipt.json", receipt)
@@ -914,7 +957,7 @@ def main(argv=None):
     observe_prepare("owned_root")
     root = owned_root(context)
     observe_prepare("envelope")
-    with envelope(15 if args.mode == "prepare" else 60):
+    with envelope(15 if args.mode == "prepare" else BUDGETS["postTestMs"] / 1000):
         start = time.monotonic()
         # Git acquisition is independent of native test selection. The workflow
         # derives this route for ARM64 full suites, including ordinary pushes.
@@ -933,7 +976,7 @@ def main(argv=None):
         if args.verified_homebrew_git:
             require(args.owned_git_diagnostic and (full_suite_git or rp39_git),
                     "CONTEXT_REJECTED")
-            _git_identity = select_verified_git(repo, start + (15 if args.mode == "prepare" else 60))
+            _git_identity = select_verified_git(repo, start + (15 if args.mode == "prepare" else BUDGETS["postTestMs"] / 1000))
         if args.owned_git_diagnostic:
             require(full_suite_git or rp39_git, "CONTEXT_REJECTED")
             _owned_git = OwnedGitReads(repo, root.parent / (root.name + "-git-" + args.mode))

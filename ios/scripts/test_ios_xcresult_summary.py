@@ -76,7 +76,8 @@ def fake_xcrun(parent, body):
     directory.mkdir(exist_ok=True)
     path = directory / "xcrun"
     path.write_text("#!" + sys.executable + "\nimport os,sys,time,pathlib\n"
-                    "assert sys.argv[1:6] == ['xcresulttool','get','test-results','summary','--path']\n"
+                    "assert sys.argv[1:4] == ['xcresulttool','get','test-results']\n"
+                    "assert sys.argv[4] in ('summary','tests') and sys.argv[5] == '--path'\n"
                     "assert pathlib.Path(sys.argv[6]).is_dir()\n" + body + "\n")
     path.chmod(0o700)
     return mock.patch.dict(os.environ, {"PATH": str(directory) + os.pathsep + os.environ.get("PATH", "")})
@@ -105,7 +106,9 @@ class TestIOSXCResultSummary(unittest.TestCase):
         cls.parent = Path(cls.owned.name).resolve()
         cls.repo, cls.context, cls.root, cls.sources, cls.reservation = fixture(cls.parent)
         complete_native(cls.repo, cls.root)
-        with fake_xcrun(cls.parent, "sys.stdout.write(" + repr('{"private":"' + CANARY + '"}\n') + ")"):
+        body = ("import json\nsys.stdout.write(json.dumps({'private':" + repr(CANARY) +
+                ",'component':sys.argv[4]}) + '\\n')")
+        with fake_xcrun(cls.parent, body):
             cls.code, cls.receipt = subject.collect(
                 cls.repo, cls.context, cls.root, cls.reservation)
         if cls.code != 0:
@@ -157,14 +160,97 @@ class TestIOSXCResultSummary(unittest.TestCase):
         self.assertEqual(self.receipt["disposition"], "SEALED_COMPLETE")
         result = consumer.private_intake(self.artifact, self.plaintext, self.expected, subject)
         self.assertTrue(result["completeSummaryJsonObject"])
+        self.assertTrue(result["completeTestCasesJsonObject"])
         self.assertEqual(result["nativeExitCode"], 65)
-        self.assertEqual(result["memberCount"], 6)
+        self.assertEqual(result["memberCount"], 9)
         self.assertEqual(result["issueSemantics"], "UNOBSERVED")
         self.assertFalse(result["formalAcceptanceGranted"])
         self.assertNotIn(CANARY.encode(), subject.canonical(self.receipt))
         self.assertNotIn(CANARY.encode(), self.cipher)
         self.assertIn(CANARY.encode(), self.plain)
         self.assertEqual(set(p.name for p in (self.root / "public").iterdir()), subject.PUBLIC_FILES)
+        with zipfile.ZipFile(io.BytesIO(self.plain)) as archive:
+            for component, command_name in (("summary", "command.json"), ("tests", "tests-command.json")):
+                raw = archive.read("xcresult-" + component + ".stdout")
+                self.assertEqual(json.loads(raw)["component"], component)
+                command = json.loads(archive.read(command_name))
+                expected_command = subject.summary_command if component == "summary" else subject.tests_command
+                self.assertEqual(command["argv"], expected_command(self.root / "tests.xcresult"))
+                self.assertEqual(command["exitCode"], 0)
+                self.assertEqual(command["capture"]["stdout"]["sha256"], subject.sha(raw))
+
+    def test_test_case_capture_failure_retains_complete_summary(self):
+        cases = [
+            ("nonzero", b'{"opaque":"failed extractor"}\n', 65, "EXIT_NONZERO", "NOT_CHECKED"),
+            ("invalid-json", b'{incomplete\n', 0, "PASS", "INVALID_JSON"),
+        ]
+        summary = b'{"opaque":"summary original"}\n'
+        for index, (name, test_bytes, exit_code, result, parse) in enumerate(cases):
+            with self.subTest(case=name):
+                parent = self.path / str(index)
+                parent.mkdir()
+                repo, context, root, sources, reservation = fixture(parent)
+                complete_native(repo, root)
+                body = ("if sys.argv[4] == 'summary':\n"
+                        " sys.stdout.buffer.write(" + repr(summary) + ")\n"
+                        "else:\n"
+                        " sys.stdout.buffer.write(" + repr(test_bytes) + ")\n"
+                        " sys.stderr.write(" + repr(CANARY) + ")\n"
+                        " raise SystemExit(" + str(exit_code) + ")")
+                with fake_xcrun(parent, body):
+                    code, receipt = subject.collect(repo, context, root, reservation)
+                self.assertEqual(code, 70)
+                self.assertEqual(receipt["disposition"], "SEALED_INCOMPLETE")
+                self.assertEqual(receipt["captureResult"], "PASS")
+                self.assertEqual(receipt["jsonStatus"], "JSON_OBJECT")
+                self.assertEqual(receipt["tests"]["captureResult"], result)
+                self.assertEqual(receipt["tests"]["jsonStatus"], parse)
+                self.assertEqual(receipt["nativeExitCode"], 65)
+                with zipfile.ZipFile(root / "private/ios-xcresult-summary.zip") as archive:
+                    self.assertEqual(archive.read("xcresult-summary.stdout"), summary)
+                    self.assertEqual(archive.read("xcresult-tests.stdout"), test_bytes)
+                    self.assertEqual(archive.read("xcresult-tests.stderr"), CANARY.encode())
+                cipher = (root / "public/ios-xcresult-summary.zip.p7m").read_bytes()
+                original = outer_zip(receipt, cipher)
+                artifact = parent / "artifact.zip"
+                artifact.write_bytes(original)
+                expected = {"schema": consumer.EXPECTED_SCHEMA, "context": context, "workflowId": 777,
+                            "artifact": {"id": 888, "name": subject.ARTIFACT_NAME,
+                                         **subject.digest_record(original), "runId": context["runId"],
+                                         "attempt": context["attempt"], "sourceSha": context["sourceSha"]},
+                            "sources": sources}
+                intake = consumer.private_intake(
+                    artifact, root / "private/ios-xcresult-summary.zip", expected, subject)
+                self.assertTrue(intake["completeSummaryJsonObject"])
+                self.assertFalse(intake["completeTestCasesJsonObject"])
+                self.assertFalse(intake["formalAcceptanceGranted"])
+                changed = copy.deepcopy(receipt)
+                changed["disposition"] = "SEALED_COMPLETE"
+                with self.assertRaises(ValueError):
+                    subject.validate_receipt(changed)
+                self.assertNotIn(CANARY.encode(), subject.canonical(receipt))
+                self.assertNotIn(CANARY.encode(), cipher)
+
+    def test_archive_retains_four_streams_at_their_exact_caps(self):
+        with zipfile.ZipFile(io.BytesIO(self.plain)) as archive:
+            payload = {name: archive.read(name) for name in subject.PAYLOAD}
+        streams = [name for name in payload if name.endswith((".stdout", ".stderr"))]
+        self.assertEqual(len(streams), 4)
+        for index, name in enumerate(streams):
+            payload[name] = bytes([65 + index]) * subject.STREAM_LIMIT
+        complete = {name: True for name in subject.PAYLOAD}
+        encoded, members = subject.make_archive(payload, complete)
+        self.assertGreater(len(encoded), 4 * subject.STREAM_LIMIT)
+        self.assertLessEqual(len(encoded), subject.ARCHIVE_LIMIT)
+        with zipfile.ZipFile(io.BytesIO(encoded)) as archive:
+            for name in streams:
+                self.assertEqual(archive.read(name), payload[name])
+                row = next(value for value in members if value["name"] == name)
+                self.assertEqual(row["sha256"], subject.sha(payload[name]))
+        payload["xcresult-tests.stdout"] += b"x"
+        with self.assertRaisesRegex(ValueError, "ARCHIVE_REJECTED"):
+            subject.make_archive(payload, complete)
+        self.assertEqual(len(payload["xcresult-tests.stdout"]), subject.STREAM_LIMIT + 1)
 
     def test_authenticated_expectations_precede_private_read(self):
         cases = []
@@ -570,7 +656,8 @@ class TestIOSXCResultSummary(unittest.TestCase):
         self.assertIn('"-only-testing:CherriUITests/CherriEditorUITests/testD03CurrentDocumentationSearchUI"', workflow)
         self.assertIn('"-only-testing:CherriUITests/CherriEditorUITests/testE01CompletionDisplayAndInsertionUI"', workflow)
         self.assertEqual(subject.BUDGETS, {"preflightMs": 15000, "summaryMs": 20000,
-                                         "encryptionMs": 20000, "postTestMs": 60000})
+                                         "testsMs": 20000, "encryptionMs": 20000,
+                                         "postTestMs": 80000})
 
 
 class TestIOSXCResultPrepareFailureObservation(unittest.TestCase):

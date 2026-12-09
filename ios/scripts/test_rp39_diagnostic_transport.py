@@ -301,7 +301,7 @@ class RP39DiagnosticTransportTests(unittest.TestCase):
                 seal.source_receipts(self.repo, self.context)
         self.assertEqual(workflow.count("timeout-minutes: 75"), 1)
         self.assertEqual(base.BUDGETS["preflightMs"], 15000)
-        self.assertEqual(base.BUDGETS["postTestMs"], 60000)
+        self.assertEqual(base.BUDGETS["postTestMs"], 80000)
 
     def test_real_encryption_retains_complete_synthetic_bundle_bytes(self):
         root = self.path / base.root_name(self.context)
@@ -316,7 +316,10 @@ class RP39DiagnosticTransportTests(unittest.TestCase):
         fake_bin = self.path / "bin"
         fake_bin.mkdir()
         fake = fake_bin / "xcrun"
-        fake.write_text("#!" + sys.executable + "\nimport sys\nassert sys.argv[1:5] == ['xcresulttool','get','test-results','summary']\nprint('{\"synthetic\":true}')\n")
+        fake.write_text("#!" + sys.executable +
+                        "\nimport sys\nassert sys.argv[1:4] == ['xcresulttool','get','test-results']\n"
+                        "assert sys.argv[4] in ('summary','tests') and sys.argv[5] == '--path'\n"
+                        "print('{\"synthetic\":true}')\n")
         fake.chmod(0o700)
         with mock.patch.dict(os.environ, {"PATH": str(fake_bin) + os.pathsep + os.environ["PATH"]}):
             status, _ = base.collect(self.repo, self.context, root, reservation)
