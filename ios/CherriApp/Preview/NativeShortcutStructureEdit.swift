@@ -141,6 +141,30 @@ struct NativeShortcutStructureEditor {
                        requiresControlOrigin: map.version == 3)
     }
 
+    /// Metadata edits use the same bound source snapshot and complete workflow
+    /// oracle as structural edits. This plist is an expectation only; the app
+    /// publishes source and adopts only an independently rebuilt compiler result.
+    static func planWorkflowMetadata(_ edit: ShortcutPreviewEdit, compiled: CompiledShortcut,
+                                     current: CherriEditorBuildRequest) throws -> Plan {
+        let original = try Self(compiled: compiled)
+        let settings = try NativeWorkflowSourceSettings(compiled: compiled, workflow: original.root)
+        let change = try settings.change(edit, current: current)
+        var expectedRoot = original.root
+        expectedRoot["WFWorkflowTypes"] = change.workflowTypes
+        if change.changesQuickActionSurfaces {
+            if let surfaces = change.quickActionSurfaces, !surfaces.isEmpty {
+                expectedRoot["WFQuickActionSurfaces"] = surfaces
+            } else {
+                expectedRoot.removeValue(forKey: "WFQuickActionSurfaces")
+            }
+        }
+        return Plan(source: change.source,
+                    candidatePlist: try PropertyListSerialization.data(fromPropertyList: expectedRoot,
+                                                                       format: .xml, options: 0),
+                    identityOrder: original.actions.indices.map(Optional.some),
+                    expected: try Self.canonical(expectedRoot))
+    }
+
     /// Low-level graph planning with caller-supplied UTF-8 origins. Legacy
     /// graph-only plans may have no source; they cannot authorize an app edit.
     /// Document editing must use init(compiled:) and its same-build bindings.

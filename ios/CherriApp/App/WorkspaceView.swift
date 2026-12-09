@@ -598,6 +598,7 @@ struct WorkspaceView: View {
                     },
                     selectedActionIDs: $selectedActionIDs,
                     canEdit: previewCanEdit,
+                    sourceIsCurrent: compiled.sourceRequest == currentBuildRequest,
                     actionIdentities: actionIdentities,
                     scalarValues: liveSourceEdits?.scalarValues ?? [:],
                     onStructureEdit: { operation in
@@ -616,6 +617,9 @@ struct WorkspaceView: View {
                     },
                     onSourceParameterEdit: { edit in
                         try handleSourceParameterEdit(edit, rendered: compiled)
+                    },
+                    onWorkflowEdit: { edit in
+                        try handleWorkflowEdit(edit, rendered: compiled)
                     }
                 )
                 // The document owns focus and draft identity. A compilation is
@@ -1213,6 +1217,20 @@ struct WorkspaceView: View {
         return try publishStructureEdit(plan.source, rendered: rendered,
             actionName: NativeInteractionText.text("Add Action"),
             identityOrder: plan.identityOrder(for:), verify: plan.verify)
+    }
+
+    @MainActor
+    private func handleWorkflowEdit(_ edit: ShortcutPreviewEdit, rendered: CompiledShortcut) throws -> Bool {
+        guard !isBusy, currentProviderBuildIssue == nil, let current = compiled,
+              current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
+            throw NativeWorkflowSourceSettings.Failure.stale
+        }
+        let plan = try NativeShortcutStructureEditor.planWorkflowMetadata(edit, compiled: rendered,
+                                                                        current: currentBuildRequest)
+        guard let source = plan.source else { throw NativeWorkflowSourceSettings.Failure.source }
+        return try publishStructureEdit(source, rendered: rendered,
+            actionName: NativePreviewControlText.text("Edit Workflow Settings"),
+            identityOrder: { _ in plan.identityOrder }, verify: plan.verify)
     }
 
     /// One publication/history path for existing source-mapped edits and shared

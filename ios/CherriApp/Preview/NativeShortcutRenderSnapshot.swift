@@ -14,6 +14,8 @@ final class NativeShortcutRenderSnapshot {
     let actions: [NativeShortcutAction]
     let workflow: [String: Any]
     let planner: NativeShortcutStructureEditor?
+    let workflowSettings: NativeWorkflowSourceSettings?
+    let workflowSettingsIssue: String?
     let sourceRegions: [NativeSourceExpressionIndex.Region]
     let mapped: [Int: [NativeSourceExpressionIndex.Region]]
     let referenceContext: NativeRichValue.Context
@@ -29,6 +31,14 @@ final class NativeShortcutRenderSnapshot {
         }
         workflow = root
         planner = try? NativeShortcutStructureEditor(compiled: compiled)
+        do {
+            guard planner != nil else { throw NativeWorkflowSourceSettings.Failure.source }
+            workflowSettings = try NativeWorkflowSourceSettings(compiled: compiled, workflow: root)
+            workflowSettingsIssue = nil
+        } catch {
+            workflowSettings = nil
+            workflowSettingsIssue = error.localizedDescription
+        }
         let regions = NativeSourceParameterTransaction.regions(compiled: compiled, catalog: catalog)
         sourceRegions = regions
         mapped = NativeSourceParameterTransaction.mappedRegions(

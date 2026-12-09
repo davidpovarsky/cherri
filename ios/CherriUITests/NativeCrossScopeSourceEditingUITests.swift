@@ -1330,3 +1330,48 @@ extension NativeCrossScopeSourceEditingUITests {
         try recoveryObserve("Command 3 restored Both with every source byte intact", expected: changed)
     }
 }
+
+
+// Post-beta workflow settings: real system toggles share the source/Undo path.
+// The original P0 tests above retain every source byte and assertion.
+extension NativeCrossScopeSourceEditingUITests {
+    func testWorkflowSettingsPublishOriginalSourceAndNativeHistoryHebrew() throws {
+        original = "// שָׁלוֹם 👩‍💻\nshortcut \"Workflow Settings\" {\n from: [\"watch\", \"search\"]\n}\nwait(7)\n"
+        try prepareDocument(hebrew: true, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        try recoveryField("nativeWorkflowSettings").tap()
+        let share = try recoveryField("nativeWorkflow_type:ActionExtension")
+        XCTAssertEqual(share.value as? String, "0")
+        XCTAssertTrue(share.isEnabled)
+        share.tap()
+        let shared = original.replacingOccurrences(of: "[\"watch\", \"search\"]",
+                                                   with: "[\"watch\", \"search\", \"sharesheet\"]")
+        try recoveryObserve("Workflow toggle published exact code before focus or Build", expected: shared)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField("nativeWorkflow_type:ActionExtension").value as? String, "1")
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField("nativeWorkflow_type:ActionExtension").value as? String, "0")
+        try recoveryHistory("redoSourceButton", expected: shared)
+        try recoveryCompiled()
+
+        let quick = try recoveryField("nativeWorkflow_type:QuickActions")
+        XCTAssertEqual(quick.value as? String, "0")
+        quick.tap()
+        let coupled = shared.replacingOccurrences(of: "\"sharesheet\"]", with: "\"sharesheet\", \"quickactions\"]")
+        try recoveryObserve("Quick Actions published the existing coupled source contract", expected: coupled)
+        try recoveryCompiled()
+        for surface in ["Finder", "Services"] {
+            let toggle = try recoveryField("nativeWorkflow_surface:" + surface)
+            XCTAssertEqual(toggle.value as? String, "1")
+            XCTAssertFalse(toggle.isEnabled, "The current source format cannot edit these surfaces individually")
+        }
+        try recoveryObserve("Unavailable individual surface controls preserve exact source", expected: coupled)
+        try recoveryHistory("undoSourceButton", expected: shared)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: coupled)
+        try recoveryCompiled()
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+}

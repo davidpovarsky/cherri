@@ -38,6 +38,10 @@ targets:
         type: folder
         buildPhase: resources
     preBuildScripts:
+      - name: Verify source workflow metadata
+        script: |
+          python3 -I -B "$SRCROOT/scripts/build_workflow_source_options.py" --verify
+        basedOnDependencyAnalysis: false
       - name: Regenerate and verify pinned native presentation
         script: |
           "${CHERRI_NATIVE_PRESENTATION_PYTHON:-python3.12}" -I -B "$SRCROOT/scripts/build_native_shortcut_presentation.py" verify

@@ -12,6 +12,7 @@ struct NativeShortcutPreview: View {
     let onEdit: (ShortcutPreviewEdit) -> Void
     @Binding var selectedActionIDs: Set<String>
     var canEdit = true
+    var sourceIsCurrent = true
     var actionIdentities: [Int: UUID] = [:]
     var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
@@ -20,6 +21,7 @@ struct NativeShortcutPreview: View {
 
     var onCatalogInsert: (String, NativeStructureInsertionBoundary) throws -> Bool = { _, _ in false }
     var onSourceParameterEdit: (NativeSourceParameterEdit) throws -> Bool = { _ in false }
+    var onWorkflowEdit: (ShortcutPreviewEdit) throws -> Bool = { _ in false }
 
     private struct IdentifiedAction: Identifiable {
         let id: String
@@ -69,7 +71,10 @@ struct NativeShortcutPreview: View {
             ScrollView {
                 LazyVStack(spacing: 10) {
                     selectionToolbar(planner: planner, selected: selected)
-                    NativeWorkflowSettings(workflow: workflow, onEdit: onEdit)
+                    NativeWorkflowSettings(workflow: workflow, compilationID: compiled.id,
+                        sourceSettings: snapshot.workflowSettings,
+                        sourceIssue: snapshot.workflowSettingsIssue,
+                        sourceIsCurrent: sourceIsCurrent, onEdit: onWorkflowEdit)
                         .disabled(catalogSelection != nil)
                     if !sourceRegions.isEmpty {
                         Button {
@@ -577,11 +582,17 @@ struct NativeShortcutPreview: View {
     }
 }
 
-/// These are the existing nine workflow edit events from the Web consumer.
-/// The transaction preserves source when a metadata edit has no safe mapping.
+/// Existing workflow controls publish only source-backed metadata edits.
+/// Unsupported individual surfaces stay visible with an explicit explanation.
 private struct NativeWorkflowSettings: View {
     let workflow: [String: Any]
-    let onEdit: (ShortcutPreviewEdit) -> Void
+    let compilationID: UUID
+    let sourceSettings: NativeWorkflowSourceSettings?
+    let sourceIssue: String?
+    let sourceIsCurrent: Bool
+    let onEdit: (ShortcutPreviewEdit) throws -> Bool
+    @State private var pendingValues: [String: Bool] = [:]
+    @State private var editError: String?
 
     private struct Option: Identifiable {
         let value: String
@@ -602,22 +613,56 @@ private struct NativeWorkflowSettings: View {
         Option(value: "Watch", title: "Show on Apple Watch", surface: false),
     ]
 
+    private var globalIssue: String? {
+        if !sourceIsCurrent { return NativeWorkflowSourceSettings.Failure.stale.localizedDescription }
+        if sourceSettings == nil { return sourceIssue ?? NativeWorkflowSourceSettings.Failure.source.localizedDescription }
+        return nil
+    }
+
     var body: some View {
         DisclosureGroup(NativePreviewControlText.text("Workflow Settings")) {
             ForEach(options) { option in
                 let values = workflow[option.surface ? "WFQuickActionSurfaces" : "WFWorkflowTypes"] as? [String] ?? []
-                Toggle(NativePreviewControlText.text(option.title), isOn: Binding(get: { values.contains(option.value) }, set: { enabled in
-                    guard enabled != values.contains(option.value) else { return }
-                    onEdit(option.surface
-                        ? .quickActionSurface(value: option.value, enabled: enabled)
-                        : .workflowType(value: option.value, enabled: enabled))
-                }))
+                let issue = globalIssue ?? sourceSettings?.unavailability(value: option.value, surface: option.surface)
+                Toggle(NativePreviewControlText.text(option.title), isOn: Binding(
+                    get: { pendingValues[option.id] ?? values.contains(option.value) },
+                    set: { enabled in
+                        guard issue == nil, enabled != values.contains(option.value) else { return }
+                        do {
+                            if try onEdit(.workflowType(value: option.value, enabled: enabled)) {
+                                pendingValues[option.id] = enabled
+                                editError = nil
+                            }
+                        } catch { editError = error.localizedDescription }
+                    }))
+                .disabled(issue != nil)
+                .accessibilityHint(issue ?? "")
                 .accessibilityIdentifier("nativeWorkflow_\(option.id)")
+                if globalIssue == nil, let issue, !option.surface || option.value == "Services" {
+                    Text(issue).font(.caption).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            if let globalIssue {
+                Text(globalIssue).font(.caption).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("nativeWorkflowSourceIssue")
             }
         }
         .padding(14)
         .background(.background, in: RoundedRectangle(cornerRadius: 15))
         .accessibilityIdentifier("nativeWorkflowSettings")
+        .onChange(of: compilationID) { _, _ in
+            pendingValues.removeAll()
+            editError = nil
+        }
+        .alert(NativePreviewControlText.text("Cannot edit shortcut"), isPresented: Binding(
+            get: { editError != nil }, set: { if !$0 { editError = nil } }
+        )) {
+            Button(NativePreviewControlText.text("OK"), role: .cancel) { editError = nil }
+        } message: {
+            Text(editError ?? "")
+        }
     }
 }
 
