@@ -139,7 +139,9 @@ struct NativeShortcutPreview: View {
             }
             .onChange(of: compiled.id) { _, _ in
                 dragSession.finish()
-                selectedActionIDs.formIntersection(Set(actions.map { actionIdentity($0.id) }))
+                // Keep absent selected identities while the shared Undo entry
+                // can restore them. Only visible identities enter any operation.
+                // Explicit Clear/Done or a new document clears the selection.
             }
             .onChange(of: isPresented) { _, visible in if !visible { dragSession.finish() } }
             .onDisappear { dragSession.finish() }

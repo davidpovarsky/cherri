@@ -219,7 +219,8 @@ final class CherriSourceEditorSession: ObservableObject {
     /// Register immediately before the one synchronous publication. No second
     /// history is kept and neither the editor nor its native manager is replaced.
     @discardableResult
-    func publish(_ source: String, actionName: String) throws -> Bool {
+    func publish(_ source: String, actionName: String,
+                 historyRestored: @escaping @MainActor (CherriSourceUndoHistory.Snapshot) -> Void = { _ in }) throws -> Bool {
         guard !publishing, let view = editor, view.window != nil,
               let manager, view.undoManager === manager,
               let before = currentSnapshot() else { throw Failure.editorUnavailable }
@@ -244,6 +245,9 @@ final class CherriSourceEditorSession: ObservableObject {
                 do {
                     let position = snapshot.matches(before) ? positions.before : positions.after
                     try self.replace(snapshot, in: view, using: manager, position: position)
+                    // This callback belongs to the exact native Undo entry and
+                    // runs only after source, document and native storage agree.
+                    historyRestored(snapshot)
                     self.didRestore?()
                 } catch {
                     self.notice = error.localizedDescription

@@ -533,6 +533,17 @@ struct NativeShortcutStructureEditor {
         }
     }
 
+    /// Bind restored view identity to the exact original complete graph, with
+    /// the same UUID normalization and reference checks as structural plans.
+    func originalGraphVerifier() throws -> (Data) throws -> Void {
+        let expected = try Self.canonical(root)
+        return { rebuilt in
+            guard try Self.canonical(Self.read(rebuilt)) == expected else {
+                throw NativeStructureError.changedGraph
+            }
+        }
+    }
+
     /// Insert an exact shared-catalog snippet at an authenticated source boundary.
     /// Existing source bytes and literal contents are never reformatted.
     func planInsertion(_ snippet: String, boundary: NativeStructureInsertionBoundary) throws -> InsertionPlan {

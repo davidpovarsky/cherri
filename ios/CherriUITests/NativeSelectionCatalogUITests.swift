@@ -400,6 +400,14 @@ final class NativeSelectionCatalogUITests: XCTestCase {
     }
 
 
+    private func requireSelectedWait(_ index: Int, value: String, selected: Bool) throws {
+        let parameter = try recoveryField("nativeParameter_\(index)_WFDelayTime")
+        XCTAssertEqual(parameter.value as? String, value)
+        let control = try recoveryField("nativeActionSelect_\(index)")
+        XCTAssertEqual(control.value as? String, selected ? "Selected" : "Not selected",
+                       "The original payload, not a same-kind positional neighbor, must remain selected")
+    }
+
     func testSelectedHeadersMoveAtomicallyWithSharedUndoRedo() throws {
         original = "wait(1)\nwait(2)\nwait(3)\n"
         try prepareDocument(hebrew: false, livePreview: true)
@@ -414,10 +422,19 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         let moved = "wait(3)\nwait(1)\nwait(2)\n"
         try recoveryObserve("Two real selected headers moved before code focus", expected: moved)
         try recoveryCompiled()
+        try requireSelectedWait(0, value: "3", selected: false)
+        try requireSelectedWait(1, value: "1", selected: true)
+        try requireSelectedWait(2, value: "2", selected: true)
         try recoveryHistory("undoSourceButton", expected: original)
         try recoveryCompiled()
+        try requireSelectedWait(0, value: "1", selected: true)
+        try requireSelectedWait(1, value: "2", selected: true)
+        try requireSelectedWait(2, value: "3", selected: false)
         try recoveryHistory("redoSourceButton", expected: moved)
         try recoveryCompiled()
+        try requireSelectedWait(0, value: "3", selected: false)
+        try requireSelectedWait(1, value: "1", selected: true)
+        try requireSelectedWait(2, value: "2", selected: true)
     }
 
     func testHebrewSourceSelectionDeleteIsOneUndoableSourceTransaction() throws {
@@ -444,6 +461,13 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         try recoveryCompiled()
         try recoveryHistory("undoSourceButton", expected: original)
         try recoveryCompiled()
+        for (index, text) in ["שלום דוד", "שָׁלוֹם 👩‍💻"].enumerated() {
+            XCTAssertEqual(try recoveryField("nativeParameter_\(index)_Text").value as? String, text)
+            XCTAssertEqual(try recoveryField("nativeActionSelect_\(index)").value as? String, "נבחרה")
+        }
+        try recoveryHistory("redoSourceButton", expected: "wait(3)\n")
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField("nativeActionSelect_0").value as? String, "לא נבחרה")
     }
 
     func testActualCatalogRowDragInsertsExactSharedSnippetAtFirstBoundary() throws {

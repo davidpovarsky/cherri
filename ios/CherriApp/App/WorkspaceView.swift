@@ -64,7 +64,8 @@ struct WorkspaceView: View {
     @State private var actionIdentities: [Int: UUID] = [:]
     @State private var liveSourceEdits: CherriLiveSourceEdits?
     @State private var sourceEditAuthorizations: [CherriLiveSourceEdits] = []
-    @State private var structuralValidation: PendingStructureValidation?
+    @State private var structuralValidation: CherriActionIdentityRevision?
+    @State private var restoredActionIdentityRevision: CherriActionIdentityRevision?
     @State private var diagnostic: CompilationDiagnostic?
     @State private var diagnostics: [CompilationDiagnostic] = []
     @State private var actionCatalog: [CherriActionInfo] = []
@@ -86,13 +87,6 @@ struct WorkspaceView: View {
     @State private var actionsProviderSession = ActionsProviderSession()
     @State private var actionsProviderNotice: String?
     @State private var isActivatingActionsProvider = false
-
-    private struct PendingStructureValidation {
-        let request: CherriEditorBuildRequest
-        let actualMode: String
-        let identityOrder: (Data) throws -> [Int?]
-        let verify: (Data) throws -> Void
-    }
 
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.workspaceBody, documentID: document.startupObservationID)
@@ -255,7 +249,7 @@ struct WorkspaceView: View {
             request: CherriLivePreviewRequest(request: currentBuildRequest, isApplyingPreviewEdit: isApplyingPreviewEdit),
             generation: actionsProviderSession.generation
         )) {
-            guard livePreview || liveSourceEdits != nil,
+            guard livePreview || liveSourceEdits != nil || structuralValidation != nil,
                   !isImporting, !isApplyingPreviewEdit else { return }
             // An empty document has no preview to render. Keep editor metadata
             // available without starting the compiler or WebKit during opening.
@@ -467,7 +461,8 @@ struct WorkspaceView: View {
     }
 
     @MainActor
-    private func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil) {
+    private func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil,
+                                  restoredIdentities: [Int: UUID]? = nil) {
         if let edits = liveSourceEdits, edits.request == result.sourceRequest {
             rememberSourceAuthorization(edits)
         }
@@ -476,7 +471,9 @@ struct WorkspaceView: View {
         let sameLayout = previous?.map(\.identifier) == actions.map(\.identifier)
         var identities: [Int: UUID] = [:]
         for action in actions {
-            if let order = identityOrder, order.count == actions.count,
+            if let restored = restoredIdentities {
+                identities[action.id] = restored[action.id]
+            } else if let order = identityOrder, order.count == actions.count,
                action.id < order.count, let oldIndex = order[action.id] {
                 identities[action.id] = actionIdentities[oldIndex] ?? UUID()
             } else if identityOrder == nil, sameLayout {
@@ -911,15 +908,14 @@ struct WorkspaceView: View {
                   providerBuildIssue(source: request.source) == nil
             else { return }
 
-            let identityOrder: [Int?]?
+            let restoredIdentities: [Int: UUID]?
             if let validation = structuralValidation, validation.request == request {
-                guard result.actualMode == validation.actualMode else { throw NativeStructureError.stale }
-                try validation.verify(result.plist)
-                identityOrder = try validation.identityOrder(result.plist)
+                restoredIdentities = try validation.identities(for: result,
+                    documentID: document.sourceUndoSnapshot.documentID)
             } else {
-                identityOrder = nil
+                restoredIdentities = nil
             }
-            adoptCompilation(result, identityOrder: identityOrder)
+            adoptCompilation(result, restoredIdentities: restoredIdentities)
             structuralValidation = nil
             liveSourceEdits = nil
             publishedBuildRequest = request
@@ -1185,10 +1181,10 @@ struct WorkspaceView: View {
     private func publishStructureEdit(_ source: String, rendered: CompiledShortcut, actionName: String,
                                       identityOrder: @escaping (Data) throws -> [Int?],
                                       verify: @escaping (Data) throws -> Void) throws -> Bool {
-        guard try sourceEditor.publish(source, actionName: actionName) else { return false }
+        guard let revision = try publishSourceWithIdentityHistory(source, rendered: rendered,
+            actionName: actionName, identityOrder: identityOrder, verify: verify) else { return false }
         let request = currentBuildRequest
-        structuralValidation = PendingStructureValidation(request: request,
-            actualMode: rendered.actualMode, identityOrder: identityOrder, verify: verify)
+        structuralValidation = revision
         previewEditGeneration += 1
         buildRequestGeneration += 1
         let generation = previewEditGeneration
@@ -1216,10 +1212,10 @@ struct WorkspaceView: View {
                 guard rebuilt.sourceRequest == request, rebuilt.actualMode == rendered.actualMode else {
                     throw NativeStructureError.stale
                 }
-                try verify(rebuilt.plist)
-                let identities = try identityOrder(rebuilt.plist)
+                let identities = try revision.identities(for: rebuilt,
+                    documentID: document.sourceUndoSnapshot.documentID)
                 guard isCurrent() else { return }
-                adoptCompilation(rebuilt, identityOrder: identities)
+                adoptCompilation(rebuilt, restoredIdentities: identities)
                 structuralValidation = nil
                 publishedBuildRequest = request
                 lastBuildOutcome = "Build succeeded"
@@ -1234,6 +1230,25 @@ struct WorkspaceView: View {
             }
         }
         return true
+    }
+
+    @MainActor
+    private func publishSourceWithIdentityHistory(_ source: String, rendered: CompiledShortcut,
+                                                 actionName: String,
+                                                 identityOrder: @escaping (Data) throws -> [Int?],
+                                                 verify: @escaping (Data) throws -> Void) throws -> CherriActionIdentityRevision? {
+        let snapshot = document.sourceUndoSnapshot
+        guard snapshot.source.utf8.elementsEqual(rendered.sourceRequest.source.utf8),
+              rendered.sourceRequest == currentBuildRequest else { throw NativeStructureError.stale }
+        let change = try CherriActionIdentityChange(documentID: snapshot.documentID,
+            original: rendered, identities: actionIdentities,
+            updatedRequest: rendered.sourceRequest.replacingSource(source),
+            identityOrder: identityOrder, verify: verify)
+        let published = try sourceEditor.publish(source, actionName: actionName, historyRestored: { restored in
+            guard document.sourceUndoSnapshot.matches(restored) else { return }
+            restoredActionIdentityRevision = change.revision(restoring: restored)
+        })
+        return published ? change.after : nil
     }
 
     @MainActor
@@ -1254,15 +1269,20 @@ struct WorkspaceView: View {
                 isApplyingPreviewEdit = false
             }
         }
-        var identityOrder: [Int?]?
+        var preparedPlan: NativeShortcutStructureEditor.Plan?
         let published = try await request.apply(
             actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
             isCurrent: { previewEditIsCurrent(transaction) },
-            prepared: { identityOrder = $0.identityOrder },
+            prepared: { preparedPlan = $0 },
             publish: { source, rebuilt in
-                try sourceEditor.publish(source, actionName: NativeStructureWrapText.text("Wrap"))
+                guard let plan = preparedPlan else { throw NativeStructureError.unsafeSource }
+                guard let revision = try publishSourceWithIdentityHistory(source, rendered: rendered,
+                    actionName: NativeStructureWrapText.text("Wrap"),
+                    identityOrder: { _ in plan.identityOrder }, verify: plan.verify) else { return }
+                let identities = try revision.identities(for: rebuilt,
+                    documentID: document.sourceUndoSnapshot.documentID)
                 if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                adoptCompilation(rebuilt, identityOrder: identityOrder)
+                adoptCompilation(rebuilt, restoredIdentities: identities)
                 diagnostic = nil
                 diagnostics = []
                 signedURL = nil
@@ -1305,17 +1325,30 @@ struct WorkspaceView: View {
         // restoration. Ordinary code edits never reactivate an older map.
         // Restore authorization synchronously so Undo followed by immediate
         // typing does not wait for a compiler result or lose the next character.
-        if let edits = liveSourceEdits { rememberSourceAuthorization(edits) }
-        let restored = sourceEditAuthorizations.reversed().lazy.compactMap {
-            $0.restoringVerifiedHistory(currentBuildRequest)
-        }.first
-        if let restored {
-            adoptCompilation(restored.original)
-            liveSourceEdits = restored
-        } else {
+        let identityRevision = restoredActionIdentityRevision
+        restoredActionIdentityRevision = nil
+        if let identityRevision {
+            structuralValidation = identityRevision.restoringVerifiedHistory(currentBuildRequest,
+                documentID: document.sourceUndoSnapshot.documentID)
             liveSourceEdits = nil
+            if structuralValidation == nil {
+                // Source Undo remains valid when mode/assets/URI changed, but
+                // an unverified old identity must never select a positional peer.
+                actionIdentities = [:]
+            }
+        } else {
+            if let edits = liveSourceEdits { rememberSourceAuthorization(edits) }
+            let restored = sourceEditAuthorizations.reversed().lazy.compactMap {
+                $0.restoringVerifiedHistory(currentBuildRequest)
+            }.first
+            if let restored {
+                adoptCompilation(restored.original)
+                liveSourceEdits = restored
+            } else {
+                liveSourceEdits = nil
+            }
+            structuralValidation = nil
         }
-        structuralValidation = nil
         diagnostic = nil
         diagnostics = []
         signedURL = nil
