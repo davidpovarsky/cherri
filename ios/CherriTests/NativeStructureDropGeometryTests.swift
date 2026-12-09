@@ -40,4 +40,35 @@ final class NativeStructureDropGeometryTests: XCTestCase {
         XCTAssertTrue(NativeStructureDropGeometry.gapMarkers(at: CGPoint(x: 100, y: 145),
             frames: rows, viewportHeight: 140).isEmpty)
     }
+
+    func testPartiallyVisibleTerminalFooterScrollsOnceThenStops() {
+        var frames = [0: CGRect(x: 0, y: 150, width: 250, height: 60),
+                      1: CGRect(x: 0, y: 220, width: 250, height: 60),
+                      2: CGRect(x: 0, y: 290, width: 250, height: 44)]
+        XCTAssertEqual(NativeStructureDropGeometry.nextScrollTarget(direction: 1, actionCount: 3,
+            frames: frames, viewportHeight: 300), 2,
+            "A footer intersecting the viewport is not yet a fully reachable end-drop target")
+        frames = frames.mapValues { $0.offsetBy(dx: 0, dy: -34) }
+        XCTAssertNil(NativeStructureDropGeometry.nextScrollTarget(direction: 1, actionCount: 3,
+            frames: frames, viewportHeight: 300), "Alignment must stop at the exact viewport edge")
+        frames = frames.mapValues { $0.offsetBy(dx: 0, dy: -6) }
+        XCTAssertNil(NativeStructureDropGeometry.nextScrollTarget(direction: 1, actionCount: 3,
+            frames: frames, viewportHeight: 300), "A fully visible footer must not restart scrollTo")
+    }
+
+    func testPartiallyVisibleFirstRowScrollsOnceThenStops() {
+        var frames = [0: CGRect(x: 0, y: -30, width: 250, height: 80),
+                      1: CGRect(x: 0, y: 60, width: 250, height: 80)]
+        XCTAssertEqual(NativeStructureDropGeometry.nextScrollTarget(direction: -1, actionCount: 3,
+            frames: frames, viewportHeight: 300), 0)
+        frames = frames.mapValues { $0.offsetBy(dx: 0, dy: 30) }
+        XCTAssertNil(NativeStructureDropGeometry.nextScrollTarget(direction: -1, actionCount: 3,
+            frames: frames, viewportHeight: 300), "The first row is already aligned")
+        frames = frames.mapValues { $0.offsetBy(dx: 0, dy: 10) }
+        XCTAssertNil(NativeStructureDropGeometry.nextScrollTarget(direction: -1, actionCount: 3,
+            frames: frames, viewportHeight: 300), "A visible first row must not repeat scrollTo")
+        frames = frames.mapValues { $0.offsetBy(dx: 0, dy: -90) }
+        XCTAssertEqual(NativeStructureDropGeometry.nextScrollTarget(direction: -1, actionCount: 3,
+            frames: frames, viewportHeight: 300), 0, "Existing ordinary row-to-row progression is unchanged")
+    }
 }

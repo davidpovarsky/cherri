@@ -36,4 +36,23 @@ enum NativeStructureDropGeometry {
             return NativeStructureDropMarker(index: row.key, after: after)
         }
     }
+
+    /// At either terminal row there is no further index to reveal. Align that
+    /// same row once while its relevant edge is clipped, then stop when visible.
+    static func nextScrollTarget(direction: Int, actionCount: Int, frames: [Int: CGRect],
+                                 viewportHeight: CGFloat) -> Int? {
+        guard direction != 0, actionCount > 0, viewportHeight > 0 else { return nil }
+        let visible = frames.filter {
+            (0..<actionCount).contains($0.key) && $0.value.maxY > 0 && $0.value.minY < viewportHeight
+        }.keys.sorted()
+        if direction < 0, let first = visible.first {
+            if first > 0 { return first - 1 }
+            if let frame = frames[first], frame.minY < 0 { return first }
+        }
+        if direction > 0, let last = visible.last {
+            if last + 1 < actionCount { return last + 1 }
+            if let frame = frames[last], frame.maxY > viewportHeight { return last }
+        }
+        return nil
+    }
 }

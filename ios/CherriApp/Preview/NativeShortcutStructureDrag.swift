@@ -98,14 +98,8 @@ final class NativeStructureDragSession: ObservableObject {
     func leaveViewport() { scrollDirection = 0; hover = nil }
 
     func nextScrollTarget(actionCount: Int) -> Int? {
-        guard scrollDirection != 0, actionCount > 0 else { return nil }
-        let visible = frames.filter {
-            (0..<actionCount).contains($0.key) && $0.value.maxY > 0 && $0.value.minY < viewportHeight
-        }
-            .keys.sorted()
-        if scrollDirection < 0, let first = visible.first, first > 0 { return first - 1 }
-        if scrollDirection > 0, let last = visible.last, last + 1 < actionCount { return last + 1 }
-        return nil
+        NativeStructureDropGeometry.nextScrollTarget(direction: scrollDirection, actionCount: actionCount,
+                                                      frames: frames, viewportHeight: viewportHeight)
     }
 
     func beginDrop(_ value: NativeStructureDragPayload, compilationID: UUID) -> Bool {
