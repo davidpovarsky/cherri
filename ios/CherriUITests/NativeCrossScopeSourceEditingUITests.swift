@@ -145,7 +145,10 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         if ready() { return }
         let fileView = app.collectionViews["File View"]
         let container = fileView.cells.matching(identifier: "Cherri, Container")
-        let localDevice = app.cells.matching(identifier: "DOC.sidebar.item.On My iPhone")
+        let localDevice = app.cells.matching(NSPredicate(
+            format: "identifier IN %@",
+            ["DOC.sidebar.item.On My iPhone", "DOC.sidebar.item.On My iPad"] as NSArray
+        ))
         XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
             ready() || self.fileThumbnailTarget(container, in: fileView) != nil
                 || self.visible(localDevice) != nil
@@ -173,18 +176,22 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         launch("en", livePreview: livePreview)
         let deadline = ProcessInfo.processInfo.systemUptime + 28
         let editor = app.textViews["cherriCodeEditor"]
-        // The recorded cold-launch AX tree stayed on Recents after an unscoped
-        // Browse tap. Confirm the real system tab before the original helper;
-        // every observation and tap still shares the same 28-second deadline.
-        let browse = app.tabBars["DOC.browsingModeTabBar"].buttons["Browse"]
+        // UI01 on iPadOS 27 exposes Browse as nested same-frame buttons,
+        // without DOC.browsingModeTabBar. Reuse visible() to coalesce only
+        // identical observed controls, keeping the original selection proof
+        // and shared 28-second deadline before selecting the local destination.
+        let browse = app.buttons.matching(NSPredicate(format: "label == %@", "Browse"))
         XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
-            (editor.exists && editor.isHittable) || (browse.exists && browse.isHittable)
+            (editor.exists && editor.isHittable) || self.visible(browse) != nil
         })
-        if !editor.exists && !browse.isSelected {
-            browse.tap()
-            XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
-                browse.isSelected
-            }, "The actual system Browse tab must become selected")
+        if !editor.exists {
+            let observedBrowse = try XCTUnwrap(visible(browse))
+            if !observedBrowse.isSelected {
+                observedBrowse.tap()
+                XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+                    self.visible(browse)?.isSelected == true
+                }, "The actual system Browse tab must become selected")
+            }
         }
         try openActualLocalFolder(deadline: deadline)
         XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
