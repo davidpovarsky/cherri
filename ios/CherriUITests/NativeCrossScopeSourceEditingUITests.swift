@@ -500,6 +500,7 @@ extension NativeCrossScopeSourceEditingUITests {
                       "A successful original-compiler edit must dismiss its sheet")
         try selectPane("code")
         try expectSource(expected)
+        try recoveryCompiled()
         XCTAssertTrue(app.staticTexts["compiledStatusText"].exists,
                       "Publish only the original compiler's accepted complete graph")
         attach("Actual source after native wrapping")
