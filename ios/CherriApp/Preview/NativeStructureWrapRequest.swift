@@ -26,26 +26,26 @@ enum NativeStructureWrapRequest: Equatable, Sendable {
     }
 
     @MainActor
-    func apply(actionIndex: Int, transaction: CherriPreviewEditTransaction,
+    func apply(actionIndex: Int, actionIndices: [Int]? = nil, transaction: CherriPreviewEditTransaction,
                isCurrent: () -> Bool,
                prepared: ((NativeShortcutStructureEditor.Plan) -> Void)? = nil,
                publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
         switch self {
         case .conditional(let value):
             return try await NativeStructureWrapping.apply(
-                .conditional(value), actionIndex: actionIndex, transaction: transaction,
+                .conditional(value), actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
                 operations: .live, isCurrent: isCurrent, prepared: prepared, publish: publish)
         case .repeatCount(let value):
             return try await NativeStructureWrapping.apply(
-                .repeatCount(value), actionIndex: actionIndex, transaction: transaction,
+                .repeatCount(value), actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
                 operations: .live, isCurrent: isCurrent, prepared: prepared, publish: publish)
         case .repeatEach(let items):
             return try await NativeRepeatEachWrapping.apply(
-                items, actionIndex: actionIndex, transaction: transaction,
+                items, actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
                 operations: .live, isCurrent: isCurrent, prepared: prepared, publish: publish)
         case .menu(let configuration):
             return try await NativeMenuWrapping.apply(
-                configuration, actionIndex: actionIndex, transaction: transaction,
+                configuration, actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
                 operations: .live, isCurrent: isCurrent, prepared: prepared, publish: publish)
         }
     }

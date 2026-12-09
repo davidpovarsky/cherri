@@ -23,7 +23,7 @@ enum NativeRepeatEachWrapping {
                                         buildProfile: replaced.buildProfile, document: replaced.document)
     }
 
-    static func plan(original: CompiledShortcut, actionIndex: Int, items: [String],
+    static func plan(original: CompiledShortcut, actionIndex: Int, actionIndices: [Int]? = nil, items: [String],
                      compiledTemplate: CompiledShortcut) throws -> NativeShortcutStructureEditor.Plan {
         let request = try templateRequest(for: original, items: items)
         let authored = try header(items: items)
@@ -55,7 +55,7 @@ enum NativeRepeatEachWrapping {
             throw NativeStructureError.invalidGraph
         }
         return try NativeShortcutStructureEditor(compiled: original).planWrapping(
-            actionIndex, header: authored, prefix: Array(actions[0..<2]),
+            actionIndices ?? [actionIndex], header: authored, prefix: Array(actions[0..<2]),
             suffix: [actions[3]], generatedNumberPositions: [])
     }
 
@@ -66,7 +66,7 @@ enum NativeRepeatEachWrapping {
     }
 
     @MainActor
-    static func apply(_ items: [String], actionIndex: Int, transaction: CherriPreviewEditTransaction,
+    static func apply(_ items: [String], actionIndex: Int, actionIndices: [Int]? = nil, transaction: CherriPreviewEditTransaction,
                       operations: CherriPreviewEditTransaction.Operations,
                       isCurrent: () -> Bool,
                       prepared: ((NativeShortcutStructureEditor.Plan) -> Void)? = nil,
@@ -76,7 +76,7 @@ enum NativeRepeatEachWrapping {
         let request = try templateRequest(for: original, items: items)
         let template = try await operations.compile(request)
         guard !Task.isCancelled, isCurrent() else { return false }
-        let proposed = try plan(original: original, actionIndex: actionIndex, items: items, compiledTemplate: template)
+        let proposed = try plan(original: original, actionIndex: actionIndex, actionIndices: actionIndices, items: items, compiledTemplate: template)
         guard let source = proposed.source else { throw NativeStructureError.unsafeSource }
         let rebuildRequest = original.sourceRequest.replacingSource(source)
         let rebuilt = try await operations.compile(rebuildRequest)

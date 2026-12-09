@@ -55,7 +55,7 @@ enum NativeMenuWrapping {
                                         document: replaced.document)
     }
 
-    static func plan(original: CompiledShortcut, actionIndex: Int,
+    static func plan(original: CompiledShortcut, actionIndex: Int, actionIndices: [Int]? = nil,
                      configuration: Configuration,
                      compiledTemplate: CompiledShortcut) throws -> NativeShortcutStructureEditor.Plan {
         let request = try templateRequest(for: original, configuration: configuration)
@@ -108,7 +108,7 @@ enum NativeMenuWrapping {
         try requireMarker(actions.count - 2, mode: 2)
 
         return try NativeShortcutStructureEditor(compiled: original).planWrapping(
-            actionIndex, openingLines: configuration.openingLines,
+            actionIndices ?? [actionIndex], openingLines: configuration.openingLines,
             closingLines: configuration.closingLines,
             prefix: Array(actions[..<payload]),
             suffix: Array(actions[(payload + 1)..<(actions.count - 1)]),
@@ -129,7 +129,7 @@ enum NativeMenuWrapping {
     /// Preserve original source, document and generation across both real
     /// compiler requests, then publish exactly one fully verified edit.
     @MainActor
-    static func apply(_ configuration: Configuration, actionIndex: Int,
+    static func apply(_ configuration: Configuration, actionIndex: Int, actionIndices: [Int]? = nil,
                       transaction: CherriPreviewEditTransaction,
                       operations: CherriPreviewEditTransaction.Operations,
                       isCurrent: () -> Bool,
@@ -141,7 +141,7 @@ enum NativeMenuWrapping {
         guard !Task.isCancelled, isCurrent() else { return false }
         let template = try await operations.compile(request)
         guard !Task.isCancelled, isCurrent() else { return false }
-        let proposed = try plan(original: original, actionIndex: actionIndex,
+        let proposed = try plan(original: original, actionIndex: actionIndex, actionIndices: actionIndices,
                                 configuration: configuration, compiledTemplate: template)
         guard let source = proposed.source else { throw NativeStructureError.unsafeSource }
         guard !Task.isCancelled, isCurrent() else { return false }

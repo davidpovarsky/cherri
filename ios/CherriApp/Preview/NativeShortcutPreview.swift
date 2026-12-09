@@ -14,6 +14,7 @@ struct NativeShortcutPreview: View {
     var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
     var onStructureWrap: (Int, NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
+    var onStructureSelectionWrap: ([Int], NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
     var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
 
@@ -32,6 +33,8 @@ struct NativeShortcutPreview: View {
         let regions: [NativeSourceExpressionIndex.Region]
         var direct = false
     }
+    @State private var isSelectingActions = false
+    @State private var selectedActionIDs = Set<String>()
     @State private var sourceSelection: SourceSelection?
     @State private var wrapSelection: NativeStructureWrapSheet.Selection?
 
@@ -53,9 +56,11 @@ struct NativeShortcutPreview: View {
             let sourceRegions = snapshot.sourceRegions
             let mapped = snapshot.mapped
             let referenceContext = snapshot.referenceContext
+            let selected = actions.filter { selectedActionIDs.contains(actionIdentity($0.id)) }.map(\.id)
             ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 10) {
+                    selectionToolbar(planner: planner, selected: selected)
                     NativeWorkflowSettings(workflow: workflow, onEdit: onEdit)
                     if !sourceRegions.isEmpty {
                         Button {
@@ -70,7 +75,7 @@ struct NativeShortcutPreview: View {
                     }
                     ForEach(actions.map { IdentifiedAction(id: actionIdentity($0.id), action: $0) }) { item in
                         let action = item.action
-                        card(action, planner: planner, mapped: mapped[action.id] ?? [],
+                        card(action, planner: planner, selected: selected, mapped: mapped[action.id] ?? [],
                              actionMetadata: snapshot.metadata[action.identifier],
                              entries: snapshot.catalogByIdentifier[action.identifier] ?? [],
                              referenceContext: referenceContext, onJump: { index in
@@ -108,7 +113,10 @@ struct NativeShortcutPreview: View {
                     try? await Task.sleep(for: .milliseconds(140))
                 }
             }
-            .onChange(of: compiled.id) { _, _ in dragSession.finish() }
+            .onChange(of: compiled.id) { _, _ in
+                dragSession.finish()
+                selectedActionIDs.formIntersection(Set(actions.map { actionIdentity($0.id) }))
+            }
             .onChange(of: isPresented) { _, visible in if !visible { dragSession.finish() } }
             .onDisappear { dragSession.finish() }
             .background(.quaternary.opacity(0.15))
@@ -123,6 +131,9 @@ struct NativeShortcutPreview: View {
             }) { item in
                 NativeStructureWrapSheet(selection: item) { request in
                     guard item.compilationID == compiled.id else { throw NativeStructureError.stale }
+                    if let indices = item.actionIndices {
+                        return try await onStructureSelectionWrap(indices, request)
+                    }
                     return try await onStructureWrap(item.actionIndex, request)
                 }
                 .onAppear { NativeStructureWrapTrace.record("sheet-appeared", selection: item) }
@@ -146,7 +157,7 @@ struct NativeShortcutPreview: View {
                     pendingStructureCompilationID = nil
                 }
             } message: {
-                Text(NativePreviewControlText.text("Remove the selected authored action from the source?"))
+                Text(NativeInteractionText.text("Remove the selected authored actions from the source?"))
             }
             .alert(NativePreviewControlText.text("Cannot edit shortcut"), isPresented: Binding(
                 get: { structureError != nil },
@@ -166,7 +177,7 @@ struct NativeShortcutPreview: View {
         do {
             guard let planner else { throw NativeStructureError.unsupported }
             _ = try planner.plan(operation)
-            if case .remove = operation {
+            if operation.isRemoval {
                 pendingStructureEdit = operation
                 pendingStructureCompilationID = compiled.id
                 showStructureConfirmation = true
@@ -180,7 +191,7 @@ struct NativeShortcutPreview: View {
         }
     }
 
-    private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?,
+    private func card(_ action: NativeShortcutAction, planner: NativeShortcutStructureEditor?, selected: [Int],
                       mapped: [NativeSourceExpressionIndex.Region],
                       actionMetadata: NativePreviewActionMetadata?, entries: [CherriActionInfo],
                       referenceContext: NativeRichValue.Context, onJump: @escaping (Int) -> Void) -> some View {
@@ -194,12 +205,13 @@ struct NativeShortcutPreview: View {
             ?? model.displayName
         let hidden = Set(presentation?.structuralParameterKeys ?? ["UUID", "GroupingIdentifier", "WFControlFlowMode", "CustomOutputName"])
         let keys = action.parameters.keys.filter { !hidden.contains($0) }.sorted()
+        let dragged = selected.contains(action.id) ? selected : [action.id]
         return ActionBlockView(
             action: model,
             title: title,
             headerMinimumHeight: 44,
             icon: AnyView(NativeActionIcon(identifier: action.identifier)),
-            accessory: AnyView(actionControls(action, planner: planner, mapped: mapped)),
+            accessory: AnyView(actionControls(action, planner: planner, selected: selected, mapped: mapped)),
             content: keys.isEmpty && mapped.isEmpty ? nil : AnyView(
                 actionParameters(action, keys: keys, definition: definition,
                                  actionMetadata: actionMetadata, entries: entries,
@@ -207,12 +219,20 @@ struct NativeShortcutPreview: View {
             ),
             transformHeader: { header in
                 AnyView(header.modifier(NativeStructureDragSource(
-                    payload: NativeStructureDragPayload(compilationID: compiled.id, index: action.id),
-                    enabled: planner?.canEdit(action.id) == true, session: dragSession)))
+                    payload: NativeStructureDragPayload(compilationID: compiled.id, index: action.id,
+                                                        indices: dragged.count > 1 ? dragged : nil),
+                    enabled: planner?.canEditSelection(dragged) == true, session: dragSession)))
             }
         )
         .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay {
+            if selectedActionIDs.contains(actionIdentity(action.id)) {
+                RoundedRectangle(cornerRadius: 16).stroke(Color.accentColor, lineWidth: 2)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+            }
+        }
         .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(selectedActionIDs.contains(actionIdentity(action.id)) ? .isSelected : [])
         .accessibilityIdentifier("nativeAction_\(action.id)")
     }
 
@@ -220,6 +240,9 @@ struct NativeShortcutPreview: View {
                                 planner: NativeShortcutStructureEditor?,
                                 mapped: [NativeSourceExpressionIndex.Region]) -> some View {
         HStack(spacing: 0) {
+                if isSelectingActions, planner?.canEdit(action.id) == true {
+                    selectionButton(index: action.id)
+                }
                 if !mapped.isEmpty {
                     Button {
                         sourceSelection = .init(compiled: compiled, regions: mapped, direct: true)
@@ -233,36 +256,11 @@ struct NativeShortcutPreview: View {
                 }
                 if let planner, planner.canEdit(action.id) {
                     Menu {
-                        if let previous = planner.neighbor(of: action.id, after: false) {
-                            Button(NativePreviewControlText.text("Move Up"), systemImage: "arrow.up") {
-                                requestStructureEdit(.move(action.id, relativeTo: previous, after: false), planner: planner)
-                            }
-                        }
-                        if let next = planner.neighbor(of: action.id, after: true) {
-                            Button(NativePreviewControlText.text("Move Down"), systemImage: "arrow.down") {
-                                requestStructureEdit(.move(action.id, relativeTo: next, after: true), planner: planner)
-                            }
-                        }
-                        if planner.canDuplicate(action.id) {
-                            Button(NativePreviewControlText.text("Duplicate"), systemImage: "plus.square.on.square") {
-                                requestStructureEdit(.duplicate(action.id), planner: planner)
-                            }
-                        }
-                        if compiled.actualMode == "v2" {
-                            Section {
-                                ForEach(NativeStructureWrapRequest.Kind.allCases) { kind in
-                                    Button(NativeStructureWrapText.text(kind.rawValue), systemImage: kind.symbol) {
-                                        let selection = NativeStructureWrapSheet.Selection(
-                                            compilationID: compiled.id, actionIndex: action.id, kind: kind)
-                                        NativeStructureWrapTrace.record("menu-action", selection: selection)
-                                        wrapSelection = selection
-                                    }
-                                    .accessibilityIdentifier("nativeWrap_\(kind.id)_\(action.id)")
-                                }
-                            }
-                        }
-                        Button(NativePreviewControlText.text("Delete"), systemImage: "trash", role: .destructive) {
-                            requestStructureEdit(.remove(action.id), planner: planner)
+                        structureMenu(indices: selected.contains(action.id) ? selected : [action.id],
+                                      planner: planner, actionIndex: action.id)
+                        Button(NativeInteractionText.text("Select Actions"), systemImage: "checkmark.circle") {
+                            isSelectingActions = true
+                            selectedActionIDs.insert(actionIdentity(action.id))
                         }
                     } label: {
                         Image(systemName: "ellipsis")
@@ -274,6 +272,97 @@ struct NativeShortcutPreview: View {
                     .accessibilityHint(NativePreviewControlText.text("Move, duplicate, or delete this action when its source allows editing."))
                     .accessibilityIdentifier("nativeActionOptions_\(action.id)")
                 }
+        }
+    }
+
+    private func selectionButton(index: Int) -> some View {
+        let selected = selectedActionIDs.contains(actionIdentity(index))
+        return Button {
+            let id = actionIdentity(index)
+            if !selectedActionIDs.insert(id).inserted { selectedActionIDs.remove(id) }
+        } label: {
+            Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .modifier(CherriEditorControlStyle())
+        .accessibilityLabel(NativeInteractionText.text(selected ? "Deselect action" : "Select action"))
+        .accessibilityValue(NativeInteractionText.text(selected ? "Selected" : "Not selected"))
+        .accessibilityIdentifier("nativeActionSelect_\(index)")
+    }
+
+    private func selectionToolbar(planner: NativeShortcutStructureEditor?, selected: [Int]) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                if isSelectingActions {
+                    Text(NativeInteractionText.selected(selected.count)).font(.subheadline)
+                        .accessibilityIdentifier("nativeSelectionCount")
+                    Spacer()
+                    if let planner {
+                        Menu(NativeInteractionText.text("Selected Actions"), systemImage: "ellipsis.circle") {
+                            if let first = selected.first {
+                                structureMenu(indices: selected, planner: planner, actionIndex: first)
+                            }
+                            Button(NativeInteractionText.text("Clear Selection")) { selectedActionIDs.removeAll() }
+                        }
+                        .disabled(selected.isEmpty)
+                        .accessibilityIdentifier("nativeSelectionOptions")
+                    }
+                } else {
+                    Spacer()
+                }
+                Button(NativeInteractionText.text(isSelectingActions ? "Done Selecting" : "Select Actions")) {
+                    isSelectingActions.toggle()
+                    if !isSelectingActions { selectedActionIDs.removeAll() }
+                }
+                .modifier(CherriEditorControlStyle())
+                .accessibilityIdentifier("nativeSelectionToggle")
+            }
+            .frame(minHeight: 44)
+            if isSelectingActions, !selected.isEmpty, planner?.canEditSelection(selected) != true {
+                Text(NativeInteractionText.text("Select adjacent actions in the same group. A selected group includes its actions."))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("nativeSelectionScopeHint")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func structureMenu(indices: [Int], planner: NativeShortcutStructureEditor, actionIndex: Int) -> some View {
+        if planner.canEditSelection(indices) {
+            if let previous = planner.neighbor(ofSelection: indices, after: false) {
+                Button(NativePreviewControlText.text("Move Up"), systemImage: "arrow.up") {
+                    requestStructureEdit(.moveSelection(indices, boundary: .before(previous)), planner: planner)
+                }
+            }
+            if let next = planner.neighbor(ofSelection: indices, after: true) {
+                Button(NativePreviewControlText.text("Move Down"), systemImage: "arrow.down") {
+                    requestStructureEdit(.moveSelection(indices, boundary: .after(next)), planner: planner)
+                }
+            }
+            if planner.canDuplicateSelection(indices) {
+                Button(NativePreviewControlText.text("Duplicate"), systemImage: "plus.square.on.square") {
+                    requestStructureEdit(.duplicateSelection(indices), planner: planner)
+                }
+            }
+            if compiled.actualMode == "v2" {
+                Section {
+                    ForEach(NativeStructureWrapRequest.Kind.allCases) { kind in
+                        Button(NativeStructureWrapText.text(kind.rawValue), systemImage: kind.symbol) {
+                            let selection = NativeStructureWrapSheet.Selection(
+                                compilationID: compiled.id, actionIndex: actionIndex, kind: kind,
+                                actionIndices: indices.count > 1 ? indices : nil)
+                            NativeStructureWrapTrace.record("menu-action", selection: selection)
+                            wrapSelection = selection
+                        }
+                        .accessibilityIdentifier("nativeWrap_\(kind.id)_\(actionIndex)")
+                    }
+                }
+            }
+            Button(NativePreviewControlText.text("Delete"), systemImage: "trash", role: .destructive) {
+                requestStructureEdit(.removeSelection(indices), planner: planner)
+            }
+        } else {
+            Text(NativeInteractionText.text("Select adjacent actions in the same group. A selected group includes its actions."))
         }
     }
 

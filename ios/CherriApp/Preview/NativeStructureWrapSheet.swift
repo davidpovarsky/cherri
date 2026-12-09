@@ -14,6 +14,7 @@ struct NativeStructureWrapSheet: View {
         let compilationID: UUID
         let actionIndex: Int
         let kind: NativeStructureWrapRequest.Kind
+        var actionIndices: [Int]? = nil
     }
 
     private struct Choice: Identifiable {

@@ -70,7 +70,7 @@ enum NativeStructureWrapping {
                                         document: replaced.document)
     }
 
-    static func plan(original: CompiledShortcut, actionIndex: Int,
+    static func plan(original: CompiledShortcut, actionIndex: Int, actionIndices: [Int]? = nil,
                      wrapper: Wrapper, compiledTemplate: CompiledShortcut) throws
         -> NativeShortcutStructureEditor.Plan {
         let expectedRequest = try templateRequest(for: original, wrapper: wrapper)
@@ -117,7 +117,7 @@ enum NativeStructureWrapping {
                                 suffix: [actions[payloadIndex + 1]],
                                 generatedNumberPositions: generatedNumbers)
         return try NativeShortcutStructureEditor(compiled: original)
-            .planWrapping(actionIndex, header: template.header, prefix: template.prefix,
+            .planWrapping(actionIndices ?? [actionIndex], header: template.header, prefix: template.prefix,
                           suffix: template.suffix,
                           generatedNumberPositions: template.generatedNumberPositions)
     }
@@ -132,7 +132,7 @@ enum NativeStructureWrapping {
     /// A successful edit has one publication after two original compiles.
     /// Every suspension rechecks the exact transaction generation.
     @MainActor
-    static func apply(_ wrapper: Wrapper, actionIndex: Int,
+    static func apply(_ wrapper: Wrapper, actionIndex: Int, actionIndices: [Int]? = nil,
                       transaction: CherriPreviewEditTransaction,
                       operations: CherriPreviewEditTransaction.Operations,
                       isCurrent: () -> Bool,
@@ -144,7 +144,7 @@ enum NativeStructureWrapping {
         guard !Task.isCancelled, isCurrent() else { return false }
         let template = try await operations.compile(request)
         guard !Task.isCancelled, isCurrent() else { return false }
-        let plan = try Self.plan(original: original, actionIndex: actionIndex,
+        let plan = try Self.plan(original: original, actionIndex: actionIndex, actionIndices: actionIndices,
                             wrapper: wrapper, compiledTemplate: template)
         guard let source = plan.source else { throw NativeStructureError.unsafeSource }
         guard !Task.isCancelled, isCurrent() else { return false }

@@ -6,6 +6,8 @@ import CoreTransferable
 struct NativeStructureDragPayload: Codable, Transferable, Sendable, Equatable {
     let compilationID: UUID
     let index: Int
+    var indices: [Int]? = nil
+    var actionIndices: [Int] { indices ?? [index] }
     static let contentType = UTType(exportedAs: "org.cherrilang.native-structure-action", conformingTo: .json)
     static var transferRepresentation: some TransferRepresentation {
         CodableRepresentation(contentType: contentType)
@@ -132,7 +134,13 @@ struct NativeStructureDragSource: ViewModifier {
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
                 .onDrag { session.begin(payload) } preview: {
-                    content.padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                    VStack(alignment: .leading, spacing: 6) {
+                        content
+                        if payload.actionIndices.count > 1 {
+                            Text(NativeInteractionText.selected(payload.actionIndices.count)).font(.caption)
+                        }
+                    }
+                    .padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
@@ -171,7 +179,7 @@ struct NativeStructureDropTarget: ViewModifier {
                         .accessibilityHidden(true)
                 }
             }
-            .opacity(session.payload?.index == index ? 0.55 : 1)
+            .opacity(session.payload?.actionIndices.contains(index) == true ? 0.55 : 1)
             .animation(.easeInOut(duration: 0.15), value: session.hover)
             .onDrop(of: [NativeStructureDragPayload.contentType], delegate:
                 NativeStructureActionDropDelegate(compilationID: compilationID, index: index,
@@ -217,7 +225,9 @@ private struct NativeStructureActionDropDelegate: DropDelegate {
                     session.finish()
                     return
                 }
-                _ = receive(.moveTo(payload.index, boundary: boundary))
+                _ = receive(payload.actionIndices.count == 1
+                    ? .moveTo(payload.index, boundary: boundary)
+                    : .moveSelection(payload.actionIndices, boundary: boundary))
                 session.finish()
             }
         }

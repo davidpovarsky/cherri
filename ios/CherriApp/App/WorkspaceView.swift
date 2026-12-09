@@ -588,6 +588,11 @@ struct WorkspaceView: View {
                     onStructureWrap: { index, request in
                         try await handleStructureWrap(request, actionIndex: index, rendered: compiled)
                     },
+                    onStructureSelectionWrap: { indices, request in
+                        guard let first = indices.first else { throw NativeStructureError.unsupported }
+                        return try await handleStructureWrap(request, actionIndex: first,
+                                                             actionIndices: indices, rendered: compiled)
+                    },
                     onSourceParameterEdit: { edit in
                         try await handleSourceParameterEdit(edit, rendered: compiled)
                     }
@@ -1203,7 +1208,7 @@ struct WorkspaceView: View {
 
     @MainActor
     private func handleStructureWrap(_ request: NativeStructureWrapRequest, actionIndex: Int,
-                                     rendered: CompiledShortcut) async throws -> Bool {
+                                     actionIndices: [Int]? = nil, rendered: CompiledShortcut) async throws -> Bool {
         guard !isBusy, currentProviderBuildIssue == nil, let current = compiled,
               current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
             throw NativeStructureError.stale
@@ -1221,7 +1226,7 @@ struct WorkspaceView: View {
         }
         var identityOrder: [Int?]?
         let published = try await request.apply(
-            actionIndex: actionIndex, transaction: transaction,
+            actionIndex: actionIndex, actionIndices: actionIndices, transaction: transaction,
             isCurrent: { previewEditIsCurrent(transaction) },
             prepared: { identityOrder = $0.identityOrder },
             publish: { source, rebuilt in
