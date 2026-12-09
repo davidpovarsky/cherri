@@ -337,11 +337,10 @@ final class CherriSourceEditorSession: ObservableObject {
             let native = view.text ?? ""
             guard native.utf8.elementsEqual(current.source.utf8)
                     || native.utf8.elementsEqual(snapshot.source.utf8) else { throw Failure.sourceChanged }
-            // Replace the actual current storage in one editing transaction.
-            // This preserves UIKit's manager and existing keyboard undo targets.
+            // Replace the exact source span through UIKit's text input path.
             // The pinned storage delegate still updates highlighting and binding.
             if !native.utf8.elementsEqual(snapshot.source.utf8) {
-                replaceNativeStorage(snapshot.source, in: view)
+                guard replaceNativeSource(snapshot.source, in: view) else { throw Failure.publicationRejected }
             }
             guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw Failure.publicationRejected }
             // Only now, against the new storage, restore a valid UTF-16 selection.
@@ -364,8 +363,8 @@ final class CherriSourceEditorSession: ObservableObject {
                 writeSource(current.source)
                 if let restored = readSource?(), restored.matches(current),
                    editor === view, self.manager === manager, view.undoManager === manager {
-                    replaceNativeStorage(current.source, in: view)
-                    if let verified = currentSnapshot(), verified.matches(current) {
+                    if replaceNativeSource(current.source, in: view),
+                       let verified = currentSnapshot(), verified.matches(current) {
                         view.selectedRange = previousPosition.clamped(to: current.source)
                         view.setContentOffset(previousPosition.offset, animated: false)
                     }
@@ -375,22 +374,20 @@ final class CherriSourceEditorSession: ObservableObject {
         }
     }
 
-    private func replaceNativeStorage(_ source: String, in view: UITextView) {
-        let change = SourceReplacement(from: view.textStorage.string, to: source)
-        guard change.range.length > 0 || !change.text.isEmpty else { return }
-        let replace = {
-            view.textStorage.replaceCharacters(in: change.range, with: change.text)
-        }
-        if let content = view.textLayoutManager?.textContentManager {
-            // TextKit 2 synchronizes its element store at the transaction
-            // boundary, including when the code pane is not first responder.
-            content.performEditingTransaction(replace)
-        } else {
-            view.textStorage.beginEditing()
-            replace()
-            view.textStorage.endEditing()
-        }
-        NotificationCenter.default.post(name: UITextView.textDidChangeNotification, object: view)
+    private func replaceNativeSource(_ source: String, in view: UITextView) -> Bool {
+        let change = SourceReplacement(from: view.text ?? "", to: source)
+        guard change.range.length > 0 || !change.text.isEmpty else { return true }
+        let beginning = view.beginningOfDocument
+        guard let start = view.position(from: beginning, offset: change.range.location),
+              let end = view.position(from: beginning, offset: NSMaxRange(change.range)),
+              view.offset(from: beginning, to: start) == change.range.location,
+              view.offset(from: beginning, to: end) == NSMaxRange(change.range),
+              let range = view.textRange(from: start, to: end) else { return false }
+        // UITextInput keeps UIKit's change tracking and native Undo entries in
+        // sync. Direct storage mutation can reset the manager while registration
+        // is disabled, losing history and unbalancing the matching enable call.
+        view.replace(range, withText: change.text)
+        return true
     }
 
     private func refreshAvailability() {
