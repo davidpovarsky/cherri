@@ -140,6 +140,36 @@ def alter_json(raw, name, change):
 
 
 class R22PrivateOriginalControls(unittest.TestCase):
+    def test_actual_workflow_relative_arguments_use_original_cwd(self):
+        raw, summary, expected = synthetic_packet()
+        def relative_workflow_args(owner):
+            owner["effectivePythonArgv"][2] = "."
+            owner["effectivePythonArgv"][6] = "r22-public"
+            owner["actualProcessArgv"] = ["python3", "-B", *owner["effectivePythonArgv"]]
+        alter_json(raw, "owner-process.original.json", relative_workflow_args)
+        result = verifier.verify_packet(*pack(raw, summary, expected))
+        self.assertTrue(result["localVerificationPassed"])
+        self.assertEqual(result["originalMembersVerified"], 43)
+        self.assertFalse(result["nativeProcessInvoked"])
+        self.assertFalse(result["final179Acceptance"])
+
+    def test_relative_paths_cannot_retarget_owner_or_alias_private_root(self):
+        for argument, value, code in (
+                (2, "other-repository", "OWNER_COMMAND_ROUTE"),
+                (2, "..", "OWNER_COMMAND_ROUTE"),
+                (4, "private", "OWNER_ROOT_SEPARATION"),
+                (6, "../private", "OWNER_ROOT_SEPARATION"),
+                (6, "/synthetic/source/../private", "OWNER_ROOT_SEPARATION"),
+                (6, "/synthetic/private", "OWNER_ROOT_SEPARATION")):
+            with self.subTest(argument=argument, value=value):
+                raw, summary, expected = synthetic_packet()
+                def retarget(owner):
+                    owner["effectivePythonArgv"][argument] = value
+                    owner["actualProcessArgv"] = ["python3", "-B", *owner["effectivePythonArgv"]]
+                alter_json(raw, "owner-process.original.json", retarget)
+                with self.assertRaisesRegex(verifier.Rejected, code):
+                    verifier.verify_packet(*pack(raw, summary, expected))
+
     def test_complete_synthetic_packet_proves_only_parser_scope(self):
         raw, summary, expected = synthetic_packet()
         result = verifier.verify_packet(*pack(raw, summary, expected))

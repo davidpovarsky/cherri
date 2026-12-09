@@ -200,10 +200,17 @@ def verify_packet(plain, summary_raw, cipher, expected):
     args, actual = owner["effectivePythonArgv"], owner["actualProcessArgv"]
     require(len(args) == 7 and args[0] in ("tools/p10r3/observe_r22_native_gate.py",
             cwd + "/tools/p10r3/observe_r22_native_gate.py") and
-            args[1] == "--repo" and args[2] == cwd and args[3] == "--private" and
+            args[1] == "--repo" and args[2] in (cwd, ".") and args[3] == "--private" and
             args[5] == "--public" and len(actual) > len(args) and actual[-len(args):] == args,
             "OWNER_COMMAND_ROUTE")
     private, public, repo = (PurePosixPath(v) for v in (args[4], args[6], cwd))
+    # The original workflow passes --repo . and --public r22-public. Resolve
+    # that public path against the captured owner cwd, never this verifier's cwd.
+    # Parent segments cannot be resolved safely without the original filesystem.
+    require(all(".." not in path.parts for path in (private, public, repo)),
+            "OWNER_ROOT_SEPARATION")
+    if not public.is_absolute():
+        public = repo / public
     require(private.is_absolute() and public.is_absolute() and private != public and
             repo not in private.parents and private not in repo.parents and
             private not in public.parents and public not in private.parents,
