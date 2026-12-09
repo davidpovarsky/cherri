@@ -804,7 +804,7 @@ func publicationTestSealedFixture(t *testing.T, protocol string) (*finalProvenan
 }
 
 func TestPublicationSecurityOriginalPublicSealJoins(t *testing.T) {
-	for _, protocol := range []string{"cherri-project-prerequisite-observation/3", "cherri-ios-xcresult-summary/1"} {
+	for _, protocol := range []string{"cherri-project-prerequisite-observation/3", "cherri-ios-xcresult-summary/1", "cherri-ios-xcresult-summary/2"} {
 		t.Run(protocol, func(t *testing.T) {
 			in, expected, archives, originals := publicationTestSealedFixture(t, protocol)
 			if err := publicationValidateSealed(context.Background(), in, expected, archives); err != nil {
@@ -867,6 +867,9 @@ func TestPublicationSecurityOriginalPublicSealJoins(t *testing.T) {
 						o["sources"].(map[string]any)["files"].(map[string]any)["ios/scripts/verify_ios_xcresult_summary.py"].(map[string]any)["sha256"] = strings.Repeat("f", 64)
 					}, "CI04_PUBLIC_VALIDATOR_SOURCE_CHANGED"},
 					{"wrong authenticated artifact", func(o map[string]any) { o["artifact"].(map[string]any)["sha256"] = strings.Repeat("f", 64) }, "CI04_XCRESULT_PUBLIC_ARTIFACT"},
+					{"wrong encryption recipient source", func(o map[string]any) {
+						o["sources"].(map[string]any)["files"].(map[string]any)["tools/shortcuts-simulator-qa/xcode_environment_inventory_recipient.pem"].(map[string]any)["sha256"] = strings.Repeat("f", 64)
+					}, "CI04_PUBLIC_VALIDATOR_SOURCE_CHANGED"},
 				} {
 					t.Run(control.name, func(t *testing.T) {
 						oldContext, oldPublic := append([]byte{}, in.Bytes[proof.ExpectedContext]...), append([]byte{}, in.Bytes[proof.PublicVerification]...)
@@ -880,6 +883,41 @@ func TestPublicationSecurityOriginalPublicSealJoins(t *testing.T) {
 						ciTestObject(t, in, originals, proof.PublicVerification, public)
 						if err := publicationValidateSealed(context.Background(), in, expected, archives); err == nil || err.Error() != control.code {
 							t.Fatalf("specific original join was not causal: %v", err)
+						}
+					})
+				}
+				t.Run("failed original verifier cannot acquire seal credit", func(t *testing.T) {
+					old := append([]byte{}, in.Bytes[proof.PublicVerification]...)
+					defer ciTestPut(t, in, originals, proof.PublicVerification, old)
+					object, _ := in.object(proof.PublicVerification)
+					object["exitCode"] = 1
+					ciTestObject(t, in, originals, proof.PublicVerification, object)
+					if err := publicationValidateSealed(context.Background(), in, expected, archives); err == nil || err.Error() != "CI04_XCRESULT_PUBLIC_SEAL_PROCESS" {
+						t.Fatalf("failed verifier accepted: %v", err)
+					}
+				})
+				for _, control := range []struct {
+					name  string
+					key   string
+					value any
+				}{
+					{"schema mismatch", "schema", "cherri-ios-xcresult-summary/99"},
+					{"private intake overclaim", "privateIntakePerformed", true},
+					{"formal acceptance overclaim", "formalAcceptanceGranted", true},
+				} {
+					t.Run(control.name, func(t *testing.T) {
+						oldStdout, oldPublic := append([]byte{}, in.Bytes[proof.PublicStdout]...), append([]byte{}, in.Bytes[proof.PublicVerification]...)
+						defer ciTestPut(t, in, originals, proof.PublicStdout, oldStdout)
+						defer ciTestPut(t, in, originals, proof.PublicVerification, oldPublic)
+						stdout, _ := in.object(proof.PublicStdout)
+						stdout[control.key] = control.value
+						ciTestObject(t, in, originals, proof.PublicStdout, stdout)
+						public, _ := in.object(proof.PublicVerification)
+						public["stdoutSha256"] = in.Expected.Files[proof.PublicStdout].SHA256
+						public["stdout"] = stdout
+						ciTestObject(t, in, originals, proof.PublicVerification, public)
+						if err := publicationValidateSealed(context.Background(), in, expected, archives); err == nil || err.Error() != "CI04_XCRESULT_PUBLIC_SEAL_PROCESS" {
+							t.Fatalf("rehashed invalid verifier result accepted: %v", err)
 						}
 					})
 				}
@@ -897,6 +935,15 @@ func TestPublicationSecurityOriginalPublicSealJoins(t *testing.T) {
 				})
 			}
 		})
+	}
+}
+
+func TestPublicationSecurityUnsupportedPublicSealProtocol(t *testing.T) {
+	in, expected, archives, _ := publicationTestSealedFixture(t, "cherri-ios-xcresult-summary/99")
+	err := publicationValidateSealed(context.Background(), in, expected, archives)
+	var pending finalProvenancePending
+	if !errors.As(err, &pending) || err.Error() != "CI04_PUBLIC_SEAL_PROTOCOL_NOT_SUPPORTED" {
+		t.Fatalf("unsupported schema acquired publication credit: %v", err)
 	}
 }
 

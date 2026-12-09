@@ -1272,7 +1272,7 @@ func publicationValidateSealed(ctx context.Context, in *finalProvenanceInputs, e
 				if err = publicationHelperHashes(ctx, in, finalProvenanceObject(original, "sourceBoundValidationHelpers"), paths, false); err != nil {
 					return err
 				}
-			case "cherri-ios-xcresult-summary/1":
+			case "cherri-ios-xcresult-summary/1", "cherri-ios-xcresult-summary/2":
 				code, codeOK := finalProvenanceNumber(original, "exitCode")
 				stdout, err := ciIdentityReadOriginal(in, proof.PublicStdout, 32*1024)
 				if err != nil {
