@@ -103,10 +103,18 @@ final class CherriNativeRecoveryStructureBridgeTests: XCTestCase {
         let plan = try editor.plan(.moveTo(index, boundary: .after(call("wait(1)", in: original))))
         _ = try await verify(plan, original: original,
                              expected: "let message = text(\"שלום\")\nwait(1)\nshow(message)\n")
+        // The mapped text producer above is a valid capture (also exercised by
+        // CherriDominatingInputStructureBridgeTests). Keep the rejection oracle
+        // on a lowered producer without the required authored-input proof.
+        let unprovedSource = "let matches = containsText(\"abc\", text: \"a\")\nshow(matches)\n"
+        let unproved = try await compile(unprovedSource)
+        let unprovedIndex = try call("show(matches)", in: unproved)
+        XCTAssertTrue(try NativeShortcutStructureEditor(compiled: unproved).canEdit(unprovedIndex))
         let template = try await CherriCompiler.compile(
-            request: NativeStructureWrapping.templateRequest(for: original, wrapper: .conditional(true)))
+            request: NativeStructureWrapping.templateRequest(for: unproved, wrapper: .conditional(true)))
         XCTAssertThrowsError(try NativeStructureWrapping.plan(
-            original: original, actionIndex: index, wrapper: .conditional(true), compiledTemplate: template))
+            original: unproved, actionIndex: unprovedIndex, wrapper: .conditional(true), compiledTemplate: template))
+        XCTAssertEqual(unproved.sourceRequest.source, unprovedSource)
         XCTAssertEqual(original.sourceRequest.source, source)
     }
 

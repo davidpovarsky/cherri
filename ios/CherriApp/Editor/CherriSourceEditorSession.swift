@@ -42,13 +42,22 @@ final class CherriSourceEditorSession: ObservableObject {
             while suffix < min(old.count, new.count) - prefix,
                   old[old.count - suffix - 1] == new[new.count - suffix - 1] { suffix += 1 }
 
+            // Foundation splits CRLF into two composed sequences, while Swift
+            // and the source editor treat it as one Character. Never leave a
+            // publication endpoint between the two UTF-16 code units.
             func boundaryBefore(_ string: NSString, _ offset: Int) -> Int {
                 guard offset > 0, offset < string.length else { return offset }
-                return string.rangeOfComposedCharacterSequence(at: offset).location
+                let boundary = string.rangeOfComposedCharacterSequence(at: offset).location
+                if boundary > 0, string.character(at: boundary - 1) == 13,
+                   string.character(at: boundary) == 10 { return boundary - 1 }
+                return boundary
             }
             func boundaryAfter(_ string: NSString, _ offset: Int) -> Int {
                 guard offset > 0, offset < string.length else { return offset }
-                return NSMaxRange(string.rangeOfComposedCharacterSequence(at: offset - 1))
+                let boundary = NSMaxRange(string.rangeOfComposedCharacterSequence(at: offset - 1))
+                if boundary < string.length, string.character(at: boundary - 1) == 13,
+                   string.character(at: boundary) == 10 { return boundary + 1 }
+                return boundary
             }
             func commonPrefixBoundary(_ proposed: Int) -> Int {
                 var boundary = proposed
