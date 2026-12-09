@@ -67,7 +67,7 @@ struct NativeShortcutPreview: View {
             let selected = actions.filter { selectedActionIDs.contains(actionIdentity($0.id)) }.map(\.id)
             ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: 10) {
+                LazyVStack(spacing: NativeStructureDropGeometry.rowSpacing) {
                     selectionToolbar(planner: planner, selected: selected)
                     NativeWorkflowSettings(workflow: workflow, onEdit: onEdit)
                         .disabled(catalogSelection != nil)
@@ -127,7 +127,13 @@ struct NativeShortcutPreview: View {
             .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
             .onPreferenceChange(NativeStructureViewportHeight.self) { dragSession.viewportHeight = $0 }
             .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType],
-                    delegate: NativeStructureViewportDropDelegate(session: dragSession))
+                    delegate: NativeStructureViewportDropDelegate(
+                        compilationID: compiled.id, session: dragSession,
+                        boundary: { index, after in
+                            if index == actions.count, planner != nil { return .end }
+                            return planner?.insertionBoundary(at: index, after: after)
+                        }, receive: { requestStructureEdit($0, planner: planner) },
+                        receiveCatalog: requestCatalogInsert))
             .task(id: dragSession.scrollDirection) {
                 while !Task.isCancelled, dragSession.hasPayload, dragSession.scrollDirection != 0 {
                     let scrollableCount = actions.count + (planner == nil ? 0 : 1)

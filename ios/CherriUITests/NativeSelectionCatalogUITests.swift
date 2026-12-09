@@ -638,4 +638,96 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         try recoveryHistory("undoSourceButton", expected: original)
         try recoveryCompiled()
     }
+
+    private func recoveryGap(after previous: Int, before next: Int, sourceHeader: Int? = nil) throws -> CGPoint {
+        let upper = try recoveryField("nativeAction_\(previous)")
+        let lower = try recoveryField("nativeAction_\(next)")
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        if let sourceHeader {
+            let header = app.descendants(matching: .any).matching(identifier: "nativeActionDrag_\(sourceHeader)").firstMatch
+            var ready = false
+            // Match the existing six-gesture viewport budget. A title and the
+            // gap must be visible together, including in compact Both layouts.
+            for _ in 0..<6 {
+                let viewport = app.frame.intersection(preview.frame).insetBy(dx: 6, dy: 6)
+                let start = CGPoint(x: header.frame.midX, y: header.frame.midY)
+                let end = CGPoint(x: max(upper.frame.minX, lower.frame.minX) + 10,
+                                  y: (upper.frame.maxY + lower.frame.minY) / 2)
+                if header.exists && header.isHittable && upper.exists && lower.exists
+                    && viewport.contains(start) && viewport.contains(end) {
+                    ready = true
+                    break
+                }
+                if max(start.y, end.y) > viewport.maxY { preview.swipeUp() }
+                else if min(start.y, end.y) < viewport.minY { preview.swipeDown() }
+                else { break }
+            }
+            XCTAssertTrue(ready, "The measured title and gap must share the actual viewport")
+        }
+        let upperFrame = upper.frame, lowerFrame = lower.frame
+        let gap = lowerFrame.minY - upperFrame.maxY
+        XCTAssertGreaterThan(gap, 0, "The drop must land outside both actual card bounds")
+        XCTAssertLessThanOrEqual(gap, 12, "Use the observed adjacent row spacing, not a larger blank region")
+        let left = max(upperFrame.minX, lowerFrame.minX), right = min(upperFrame.maxX, lowerFrame.maxX)
+        XCTAssertGreaterThan(right, left)
+        let target = CGPoint(x: (left + right) / 2, y: (upperFrame.maxY + lowerFrame.minY) / 2)
+        XCTAssertTrue(app.frame.intersection(preview.frame).contains(target))
+        XCTAssertFalse(upperFrame.contains(target))
+        XCTAssertFalse(lowerFrame.contains(target))
+        let proof = XCTAttachment(string: "Upper card: \(upperFrame)\nLower card: \(lowerFrame)\nActual gap target: \(target)")
+        proof.name = "Measured drop strictly between native cards"
+        proof.lifetime = .keepAlways
+        add(proof)
+        return target
+    }
+
+    func testActualGapDropsMoveAndInsertBeforeFocusWithExactUndoRedo() throws {
+        original = "wait(1)\nwait(2)\nwait(3)\n"
+        try prepareDocument(hebrew: false, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        try recoveryBoth()
+        let header = try recoveryField("nativeActionDrag_0")
+        let target = try recoveryGap(after: 1, before: 2, sourceHeader: 0)
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        let start = CGPoint(x: header.frame.midX, y: header.frame.midY)
+        XCTAssertTrue(app.frame.intersection(preview.frame).contains(start))
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        attach("Native title before measured gap drop")
+        origin.withOffset(CGVector(dx: start.x, dy: start.y))
+            .press(forDuration: 1, thenDragTo: origin.withOffset(CGVector(dx: target.x, dy: target.y)),
+                   withVelocity: .slow, thenHoldForDuration: 0.2)
+        let moved = "wait(2)\nwait(1)\nwait(3)\n"
+        try recoveryObserve("Real title drop in gap before code focus", expected: moved)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: moved)
+        try recoveryCompiled()
+
+        let catalogTarget = try recoveryGap(after: 1, before: 2)
+        try button("nativeCatalogOpen").tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 8) && search.isHittable)
+        search.tap()
+        search.typeText("getClipboard")
+        let row = try recoveryField("paletteAction_getClipboard", scroll: false)
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            .press(forDuration: 1,
+                   thenDragTo: origin.withOffset(CGVector(dx: catalogTarget.x, dy: catalogTarget.y)),
+                   withVelocity: .slow, thenHoldForDuration: 0.2)
+        let inserted = "wait(2)\nwait(1)\ngetClipboard()\nwait(3)\n"
+        try recoveryObserve("Real shared catalog drop in gap before code focus", expected: inserted)
+        XCTAssertFalse(app.keyboards.firstMatch.exists)
+        XCTAssertTrue(wait(2) { !self.app.buttons["actionPaletteDoneButton"].exists })
+        try recoveryCompiled()
+        let restoredGap = try recoveryGap(after: 1, before: 2)
+        XCTAssertEqual(restoredGap.x, catalogTarget.x, accuracy: 3)
+        XCTAssertEqual(restoredGap.y, catalogTarget.y, accuracy: 3,
+                       "The measured insertion gap must retain its position after catalog search and sheet dismissal")
+        try recoveryHistory("undoSourceButton", expected: moved)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: inserted)
+        try recoveryCompiled()
+    }
 }
