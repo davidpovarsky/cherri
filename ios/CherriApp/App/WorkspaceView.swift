@@ -1223,6 +1223,7 @@ struct WorkspaceView: View {
         let published = try await request.apply(
             actionIndex: actionIndex, transaction: transaction,
             isCurrent: { previewEditIsCurrent(transaction) },
+            prepared: { identityOrder = $0.identityOrder },
             publish: { source, rebuilt in
                 try sourceEditor.publish(source, actionName: NativeStructureWrapText.text("Wrap"))
                 if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
@@ -1232,8 +1233,7 @@ struct WorkspaceView: View {
                 signedURL = nil
                 publishedBuildRequest = rebuilt.sourceRequest
                 lastBuildOutcome = "Build succeeded"
-            },
-            prepared: { identityOrder = $0.identityOrder }
+            }
         )
         if published { await refreshActionCatalog() }
         return published
