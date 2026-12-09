@@ -10,6 +10,7 @@ struct NativeShortcutPreview: View {
     let actionMetadataJSON: String?
     let isPresented: Bool
     let onEdit: (ShortcutPreviewEdit) -> Void
+    @Binding var selectedActionIDs: Set<String>
     var actionIdentities: [Int: UUID] = [:]
     var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
@@ -41,7 +42,6 @@ struct NativeShortcutPreview: View {
     @State private var catalogSelection: CatalogSelection?
     @State private var catalogDetent: PresentationDetent = .medium
     @State private var isSelectingActions = false
-    @State private var selectedActionIDs = Set<String>()
     @State private var sourceSelection: SourceSelection?
     @State private var wrapSelection: NativeStructureWrapSheet.Selection?
 
@@ -139,9 +139,9 @@ struct NativeShortcutPreview: View {
             }
             .onChange(of: compiled.id) { _, _ in
                 dragSession.finish()
-                // Keep absent selected identities while the shared Undo entry
-                // can restore them. Only visible identities enter any operation.
-                // Explicit Clear/Done or a new document clears the selection.
+                // Historical selection is owned by the exact source Undo entry.
+                // The current view never accumulates deleted-ID tombstones.
+                selectedActionIDs.formIntersection(actionIdentities.values.map(\.uuidString))
             }
             .onChange(of: isPresented) { _, visible in if !visible { dragSession.finish() } }
             .onDisappear { dragSession.finish() }

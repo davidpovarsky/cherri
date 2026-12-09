@@ -12,6 +12,7 @@ final class CherriActionIdentityHistoryTests: XCTestCase {
         var document: CherriDocument
         var compiled: CompiledShortcut
         var identities: [Int: UUID]
+        var selectedActionIDs = Set<String>()
         let manager = UndoManager()
         let history = CherriSourceUndoHistory()
         var pending: CherriActionIdentityRevision?
@@ -40,7 +41,7 @@ final class CherriActionIdentityHistoryTests: XCTestCase {
         let source = try XCTUnwrap(plan.source)
         let before = state.document.sourceUndoSnapshot
         let change = try CherriActionIdentityChange(documentID: before.documentID,
-            original: state.compiled, identities: state.identities,
+            original: state.compiled, identities: state.identities, selectedActionIDs: state.selectedActionIDs,
             updatedRequest: state.request.replacingSource(source),
             identityOrder: { _ in plan.identityOrder }, verify: plan.verify)
         try state.history.registerChange(from: before,
@@ -60,35 +61,46 @@ final class CherriActionIdentityHistoryTests: XCTestCase {
         let revision = try XCTUnwrap(state.pending)
         let rebuilt = try await CherriCompiler.compile(request: state.request)
         let identities = try revision.identities(for: rebuilt, documentID: state.document.sourceUndoSnapshot.documentID)
-        state.compiled = rebuilt; state.identities = identities; state.pending = nil
+        state.compiled = rebuilt; state.identities = identities
+        state.selectedActionIDs = revision.selection(for: identities); state.pending = nil
     }
 
     func testRepeatedIdentifierMoveRestoresLogicalIDsAcrossUndoRedo() async throws {
         let s = try await state("wait(1)\nwait(2)\nwait(3)")
         let before = s.identities
+        let selected = Set([try XCTUnwrap(before[0]).uuidString, try XCTUnwrap(before[1]).uuidString])
+        s.selectedActionIDs = selected
         try publish(.moveSelection([0, 1], boundary: .after(2)), in: s)
         try await compilePending(s)
         let after = s.identities
         XCTAssertEqual(after[0], before[2]); XCTAssertEqual(after[1], before[0]); XCTAssertEqual(after[2], before[1])
+        XCTAssertEqual(s.selectedActionIDs, selected)
         s.manager.undo(); try await compilePending(s)
         XCTAssertEqual(s.identities, before)
+        XCTAssertEqual(s.selectedActionIDs, selected)
         XCTAssertEqual(s.document.text, "wait(1)\nwait(2)\nwait(3)")
         s.manager.redo(); try await compilePending(s)
         XCTAssertEqual(s.identities, after)
+        XCTAssertEqual(s.selectedActionIDs, selected)
         XCTAssertTrue(s.failures.isEmpty)
     }
 
     func testDeleteRestoresTheRemovedOriginalIDsInsteadOfAllocatingNeighbors() async throws {
         let s = try await state("wait(1)\nwait(2)\nwait(3)")
         let before = s.identities
+        let selected = Set([try XCTUnwrap(before[0]).uuidString, try XCTUnwrap(before[1]).uuidString])
+        s.selectedActionIDs = selected
         try publish(.removeSelection([0, 1]), in: s)
         try await compilePending(s)
         let after = s.identities
         XCTAssertEqual(after[0], before[2])
+        XCTAssertTrue(s.selectedActionIDs.isEmpty, "Current selection cannot retain deleted IDs")
         s.manager.undo(); try await compilePending(s)
         XCTAssertEqual(s.identities, before)
+        XCTAssertEqual(s.selectedActionIDs, selected, "The exact Undo entry restores the removed selection")
         s.manager.redo(); try await compilePending(s)
         XCTAssertEqual(s.identities, after)
+        XCTAssertTrue(s.selectedActionIDs.isEmpty)
     }
 
     func testDuplicateReusesExactlyTheSameFreshCopyIDsOnRedo() async throws {
@@ -195,5 +207,30 @@ final class CherriActionIdentityHistoryTests: XCTestCase {
         XCTAssertEqual(other.source, change.before.snapshot.source)
         XCTAssertNil(change.revision(restoring: other))
         XCTAssertNil(change.revision(restoring: .init(documentID: UUID(), source: change.before.snapshot.source)))
+    }
+
+
+    func testSelectionMetadataDepartsWhenNativeHistoryEvictsItsEntry() async throws {
+        let s = try await state("wait(1)\nwait(2)\nwait(3)")
+        s.manager.levelsOfUndo = 1
+        s.selectedActionIDs = [try XCTUnwrap(s.identities[0]).uuidString]
+        weak var firstEntry: CherriActionIdentityChange?
+        do { firstEntry = try publish(.moveTo(0, boundary: .after(2)), in: s) }
+        try await compilePending(s)
+        XCTAssertNotNil(firstEntry)
+        try publish(.duplicateSelection([0]), in: s)
+        try await compilePending(s)
+        XCTAssertNil(firstEntry, "No parallel registry may retain evicted action graphs or selection")
+        XCTAssertTrue(s.selectedActionIDs.isSubset(of: Set(s.identities.values.map(\.uuidString))))
+    }
+
+    func testDocumentHistoryInvalidationReleasesCapturedGraphsAndSelection() async throws {
+        let s = try await state("wait(1)\nwait(2)")
+        weak var entry: CherriActionIdentityChange?
+        do { entry = try publish(.moveTo(0, boundary: .after(1)), in: s) }
+        try await compilePending(s)
+        XCTAssertNotNil(entry)
+        s.history.invalidate()
+        XCTAssertNil(entry, "Closing the existing history releases its identity metadata")
     }
 }

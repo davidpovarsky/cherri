@@ -10,6 +10,7 @@ final class CherriActionIdentityRevision {
     private let verify: (Data) throws -> Void
     private let resolveOrder: (Data) throws -> [Int?]
     private let originalIdentities: [Int: UUID]
+    private let selectedActionIDs: Set<String>
     private final class Allocation {
         var identities: [Int: UUID]?
         init(_ identities: [Int: UUID]? = nil) { self.identities = identities }
@@ -17,12 +18,14 @@ final class CherriActionIdentityRevision {
     private let allocation: Allocation
 
     init(documentID: UUID, request: CherriEditorBuildRequest, actualMode: String,
-         originalIdentities: [Int: UUID], identityOrder: @escaping (Data) throws -> [Int?],
+         originalIdentities: [Int: UUID], selectedActionIDs: Set<String> = [],
+         identityOrder: @escaping (Data) throws -> [Int?],
          verify: @escaping (Data) throws -> Void, acceptedIdentities: [Int: UUID]? = nil) {
         snapshot = .init(documentID: documentID, source: request.source)
         self.request = request
         self.actualMode = actualMode
         self.originalIdentities = originalIdentities
+        self.selectedActionIDs = selectedActionIDs.intersection(originalIdentities.values.map(\.uuidString))
         resolveOrder = identityOrder
         self.verify = verify
         allocation = Allocation(acceptedIdentities)
@@ -33,6 +36,7 @@ final class CherriActionIdentityRevision {
         self.request = request
         actualMode = revision.actualMode
         originalIdentities = revision.originalIdentities
+        selectedActionIDs = revision.selectedActionIDs
         resolveOrder = revision.resolveOrder
         verify = revision.verify
         allocation = revision.allocation
@@ -57,6 +61,12 @@ final class CherriActionIdentityRevision {
         default: return nil
         }
         return CherriActionIdentityRevision(rebinding: self, to: restored)
+    }
+
+    /// Only the selected identities visible in this exact revision enter UI
+    /// state. Removed selections live only in their existing native Undo entry.
+    func selection(for identities: [Int: UUID]) -> Set<String> {
+        selectedActionIDs.intersection(identities.values.map(\.uuidString))
     }
 
     func identities(for result: CompiledShortcut, documentID: UUID) throws -> [Int: UUID] {
@@ -98,6 +108,7 @@ final class CherriActionIdentityChange {
     let after: CherriActionIdentityRevision
 
     init(documentID: UUID, original: CompiledShortcut, identities: [Int: UUID],
+         selectedActionIDs: Set<String> = [],
          updatedRequest: CherriEditorBuildRequest,
          identityOrder: @escaping (Data) throws -> [Int?], verify: @escaping (Data) throws -> Void) throws {
         let actions = try NativeShortcutAction.decode(original.plist)
@@ -108,10 +119,10 @@ final class CherriActionIdentityChange {
         let originalOrder = actions.map { Optional($0.id) }
         let originalVerifier = try NativeShortcutStructureEditor(compiled: original).originalGraphVerifier()
         before = CherriActionIdentityRevision(documentID: documentID, request: original.sourceRequest,
-            actualMode: original.actualMode, originalIdentities: identities,
+            actualMode: original.actualMode, originalIdentities: identities, selectedActionIDs: selectedActionIDs,
             identityOrder: { _ in originalOrder }, verify: originalVerifier, acceptedIdentities: identities)
         after = CherriActionIdentityRevision(documentID: documentID, request: updatedRequest,
-            actualMode: original.actualMode, originalIdentities: identities,
+            actualMode: original.actualMode, originalIdentities: identities, selectedActionIDs: selectedActionIDs,
             identityOrder: identityOrder, verify: verify)
     }
 

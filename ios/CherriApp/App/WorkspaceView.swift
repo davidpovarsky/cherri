@@ -62,6 +62,7 @@ struct WorkspaceView: View {
     @AppStorage("Cherri.workspaceCodeFraction") private var codeFraction = 0.5
     @State private var compiled: CompiledShortcut?
     @State private var actionIdentities: [Int: UUID] = [:]
+    @State private var selectedActionIDs = Set<String>()
     @State private var liveSourceEdits: CherriLiveSourceEdits?
     @State private var sourceEditAuthorizations: [CherriLiveSourceEdits] = []
     @State private var structuralValidation: CherriActionIdentityRevision?
@@ -233,6 +234,7 @@ struct WorkspaceView: View {
                     || compiled?.sourceRequest.mode != request.mode {
                     compiled = nil
                     actionIdentities = [:]
+                    selectedActionIDs.removeAll()
                     sourceEditAuthorizations = []
                 }
             }
@@ -462,7 +464,8 @@ struct WorkspaceView: View {
 
     @MainActor
     private func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil,
-                                  restoredIdentities: [Int: UUID]? = nil) {
+                                  restoredIdentities: [Int: UUID]? = nil,
+                                  restoredSelection: Set<String>? = nil) {
         if let edits = liveSourceEdits, edits.request == result.sourceRequest {
             rememberSourceAuthorization(edits)
         }
@@ -483,6 +486,8 @@ struct WorkspaceView: View {
             }
         }
         actionIdentities = identities
+        selectedActionIDs = (restoredSelection ?? selectedActionIDs)
+            .intersection(identities.values.map(\.uuidString))
         compiled = result
     }
 
@@ -577,6 +582,7 @@ struct WorkspaceView: View {
                     onEdit: { edit in
                         handlePreviewEdit(edit, rendered: compiled)
                     },
+                    selectedActionIDs: $selectedActionIDs,
                     actionIdentities: actionIdentities,
                     scalarValues: liveSourceEdits?.scalarValues ?? [:],
                     onStructureEdit: { operation in
@@ -909,13 +915,17 @@ struct WorkspaceView: View {
             else { return }
 
             let restoredIdentities: [Int: UUID]?
+            let restoredSelection: Set<String>?
             if let validation = structuralValidation, validation.request == request {
-                restoredIdentities = try validation.identities(for: result,
+                let identities = try validation.identities(for: result,
                     documentID: document.sourceUndoSnapshot.documentID)
+                restoredIdentities = identities
+                restoredSelection = validation.selection(for: identities)
             } else {
                 restoredIdentities = nil
+                restoredSelection = nil
             }
-            adoptCompilation(result, restoredIdentities: restoredIdentities)
+            adoptCompilation(result, restoredIdentities: restoredIdentities, restoredSelection: restoredSelection)
             structuralValidation = nil
             liveSourceEdits = nil
             publishedBuildRequest = request
@@ -1215,7 +1225,8 @@ struct WorkspaceView: View {
                 let identities = try revision.identities(for: rebuilt,
                     documentID: document.sourceUndoSnapshot.documentID)
                 guard isCurrent() else { return }
-                adoptCompilation(rebuilt, restoredIdentities: identities)
+                adoptCompilation(rebuilt, restoredIdentities: identities,
+                    restoredSelection: revision.selection(for: identities))
                 structuralValidation = nil
                 publishedBuildRequest = request
                 lastBuildOutcome = "Build succeeded"
@@ -1241,7 +1252,7 @@ struct WorkspaceView: View {
         guard snapshot.source.utf8.elementsEqual(rendered.sourceRequest.source.utf8),
               rendered.sourceRequest == currentBuildRequest else { throw NativeStructureError.stale }
         let change = try CherriActionIdentityChange(documentID: snapshot.documentID,
-            original: rendered, identities: actionIdentities,
+            original: rendered, identities: actionIdentities, selectedActionIDs: selectedActionIDs,
             updatedRequest: rendered.sourceRequest.replacingSource(source),
             identityOrder: identityOrder, verify: verify)
         let published = try sourceEditor.publish(source, actionName: actionName, historyRestored: { restored in
@@ -1282,7 +1293,8 @@ struct WorkspaceView: View {
                 let identities = try revision.identities(for: rebuilt,
                     documentID: document.sourceUndoSnapshot.documentID)
                 if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                adoptCompilation(rebuilt, restoredIdentities: identities)
+                adoptCompilation(rebuilt, restoredIdentities: identities,
+                    restoredSelection: revision.selection(for: identities))
                 diagnostic = nil
                 diagnostics = []
                 signedURL = nil

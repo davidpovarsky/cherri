@@ -41,19 +41,27 @@ original compiler. Structural history also schedules validation when optional
 live preview is off. Current wrap transactions receive the same history binding;
 their existing compile-before-publication timing is a separate follow-up.
 
-The native selection set retains temporarily absent IDs within the document's
-mounted editor, so Undo of deletion can select the original restored actions.
-Only visible IDs enter any operation or count. Explicit Clear/Done and document
-identity changes clear selection. This is not permission to operate on hidden
-or generated actions.
+The selection lives beside the current UUID map in Workspace and is bound to
+the native view. Each existing Undo entry captures its own before/after
+selection. Current UI state contains only IDs of currently visible actions;
+deleting a selected action removes its current selection, and that exact
+historical entry restores it on Undo. Clear/Done clears current selection.
+Document identity changes clear current selection.
+
+Historical source, canonical graph, selection and UUID allocations are retained
+only by the existing native Undo entry, plus at most the active pending
+transaction. Each revision has one allocation map; rebinding shares it rather
+than adding per-source or per-revision cache entries. Native entry eviction or
+history invalidation releases this metadata. No deleted-ID tombstone set remains
+in the mounted view.
 
 ## Authored verification and remaining gates
 
-Nine new tests combine actual Core compilation with Foundation UndoManager:
+Eleven new tests combine actual Core compilation with Foundation UndoManager:
 repeated-identifier move, delete, duplicate, whole-group move, group duplicate,
 multiple successive entries, Undo/Redo before a late compilation, rejection of
 changed document context, and canonically equivalent but different Unicode
-source bytes. Two actual UITextView tests check callback ordering/source/caret
+source bytes, selection restoration, native history eviction, and history\ninvalidation. Two actual UITextView tests check callback ordering/source/caret
 integrity and refusal after stale source. Existing session/history tests remain
 unchanged.
 
