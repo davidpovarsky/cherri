@@ -589,6 +589,14 @@ enum CherriCompiler {
         }.value
     }
 
+    /// The parser-only source edit bridge is safe for immediate native input.
+    /// This shares the existing ABI; it does not compile or publish a shortcut.
+    static func editSourceNodeImmediately(source: String, actionIndex: Int,
+                                          paramLabel: String, newExpr: String) throws -> CherriSourceEditResponse {
+        try callEditSourceNodeBridge(source: source, actionIndex: actionIndex,
+                                     paramLabel: paramLabel, newExpr: newExpr)
+    }
+
     /// Native preview indices are not AST statement indices. Preserve the
     /// existing editSourceNode API for callers that actually own AST indices.
     static func editPreviewSource(compiled: CompiledShortcut, actionIndex: Int, parameterKey: String, newExpression: String) async throws -> CherriSourceEditResponse {

@@ -23,23 +23,43 @@ final class CherriSourceUndoHistory {
         case historyInvalidated
     }
 
-    private struct Entry {
-        let expected: Snapshot
+    @MainActor
+    private final class Entry {
+        var expected: Snapshot
         let replacement: Snapshot
         let actionName: String
         let current: @MainActor () -> Snapshot?
         let restore: @MainActor (Snapshot) -> Void
+        var restoreExpected: @MainActor (Snapshot) -> Void
         let rejected: @MainActor (Failure) -> Void
 
+        init(expected: Snapshot, replacement: Snapshot, actionName: String,
+             current: @escaping @MainActor () -> Snapshot?,
+             restore: @escaping @MainActor (Snapshot) -> Void,
+             rejected: @escaping @MainActor (Failure) -> Void) {
+            self.expected = expected
+            self.replacement = replacement
+            self.actionName = actionName
+            self.current = current
+            self.restore = restore
+            self.restoreExpected = restore
+            self.rejected = rejected
+        }
+
         var reversed: Entry {
-            Entry(expected: replacement, replacement: expected, actionName: actionName,
-                  current: current, restore: restore, rejected: rejected)
+            let reversed = Entry(expected: replacement, replacement: expected, actionName: actionName,
+                                 current: current, restore: restoreExpected, rejected: rejected)
+            reversed.restoreExpected = restore
+            return reversed
         }
     }
 
     private weak var manager: UndoManager?
     private var documentID: UUID?
     private var isRestoring = false
+    // One explicitly owned parameter presentation can advance its existing
+    // native Undo target. UIKit still owns the stack and all Undo/Redo ordering.
+    private var coalescing: (id: UUID, entry: Entry)?
 
     /// Call inside the synchronous publication block, immediately before writing
     /// `after.source`. The full-source compiler validation belongs to the caller.
@@ -52,6 +72,7 @@ final class CherriSourceUndoHistory {
         to after: Snapshot,
         using undoManager: UndoManager,
         actionName: String,
+        coalescingID: UUID? = nil,
         current: @escaping @MainActor () -> Snapshot?,
         restore: @escaping @MainActor (Snapshot) -> Void,
         rejected: @escaping @MainActor (Failure) -> Void
@@ -70,6 +91,17 @@ final class CherriSourceUndoHistory {
             documentID = before.documentID
         }
 
+        if let id = coalescingID, let active = coalescing,
+           active.id == id, active.entry.actionName == actionName,
+           active.entry.expected.matches(before), undoManager.canUndo,
+           undoManager.undoActionName == actionName {
+            active.entry.expected = after
+            // Undo restores the first native position; Redo restores the
+            // last accepted publication's position, including UTF-16 deltas.
+            active.entry.restoreExpected = restore
+            return true
+        }
+        coalescing = nil
         let entry = Entry(expected: after, replacement: before, actionName: actionName,
                           current: current, restore: restore, rejected: rejected)
         // Respect a group owned by UIKit. When invoked without one, create only
@@ -78,12 +110,14 @@ final class CherriSourceUndoHistory {
         if ownsGroup { undoManager.beginUndoGrouping() }
         register(entry, using: undoManager)
         if ownsGroup { undoManager.endUndoGrouping() }
+        if let id = coalescingID { coalescing = (id, entry) }
         return true
     }
 
     /// Remove only this adapter's entries when the document/manager departs.
     /// Other UIKit edits and other documents' targets are never cleared.
     func invalidate() {
+        coalescing = nil
         manager?.removeAllActions(withTarget: self)
         manager = nil
         documentID = nil
@@ -105,6 +139,7 @@ final class CherriSourceUndoHistory {
     }
 
     private func replay(_ entry: Entry) {
+        coalescing = nil
         guard let undoManager = manager, documentID == entry.expected.documentID else {
             entry.rejected(.differentDocument)
             return

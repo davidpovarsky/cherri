@@ -462,6 +462,13 @@ struct WorkspaceView: View {
             || liveSourceEdits?.matches(compiled: compiled, request: currentBuildRequest) == true
     }
 
+    private var sourceParameterDraftIssue: CompilationDiagnostic? {
+        guard let edits = liveSourceEdits, edits.request == currentBuildRequest,
+              edits.hasIncompleteExpression else { return nil }
+        return CompilationDiagnostic(message: NativeSourceExpressionIndex.Failure.invalidExpression.localizedDescription,
+                                     line: 1, column: 1)
+    }
+
     @MainActor
     private func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil,
                                   restoredIdentities: [Int: UUID]? = nil,
@@ -583,6 +590,7 @@ struct WorkspaceView: View {
                         handlePreviewEdit(edit, rendered: compiled)
                     },
                     selectedActionIDs: $selectedActionIDs,
+                    canEdit: previewCanEdit,
                     actionIdentities: actionIdentities,
                     scalarValues: liveSourceEdits?.scalarValues ?? [:],
                     onStructureEdit: { operation in
@@ -600,13 +608,12 @@ struct WorkspaceView: View {
                         try handleCatalogInsertion(actionID: actionID, boundary: boundary, rendered: compiled)
                     },
                     onSourceParameterEdit: { edit in
-                        try await handleSourceParameterEdit(edit, rendered: compiled)
+                        try handleSourceParameterEdit(edit, rendered: compiled)
                     }
                 )
                 // The document owns focus and draft identity. A compilation is
                 // replaceable derived data, not a new editor instance.
                 .id(document.sourceUndoSnapshot.documentID)
-                .allowsHitTesting(previewCanEdit)
             } else {
                 // A placeholder must not instantiate an invisible WKWebView.
                 // The editor remains the same sibling when compiled data arrives.
@@ -857,6 +864,13 @@ struct WorkspaceView: View {
         // A structural draft whose verification has not finished cannot be
         // submitted to signing. A successful ordinary Build clears this gate.
         guard !signed || structuralValidation == nil else { return }
+        if let issue = sourceParameterDraftIssue {
+            signedURL = nil
+            diagnostic = issue
+            diagnostics = [issue]
+            publishedBuildRequest = currentBuildRequest
+            return
+        }
         if let issue = currentProviderBuildIssue {
             compiled = nil
             signedURL = nil
@@ -1120,38 +1134,43 @@ struct WorkspaceView: View {
     }
 
     @MainActor
-    private func handleSourceParameterEdit(_ edit: NativeSourceParameterEdit, rendered: CompiledShortcut) async throws -> Bool {
-        guard !isBusy, currentProviderBuildIssue == nil,
-              let current = compiled, current.id == rendered.id,
-              rendered.sourceRequest == currentBuildRequest else {
+    private func handleSourceParameterEdit(_ edit: NativeSourceParameterEdit, rendered: CompiledShortcut) throws -> Bool {
+        guard !isBusy, currentProviderBuildIssue == nil, compiled != nil else {
             throw NativeSourceExpressionIndex.Failure.stale
+        }
+        let edits: CherriLiveSourceEdits
+        if let pending = liveSourceEdits, pending.original.id == edit.compilationID,
+           pending.request == currentBuildRequest {
+            edits = pending
+        } else if edit.compilationID == rendered.id, rendered.sourceRequest == currentBuildRequest {
+            edits = CherriLiveSourceEdits(original: rendered)
+        } else if let authorized = sourceEditAuthorizations.last(where: {
+            $0.original.id == edit.compilationID && $0.request == currentBuildRequest
+        }) {
+            // An open sheet retains its original source ranges across derived
+            // rebuilds. Only this exact accepted source revision may resume it.
+            edits = authorized
+        } else {
+            throw NativeSourceExpressionIndex.Failure.stale
+        }
+        let updated = try edits.applying(edit, current: currentBuildRequest, catalog: actionCatalog)
+        guard updated.request != currentBuildRequest else { return false }
+        try sourceEditor.publish(updated.request.source, actionName: "Edit Parameter",
+                                 coalescingID: edit.undoGroupID)
+        guard updated.request == currentBuildRequest else {
+            throw CherriLiveSourceEdits.Failure.stale
         }
         previewEditGeneration += 1
         buildRequestGeneration += 1
-        let transaction = CherriPreviewEditTransaction(
-            original: rendered, buildGeneration: buildRequestGeneration, editGeneration: previewEditGeneration
-        )
-        isApplyingPreviewEdit = true
-        defer {
-            if transaction.editGeneration == previewEditGeneration { isApplyingPreviewEdit = false }
-        }
-        let published = try await NativeSourceParameterTransaction.apply(
-            edit, transaction: transaction, catalog: actionCatalog,
-            compile: { try await CherriCompiler.compile(request: $0) },
-            isCurrent: { previewEditIsCurrent(transaction) },
-            publish: { source, rebuilt in
-                try sourceEditor.publish(source, actionName: "Edit Parameter")
-                if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-                adoptCompilation(rebuilt)
-                diagnostic = nil
-                diagnostics = []
-                signedURL = nil
-                publishedBuildRequest = rebuilt.sourceRequest
-                lastBuildOutcome = "Build succeeded"
-            }
-        )
-        if published { await refreshActionCatalog() }
-        return published
+        isCompiling = false
+        liveSourceEdits = updated
+        if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = edits.original.sourceRequest.source }
+        signedURL = nil
+        diagnostic = sourceParameterDraftIssue
+        diagnostics = diagnostic.map { [$0] } ?? []
+        publishedBuildRequest = diagnostic == nil ? nil : currentBuildRequest
+        lastBuildOutcome = ""
+        return true
     }
 
     @MainActor

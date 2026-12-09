@@ -228,7 +228,7 @@ final class CherriSourceEditorSession: ObservableObject {
     /// Register immediately before the one synchronous publication. No second
     /// history is kept and neither the editor nor its native manager is replaced.
     @discardableResult
-    func publish(_ source: String, actionName: String,
+    func publish(_ source: String, actionName: String, coalescingID: UUID? = nil,
                  historyRestored: @escaping @MainActor (CherriSourceUndoHistory.Snapshot) -> Void = { _ in }) throws -> Bool {
         guard !publishing, let view = editor, view.window != nil,
               let manager, view.undoManager === manager,
@@ -241,7 +241,7 @@ final class CherriSourceEditorSession: ObservableObject {
         defer { publishing = false; refreshAvailability() }
         try history.registerChange(
             from: before, to: after, using: manager, actionName: actionName,
-            current: { [weak self, weak view, weak manager] in
+            coalescingID: coalescingID, current: { [weak self, weak view, weak manager] in
                 guard let self, let view, let manager, self.editor === view,
                       self.manager === manager else { return nil }
                 return self.currentSnapshot()

@@ -11,6 +11,7 @@ struct NativeShortcutPreview: View {
     let isPresented: Bool
     let onEdit: (ShortcutPreviewEdit) -> Void
     @Binding var selectedActionIDs: Set<String>
+    var canEdit = true
     var actionIdentities: [Int: UUID] = [:]
     var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
@@ -18,7 +19,7 @@ struct NativeShortcutPreview: View {
     var onStructureSelectionWrap: ([Int], NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
     var onCatalogInsert: (String, NativeStructureInsertionBoundary) throws -> Bool = { _, _ in false }
-    var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
+    var onSourceParameterEdit: (NativeSourceParameterEdit) throws -> Bool = { _ in false }
 
     private struct IdentifiedAction: Identifiable {
         let id: String
@@ -148,6 +149,9 @@ struct NativeShortcutPreview: View {
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
             }
+            // Derived preview rows may be stale while an expression sheet
+            // continues authorized edits against its immutable source anchor.
+            .allowsHitTesting(canEdit)
             .sheet(item: $catalogSelection) { item in
                 catalogSheet(item)
             }
