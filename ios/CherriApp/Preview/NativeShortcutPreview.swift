@@ -237,7 +237,7 @@ struct NativeShortcutPreview: View {
     }
 
     private func actionControls(_ action: NativeShortcutAction,
-                                planner: NativeShortcutStructureEditor?,
+                                planner: NativeShortcutStructureEditor?, selected: [Int],
                                 mapped: [NativeSourceExpressionIndex.Region]) -> some View {
         HStack(spacing: 0) {
                 if isSelectingActions, planner?.canEdit(action.id) == true {
