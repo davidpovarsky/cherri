@@ -56,7 +56,7 @@ final class CherriNativeWrappingBridgeTests: XCTestCase {
             throw error
         }
         XCTAssertEqual(rebuilt.actualMode, "v2")
-        XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+        XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
         XCTAssertNil(rebuilt.signedShortcut)
         let added: Int
         switch wrapper { case .conditional: added = 3; case .repeatCount: added = 2 }
@@ -141,11 +141,19 @@ final class CherriNativeWrappingBridgeTests: XCTestCase {
     }
 
     func testExternalProducerDependencyIsRejectedBeforePublication() async throws {
-        let original = try await compile("let message = text(\"outside\")\nif true {\n  text(message)\n  wait(11)\n}\nwait(7)\n")
+        // This lowered result lacks the authored-input proof required for
+        // capture. A mapped, dominating text producer is accepted below.
+        let original = try await compile("let message = containsText(\"abc\", text: \"a\")\nif true {\n  text(message)\n  wait(11)\n}\nwait(7)\n")
         do {
             _ = try await plan(original, index: group(in: original), wrapper: .repeatCount(2))
             XCTFail("A wrapper must not guess the scope of an external dependency")
         } catch NativeStructureError.unsupported { }
+    }
+
+    func testDominatingExternalProducerWrapPreservesOriginalReferenceGraph() async throws {
+        let source = "let message = text(\"outside\")\nif true {\n  text(message)\n  wait(11)\n}\nwait(7)\n"
+        try await check(source, wrapper: .repeatCount(2),
+                        expected: "let message = text(\"outside\")\nrepeat 2 {\nif true {\n  text(message)\n  wait(11)\n}\n}\nwait(7)\n")
     }
 
     func testContextBoundForItemIsRejected() async throws {
@@ -261,7 +269,7 @@ final class CherriNativeWrappingBridgeTests: XCTestCase {
                 publications += 1
                 XCTAssertEqual(source, "repeat 2 {\nwait(9)\n}\nwait(7)\n")
                 XCTAssertEqual(rebuilt.sourceRequest, original.sourceRequest.replacingSource(source))
-                XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+                XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
             })
         XCTAssertTrue(applied)
         XCTAssertEqual(compiles, 2)

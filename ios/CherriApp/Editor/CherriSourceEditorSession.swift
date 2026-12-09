@@ -42,13 +42,22 @@ final class CherriSourceEditorSession: ObservableObject {
             while suffix < min(old.count, new.count) - prefix,
                   old[old.count - suffix - 1] == new[new.count - suffix - 1] { suffix += 1 }
 
+            // Foundation splits CRLF into two composed sequences, while Swift
+            // and the source editor treat it as one Character. Never leave a
+            // publication endpoint between the two UTF-16 code units.
             func boundaryBefore(_ string: NSString, _ offset: Int) -> Int {
                 guard offset > 0, offset < string.length else { return offset }
-                return string.rangeOfComposedCharacterSequence(at: offset).location
+                let boundary = string.rangeOfComposedCharacterSequence(at: offset).location
+                if boundary > 0, string.character(at: boundary - 1) == 13,
+                   string.character(at: boundary) == 10 { return boundary - 1 }
+                return boundary
             }
             func boundaryAfter(_ string: NSString, _ offset: Int) -> Int {
                 guard offset > 0, offset < string.length else { return offset }
-                return NSMaxRange(string.rangeOfComposedCharacterSequence(at: offset - 1))
+                let boundary = NSMaxRange(string.rangeOfComposedCharacterSequence(at: offset - 1))
+                if boundary < string.length, string.character(at: boundary - 1) == 13,
+                   string.character(at: boundary) == 10 { return boundary + 1 }
+                return boundary
             }
             func commonPrefixBoundary(_ proposed: Int) -> Int {
                 var boundary = proposed
@@ -219,7 +228,7 @@ final class CherriSourceEditorSession: ObservableObject {
     /// Register immediately before the one synchronous publication. No second
     /// history is kept and neither the editor nor its native manager is replaced.
     @discardableResult
-    func publish(_ source: String, actionName: String,
+    func publish(_ source: String, actionName: String, coalescingID: UUID? = nil,
                  historyRestored: @escaping @MainActor (CherriSourceUndoHistory.Snapshot) -> Void = { _ in }) throws -> Bool {
         guard !publishing, let view = editor, view.window != nil,
               let manager, view.undoManager === manager,
@@ -232,7 +241,7 @@ final class CherriSourceEditorSession: ObservableObject {
         defer { publishing = false; refreshAvailability() }
         try history.registerChange(
             from: before, to: after, using: manager, actionName: actionName,
-            current: { [weak self, weak view, weak manager] in
+            coalescingID: coalescingID, current: { [weak self, weak view, weak manager] in
                 guard let self, let view, let manager, self.editor === view,
                       self.manager === manager else { return nil }
                 return self.currentSnapshot()

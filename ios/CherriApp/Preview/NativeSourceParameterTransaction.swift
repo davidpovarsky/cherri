@@ -12,14 +12,21 @@ struct NativeSourceParameterEdit: Sendable {
     let expectedExpression: String
     let replacement: String
     let origin: Origin
+    // Explicit raw expression input may temporarily be incomplete. This
+    // authorizes only the same original range and exact live revision chain.
+    let sourceDraft: Bool
+    let undoGroupID: UUID?
 
     init(compilationID: UUID, region: NativeSourceExpressionIndex.Region,
-         expectedExpression: String, replacement: String, origin: Origin = .sourceBrowser) {
+         expectedExpression: String, replacement: String, origin: Origin = .sourceBrowser,
+         sourceDraft: Bool = false, undoGroupID: UUID? = nil) {
         self.compilationID = compilationID
         self.region = region
         self.expectedExpression = expectedExpression
         self.replacement = replacement
         self.origin = origin
+        self.sourceDraft = sourceDraft
+        self.undoGroupID = undoGroupID
     }
 }
 
@@ -115,15 +122,16 @@ enum NativeSourceParameterTransaction {
         }
     }
 
-    @MainActor
-    static func apply(_ edit: NativeSourceParameterEdit,
-                      transaction: CherriPreviewEditTransaction,
-                      catalog: [CherriActionInfo],
-                      compile: (CherriEditorBuildRequest) async throws -> CompiledShortcut,
-                      isCurrent: () -> Bool,
-                      publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
-        guard !Task.isCancelled, isCurrent() else { return false }
-        let original = transaction.original
+    /// Validate and authorize exactly one original authored expression before
+    /// publishing any source bytes. Both live and compile-first callers use
+    /// the same map, native-card origin, parser and C-bridge guards.
+    struct Authorization {
+        let source: String
+        let isCompleteExpression: Bool
+    }
+
+    static func authorize(_ edit: NativeSourceParameterEdit, original: CompiledShortcut,
+                          catalog: [CherriActionInfo]) throws -> Authorization {
         let availableRegions = regions(compiled: original, catalog: catalog)
         guard original.actualMode == "v2", edit.compilationID == original.id,
               availableRegions.contains(edit.region) else {
@@ -133,36 +141,68 @@ enum NativeSourceParameterTransaction {
         guard index.text(edit.region.range).utf8.elementsEqual(edit.expectedExpression.utf8) else {
             throw NativeSourceExpressionIndex.Failure.stale
         }
-        if edit.replacement.utf8.elementsEqual(edit.expectedExpression.utf8) { return false }
         if edit.origin == .nativeCard {
-            // Card intent is captured by the UI, independently of this map.
-            // Recheck the existing call or named-collection join; missing
-            // metadata must not turn a card into a source-browser edit.
             let mapped = mappedRegions(compiled: original, all: availableRegions,
                                        actions: try NativeShortcutAction.decode(original.plist))
             guard mapped.values.filter({ $0.contains(edit.region) }).count == 1 else {
                 throw NativeSourceExpressionIndex.Failure.stale
             }
         }
-        try await validate(edit.replacement)
-        guard !Task.isCancelled, isCurrent() else { return false }
+        let complete: Bool
+        do {
+            try validateImmediately(edit.replacement)
+            complete = true
+        } catch NativeSourceExpressionIndex.Failure.invalidExpression {
+            guard edit.sourceDraft else { throw NativeSourceExpressionIndex.Failure.invalidExpression }
+            // An incomplete raw draft cannot use the compiler's replacement
+            // parser. Prove the immutable original expression instead; the
+            // ledger still checks every current byte and document revision.
+            try validateImmediately(edit.expectedExpression)
+            complete = false
+        }
         let source = try NativeSourceExpressionIndex.replacing(
             original.sourceRequest.source, range: edit.region.range, with: edit.replacement
         )
         if let target = try mappedArgument(compiled: original, region: edit.region, origin: edit.origin) {
-            // Every card argument and every mapped v3 browser argument uses
-            // the original C validator. Older authentic card maps retain
-            // their original versioned bridge contract.
-            let response = try await CherriCompiler.editPreviewSource(
+            let response = try CherriCompiler.editPreviewSourceImmediately(
                 compiled: original, actionIndex: target.index,
-                parameterKey: target.key, newExpression: edit.replacement
+                parameterKey: target.key,
+                newExpression: complete ? edit.replacement : edit.expectedExpression
             )
-            guard !Task.isCancelled, isCurrent() else { return false }
             guard response.ok, let validated = response.source,
-                  validated.utf8.elementsEqual(source.utf8) else {
+                  validated.utf8.elementsEqual((complete ? source : original.sourceRequest.source).utf8) else {
                 throw NativeSourceExpressionIndex.Failure.stale
             }
         }
+        return Authorization(source: source, isCompleteExpression: complete)
+    }
+
+    static func validateImmediately(_ expression: String) throws {
+        let wrapped = "(" + expression + ")"
+        let response = try CherriCompiler.editSourceNodeImmediately(
+            source: "show(\"NativeSourceExpressionProbe\")", actionIndex: 0,
+            paramLabel: "text", newExpr: wrapped
+        )
+        guard response.ok, let updated = response.source,
+              updated.utf8.elementsEqual(("show(" + wrapped + ")").utf8) else {
+            throw NativeSourceExpressionIndex.Failure.invalidExpression
+        }
+    }
+
+    @MainActor
+    static func apply(_ edit: NativeSourceParameterEdit,
+                      transaction: CherriPreviewEditTransaction,
+                      catalog: [CherriActionInfo],
+                      compile: (CherriEditorBuildRequest) async throws -> CompiledShortcut,
+                      isCurrent: () -> Bool,
+                      publish: (String, CompiledShortcut) throws -> Void) async throws -> Bool {
+        guard !Task.isCancelled, isCurrent() else { return false }
+        let original = transaction.original
+        let authorization = try authorize(edit, original: original, catalog: catalog)
+        guard authorization.isCompleteExpression else { throw NativeSourceExpressionIndex.Failure.invalidExpression }
+        guard !Task.isCancelled, isCurrent() else { return false }
+        let source = authorization.source
+        if source.utf8.elementsEqual(original.sourceRequest.source.utf8) { return false }
         let request = original.sourceRequest.replacingSource(source)
         let rebuilt = try await compile(request)
         guard !Task.isCancelled, isCurrent() else { return false }

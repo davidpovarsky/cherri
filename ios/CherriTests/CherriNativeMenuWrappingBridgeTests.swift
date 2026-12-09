@@ -56,7 +56,7 @@ final class CherriNativeMenuWrappingBridgeTests: XCTestCase {
             throw error
         }
         XCTAssertEqual(rebuilt.actualMode, "v2")
-        XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+        XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
         XCTAssertNil(rebuilt.signedShortcut)
         XCTAssertEqual(try NativeShortcutAction.decode(rebuilt.plist).count,
                        try NativeShortcutAction.decode(original.plist).count + 2 * configuration.choices.count + 1)
@@ -236,11 +236,19 @@ final class CherriNativeMenuWrappingBridgeTests: XCTestCase {
     }
 
     func testExternalProducerDependencyIsRejected() async throws {
-        let original = try await compile("let message = text(\"outside\")\nif true {\n  text(message)\n  wait(11)\n}\nwait(7)\n")
+        // Preserve rejection when the external result lacks a capture proof;
+        // the original mapped, dominating fixture is checked separately below.
+        let original = try await compile("let message = containsText(\"abc\", text: \"a\")\nif true {\n  text(message)\n  wait(11)\n}\nwait(7)\n")
         do {
             _ = try await plan(original, index: group(in: original), configuration: twoChoices)
             XCTFail("An external producer must not be silently moved into a conditional branch")
         } catch NativeStructureError.unsupported { }
+    }
+
+    func testDominatingExternalProducerMenuPreservesOriginalReferenceGraph() async throws {
+        let source = "let message = text(\"outside\")\nif true {\n  text(message)\n  wait(11)\n}\nwait(7)\n"
+        try await check(source, configuration: twoChoices,
+                        expected: "let message = text(\"outside\")\nmenu(\"Pick\") {\ncase \"Keep\" {\nif true {\n  text(message)\n  wait(11)\n}\n}\ncase \"Other\" {\nnothing()\n}\n}\nwait(7)\n")
     }
 
     func testImplicitOutsideConsumerIsRejected() async throws {
@@ -291,7 +299,7 @@ final class CherriNativeMenuWrappingBridgeTests: XCTestCase {
                 publications += 1
                 XCTAssertEqual(rebuilt.sourceRequest, original.sourceRequest.replacingSource(source))
                 XCTAssertTrue(rebuilt.sourceRequest.source.utf8.elementsEqual(source.utf8))
-                XCTAssertEqual(rebuilt.previewSourceMap?.version, 2)
+                XCTAssertEqual(rebuilt.previewSourceMap?.version, 3)
                 XCTAssertNil(rebuilt.signedShortcut)
             })
         XCTAssertTrue(applied)

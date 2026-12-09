@@ -1231,3 +1231,102 @@ extension NativeCrossScopeSourceEditingUITests {
         try recoveryRepeatEachWrap(hebrew: true)
     }
 }
+
+
+// Original P0 whole-group and catalog-choice gestures. The fixtures retain every
+// branch, choice, comment and source byte; all interactions use shipped controls.
+extension NativeCrossScopeSourceEditingUITests {
+    func testWholeIfHeaderDragPreservesBothBranchesAndNativeHistory() throws {
+        let group = "if true {\n  wait(11) // keep If body\n} else {\n  wait(12)\n}\n"
+        original = "wait(7)\n" + group
+        try prepareDocument(hebrew: false, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        // Original compiler: Wait0, Number1, If2, Wait3, Else4, Wait5, End6.
+        // Lifting the original If header must include both branches and its
+        // generated condition producer, without selecting any individual row.
+        try recoveryDrag(from: 2, to: 0, after: false)
+        try recoveryBoth()
+        let moved = group + "wait(7)\n"
+        try recoveryObserve("Whole If header moved both branches before Wait", expected: moved)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: moved)
+        try recoveryCompiled()
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    func testWholeMenuHeaderDragPreservesAllChoicesAndNativeHistory() throws {
+        let group = "menu(\"Pick a path\") {\ncase \"First\" {\n  wait(11) // keep Menu body\n}\ncase \"Second\" {\n  wait(12)\n}\n}\n"
+        original = "wait(7)\n" + group
+        try prepareDocument(hebrew: true, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        // Original compiler: Wait0, Menu1, Case2, Wait3, Case4, Wait5, End6.
+        try recoveryDrag(from: 1, to: 0, after: false)
+        try recoveryBoth()
+        let moved = group + "wait(7)\n"
+        try recoveryObserve("Whole Menu header moved every choice in Hebrew UI", expected: moved)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: moved)
+        try recoveryCompiled()
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    func testCatalogEnumPickerPublishesWireValueBeforeCodeFocusHebrew() throws {
+        original = "// שָׁלוֹם 👩‍💻\ngetDeviceDetail(\"Device Name\")\nwait(7)\n"
+        try prepareDocument(hebrew: true, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        let identifier = "nativeParameter_0_WFDeviceDetail"
+        let picker = try recoveryField(identifier)
+        XCTAssertEqual(picker.value as? String, "Device Name")
+        picker.tap()
+        let choice = app.descendants(matching: .any).matching(identifier: identifier + "_option_2")
+        XCTAssertTrue(wait(8) { self.visible(choice) != nil })
+        let option = try XCTUnwrap(visible(choice))
+        XCTAssertEqual(option.label, "Device Model", "The picker must display the original catalog wire value")
+        XCTAssertTrue(option.isEnabled && option.isHittable)
+        option.tap()
+        let changed = original.replacingOccurrences(of: "\"Device Name\"", with: "\"Device Model\"")
+        try recoveryObserve("Catalog choice published before Code focus or Build", expected: changed)
+        XCTAssertEqual(try recoveryField(identifier).value as? String, "Device Model")
+        try recoveryCompiled()
+
+        // Only after proving immediate publication do we focus the real editor
+        // and send physical-keyboard events through the native responder chain.
+        // These are the same single-step history endpoints as the button tests.
+        let editor = app.textViews["cherriCodeEditor"]
+        editor.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.typeKey("z", modifierFlags: .command)
+        try recoveryObserve("Command Z restored the original enum source", expected: original)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField(identifier).value as? String, "Device Name")
+        app.typeKey("z", modifierFlags: [.command, .shift])
+        try recoveryObserve("Shift Command Z restored the selected enum source", expected: changed)
+        try recoveryCompiled()
+        XCTAssertEqual(try recoveryField(identifier).value as? String, "Device Model")
+
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        app.typeKey("1", modifierFlags: .command)
+        XCTAssertTrue(wait(8) {
+            editor.exists && editor.isHittable && (!preview.exists || !preview.isHittable)
+        }, "Command 1 must show Code alone")
+        try recoveryObserve("Command 1 retained exact source", expected: changed)
+        app.typeKey("2", modifierFlags: .command)
+        XCTAssertTrue(wait(8) {
+            preview.exists && preview.isHittable && (!editor.exists || !editor.isHittable)
+        }, "Command 2 must show Visual alone")
+        XCTAssertEqual(try recoveryField(identifier).value as? String, "Device Model")
+        attach("Command 2 showed the original native preview")
+        app.typeKey("3", modifierFlags: .command)
+        XCTAssertTrue(wait(8) {
+            editor.exists && editor.isHittable && preview.exists && preview.isHittable
+        }, "Command 3 must restore Both without a toolbar tap")
+        try recoveryObserve("Command 3 restored Both with every source byte intact", expected: changed)
+    }
+}

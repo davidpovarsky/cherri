@@ -159,4 +159,26 @@ final class CherriSelectedActionsBridgeTests: XCTestCase {
         XCTAssertThrowsError(try editor.plan(.removeSelection([index, sentinel])))
         XCTAssertThrowsError(try editor.plan(.removeSelection([])))
     }
+
+    func testNestedGapUsesOriginalSourceBoundaryAndRejectsParentIntoItself() async throws {
+        let original = try await compile("wait(1)\nif true {\n  repeat 2 {\n    wait(3)\n    wait(4)\n  }\n}\nwait(9)\n")
+        let first = try call("wait(1)", in: original)
+        let left = try call("wait(3)", in: original), right = try call("wait(4)", in: original)
+        XCTAssertEqual(right, left + 1)
+        let editor = try NativeShortcutStructureEditor(compiled: original)
+        let markers = NativeStructureDropGeometry.gapMarkers(at: CGPoint(x: 100, y: 145),
+            frames: [left: CGRect(x: 50, y: 100, width: 210, height: 40),
+                     right: CGRect(x: 50, y: 150, width: 210, height: 40)], viewportHeight: 300)
+        let boundary = try XCTUnwrap(markers.lazy.compactMap {
+            editor.insertionBoundary(at: $0.index, after: $0.after)
+        }.first)
+        let plan = try editor.plan(.moveTo(first, boundary: boundary))
+        _ = try await verify(plan, original: original,
+            expected: "if true {\n  repeat 2 {\n    wait(3)\nwait(1)\n    wait(4)\n  }\n}\nwait(9)\n")
+        let parent = try XCTUnwrap(NativeShortcutAction.decode(original.plist).first {
+            $0.identifier == "is.workflow.actions.repeat.count" && $0.controlMode == 0
+        }).id
+        XCTAssertThrowsError(try editor.plan(.moveTo(parent, boundary: boundary)),
+            "A geometric gap must not bypass the original semantic prohibition on entering one's own group")
+    }
 }

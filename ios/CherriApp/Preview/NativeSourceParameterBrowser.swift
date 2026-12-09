@@ -3,11 +3,12 @@ import SwiftUI
 struct NativeSourceParameterBrowser: View {
     let compiled: CompiledShortcut
     let regions: [NativeSourceExpressionIndex.Region]
-    let onSave: (NativeSourceParameterEdit) async throws -> Bool
+    let onSave: (NativeSourceParameterEdit) throws -> Bool
     var direct: Bool = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
+    @State private var undoGroupID = UUID()
     @State private var active: NativeSourceExpressionIndex.Region?
 
     private var filtered: [NativeSourceExpressionIndex.Region] {
@@ -22,7 +23,7 @@ struct NativeSourceParameterBrowser: View {
                 expressionEditor(region)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(NativeSourceParameterText.text("Cancel")) { dismiss() }
+                            Button(NativeSourceParameterText.text("Close")) { dismiss() }
                         }
                     }
             } else {
@@ -67,14 +68,14 @@ struct NativeSourceParameterBrowser: View {
     private func expressionEditor(_ region: NativeSourceExpressionIndex.Region) -> some View {
         let original = expression(region)
         return NativeSourceExpressionView(title: region.label, original: original,
-                                           context: compiled.sourceRequest.source, offset: region.range.lowerBound) { updated in
-            let published = try await onSave(NativeSourceParameterEdit(
+                                           context: compiled.sourceRequest.source, offset: region.range.lowerBound,
+                                           onChange: { updated, sourceDraft in
+            _ = try onSave(NativeSourceParameterEdit(
                 compilationID: compiled.id, region: region, expectedExpression: original, replacement: updated,
-                origin: direct ? .nativeCard : .sourceBrowser
+                origin: direct ? .nativeCard : .sourceBrowser, sourceDraft: sourceDraft,
+                undoGroupID: undoGroupID
             ))
-            guard published else { throw NativeSourceExpressionIndex.Failure.stale }
-            dismiss()
-        }
+        }, onFinish: { dismiss() })
     }
 
     private func expression(_ region: NativeSourceExpressionIndex.Region) -> String {
@@ -89,23 +90,23 @@ struct NativeSourceParameterBrowser: View {
     }
 }
 
-/// A recursive, source-backed draft. Every row operates on byte ranges in
-/// the current expression. The parent document is untouched until Done.
+/// A recursive, source-backed editor. Structured inputs and raw source drafts
+/// publish through their original root range without waiting for Done or a
+/// compilation. Incomplete raw input remains visible in both the field and code.
 struct NativeSourceExpressionView: View {
     let title: String
     let original: String
     let context: String
     let offset: Int
-    let onSave: (String) async throws -> Void
+    let onChange: (String, Bool) throws -> Void
+    let onFinish: () -> Void
 
     @Environment(\.dismiss) private var dismiss
     @State private var draft: String
     @State private var child: Child?
     @State private var error: String?
-    @State private var validating = false
     @State private var showSource = false
     @State private var candidates: [NativeSourceVariableChoice] = []
-    @State private var saveTask: Task<Void, Never>?
 
     private struct Child: Identifiable {
         let id = UUID()
@@ -113,14 +114,17 @@ struct NativeSourceExpressionView: View {
         let range: Range<Int>
         let parent: String
         let completion: NativeSourceExpressionIndex.CompletionContext
+        var publishedParent: String?
     }
 
-    init(title: String, original: String, context: String, offset: Int, onSave: @escaping (String) async throws -> Void) {
+    init(title: String, original: String, context: String, offset: Int,
+         onChange: @escaping (String, Bool) throws -> Void, onFinish: @escaping () -> Void) {
         self.title = title
         self.original = original
         self.context = context
         self.offset = offset
-        self.onSave = onSave
+        self.onChange = onChange
+        self.onFinish = onFinish
         _draft = State(initialValue: original)
     }
 
@@ -159,7 +163,7 @@ struct NativeSourceExpressionView: View {
                     if !candidates.isEmpty {
                         Menu {
                             ForEach(candidates) { choice in
-                                Button(choice.name) { draft = choice.name }
+                                Button(choice.name) { updateDraft(choice.name) }
                             }
                         } label: {
                             Label(NativeSourceParameterText.text("Use Variable"), systemImage: "function")
@@ -169,11 +173,11 @@ struct NativeSourceExpressionView: View {
                         .accessibilityIdentifier("nativeSourceVariables")
                     }
                     Menu {
-                        Button(NativeSourceParameterText.text("Text")) { draft = "\"\"" }
-                        Button(NativeSourceParameterText.text("Number")) { draft = "0" }
-                        Button(NativeSourceParameterText.text("Boolean")) { draft = "false" }
-                        Button(NativeSourceParameterText.text("List")) { draft = "[]" }
-                        Button(NativeSourceParameterText.text("Dictionary")) { draft = "{}" }
+                        Button(NativeSourceParameterText.text("Text")) { updateDraft("\"\"") }
+                        Button(NativeSourceParameterText.text("Number")) { updateDraft("0") }
+                        Button(NativeSourceParameterText.text("Boolean")) { updateDraft("false") }
+                        Button(NativeSourceParameterText.text("List")) { updateDraft("[]") }
+                        Button(NativeSourceParameterText.text("Dictionary")) { updateDraft("{}") }
                         Button(NativeSourceParameterText.text("Expression")) { showSource = true }
                     } label: {
                         Label(NativeSourceParameterText.text("Change Type"), systemImage: "arrow.left.arrow.right")
@@ -184,7 +188,7 @@ struct NativeSourceExpressionView: View {
                 }
             }
             DisclosureGroup(NativeSourceParameterText.text("Source Expression"), isExpanded: $showSource) {
-                TextEditor(text: $draft)
+                TextEditor(text: liveDraft)
                     .font(.system(.body, design: .monospaced))
                     .frame(minHeight: 120)
                     .autocorrectionDisabled()
@@ -201,9 +205,6 @@ struct NativeSourceExpressionView: View {
                 }
             }
         }
-        .disabled(validating)
-        .interactiveDismissDisabled(validating)
-        .onDisappear { saveTask?.cancel() }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -211,11 +212,10 @@ struct NativeSourceExpressionView: View {
                 Button {
                     save()
                 } label: {
-                    if validating { ProgressView() }
-                    else { Text(NativeSourceParameterText.text("Done")) }
+                    Text(NativeSourceParameterText.text("Done"))
                 }
-                .disabled(validating || !changed || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .accessibilityLabel(NativeSourceParameterText.text(validating ? "Checking Value" : "Done"))
+                .disabled(!changed || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .accessibilityLabel(NativeSourceParameterText.text("Done"))
                 .accessibilityIdentifier("nativeSourceSave")
             }
         }
@@ -223,22 +223,25 @@ struct NativeSourceExpressionView: View {
             NavigationStack {
                 NativeSourceExpressionView(title: item.title,
                     original: String(decoding: Array(item.parent.utf8)[item.range], as: UTF8.self),
-                    context: item.completion.source, offset: item.completion.offset) { value in
-                    guard child?.id == item.id, draft.utf8.elementsEqual(item.parent.utf8) else {
+                    context: item.completion.source, offset: item.completion.offset,
+                    onChange: { value, sourceDraft in
+                    guard let active = child, active.id == item.id,
+                          draft.utf8.elementsEqual((active.publishedParent ?? item.parent).utf8) else {
                         throw NativeSourceExpressionIndex.Failure.stale
                     }
-                    try await NativeSourceParameterTransaction.validate(value)
-                    guard child?.id == item.id, draft.utf8.elementsEqual(item.parent.utf8),
-                          let current = NativeSourceCollection(draft) else {
-                        throw NativeSourceExpressionIndex.Failure.stale
-                    }
-                    draft = try current.replacing(item.range, with: value)
+                    // Each nested value is anchored to the parent's original
+                    // range; earlier publications may have changed its length.
+                    let updated = try NativeSourceExpressionIndex.replacing(
+                        item.parent, range: item.range, with: value
+                    )
+                    try onChange(updated, sourceDraft)
+                    draft = updated
                     error = nil
-                    child = nil
-                }
+                    child?.publishedParent = updated
+                }, onFinish: { child = nil })
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(NativeSourceParameterText.text("Cancel")) { child = nil }
+                        Button(NativeSourceParameterText.text("Close")) { child = nil }
                     }
                 }
             }
@@ -287,13 +290,13 @@ struct NativeSourceExpressionView: View {
     @ViewBuilder
     private var scalarField: some View {
         if draft == "true" || draft == "false" {
-            Toggle(NativeSourceParameterText.text("Enabled"), isOn: Binding(get: { draft == "true" }, set: { draft = $0 ? "true" : "false" }))
+            Toggle(NativeSourceParameterText.text("Enabled"), isOn: Binding(get: { draft == "true" }, set: { updateDraft($0 ? "true" : "false") }))
         } else if let text = plainString(draft) {
             TextField(NativeSourceParameterText.text("Text"), text: Binding(get: { plainString(draft) ?? text },
-                                            set: { draft = NativeSourceExpressionIndex.quoted($0) }), axis: .vertical)
+                                            set: { updateDraft(NativeSourceExpressionIndex.quoted($0)) }), axis: .vertical)
                 .accessibilityIdentifier("nativeSourceScalarInput")
         } else {
-            TextField(NativeSourceParameterText.text("Expression"), text: $draft, axis: .vertical)
+            TextField(NativeSourceParameterText.text("Expression"), text: liveDraft, axis: .vertical)
                 .accessibilityIdentifier("nativeSourceScalarInput")
                 .font(.system(.body, design: .monospaced))
                 .autocorrectionDisabled()
@@ -309,7 +312,7 @@ struct NativeSourceExpressionView: View {
     }
 
     private func attempt(_ update: () throws -> String) {
-        do { draft = try update(); error = nil }
+        do { updateDraft(try update()) }
         catch { self.error = message(for: error) }
     }
 
@@ -320,18 +323,31 @@ struct NativeSourceExpressionView: View {
         return NativeSourceParameterText.text(error.localizedDescription)
     }
 
+    private var liveDraft: Binding<String> {
+        Binding(get: { draft }, set: { updateDraft($0, sourceDraft: true) })
+    }
+
+    private func updateDraft(_ updated: String, sourceDraft: Bool = false) {
+        guard !draft.utf8.elementsEqual(updated.utf8) else { return }
+        draft = updated
+        do {
+            try onChange(updated, sourceDraft)
+            // The raw draft has already reached the document. Show the parser
+            // issue locally while its derived preview remains unavailable.
+            if sourceDraft { try NativeSourceParameterTransaction.validateImmediately(updated) }
+            error = nil
+        } catch {
+            self.error = message(for: error)
+        }
+    }
+
     private func save() {
-        let candidate = draft
-        validating = true
-        error = nil
-        saveTask = Task { @MainActor in
-            defer { validating = false; saveTask = nil }
-            do {
-                guard !Task.isCancelled, draft.utf8.elementsEqual(candidate.utf8) else { return }
-                try await onSave(candidate)
-            } catch {
-                self.error = message(for: error)
-            }
+        do {
+            try onChange(draft, false)
+            error = nil
+            onFinish()
+        } catch {
+            self.error = message(for: error)
         }
     }
 }

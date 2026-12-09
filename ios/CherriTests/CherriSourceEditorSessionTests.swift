@@ -108,6 +108,52 @@ final class CherriSourceEditorSessionTests: XCTestCase {
         XCTAssertEqual(h.box.restores, 2)
     }
 
+    func testCoalescedParameterSessionPreservesExactSourceAndNativePositions() async throws {
+        let before = "// שָׁלוֹם 👩‍💻\r\nshow(\"first\")\r\n"
+        let h = try await host(before)
+        defer { h.close() }
+        let closed = await wait { h.manager.groupingLevel == 0 }
+        XCTAssertTrue(closed)
+        guard closed else { return }
+        let automatic = h.manager.groupsByEvent
+        h.manager.groupsByEvent = false
+        defer { h.manager.groupsByEvent = automatic }
+        let selection = NSRange(location: before.utf16.count, length: 0)
+        h.editor.selectedRange = selection
+        let owner = UUID()
+        let sources = [
+            before.replacingOccurrences(of: "\"first\"", with: "\"\""),
+            before.replacingOccurrences(of: "\"first\"", with: "[\"ש"),
+            before.replacingOccurrences(of: "\"first\"", with: "[\"שלום e\u{301}\", \"👩‍💻\"]")
+        ]
+        for source in sources {
+            XCTAssertTrue(try h.box.session.publish(source, actionName: "Edit Parameter", coalescingID: owner))
+            exact(h, source)
+        }
+        let final = try XCTUnwrap(sources.last)
+        let finalSelection = h.editor.selectedRange
+        XCTAssertEqual(finalSelection, NSRange(location: final.utf16.count, length: 0))
+        h.manager.undo()
+        exact(h, before)
+        XCTAssertEqual(h.editor.selectedRange, selection)
+        h.manager.redo()
+        exact(h, final)
+        XCTAssertEqual(h.editor.selectedRange, finalSelection)
+
+        // A later presentation is a separate native Undo target even though
+        // it edits the same parameter and has the same user-facing action name.
+        let later = final + "// next presentation\r\n"
+        XCTAssertTrue(try h.box.session.publish(later, actionName: "Edit Parameter", coalescingID: UUID()))
+        h.manager.undo()
+        exact(h, final)
+        h.manager.undo()
+        exact(h, before)
+        h.manager.redo()
+        exact(h, final)
+        h.manager.redo()
+        exact(h, later)
+    }
+
     func testProgrammaticHistoryInterleavesWithActualKeyboardUndo() async throws {
         let before = "text(\"before\")\n"
         let h = try await host(before)

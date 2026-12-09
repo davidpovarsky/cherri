@@ -11,6 +11,7 @@ struct NativeShortcutPreview: View {
     let isPresented: Bool
     let onEdit: (ShortcutPreviewEdit) -> Void
     @Binding var selectedActionIDs: Set<String>
+    var canEdit = true
     var actionIdentities: [Int: UUID] = [:]
     var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
@@ -18,7 +19,7 @@ struct NativeShortcutPreview: View {
     var onStructureSelectionWrap: ([Int], NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
     var onCatalogInsert: (String, NativeStructureInsertionBoundary) throws -> Bool = { _, _ in false }
-    var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
+    var onSourceParameterEdit: (NativeSourceParameterEdit) throws -> Bool = { _ in false }
 
     private struct IdentifiedAction: Identifiable {
         let id: String
@@ -66,7 +67,7 @@ struct NativeShortcutPreview: View {
             let selected = actions.filter { selectedActionIDs.contains(actionIdentity($0.id)) }.map(\.id)
             ScrollViewReader { proxy in
             ScrollView {
-                LazyVStack(spacing: 10) {
+                LazyVStack(spacing: NativeStructureDropGeometry.rowSpacing) {
                     selectionToolbar(planner: planner, selected: selected)
                     NativeWorkflowSettings(workflow: workflow, onEdit: onEdit)
                         .disabled(catalogSelection != nil)
@@ -126,7 +127,13 @@ struct NativeShortcutPreview: View {
             .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
             .onPreferenceChange(NativeStructureViewportHeight.self) { dragSession.viewportHeight = $0 }
             .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType],
-                    delegate: NativeStructureViewportDropDelegate(session: dragSession))
+                    delegate: NativeStructureViewportDropDelegate(
+                        compilationID: compiled.id, session: dragSession,
+                        boundary: { index, after in
+                            if index == actions.count, planner != nil { return .end }
+                            return planner?.insertionBoundary(at: index, after: after)
+                        }, receive: { requestStructureEdit($0, planner: planner) },
+                        receiveCatalog: requestCatalogInsert))
             .task(id: dragSession.scrollDirection) {
                 while !Task.isCancelled, dragSession.hasPayload, dragSession.scrollDirection != 0 {
                     let scrollableCount = actions.count + (planner == nil ? 0 : 1)
@@ -148,6 +155,9 @@ struct NativeShortcutPreview: View {
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
             }
+            // Derived preview rows may be stale while an expression sheet
+            // continues authorized edits against its immutable source anchor.
+            .allowsHitTesting(canEdit)
             .sheet(item: $catalogSelection) { item in
                 catalogSheet(item)
             }
@@ -504,7 +514,12 @@ struct NativeShortcutPreview: View {
                     if let scalar = NativePreviewScalar.decode(value) {
                         NativeScalarField(label: label,
                                           identifier: "nativeParameter_\(action.id)_\(key)",
-                                          value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar, isPresented: isPresented) { edited in
+                                          value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar,
+                                          isPresented: isPresented,
+                                          options: NativeParameterOptions.values(
+                                            action: action, key: key,
+                                            value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar,
+                                            entries: entries, mapped: mapped, sourceMap: compiled.previewSourceMap)) { edited in
                             onEdit(.actionParameter(actionIndex: action.id, key: key, value: edited))
                         }
                     } else if key != "WFItems", let rich = NativeRichValue.decode(value, context: referenceContext) {

@@ -183,13 +183,13 @@ def validate_group(value, *, signal_record=False):
                                     False if value["state"] == "ABSENT" else None))
 
 
-def validate_capture(command, receipt, raw, protocol):
+def validate_capture(command, receipt, raw, protocol, *, prefix="xcresult-summary"):
     protocol.exact_keys(command, {"schema", "argv", "allowanceMs",
                                   "result", "exitCode", "elapsedMs", "capture"})
     require(command["schema"] == protocol.SCHEMA and command["allowanceMs"] == 20000
             and type(command["allowanceMs"]) is int and
             command["result"] == receipt["captureResult"] and
-            protocol.integer(command["elapsedMs"], 0, 60000) and
+            protocol.integer(command["elapsedMs"], 0, protocol.BUDGETS["postTestMs"]) and
             (command["exitCode"] is None or protocol.integer(command["exitCode"], -255, 255)))
     capture = command["capture"]
     protocol.exact_keys(capture, {
@@ -218,7 +218,7 @@ def validate_capture(command, receipt, raw, protocol):
         require(type(row["overflow"]) is bool and row["overflow"] is False
                 and type(row["eof"]) is bool)
         protocol.validate_digest({k: row[k] for k in ("bytes", "sha256")}, protocol.STREAM_LIMIT)
-        expected = protocol.digest_record(raw["xcresult-summary." + name])
+        expected = protocol.digest_record(raw[prefix + "." + name])
         require({k: row[k] for k in ("bytes", "sha256")} == expected and
                 receipt["streams"][name] == {**expected, "complete": row["eof"]})
     require(command["result"] != "OUTPUT_OVERFLOW")
@@ -284,18 +284,24 @@ def private_intake(artifact_path, plaintext_path, expected, protocol):
     command = protocol.json_value(members["command.json"])
     require(command.get("argv") == protocol.summary_command(marker["resultPath"]))
     validate_capture(command, receipt, members, protocol)
+    test_command = protocol.json_value(members["tests-command.json"])
+    require(test_command.get("argv") == protocol.tests_command(marker["resultPath"]))
+    validate_capture(test_command, receipt["tests"], members, protocol, prefix="xcresult-tests")
     require(protocol.native_exit(members["xcodebuild.exitcode"]) == receipt["nativeExitCode"])
-    parse = "NOT_CHECKED"
-    if command["result"] == "PASS" and all(x["complete"] for x in receipt["streams"].values()):
-        try:
-            require(type(protocol.json_value(members["xcresult-summary.stdout"])) is dict)
-            parse = "JSON_OBJECT"
-        except (ValueError, TypeError):
-            parse = "INVALID_JSON"
-    require(parse == receipt["jsonStatus"])
+    for current, capture, prefix in ((command, receipt, "xcresult-summary"),
+                                     (test_command, receipt["tests"], "xcresult-tests")):
+        parse = "NOT_CHECKED"
+        if current["result"] == "PASS" and all(x["complete"] for x in capture["streams"].values()):
+            try:
+                require(type(protocol.json_value(members[prefix + ".stdout"])) is dict)
+                parse = "JSON_OBJECT"
+            except (ValueError, TypeError):
+                parse = "INVALID_JSON"
+        require(parse == capture["jsonStatus"])
     return {
         "schema": protocol.SCHEMA, "status": "PRIVATE_DIAGNOSTIC_VERIFIED",
-        "completeSummaryJsonObject": receipt["disposition"] == "SEALED_COMPLETE",
+        "completeSummaryJsonObject": protocol.complete_capture(receipt),
+        "completeTestCasesJsonObject": protocol.complete_capture(receipt["tests"]),
         "nativeExitCode": receipt["nativeExitCode"], "memberCount": len(members),
         "plaintextSha256": receipt["plaintextArchive"]["sha256"],
         "artifactSha256": expected["artifact"]["sha256"],
