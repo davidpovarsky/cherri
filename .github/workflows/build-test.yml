@@ -2,7 +2,7 @@
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-go
 
 name: Build & Test
-run-name: ${{ inputs.execution_scope == 'ordinary-linux' && 'Ordinary Linux qualification (not full CI)' || inputs.execution_scope == 'acceptance-only' && 'Acceptance shards qualification (not full CI)' || github.workflow }}
+run-name: ${{ inputs.execution_scope == 'ordinary-linux' && 'Ordinary Linux qualification (not full CI)' || inputs.execution_scope == 'acceptance-only' && 'Acceptance shards qualification (not full CI)' || inputs.execution_scope == 'editor-contract-only' && 'Editor contract qualification (not full CI)' || github.workflow }}
 
 on:
   push:
@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       execution_scope:
-        description: "all: full CI; ordinary-linux: Linux job only; acceptance-only: eight original acceptance shards; scoped modes are not full CI"
+        description: "all: full CI; ordinary-linux: Linux job only; acceptance-only: eight original acceptance shards; editor-contract-only: two original editor parents; scoped modes are not full CI"
         type: choice
-        options: [all, ordinary-linux, acceptance-only]
+        options: [all, ordinary-linux, acceptance-only, editor-contract-only]
         default: all
         required: true
 
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   build-test-linux:
-    if: ${{ inputs.execution_scope != 'acceptance-only' }}
+    if: ${{ inputs.execution_scope != 'acceptance-only' && inputs.execution_scope != 'editor-contract-only' }}
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
@@ -396,7 +396,7 @@ jobs:
           /tmp/p10r4-ci-attestation.json
 
   build-test-macos:
-    if: ${{ inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'acceptance-only' }}
+    if: ${{ inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'acceptance-only' && inputs.execution_scope != 'editor-contract-only' }}
     runs-on: macos-15-intel
     steps:
     - uses: actions/checkout@v6
@@ -596,7 +596,7 @@ jobs:
           /tmp/p10r4-ci-attestation.json
 
   acceptance-test:
-    if: ${{ inputs.execution_scope != 'ordinary-linux' }}
+    if: ${{ inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'editor-contract-only' }}
     # Each shard has its own checkout, Go cache, generated files, and evidence.
     # No producer concurrency is introduced inside any one working tree.
     name: Acceptance (${{ matrix.runner }}, shard ${{ matrix.shard }})
@@ -898,7 +898,7 @@ jobs:
 
   full-go-suite-coverage:
     name: Complete Go suite coverage
-    if: ${{ always() && inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'acceptance-only' }}
+    if: ${{ always() && inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'acceptance-only' && inputs.execution_scope != 'editor-contract-only' }}
     needs: [build-test-linux, build-test-macos, acceptance-test]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -926,7 +926,7 @@ jobs:
         retention-days: 14
 
   build-test-nix:
-    if: ${{ inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'acceptance-only' }}
+    if: ${{ inputs.execution_scope != 'ordinary-linux' && inputs.execution_scope != 'acceptance-only' && inputs.execution_scope != 'editor-contract-only' }}
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
@@ -937,3 +937,149 @@ jobs:
     # Runs tests as part of build
     - name: Build nix package
       run: nix build
+
+  editor-contract-qualification:
+    name: Editor contract qualification (not full CI)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.execution_scope == 'editor-contract-only' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env:
+      CHERRI_EDITOR_REQUIRE_SWIFT: '1'
+      CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/editor-contract-qualification-editor
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Set up Node for unchanged production children
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Set up Go
+      uses: actions/setup-go@v3
+      with:
+        go-version: '1.24.13'
+
+    - name: Reserve the exact qualification evidence
+      id: reserve_editor_qualification
+      shell: bash
+      run: |
+        set -euo pipefail
+        for evidence in "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" "$RUNNER_TEMP/editor-contract-qualification-parent"; do
+          test ! -e "$evidence"
+          test ! -L "$evidence"
+          mkdir -m 700 -- "$evidence"
+        done
+        git rev-parse HEAD > "$RUNNER_TEMP/editor-contract-qualification-parent/source-before.sha"
+        git status --porcelain=v1 --untracked-files=no > "$RUNNER_TEMP/editor-contract-qualification-parent/source-before.status"
+        test "$(cat "$RUNNER_TEMP/editor-contract-qualification-parent/source-before.sha")" = "$GITHUB_SHA"
+        test ! -s "$RUNNER_TEMP/editor-contract-qualification-parent/source-before.status"
+
+    - name: Verify the actual Swift compiler is available
+      shell: bash
+      run: |
+        set -euo pipefail
+        command -v swiftc > "$RUNNER_TEMP/editor-contract-qualification-parent/swiftc.path.original"
+        swiftc --version > "$RUNNER_TEMP/editor-contract-qualification-parent/swiftc-version.stdout.original" 2> "$RUNNER_TEMP/editor-contract-qualification-parent/swiftc-version.stderr.original"
+        go version > "$RUNNER_TEMP/editor-contract-qualification-parent/go-version.stdout.original" 2> "$RUNNER_TEMP/editor-contract-qualification-parent/go-version.stderr.original"
+
+    - name: Build the current source in this isolated checkout
+      run: |
+        go build -v -trimpath -buildvcs=false ./...
+        go build -o cherri .
+
+    - name: Execute both original editor contract parents
+      id: execute_editor_qualification
+      shell: bash
+      run: |
+        set +e
+        go test -count=1 -timeout=50m -json -v -run='^(TestEditorContractActualProductionEvidence|TestEditorContractCanonicalSwiftExecutionPaths)$' ./tools/language-acceptance > "$RUNNER_TEMP/editor-contract-qualification-parent/go-test.jsonl.original" 2> "$RUNNER_TEMP/editor-contract-qualification-parent/go-test.stderr.original"
+        status=$?
+        printf '%s\n' "$status" > "$RUNNER_TEMP/editor-contract-qualification-parent/go-test.exit.original"
+        exit "$status"
+
+    - name: Retain exact parent selection and source result
+      if: always() && steps.reserve_editor_qualification.outcome == 'success'
+      shell: bash
+      run: |
+        python3 -B - <<'PY'
+        import hashlib, json, os, subprocess
+        from pathlib import Path
+        root = Path(os.environ['RUNNER_TEMP']) / 'editor-contract-qualification-parent'
+        expected = ['TestEditorContractActualProductionEvidence', 'TestEditorContractCanonicalSwiftExecutionPaths']
+        command = ['go', 'test', '-count=1', '-timeout=50m', '-json', '-v',
+                   '-run=^(' + '|'.join(expected) + ')$', './tools/language-acceptance']
+        events_path = root / 'go-test.jsonl.original'
+        errors, events = [], []
+        if events_path.is_file():
+            try:
+                events = [json.loads(line) for line in events_path.read_bytes().splitlines() if line]
+            except (ValueError, UnicodeError):
+                errors.append('Malformed original Go event stream')
+        else:
+            errors.append('Original parent process did not execute')
+        terminal = [e for e in events if e.get('Action') in ('pass', 'fail', 'skip') and e.get('Test') in expected]
+        started = [e.get('Test') for e in events if e.get('Action') == 'run' and e.get('Test') in expected]
+        if sorted(started) != expected or sorted(e['Test'] for e in terminal) != expected:
+            errors.append('Missing or duplicate original parent execution')
+        if any(e.get('Action') != 'pass' for e in terminal):
+            errors.append('Original editor parent failed or skipped')
+        exit_path = root / 'go-test.exit.original'
+        exit_text = exit_path.read_text().strip() if exit_path.is_file() else None
+        if exit_text != '0':
+            errors.append('Original Go process did not exit successfully')
+        source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+        status = subprocess.check_output(['git', 'status', '--porcelain=v1', '--untracked-files=no'], text=True)
+        (root / 'source-after.sha').write_text(source + '\n')
+        (root / 'source-after.status').write_text(status)
+        if source != os.environ['GITHUB_SHA'] or status:
+            errors.append('Source changed during qualification')
+        if (root / 'source-before.sha').read_text().strip() != source or (root / 'source-before.status').read_text():
+            errors.append('Original checkout identity was not clean and exact')
+        receipt = {
+            'schema': 'cherri-editor-contract-qualification/1',
+            'source': source, 'runID': os.environ['GITHUB_RUN_ID'], 'runAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+            'command': command, 'selectedParents': expected, 'actualParentTerminals': terminal,
+            'goTimeout': '50m', 'SwiftCompileSeconds': 90, 'SwiftExecutionSeconds': 45,
+            'fullCIAccepted': False, 'nativeUIExecuted': False,
+            'scope': 'Two original portable editor contract parent tests; no complete CI or native UI claim',
+            'originalExit': exit_text, 'errors': errors, 'passed': not errors,
+            'originals': {p.name: {'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
+                          for p in sorted(root.iterdir()) if p.is_file()},
+        }
+        (root / 'qualification-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        print(json.dumps({'passed': not errors, 'source': source, 'parents': len(terminal), 'errors': errors,
+                          'fullCIAccepted': False, 'nativeUIExecuted': False}))
+        if errors:
+            raise SystemExit(1)
+        PY
+
+    - name: Collect original editor observations when present
+      if: always() && steps.reserve_editor_qualification.outcome == 'success'
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [ -n "$(find "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" -type f -print -quit)" ]; then
+          python3 -B tools/p10r15/collect_editor_contract_evidence.py \
+            --root "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" \
+            --output "$RUNNER_TEMP/editor-contract-qualification-public" \
+            --source "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --tuples-only
+        fi
+
+    - name: Upload original editor qualification evidence
+      if: always() && steps.reserve_editor_qualification.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: cherri-editor-contract-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/editor-contract-qualification-parent/
+          ${{ runner.temp }}/editor-contract-qualification-public/inventory.json
+          ${{ runner.temp }}/editor-contract-qualification-public/public-editor-evidence.zip
+        if-no-files-found: error
+        retention-days: 14
