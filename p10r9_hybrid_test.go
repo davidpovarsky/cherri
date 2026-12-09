@@ -1518,7 +1518,7 @@ func TestP10R9_SSoTPropagation_DeclarativeAndGoHandler(t *testing.T) {
 	}
 
 	// Regenerate V2 schema in isolated workspace
-	regenCmd := exec.Command("go", "run", "./tools/language-schema", "--write")
+	regenCmd := exec.Command("go", "run", "-trimpath", "./tools/language-schema", "--write")
 	regenCmd.Dir = ws
 	if out, err := regenCmd.CombinedOutput(); err != nil {
 		t.Fatalf("language-schema --write failed in isolated workspace: %v\n%s", err, string(out))
@@ -1614,7 +1614,7 @@ func TestIsolatedP10R9DualSSoTPropagation(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	testCmd := exec.Command("go", "test", "-run", "^TestIsolatedP10R9DualSSoTPropagation$", "-count=1", "-v", ".")
+	testCmd := exec.Command("go", "test", "-trimpath", "-run", "^TestIsolatedP10R9DualSSoTPropagation$", "-count=1", "-v", ".")
 	testCmd.Dir = ws
 	if out, err := testCmd.CombinedOutput(); err != nil {
 		t.Fatalf("TestIsolatedP10R9DualSSoTPropagation failed: %v\n%s", err, string(out))

@@ -400,7 +400,10 @@ func main() {
 			fields := strings.Fields(customCmd)
 			cmd = exec.Command(fields[0], fields[1:]...)
 		} else {
-			cmd = exec.Command("go", "run", ".", "--actions-json")
+			// Generation runs inside isolated source copies as well as the checkout.
+			// Match the outer build flags so unchanged packages can reuse Go's
+			// content-addressed cache; source and dependency edits still rebuild.
+			cmd = exec.Command("go", "run", "-trimpath", ".", "--actions-json")
 		}
 		if _, err := os.Stat("main.go"); err != nil {
 			dir, _ := os.Getwd()
