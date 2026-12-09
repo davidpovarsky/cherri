@@ -826,17 +826,23 @@ struct NativeShortcutStructureEditor {
         let prepared = try prepareWrappingSource(indices, openingLines: openingLines, closingLines: closingLines,
                                                   introducesGeneratedNumber: !generatedNumberPositions.isEmpty)
         let selected = prepared.selected
+        // Independent compiler requests can derive the same UUIDs for the
+        // document and its wrapper template. Import only the wrapper-owned
+        // identities; the retained document graph and its references stay exact.
+        let wrapper = try actionsWithFreshIdentities(prefix + suffix)
+        let wrapperPrefix = Array(wrapper.prefix(prefix.count))
+        let wrapperSuffix = Array(wrapper.suffix(suffix.count))
         let originalGroups = Set(try actions.compactMap {
             try Self.parameters($0)["GroupingIdentifier"] as? String
         })
-        let templateGroups = Set(try (prefix + suffix).compactMap {
+        let templateGroups = Set(try wrapper.compactMap {
             try Self.parameters($0)["GroupingIdentifier"] as? String
         })
         guard originalGroups.isDisjoint(with: templateGroups) else {
             throw NativeStructureError.invalidGraph
         }
-        var reordered = Array(actions[..<selected.lowerBound]) + prefix
-            + Array(actions[selected]) + suffix + Array(actions[selected.upperBound...])
+        var reordered = Array(actions[..<selected.lowerBound]) + wrapperPrefix
+            + Array(actions[selected]) + wrapperSuffix + Array(actions[selected.upperBound...])
         if !generatedNumberPositions.isEmpty {
             guard let originalNumbers = prepared.generatedNumbers else {
                 throw NativeStructureError.unsafeSource
@@ -867,6 +873,10 @@ struct NativeShortcutStructureEditor {
     /// Remap owned identities and actual ActionOutput tokens; identity-named
     /// dictionary fields and references to actions outside the copy stay exact.
     private func duplicatedActions(in range: Range<Int>) throws -> [[String: Any]] {
+        try actionsWithFreshIdentities(Array(actions[range]))
+    }
+
+    private func actionsWithFreshIdentities(_ imported: [[String: Any]]) throws -> [[String: Any]] {
         var outputIDs: [String: String] = [:]
         var groupIDs: [String: String] = [:]
         var occupiedOutputs = Set<String>()
@@ -882,7 +892,7 @@ struct NativeShortcutStructureEditor {
                 if occupied.insert(foldCase ? value.lowercased() : value).inserted { return value }
             }
         }
-        for action in actions[range] {
+        for action in imported {
             let parameters = try Self.parameters(action)
             if let id = parameters["UUID"] as? String {
                 outputIDs[id.lowercased()] = freshIdentity(occupied: &occupiedOutputs, foldCase: true)
@@ -904,7 +914,7 @@ struct NativeShortcutStructureEditor {
             if let list = value as? [Any] { return try list.map { try remap($0) } }
             return value
         }
-        return try actions[range].map { action in
+        return try imported.map { action in
             var result = action
             if action["WFWorkflowActionParameters"] != nil {
                 let parameters = try Self.parameters(action)
