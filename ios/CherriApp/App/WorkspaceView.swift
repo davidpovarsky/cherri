@@ -90,7 +90,7 @@ struct WorkspaceView: View {
     private struct PendingStructureValidation {
         let request: CherriEditorBuildRequest
         let actualMode: String
-        let identityOrder: [Int?]
+        let identityOrder: (Data) throws -> [Int?]
         let verify: (Data) throws -> Void
     }
 
@@ -593,6 +593,9 @@ struct WorkspaceView: View {
                         return try await handleStructureWrap(request, actionIndex: first,
                                                              actionIndices: indices, rendered: compiled)
                     },
+                    onCatalogInsert: { actionID, boundary in
+                        try handleCatalogInsertion(actionID: actionID, boundary: boundary, rendered: compiled)
+                    },
                     onSourceParameterEdit: { edit in
                         try await handleSourceParameterEdit(edit, rendered: compiled)
                     }
@@ -912,7 +915,7 @@ struct WorkspaceView: View {
             if let validation = structuralValidation, validation.request == request {
                 guard result.actualMode == validation.actualMode else { throw NativeStructureError.stale }
                 try validation.verify(result.plist)
-                identityOrder = validation.identityOrder
+                identityOrder = try validation.identityOrder(result.plist)
             } else {
                 identityOrder = nil
             }
@@ -1147,63 +1150,90 @@ struct WorkspaceView: View {
             return
         }
         do {
-            // The original planner checks the complete current graph, ownership
-            // and source spans before any mutation. Publish its exact source now.
             let plan = try NativeShortcutStructureEditor(compiled: rendered).plan(operation)
             guard let source = plan.source else { throw NativeStructureError.unsafeSource }
-            guard try sourceEditor.publish(source, actionName: "Edit Actions") else { return }
-            let request = currentBuildRequest
-            structuralValidation = PendingStructureValidation(request: request,
-                actualMode: rendered.actualMode, identityOrder: plan.identityOrder, verify: plan.verify)
-            previewEditGeneration += 1
-            buildRequestGeneration += 1
-            let generation = previewEditGeneration
-            let buildGeneration = buildRequestGeneration
-            liveSourceEdits = nil
-            isApplyingPreviewEdit = true
-            isCompiling = false
-            signedURL = nil
-            diagnostic = nil
-            diagnostics = []
-            publishedBuildRequest = nil
-            if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
-            Task { @MainActor in
-                defer {
-                    if generation == previewEditGeneration { isApplyingPreviewEdit = false }
-                }
-                func isCurrent() -> Bool {
-                    !Task.isCancelled && generation == previewEditGeneration
-                        && buildGeneration == buildRequestGeneration
-                        && request == currentBuildRequest && currentProviderBuildIssue == nil
-                }
-                do {
-                    let rebuilt = try await CherriCompiler.compile(request: request)
-                    guard isCurrent() else { return }
-                    guard rebuilt.sourceRequest == request, rebuilt.actualMode == rendered.actualMode else {
-                        throw NativeStructureError.stale
-                    }
-                    // Retain the original full graph verification. An invalid
-                    // result never becomes the preview or a signed export.
-                    try plan.verify(rebuilt.plist)
-                    guard isCurrent() else { return }
-                    adoptCompilation(rebuilt, identityOrder: plan.identityOrder)
-                    structuralValidation = nil
-                    publishedBuildRequest = request
-                    lastBuildOutcome = "Build succeeded"
-                    await refreshActionCatalog()
-                } catch {
-                    guard isCurrent() else { return }
-                    // The authored draft remains visible and undoable, just as
-                    // invalid source typed in the code pane does.
-                    diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
-                    diagnostics = [diagnostic!]
-                    publishedBuildRequest = request
-                    lastBuildOutcome = "Build failed"
-                }
-            }
+            _ = try publishStructureEdit(source, rendered: rendered, actionName: "Edit Actions",
+                identityOrder: { _ in plan.identityOrder }, verify: plan.verify)
         } catch {
             diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
         }
+    }
+
+    @MainActor
+    private func handleCatalogInsertion(actionID: String, boundary: NativeStructureInsertionBoundary,
+                                        rendered: CompiledShortcut) throws -> Bool {
+        guard !isBusy, currentProviderBuildIssue == nil, let current = compiled,
+              current.id == rendered.id, rendered.sourceRequest == currentBuildRequest else {
+            throw NativeStructureError.stale
+        }
+        // Resolve the payload against this document's full current catalog. The
+        // drag provider never supplies source or substitutes a library catalog.
+        let matches = actionCatalog.filter { $0.id == actionID }
+        guard matches.count == 1, let action = matches.first else { throw NativeStructureError.unsupported }
+        let plan = try NativeShortcutStructureEditor(compiled: rendered)
+            .planInsertion(action.insertionSnippet, boundary: boundary)
+        return try publishStructureEdit(plan.source, rendered: rendered,
+            actionName: NativeInteractionText.text("Add Action"),
+            identityOrder: plan.identityOrder(for:), verify: plan.verify)
+    }
+
+    /// One publication/history path for existing source-mapped edits and shared
+    /// catalog insertion. Source is visible immediately; derived graph adoption
+    /// still requires the original compiler and a current, verified transaction.
+    @MainActor
+    @discardableResult
+    private func publishStructureEdit(_ source: String, rendered: CompiledShortcut, actionName: String,
+                                      identityOrder: @escaping (Data) throws -> [Int?],
+                                      verify: @escaping (Data) throws -> Void) throws -> Bool {
+        guard try sourceEditor.publish(source, actionName: actionName) else { return false }
+        let request = currentBuildRequest
+        structuralValidation = PendingStructureValidation(request: request,
+            actualMode: rendered.actualMode, identityOrder: identityOrder, verify: verify)
+        previewEditGeneration += 1
+        buildRequestGeneration += 1
+        let generation = previewEditGeneration
+        let buildGeneration = buildRequestGeneration
+        liveSourceEdits = nil
+        isApplyingPreviewEdit = true
+        isCompiling = false
+        signedURL = nil
+        diagnostic = nil
+        diagnostics = []
+        publishedBuildRequest = nil
+        if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = rendered.sourceRequest.source }
+        Task { @MainActor in
+            defer {
+                if generation == previewEditGeneration { isApplyingPreviewEdit = false }
+            }
+            func isCurrent() -> Bool {
+                !Task.isCancelled && generation == previewEditGeneration
+                    && buildGeneration == buildRequestGeneration
+                    && request == currentBuildRequest && currentProviderBuildIssue == nil
+            }
+            do {
+                let rebuilt = try await CherriCompiler.compile(request: request)
+                guard isCurrent() else { return }
+                guard rebuilt.sourceRequest == request, rebuilt.actualMode == rendered.actualMode else {
+                    throw NativeStructureError.stale
+                }
+                try verify(rebuilt.plist)
+                let identities = try identityOrder(rebuilt.plist)
+                guard isCurrent() else { return }
+                adoptCompilation(rebuilt, identityOrder: identities)
+                structuralValidation = nil
+                publishedBuildRequest = request
+                lastBuildOutcome = "Build succeeded"
+                await refreshActionCatalog()
+            } catch {
+                guard isCurrent() else { return }
+                // Retain an invalid authored draft and its undo transaction.
+                diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
+                diagnostics = [diagnostic!]
+                publishedBuildRequest = request
+                lastBuildOutcome = "Build failed"
+            }
+        }
+        return true
     }
 
     @MainActor

@@ -1,0 +1,508 @@
+import XCTest
+
+/// Next-wave selection, catalog and edge-scroll interaction acceptance.
+/// Document/browser helpers match the frozen existing QA implementation.
+/// This class is authored independently; execution evidence is required.
+/// Source is typed through the real editor; there is no compiler or app-state injection.
+final class NativeSelectionCatalogUITests: XCTestCase {
+    private var original = "// Preserve this comment\nwait(9)\nif true {\n  wait(11)\n  wait(12)\n}\nwait(7)\n"
+    private var app: XCUIApplication!
+    private var language = "en"
+
+    private func wait(_ seconds: TimeInterval = 8, _ condition: @escaping () -> Bool) -> Bool {
+        XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in condition() },
+                                                     object: nil)], timeout: seconds) == .completed
+    }
+
+    private func visible(_ query: XCUIElementQuery) -> XCUIElement? {
+        let elements = query.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
+        guard let first = elements.first,
+              elements.allSatisfy({ $0.frame == first.frame && $0.label == first.label }) else { return nil }
+        return elements.last
+    }
+
+    private func attach(_ name: String) {
+        for attachment in [XCTAttachment(screenshot: app.screenshot()), XCTAttachment(string: app.debugDescription)] {
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
+    override func tearDownWithError() throws {
+        if app != nil {
+            attach("Final native editing state")
+            app.terminate()
+        }
+    }
+
+    private func launch(_ language: String, livePreview: Bool = false) {
+        self.language = language
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(\(language))",
+                               "-AppleLocale", language == "he" ? "he_IL" : "en_US",
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')", "-Cherri.livePreview", livePreview ? "YES" : "NO"]
+        app.launch()
+    }
+
+    private func button(_ identifier: String, deadline: TimeInterval? = nil) throws -> XCUIElement {
+        let end = min(deadline ?? .infinity, ProcessInfo.processInfo.systemUptime + 8)
+        let toolbarTitles = ["buildButton": "Build", "workspaceOptionsButton": "Options",
+                             "workspaceDisplayModeMenu": language == "he" ? "תצוגת העורך" : "Workspace View"]
+        func current() -> XCUIElement? {
+            if identifier == "workspaceOptionsButton",
+               let value = visible(app.descendants(matching: .any).matching(identifier: identifier)) { return value }
+            if let value = visible(app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", identifier, identifier))) { return value }
+            guard let title = toolbarTitles[identifier] else { return nil }
+            return visible(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title)))
+        }
+        func overflow() -> XCUIElement? {
+            visible(app.navigationBars.buttons.matching(identifier: "OverflowBarButtonItem"))
+                ?? visible(app.navigationBars.buttons.matching(NSPredicate(format: "label == %@", "More")))
+        }
+        if toolbarTitles[identifier] != nil, current() == nil {
+            guard wait(max(0, end - ProcessInfo.processInfo.systemUptime), {
+                current() != nil || overflow() != nil
+            }), ProcessInfo.processInfo.systemUptime < end else {
+                XCTFail("Missing production toolbar action: \(identifier)")
+                throw CocoaError(.userCancelled)
+            }
+            if current() == nil { try XCTUnwrap(overflow()).tap() }
+        }
+        guard wait(max(0, end - ProcessInfo.processInfo.systemUptime), { current() != nil }),
+              ProcessInfo.processInfo.systemUptime < end else {
+            XCTFail("Missing unique visible button: \(identifier)")
+            throw CocoaError(.userCancelled)
+        }
+        return try XCTUnwrap(current())
+    }
+
+    private func selectPane(_ mode: String) throws {
+        let end = ProcessInfo.processInfo.systemUptime + 8
+        let titles = mode == "code" ? ["Code", "קוד"] : ["Preview", "תצוגה מקדימה"]
+        let segments = app.segmentedControls.buttons.matching(NSPredicate(
+            format: "identifier IN %@ OR label IN %@", titles as NSArray, titles as NSArray))
+        if let segment = visible(segments) { segment.tap(); return }
+        try button("workspaceDisplayModeMenu", deadline: end).tap()
+        try button("workspaceMode_\(mode)", deadline: end).tap()
+    }
+
+    private func expectSource(_ expected: String) throws {
+        let editor = app.textViews["cherriCodeEditor"]
+        guard wait(12, {
+            guard let value = editor.value as? String else { return false }
+            return value.utf16.elementsEqual(expected.utf16)
+        }) else {
+            let actual = XCTAttachment(string: editor.value as? String ?? "<no source value>")
+            actual.name = "Actual complete authored source at mismatch"
+            actual.lifetime = .keepAlways
+            add(actual)
+            attach("Unexpected authored source")
+            XCTFail("The visible source must match every original UTF-16 unit")
+            throw CocoaError(.fileReadCorruptFile)
+        }
+    }
+
+    private func fileThumbnailTarget(_ query: XCUIElementQuery, in fileView: XCUIElement)
+        -> (cell: XCUIElement, point: CGVector)? {
+        let cells = query.allElementsBoundByAccessibilityElement.filter {
+            $0.exists && $0.isEnabled && $0.isHittable
+        }
+        guard cells.count == 1, let cell = cells.first else { return nil }
+        let frame = cell.frame
+        let viewport = app.frame.intersection(fileView.frame)
+        let images = cell.images.allElementsBoundByIndex.filter {
+            $0.exists && !$0.frame.isEmpty && viewport.contains($0.frame)
+        }
+        guard images.count == 1, let thumbnail = images.first else { return nil }
+        let imageFrame = thumbnail.frame
+        guard frame.width > 0, frame.height > 0, frame.contains(imageFrame) else { return nil }
+        return (cell, CGVector(dx: (imageFrame.midX - frame.minX) / frame.width,
+                              dy: (imageFrame.midY - frame.minY) / frame.height))
+    }
+
+    private func observedLocalFolderReady() -> Bool {
+        // The retained UI03 AX and screenshot show the real Cherri folder
+        // while iOS still labels its local browsing root "On My iPhone".
+        // Require that original provider, the exact current folder menu and
+        // a visible native creation cell together; a cloud/root view is not enough.
+        let local = app.otherElements.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@",
+            "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: "
+        )).firstMatch
+        let menu = app.buttons.matching(NSPredicate(format: "label == %@", "Cherri, Actions Menu"))
+        return local.exists && local.isHittable && visible(menu) != nil
+            && visible(app.collectionViews["File View"].cells.matching(identifier: "Create Document")) != nil
+    }
+
+    private func openActualLocalFolder(deadline: TimeInterval) throws {
+        let editor = app.textViews["cherriCodeEditor"]
+        let folder = app.otherElements.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier CONTAINS %@ AND identifier ENDSWITH %@",
+            "DOC.browsingRoot Source: ", "com.apple.FileProvider.LocalStorage", "Title: Cherri"
+        )).firstMatch
+        func ready() -> Bool {
+            (editor.exists && editor.isHittable) || (folder.exists && folder.isHittable)
+                || observedLocalFolderReady()
+        }
+        if ready() { return }
+        let fileView = app.collectionViews["File View"]
+        let container = fileView.cells.matching(identifier: "Cherri, Container")
+        let localDevice = app.cells.matching(identifier: "DOC.sidebar.item.On My iPhone")
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+            ready() || self.fileThumbnailTarget(container, in: fileView) != nil
+                || self.visible(localDevice) != nil
+        }, "The actual local destination must be visible")
+        if ready() { return }
+        if fileThumbnailTarget(container, in: fileView) == nil {
+            try XCTUnwrap(visible(localDevice)).tap()
+        }
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+            ready() || self.fileThumbnailTarget(container, in: fileView) != nil
+        }, "The exact local Cherri folder thumbnail must be available")
+        if ready() { return }
+        // UI14 recorded a real filename tap without folder navigation. The
+        // image is the observed opening region, just as for saved documents.
+        let target = try XCTUnwrap(fileThumbnailTarget(container, in: fileView))
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+        target.cell.coordinate(withNormalizedOffset: target.point).tap()
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) { ready() },
+                      "The actual local Cherri folder must open")
+    }
+
+    private func prepareDocument(hebrew: Bool, livePreview: Bool = false) throws {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        launch("en", livePreview: livePreview)
+        let deadline = ProcessInfo.processInfo.systemUptime + 28
+        let editor = app.textViews["cherriCodeEditor"]
+        // The recorded cold-launch AX tree stayed on Recents after an unscoped
+        // Browse tap. Confirm the real system tab before the original helper;
+        // every observation and tap still shares the same 28-second deadline.
+        let browse = app.tabBars["DOC.browsingModeTabBar"].buttons["Browse"]
+        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+            (editor.exists && editor.isHittable) || (browse.exists && browse.isHittable)
+        })
+        if !editor.exists && !browse.isSelected {
+            browse.tap()
+            XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+                browse.isSelected
+            }, "The actual system Browse tab must become selected")
+        }
+        try openActualLocalFolder(deadline: deadline)
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+        if !observedLocalFolderReady() {
+            XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline))
+        }
+        // Use the observed system File View cell; the separate landing-page
+        // Create button can remain busy while the file browser is presenting.
+        let creation = app.cells.matching(identifier: "Create Document")
+        XCTAssertTrue(wait(min(16, max(0, deadline - ProcessInfo.processInfo.systemUptime))) {
+            (editor.exists && editor.isHittable) || self.visible(creation) != nil
+        })
+        if !editor.exists { try XCTUnwrap(visible(creation)).tap() }
+        XCTAssertTrue(editor.waitForExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
+        XCTAssertTrue(editor.isHittable)
+        let prior = try XCTUnwrap(editor.value as? String)
+        if !prior.isEmpty {
+            try button("clearEditorButton").tap()
+            let confirmation = app.alerts["Clear Document?"].buttons["Clear Document"]
+            XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+            XCTAssertTrue(confirmation.isHittable)
+            confirmation.tap()
+            XCTAssertTrue(wait(5) { (editor.value as? String) == "" })
+        }
+        XCTAssertEqual(editor.value as? String, "")
+        editor.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        editor.typeText(original)
+        try expectSource(original)
+        if hebrew {
+            // Validate the real document binding through Build, then give the
+            // system a normal background/foreground lifecycle before a forced
+            // test relaunch. No source, file or application state is injected.
+            try buildAndShowPreview()
+            try selectPane("code")
+            try expectSource(original)
+            XCUIDevice.shared.press(.home)
+            XCTAssertTrue(wait(5) {
+                self.app.state == .runningBackground || self.app.state == .runningBackgroundSuspended
+            })
+            app.activate()
+            try expectSource(original)
+            attach("Original document after ordinary background lifecycle")
+            let documentName = try XCTUnwrap(app.navigationBars.allElementsBoundByAccessibilityElement
+                .first(where: { $0.exists && $0.isHittable })).identifier
+            XCTAssertFalse(documentName.isEmpty)
+            app.terminate()
+            launch("he", livePreview: livePreview)
+            let reopenDeadline = ProcessInfo.processInfo.systemUptime + 28
+            let fileView = app.collectionViews["File View"]
+            let savedDocument = fileView.cells.matching(identifier: "\(documentName), cherri")
+            // The actual system row has two hit regions: its filename renames,
+            // while its thumbnail opens. UI13's Image exists in AX but is not an
+            // independent hit target. Require one enabled, hittable exact row,
+            // then derive the opening point from its observed thumbnail frame.
+            func savedDocumentTarget() -> (cell: XCUIElement, point: CGVector)? {
+                fileThumbnailTarget(savedDocument, in: fileView)
+            }
+            func editorVisible() -> Bool {
+                let field = app.textViews["cherriCodeEditor"]
+                return field.exists && field.isHittable
+            }
+            XCTAssertTrue(wait(max(0, reopenDeadline - ProcessInfo.processInfo.systemUptime)) {
+                editorVisible() || (fileView.exists && fileView.isHittable)
+            }, "The actual document browser or editor must be available")
+            // The system File View creates offscreen cells lazily. UI07 showed
+            // the saved document below the last realized row, so scroll the
+            // observed collection before requiring that exact cell to exist.
+            while !editorVisible(), savedDocumentTarget() == nil,
+                  ProcessInfo.processInfo.systemUptime < reopenDeadline {
+                guard fileView.exists && fileView.isHittable else { break }
+                fileView.swipeUp()
+            }
+            if !editorVisible() {
+                XCTAssertTrue(ProcessInfo.processInfo.systemUptime < reopenDeadline)
+                attach("Exact saved document before Hebrew reopening")
+                let target = try XCTUnwrap(savedDocumentTarget(),
+                                           "The exact saved document and its thumbnail must be visible")
+                target.cell.coordinate(withNormalizedOffset: target.point).tap()
+            }
+            XCTAssertTrue(wait(max(0, reopenDeadline - ProcessInfo.processInfo.systemUptime)) {
+                editorVisible()
+            }, "Opening the exact saved document must restore its source")
+            try expectSource(original)
+        }
+    }
+
+    private func buildAndShowPreview() throws {
+        let build = try button("buildButton")
+        XCTAssertTrue(wait { build.isEnabled })
+        build.tap()
+        XCTAssertTrue(app.staticTexts["compiledStatusText"].waitForExistence(timeout: 15))
+        try selectPane("preview")
+        XCTAssertTrue(app.scrollViews["nativeShortcutPreview"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+    private func recoveryBoth() throws {
+        try button("workspaceDisplayModeMenu").tap()
+        try button("workspaceMode_both").tap()
+        let editor = app.textViews["cherriCodeEditor"]
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        XCTAssertTrue(wait(8) { editor.exists && editor.isHittable && preview.exists && preview.isHittable },
+                      "Both production editors must be visible together")
+    }
+
+    private func recoveryCompiled() throws {
+        XCTAssertTrue(wait(15) {
+            self.app.staticTexts["compiledStatusText"].exists
+                && !self.app.staticTexts["pendingPreviewStatusText"].exists
+                && !self.app.staticTexts["diagnosticStatusText"].exists
+        }, "The current source must compile automatically without a Build tap")
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+    }
+
+    private func recoveryObserve(_ stage: String, expected: String, seconds: TimeInterval = 2) throws {
+        let editor = app.textViews["cherriCodeEditor"]
+        let started = ProcessInfo.processInfo.systemUptime
+        let matched = wait(seconds) {
+            editor.exists && editor.isHittable
+                && (editor.value as? String)?.utf16.elementsEqual(expected.utf16) == true
+        }
+        let actual = editor.exists ? (editor.value as? String ?? "<missing value>") : "<missing editor>"
+        let row: [String: Any] = [
+            "schema": "cherri-native-recovery-ui/1", "stage": stage, "language": language,
+            "expectedSource": expected, "observedSource": actual,
+            "sourceMatchedUTF16": matched, "observationSeconds": ProcessInfo.processInfo.systemUptime - started,
+            "keyboardVisible": app.keyboards.firstMatch.exists,
+            "editorFrame": editor.exists ? String(describing: editor.frame) : "<missing>",
+            "appFrame": String(describing: app.frame),
+            "compiledCurrent": app.staticTexts["compiledStatusText"].exists
+                && !app.staticTexts["pendingPreviewStatusText"].exists,
+        ]
+        let bytes = try JSONSerialization.data(withJSONObject: row, options: [.sortedKeys, .prettyPrinted])
+        let proof = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+        proof.name = stage + " — complete source observation"
+        proof.lifetime = .keepAlways
+        add(proof)
+        attach(stage)
+        XCTAssertTrue(matched, "Visible source must change before code focus, submit, save or manual compilation")
+    }
+
+    private func recoveryField(_ identifier: String, scroll: Bool = true) throws -> XCUIElement {
+        let query = app.descendants(matching: .any).matching(identifier: identifier)
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        for attempt in 0..<6 {
+            if let field = visible(query) { return field }
+            guard scroll, attempt < 5, preview.exists && preview.isHittable else { break }
+            preview.swipeUp()
+        }
+        attach("Recovery missing actual field " + identifier)
+        XCTFail("The actual native field must be visible: \(identifier)")
+        throw CocoaError(.userCancelled)
+    }
+
+    private func recoveryHistory(_ identifier: String, expected: String) throws {
+        func row() -> XCUIElement? {
+            visible(app.descendants(matching: .any).matching(identifier: identifier))
+        }
+        let options = try button("workspaceOptionsButton")
+        let overflow = options.identifier != "workspaceOptionsButton"
+        options.tap()
+        if overflow {
+            let anchor = app.navigationBars.descendants(matching: .any)
+                .matching(identifier: "workspaceOptionsButton")
+            XCTAssertTrue(wait(4) { row() != nil || self.visible(anchor) != nil })
+            if row() == nil { try XCTUnwrap(visible(anchor)).tap() }
+        }
+        XCTAssertTrue(wait(8) { row() != nil })
+        let action = try XCTUnwrap(row())
+        XCTAssertTrue(action.isEnabled && action.isHittable)
+        action.tap()
+        try recoveryObserve("Shared " + identifier, expected: expected)
+    }
+
+    private func recoveryDrag(from source: Int, to target: Int, after: Bool) throws {
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        let headerQuery = app.descendants(matching: .any).matching(identifier: "nativeActionDrag_\(source)")
+        let targetQuery = app.descendants(matching: .any).matching(identifier: "nativeAction_\(target)")
+        XCTAssertTrue(preview.exists && preview.isHittable)
+        XCTAssertTrue(headerQuery.firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(targetQuery.firstMatch.waitForExistence(timeout: 8))
+        let header = headerQuery.firstMatch
+        let card = targetQuery.firstMatch
+        var ready = false
+        var start = CGPoint.zero
+        var end = CGPoint.zero
+        for _ in 0..<6 {
+            let viewport = app.frame.intersection(preview.frame).insetBy(dx: 6, dy: 6)
+            start = CGPoint(x: header.frame.midX, y: header.frame.midY)
+            end = CGPoint(x: card.frame.midX,
+                          y: after ? card.frame.maxY - 8 : card.frame.minY + 8)
+            if header.exists && header.isHittable && card.exists
+                && viewport.contains(start) && viewport.contains(end) {
+                ready = true
+                break
+            }
+            if max(start.y, end.y) > viewport.maxY { preview.swipeUp() }
+            else if min(start.y, end.y) < viewport.minY { preview.swipeDown() }
+            else { break }
+        }
+        XCTAssertTrue(ready, "The measured header and insertion edge must be visible before a real drag")
+        XCTAssertGreaterThan(header.frame.width, 80, "The whole title area must lift, not a tiny drag handle")
+        XCTAssertGreaterThanOrEqual(header.frame.height, 44, "The native header must provide a touch-sized lift target")
+        attach("Full native header before actual insertion-edge drag")
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: start.x, dy: start.y))
+            .press(forDuration: 1.0,
+                   thenDragTo: origin.withOffset(CGVector(dx: end.x, dy: end.y)),
+                   withVelocity: .slow, thenHoldForDuration: 0.15)
+        attach("Actual native state after insertion-edge drag")
+    }
+
+
+    func testSelectedHeadersMoveAtomicallyWithSharedUndoRedo() throws {
+        original = "wait(1)\nwait(2)\nwait(3)\n"
+        try prepareDocument(hebrew: false, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        try button("nativeSelectionToggle").tap()
+        try recoveryField("nativeActionSelect_0").tap()
+        try recoveryField("nativeActionSelect_1").tap()
+        // Lift from the second selected title so both endpoints can fit in the
+        // compact viewport; the first selected action must travel with it.
+        try recoveryDrag(from: 1, to: 2, after: true)
+        let moved = "wait(3)\nwait(1)\nwait(2)\n"
+        try recoveryObserve("Two real selected headers moved before code focus", expected: moved)
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: moved)
+        try recoveryCompiled()
+    }
+
+    func testHebrewSourceSelectionDeleteIsOneUndoableSourceTransaction() throws {
+        original = "show(\"שלום דוד\")\nshow(\"שָׁלוֹם 👩‍💻\")\nwait(3)\n"
+        try prepareDocument(hebrew: true, livePreview: true)
+        try recoveryCompiled()
+        try recoveryBoth()
+        try button("nativeSelectionToggle").tap()
+        try recoveryField("nativeActionSelect_0").tap()
+        try recoveryField("nativeActionSelect_1").tap()
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        for _ in 0..<4 {
+            if visible(app.descendants(matching: .any).matching(identifier: "nativeSelectionOptions")) != nil { break }
+            preview.swipeDown()
+        }
+        try button("nativeSelectionOptions").tap()
+        let delete = app.buttons.matching(NSPredicate(format: "label IN %@", ["Delete", "מחיקה"] as NSArray))
+        XCTAssertTrue(wait { self.visible(delete) != nil })
+        try XCTUnwrap(visible(delete)).tap()
+        let apply = app.alerts.buttons.matching(NSPredicate(format: "label IN %@", ["Apply", "החלה"] as NSArray))
+        XCTAssertTrue(wait { self.visible(apply) != nil })
+        try XCTUnwrap(visible(apply)).tap()
+        try recoveryObserve("Hebrew selection deleted before code focus", expected: "wait(3)\n")
+        try recoveryCompiled()
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+    }
+
+    func testActualCatalogRowDragInsertsExactSharedSnippetAtFirstBoundary() throws {
+        original = "wait(9)\nwait(7)\n"
+        try prepareDocument(hebrew: false, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        let first = try recoveryField("nativeAction_0")
+        let target = CGPoint(x: first.frame.midX, y: first.frame.minY + 8)
+        XCTAssertTrue(app.frame.intersection(preview.frame).contains(target))
+        try button("nativeCatalogOpen").tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 8) && search.isHittable)
+        search.tap()
+        search.typeText("getClipboard")
+        let row = try recoveryField("paletteAction_getClipboard", scroll: false)
+        XCTAssertGreaterThanOrEqual(row.frame.height, 44)
+        attach("Actual full-catalog row before long-press drag")
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            .press(forDuration: 1, thenDragTo: origin.withOffset(CGVector(dx: target.x, dy: target.y)),
+                   withVelocity: .slow, thenHoldForDuration: 0.2)
+        attach("Actual native editor after catalog drop")
+        try recoveryCompiled()
+        try recoveryBoth()
+        let inserted = "getClipboard()\n" + original
+        try recoveryObserve("Catalog insertion exact source without a code tap", expected: inserted)
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+        try recoveryHistory("redoSourceButton", expected: inserted)
+        try recoveryCompiled()
+    }
+
+    func testStationaryEdgeDragReachesEndAndPreservesEveryOtherAction() throws {
+        let lines = (1...18).map { "wait(\($0))" }
+        original = lines.joined(separator: "\n") + "\n"
+        try prepareDocument(hebrew: false, livePreview: true)
+        try recoveryCompiled()
+        try selectPane("preview")
+        let preview = app.scrollViews["nativeShortcutPreview"]
+        let header = try recoveryField("nativeActionDrag_0")
+        let viewport = app.frame.intersection(preview.frame)
+        let start = CGPoint(x: header.frame.midX, y: header.frame.midY)
+        let end = CGPoint(x: viewport.midX, y: viewport.maxY - 38)
+        XCTAssertTrue(viewport.contains(start) && viewport.contains(end))
+        XCTAssertGreaterThan(header.frame.width, 80)
+        XCTAssertGreaterThanOrEqual(header.frame.height, 44)
+        attach("Actual initial viewport before stationary-edge drag")
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: start.x, dy: start.y))
+            .press(forDuration: 1, thenDragTo: origin.withOffset(CGVector(dx: end.x, dy: end.y)),
+                   withVelocity: .slow, thenHoldForDuration: 6)
+        attach("Actual endpoint after sustained edge autoscroll")
+        try recoveryCompiled()
+        try recoveryBoth()
+        let moved = (Array(lines.dropFirst()) + [lines[0]]).joined(separator: "\n") + "\n"
+        try recoveryObserve("End drop preserves complete source permutation", expected: moved)
+        try recoveryHistory("undoSourceButton", expected: original)
+        try recoveryCompiled()
+    }
+}

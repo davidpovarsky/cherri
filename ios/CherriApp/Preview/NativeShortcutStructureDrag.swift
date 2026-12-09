@@ -24,26 +24,39 @@ struct NativeStructureDropMarker: Equatable {
 @MainActor
 final class NativeStructureDragSession: ObservableObject {
     @Published private(set) var payload: NativeStructureDragPayload?
+    @Published private(set) var catalogPayload: NativeCatalogDragPayload?
+    var hasPayload: Bool { payload != nil || catalogPayload != nil }
     @Published private(set) var hover: NativeStructureDropMarker?
     @Published private(set) var scrollDirection = 0
-    private var sessionID: UUID?
+    private(set) var sessionID: UUID?
     private var dropPending = false
     var frames: [Int: CGRect] = [:]
     var viewportHeight: CGFloat = 0
 
     func begin(_ value: NativeStructureDragPayload) -> NSItemProvider {
+        let provider = beginProvider(data: try? JSONEncoder().encode(value),
+                                     contentType: NativeStructureDragPayload.contentType)
+        payload = value
+        catalogPayload = nil
+        return provider
+    }
+
+    func begin(_ value: NativeCatalogDragPayload) -> NSItemProvider {
+        let provider = beginProvider(data: try? JSONEncoder().encode(value),
+                                     contentType: NativeCatalogDragPayload.contentType)
+        payload = nil
+        catalogPayload = value
+        return provider
+    }
+
+    private func beginProvider(data: Data?, contentType: UTType) -> NSItemProvider {
         let id = UUID()
         sessionID = id
         dropPending = false
-        payload = value
         hover = nil
         scrollDirection = 0
         let provider = NativeStructureItemProvider()
-        let data = try? JSONEncoder().encode(value)
-        provider.registerDataRepresentation(
-            forTypeIdentifier: NativeStructureDragPayload.contentType.identifier,
-            visibility: .ownProcess
-        ) { completion in
+        provider.registerDataRepresentation(forTypeIdentifier: contentType.identifier, visibility: .ownProcess) { completion in
             completion(data, nil)
             return nil
         }
@@ -58,8 +71,14 @@ final class NativeStructureDragSession: ObservableObject {
         sessionID = nil
         dropPending = false
         payload = nil
+        catalogPayload = nil
         hover = nil
         scrollDirection = 0
+    }
+
+    func finishDrop(id: UUID) {
+        guard id == sessionID else { return }
+        finish()
     }
 
     func setHover(index: Int, after: Bool, location: CGPoint) {
@@ -72,7 +91,7 @@ final class NativeStructureDragSession: ObservableObject {
     }
 
     func updateViewportLocation(_ y: CGFloat) {
-        guard payload != nil, viewportHeight > 0 else {
+        guard hasPayload, viewportHeight > 0 else {
             scrollDirection = 0
             return
         }
@@ -85,7 +104,9 @@ final class NativeStructureDragSession: ObservableObject {
 
     func nextScrollTarget(actionCount: Int) -> Int? {
         guard scrollDirection != 0, actionCount > 0 else { return nil }
-        let visible = frames.filter { $0.value.maxY > 0 && $0.value.minY < viewportHeight }
+        let visible = frames.filter {
+            (0..<actionCount).contains($0.key) && $0.value.maxY > 0 && $0.value.minY < viewportHeight
+        }
             .keys.sorted()
         if scrollDirection < 0, let first = visible.first, first > 0 { return first - 1 }
         if scrollDirection > 0, let last = visible.last, last + 1 < actionCount { return last + 1 }
@@ -96,6 +117,16 @@ final class NativeStructureDragSession: ObservableObject {
         guard accepts(value, compilationID: compilationID) else { return false }
         dropPending = true
         return true
+    }
+
+    func beginDrop(_ value: NativeCatalogDragPayload, compilationID: UUID) -> Bool {
+        guard accepts(value, compilationID: compilationID) else { return false }
+        dropPending = true
+        return true
+    }
+
+    func accepts(_ value: NativeCatalogDragPayload, compilationID: UUID) -> Bool {
+        value.compilationID == compilationID && catalogPayload == value
     }
 
     func accepts(_ value: NativeStructureDragPayload, compilationID: UUID) -> Bool {
@@ -142,7 +173,7 @@ struct NativeStructureDragSource: ViewModifier {
                     }
                     .padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                 }
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: .contain)
                 .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
                 .accessibilityIdentifier("nativeActionDrag_\(payload.index)")
         } else {
@@ -158,6 +189,7 @@ struct NativeStructureDropTarget: ViewModifier {
     let after: NativeStructureInsertionBoundary?
     @ObservedObject var session: NativeStructureDragSession
     let receive: (NativeStructureOperation) -> Bool
+    var receiveCatalog: (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool = { _, _ in false }
 
     func body(content: Content) -> some View {
         content
@@ -181,9 +213,9 @@ struct NativeStructureDropTarget: ViewModifier {
             }
             .opacity(session.payload?.actionIndices.contains(index) == true ? 0.55 : 1)
             .animation(.easeInOut(duration: 0.15), value: session.hover)
-            .onDrop(of: [NativeStructureDragPayload.contentType], delegate:
+            .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType], delegate:
                 NativeStructureActionDropDelegate(compilationID: compilationID, index: index,
-                    before: before, after: after, session: session, receive: receive))
+                    before: before, after: after, session: session, receive: receive, receiveCatalog: receiveCatalog))
     }
 }
 
@@ -195,12 +227,19 @@ private struct NativeStructureActionDropDelegate: DropDelegate {
     let after: NativeStructureInsertionBoundary?
     let session: NativeStructureDragSession
     let receive: (NativeStructureOperation) -> Bool
+    let receiveCatalog: (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool
 
     func validateDrop(info: DropInfo) -> Bool {
-        guard before != nil || after != nil,
-              let payload = session.payload, payload.compilationID == compilationID,
-              info.hasItemsConforming(to: [NativeStructureDragPayload.contentType]) else { return false }
-        return true
+        guard before != nil || after != nil else { return false }
+        if let payload = session.payload {
+            return payload.compilationID == compilationID
+                && info.hasItemsConforming(to: [NativeStructureDragPayload.contentType])
+        }
+        if let payload = session.catalogPayload {
+            return payload.compilationID == compilationID
+                && info.hasItemsConforming(to: [NativeCatalogDragPayload.contentType])
+        }
+        return false
     }
 
     func dropEntered(info: DropInfo) { update(info) }
@@ -209,26 +248,44 @@ private struct NativeStructureActionDropDelegate: DropDelegate {
     func dropUpdated(info: DropInfo) -> DropProposal? {
         guard validateDrop(info: info), boundary(info) != nil else { return DropProposal(operation: .cancel) }
         update(info)
-        return DropProposal(operation: .move)
+        return DropProposal(operation: session.catalogPayload == nil ? .move : .copy)
     }
 
     func performDrop(info: DropInfo) -> Bool {
-        guard validateDrop(info: info), let boundary = boundary(info),
-              let expected = session.payload else { return false }
+        guard validateDrop(info: info), let boundary = boundary(info) else { return false }
+        if let expected = session.catalogPayload {
+            return performCatalogDrop(info: info, expected: expected, boundary: boundary)
+        }
+        guard let expected = session.payload else { return false }
         let providers = info.itemProviders(for: [NativeStructureDragPayload.contentType])
         guard providers.count == 1, let provider = providers.first,
-              session.beginDrop(expected, compilationID: compilationID) else { return false }
+              session.beginDrop(expected, compilationID: compilationID), let dropID = session.sessionID else { return false }
         provider.loadDataRepresentation(forTypeIdentifier: NativeStructureDragPayload.contentType.identifier) { data, _ in
             DispatchQueue.main.async {
-                guard let data, let payload = try? JSONDecoder().decode(NativeStructureDragPayload.self, from: data),
-                      payload == expected, session.accepts(payload, compilationID: compilationID) else {
-                    session.finish()
-                    return
-                }
+                defer { session.finishDrop(id: dropID) }
+                guard session.sessionID == dropID,
+                      let data, let payload = try? JSONDecoder().decode(NativeStructureDragPayload.self, from: data),
+                      payload == expected, session.accepts(payload, compilationID: compilationID) else { return }
                 _ = receive(payload.actionIndices.count == 1
                     ? .moveTo(payload.index, boundary: boundary)
                     : .moveSelection(payload.actionIndices, boundary: boundary))
-                session.finish()
+            }
+        }
+        return true
+    }
+
+    private func performCatalogDrop(info: DropInfo, expected: NativeCatalogDragPayload,
+                                    boundary: NativeStructureInsertionBoundary) -> Bool {
+        let providers = info.itemProviders(for: [NativeCatalogDragPayload.contentType])
+        guard providers.count == 1, let provider = providers.first,
+              session.beginDrop(expected, compilationID: compilationID), let dropID = session.sessionID else { return false }
+        provider.loadDataRepresentation(forTypeIdentifier: NativeCatalogDragPayload.contentType.identifier) { data, _ in
+            DispatchQueue.main.async {
+                defer { session.finishDrop(id: dropID) }
+                guard session.sessionID == dropID,
+                      let data, let payload = try? JSONDecoder().decode(NativeCatalogDragPayload.self, from: data),
+                      payload == expected, session.accepts(payload, compilationID: compilationID) else { return }
+                _ = receiveCatalog(payload, boundary)
             }
         }
         return true
@@ -252,12 +309,12 @@ private struct NativeStructureActionDropDelegate: DropDelegate {
 struct NativeStructureViewportDropDelegate: DropDelegate {
     let session: NativeStructureDragSession
     func validateDrop(info: DropInfo) -> Bool {
-        session.payload != nil && info.hasItemsConforming(to: [NativeStructureDragPayload.contentType])
+        session.hasPayload && info.hasItemsConforming(to: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType])
     }
     func dropEntered(info: DropInfo) { session.updateViewportLocation(info.location.y) }
     func dropUpdated(info: DropInfo) -> DropProposal? {
         session.updateViewportLocation(info.location.y)
-        return DropProposal(operation: .move)
+        return DropProposal(operation: session.catalogPayload == nil ? .move : .copy)
     }
     func dropExited(info: DropInfo) { session.leaveViewport() }
     func performDrop(info: DropInfo) -> Bool { session.leaveViewport(); return false }

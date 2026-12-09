@@ -16,6 +16,7 @@ struct NativeShortcutPreview: View {
     var onStructureWrap: (Int, NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
     var onStructureSelectionWrap: ([Int], NativeStructureWrapRequest) async throws -> Bool = { _, _ in false }
 
+    var onCatalogInsert: (String, NativeStructureInsertionBoundary) throws -> Bool = { _, _ in false }
     var onSourceParameterEdit: (NativeSourceParameterEdit) async throws -> Bool = { _ in false }
 
     private struct IdentifiedAction: Identifiable {
@@ -33,6 +34,12 @@ struct NativeShortcutPreview: View {
         let regions: [NativeSourceExpressionIndex.Region]
         var direct = false
     }
+    private struct CatalogSelection: Identifiable {
+        let id = UUID()
+        let compilationID: UUID
+    }
+    @State private var catalogSelection: CatalogSelection?
+    @State private var catalogDetent: PresentationDetent = .medium
     @State private var isSelectingActions = false
     @State private var selectedActionIDs = Set<String>()
     @State private var sourceSelection: SourceSelection?
@@ -62,6 +69,7 @@ struct NativeShortcutPreview: View {
                 LazyVStack(spacing: 10) {
                     selectionToolbar(planner: planner, selected: selected)
                     NativeWorkflowSettings(workflow: workflow, onEdit: onEdit)
+                        .disabled(catalogSelection != nil)
                     if !sourceRegions.isEmpty {
                         Button {
                             sourceSelection = .init(compiled: compiled, regions: sourceRegions)
@@ -72,6 +80,7 @@ struct NativeShortcutPreview: View {
                         .modifier(CherriEditorControlStyle())
                         .accessibilityHint(NativePreviewControlText.text("Open the parameters found in the original script."))
                         .accessibilityIdentifier("nativeSourceParameters")
+                        .disabled(catalogSelection != nil)
                     }
                     ForEach(actions.map { IdentifiedAction(id: actionIdentity($0.id), action: $0) }) { item in
                         let action = item.action
@@ -87,9 +96,22 @@ struct NativeShortcutPreview: View {
                                 before: planner?.insertionBoundary(at: action.id, after: false),
                                 after: planner?.insertionBoundary(at: action.id, after: true),
                                 session: dragSession,
-                                receive: { requestStructureEdit($0, planner: planner) }
+                                receive: { requestStructureEdit($0, planner: planner) },
+                                receiveCatalog: requestCatalogInsert
                             ))
                             .padding(.leading, CGFloat(min(action.depth, 5)) * 15)
+                    }
+                    if planner != nil {
+                        Label(NativeInteractionText.text("Drop to add at the end"), systemImage: "plus.circle")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .contentShape(Rectangle())
+                            .modifier(NativeStructureDropTarget(
+                                compilationID: compiled.id, index: actions.count, before: .end, after: .end,
+                                session: dragSession, receive: { requestStructureEdit($0, planner: planner) },
+                                receiveCatalog: requestCatalogInsert))
+                            .id("nativeCatalogEndDrop")
+                            .accessibilityIdentifier("nativeCatalogEndDrop")
                     }
                 }
                 .padding(16)
@@ -103,13 +125,15 @@ struct NativeShortcutPreview: View {
             }
             .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
             .onPreferenceChange(NativeStructureViewportHeight.self) { dragSession.viewportHeight = $0 }
-            .onDrop(of: [NativeStructureDragPayload.contentType],
+            .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType],
                     delegate: NativeStructureViewportDropDelegate(session: dragSession))
             .task(id: dragSession.scrollDirection) {
-                while !Task.isCancelled, dragSession.payload != nil, dragSession.scrollDirection != 0 {
-                    guard let target = dragSession.nextScrollTarget(actionCount: actions.count) else { break }
+                while !Task.isCancelled, dragSession.hasPayload, dragSession.scrollDirection != 0 {
+                    let scrollableCount = actions.count + (planner == nil ? 0 : 1)
+                    guard let target = dragSession.nextScrollTarget(actionCount: scrollableCount) else { break }
                     let anchor: UnitPoint = dragSession.scrollDirection < 0 ? .top : .bottom
-                    withAnimation(.linear(duration: 0.12)) { proxy.scrollTo(actionIdentity(target), anchor: anchor) }
+                    let targetID = target == actions.count ? "nativeCatalogEndDrop" : actionIdentity(target)
+                    withAnimation(.linear(duration: 0.12)) { proxy.scrollTo(targetID, anchor: anchor) }
                     try? await Task.sleep(for: .milliseconds(140))
                 }
             }
@@ -121,6 +145,9 @@ struct NativeShortcutPreview: View {
             .onDisappear { dragSession.finish() }
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
+            }
+            .sheet(item: $catalogSelection) { item in
+                catalogSheet(item)
             }
             .sheet(item: $sourceSelection) { item in
                 NativeSourceParameterBrowser(compiled: item.compiled, regions: item.regions,
@@ -172,6 +199,35 @@ struct NativeShortcutPreview: View {
         }
     }
 
+    private func catalogSheet(_ item: CatalogSelection) -> some View {
+        ActionPaletteView(actions: catalog, onDragAction: { action in
+            catalogDetent = .medium
+            return dragSession.begin(NativeCatalogDragPayload(compilationID: item.compilationID,
+                                                              actionID: action.id))
+        }, onSelect: { action in
+            _ = requestCatalogInsert(.init(compilationID: item.compilationID, actionID: action.id), .end)
+        })
+        .presentationDetents([.medium, .large], selection: $catalogDetent)
+        .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+        .presentationDragIndicator(.visible)
+    }
+
+    @discardableResult
+    private func requestCatalogInsert(_ payload: NativeCatalogDragPayload,
+                                      _ boundary: NativeStructureInsertionBoundary) -> Bool {
+        do {
+            guard payload.compilationID == compiled.id else { throw NativeStructureError.stale }
+            let published = try onCatalogInsert(payload.actionID, boundary)
+            if published { catalogSelection = nil }
+            return published
+        } catch {
+            // Dismiss the catalog before showing the host's edit diagnostic.
+            catalogSelection = nil
+            structureError = error.localizedDescription
+            return false
+        }
+    }
+
     @discardableResult
     private func requestStructureEdit(_ operation: NativeStructureOperation, planner: NativeShortcutStructureEditor?) -> Bool {
         do {
@@ -211,17 +267,19 @@ struct NativeShortcutPreview: View {
             title: title,
             headerMinimumHeight: 44,
             icon: AnyView(NativeActionIcon(identifier: action.identifier)),
-            accessory: AnyView(actionControls(action, planner: planner, selected: selected, mapped: mapped)),
+            accessory: AnyView(actionControls(action, planner: planner, selected: selected, mapped: mapped)
+                .disabled(catalogSelection != nil)),
             content: keys.isEmpty && mapped.isEmpty ? nil : AnyView(
                 actionParameters(action, keys: keys, definition: definition,
                                  actionMetadata: actionMetadata, entries: entries,
                                  mapped: mapped, referenceContext: referenceContext, onJump: onJump)
+                    .disabled(catalogSelection != nil)
             ),
             transformHeader: { header in
                 AnyView(header.modifier(NativeStructureDragSource(
                     payload: NativeStructureDragPayload(compilationID: compiled.id, index: action.id,
                                                         indices: dragged.count > 1 ? dragged : nil),
-                    enabled: planner?.canEditSelection(dragged) == true, session: dragSession)))
+                    enabled: catalogSelection == nil && planner?.canEditSelection(dragged) == true, session: dragSession)))
             }
         )
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -293,7 +351,25 @@ struct NativeShortcutPreview: View {
     private func selectionToolbar(planner: NativeShortcutStructureEditor?, selected: [Int]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                if isSelectingActions {
+                Button(NativeInteractionText.text("Add Action"), systemImage: "plus") {
+                    catalogDetent = .medium
+                    catalogSelection = .init(compilationID: compiled.id)
+                }
+                .modifier(CherriEditorControlStyle())
+                .disabled(planner == nil || catalog.isEmpty || catalogSelection != nil)
+                .accessibilityIdentifier("nativeCatalogOpen")
+                Spacer()
+                Button(NativeInteractionText.text(isSelectingActions ? "Done Selecting" : "Select Actions")) {
+                    isSelectingActions.toggle()
+                    if !isSelectingActions { selectedActionIDs.removeAll() }
+                }
+                .modifier(CherriEditorControlStyle())
+                .accessibilityIdentifier("nativeSelectionToggle")
+                .disabled(catalogSelection != nil)
+            }
+            .frame(minHeight: 44)
+            if isSelectingActions {
+                HStack {
                     Text(NativeInteractionText.selected(selected.count)).font(.subheadline)
                         .accessibilityIdentifier("nativeSelectionCount")
                     Spacer()
@@ -304,24 +380,16 @@ struct NativeShortcutPreview: View {
                             }
                             Button(NativeInteractionText.text("Clear Selection")) { selectedActionIDs.removeAll() }
                         }
-                        .disabled(selected.isEmpty)
+                        .disabled(selected.isEmpty || catalogSelection != nil)
                         .accessibilityIdentifier("nativeSelectionOptions")
                     }
-                } else {
-                    Spacer()
                 }
-                Button(NativeInteractionText.text(isSelectingActions ? "Done Selecting" : "Select Actions")) {
-                    isSelectingActions.toggle()
-                    if !isSelectingActions { selectedActionIDs.removeAll() }
+                .frame(minHeight: 44)
+                if !selected.isEmpty, planner?.canEditSelection(selected) != true {
+                    Text(NativeInteractionText.text("Select adjacent actions in the same group. A selected group includes its actions."))
+                        .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("nativeSelectionScopeHint")
                 }
-                .modifier(CherriEditorControlStyle())
-                .accessibilityIdentifier("nativeSelectionToggle")
-            }
-            .frame(minHeight: 44)
-            if isSelectingActions, !selected.isEmpty, planner?.canEditSelection(selected) != true {
-                Text(NativeInteractionText.text("Select adjacent actions in the same group. A selected group includes its actions."))
-                    .font(.caption).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("nativeSelectionScopeHint")
             }
         }
     }

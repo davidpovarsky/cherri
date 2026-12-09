@@ -25,6 +25,7 @@ enum NativeStructureInsertionBoundary: Equatable, Sendable {
     case before(Int)
     case after(Int)
     case inside(Int, branch: Int, atEnd: Bool)
+    case end
 }
 
 enum NativeStructureError: LocalizedError {
@@ -36,7 +37,7 @@ enum NativeStructureError: LocalizedError {
         case .invalidGraph: return "The shortcut has an unsupported control-flow or reference structure."
         case .stale: return "The preview is out of date. Build the current source first."
         case .unsafeSource: return "This edit would not preserve the authored source. Use the code editor instead."
-        case .changedGraph: return "The rebuilt shortcut differs from the requested action graph. No changes were applied."
+        case .changedGraph: return NativeInteractionText.text("The rebuilt shortcut differs from the requested action graph. The preview was not updated.")
         }
     }
 }
@@ -73,6 +74,14 @@ struct NativeShortcutStructureEditor {
                 throw NativeStructureError.changedGraph
             }
         }
+    }
+
+    struct InsertionPlan {
+        let source: String
+        fileprivate let resolve: (Data) throws -> [Int?]
+
+        func identityOrder(for rebuilt: Data) throws -> [Int?] { try resolve(rebuilt) }
+        func verify(_ rebuilt: Data) throws { _ = try resolve(rebuilt) }
     }
 
     private struct Frame: Equatable {
@@ -471,6 +480,16 @@ struct NativeShortcutStructureEditor {
 
     private func insertionPoint(_ boundary: NativeStructureInsertionBoundary) throws -> InsertionPoint {
         switch boundary {
+        case .end:
+            guard sourceRequired else { throw NativeStructureError.unsupported }
+            var index = actions.count
+            // Only V2's unmapped, empty fallthrough boundary is kept after
+            // appended source. An authored Nothing remains at its source order.
+            if mode == "v2", let last = actions.last, origins[index - 1] == nil,
+               try Self.identifier(last) == "is.workflow.actions.nothing", try Self.parameters(last).isEmpty {
+                index -= 1
+            }
+            return InsertionPoint(action: index, byte: sourceBytes.count, scope: [], indent: [])
         case .before(let target), .after(let target):
             guard canEdit(target), let range = ranges[target] else { throw NativeStructureError.unsupported }
             let after: Bool
@@ -512,6 +531,68 @@ struct NativeShortcutStructureEditor {
                                   byte: byte, scope: scopes[opener] + [Frame(id: id, branch: requestedBranch)],
                                   indent: nil)
         }
+    }
+
+    /// Insert an exact shared-catalog snippet at an authenticated source boundary.
+    /// Existing source bytes and literal contents are never reformatted.
+    func planInsertion(_ snippet: String, boundary: NativeStructureInsertionBoundary) throws -> InsertionPlan {
+        guard sourceRequired, !snippet.isEmpty, !snippet.utf8.contains(0) else {
+            throw NativeStructureError.unsupported
+        }
+        let destination = try insertionPoint(boundary)
+        guard let requestedByte = destination.byte else { throw NativeStructureError.unsafeSource }
+        let original = Array(try decodeSource(sourceBytes).utf8)
+        guard requestedByte <= sourceBytes.count else { throw NativeStructureError.unsafeSource }
+        let offset = min(requestedByte, original.count)
+        guard offset == original.count || original[offset] & 0xc0 != 0x80 else {
+            throw NativeStructureError.unsafeSource
+        }
+        let newline: [UInt8]
+        if let first = original.firstIndex(of: 10), first > 0, original[first - 1] == 13 { newline = [13, 10] }
+        else { newline = [10] }
+        var indent = destination.indent ?? []
+        if case .inside(let opener, _, _) = boundary {
+            let existing = ranges.keys.sorted().first {
+                scopes[$0] == destination.scope && canEdit($0) && (try? sourceRegion($0)) != nil
+            }
+            if let existing { indent = try sourceRegion(existing).indent }
+            else if let group = groupRegions[opener] {
+                indent = group.indent + (group.indent.contains(9) ? [9] : [32, 32, 32, 32])
+            }
+        }
+        var addition: [UInt8] = []
+        if offset == original.count, !original.isEmpty, original.last != 10 { addition += newline }
+        addition += indent + Array(snippet.utf8)
+        if (offset < original.count || hadTrailingNewline), addition.last != 10 { addition += newline }
+        var result = original
+        result.insert(contentsOf: addition, at: offset)
+        guard let source = String(bytes: result, encoding: .utf8) else { throw NativeStructureError.unsafeSource }
+
+        // The original compiler determines the inserted action count. After it
+        // completes, removing only that native interval must recover every old
+        // action, reference and group. Workflow metadata may legitimately change
+        // through an authored catalog syntax snippet.
+        let expected = try Self.canonical(["WFWorkflowActions": actions])
+        let numbered = try provenGeneratedNumberIndices()
+        return InsertionPlan(source: source, resolve: { rebuilt in
+            let rebuiltRoot = try Self.read(rebuilt)
+            _ = try Self.canonical(rebuiltRoot)
+            let rebuiltActions = try Self.actionArray(rebuiltRoot)
+            let count = rebuiltActions.count - actions.count
+            guard count >= 0, destination.action <= actions.count,
+                  destination.action + count <= rebuiltActions.count else {
+                throw NativeStructureError.changedGraph
+            }
+            var retained = rebuiltActions
+            retained.removeSubrange(destination.action..<(destination.action + count))
+            if let numbered { try rebaseGeneratedNumberNames(&retained, at: numbered) }
+            guard try Self.canonical(["WFWorkflowActions": retained]) == expected else {
+                throw NativeStructureError.changedGraph
+            }
+            return (0..<destination.action).map { Optional($0) }
+                + Array(repeating: nil, count: count)
+                + (destination.action..<actions.count).map { Optional($0) }
+        })
     }
 
     /// A definition is visible at the destination only when original source,

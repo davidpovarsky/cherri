@@ -14,6 +14,7 @@ struct ActionPaletteView: View {
     var onProviderActivate: (() -> Void)? = nil
     var onProviderDisable: (() -> Void)? = nil
     var onProviderSelect: ((ActionsProviderCatalog.Action) -> Void)? = nil
+    var onDragAction: ((CherriActionInfo) -> NSItemProvider)? = nil
     let onSelect: (CherriActionInfo) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -63,6 +64,7 @@ struct ActionPaletteView: View {
                 // to the stable enclosing view, not to this result list.
                 .id(query)
                 .accessibilityIdentifier("actionPaletteList")
+                .scrollDismissesKeyboard(.interactively)
             }
             .navigationTitle(ActionPaletteText.value("Cherri Actions"))
             .navigationBarTitleDisplayMode(.inline)
@@ -167,7 +169,12 @@ struct ActionPaletteView: View {
             .padding(.vertical, 3)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityHint(Text(verbatim: ActionPaletteText.value("Inserts this action into the document")))
+        .modifier(NativeCatalogRowDragSource(provider: onDragAction.map { makeProvider in
+            { makeProvider(action) }
+        }))
+        .accessibilityHint(Text(verbatim: onDragAction == nil
+            ? ActionPaletteText.value("Inserts this action into the document")
+            : NativeInteractionText.text("Drag an action into the shortcut, or tap to add it at the end.")))
         .accessibilityIdentifier("paletteAction_\(action.name)")
         .buttonStyle(.plain)
     }

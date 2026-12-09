@@ -91,6 +91,10 @@ targets:
             UTTypeDescription: Cherri Action
             UTTypeConformsTo:
               - public.json
+          - UTTypeIdentifier: org.cherrilang.native-catalog-action
+            UTTypeDescription: Cherri Catalog Action
+            UTTypeConformsTo:
+              - public.json
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.Cherri
