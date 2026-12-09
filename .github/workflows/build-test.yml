@@ -945,7 +945,6 @@ jobs:
     timeout-minutes: 110
     env:
       CHERRI_EDITOR_REQUIRE_SWIFT: '1'
-      CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT: ${{ runner.temp }}/editor-contract-qualification-editor
     steps:
     - uses: actions/checkout@v6
       with:
@@ -971,6 +970,8 @@ jobs:
       shell: bash
       run: |
         set -euo pipefail
+        export CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT="$RUNNER_TEMP/editor-contract-qualification-editor"
+        printf 'CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT=%s\n' "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" >> "$GITHUB_ENV"
         for evidence in "$CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT" "$RUNNER_TEMP/editor-contract-qualification-parent"; do
           test ! -e "$evidence"
           test ! -L "$evidence"
