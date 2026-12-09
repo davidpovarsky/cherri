@@ -8,9 +8,13 @@ Its GitHub skill importer downloads `SKILL.md` plus sibling files recursively, s
 
 ## Install from GitHub
 
-Import the URL pointing to this skill's `SKILL.md` in the Open Minis Skills UI. For the development branch, use the branch URL; after merge, prefer the `main` URL.
+Import a permalink containing the approved full 40-character Git commit in the Open Minis Skills UI. The verified native-recovery Skill snapshot is:
 
-Then run:
+[Cherri Skill at a34bd7c93c7ae4847909d4ae2b1cda1483426205](https://github.com/davidpovarsky/cherri/blob/a34bd7c93c7ae4847909d4ae2b1cda1483426205/skills/cherri-shortcuts/SKILL.md)
+
+A commit permalink also works with Open Minis importers that cannot resolve branch names containing `/`. When updating, use the next approved commit permalink or the ready-to-import ZIP. Retain the compiler and documentation pins from the included `compatibility-manifest.json`; the Skill import revision is a separate pin.
+
+Confirm that the imported Skill includes `scripts/setup.sh`, then run:
 
 ```sh
 sh /var/minis/skills/cherri-shortcuts/scripts/setup.sh
