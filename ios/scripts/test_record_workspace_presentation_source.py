@@ -361,6 +361,47 @@ class WorkspacePresentationSourceTests(unittest.TestCase):
                     source.main()
                 record.assert_not_called()
 
+    def assert_authorized_full_build_triggers(self, workflow):
+        # eea0dc214 replaced the isolated diagnostic branch with the reviewed
+        # integration branch. Keep the approved event/branch set exact.
+        triggers = workflow.split("\nconcurrency:", 1)[0]
+        self.assertEqual(triggers.count("\non:\n"), 1)
+        declaration = triggers.split("\non:\n", 1)[1]
+        events = [line for line in declaration.splitlines()
+                  if line.startswith("  ") and len(line) > 2
+                  and not line[2].isspace() and not line[2:].startswith("#")]
+        self.assertEqual(events, ["  push:", "  workflow_dispatch:"])
+        self.assertEqual(declaration.split("  workflow_dispatch:\n", 1)[0],
+                         "  push:\n    branches:\n      - main\n"
+                         "      - agent/cherri-p10r15-native-integrated-20261204\n")
+
+    def test_full_build_triggers_reject_unapproved_branches_and_events(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        main = "      - main\n"
+        integrated = "      - agent/cherri-p10r15-native-integrated-20261204\n"
+        dispatch = "  workflow_dispatch:\n"
+        cases = {
+            "removed-main": workflow.replace(main, "", 1),
+            "removed-integrated": workflow.replace(integrated, "", 1),
+            "foreign-branch": workflow.replace(integrated, integrated + "      - feature/unapproved\n", 1),
+            "wildcard": workflow.replace(integrated, "      - 'agent/**'\n", 1),
+            "duplicate-branch": workflow.replace(integrated, integrated + integrated, 1),
+            "old-diagnostic": workflow.replace(integrated,
+                "      - agent/cherri-p10r15-native32-hosted-diagnostic-20261204\n", 1),
+            "push-tags": workflow.replace("    branches:\n", "    tags:\n      - '*'\n    branches:\n", 1),
+            "extra-pr-event": workflow.replace("\nconcurrency:", "\n  pull_request:\n\nconcurrency:", 1),
+            "extra-quoted-event": workflow.replace("\nconcurrency:", '\n  "pull_request": {}\n\nconcurrency:', 1),
+            "extra-schedule": workflow.replace("\nconcurrency:",
+                "\n  schedule:\n    - cron: '0 0 * * *'\n\nconcurrency:", 1),
+            "duplicate-dispatch": workflow.replace(dispatch, dispatch + dispatch, 1),
+            "removed-dispatch": workflow.replace(dispatch, "", 1),
+        }
+        for name, changed in cases.items():
+            with self.subTest(case=name):
+                self.assertNotEqual(changed, workflow)
+                with self.assertRaises(AssertionError):
+                    self.assert_authorized_full_build_triggers(changed)
+
     def test_workflow_derives_same_full_git_pair_for_prepare_and_collect(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         derived = ("${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true"
@@ -370,7 +411,7 @@ class WorkspacePresentationSourceTests(unittest.TestCase):
         # Derived job state is not a new dispatch choice or a new trigger.
         triggers = workflow.split("\nconcurrency:", 1)[0]
         self.assertNotIn("full_suite_verified_git:", triggers)
-        self.assertIn("on:\n  push:\n    branches:\n      - main\n  workflow_dispatch:", triggers)
+        self.assert_authorized_full_build_triggers(workflow)
         self.assertIn("group: ios-build-${{ github.event.pull_request.number || github.ref }}", workflow)
         self.assertIn("cancel-in-progress: true", workflow)
         self.assertIn("permissions:\n  actions: read\n  contents: read", workflow)
