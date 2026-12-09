@@ -19,6 +19,15 @@ struct CompiledShortcut: Sendable {
     let name: String
     let plist: Data
     let signedShortcut: Data?
+    let id: UUID
+    let sourceRequest: CherriEditorBuildRequest
+    let actualMode: String
+    init(name: String, plist: Data, signedShortcut: Data?,
+         sourceRequest: CherriEditorBuildRequest? = nil, actualMode: String = "v2", id: UUID = UUID()) {
+        self.name = name; self.plist = plist; self.signedShortcut = signedShortcut
+        self.id = id; self.actualMode = actualMode
+        self.sourceRequest = sourceRequest ?? CherriEditorBuildRequest(source: "", mode: actualMode, name: name)
+    }
 }
 struct ProbePosition: Sendable { let line: Int; let character: Int }
 struct ProbeRange: Sendable { let start: ProbePosition; let end: ProbePosition }
@@ -48,6 +57,7 @@ struct ProbeCompilePlan: Sendable {
     var mode = "v2"
     var signed = false
     var signedPayload: Data? = nil
+    var plist: Data? = nil
     let started = ProbeGate()
     let release = ProbeGate()
 }
@@ -72,7 +82,9 @@ struct ProbeCompletionPlan: Sendable {
     static var receivedBuildRequests: [CherriEditorBuildRequest] = []
     static func compile(request: CherriEditorBuildRequest, signed: Bool) async throws -> CompiledShortcut {
         receivedBuildRequests.append(request)
-        return try await compile(source: request.source, name: request.name, mode: request.mode, signed: signed)
+        let result = try await compile(source: request.source, name: request.name, mode: request.mode, signed: signed)
+        return CompiledShortcut(name: result.name, plist: result.plist, signedShortcut: result.signedShortcut,
+                                sourceRequest: request, actualMode: request.mode, id: result.id)
     }
     static func compile(source: String, name: String, mode: String, signed: Bool) async throws -> CompiledShortcut {
         precondition(!compilePlans.isEmpty, "unexpected controlled compile")
@@ -83,7 +95,7 @@ struct ProbeCompletionPlan: Sendable {
         await plan.started.release()
         await plan.release.wait()
         switch plan.outcome {
-        case .success(let marker): return CompiledShortcut(name: marker, plist: Data(marker.utf8), signedShortcut: plan.signedPayload)
+        case .success(let marker): return CompiledShortcut(name: marker, plist: plan.plist ?? Data(marker.utf8), signedShortcut: plan.signedPayload)
         case .diagnostic(let message): throw CompilationDiagnostic(message: message, line: 1, column: 1)
         case .generic: throw ProbeError()
         }
@@ -215,6 +227,113 @@ struct ProbeProviderSession {
     var generation: UInt64 = 0
 }
 
+// Controlled compiler payload adapters. The actual production publication and
+// identity-revision method bodies are inserted below. This probe does not claim
+// execution of compiler source-map authorization, UIKit Undo, or native tiles.
+enum NativeStructureError: Error { case stale, changedGraph }
+enum NativeSourceExpressionIndex {
+    enum Failure: LocalizedError {
+        case invalidExpression
+        var errorDescription: String? { "CONTROLLED_INVALID_EXPRESSION" }
+    }
+}
+struct NativeShortcutAction {
+    let id: Int
+    let identifier: String
+    static func decode(_ data: Data) throws -> [Self] {
+        guard let root = try PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any],
+              let actions = root["WFWorkflowActions"] as? [[String: Any]] else {
+            throw NativeStructureError.changedGraph
+        }
+        return try actions.enumerated().map { index, action in
+            guard let identifier = action["WFWorkflowActionIdentifier"] as? String else {
+                throw NativeStructureError.changedGraph
+            }
+            return Self(id: index, identifier: identifier)
+        }
+    }
+}
+enum CherriSourceUndoHistory {
+    __ACTUAL_SOURCE_SNAPSHOT__
+}
+__ACTUAL_IDENTITY_REVISION__
+
+struct ProbeSourceOrigin {
+    let action: Int
+    let identifier: String
+    let range: Range<Int>
+}
+// An explicitly controlled authorization boundary: fixture construction proves
+// the exact byte replacement and request transition. Mapping is computed from
+// those ranges, never supplied as an arbitrary permutation. It is deliberately
+// not a replacement for CherriLiveSourceEdits' real compiler/hash authorization.
+struct CherriLiveSourceEdits {
+    let original: CompiledShortcut
+    let request: CherriEditorBuildRequest
+    let originalOrigins: [ProbeSourceOrigin]
+    let resultOrigins: [ProbeSourceOrigin]
+    let replacedRange: Range<Int>
+    let replacement: Data
+    let hasIncompleteExpression: Bool
+    init(original: CompiledShortcut, request: CherriEditorBuildRequest,
+         replacedRange: Range<Int>, replacement: String,
+         originalOrigins: [ProbeSourceOrigin] = [], resultOrigins: [ProbeSourceOrigin] = [],
+         incomplete: Bool = false) {
+        var source = Array(original.sourceRequest.source.utf8)
+        precondition(replacedRange.lowerBound >= 0 && replacedRange.upperBound <= source.count)
+        source.replaceSubrange(replacedRange, with: replacement.utf8)
+        precondition(source.elementsEqual(request.source.utf8))
+        precondition(request == original.sourceRequest.replacingSource(request.source))
+        self.original = original
+        self.request = request
+        self.replacedRange = replacedRange
+        self.replacement = Data(replacement.utf8)
+        self.originalOrigins = originalOrigins
+        self.resultOrigins = resultOrigins
+        hasIncompleteExpression = incomplete
+    }
+    private func valid(_ origins: [ProbeSourceOrigin], compiled: CompiledShortcut) -> Bool {
+        guard let actions = try? NativeShortcutAction.decode(compiled.plist),
+              origins.count == actions.count,
+              Set(origins.map(\.action)).count == origins.count else { return false }
+        let bytes = Array(compiled.sourceRequest.source.utf8)
+        return origins.allSatisfy { origin in
+            actions.indices.contains(origin.action)
+                && actions[origin.action].identifier == origin.identifier
+                && origin.range.lowerBound >= 0 && origin.range.lowerBound < origin.range.upperBound
+                && origin.range.upperBound <= bytes.count
+                && bytes[origin.range.lowerBound] & 0xc0 != 0x80
+                && (origin.range.upperBound == bytes.count || bytes[origin.range.upperBound] & 0xc0 != 0x80)
+        }
+    }
+    func identityOrder(from previous: CompiledShortcut, to result: CompiledShortcut) -> [Int?]? {
+        guard !hasIncompleteExpression, previous.id == original.id,
+              previous.sourceRequest == original.sourceRequest, result.sourceRequest == request,
+              previous.actualMode == original.actualMode, result.actualMode == original.actualMode,
+              valid(originalOrigins, compiled: previous), valid(resultOrigins, compiled: result) else { return nil }
+        var order = Array<Int?>(repeating: nil, count: resultOrigins.count)
+        var retained = Set<Int>()
+        let delta = replacement.count - replacedRange.count
+        for before in originalOrigins {
+            let translated: Range<Int>?
+            if replacedRange.upperBound <= before.range.lowerBound {
+                translated = (before.range.lowerBound + delta)..<(before.range.upperBound + delta)
+            } else if replacedRange.lowerBound >= before.range.upperBound {
+                translated = before.range
+            } else if before.range.lowerBound <= replacedRange.lowerBound,
+                      replacedRange.upperBound <= before.range.upperBound, before.range != replacedRange {
+                translated = before.range.lowerBound..<(before.range.upperBound + delta)
+            } else { translated = nil }
+            guard let translated else { continue }
+            let matches = resultOrigins.filter { $0.range == translated && $0.identifier == before.identifier }
+            guard matches.count == 1, let after = matches.first,
+                  retained.insert(before.action).inserted else { continue }
+            order[after.action] = before.action
+        }
+        return order
+    }
+}
+
 @MainActor final class WorkspaceHarness {
     // Controlled document state only. The build request/context value types and
     // current request getter are production source; no file adapter runs here.
@@ -224,6 +343,7 @@ struct ProbeProviderSession {
         }
         var identity = UUID()
         var revision: UInt64 = 0
+        var sourceUndoSnapshot: CherriSourceUndoHistory.Snapshot { .init(documentID: identity, source: text) }
         func compileContext(fileURL: URL?, assetRevision: UInt64) -> CherriDocumentCompileContext {
             CherriDocumentCompileContext(uri: fileURL?.absoluteString ?? "",
                                          documentID: identity, revision: revision,
@@ -255,6 +375,13 @@ struct ProbeProviderSession {
     var providerBuildIssues: [String: String] = [:]
     var currentProviderBuildIssue: String? { providerBuildIssue(source: document.text) }
     var compiled: CompiledShortcut?
+    var structuralValidation: CherriActionIdentityRevision?
+    var liveSourceEdits: CherriLiveSourceEdits?
+    var sourceEditAuthorizations: [CherriLiveSourceEdits] = []
+    var actionIdentities: [Int: UUID] = [:]
+    var selectedActionIDs: Set<String> = []
+    __ACTUAL_SOURCE_DRAFT_ISSUE__
+    __ACTUAL_ADOPTION_METHODS__
     var diagnostic: CompilationDiagnostic?
     var diagnostics: [CompilationDiagnostic] = []
     var signedURL: URL?
@@ -850,6 +977,191 @@ struct ProbeProviderSession {
         }
     }
 
+    static func graph(_ identifiers: [String]) -> Data {
+        try! PropertyListSerialization.data(fromPropertyList: ["WFWorkflowActions": identifiers.map {
+            ["WFWorkflowActionIdentifier": $0, "WFWorkflowActionParameters": [String: String]()] as [String: Any]
+        }], format: .binary, options: 0)
+    }
+    static func structuralRevision(_ harness: WorkspaceHarness,
+                                   prepare: @escaping @MainActor () async throws -> Void = {},
+                                   verify: @escaping (Data) throws -> Void = { _ in }) -> CherriActionIdentityRevision {
+        CherriActionIdentityRevision(documentID: harness.document.identity,
+            request: harness.currentBuildRequest, actualMode: "v2",
+            originalIdentities: harness.actionIdentities, selectedActionIDs: harness.selectedActionIDs,
+            prepareVerification: prepare, identityOrder: { _ in [] }, verify: verify)
+    }
+    static func publicationDependencyControls() async {
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "signed draft"
+            harness.structuralValidation = structuralRevision(harness)
+            let calls = CherriCompiler.compileCalls
+            await harness.build(signed: true)
+            emit("structural_validation_blocks_signing",
+                 CherriCompiler.compileCalls == calls && harness.compiled == nil
+                 && harness.structuralValidation != nil && !harness.isSigning,
+                 ["compilerCalls": CherriCompiler.compileCalls - calls, "validationRetained": harness.structuralValidation != nil])
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "old validation"
+            let started = ProbeGate(), release = ProbeGate()
+            harness.structuralValidation = structuralRevision(harness, prepare: {
+                await started.release(); await release.wait()
+            })
+            let calls = CherriCompiler.compileCalls
+            let task = Task { await harness.build(signed: false, liveBuild: true) }
+            await started.wait(); harness.document.text = "new external draft"
+            await release.release(); await task.value
+            emit("structural_preparation_cannot_publish_newer_draft",
+                 CherriCompiler.compileCalls == calls && harness.compiled == nil
+                 && harness.document.text == "new external draft" && harness.structuralValidation != nil,
+                 ["compilerCalls": CherriCompiler.compileCalls - calls, "source": harness.document.text])
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "reordered graph"
+            let first = UUID(), second = UUID(), foreign = UUID()
+            harness.actionIdentities = [0: first, 1: second]
+            harness.selectedActionIDs = [first.uuidString, second.uuidString, foreign.uuidString]
+            let data = graph(["second", "new", "first"])
+            var preparations = 0, verifications = 0
+            harness.structuralValidation = CherriActionIdentityRevision(
+                documentID: harness.document.identity, request: harness.currentBuildRequest, actualMode: "v2",
+                originalIdentities: harness.actionIdentities, selectedActionIDs: harness.selectedActionIDs,
+                prepareVerification: { preparations += 1 }, identityOrder: { _ in [1, nil, 0] },
+                verify: { bytes in verifications += 1; if bytes != data { throw NativeStructureError.changedGraph } })
+            var plan = ProbeCompilePlan(source: harness.document.text, outcome: .success("VERIFIED_GRAPH")); plan.plist = data
+            await plan.release.release(); CherriCompiler.compilePlans.append(plan)
+            await harness.build(signed: false, liveBuild: true)
+            emit("structural_verified_revision_restores_identity_and_selection",
+                 preparations == 1 && verifications == 1 && harness.compiled?.name == "VERIFIED_GRAPH"
+                 && harness.actionIdentities[0] == second && harness.actionIdentities[2] == first
+                 && harness.actionIdentities[1] != nil && harness.actionIdentities[1] != first && harness.actionIdentities[1] != second
+                 && harness.selectedActionIDs == [first.uuidString, second.uuidString] && harness.structuralValidation == nil,
+                 ["prepareCalls": preparations, "verifyCalls": verifications, "identityCount": harness.actionIdentities.count,
+                  "selectionCount": harness.selectedActionIDs.count])
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "unverified graph"
+            let held = UUID(); harness.actionIdentities = [0: held]; harness.selectedActionIDs = [held.uuidString]
+            harness.compiled = CompiledShortcut(name: "HELD_GRAPH", plist: graph(["old"]), signedShortcut: nil)
+            harness.structuralValidation = structuralRevision(harness, verify: { _ in throw NativeStructureError.changedGraph })
+            var plan = ProbeCompilePlan(source: harness.document.text, outcome: .success("REJECTED_GRAPH")); plan.plist = graph(["new"])
+            await plan.release.release(); CherriCompiler.compilePlans.append(plan)
+            await harness.build(signed: false, liveBuild: true)
+            emit("structural_rejected_graph_preserves_accepted_state",
+                 harness.compiled?.name == "HELD_GRAPH" && harness.actionIdentities == [0: held]
+                 && harness.selectedActionIDs == [held.uuidString] && harness.diagnostic != nil && harness.structuralValidation != nil,
+                 observe(harness))
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "document-bound validation"
+            harness.structuralValidation = CherriActionIdentityRevision(documentID: UUID(),
+                request: harness.currentBuildRequest, actualMode: "v2", originalIdentities: [:],
+                identityOrder: { _ in [] }, verify: { _ in })
+            var plan = ProbeCompilePlan(source: harness.document.text, outcome: .success("WRONG_DOCUMENT")); plan.plist = graph([])
+            await plan.release.release(); CherriCompiler.compilePlans.append(plan)
+            await harness.build(signed: false, liveBuild: true)
+            emit("structural_revision_rejects_other_document", harness.compiled == nil && harness.diagnostic != nil
+                 && harness.structuralValidation != nil, observe(harness))
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "\u{00e9}"
+            let request = harness.currentBuildRequest, old = UUID()
+            let revision = CherriActionIdentityRevision(documentID: harness.document.identity,
+                request: request, actualMode: "v2", originalIdentities: [0: old], selectedActionIDs: [old.uuidString],
+                identityOrder: { _ in [nil, 0] }, verify: { _ in })
+            let restoredRequest = CherriEditorBuildRequest(source: request.source, mode: request.mode, name: request.name,
+                buildProfile: request.buildProfile, document: request.document?.advancingSourceRevision())
+            let rebound = revision.restoringVerifiedHistory(restoredRequest, documentID: harness.document.identity)
+            let result = CompiledShortcut(name: "RESTORED", plist: graph(["new", "old"]), signedShortcut: nil,
+                sourceRequest: restoredRequest)
+            let first = try? rebound?.identities(for: result, documentID: harness.document.identity)
+            let second = try? rebound?.identities(for: result, documentID: harness.document.identity)
+            let changedUnicode = CherriEditorBuildRequest(source: "e\u{0301}", mode: request.mode, name: request.name,
+                buildProfile: request.buildProfile, document: restoredRequest.document)
+            emit("structural_history_rebind_preserves_exact_entry",
+                 rebound != nil && first != nil && first == second && first?[1] == old
+                 && rebound?.selection(for: first ?? [:]) == [old.uuidString]
+                 && revision.restoringVerifiedHistory(changedUnicode, documentID: harness.document.identity) == nil
+                 && revision.restoringVerifiedHistory(restoredRequest, documentID: UUID()) == nil,
+                 ["historyRebound": rebound != nil, "identitiesStable": first == second,
+                  "unicodeRejected": revision.restoringVerifiedHistory(changedUnicode, documentID: harness.document.identity) == nil])
+            reset()
+        }
+        for corruptOrigin in [false, true] {
+            let harness = WorkspaceHarness(); harness.document.text = "show(\"x\")\ntail()"
+            let originalRequest = harness.currentBuildRequest
+            let original = CompiledShortcut(name: "ORIGINAL", plist: graph(["show", "tail"]), signedShortcut: nil,
+                sourceRequest: originalRequest)
+            let showID = UUID(), tailID = UUID()
+            harness.compiled = original; harness.actionIdentities = [0: showID, 1: tailID]
+            harness.selectedActionIDs = [tailID.uuidString]
+            harness.document.text = "show(producer())\ntail()"
+            let request = harness.currentBuildRequest
+            harness.liveSourceEdits = CherriLiveSourceEdits(original: original, request: request,
+                replacedRange: 5..<8, replacement: "producer()",
+                originalOrigins: [.init(action: 0, identifier: "show", range: 0..<9), .init(action: 1, identifier: "tail", range: 10..<16)],
+                resultOrigins: [.init(action: 0, identifier: "producer", range: 5..<15),
+                    .init(action: 1, identifier: "show", range: 0..<16),
+                    .init(action: 2, identifier: "tail", range: 17..<(corruptOrigin ? 500 : 23))])
+            var plan = ProbeCompilePlan(source: request.source, outcome: .success("UPDATED_GRAPH")); plan.plist = graph(["producer", "show", "tail"])
+            await plan.release.release(); CherriCompiler.compilePlans.append(plan)
+            await harness.build(signed: false, liveBuild: true)
+            let retained = harness.actionIdentities[1] == showID && harness.actionIdentities[2] == tailID
+            let newProducer = harness.actionIdentities[0] != nil && harness.actionIdentities[0] != showID && harness.actionIdentities[0] != tailID
+            let expected = corruptOrigin
+                ? Set(harness.actionIdentities.values).isDisjoint(with: [showID, tailID]) && harness.selectedActionIDs.isEmpty
+                : retained && harness.selectedActionIDs == [tailID.uuidString]
+            emit(corruptOrigin ? "unproved_source_origin_cannot_reuse_identity" : "authorized_source_ranges_preserve_untouched_identity",
+                 harness.compiled?.name == "UPDATED_GRAPH" && newProducer && expected && harness.liveSourceEdits == nil
+                 && harness.sourceEditAuthorizations.count == 1 && harness.sourceEditAuthorizations.first?.original.id == original.id,
+                 ["retainedIdentities": retained, "newProducer": newProducer, "selectionCount": harness.selectedActionIDs.count,
+                  "authorizationCount": harness.sourceEditAuthorizations.count])
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "x"
+            var entries: [CherriLiveSourceEdits] = []
+            for index in 0..<10 {
+                let original = CompiledShortcut(name: "ENTRY_\(index)", plist: graph([]), signedShortcut: nil,
+                    sourceRequest: harness.currentBuildRequest)
+                let entry = CherriLiveSourceEdits(original: original, request: harness.currentBuildRequest.replacingSource("y"),
+                    replacedRange: 0..<1, replacement: "y")
+                entries.append(entry); harness.rememberSourceAuthorization(entry)
+            }
+            harness.rememberSourceAuthorization(entries[9])
+            emit("source_authorization_cache_is_bounded_and_deduplicated",
+                 harness.sourceEditAuthorizations.map { $0.original.id } == entries.suffix(8).map { $0.original.id },
+                 ["authorizationCount": harness.sourceEditAuthorizations.count,
+                  "uniqueOriginals": Set(harness.sourceEditAuthorizations.map { $0.original.id }).count])
+            reset()
+        }
+        do {
+            let harness = WorkspaceHarness(); harness.document.text = "show(\"x\")"
+            let original = CompiledShortcut(name: "ACCEPTED", plist: graph(["show"]), signedShortcut: nil,
+                sourceRequest: harness.currentBuildRequest)
+            harness.compiled = original
+            harness.document.text = "show(producer()"
+            harness.liveSourceEdits = CherriLiveSourceEdits(original: original, request: harness.currentBuildRequest,
+                replacedRange: 5..<8, replacement: "producer(", incomplete: true)
+            harness.signedURL = URL(fileURLWithPath: "/controlled-no-file-write/OLD")
+            let calls = CherriCompiler.compileCalls
+            await harness.build(signed: false, liveBuild: true)
+            emit("incomplete_source_expression_blocks_publication",
+                 CherriCompiler.compileCalls == calls && harness.compiled?.id == original.id
+                 && harness.liveSourceEdits?.hasIncompleteExpression == true && harness.signedURL == nil
+                 && harness.diagnostic?.message == "CONTROLLED_INVALID_EXPRESSION"
+                 && harness.publishedBuildRequest == harness.currentBuildRequest,
+                 ["compilerCalls": CherriCompiler.compileCalls - calls, "draftRetained": harness.liveSourceEdits != nil,
+                  "diagnostic": harness.diagnostic?.message ?? ""])
+            reset()
+        }
+    }
+
     static func main() async {
         await workspaceControls()
         await additionalWorkspaceControls()
@@ -857,7 +1169,8 @@ struct ProbeProviderSession {
         await completionControls()
         await providerControls()
         await languageDocumentControls()
-        precondition(controls == 52)
+        await publicationDependencyControls()
+        precondition(controls == 62)
         print("{\"event\":\"summary\",\"controls\":\(controls),\"failed\":\(failures),\"uiExecuted\":false,\"realCompilerExecuted\":false}")
         if failures != 0 { exit(1) }
     }

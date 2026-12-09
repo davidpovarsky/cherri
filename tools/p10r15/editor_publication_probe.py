@@ -61,8 +61,21 @@ LANGUAGE_DOCUMENT_CONTROL_NAMES = {
     "language_completion_missing_owner_does_not_dispatch",
     "language_completion_unregistered_owner_does_not_dispatch",
 }
+PUBLICATION_DEPENDENCY_CONTROL_NAMES = {
+    "structural_validation_blocks_signing",
+    "structural_preparation_cannot_publish_newer_draft",
+    "structural_verified_revision_restores_identity_and_selection",
+    "structural_rejected_graph_preserves_accepted_state",
+    "structural_revision_rejects_other_document",
+    "structural_history_rebind_preserves_exact_entry",
+    "authorized_source_ranges_preserve_untouched_identity",
+    "unproved_source_origin_cannot_reuse_identity",
+    "source_authorization_cache_is_bounded_and_deduplicated",
+    "incomplete_source_expression_blocks_publication",
+}
 CONTROL_NAMES = (ORIGINAL_CONTROL_NAMES | DOCUMENT_CONTROL_NAMES |
-                 PROVIDER_CONTROL_NAMES | LANGUAGE_DOCUMENT_CONTROL_NAMES)
+                 PROVIDER_CONTROL_NAMES | LANGUAGE_DOCUMENT_CONTROL_NAMES |
+                 PUBLICATION_DEPENDENCY_CONTROL_NAMES)
 
 # The portable producer compiles without -D DEBUG. Preserve these exact three
 # production observation blocks in its generated source; they remain inactive.
@@ -108,6 +121,25 @@ def completion_identity(editor_source: str) -> str:
     return region(editor_source, "    private struct ProviderCompletionIdentity:",
                   "\n    private func providerPermitsCompletion")
 
+def publication_dependencies(workspace: str, history: str, undo: str) -> dict[str, str]:
+    """Keep publication/identity bodies exact; external compiler metadata stays controlled."""
+    adoption = region(workspace, "    private func adoptCompilation(",
+                      "\n    private var languageDocumentRegistration:")
+    snapshot = region(undo, "    struct Snapshot:", "\n    enum Failure:")
+    revision = region(history, "@MainActor\nfinal class CherriActionIdentityRevision",
+                      "\n@MainActor\nfinal class CherriActionIdentityChange")
+    draft_start = "    private var sourceParameterDraftIssue:"
+    # Historical sources have no draft gate. Do not invent a production body;
+    # the new incomplete-expression control requires the current product gate.
+    draft = (region(workspace, draft_start, "\n    @MainActor\n    private func adoptCompilation")
+             if draft_start in workspace else "// This source has no incomplete-expression publication gate.")
+    return {
+        "__ACTUAL_ADOPTION_METHODS__": adoption.replace("private func ", "func "),
+        "__ACTUAL_SOURCE_SNAPSHOT__": snapshot,
+        "__ACTUAL_IDENTITY_REVISION__": revision,
+        "__ACTUAL_SOURCE_DRAFT_ISSUE__": draft.replace("private var ", "var ", 1),
+    }
+
 def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
     paths = {
         "workspace": "ios/CherriApp/App/WorkspaceView.swift",
@@ -118,6 +150,8 @@ def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
         "producer": "tools/p10r15/editor_publication_probe.py",
         "document_context": "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift",
         "language_documents": "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
+        "identity_history": "ios/CherriApp/Preview/CherriActionIdentityHistory.swift",
+        "source_undo": "ios/CherriApp/Editor/CherriSourceUndoHistory.swift",
     }
     files = {rel: (repo / rel).read_bytes() for rel in paths.values()}
     get = lambda name: files[paths[name]].decode("utf-8", errors="strict")
@@ -127,6 +161,11 @@ def generate(repo: Path) -> tuple[str, dict[str, bytes]]:
     item = completion_types(get("compiler_types"))
     current_request = region(get("workspace"), "    private var currentBuildRequest:", "\n    @MainActor\n    private func formatSource")
     template = get("template")
+    dependencies = publication_dependencies(get("workspace"), get("identity_history"), get("source_undo"))
+    for marker, body in dependencies.items():
+        if template.count(marker) != 1:
+            raise ValueError("template must own exactly one publication dependency placeholder")
+        template = template.replace(marker, body, 1)
     for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__", "__ACTUAL_COMPLETION_IDENTITY__"):
         if template.count(marker) != 1:
             raise ValueError("template must own exactly one method placeholder")

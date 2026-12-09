@@ -26,12 +26,22 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
         prior_names = probe.ORIGINAL_CONTROL_NAMES | probe.DOCUMENT_CONTROL_NAMES
         self.assertEqual(len(prior_names), 38)
         observed_names = {row["name"] for row in controls}
-        self.assertEqual(observed_names - prior_names, {
+        self.assertEqual(probe.PROVIDER_CONTROL_NAMES, {
             "provider_activation_blocks_build", "provider_issue_blocks_build",
             "provider_generation_discards_build", "provider_issue_discards_build",
             "provider_generation_discards_completion", "provider_filters_completion",
         })
-        self.assertEqual(len(controls), 44)
+        self.assertEqual(probe.LANGUAGE_DOCUMENT_CONTROL_NAMES, {
+            "language_analysis_owner_forwarded", "language_completion_owner_forwarded",
+            "language_completion_owner_changed_drops_result", "language_completion_document_changed_drops_result",
+            "language_completion_generation_changed_drops_result", "language_completion_closed_owner_drops_result",
+            "language_completion_missing_owner_does_not_dispatch", "language_completion_unregistered_owner_does_not_dispatch",
+        })
+        original52 = prior_names | probe.PROVIDER_CONTROL_NAMES | probe.LANGUAGE_DOCUMENT_CONTROL_NAMES
+        self.assertEqual(len(original52), 52)
+        self.assertEqual(observed_names - original52, probe.PUBLICATION_DEPENDENCY_CONTROL_NAMES)
+        self.assertEqual(len(probe.PUBLICATION_DEPENDENCY_CONTROL_NAMES), 10)
+        self.assertEqual(len(controls), 62)
         self.assertEqual(summary["failed"], 0)
 
     def test_rejects_selection_scope_and_summary_mutations(self):
@@ -124,6 +134,9 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
             "ios/CherriApp/Editor/CherriEditorBuildRequest.swift",
             "ios/CherriApp/Compiler/CherriCompiler.swift",
             "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift",
+            "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
+            "ios/CherriApp/Preview/CherriActionIdentityHistory.swift",
+            "ios/CherriApp/Editor/CherriSourceUndoHistory.swift",
             "tools/p10r15/editor_publication_probe.py",
             "tools/p10r15/editor_publication_probe.swift",
         })
@@ -179,6 +192,31 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
                     intake.verify(repo, source, output, "publication", repo, output)
                 self.assertEqual(reads.call_count, len(files))
             self.assertFalse((output / "editor-publication-probe").exists())
+
+    def test_actual_publication_dependencies_are_source_bound(self):
+        repo = Path(__file__).resolve().parents[2]
+        generated, files = probe.generate(repo)
+        dependencies = probe.publication_dependencies(
+            files["ios/CherriApp/App/WorkspaceView.swift"].decode(),
+            files["ios/CherriApp/Preview/CherriActionIdentityHistory.swift"].decode(),
+            files["ios/CherriApp/Editor/CherriSourceUndoHistory.swift"].decode())
+        self.assertEqual(len(dependencies), 4)
+        for body in dependencies.values():
+            self.assertIn(body, generated)
+        self.assertIn("try verify(result.plist)", generated)
+        self.assertIn("result.sourceRequest == request", generated)
+        self.assertIn("source.utf8.elementsEqual(other.source.utf8)", generated)
+        self.assertIn("selectedActionIDs.intersection(identities.values.map", generated)
+        for path, before, after in (
+            ("ios/CherriApp/Preview/CherriActionIdentityHistory.swift", "try verify(result.plist)", "// removed graph verification"),
+            ("ios/CherriApp/Editor/CherriSourceUndoHistory.swift", "source.utf8.elementsEqual(other.source.utf8)", "source == other.source"),
+            ("ios/CherriApp/App/WorkspaceView.swift", "sourceEditAuthorizations.count > 8", "sourceEditAuthorizations.count > 80"),
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(files[path].decode().count(before), 1)
+                changed = {**files, path: files[path].decode().replace(before, after, 1).encode()}
+                self.assert_intake_generation_boundary(changed, generated,
+                    "^compiled body differs from immutable production source$")
 
     def test_independent_intake_preserves_reviewed_production_debug_body(self):
         repo = Path(__file__).resolve().parents[2]

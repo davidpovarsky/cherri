@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from editor_publication_probe import (
     region, successful, inspect_output, completion_types, completion_identity,
-    REVIEWED_BUILD_DEBUG_OBSERVATIONS,
+    REVIEWED_BUILD_DEBUG_OBSERVATIONS, publication_dependencies,
 )
 from editor_position_probe import inspect as inspect_position
 
@@ -42,6 +42,8 @@ def verify(repo, source, directory, kind, executed_repo, executed_directory):
             "tools/p10r15/editor_publication_probe.py",
             "ios/CherriApp/Compiler/CherriDocumentCompileContext.swift",
             "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
+            "ios/CherriApp/Preview/CherriActionIdentityHistory.swift",
+            "ios/CherriApp/Editor/CherriSourceUndoHistory.swift",
         }
         generated_name, binary_stem, execute_budget = "editor-publication-generated.swift", "editor-publication-probe", 45
         if receipt.get("realCompilerExecuted") is not False or receipt.get("scope") != "portable Swift control-flow only, controlled backend adapters":
@@ -80,6 +82,13 @@ def verify(repo, source, directory, kind, executed_repo, executed_directory):
                        REVIEWED_BUILD_DEBUG_OBSERVATIONS)
         completion = region(text("ios/CherriApp/Editor/CherriEditorView.swift"), "    private func refreshContextualCompletions(", "\n    private func refreshDiagnostic")
         template = text("tools/p10r15/editor_publication_probe.swift")
+        dependencies = publication_dependencies(text("ios/CherriApp/App/WorkspaceView.swift"),
+            text("ios/CherriApp/Preview/CherriActionIdentityHistory.swift"),
+            text("ios/CherriApp/Editor/CherriSourceUndoHistory.swift"))
+        for marker, body in dependencies.items():
+            if template.count(marker) != 1:
+                raise ValueError("ambiguous publication dependency template")
+            template = template.replace(marker, body, 1)
         if any(template.count(marker) != 1 for marker in ("__ACTUAL_BUILD_METHOD__", "__ACTUAL_COMPLETION_METHOD__", "__ACTUAL_BUILD_REQUEST__", "__ACTUAL_COMPLETION_IDENTITY__")):
             raise ValueError("ambiguous probe template")
         generated = template.replace("__ACTUAL_BUILD_METHOD__", build.replace("private func ", "func ", 1)).replace("__ACTUAL_COMPLETION_METHOD__", completion.replace("private func ", "func ", 1))
