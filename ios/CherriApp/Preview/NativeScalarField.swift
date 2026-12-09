@@ -7,17 +7,20 @@ struct NativeScalarField: View {
     let identifier: String
     let value: ShortcutPreviewValue
     let isPresented: Bool
+    let options: [String]
     let onCommit: (ShortcutPreviewValue) -> Void
     @State private var text: String
     @State private var boolean: Bool
     @FocusState private var focused: Bool
 
     init(label: String, identifier: String, value: ShortcutPreviewValue,
-         isPresented: Bool, onCommit: @escaping (ShortcutPreviewValue) -> Void) {
+         isPresented: Bool, options: [String] = [],
+         onCommit: @escaping (ShortcutPreviewValue) -> Void) {
         self.label = label
         self.identifier = identifier
         self.value = value
         self.isPresented = isPresented
+        self.options = options
         self.onCommit = onCommit
         _text = State(initialValue: NativePreviewScalar.text(value))
         if case .bool(let enabled) = value { _boolean = State(initialValue: enabled) }
@@ -26,7 +29,23 @@ struct NativeScalarField: View {
 
     var body: some View {
         Group {
-            if case .bool = value {
+            if !options.isEmpty, case .string = value {
+                Picker(label, selection: Binding(
+                    get: { options.firstIndex { $0.utf8.elementsEqual(text.utf8) } ?? 0 },
+                    set: { index in
+                        guard options.indices.contains(index) else { return }
+                        immediateText.wrappedValue = options[index]
+                    }
+                )) {
+                    ForEach(options.indices, id: \.self) { index in
+                        Text(options[index]).tag(index)
+                            .accessibilityIdentifier(identifier + "_option_\(index)")
+                    }
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier(identifier)
+                .accessibilityValue(text)
+            } else if case .bool = value {
                 Toggle(label, isOn: Binding(get: { boolean }, set: { edited in
                     guard edited != boolean else { return }
                     boolean = edited

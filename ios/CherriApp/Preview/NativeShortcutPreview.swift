@@ -508,7 +508,12 @@ struct NativeShortcutPreview: View {
                     if let scalar = NativePreviewScalar.decode(value) {
                         NativeScalarField(label: label,
                                           identifier: "nativeParameter_\(action.id)_\(key)",
-                                          value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar, isPresented: isPresented) { edited in
+                                          value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar,
+                                          isPresented: isPresented,
+                                          options: NativeParameterOptions.values(
+                                            action: action, key: key,
+                                            value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar,
+                                            entries: entries, mapped: mapped, sourceMap: compiled.previewSourceMap)) { edited in
                             onEdit(.actionParameter(actionIndex: action.id, key: key, value: edited))
                         }
                     } else if key != "WFItems", let rich = NativeRichValue.decode(value, context: referenceContext) {
