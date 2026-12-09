@@ -150,6 +150,90 @@ final class CherriLiveSourceParameterTests: XCTestCase {
         exact(original.sourceRequest.source, "let values = [\"first\"]\nshow(values)\n")
     }
 
+    func testNestedProducerPreservesUnrelatedActionIdentitiesAcrossAcceptedRevisions() async throws {
+        let source = "// שָׁלוֹם 👩‍💻\r\nshow(\"first\")\r\nwait(7)\r\nshow(\"last\")\r\n"
+        let original = try await compile(source)
+        let catalog = try await CherriCompiler.actionCatalog()
+        let selected = try region(original, catalog: catalog) {
+            $0.context == "show" && (try? NativeSourceExpressionIndex(source).text($0.range)) == "\"first\""
+        }
+        let oldFirst = try actionIndex(original, call: "show(\"first\")")
+        let oldWait = try actionIndex(original, call: "wait(7)")
+        let oldLast = try actionIndex(original, call: "show(\"last\")")
+        var edits = try CherriLiveSourceEdits(original: original).applying(
+            edit(original, region: selected, replacement: "text(\"חדש 👩‍💻\")"),
+            current: original.sourceRequest, catalog: catalog
+        )
+        let rebuilt = try await CherriCompiler.compile(request: edits.request)
+        let order = try XCTUnwrap(edits.identityOrder(from: original, to: rebuilt))
+        let actions = try NativeShortcutAction.decode(rebuilt.plist)
+        let newProducer = try XCTUnwrap(actions.first { $0.identifier == "is.workflow.actions.gettext" })
+        XCTAssertNil(order[newProducer.id], "A producer introduced inside an edited parameter needs a new identity")
+        XCTAssertEqual(order[try actionIndex(rebuilt, call: "show(text(\"חדש 👩‍💻\"))")], oldFirst)
+        XCTAssertEqual(order[try actionIndex(rebuilt, call: "wait(7)")], oldWait)
+        XCTAssertEqual(order[try actionIndex(rebuilt, call: "show(\"last\")")], oldLast)
+        let identities = Dictionary(uniqueKeysWithValues: try NativeShortcutAction.decode(original.plist).map { ($0.id, UUID()) })
+        let selectedIDs = Set([identities[oldWait]!, identities[oldLast]!])
+        let retainedIDs = Set(order.compactMap { $0.flatMap { identities[$0] } })
+        XCTAssertEqual(selectedIDs.intersection(retainedIDs), selectedIDs)
+
+        // The open sheet still owns its immutable original source anchor after
+        // a real derived rebuild. Removing the new producer shifts later rows
+        // back; their identities must follow the accepted revision, not indices.
+        edits = try edits.applying(edit(original, region: selected, replacement: "\"restored\""),
+                                  current: edits.request, catalog: catalog)
+        let restored = try await CherriCompiler.compile(request: edits.request)
+        let restoredOrder = try XCTUnwrap(edits.identityOrder(from: rebuilt, to: restored))
+        XCTAssertEqual(restoredOrder[try actionIndex(restored, call: "wait(7)")],
+                       try actionIndex(rebuilt, call: "wait(7)"))
+        XCTAssertEqual(restoredOrder[try actionIndex(restored, call: "show(\"last\")")],
+                       try actionIndex(rebuilt, call: "show(\"last\")"))
+        exact(restored.sourceRequest.source, source.replacingOccurrences(of: "\"first\"", with: "\"restored\""))
+    }
+
+    func testSourceIdentityMappingRejectsStaleAndAmbiguousWitnesses() async throws {
+        let source = "show(\"same\")\nwait(7)\nshow(\"same\")\n"
+        let original = try await compile(source)
+        let catalog = try await CherriCompiler.actionCatalog()
+        let selected = try region(original, catalog: catalog) { $0.context == "show" }
+        let edits = try CherriLiveSourceEdits(original: original).applying(
+            edit(original, region: selected, replacement: "text(\"same\")"),
+            current: original.sourceRequest, catalog: catalog
+        )
+        let rebuilt = try await CherriCompiler.compile(request: edits.request)
+        XCTAssertNil(edits.identityOrder(from: original, to: original),
+                     "A completed older build must never supply identities for the newer source request")
+        let order = try XCTUnwrap(edits.identityOrder(from: original, to: rebuilt))
+        let oldShows = try XCTUnwrap(original.previewSourceMap).entries.filter {
+            $0.actionIdentifier == "is.workflow.actions.showresult"
+        }.sorted { $0.actionIndex < $1.actionIndex }
+        XCTAssertEqual(oldShows.count, 2)
+        XCTAssertEqual(order[try actionIndex(rebuilt, call: "show(text(\"same\"))")], oldShows[0].actionIndex)
+        XCTAssertEqual(order[try actionIndex(rebuilt, call: "show(\"same\")")], oldShows[1].actionIndex,
+                       "Identical authored labels are disambiguated only by their proved source ranges")
+
+        let map = try XCTUnwrap(rebuilt.previewSourceMap)
+        let first = try XCTUnwrap(map.entries.first)
+        let duplicate = CherriPreviewSourceMap(version: map.version, name: map.name, mode: map.mode,
+            buildProfile: map.buildProfile, sourceSHA256: map.sourceSHA256,
+            plistSHA256: map.plistSHA256, actionCount: map.actionCount,
+            entries: map.entries + [first], integritySHA256: map.integritySHA256, document: map.document)
+        let ambiguous = CompiledShortcut(name: rebuilt.name, actualMode: rebuilt.actualMode,
+            plist: rebuilt.plist, signedShortcut: nil, sourceRequest: rebuilt.sourceRequest, previewSourceMap: duplicate)
+        XCTAssertNil(edits.identityOrder(from: original, to: ambiguous),
+                     "Duplicate compiler owners must never be resolved by row order or display labels")
+    }
+
+    private func actionIndex(_ compiled: CompiledShortcut, call: String) throws -> Int {
+        let bytes = Array(compiled.sourceRequest.source.utf8)
+        let entries = try XCTUnwrap(compiled.previewSourceMap).entries.filter {
+            $0.callStart >= 0 && $0.callEnd <= bytes.count && $0.callStart < $0.callEnd
+                && bytes[$0.callStart..<$0.callEnd].elementsEqual(call.utf8)
+        }
+        XCTAssertEqual(entries.count, 1)
+        return try XCTUnwrap(entries.first).actionIndex
+    }
+
     private func contains(_ object: Any, string: String) -> Bool {
         if let value = object as? String { return value == string }
         if let values = object as? [Any] { return values.contains { contains($0, string: string) } }

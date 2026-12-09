@@ -479,14 +479,21 @@ struct WorkspaceView: View {
         let actions = (try? NativeShortcutAction.decode(result.plist)) ?? []
         let previous = compiled.flatMap { try? NativeShortcutAction.decode($0.plist) }
         let sameLayout = previous?.map(\.identifier) == actions.map(\.identifier)
+        let sourceOrder: [Int?]?
+        if !sameLayout, identityOrder == nil, let previous = compiled,
+           let edits = liveSourceEdits, edits.request == result.sourceRequest {
+            sourceOrder = edits.identityOrder(from: previous, to: result)
+                ?? Array(repeating: nil, count: actions.count)
+        } else { sourceOrder = nil }
+        let acceptedOrder = identityOrder ?? sourceOrder
         var identities: [Int: UUID] = [:]
         for action in actions {
             if let restored = restoredIdentities {
                 identities[action.id] = restored[action.id]
-            } else if let order = identityOrder, order.count == actions.count,
+            } else if let order = acceptedOrder, order.count == actions.count,
                action.id < order.count, let oldIndex = order[action.id] {
                 identities[action.id] = actionIdentities[oldIndex] ?? UUID()
-            } else if identityOrder == nil, sameLayout {
+            } else if acceptedOrder == nil, sameLayout {
                 identities[action.id] = actionIdentities[action.id] ?? UUID()
             } else {
                 identities[action.id] = UUID()
