@@ -14,9 +14,24 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
 
     private func visible(_ query: XCUIElementQuery) -> XCUIElement? {
         let elements = query.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isHittable }
-        guard let first = elements.first,
-              elements.allSatisfy({ $0.frame == first.frame && $0.label == first.label }) else { return nil }
+        guard let first = elements.first else { return nil }
+        if elements.count == 1 { return first }
+        let frame = first.frame
+        let label = first.label
+        guard elements.dropFirst().allSatisfy({ $0.frame == frame && $0.label == label }) else { return nil }
         return elements.last
+    }
+
+    private func waitForStartup(deadline: TimeInterval, _ observe: @escaping () -> Bool) -> Bool {
+        func currentObservation() -> Bool {
+            guard ProcessInfo.processInfo.systemUptime < deadline else { return false }
+            return observe() && ProcessInfo.processInfo.systemUptime < deadline
+        }
+        // Reuse the first successful observation, as the shared browser helper
+        // does, instead of registering a second poll for an already ready control.
+        if currentObservation() { return true }
+        return wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), currentObservation)
+            && ProcessInfo.processInfo.systemUptime < deadline
     }
 
     private func attach(_ name: String) {
@@ -118,56 +133,77 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                               dy: (imageFrame.midY - frame.minY) / frame.height))
     }
 
-    private func observedLocalFolderReady() -> Bool {
-        // The retained UI03 AX and screenshot show the real Cherri folder
-        // while iOS still labels its local browsing root "On My iPhone".
-        // Require that original provider, the exact current folder menu and
-        // a visible native creation cell together; a cloud/root view is not enough.
+    private func observedLocalCreation() -> XCUIElement? {
+        // The native browser can label its local root "On My iPhone" or
+        // "On My iPad" while its current folder menu is Cherri. Keep all three
+        // proofs together and return the creation control already observed here.
         let local = app.otherElements.matching(NSPredicate(
             format: "identifier BEGINSWITH %@",
             "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: "
         )).firstMatch
         let menu = app.buttons.matching(NSPredicate(format: "label == %@", "Cherri, Actions Menu"))
-        return local.exists && local.isHittable && visible(menu) != nil
-            && visible(app.collectionViews["File View"].cells.matching(identifier: "Create Document")) != nil
+        guard local.exists, local.isHittable, visible(menu) != nil else { return nil }
+        return visible(app.collectionViews["File View"].cells.matching(identifier: "Create Document"))
     }
 
-    private func openActualLocalFolder(deadline: TimeInterval) throws {
+    private func openActualLocalFolder(deadline: TimeInterval) throws
+        -> (editor: Bool, creation: XCUIElement?) {
         let editor = app.textViews["cherriCodeEditor"]
         let folder = app.otherElements.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND identifier CONTAINS %@ AND identifier ENDSWITH %@",
             "DOC.browsingRoot Source: ", "com.apple.FileProvider.LocalStorage", "Title: Cherri"
         )).firstMatch
+        var editorReady = false
+        var creation: XCUIElement?
         func ready() -> Bool {
-            (editor.exists && editor.isHittable) || (folder.exists && folder.isHittable)
-                || observedLocalFolderReady()
+            creation = nil
+            editorReady = editor.exists && editor.isHittable
+            if editorReady { return true }
+            if folder.exists && folder.isHittable { return true }
+            creation = observedLocalCreation()
+            return creation != nil
         }
-        if ready() { return }
         let fileView = app.collectionViews["File View"]
         let container = fileView.cells.matching(identifier: "Cherri, Container")
         let localDevice = app.cells.matching(NSPredicate(
             format: "identifier IN %@",
             ["DOC.sidebar.item.On My iPhone", "DOC.sidebar.item.On My iPad"] as NSArray
         ))
-        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
-            ready() || self.fileThumbnailTarget(container, in: fileView) != nil
-                || self.visible(localDevice) != nil
+        var destinationReady = false
+        var containerTarget: (cell: XCUIElement, point: CGVector)?
+        var localDeviceControl: XCUIElement?
+        XCTAssertTrue(waitForStartup(deadline: deadline) {
+            destinationReady = ready()
+            if destinationReady { return true }
+            containerTarget = self.fileThumbnailTarget(container, in: fileView)
+            if containerTarget != nil { return true }
+            localDeviceControl = self.visible(localDevice)
+            return localDeviceControl != nil
         }, "The actual local destination must be visible")
-        if ready() { return }
-        if fileThumbnailTarget(container, in: fileView) == nil {
-            try XCTUnwrap(visible(localDevice)).tap()
+        if destinationReady { return (editorReady, creation) }
+        if containerTarget == nil {
+            let control = try XCTUnwrap(localDeviceControl)
+            XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+            control.tap()
+            localDeviceControl = nil
+            // A real navigation transition invalidates the previous observation.
+            XCTAssertTrue(waitForStartup(deadline: deadline) {
+                destinationReady = ready()
+                if destinationReady { return true }
+                containerTarget = self.fileThumbnailTarget(container, in: fileView)
+                return containerTarget != nil
+            }, "The exact local Cherri folder thumbnail must be available")
         }
-        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
-            ready() || self.fileThumbnailTarget(container, in: fileView) != nil
-        }, "The exact local Cherri folder thumbnail must be available")
-        if ready() { return }
-        // UI14 recorded a real filename tap without folder navigation. The
-        // image is the observed opening region, just as for saved documents.
-        let target = try XCTUnwrap(fileThumbnailTarget(container, in: fileView))
+        if destinationReady { return (editorReady, creation) }
+        // UI14 recorded a real filename tap without folder navigation. Keep
+        // the observed thumbnail opening region and its original viewport proof.
+        let target = try XCTUnwrap(containerTarget)
         XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
         target.cell.coordinate(withNormalizedOffset: target.point).tap()
-        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) { ready() },
+        containerTarget = nil
+        XCTAssertTrue(waitForStartup(deadline: deadline) { ready() },
                       "The actual local Cherri folder must open")
+        return (editorReady, creation)
     }
 
     private func prepareDocument(hebrew: Bool, livePreview: Bool = false) throws {
@@ -176,35 +212,52 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         launch("en", livePreview: livePreview)
         let deadline = ProcessInfo.processInfo.systemUptime + 28
         let editor = app.textViews["cherriCodeEditor"]
-        // UI01 on iPadOS 27 exposes Browse as nested same-frame buttons,
-        // without DOC.browsingModeTabBar. Reuse visible() to coalesce only
-        // identical observed controls, keeping the original selection proof
-        // and shared 28-second deadline before selecting the local destination.
+        // UI02 spent its startup budget repeatedly resolving the same two
+        // same-frame Browse buttons. Keep the successful control until the tap.
         let browse = app.buttons.matching(NSPredicate(format: "label == %@", "Browse"))
-        XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
-            (editor.exists && editor.isHittable) || self.visible(browse) != nil
+        var restoredEditor = false
+        var browseControl: XCUIElement?
+        XCTAssertTrue(waitForStartup(deadline: deadline) {
+            restoredEditor = editor.exists && editor.isHittable
+            if restoredEditor { return true }
+            browseControl = self.visible(browse)
+            return browseControl != nil
         })
-        if !editor.exists {
-            let observedBrowse = try XCTUnwrap(visible(browse))
+        if !restoredEditor {
+            let observedBrowse = try XCTUnwrap(browseControl)
             if !observedBrowse.isSelected {
                 observedBrowse.tap()
-                XCTAssertTrue(wait(max(0, deadline - ProcessInfo.processInfo.systemUptime)) {
+                browseControl = nil
+                XCTAssertTrue(waitForStartup(deadline: deadline) {
                     self.visible(browse)?.isSelected == true
                 }, "The actual system Browse tab must become selected")
             }
         }
-        try openActualLocalFolder(deadline: deadline)
+        let destination = try openActualLocalFolder(deadline: deadline)
         XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
-        if !observedLocalFolderReady() {
+        var editorReady = destination.editor
+        var creationControl = destination.creation
+        if !editorReady, creationControl == nil {
             XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline))
         }
-        // Use the observed system File View cell; the separate landing-page
-        // Create button can remain busy while the file browser is presenting.
-        let creation = app.cells.matching(identifier: "Create Document")
-        XCTAssertTrue(wait(min(16, max(0, deadline - ProcessInfo.processInfo.systemUptime))) {
-            (editor.exists && editor.isHittable) || self.visible(creation) != nil
-        })
-        if !editor.exists { try XCTUnwrap(visible(creation)).tap() }
+        // The local-provider/menu/creation proof above already resolved the
+        // exact native cell. Observe again only when it was not yet available.
+        if !editorReady, creationControl == nil {
+            let creation = app.cells.matching(identifier: "Create Document")
+            XCTAssertTrue(waitForStartup(
+                deadline: min(deadline, ProcessInfo.processInfo.systemUptime + 16)
+            ) {
+                editorReady = editor.exists && editor.isHittable
+                if editorReady { return true }
+                creationControl = self.visible(creation)
+                return creationControl != nil
+            })
+        }
+        if !editorReady {
+            let creation = try XCTUnwrap(creationControl)
+            XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+            creation.tap()
+        }
         XCTAssertTrue(editor.waitForExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
         XCTAssertTrue(editor.isHittable)
         let prior = try XCTUnwrap(editor.value as? String)
