@@ -331,7 +331,17 @@ final class CherriSourceEditorSession: ObservableObject {
               let current = readSource?(), current.documentID == snapshot.documentID,
               documentID == snapshot.documentID, let writeSource else { throw Failure.sourceChanged }
         guard view.markedTextRange == nil else { throw Failure.composingText }
-        guard manager.isUndoRegistrationEnabled else { throw Failure.publicationRejected }
+        func rejectedPublication(at stage: String) -> Failure {
+            #if DEBUG
+            // Keep source contents private while distinguishing the original
+            // transaction guards in actual native failure evidence.
+            let document = readSource?()
+            let native = view.text ?? ""
+            print("[CHERRI_SOURCE_PUBLICATION_REJECTED] stage=\(stage) sameEditor=\(editor === view) sameSessionManager=\(self.manager === manager) sameNativeManager=\(view.undoManager === manager) sameDocument=\(document?.documentID == snapshot.documentID && documentID == snapshot.documentID) documentRequested=\(document?.matches(snapshot) == true) documentPrevious=\(document?.matches(current) == true) nativeRequested=\(native.utf8.elementsEqual(snapshot.source.utf8)) nativePrevious=\(native.utf8.elementsEqual(current.source.utf8)) registrationEnabled=\(manager.isUndoRegistrationEnabled) groupingLevel=\(manager.groupingLevel) firstResponder=\(view.isFirstResponder) marked=\(view.markedTextRange != nil)")
+            #endif
+            return .publicationRejected
+        }
+        guard manager.isUndoRegistrationEnabled else { throw rejectedPublication(at: "registration") }
         let previousPosition = Position(view)
         guard (view.text ?? "").utf8.elementsEqual(current.source.utf8) else { throw Failure.sourceChanged }
         manager.disableUndoRegistration()
@@ -342,16 +352,16 @@ final class CherriSourceEditorSession: ObservableObject {
             writeSource(snapshot.source)
             guard let retained = readSource?(), retained.matches(snapshot),
                   editor === view, self.manager === manager, view.undoManager === manager,
-                  documentID == snapshot.documentID else { throw Failure.publicationRejected }
+                  documentID == snapshot.documentID else { throw rejectedPublication(at: "document-write") }
             let native = view.text ?? ""
             guard native.utf8.elementsEqual(current.source.utf8)
                     || native.utf8.elementsEqual(snapshot.source.utf8) else { throw Failure.sourceChanged }
             // Replace the exact source span through UIKit's text input path.
             // The pinned storage delegate still updates highlighting and binding.
             if !native.utf8.elementsEqual(snapshot.source.utf8) {
-                guard replaceNativeSource(snapshot.source, in: view) else { throw Failure.publicationRejected }
+                guard replaceNativeSource(snapshot.source, in: view) else { throw rejectedPublication(at: "native-range") }
             }
-            guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw Failure.publicationRejected }
+            guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw rejectedPublication(at: "native-replacement") }
             // Only now, against the new storage, restore a valid UTF-16 selection.
             // The real delegate propagates it back to CodeEditor.Position.
             view.selectedRange = position.clamped(to: snapshot.source)
@@ -363,7 +373,7 @@ final class CherriSourceEditorSession: ObservableObject {
                 view.textLayoutManager?.textViewportLayoutController.layoutViewport()
             }
             view.setContentOffset(position.offset, animated: false)
-            guard let final = currentSnapshot(), final.matches(snapshot) else { throw Failure.publicationRejected }
+            guard let final = currentSnapshot(), final.matches(snapshot) else { throw rejectedPublication(at: "viewport-layout") }
         } catch {
             // Synchronous callbacks can switch documents. Never restore an old
             // snapshot into that new document, even when the same view survives.
