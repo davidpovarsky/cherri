@@ -126,12 +126,26 @@ final class CherriCrossScopeStructureBridgeTests: XCTestCase {
     }
 
     func testExternalOutputDependencyRemainsClosedToCrossScopeMove() async throws {
-        let source = "let message = text(\"outside\")\nif true {\n  text(message)\n  wait(11)\n}\nrepeat 2 {\n  wait(21)\n}\nwait(7)\n"
+        // Source/native order alone is insufficient: the outer If owns this
+        // producer, so moving the inner If into Repeat would escape its scope.
+        let source = "if true {\n  let message = text(\"outside\")\n  if true {\n    text(message)\n    wait(11)\n  }\n}\nrepeat 2 {\n  wait(21)\n}\nwait(7)\n"
         let original = try await compile(source)
         let editor = try NativeShortcutStructureEditor(compiled: original)
-        let index = try group(0, in: original)
+        let index = try group(1, in: original)
         XCTAssertTrue(editor.canEdit(index))
+        XCTAssertTrue(editor.canEdit(try call("wait(21)", in: original)))
         XCTAssertThrowsError(try editor.plan(.move(index, relativeTo: call("wait(21)", in: original), after: false)))
+        XCTAssertEqual(original.sourceRequest.source, source)
+    }
+
+    func testDominatingExternalOutputAllowsWholeGroupCrossScopeMove() async throws {
+        // Keep the original global-producer fixture as a positive full-graph
+        // check for the explicitly supported dominating-input contract.
+        let source = "let message = text(\"outside\")\nif true {\n  text(message)\n  wait(11)\n}\nrepeat 2 {\n  wait(21)\n}\nwait(7)\n"
+        let original = try await compile(source)
+        try await moved(original, index: group(0, in: original),
+                        target: call("wait(21)", in: original), after: false,
+                        expected: "let message = text(\"outside\")\nrepeat 2 {\nif true {\n  text(message)\n  wait(11)\n}\n  wait(21)\n}\nwait(7)\n")
         XCTAssertEqual(original.sourceRequest.source, source)
     }
 
