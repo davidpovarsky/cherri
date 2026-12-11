@@ -10,6 +10,14 @@ on:
       - .github/workflows/p10r15-local-acceptance.yml
   workflow_dispatch:
     inputs:
+      evidence_scope:
+        description: Select the original full run or only the seven retained local requirements
+        type: choice
+        required: true
+        default: all179
+        options:
+          - all179
+          - seven-retained
       allow_public_fixture_signing:
         description: Allow the existing K05 signer for its reviewed public synthetic fixture
         type: boolean
@@ -34,7 +42,7 @@ jobs:
         run: echo 'Workflow registered; dispatch the exact candidate ref for actual acceptance execution.'
 
   local-179:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.evidence_scope != 'seven-retained'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -263,5 +271,36 @@ jobs:
         with:
           name: p10r15-local-acceptance-${{ github.run_id }}
           path: local-acceptance/
+          if-no-files-found: error
+          retention-days: 14
+
+  local-seven:
+    if: github.event_name == 'workflow_dispatch' && inputs.evidence_scope == 'seven-retained'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GOMAXPROCS: '2'
+      GOMEMLIMIT: 2GiB
+      GOFLAGS: -mod=readonly -p=2
+      GOWORK: 'off'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v3
+        with:
+          go-version: '1.24.13'
+      - name: Run four original local evidence parents
+        env:
+          CHERRI_LOCAL_SEVEN_EVIDENCE: ${{ runner.temp }}/cherri-local-seven-${{ github.run_id }}-${{ github.run_attempt }}
+        run: python3 -B tools/ci/run_retained_local_seven.py
+      - name: Preserve complete original evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cherri-local-seven-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cherri-local-seven-${{ github.run_id }}-${{ github.run_attempt }}/
           if-no-files-found: error
           retention-days: 14
