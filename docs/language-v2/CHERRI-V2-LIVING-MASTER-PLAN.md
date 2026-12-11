@@ -3003,3 +3003,17 @@ native observations (E07/D03/RP40/BRG28), or final delivery and workflow context
 (CI03/CI04/END01/RP49/BRG31). This inventory is a routing aid, not a new formal
 179-row result. Full acceptance, required native behavior and release promotion
 remain open on their actual source and evidence requirements.
+
+## 42. Focused CI04 context intake — 2026-12-11
+
+CI04 can now consume independently pinned original same-source RP43 evidence
+through a dedicated entry, without replaying the six signing/output parents or
+the full acceptance runner. The original CI04 producer, context requirements,
+assertions and timeout are unchanged. The command retains original input bytes,
+checks clean source before and after, and writes only scoped CI04 companions.
+See [the exact invocation and boundaries](p15-ci04-focused-intake-20261211.md).
+
+This is an intake capability. Its synthetic contract checks do not grant actual
+CI04, RP43, full179, native or release acceptance. The final K/S/D tuple and
+authenticated current-source RP43/publication/workflow originals remain pending
+ROOT selection. B01/BRG01 and K05 retain their separately recorded blockers.
