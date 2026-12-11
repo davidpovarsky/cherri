@@ -2966,3 +2966,40 @@ Finish the native import/event diagnosis. Join actual compiler/docs/Skill
 commits, verify installed/public consumers, package/sign, publish the accepted
 staged subset and execute promotion/rollback/reapply before reporting it usable.
 Continue the later stages under the owner's existing authorization.
+
+## 41. Original local evidence continuation — 2026-12-11
+
+This continuation fixes F01's producer declaration to emit the canonical
+`native-structure` tier and retain its mandatory `ios-runtime` requirement.
+The original six compiler selectors, test assertions, immutable contracts and
+generic evidence validator are unchanged. The correction affects evidence
+recording, not compiler semantics or the native application.
+
+The original parent on `c3e5e26bcfd3aac9e96daf210244d0bdabe71b33` **FAILED** its
+exact executed-tier assertion: the producer still emitted the legacy `native`
+alias. Its original compiler child completed all six selected tests and fifteen
+test/subtest events successfully. That child result does not turn the failed
+parent into a pass and does not establish Apple runtime behavior. The original
+failure receipt is retained with SHA-256
+`355b6b9e6b48497ff7ec9937c2dc52f1c0ac7ba85145c8d8266743dba3ac4e76`.
+
+The amended producer requires one original source-bound replay after this
+source is frozen. At this source checkpoint its result remains **NOT_RUN**.
+The replay must retain the generic records without fabricating record artifacts,
+and independently bind the original named-production process and output bytes
+to the clean before/after source snapshot. F01 remains **PENDING_EXTERNAL**
+until its original signed runtime tier is satisfied.
+
+Earlier passing local evidence remains at its actual source: seven requirement
+producers at `bfbffaa8bdcc42d5855c89f1502b308fa9c2cc2b`, and the complete local
+BRG25/BRG27 producers at `fe259bdc0782e6a130fbcdbf21372d04661e1c5c`. No record is
+relabelled as this source, no successful group is repeated for retention, and
+no native beta/Core dependency is advanced by this branch.
+
+The recovered twenty-two-row missing-local inventory has no further generic
+producer retention seam after these groups and F01. Its remaining rows need
+independently approved repository context (B01/BRG01), live signing (K05),
+native observations (E07/D03/RP40/BRG28), or final delivery and workflow context
+(CI03/CI04/END01/RP49/BRG31). This inventory is a routing aid, not a new formal
+179-row result. Full acceptance, required native behavior and release promotion
+remain open on their actual source and evidence requirements.

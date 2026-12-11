@@ -1791,6 +1791,13 @@ func (r *Runner) runCollections() {
 func (r *Runner) runNumbers() {
 	r.runNumberFunctionRequirement("N01")
 
+	r.runNumberDiagnosticRequirement()
+
+	// N03 owns one complete source-bound unit/native-structure scenario.
+	r.runTextComparisonRequirement("N03", "numbers", "Exact case-sensitive text equality and legacy comparison migration", "unit+native")
+}
+
+func (r *Runner) runNumberDiagnosticRequirement() {
 	// N02: Known zero divisor (/ 0 and % 0) and text-plus-number
 	diagsDivZero := analyzeSrc(r.reg, "let z = 10 / 0")
 	diagsModZero := analyzeSrc(r.reg, "let m = 10 % 0")
@@ -1816,15 +1823,17 @@ func (r *Runner) runNumbers() {
 	n02Passed := hasDivZero && hasModZero && hasTextAdd
 	r.Record("N02", "numbers", "Known zero divisor and text-plus-number are rejected", "unit", []string{"unit"}, n02Passed, "PASSED", "Analyzer rejects literal /0 and %0 with E_ARGUMENT_TYPE and Text+Number with E_ARGUMENT_TYPE")
 
-	// N03 owns one complete source-bound unit/native-structure scenario.
-	r.runTextComparisonRequirement("N03", "numbers", "Exact case-sensitive text equality and legacy comparison migration", "unit+native")
 }
 
 // Group 10: Control Flow
-func (r *Runner) runControl() {
+func (r *Runner) runShortCircuitControlRequirement() {
 	// F01 is proven through the production compiler, not an action-count proxy.
 	f01Passed, f01Detail := executeF01ProductionTests()
-	r.Record("F01", "control", "Mixed AND/OR short-circuits observable branch effects", "unit+native+iOS", []string{"unit", "native"}, f01Passed, "PASSED", f01Detail)
+	r.Record("F01", "control", "Mixed AND/OR short-circuits observable branch effects", "unit+native-structure+ios-runtime", []string{"unit", "native-structure"}, f01Passed, "PASSED", f01Detail)
+}
+
+func (r *Runner) runControl() {
+	r.runShortCircuitControlRequirement()
 
 	r.runLoopRequirement("F02", "control", "Nested for/repeat scope and zero-based indices", []string{"unit", "native", "iOS"})
 
@@ -1883,6 +1892,10 @@ func (r *Runner) runNative() {
 		r.runNativePreservationRequirement(id)
 	}
 
+	r.runNativeImportEditRequirements()
+}
+
+func (r *Runner) runNativeImportEditRequirements() {
 	// R06/R07 must execute import and editable-source production paths.
 	r06Passed, r06Detail := executeNamedProductionTests(r06ProductionTests)
 	r.Record("R06", "native", "XML/binary/unsigned Shortcut/JSON workflow intake", "integration", []string{"integration"}, r06Passed, "PASSED", r06Detail)

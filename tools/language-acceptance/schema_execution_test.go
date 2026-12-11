@@ -134,5 +134,6 @@ func TestSchemaPropagationProductionEvidence(t *testing.T) {
 	if err != nil || report.PassedCases != 1 || report.ClosureComplete {
 		t.Fatalf("invalid bounded U03 report: %+v %v", report, err)
 	}
+	retainOriginalLocalEvidence(t, runner, report)
 	t.Logf("P15_SCHEMA_PROPAGATION_RECEIPT: source=%s; actual generation/analyzer/service/facet rejection and restore; integration=PASS; release=false", runner.implSHA)
 }
