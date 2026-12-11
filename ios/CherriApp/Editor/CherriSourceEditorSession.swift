@@ -203,6 +203,7 @@ final class CherriSourceEditorSession: ObservableObject {
         readSource = current
         writeSource = write
         didRestore = restored
+        transactionDiagnostic("bind", in: view, using: nativeManager)
         // A representable callback may occur inside a SwiftUI update. Only
         // availability publication is deferred; editor identity is bound now.
         Task { @MainActor [weak self, weak view] in
@@ -239,6 +240,7 @@ final class CherriSourceEditorSession: ObservableObject {
         let positions = Positions(view)
         publishing = true
         defer { publishing = false; refreshAvailability() }
+        transactionDiagnostic("history-register-before", in: view, using: manager)
         try history.registerChange(
             from: before, to: after, using: manager, actionName: actionName,
             coalescingID: coalescingID, current: { [weak self, weak view, weak manager] in
@@ -267,6 +269,7 @@ final class CherriSourceEditorSession: ObservableObject {
                 self?.refreshAvailability()
             }
         )
+        transactionDiagnostic("history-register-after", in: view, using: manager)
         do {
             try replace(after, in: view, using: manager,
                         position: positions.before.replacing(before.source, with: after.source))
@@ -295,7 +298,9 @@ final class CherriSourceEditorSession: ObservableObject {
         guard let find = view.findInteraction else { return false }
         view.window?.layoutIfNeeded()
         if find.isFindNavigatorVisible { find.dismissFindNavigator() }
+        findTraitsDiagnostic("before-present", in: view)
         find.presentFindNavigator(showingReplace: replacing)
+        findTraitsDiagnostic("after-present", in: view)
         return true
     }
 
@@ -344,12 +349,20 @@ final class CherriSourceEditorSession: ObservableObject {
         guard manager.isUndoRegistrationEnabled else { throw rejectedPublication(at: "registration") }
         let previousPosition = Position(view)
         guard (view.text ?? "").utf8.elementsEqual(current.source.utf8) else { throw Failure.sourceChanged }
+        transactionDiagnostic("disable-before", in: view, using: manager)
         manager.disableUndoRegistration()
-        defer { manager.enableUndoRegistration() }
+        transactionDiagnostic("disable-after", in: view, using: manager)
+        defer {
+            transactionDiagnostic("enable-before", in: view, using: manager)
+            manager.enableUndoRegistration()
+            transactionDiagnostic("enable-after", in: view, using: manager)
+        }
         do {
             // Verify the actual document write before changing native storage.
             // A failed writer must not leave the editor showing an uncommitted edit.
+            transactionDiagnostic("writer-before", in: view, using: manager)
             writeSource(snapshot.source)
+            transactionDiagnostic("writer-after", in: view, using: manager)
             guard let retained = readSource?(), retained.matches(snapshot),
                   editor === view, self.manager === manager, view.undoManager === manager,
                   documentID == snapshot.documentID else { throw rejectedPublication(at: "document-write") }
@@ -358,28 +371,39 @@ final class CherriSourceEditorSession: ObservableObject {
                     || native.utf8.elementsEqual(snapshot.source.utf8) else { throw Failure.sourceChanged }
             // Commit the exact source span through the editor's native storage.
             // The pinned storage delegate still updates highlighting and binding.
+            transactionDiagnostic("native-storage-before", in: view, using: manager)
             if !native.utf8.elementsEqual(snapshot.source.utf8) {
                 guard replaceNativeSource(snapshot.source, in: view) else { throw rejectedPublication(at: "native-range") }
             }
+            transactionDiagnostic("native-storage-after", in: view, using: manager)
             guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw rejectedPublication(at: "native-replacement") }
             // Only now, against the new storage, restore a valid UTF-16 selection.
             // The real delegate propagates it back to CodeEditor.Position.
+            transactionDiagnostic("selection-before", in: view, using: manager)
             view.selectedRange = position.clamped(to: snapshot.source)
+            transactionDiagnostic("selection-after", in: view, using: manager)
             // CodeEditor uses TextKit 2. Source storage equality alone does not
             // establish that its unfocused viewport has painted the new text.
+            transactionDiagnostic("layout-before", in: view, using: manager)
             view.setNeedsLayout()
             if !view.isHidden, !view.bounds.isEmpty {
                 view.layoutIfNeeded()
+                transactionDiagnostic("layout-after", in: view, using: manager)
                 view.textLayoutManager?.textViewportLayoutController.layoutViewport()
+                transactionDiagnostic("viewport-after", in: view, using: manager)
             }
+            transactionDiagnostic("offset-before", in: view, using: manager)
             view.setContentOffset(position.offset, animated: false)
+            transactionDiagnostic("offset-after", in: view, using: manager)
             guard let final = currentSnapshot(), final.matches(snapshot) else { throw rejectedPublication(at: "viewport-layout") }
         } catch {
             // Synchronous callbacks can switch documents. Never restore an old
             // snapshot into that new document, even when the same view survives.
             if editor === view, self.manager === manager, view.undoManager === manager,
                documentID == current.documentID, readSource?()?.documentID == current.documentID {
+                transactionDiagnostic("rollback-writer-before", in: view, using: manager)
                 writeSource(current.source)
+                transactionDiagnostic("rollback-writer-after", in: view, using: manager)
                 if let restored = readSource?(), restored.matches(current),
                    editor === view, self.manager === manager, view.undoManager === manager {
                     if replaceNativeSource(current.source, in: view, diagnosticPhase: "rollback"),
@@ -447,10 +471,15 @@ final class CherriSourceEditorSession: ObservableObject {
         // this span. Use the original CodeEditor storage transaction instead,
         // as its own code-editing commands do; its delegate publishes the exact
         // bytes synchronously and the enclosing session owns the Undo entry.
+        transactionDiagnostic("transaction-before", in: view)
         content.performEditingTransaction {
+            self.transactionDiagnostic("storage-replace-before", in: view)
             storage.replaceCharacters(in: change.range, with: change.text)
+            self.transactionDiagnostic("storage-replace-after", in: view)
         }
+        transactionDiagnostic("transaction-after", in: view)
         NotificationCenter.default.post(name: UITextView.textDidChangeNotification, object: view)
+        transactionDiagnostic("notification-after", in: view)
         #if DEBUG
         if diagnostics {
             let nativeAfter = view.text
@@ -481,6 +510,43 @@ final class CherriSourceEditorSession: ObservableObject {
         return "exactUTF8=\(actual.utf8.elementsEqual(expected.utf8)) canonicalEqual=\(actual == expected) actualUTF8=\(actual.utf8.count) expectedUTF8=\(expected.utf8.count) actualUTF16=\(actualUnits.count) expectedUTF16=\(expectedUnits.count) firstUTF16=\(differs ? String(first) : "none") actualUnit=\(actualUnit) expectedUnit=\(expectedUnit) actualCR=\(actualUnits.filter { $0 == 13 }.count) expectedCR=\(expectedUnits.filter { $0 == 13 }.count) actualLF=\(actualUnits.filter { $0 == 10 }.count) expectedLF=\(expectedUnits.filter { $0 == 10 }.count)"
     }
     #endif
+
+
+    /// Passive tracing for the two original Native24 failures. No tracing reads
+    /// or observer/input/history changes occur without DEBUG and the opt-in flag.
+    private func transactionDiagnostic(_ stage: String, in view: UITextView,
+                                       using requestedManager: UndoManager? = nil) {
+        #if DEBUG
+        guard ProcessInfo.processInfo.environment["CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS"] == "1" else { return }
+        let observed = requestedManager ?? view.undoManager
+        let registration = observed.map { String($0.isUndoRegistrationEnabled) } ?? "unavailable"
+        let grouping = observed.map { String($0.groupingLevel) } ?? "unavailable"
+        let automatic = observed.map { String($0.groupsByEvent) } ?? "unavailable"
+        let native = view.text ?? ""
+        let snapshot = readSource?()
+        let exact = snapshot.map { String($0.source.utf8.elementsEqual(native.utf8)) } ?? "unavailable"
+        print("[CHERRI_SOURCE_TRANSACTION_STAGE] stage=\(stage) managerAvailable=\(observed != nil) sameSessionManager=\(observed.map { self.manager === $0 } == true) sameNativeManager=\(observed.map { view.undoManager === $0 } == true) sameEditor=\(editor === view) sameDocument=\(snapshot?.documentID == documentID) registrationEnabled=\(registration) groupingLevel=\(grouping) groupsByEvent=\(automatic) undoing=\(observed?.isUndoing == true) redoing=\(observed?.isRedoing == true) publishing=\(publishing) firstResponder=\(view.isFirstResponder) marked=\(view.markedTextRange != nil) nativeUTF8=\(native.utf8.count) documentNativeExact=\(exact) smartQuotes=\(view.smartQuotesType.rawValue) smartDashes=\(view.smartDashesType.rawValue) smartInsertDelete=\(view.smartInsertDeleteType.rawValue) autocorrection=\(view.autocorrectionType.rawValue)")
+        #endif
+    }
+
+    private func findTraitsDiagnostic(_ stage: String, in view: UITextView) {
+        #if DEBUG
+        guard ProcessInfo.processInfo.environment["CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS"] == "1" else { return }
+        transactionDiagnostic("find-" + stage, in: view)
+        let content = view.textLayoutManager?.textContentManager
+        var pending = view.subviews
+        var inspected = 0
+        var textViews = 0
+        while inspected < 64, let child = pending.popLast() {
+            inspected += 1
+            pending.append(contentsOf: child.subviews)
+            guard let text = child as? UITextView else { continue }
+            textViews += 1
+            print("[CHERRI_SOURCE_FIND_TEXT_VIEW] stage=\(stage) ordinal=\(textViews) type=\(String(reflecting: type(of: text))) sameContent=\(content != nil && text.textLayoutManager?.textContentManager === content) editable=\(text.isEditable) selectable=\(text.isSelectable) hidden=\(text.isHidden) smartQuotes=\(text.smartQuotesType.rawValue) smartDashes=\(text.smartDashesType.rawValue) smartInsertDelete=\(text.smartInsertDeleteType.rawValue) autocorrection=\(text.autocorrectionType.rawValue)")
+        }
+        print("[CHERRI_SOURCE_FIND_TEXT_VIEWS] stage=\(stage) inspected=\(inspected) nestedTextViews=\(textViews) remainingViews=\(pending.count)")
+        #endif
+    }
 
     private func refreshAvailability() {
         let valid = editor != nil && editor?.undoManager === manager && documentID != nil
