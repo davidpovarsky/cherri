@@ -356,7 +356,7 @@ final class CherriSourceEditorSession: ObservableObject {
             let native = view.text ?? ""
             guard native.utf8.elementsEqual(current.source.utf8)
                     || native.utf8.elementsEqual(snapshot.source.utf8) else { throw Failure.sourceChanged }
-            // Replace the exact source span through UIKit's text input path.
+            // Commit the exact source span through the editor's native storage.
             // The pinned storage delegate still updates highlighting and binding.
             if !native.utf8.elementsEqual(snapshot.source.utf8) {
                 guard replaceNativeSource(snapshot.source, in: view) else { throw rejectedPublication(at: "native-range") }
@@ -404,11 +404,17 @@ final class CherriSourceEditorSession: ObservableObject {
               view.offset(from: beginning, to: start) == change.range.location,
               view.offset(from: beginning, to: end) == NSMaxRange(change.range),
               let range = view.textRange(from: start, to: end) else { return false }
+        guard let content = view.textLayoutManager?.textContentManager as? NSTextContentStorage,
+              let storage = content.textStorage,
+              storage.string.utf8.elementsEqual(before.utf8),
+              change.range.location >= 0, change.range.length >= 0,
+              change.range.location <= storage.length,
+              change.range.length <= storage.length - change.range.location else { return false }
         #if DEBUG
         let diagnostics = ProcessInfo.processInfo.environment["CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS"] == "1"
         let diagnosticObserver: NSObjectProtocol?
         if diagnostics {
-            print("[CHERRI_SOURCE_NATIVE_BEFORE] phase=\(diagnosticPhase) undoing=\(view.undoManager?.isUndoing == true) redoing=\(view.undoManager?.isRedoing == true) \(Self.replacementDiagnostic(before, expected: source))")
+            print("[CHERRI_SOURCE_NATIVE_BEFORE] phase=\(diagnosticPhase) undoing=\(view.undoManager?.isUndoing == true) redoing=\(view.undoManager?.isRedoing == true) smartQuotes=\(view.smartQuotesType.rawValue) smartDashes=\(view.smartDashesType.rawValue) smartInsertDelete=\(view.smartInsertDeleteType.rawValue) autocorrection=\(view.autocorrectionType.rawValue) \(Self.replacementDiagnostic(before, expected: source))")
             let old = before as NSString
             let validRange = change.range.location >= 0 && change.range.length >= 0
                 && change.range.location <= old.length && change.range.length <= old.length - change.range.location
@@ -436,10 +442,15 @@ final class CherriSourceEditorSession: ObservableObject {
             if let diagnosticObserver { NotificationCenter.default.removeObserver(diagnosticObserver) }
         }
         #endif
-        // UITextInput keeps UIKit's change tracking and native Undo entries in
-        // sync. Direct storage mutation can reset the manager while registration
-        // is disabled, losing history and unbalancing the matching enable call.
-        view.replace(range, withText: change.text)
+        // A complete source publication is literal code, not keyboard input.
+        // UITextInput replacement can apply a second smart-quote edit outside
+        // this span. Use the original CodeEditor storage transaction instead,
+        // as its own code-editing commands do; its delegate publishes the exact
+        // bytes synchronously and the enclosing session owns the Undo entry.
+        content.performEditingTransaction {
+            storage.replaceCharacters(in: change.range, with: change.text)
+        }
+        NotificationCenter.default.post(name: UITextView.textDidChangeNotification, object: view)
         #if DEBUG
         if diagnostics {
             let nativeAfter = view.text
