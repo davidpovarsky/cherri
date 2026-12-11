@@ -1829,7 +1829,7 @@ func (r *Runner) runNumberDiagnosticRequirement() {
 func (r *Runner) runShortCircuitControlRequirement() {
 	// F01 is proven through the production compiler, not an action-count proxy.
 	f01Passed, f01Detail := executeF01ProductionTests()
-	r.Record("F01", "control", "Mixed AND/OR short-circuits observable branch effects", "unit+native+iOS", []string{"unit", "native"}, f01Passed, "PASSED", f01Detail)
+	r.Record("F01", "control", "Mixed AND/OR short-circuits observable branch effects", "unit+native-structure+ios-runtime", []string{"unit", "native-structure"}, f01Passed, "PASSED", f01Detail)
 }
 
 func (r *Runner) runControl() {
