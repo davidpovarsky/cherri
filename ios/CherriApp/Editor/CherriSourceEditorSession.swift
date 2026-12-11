@@ -382,7 +382,7 @@ final class CherriSourceEditorSession: ObservableObject {
                 writeSource(current.source)
                 if let restored = readSource?(), restored.matches(current),
                    editor === view, self.manager === manager, view.undoManager === manager {
-                    if replaceNativeSource(current.source, in: view),
+                    if replaceNativeSource(current.source, in: view, diagnosticPhase: "rollback"),
                        let verified = currentSnapshot(), verified.matches(current) {
                         view.selectedRange = previousPosition.clamped(to: current.source)
                         view.setContentOffset(previousPosition.offset, animated: false)
@@ -393,8 +393,10 @@ final class CherriSourceEditorSession: ObservableObject {
         }
     }
 
-    private func replaceNativeSource(_ source: String, in view: UITextView) -> Bool {
-        let change = SourceReplacement(from: view.text ?? "", to: source)
+    private func replaceNativeSource(_ source: String, in view: UITextView,
+                                     diagnosticPhase: String = "publication") -> Bool {
+        let before = view.text ?? ""
+        let change = SourceReplacement(from: before, to: source)
         guard change.range.length > 0 || !change.text.isEmpty else { return true }
         let beginning = view.beginningOfDocument
         guard let start = view.position(from: beginning, offset: change.range.location),
@@ -402,12 +404,72 @@ final class CherriSourceEditorSession: ObservableObject {
               view.offset(from: beginning, to: start) == change.range.location,
               view.offset(from: beginning, to: end) == NSMaxRange(change.range),
               let range = view.textRange(from: start, to: end) else { return false }
+        #if DEBUG
+        let diagnostics = ProcessInfo.processInfo.environment["CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS"] == "1"
+        let diagnosticObserver: NSObjectProtocol?
+        if diagnostics {
+            print("[CHERRI_SOURCE_NATIVE_BEFORE] phase=\(diagnosticPhase) undoing=\(view.undoManager?.isUndoing == true) redoing=\(view.undoManager?.isRedoing == true) \(Self.replacementDiagnostic(before, expected: source))")
+            let old = before as NSString
+            let validRange = change.range.location >= 0 && change.range.length >= 0
+                && change.range.location <= old.length && change.range.length <= old.length - change.range.location
+            let fragment = validRange ? old.substring(with: change.range) : nil
+            let nativeFragment = view.text(in: range)
+            print("[CHERRI_SOURCE_NATIVE_RANGE] phase=\(diagnosticPhase) range=\(change.range) replacementUTF16=\(change.text.utf16.count) oldRangeValid=\(validRange) oldFragmentAvailable=\(fragment != nil) \(Self.replacementDiagnostic(nativeFragment, expected: fragment))")
+            if let storage = (view.textLayoutManager?.textContentManager as? NSTextContentStorage)?.textStorage {
+                diagnosticObserver = NotificationCenter.default.addObserver(
+                    forName: NSTextStorage.didProcessEditingNotification, object: storage, queue: nil
+                ) { notification in
+                    MainActor.assumeIsolated {
+                        guard let storage = notification.object as? NSTextStorage,
+                              storage.editedMask.contains(.editedCharacters) else { return }
+                        print("[CHERRI_SOURCE_NATIVE_EDIT] phase=\(diagnosticPhase) range=\(storage.editedRange) delta=\(storage.changeInLength) \(Self.replacementDiagnostic(storage.string, expected: source))")
+                    }
+                }
+            } else {
+                diagnosticObserver = nil
+                print("[CHERRI_SOURCE_NATIVE_EDIT] phase=\(diagnosticPhase) storageAvailable=false")
+            }
+        } else {
+            diagnosticObserver = nil
+        }
+        defer {
+            if let diagnosticObserver { NotificationCenter.default.removeObserver(diagnosticObserver) }
+        }
+        #endif
         // UITextInput keeps UIKit's change tracking and native Undo entries in
         // sync. Direct storage mutation can reset the manager while registration
         // is disabled, losing history and unbalancing the matching enable call.
         view.replace(range, withText: change.text)
+        #if DEBUG
+        if diagnostics {
+            let nativeAfter = view.text
+            let documentAfter = readSource?()?.source
+            let documentNativeExact = nativeAfter.flatMap { native in
+                documentAfter.map { $0.utf8.elementsEqual(native.utf8) }
+            }
+            print("[CHERRI_SOURCE_NATIVE_RESULT] phase=\(diagnosticPhase) documentAvailable=\(documentAfter != nil) documentNativeExact=\(documentNativeExact.map(String.init) ?? "unavailable") \(Self.replacementDiagnostic(nativeAfter, expected: source))")
+        }
+        #endif
         return true
     }
+
+    #if DEBUG
+    /// Opt-in metadata for the real replacement call; never log a complete source.
+    private static func replacementDiagnostic(_ actual: String?, expected: String?) -> String {
+        guard let actual, let expected else {
+            return "actualAvailable=\(actual != nil) expectedAvailable=\(expected != nil)"
+        }
+        let actualUnits = Array(actual.utf16), expectedUnits = Array(expected.utf16)
+        var first = 0
+        while first < min(actualUnits.count, expectedUnits.count), actualUnits[first] == expectedUnits[first] {
+            first += 1
+        }
+        let differs = first < max(actualUnits.count, expectedUnits.count)
+        let actualUnit = differs && first < actualUnits.count ? String(actualUnits[first]) : "unavailable"
+        let expectedUnit = differs && first < expectedUnits.count ? String(expectedUnits[first]) : "unavailable"
+        return "exactUTF8=\(actual.utf8.elementsEqual(expected.utf8)) canonicalEqual=\(actual == expected) actualUTF8=\(actual.utf8.count) expectedUTF8=\(expected.utf8.count) actualUTF16=\(actualUnits.count) expectedUTF16=\(expectedUnits.count) firstUTF16=\(differs ? String(first) : "none") actualUnit=\(actualUnit) expectedUnit=\(expectedUnit) actualCR=\(actualUnits.filter { $0 == 13 }.count) expectedCR=\(expectedUnits.filter { $0 == 13 }.count) actualLF=\(actualUnits.filter { $0 == 10 }.count) expectedLF=\(expectedUnits.filter { $0 == 10 }.count)"
+    }
+    #endif
 
     private func refreshAvailability() {
         let valid = editor != nil && editor?.undoManager === manager && documentID != nil
