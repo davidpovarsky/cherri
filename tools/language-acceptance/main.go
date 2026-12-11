@@ -1826,10 +1826,14 @@ func (r *Runner) runNumberDiagnosticRequirement() {
 }
 
 // Group 10: Control Flow
-func (r *Runner) runControl() {
+func (r *Runner) runShortCircuitControlRequirement() {
 	// F01 is proven through the production compiler, not an action-count proxy.
 	f01Passed, f01Detail := executeF01ProductionTests()
 	r.Record("F01", "control", "Mixed AND/OR short-circuits observable branch effects", "unit+native+iOS", []string{"unit", "native"}, f01Passed, "PASSED", f01Detail)
+}
+
+func (r *Runner) runControl() {
+	r.runShortCircuitControlRequirement()
 
 	r.runLoopRequirement("F02", "control", "Nested for/repeat scope and zero-based indices", []string{"unit", "native", "iOS"})
 
