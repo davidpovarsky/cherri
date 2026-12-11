@@ -3017,3 +3017,33 @@ This is an intake capability. Its synthetic contract checks do not grant actual
 CI04, RP43, full179, native or release acceptance. The final K/S/D tuple and
 authenticated current-source RP43/publication/workflow originals remain pending
 ROOT selection. B01/BRG01 and K05 retain their separately recorded blockers.
+
+## 43. CI04 current-suite compatibility — 2026-12-11
+
+The actual current Build & Test workflow uses two ordinary reports, eight
+acceptance shard reports and a complete-coverage aggregate. Its ordinary test
+stdout is retained in artifacts. CI04's legacy single-report flag, step name
+and job-log sanitizer parser cannot accept that real format. The new explicit
+current-suite route binds all ten original reports and streams to their exact
+source/run/attempt and actual jobs with successful selected steps, revalidates original checkout and
+execution markers, and recomputes coverage with the unchanged canonical suite
+validator. The four sanitizer controls are read from original ordinary stdout.
+The legacy path, RP43 source/process requirements and original CI04 deadline
+remain unchanged. See the focused-intake document for the exact artifact map.
+
+Precommit synthetic validation passed seven Python controls and seven focused
+Go parents with 48 PASS terminal events; receipt
+`2c245f7e19c35317a1ed8d4da09ca29ab77fdc279d9d8847304c9ffb5e2f52ed`.
+These are local compatibility checks, not a current-source CI04 observation.
+After EOF whitespace cleanup and the corresponding verifier byte-pin update,
+the positive Python and Go routes passed again; receipt
+`f4f34bf9e083ab5e9c8853534d661264c792dc0a2a182314fcac43de36984375`.
+No hosted workflow, external signer, native producer or full179 run was
+invoked by these checks. Actual CI04 remains pending reviewed source
+publication, authentic current workflow/RP43 originals and ROOT's final tuple.
+
+Separately, the unchanged original B01 repository producer passed at
+`e9064bb0a31764fccd84b40216d042965dfa1699` after the authentic thirteen-file
+publication protocol was independently pinned. Its receipt is
+`7be924824fc98729d1c3a40e651400acc694d36c8c7b353d10eed86c26981d4f`.
+That repository-only result does not supply BRG01, CI04, native or global closure.
