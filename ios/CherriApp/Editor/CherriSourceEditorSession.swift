@@ -349,14 +349,6 @@ final class CherriSourceEditorSession: ObservableObject {
         guard manager.isUndoRegistrationEnabled else { throw rejectedPublication(at: "registration") }
         let previousPosition = Position(view)
         guard (view.text ?? "").utf8.elementsEqual(current.source.utf8) else { throw Failure.sourceChanged }
-        transactionDiagnostic("disable-before", in: view, using: manager)
-        manager.disableUndoRegistration()
-        transactionDiagnostic("disable-after", in: view, using: manager)
-        defer {
-            transactionDiagnostic("enable-before", in: view, using: manager)
-            manager.enableUndoRegistration()
-            transactionDiagnostic("enable-after", in: view, using: manager)
-        }
         do {
             // Verify the actual document write before changing native storage.
             // A failed writer must not leave the editor showing an uncommitted edit.
@@ -369,11 +361,11 @@ final class CherriSourceEditorSession: ObservableObject {
             let native = view.text ?? ""
             guard native.utf8.elementsEqual(current.source.utf8)
                     || native.utf8.elementsEqual(snapshot.source.utf8) else { throw Failure.sourceChanged }
-            // Commit the exact source span through the editor's native storage.
-            // The pinned storage delegate still updates highlighting and binding.
+            // Keep UIKit's native editing and history bookkeeping in the path.
+            // The pinned editor applies literal code traits to shared text views.
             transactionDiagnostic("native-storage-before", in: view, using: manager)
             if !native.utf8.elementsEqual(snapshot.source.utf8) {
-                guard replaceNativeSource(snapshot.source, in: view) else { throw rejectedPublication(at: "native-range") }
+                guard replaceNativeSource(snapshot.source, in: view, using: manager) else { throw rejectedPublication(at: "native-range") }
             }
             transactionDiagnostic("native-storage-after", in: view, using: manager)
             guard let observed = currentSnapshot(), observed.matches(snapshot) else { throw rejectedPublication(at: "native-replacement") }
@@ -406,7 +398,7 @@ final class CherriSourceEditorSession: ObservableObject {
                 transactionDiagnostic("rollback-writer-after", in: view, using: manager)
                 if let restored = readSource?(), restored.matches(current),
                    editor === view, self.manager === manager, view.undoManager === manager {
-                    if replaceNativeSource(current.source, in: view, diagnosticPhase: "rollback"),
+                    if replaceNativeSource(current.source, in: view, using: manager, diagnosticPhase: "rollback"),
                        let verified = currentSnapshot(), verified.matches(current) {
                         view.selectedRange = previousPosition.clamped(to: current.source)
                         view.setContentOffset(previousPosition.offset, animated: false)
@@ -417,8 +409,9 @@ final class CherriSourceEditorSession: ObservableObject {
         }
     }
 
-    private func replaceNativeSource(_ source: String, in view: UITextView,
+    private func replaceNativeSource(_ source: String, in view: UITextView, using manager: UndoManager,
                                      diagnosticPhase: String = "publication") -> Bool {
+        guard view.undoManager === manager, manager.isUndoRegistrationEnabled else { return false }
         let before = view.text ?? ""
         let change = SourceReplacement(from: before, to: source)
         guard change.range.length > 0 || !change.text.isEmpty else { return true }
@@ -466,18 +459,26 @@ final class CherriSourceEditorSession: ObservableObject {
             if let diagnosticObserver { NotificationCenter.default.removeObserver(diagnosticObserver) }
         }
         #endif
-        // A complete source publication is literal code, not keyboard input.
-        // UITextInput replacement can apply a second smart-quote edit outside
-        // this span. Use the original CodeEditor storage transaction instead,
-        // as its own code-editing commands do; its delegate publishes the exact
-        // bytes synchronously and the enclosing session owns the Undo entry.
-        transactionDiagnostic("transaction-before", in: view)
-        content.performEditingTransaction {
-            self.transactionDiagnostic("storage-replace-before", in: view)
-            storage.replaceCharacters(in: change.range, with: change.text)
-            self.transactionDiagnostic("storage-replace-after", in: view)
+        // Direct storage mutation can reset UIKit's manager while registration
+        // is disabled, discarding history and unbalancing the enclosing enable.
+        // Use its native input transaction; both editor and shared minimap have
+        // the same literal code traits in the pinned dependency patch.
+        // Disable automatic registration only around the native replacement.
+        // Document writers and rollback callbacks may themselves edit storage;
+        // they must not run inside an outstanding disable/enable pair.
+        do {
+            transactionDiagnostic("disable-before", in: view, using: manager)
+            manager.disableUndoRegistration()
+            transactionDiagnostic("disable-after", in: view, using: manager)
+            defer {
+                transactionDiagnostic("enable-before", in: view, using: manager)
+                manager.enableUndoRegistration()
+                transactionDiagnostic("enable-after", in: view, using: manager)
+            }
+            transactionDiagnostic("native-input-before", in: view, using: manager)
+            view.replace(range, withText: change.text)
+            transactionDiagnostic("native-input-after", in: view, using: manager)
         }
-        transactionDiagnostic("transaction-after", in: view)
         NotificationCenter.default.post(name: UITextView.textDidChangeNotification, object: view)
         transactionDiagnostic("notification-after", in: view)
         #if DEBUG
