@@ -560,7 +560,7 @@ func TestP10_RealSSoTSourceToConsumersPropagation(t *testing.T) {
 
 	// Capture the real canonical catalog before changing the isolated source.
 	// Keep this export in a subprocess: ordinary-suite parents may run in parallel.
-	baselineCmd := exec.Command("go", "run", "-mod=readonly", ".", "--actions-json", "--no-ansi")
+	baselineCmd := exec.Command("go", "run", "-trimpath", "-mod=readonly", ".", "--actions-json", "--no-ansi")
 	baselineCmd.Dir = ws
 	var baselineStderr bytes.Buffer
 	baselineCmd.Stderr = &baselineStderr
@@ -617,21 +617,21 @@ action 'synthetic.propagation.probe' syntheticPropagationProbe(text prompt: 'WFS
 	}
 
 	// Before running generator, --verify-generated MUST fail closed (detecting un-regenerated drift)
-	verifyBeforeCmd := exec.Command("go", "run", "./tools/language-schema", "--verify-generated")
+	verifyBeforeCmd := exec.Command("go", "run", "-trimpath", "./tools/language-schema", "--verify-generated")
 	verifyBeforeCmd.Dir = ws
 	if out, err := verifyBeforeCmd.CombinedOutput(); err == nil {
 		t.Fatalf("expected --verify-generated to fail BEFORE running generator, but it succeeded:\n%s", string(out))
 	}
 
 	// Stage 4: Run the REAL schema generator (`go run ./tools/language-schema`)
-	genCmd := exec.Command("go", "run", "./tools/language-schema")
+	genCmd := exec.Command("go", "run", "-trimpath", "./tools/language-schema")
 	genCmd.Dir = ws
 	if out, err := genCmd.CombinedOutput(); err != nil {
 		t.Fatalf("go run ./tools/language-schema failed in isolated workspace: %v\n%s", err, string(out))
 	}
 
 	// Verify --verify-generated now passes with zero drift
-	verifyAfterCmd := exec.Command("go", "run", "./tools/language-schema", "--verify-generated")
+	verifyAfterCmd := exec.Command("go", "run", "-trimpath", "./tools/language-schema", "--verify-generated")
 	verifyAfterCmd.Dir = ws
 	if out, err := verifyAfterCmd.CombinedOutput(); err != nil {
 		t.Fatalf("expected --verify-generated to pass AFTER running generator, got: %v\n%s", err, string(out))
@@ -662,7 +662,7 @@ action 'synthetic.propagation.probe' syntheticPropagationProbe(text prompt: 'WFS
 		binName = "cherri_probe.exe"
 	}
 	binPath := filepath.Join(ws, binName)
-	buildCmd := exec.Command("go", "build", "-o", binPath, ".")
+	buildCmd := exec.Command("go", "build", "-trimpath", "-o", binPath, ".")
 	buildCmd.Dir = ws
 	if out, err := buildCmd.CombinedOutput(); err != nil {
 		t.Fatalf("go build isolated binary failed: %v\n%s", err, string(out))
@@ -849,7 +849,7 @@ func TestIsolatedWorkspaceConsumers(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(ws, "ssot_probe_verify_test.go"), []byte(probeTestCode), 0644); err != nil {
 		t.Fatalf("write ssot_probe_verify_test.go: %v", err)
 	}
-	goTestCmd := exec.Command("go", "test", "-run", "^TestIsolatedWorkspaceConsumers$", "-count=1", "-v", ".")
+	goTestCmd := exec.Command("go", "test", "-trimpath", "-run", "^TestIsolatedWorkspaceConsumers$", "-count=1", "-v", ".")
 	goTestCmd.Dir = ws
 	if out, err := goTestCmd.CombinedOutput(); err != nil {
 		t.Fatalf("TestIsolatedWorkspaceConsumers failed: %v\n%s", err, string(out))
@@ -892,7 +892,7 @@ action 'synthetic.propagation.probe' syntheticPropagationProbe(text prompt: 'WFS
 	if err := os.WriteFile(basicPath, append(origBasicBytes, []byte(synthDeclV2)...), 0644); err != nil {
 		t.Fatalf("write basic.cherri V2: %v", err)
 	}
-	genCmd2 := exec.Command("go", "run", "./tools/language-schema")
+	genCmd2 := exec.Command("go", "run", "-trimpath", "./tools/language-schema")
 	genCmd2.Dir = ws
 	if out, err := genCmd2.CombinedOutput(); err != nil {
 		t.Fatalf("D4: go run ./tools/language-schema after parameter addition failed: %v\n%s", err, string(out))
@@ -963,7 +963,7 @@ func extractFirstActionForParamTest(t *testing.T, plistBytes []byte) map[string]
 	if err := os.WriteFile(filepath.Join(ws, "ssot_probe_verify_test.go"), []byte(paramAddTestCode), 0644); err != nil {
 		t.Fatalf("write ssot_probe_verify_test.go V2: %v", err)
 	}
-	goTestCmd2 := exec.Command("go", "test", "-run", "^TestIsolatedParameterAdditionPropagation$", "-count=1", "-v", ".")
+	goTestCmd2 := exec.Command("go", "test", "-trimpath", "-run", "^TestIsolatedParameterAdditionPropagation$", "-count=1", "-v", ".")
 	goTestCmd2.Dir = ws
 	if out, err := goTestCmd2.CombinedOutput(); err != nil {
 		t.Fatalf("TestIsolatedParameterAdditionPropagation failed: %v\n%s", err, string(out))
@@ -998,7 +998,7 @@ func TestP10_SSoTNegativeDriftDetection(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		schemaBin += ".exe"
 	}
-	buildSchemaCmd := exec.Command("go", "build", "-o", schemaBin, "./tools/language-schema")
+	buildSchemaCmd := exec.Command("go", "build", "-trimpath", "-o", schemaBin, "./tools/language-schema")
 	buildSchemaCmd.Dir = ws
 	if bOut, bErr := buildSchemaCmd.CombinedOutput(); bErr != nil {
 		t.Fatalf("failed to build language-schema binary: %v\n%s", bErr, string(bOut))
@@ -1006,7 +1006,7 @@ func TestP10_SSoTNegativeDriftDetection(t *testing.T) {
 
 	// Cache baseline --actions-json output for subtests 5..8 that only mutate generated_registry.go
 	baseCatPath := filepath.Join(ws, "baseline-live-catalog.json")
-	dumpCatCmd := exec.Command("go", "run", ".", "--actions-json")
+	dumpCatCmd := exec.Command("go", "run", "-trimpath", ".", "--actions-json")
 	dumpCatCmd.Dir = ws
 	catBytes, catErr := dumpCatCmd.Output()
 	if catErr != nil {
