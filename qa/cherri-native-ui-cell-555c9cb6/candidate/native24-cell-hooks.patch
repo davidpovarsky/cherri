@@ -1,0 +1,136 @@
+--- a/native24_mac2_affected13_a6320985.py
++++ b/native24_ui_cell_555c9cb6.py
+@@ -2,9 +2,10 @@
+ """Exact integrated Cherri recovery app preparation/BFT in private source and mutable caches."""
+ from pathlib import Path
+ import os,sys,json,hashlib,datetime,time,shutil,stat,re,plistlib,traceback,fcntl,importlib.util,errno
++sys.dont_write_bytecode=True
+ os.umask(0o077)
+ CONTROL=Path(__file__).resolve().parent
+-CFG=json.loads((CONTROL/'native24-mac2-affected13-a6320985-config.json').read_text())
++CFG=json.loads((CONTROL/'native-ui-cell-555c9cb6-config.json').read_text())
+ BASE=Path(CFG['base']);SRC=Path(CFG['sourcePath'])
+ PHASE=sys.argv[1] if len(sys.argv)==2 else ''
+ assert PHASE == 'test'
+@@ -26,8 +27,9 @@
+  'owner':CFG['owner'],'run':CFG['run'],'conversation':CFG['conversation'],
+  'startedAt':owner.utc(),'controllerPID':os.getpid(),'stages':[],
+  'automaticCleanup':False,'noCoreProducer':True,'noSigning':True,
+- 'configurationSHA256':hashlib.sha256((CONTROL/'native24-mac2-affected13-a6320985-config.json').read_bytes()).hexdigest(),
++ 'configurationSHA256':hashlib.sha256((CONTROL/'native-ui-cell-555c9cb6-config.json').read_bytes()).hexdigest(),
+  'selectedTests':METHODS,'plan':PLAN}
++CELL=None;cell_adapter=None
+ PHYSICAL_METRIC=None
+ TOPOLOGY_METRIC=None
+ COMMAND_DEADLINE_STACK=[]
+@@ -199,7 +201,7 @@
+   ACTIVE_PID=row['pid']
+   if LEASE is not None:LEASE['child_pid']=row['pid'];write_lease()
+   if not row['name'].startswith('resource-'):print(json.dumps({'phase':PHASE,'command':row['name'],'pid':row['pid'],'startedAt':row['startedAt']}),flush=True)
+-def run(name,args,seconds=30,cwd=None,check=True,monitored=False):
++def run(name,args,seconds=30,cwd=None,check=True,monitored=False,environment=None):
+  global ACTIVE_PID
+  previous_active=ACTIVE_PID
+  # Capture a conservative absolute bound before the helper starts this command.
+@@ -208,7 +210,7 @@
+  if COMMAND_DEADLINE_STACK:command_deadline=min(command_deadline,min(COMMAND_DEADLINE_STACK))
+  COMMAND_DEADLINE_STACK.append(command_deadline)
+  try:
+-  row=owner.run_owned(args,cwd=str(cwd or BASE),env=ENV,output=EV,name=name,budget=BUDGET,
++  row=owner.run_owned(args,cwd=str(cwd or BASE),env=ENV if environment is None else environment,output=EV,name=name,budget=BUDGET,
+    seconds=seconds,monitor=monitor if monitored else None,journal=journal)
+  finally:
+   COMMAND_DEADLINE_STACK.pop()
+@@ -471,6 +473,7 @@
+  require(digest(original)==CFG['originalRunfileSHA256'],'ORIGINAL_UNMODIFIED_BFT_RUNFILE_PIN')
+  require('CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS' not in ENV,'DIAGNOSTICS_ABSENT_FROM_CONTROLLER_ENVIRONMENT')
+  value=plistlib.loads(original.read_bytes());flags=[]
++ cell_adapter.reject_plist_overrides(value)
+  def visit(item,path):
+   if isinstance(item,dict):
+    if 'CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS' in item:flags.append(path)
+@@ -504,6 +507,7 @@
+  require(all((derived/n).is_file() and digest(derived/n)==v for n,v in pp.items()),'BFT_PRODUCTS_CHANGED')
+  require(digest(runfile)==buildrec['xctestrunSHA256'],'ORIGINAL_XCTESTRUN')
+  raw_runfile=runfile;runfile=verified_original_runfile(raw_runfile)
++ test_environment=cell_adapter.xcodebuild_environment(ENV,CELL)
+  require(digest(BASE/CFG['simulatorOwnerReceipt'])==CFG['simulatorOwnerSHA256'],'ORIGINAL_DEVICE_OWNER_RECEIPT')
+  device_owner=json.loads((BASE/CFG['simulatorOwnerReceipt']).read_text())
+  require(device_owner['stdout'].strip()==DEVICE and device_owner['owner']==CFG['simulatorOriginalOwner'],'EXACT_ORIGINAL_OWNED_DEVICE')
+@@ -516,6 +520,8 @@
+  device_plist=Path('/Users/m1/Library/Developer/CoreSimulator/Devices')/DEVICE/'device.plist'
+  d=plistlib.loads(device_plist.read_bytes())
+  require(d['name']==CFG['simulatorName'] and d['state']==1,'OWNED_SIMULATOR_MUST_BE_SHUTDOWN')
++ RECORD['uiCellEvidence']=cell_adapter.empty_evidence(CELL)
++ RECORD['uiCellEvidence']['device']=cell_adapter.observe_device(device_plist,CELL,save)
+  warm_path=Path(CFG['warmInstalledAppReceipt']);warm=json.loads(warm_path.read_text())
+  require(digest(warm_path)==CFG['warmInstalledAppReceiptSHA256'],'ORIGINAL2_WARM_INSTALLED_APP_RECEIPT')
+  require(warm['simulator']==DEVICE and warm['source']==CFG['warmInstalledAppProducerSource'] and warm['bundleIdentifier']=='org.cherrilang.Cherri','EXACT_WARM_ORIGINAL2_DEVICE_SOURCE')
+@@ -534,13 +540,16 @@
+   boot_attempted=True;RECORD['simulatorBootAttempted']=True
+   run('boot',['/usr/bin/xcrun','simctl','boot',DEVICE],120)
+   run('bootstatus',['/usr/bin/xcrun','simctl','bootstatus',DEVICE,'-b'],120)
++  cell_adapter.prepare_appearance(run,CELL,RECORD['uiCellEvidence'])
+   run('settle-owned-display',['/bin/sleep','30'],40,monitored=True)
+   command=['/usr/bin/xcodebuild','-xctestrun',str(runfile),'-destination','platform=iOS Simulator,id='+DEVICE,
+    '-destination-timeout','60','-parallel-testing-enabled','NO','-jobs','1','-resultBundlePath',str(EV/'Tests.xcresult'),
+    '-collect-test-diagnostics','never','-test-timeouts-enabled','YES','-maximum-test-execution-time-allowance',str(CFG['testCaseSeconds'])]
+   command+=['-only-testing:'+x for x in METHODS]+['test-without-building']
+-  testrow,_=run('xcodebuild',command,CFG['testAggregateSeconds'],check=False,monitored=True)
++  RECORD['testRunnerEnvironmentRequest']={key:test_environment[key] for key in ('TEST_RUNNER_CHERRI_UI_LANGUAGE','TEST_RUNNER_CHERRI_UI_APPEARANCE')}
++  testrow,_=run('xcodebuild',command,CFG['testAggregateSeconds'],check=False,monitored=True,environment=test_environment)
+   RECORD.update(testPID=testrow['pid'],testsStartedAt=testrow['startedAt'],testExit=testrow['exitCode'])
++  cell_adapter.finish_appearance(run,CELL,RECORD['uiCellEvidence'])
+  except BaseException as error:
+   RECORD['nativeControllerError']={'type':type(error).__name__,'message':str(error)}
+  finally:
+@@ -559,6 +568,8 @@
+         raw=x.read_bytes();require(len(raw)<=131072,'ORIGINAL_TRACE_CAP')
+         owner.original(out/x.name,raw);RECORD['sourceSelectionTraces'].append({'name':x.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+      except BaseException as error:RECORD['traceCaptureError']=str(error)
++    try:cell_adapter.restore_appearance(run,CELL,RECORD['uiCellEvidence'])
++    except BaseException as error:RECORD['cellAppearanceRestoreError']=str(error)
+     try:
+      row,_=run('shutdown',['/usr/bin/xcrun','simctl','shutdown',DEVICE],45,check=False)
+      RECORD['shutdownExit']=row['exitCode']
+@@ -578,20 +589,26 @@
+   for name,args in [('summary',['/usr/bin/xcrun','xcresulttool','get','test-results','summary','--path',str(EV/'Tests.xcresult'),'--format','json']),('tests',['/usr/bin/xcrun','xcresulttool','get','test-results','tests','--path',str(EV/'Tests.xcresult'),'--format','json']),('attachments',['/usr/bin/xcrun','xcresulttool','export','attachments','--path',str(EV/'Tests.xcresult'),'--output-path',str(EV/'attachments')])]:
+    try:run(name,args,60)
+    except BaseException as error:RECORD.setdefault('exportErrors',[]).append({'name':name,'error':str(error)})
++ RECORD['uiCellEvidence']['originalExports']=cell_adapter.index_exports(EV)
+  outcomes=RECORD['outcomes']
+  require(testrow is not None and testrow['status']=='PASS' and testrow['exitCode']==0,'ORIGINAL_NATIVE_PROCESS_FAILED')
+  require(len(outcomes)==CFG['testCount'] and all(' passed ' in x for x in outcomes),'EXACT_OBSERVED_CASE_CARDINALITY')
+  for name in METHODS:require(sum(name.split('/')[-1] in x for x in outcomes)==1,'EXACT_SELECTED_METHOD:'+name)
+  require(not RECORD.get('nativeControllerError') and not RECORD['changedSource'] and not RECORD['changedProducts'] and RECORD['xctestrunUnchanged'],'NATIVE_INPUT_OR_CONTROLLER_FAILURE')
+  require(RECORD['ownedDeviceShutdown'] and RECORD.get('shutdownExit')==0,'OWNED_DEVICE_NOT_CLOSED')
+- RECORD.update(status='PASS',formalD03WorkflowCredit=False,physicalDeviceCredit=False,collectionCaseReplayed=False)
++ require(not RECORD.get('cellAppearanceRestoreError') and (not RECORD['uiCellEvidence']['appearanceMutationAttempted'] or RECORD['uiCellEvidence']['appearanceRestored'] is True),'OWNED_APPEARANCE_NOT_CLOSED')
++ RECORD.update(status='PASS',formalD03WorkflowCredit=False,physicalDeviceCredit=False)
++ RECORD['uiCellEvidence']['executedSelectors']=list(METHODS)
+ try:
+  with owner.WholeBudget(CFG['phaseWholeSeconds'][PHASE],cleanup_seconds=8,final_reserve=110 if PHASE=='test' else 20) as budget:
+   BUDGET=budget
+   require(os.uname().nodename==CFG['macHost'] and os.getuid()==501,'PINNED_MAC_HOST_UID')
+-  require(CFG['testCount']==24 and METHODS==CFG['pending24Selectors'] and DEVICE=='89E3FC74-0D11-455A-A337-A85E6BC16DA5' and CFG['phaseForecasts']['test']['incrementalDiskGiB']==2 and CFG['phaseForecasts']['test']['RAMGiB']==4,'EXACT_PENDING24_UNCHANGED_RESOURCE_SCOPE')
+   require(BASE.resolve()==BASE and CONTROL==BASE/'controls','EXACT_PRIVATE_NAMESPACE')
+-  require(digest(CONTROL/'native24-mac2-affected13-a6320985-config.json')=='718a06db249805fe15bae5e307adb9f16caabb12fc813bf3636e6ac92b12eb23','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
++  require(digest(CONTROL/'native-ui-cell-555c9cb6-config.json')=='REVIEW_REQUIRED_CELL_CONFIGURATION_SHA256','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
++  require(digest(CONTROL/'native_ui_cell.py')=='eb628156a63a395c7d5c2f1bf67fad2fbd8078e465b4b88c1e8e6b9515e32f13','EXACT_REVIEWED_UI_CELL_HELPER')
++  cell_spec=importlib.util.spec_from_file_location('cherri_native_ui_cell',CONTROL/'native_ui_cell.py')
++  cell_adapter=importlib.util.module_from_spec(cell_spec);cell_spec.loader.exec_module(cell_adapter)
++  CELL=cell_adapter.validate_scope(CFG,METHODS,DEVICE)
+   manager=text('bootstrap-managername',['/bin/launchctl','managername'],10).strip()
+   manager_uid=text('bootstrap-manageruid',['/bin/launchctl','manageruid'],10).strip()
+   RECORD['bootstrapContext']={'managerName':manager,'managerUID':manager_uid,'euid':os.geteuid()}
+@@ -619,7 +636,9 @@
+   sdk_headers=Path('/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include')
+   require(all(digest(sdk_headers/name)==pin for name,pin in transfer['identicalInstalledSDKHeaderSHA256'].items()),'IDENTICAL_INSTALLED_SDK_METADATA_ABI_HEADERS')
+   require(digest(CONTROL/'darwin_owned_rss.c')==CFG['samplerSourceSHA256'] and digest(CONTROL/'darwin-owned-rss')==CFG['samplerBinarySHA256'],'QUALIFIED_DARWIN_RSS_SAMPLER')
+-  peer=json.loads((CONTROL/('peer-native24-mac2-affected13-a6320985-'+PHASE+'.json')).read_text())
++  peer=json.loads((CONTROL/('peer-'+CELL['shardID']+'.json')).read_text())
++  require(peer.get('uiCell')==CELL and peer.get('buildReceiptSHA256')==CFG['qualifiedBuildReceiptSHA256'] and peer.get('rawBFTXctestrunSHA256')==CFG['originalRunfileSHA256'],'EXACT_SINGLE_CELL_AND_BFT_PEER_ADMISSION')
++  require(peer.get('manualUIAndDeviceReviewSafe') is True and peer.get('uiCoordinationReference'),'CURRENT_COORDINATED_UI_ADMISSION_REQUIRED')
+   require(peer['source']==TARGET and peer['status']=='ADMITTED_FOR_RECHECK','ROOT_SOURCE_AND_PEER_ADMISSION')
+   require(peer.get('rootSourceGrant') and peer.get('manualMemoryAndCPUReviewSafe') is True,'CURRENT_MANUAL_PEER_REVIEW_REQUIRED')
+   now=datetime.datetime.now(datetime.timezone.utc)

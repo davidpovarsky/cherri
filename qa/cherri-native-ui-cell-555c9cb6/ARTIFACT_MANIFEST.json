@@ -1,0 +1,90 @@
+{
+  "status": "PREPARATION_ARTIFACT_MANIFEST_NOT_RUNTIME_ACCEPTANCE",
+  "applicationSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "recordedDateUTC": "2026-12-12",
+  "includesOwnManifest": false,
+  "artifactCountExcludingManifest": 13,
+  "totalBytesExcludingManifest": 255077,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 12666,
+      "sha256": "2444242c55e1ce0e7ec09d88f28758d7c1ee55cc78f1a2e50c9052128518df7a",
+      "gitBlobSHA": "f7c069a753c7ac01f43de77c3bee677740e2e921"
+    },
+    {
+      "path": "PRIMARY_EVIDENCE.json",
+      "bytes": 1603,
+      "sha256": "69c72fa57ad651176d490b8782d08b25925ee47cfc771f4f4a164a9919fe9e63",
+      "gitBlobSHA": "16712be7240da9905f299e6b682a77baaeb876b1"
+    },
+    {
+      "path": "CELL_PLAN.json",
+      "bytes": 65002,
+      "sha256": "576c8c3ccfd80a31a8cb3b47e19798cfac80429d025a9cf1f4c4ee01d17a0caa",
+      "gitBlobSHA": "552ea9eeccf44ff3e9bddbdb376ec15cf19f544c"
+    },
+    {
+      "path": "prepare_candidate.py",
+      "bytes": 8151,
+      "sha256": "8de40e832d5b92ab830b9b470cdafb4d88fcff162063429e0944b4230c599744",
+      "gitBlobSHA": "5d926fb05303fb796ddaa98a12d7e0c1df3564b5"
+    },
+    {
+      "path": "original/native24_mac2_affected13_a6320985.py",
+      "bytes": 57789,
+      "sha256": "135ec4444f1e5f7c1c3376a2b0b037e4f6c8af083d86f1ee7551d6982d58aab6",
+      "gitBlobSHA": "25f09b067b963d79cbd2c0414854cffc62a7545c"
+    },
+    {
+      "path": "original/owned_source_process_mac_v3_earlyexit.py",
+      "bytes": 15769,
+      "sha256": "05a0a24dc6c22c5df4a18183d8573a7eb4b6c2301255126c1f20356c3dbba1f9",
+      "gitBlobSHA": "11edc6ed0735a358d0c7d1a5c3b67e4fbccf0f5b"
+    },
+    {
+      "path": "candidate/native_ui_cell.py",
+      "bytes": 9638,
+      "sha256": "eb628156a63a395c7d5c2f1bf67fad2fbd8078e465b4b88c1e8e6b9515e32f13",
+      "gitBlobSHA": "626fc71313d7b1bb6ffe6216704beb7fc261a850"
+    },
+    {
+      "path": "candidate/native24_ui_cell_555c9cb6.py",
+      "bytes": 59369,
+      "sha256": "3e8ac350d80b9da68e29fef92501cf785c71235d8dabc71d3ec9765bb6cce878",
+      "gitBlobSHA": "3da65e21d45d4ae3e8d8c3c17430e63789c45909"
+    },
+    {
+      "path": "candidate/native24-cell-hooks.patch",
+      "bytes": 11144,
+      "sha256": "cf4fb3ecff1c4d5617b2eecf85dd82f9e81b48b74cffa90545f6702c8716fa17",
+      "gitBlobSHA": "8ec641f849344a06f2172fe615c486834ad75eff"
+    },
+    {
+      "path": "candidate/static_controls.py",
+      "bytes": 7619,
+      "sha256": "53cf49d2842b991c26788d19f5cdb0d919a35ff913457f3f2986f9b40dc5ffbc",
+      "gitBlobSHA": "bc62a34abf17a7921193a69f5ebfee3c3e432765"
+    },
+    {
+      "path": "candidate/STATIC_REVIEW.json",
+      "bytes": 1442,
+      "sha256": "def4ca5969136d36aab51bde995361f1bb87677374b8dc87adebc12346bd68ef",
+      "gitBlobSHA": "dc3bc16a6dd45f44e8d014a0eae9923d696faed5"
+    },
+    {
+      "path": "candidate/CONTROL_RESULTS.json",
+      "bytes": 3747,
+      "sha256": "94bffb6ce2887fd67ec3900666177916af95541100e6899a66a2c6653ed862ac",
+      "gitBlobSHA": "dfa26ecb7ac4af2a4123d4128eee4e979ff01234"
+    },
+    {
+      "path": "candidate/SELECTOR_REVIEW.json",
+      "bytes": 1138,
+      "sha256": "b672659ddb8ac08ef1f5a3fcb2a000d6a4fe001b8644e290757a376f02d4775d",
+      "gitBlobSHA": "022dc27e346a780d58d6ef5c4141118dafba056f"
+    }
+  ],
+  "nativeExecuted": false,
+  "actualPASS": null
+}

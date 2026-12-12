@@ -1,0 +1,24 @@
+{
+  "status": "STATIC_SELECTOR_CORRESPONDENCE_ONLY",
+  "applicationSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "contractFamilyMatch": true,
+  "configuredGeneralMethods": 11,
+  "suffixMethods": 14,
+  "fixedHebrewExcluded": [
+    "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedHebrewWorkspaceLocalizesModeAndResizeControls",
+    "CherriUITests/NativeSelectionCatalogUITests/testHebrewSourceSelectionDeleteIsOneUndoableSourceTransaction",
+    "CherriUITests/NativeSelectionCatalogUITests/testHebrewShowWrapPublishesVisibleBothSourceBeforeCompilationWait"
+  ],
+  "all25AllowlistMethodsExistInFrozenSwift": true,
+  "newSelectors": 0,
+  "originalGlobalRequiredCount": 23,
+  "cells": 8,
+  "familiesPerCell": 7,
+  "runtimeAcceptance": null,
+  "swiftSourceGitBlobs": {
+    "NativeSourceParameterUITests.swift": "387bff87fc6d1173daa97206679e7569593e00a0",
+    "NativeWorkspaceLayoutUITests.swift": "1fda5999237b085cd7068e087804838c813e3648",
+    "NativeSelectionCatalogUITests.swift": "b42a654e916e7b0fbf4fb588c28ca5d5d6f1d0d8",
+    "NativeCrossScopeSourceEditingUITests.swift": "57d9cca68ec665d76b1c288b74828b72309af78b"
+  }
+}
