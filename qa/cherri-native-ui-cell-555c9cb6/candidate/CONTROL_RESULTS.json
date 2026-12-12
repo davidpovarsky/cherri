@@ -1,0 +1,138 @@
+{
+  "status": "SYNTHETIC_CODE_CONTROLS_ONLY",
+  "nativeExecuted": false,
+  "processesLaunched": 0,
+  "devicePlistSchemaRuntimeVerified": false,
+  "helperSHA256": "eb628156a63a395c7d5c2f1bf67fad2fbd8078e465b4b88c1e8e6b9515e32f13",
+  "checks": [
+    {
+      "control": "valid synthetic scope",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    },
+    {
+      "control": "exact two prefixed keys; base immutable",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    },
+    {
+      "control": "unknown language",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "unknown appearance",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "wrong source",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "unknown cell field",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "larger aggregate time",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "larger whole time",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "larger RAM bound",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "larger NEW bound",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "different device",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "wrong fixed language suffix",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "unknown selector",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "duplicate selector",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "fixed Hebrew workspace case not configurable",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "fixed Hebrew selection case not configurable",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "fixed Hebrew show case not configurable",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "ambient conflict CHERRI_UI_LANGUAGE",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "nested plist conflict CHERRI_UI_LANGUAGE",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "ambient conflict CHERRI_UI_APPEARANCE",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "nested plist conflict CHERRI_UI_APPEARANCE",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "ambient conflict CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "nested plist conflict CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "ambient conflict TEST_RUNNER_CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "nested plist conflict TEST_RUNNER_CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "raw plist validator is read-only",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    },
+    {
+      "control": "device values come from supplied bytes, not names in requested config",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    },
+    {
+      "control": "unverified device plist schema refuses missing UDID",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "missing exports create no language or screenshot proof",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    },
+    {
+      "control": "mismatched observed end appearance",
+      "result": "EXPECTED_REJECTION"
+    },
+    {
+      "control": "only selected destination; five-second child caps; restoration uses observed prior value",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    },
+    {
+      "control": "requested values never become acceptance",
+      "result": "EXPECTED_CODE_BEHAVIOR"
+    }
+  ],
+  "nativeAcceptance": null
+}
