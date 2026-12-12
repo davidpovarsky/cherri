@@ -1,0 +1,775 @@
+{
+  "schema": "cherri-source-impact-only/1",
+  "status": "SOURCE_ONLY_PENDING_CURRENT_BFT_AND_ROOT_REUSE_DECISION",
+  "preparedAtUTC": "2026-12-12T19:41:13Z",
+  "owner": {
+    "displayName": "שני",
+    "agentID": "agent-dd1400b97daa48168412cb0fe22d1cba",
+    "runID": "chat-66e7b96574154d90b462b540314859b6",
+    "conversationID": "conv-555c9cb643b049e29e1371e2864e5569",
+    "parentReviewer": "תמר",
+    "parentAgentID": "agent-3f42af38296b49e18bc07780fa1f8783",
+    "mailbox": "https://app.asana.com/0/0/1221440361495728/f",
+    "taskAcknowledgement": "1221440886222693",
+    "executionMode": "real subagent; evidence reads and isolated draft only"
+  },
+  "candidate": {
+    "repository": "davidpovarsky/cherri",
+    "pullRequest": 86,
+    "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+    "gitTree": "ddfd6d78aea4164dd060188fd62f1b3ebbcf1012",
+    "sourceTreeSHA256": "ebe56cd327b2ea6f54f726f0e39b7608cd0312bc32834604c531d1489b858fa3",
+    "sourceTreeMethod": "SHA256 of complete git ls-tree -r bytes. Independently reproduced from each historical tree plus the exact six GitHub candidate blob IDs, with the complete GitHub compare proving the changed-file set.",
+    "map": {
+      "originalPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/ios-tracked-file-sha256-2eac59ff.json",
+      "artifact": "ios-tracked-file-sha256-2eac59ff.json",
+      "sha256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be",
+      "entries": 394
+    },
+    "finalSource": null,
+    "finalBFT": null
+  },
+  "sourceComparison": {
+    "delta": [
+      {
+        "path": "ios/CherriApp/Editor/CherriSourceEditorSession.swift",
+        "original9bSHA256": "cb09243eabddf33915b17a882bb7804bb81783065b28833717d4f6cae37114d9",
+        "original4aSHA256": "b56b2119450fed56a9ce71b534e85f65801568e7bb92016807242e43750a4714",
+        "candidateSHA256": "05b06964475275bf9104080b6f07e2eeec767c900a618d83f98e9d84801c0eb5",
+        "candidateGitBlob": "b78b90f1c5963a5e6607ad2bff8e7f53fb36743e"
+      },
+      {
+        "path": "ios/CherriUITests/NativeSelectionCatalogUITests.swift",
+        "original9bSHA256": "1de3790926621e2e44f45a7710a2bfaeb94fca16f82649a18ab350b79194227e",
+        "original4aSHA256": "1de3790926621e2e44f45a7710a2bfaeb94fca16f82649a18ab350b79194227e",
+        "candidateSHA256": "a760549885fac01e711b2291ae8ed588b0fbb862fd8a5695afa4ab20100bcc86",
+        "candidateGitBlob": "b42a654e916e7b0fbf4fb588c28ca5d5d6f1d0d8"
+      },
+      {
+        "path": "ios/CherriUITests/NativeSourceParameterUITests.swift",
+        "original9bSHA256": "206579a890cb068f66286815050a96259268fbcfcb509bdf29eab0b002cf8a96",
+        "original4aSHA256": "206579a890cb068f66286815050a96259268fbcfcb509bdf29eab0b002cf8a96",
+        "candidateSHA256": "8ca4035c6f074b1e3674da4a04d0b53699d6f25aa68807a49eeb217d9b362d02",
+        "candidateGitBlob": "387bff87fc6d1173daa97206679e7569593e00a0"
+      },
+      {
+        "path": "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
+        "original9bSHA256": "40860b73d9d59356ce7fb99fb2254b640b0dd11703200b806d6c21a833537649",
+        "original4aSHA256": "40860b73d9d59356ce7fb99fb2254b640b0dd11703200b806d6c21a833537649",
+        "candidateSHA256": "32af21f0471f236879b493f691c0246a6463c4955809ea673afbec390dcc1889",
+        "candidateGitBlob": "1fda5999237b085cd7068e087804838c813e3648"
+      },
+      {
+        "path": "ios/DependencyPatches/CodeEditorView/README.md",
+        "original9bSHA256": "8c9e3e999a7f7be427bd64067dab4630c056b29a7eafb930dc61a0f1cbb6beba",
+        "original4aSHA256": "8c9e3e999a7f7be427bd64067dab4630c056b29a7eafb930dc61a0f1cbb6beba",
+        "candidateSHA256": "a1cd9155abea9fff5da97e46fa02154bdced57b5759a21287719e677b1153fa2",
+        "candidateGitBlob": "bd3003060eccd6a0e16865c9304d189447129782"
+      },
+      {
+        "path": "ios/DependencyPatches/CodeEditorView/generated-closers.json",
+        "original9bSHA256": "2835d16bc6fa4d93b39078de6578d89886992eebe4fb61b030b05c72f11c1608",
+        "original4aSHA256": "2835d16bc6fa4d93b39078de6578d89886992eebe4fb61b030b05c72f11c1608",
+        "candidateSHA256": "40a2ea241aaa8460c279a8daf298a56118d9059fa9c61310d3e5b1f9732b66a2",
+        "candidateGitBlob": "0a968be821bed0b0a3b07126a226f18ee6412cc4"
+      }
+    ],
+    "completeRepositoryComparisons": [
+      {
+        "base": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "head": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+        "files": 6,
+        "aheadBy": 6,
+        "url": "https://github.com/davidpovarsky/cherri/compare/9b2806036ed27af8f9833973cb26e4d72fe75f16...2eac59ff74d219ea8521c38f40ecbb01aa278bff"
+      },
+      {
+        "base": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "head": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+        "files": 6,
+        "aheadBy": 3,
+        "url": "https://github.com/davidpovarsky/cherri/compare/4a60d29e9590f925059b464f9a2a8d30a919bb41...2eac59ff74d219ea8521c38f40ecbb01aa278bff"
+      }
+    ],
+    "historicalMapComparison": [
+      {
+        "source": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "iosTrackedPathsCompared": 393,
+        "extraTrackedIOSPaths": [],
+        "compatibilityManifest": {
+          "ref": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+          "path": "skills/cherri-shortcuts/compatibility-manifest.json",
+          "bytes": 723,
+          "sha256": "7b2ff624f8a357a21c0519ca2ae8abef09348804c4ed49ec91c1694f46e3c04c"
+        },
+        "completeMapEntriesCompared": 394,
+        "unchangedEntries": 388,
+        "changedEntries": 6,
+        "method": "Read and SHA256-hashed all 393 tracked ios blobs; separately read the one compatibility manifest outside ios. Compared with the original 394 candidate map. Candidate six file bodies were independently read from exact GitHub commit and hash-matched."
+      },
+      {
+        "source": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "iosTrackedPathsCompared": 393,
+        "extraTrackedIOSPaths": [],
+        "compatibilityManifest": {
+          "ref": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+          "path": "skills/cherri-shortcuts/compatibility-manifest.json",
+          "bytes": 723,
+          "sha256": "7b2ff624f8a357a21c0519ca2ae8abef09348804c4ed49ec91c1694f46e3c04c"
+        },
+        "completeMapEntriesCompared": 394,
+        "unchangedEntries": 388,
+        "changedEntries": 6,
+        "method": "Read and SHA256-hashed all 393 tracked ios blobs; separately read the one compatibility manifest outside ios. Compared with the original 394 candidate map. Candidate six file bodies were independently read from exact GitHub commit and hash-matched."
+      }
+    ],
+    "sourceTreeAndProduction607": [
+      {
+        "ref": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "sourceTreeSHA256": "f199c20147f94b7d761025baf23f704ab3e0f161bfd3968d900ae49553b97abe",
+        "compilerInputCount": 607,
+        "compilerInputManifestSHA256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+        "candidateTreeDerivedFromExactSixGithubBlobsSHA256": "ebe56cd327b2ea6f54f726f0e39b7608cd0312bc32834604c531d1489b858fa3",
+        "changedPaths": [
+          "ios/CherriApp/Editor/CherriSourceEditorSession.swift",
+          "ios/CherriUITests/NativeSelectionCatalogUITests.swift",
+          "ios/CherriUITests/NativeSourceParameterUITests.swift",
+          "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
+          "ios/DependencyPatches/CodeEditorView/README.md",
+          "ios/DependencyPatches/CodeEditorView/generated-closers.json"
+        ],
+        "bytes": 1466122,
+        "expectedCandidateTreeMatch": true,
+        "compilerInputsExcludedFromChangedPaths": true,
+        "sourceTreeMethod": "SHA256 of git ls-tree -r output, not a JSON map digest"
+      },
+      {
+        "ref": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "sourceTreeSHA256": "e7b3e168e6b40e90bc949eba652bbc8432df3ca5a05d1b385ce0e5af978c7db6",
+        "compilerInputCount": 607,
+        "compilerInputManifestSHA256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+        "candidateTreeDerivedFromExactSixGithubBlobsSHA256": "ebe56cd327b2ea6f54f726f0e39b7608cd0312bc32834604c531d1489b858fa3",
+        "changedPaths": [
+          "ios/CherriApp/Editor/CherriSourceEditorSession.swift",
+          "ios/CherriUITests/NativeSelectionCatalogUITests.swift",
+          "ios/CherriUITests/NativeSourceParameterUITests.swift",
+          "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
+          "ios/DependencyPatches/CodeEditorView/README.md",
+          "ios/DependencyPatches/CodeEditorView/generated-closers.json"
+        ],
+        "bytes": 1466122,
+        "expectedCandidateTreeMatch": true,
+        "compilerInputsExcludedFromChangedPaths": true,
+        "sourceTreeMethod": "SHA256 of git ls-tree -r output, not a JSON map digest"
+      }
+    ],
+    "sourceWorktreeModified": false,
+    "sourceStagingAccepted": false
+  },
+  "unchangedSelectedFiles": [
+    {
+      "path": "ios/CherriApp/Compiler/CherriCompiler.swift",
+      "sha256": "f7b7192701f853a7c11d0f9d4df42ed09303a33364994e1bde5f46442c504c04",
+      "sameAt": [
+        "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "2eac59ff74d219ea8521c38f40ecbb01aa278bff"
+      ]
+    },
+    {
+      "path": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+      "sha256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+      "sameAt": [
+        "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "2eac59ff74d219ea8521c38f40ecbb01aa278bff"
+      ]
+    },
+    {
+      "path": "ios/CherriTests/CherriCoreIntegrationTests.swift",
+      "sha256": "b5a053cb60328f0dbf4829e9b900f4c66c5f46e8ebffec058b9b2c6a08d0a1a5",
+      "sameAt": [
+        "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "2eac59ff74d219ea8521c38f40ecbb01aa278bff"
+      ]
+    },
+    {
+      "path": "ios/CherriTests/CherriActionMetadataTests.swift",
+      "sha256": "965eae3b58f02d3a11f27013384c03b5e690c04203eb72e86ad514fae900f1b2",
+      "sameAt": [
+        "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "2eac59ff74d219ea8521c38f40ecbb01aa278bff"
+      ]
+    }
+  ],
+  "core607": {
+    "compilerSource": "67a6cf7ac57094859a4dda5d69cb137cdebc69ba",
+    "inputCount": 607,
+    "inputManifestSHA256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+    "fileManifestSHA256": "316cf4b61d32745462cfef2987c585ea55ceac4cf68d85cdf966a53ac8c284fa",
+    "coreReceiptSHA256": "83dc94ae3b8d74a7964407235c5d67a4030a6a63178c92faa72dfdc69fbf92b6",
+    "compatibilityManifestSHA256": "7b2ff624f8a357a21c0519ca2ae8abef09348804c4ed49ec91c1694f46e3c04c",
+    "originalMetadataReads": [
+      {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/controls/compiler-inputs.git-tree.original.txt",
+        "bytes": 56692,
+        "sha256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+        "recordCount": 607
+      },
+      {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/controls/compiler-production-inputs.json",
+        "bytes": 68835,
+        "sha256": "316cf4b61d32745462cfef2987c585ea55ceac4cf68d85cdf966a53ac8c284fa",
+        "recordCount": 607
+      },
+      {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/controls/core-receipt.original.json",
+        "bytes": 85560,
+        "sha256": "83dc94ae3b8d74a7964407235c5d67a4030a6a63178c92faa72dfdc69fbf92b6",
+        "recordCount": 38,
+        "historicalStatus": "PASS"
+      }
+    ],
+    "historicalOutputPins": {
+      "ios/Vendor/CherriCore.xcframework/Info.plist": {
+        "bytes": 1268,
+        "sha256": "36cf2c7fa928aeaf9502aa9a75637e7ff0818695b3d38bd40c795169d1f86dd0"
+      },
+      "ios/Vendor/CherriCore.xcframework/ios-arm64/Headers/CherriCore.h": {
+        "bytes": 3768,
+        "sha256": "a364049be8130d013a8c591ebda1abeea292e8db7e1174d6a54be97613a660f7"
+      },
+      "ios/Vendor/CherriCore.xcframework/ios-arm64/Headers/module.modulemap": {
+        "bytes": 57,
+        "sha256": "89f71c963801a352e5aecc98f6501120e70fad263409f63b1ca559de950e0aa7"
+      },
+      "ios/Vendor/CherriCore.xcframework/ios-arm64/libCherriCore.a": {
+        "bytes": 51814232,
+        "sha256": "c1460e6c77ceda8c31975ee6857e82974e18c027f1b35757beb4ebffb132c429"
+      },
+      "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/Headers/CherriCore.h": {
+        "bytes": 3768,
+        "sha256": "a364049be8130d013a8c591ebda1abeea292e8db7e1174d6a54be97613a660f7"
+      },
+      "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/Headers/module.modulemap": {
+        "bytes": 57,
+        "sha256": "89f71c963801a352e5aecc98f6501120e70fad263409f63b1ca559de950e0aa7"
+      },
+      "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/libCherriCore.a": {
+        "bytes": 101606352,
+        "sha256": "ae6e8c5d22ff85106a2e1c2ab74cafa7129431df27b4063aa48c5aca5a10dc05"
+      }
+    },
+    "originalProductionTreeUnchangedInCandidate": true,
+    "currentStagedBinaryOutputsRehashed": false,
+    "currentBFTLinkToTheseOutputs": null,
+    "explanation": "The source delta excludes every one of the original 607 production inputs. Original Core08 metadata pins were read, not rebuilt. The new candidate's actual staged Core/binary linkage and final BFT remain owner gates."
+  },
+  "dependencyAndBuildContext": {
+    "historicalContextReview": {
+      "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/BFT_CONTEXT_COMPARISON.json",
+      "sha256": "4dfceb5946c9866589d8058b18480378533dd3afbf27415e9bb651ae3930e321"
+    },
+    "originalBuildReceiptSHA256": "bbec0202270e3f86e2b4424abed558b18cff19a09c83a0bcc0b9b2117ecbe136",
+    "historical4aBuildReceiptSHA256": "a4e435dba4f9a9f3665197247c4a6ada6407ad99034aba1102e0735a5e645ed1",
+    "historicalGeneratedProjectSHA256": "39955f14b8a4d2be1b5109b909c62645558641217f3e83279197ca0d8df967a8",
+    "historicalPackageLockSHA256": "70694ff6814a1821dbca93bb308406c0c05a4b16ee1e8cf450494af4250ab048",
+    "historicalNativePresentationLockSHA256": "97581a2f49282bb16e4c8982b0b2698f01ca60bf6fe7cec07c116c929ad026d6",
+    "historicalSelectorCount": 355,
+    "historicalSelectorDigest": "81fd538ea3c2c764d3822581641435320a4bccd9336af776cbd4390c8c3ff485",
+    "historicalExplicitArgumentsEqualExceptRecordedNamespacePaths": true,
+    "historicalCompilerOrSDKBinaryIdentityHashed": false,
+    "currentGeneratedProjectSHA256": null,
+    "currentPackageLockSHA256": null,
+    "currentBuildFlagsComparison": null,
+    "currentBFT": null,
+    "currentDependencyChecks": null,
+    "changedEditorDependency": {
+      "manifestPath": "ios/DependencyPatches/CodeEditorView/generated-closers.json",
+      "historicalManifestSHA256": "2835d16bc6fa4d93b39078de6578d89886992eebe4fb61b030b05c72f11c1608",
+      "candidateManifestSHA256": "40a2ea241aaa8460c279a8daf298a56118d9059fa9c61310d3e5b1f9732b66a2",
+      "upstreamRevision": "5386056ab53d43363083cb96069715a9608aa048",
+      "changedPatchedFiles": [
+        {
+          "path": "Sources/CodeEditorView/CodeView.swift",
+          "originalUpstreamSHA256": "19379fc7cdede4160b89496447952dce0784a49c0ed175b957cb400285833ca5",
+          "historicalPatchedSHA256": "7145f8da4611fdc97720a73497a05a4c8dbcfdcc4e2ace7d640363d9d2835d3c",
+          "candidatePatchedSHA256": "4a879873d882919f66f2c578a654940e136b62c104725754b6508ff5a3d3140e"
+        }
+      ],
+      "behavior": "CodeView configures shared minimap text traits before attaching its layout manager: autocapitalization, correction, spelling, smart quotes/dashes/insert-delete are disabled.",
+      "nativeInputAcceptanceMaterial": true,
+      "currentDependencyEqualityClaimed": false
+    }
+  },
+  "caseSourceReview": {
+    "reviewer": "תמר / agent-3f42af38296b49e18bc07780fa1f8783",
+    "basis": "Root directly read all 13 methods/helpers and CherriCompiler API/bridge/response-decoding implementations and delivered the case-specific conclusions in this conversation. Shani independently checked original/current source pins, complete changed-file coverage and original event evidence.",
+    "scopeLimit": "Method-level/direct-dependency impact only. Hosted-app startup, actual linking, generated build inputs, compiler/SDK binaries and runtime interactions are not established by unchanged method bodies.",
+    "cases": [
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriActionMetadataTests/testCanonicalMetadataBooleansAndOmittedFlagDecodeStrictly",
+        "group": "historical retained6",
+        "historicalSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "historicalPhaseReceiptSHA256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25",
+        "testFile": "ios/CherriTests/CherriActionMetadataTests.swift",
+        "testFileSHA256": "965eae3b58f02d3a11f27013384c03b5e690c04203eb72e86ad514fae900f1b2",
+        "directScope": "fixed dictionaries; strictBoolean/omitted decoder; CherriActionParameter initializer",
+        "reason": "Serializes fixed dictionaries and checks strict Boolean/omitted decoding and the existing CherriActionParameter initializer. The selected method, fixtures and decoder remain outside all six changed files. It does not construct a native editor session.",
+        "events": [
+          "Test Case '-[CherriTests.CherriActionMetadataTests testCanonicalMetadataBooleansAndOmittedFlagDecodeStrictly]' started.",
+          "Test Case '-[CherriTests.CherriActionMetadataTests testCanonicalMetadataBooleansAndOmittedFlagDecodeStrictly]' passed (0.001 seconds)."
+        ],
+        "eventProvenance": "Reused pinned prior root review; original315 was not rerun or reinterpreted.",
+        "priorApprovalScope": "Original review approved only source 4a60/BFT13. That approval is not adopted for 2eac."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriActionMetadataTests/testPresentMetadataFlagRejectsNullAndNonBooleanValues",
+        "group": "historical retained6",
+        "historicalSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "historicalPhaseReceiptSHA256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25",
+        "testFile": "ios/CherriTests/CherriActionMetadataTests.swift",
+        "testFileSHA256": "965eae3b58f02d3a11f27013384c03b5e690c04203eb72e86ad514fae900f1b2",
+        "directScope": "malformed dictionaries; parameter decoder; expected coding path",
+        "reason": "Uses fixed malformed dictionaries to require decoding type/value failures and a specific coding path. The selected method, fixtures, decoder and assertions remain unchanged; no native source-editing path is entered.",
+        "events": [
+          "Test Case '-[CherriTests.CherriActionMetadataTests testPresentMetadataFlagRejectsNullAndNonBooleanValues]' started.",
+          "Test Case '-[CherriTests.CherriActionMetadataTests testPresentMetadataFlagRejectsNullAndNonBooleanValues]' passed (0.001 seconds)."
+        ],
+        "eventProvenance": "Reused pinned prior root review; original315 was not rerun or reinterpreted.",
+        "priorApprovalScope": "Original review approved only source 4a60/BFT13. That approval is not adopted for 2eac."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriCoreIntegrationTests/testBuildProfilesPreserveSourceThroughCABI",
+        "group": "historical retained6",
+        "historicalSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "historicalPhaseReceiptSHA256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25",
+        "testFile": "ios/CherriTests/CherriCoreIntegrationTests.swift",
+        "testFileSHA256": "b5a053cb60328f0dbf4829e9b900f4c66c5f46e8ebffec058b9b2c6a08d0a1a5",
+        "directScope": "build profiles; CherriCompiler.compile; real C ABI/Core607; plist dictionary helper",
+        "reason": "Compiles legacy and V2 inputs under release/debug profiles, checking generated actions and absence of signing. Profile model, C ABI/Core607 source, compiler wrapper, same-file plist helper and assertions are outside the six-file delta; this method does not instantiate the native session.",
+        "events": [
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testBuildProfilesPreserveSourceThroughCABI]' started.",
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testBuildProfilesPreserveSourceThroughCABI]' passed (0.024 seconds)."
+        ],
+        "eventProvenance": "Reused pinned prior root review; original315 was not rerun or reinterpreted.",
+        "priorApprovalScope": "Original review approved only source 4a60/BFT13. That approval is not adopted for 2eac."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriCoreIntegrationTests/testPaletteSnippetSuppliesRequiredArguments",
+        "group": "historical retained6",
+        "historicalSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "historicalPhaseReceiptSHA256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25",
+        "testFile": "ios/CherriTests/CherriCoreIntegrationTests.swift",
+        "testFileSHA256": "b5a053cb60328f0dbf4829e9b900f4c66c5f46e8ebffec058b9b2c6a08d0a1a5",
+        "directScope": "catalog/snippet model; compile/rejection helpers; real C ABI/Core607",
+        "reason": "Checks catalog insertion snippets and rejection of unfilled placeholders, then compiles explicit substitutions. Catalog/Core607 source, snippet model, compiler and rejection helper remain unchanged. The case does not use native text editing or the changed UITest setup.",
+        "events": [
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testPaletteSnippetSuppliesRequiredArguments]' started.",
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testPaletteSnippetSuppliesRequiredArguments]' passed (0.051 seconds)."
+        ],
+        "eventProvenance": "Reused pinned prior root review; original315 was not rerun or reinterpreted.",
+        "priorApprovalScope": "Original review approved only source 4a60/BFT13. That approval is not adopted for 2eac."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriCoreIntegrationTests/testRP52DefaultRejectsLegacyAndKeepsExplicitReference",
+        "group": "historical retained6",
+        "historicalSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "historicalPhaseReceiptSHA256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25",
+        "testFile": "ios/CherriTests/CherriCoreIntegrationTests.swift",
+        "testFileSHA256": "b5a053cb60328f0dbf4829e9b900f4c66c5f46e8ebffec058b9b2c6a08d0a1a5",
+        "directScope": "CherriCompiler.compile; real C ABI/Core607; plist dictionary helper; recovery path",
+        "reason": "Exercises default legacy rejection, explicit legacy compilation and later V2 recovery through CherriCompiler.compile, its same-file plist helper and original linked Core source. None of the six changes modifies those paths, and the method constructs no native editor session.",
+        "events": [
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testRP52DefaultRejectsLegacyAndKeepsExplicitReference]' started.",
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testRP52DefaultRejectsLegacyAndKeepsExplicitReference]' passed (0.015 seconds)."
+        ],
+        "eventProvenance": "Reused pinned prior root review; original315 was not rerun or reinterpreted.",
+        "priorApprovalScope": "Original review approved only source 4a60/BFT13. That approval is not adopted for 2eac."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriCoreIntegrationTests/testRepeatedCompileResetsIncludedActions",
+        "group": "historical retained6",
+        "historicalSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+        "historicalPhaseReceiptSHA256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25",
+        "testFile": "ios/CherriTests/CherriCoreIntegrationTests.swift",
+        "testFileSHA256": "b5a053cb60328f0dbf4829e9b900f4c66c5f46e8ebffec058b9b2c6a08d0a1a5",
+        "directScope": "legacy include inputs; real C ABI/Core607 state reset; plist action counts",
+        "reason": "Compiles the same legacy include source twice and compares nonempty action counts through the C ABI/Core and plist helper. The selected method, input resources, helpers and assertions remain unchanged by the six-file candidate delta.",
+        "events": [
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testRepeatedCompileResetsIncludedActions]' started.",
+          "Test Case '-[CherriTests.CherriCoreIntegrationTests testRepeatedCompileResetsIncludedActions]' passed (0.005 seconds)."
+        ],
+        "eventProvenance": "Reused pinned prior root review; original315 was not rerun or reinterpreted.",
+        "priorApprovalScope": "Original review approved only source 4a60/BFT13. That approval is not adopted for 2eac."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testLinkedCoreMatchesCanonicalReleaseCatalog",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "canonical catalog bytes; Notes descriptor; callActionCatalogBridge; decodeBridgeResponse",
+        "reason": "Checks sorted UTF-8 catalog identity and the Notes descriptor through the unchanged C catalog export. The test body and CherriCompiler catalog/response-decoding path are unchanged; it constructs neither Session nor CodeView.",
+        "events": [
+          {
+            "line": 38,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLinkedCoreMatchesCanonicalReleaseCatalog]' started."
+          },
+          {
+            "line": 40,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLinkedCoreMatchesCanonicalReleaseCatalog]' passed (0.123 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "callCompileBridge/callDocumentCompileBridge; compiledShortcut; callDecompileBridge; full plist dictionaries",
+        "reason": "Exercises Legacy/V2 compiler preview-source editing, export and lossless import while comparing full plist dictionaries. This is the compiler/document bridge route, not a UITextView/session edit. The case, its dictionary helper and compiler bridge are unchanged.",
+        "events": [
+          {
+            "line": 32,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge]' started."
+          },
+          {
+            "line": 37,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge]' passed (0.127 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testRejectedCompileDoesNotPoisonTheNextRealCompile",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "real C compile state; rejection/response decoding; next compile recovery",
+        "reason": "Checks real compiler rejection followed by recovery through the same C compile state. The selected method, wrapper, error decoding and Core607 source remain unchanged; no native session or CodeView is constructed.",
+        "events": [
+          {
+            "line": 43,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testRejectedCompileDoesNotPoisonTheNextRealCompile]' started."
+          },
+          {
+            "line": 46,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testRejectedCompileDoesNotPoisonTheNextRealCompile]' passed (0.132 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testNewJournalActionsCompileAndRoundTripThroughLinkedCore",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "Journal factory literals/descriptors; real compile/decompile bridge; dictionary helper",
+        "reason": "Checks original Journal factory literals/descriptors and a lossless round trip through the linked Core. The fixed inputs, helper, compiler and decompiler bridge are outside the six-file delta.",
+        "events": [
+          {
+            "line": 41,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testNewJournalActionsCompileAndRoundTripThroughLinkedCore]' started."
+          },
+          {
+            "line": 42,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testNewJournalActionsCompileAndRoundTripThroughLinkedCore]' passed (0.199 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "Books carrier token/UUID edges; full workflow dictionary; compile/decompile bridge",
+        "reason": "Checks exact Books token/UUID edges and the entire lossless workflow through the linked Core. 'Native' in this selector describes carrier data; this method does not construct a UIKit editor session or CodeView.",
+        "events": [
+          {
+            "line": 19,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge]' started."
+          },
+          {
+            "line": 28,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge]' passed (0.712 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "Books invalid input fixtures; real compile refusal; next compile recovery",
+        "reason": "Checks real compiler refusal for invalid duration or required references and then successful recovery. The selected method and compiler/Core607 inputs remain unchanged, outside native editing and the UITest-language setup.",
+        "events": [
+          {
+            "line": 15,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge]' started."
+          },
+          {
+            "line": 18,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge]' passed (0.467 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      },
+      {
+        "sourceOnly": true,
+        "sourceImpactFinding": "No changed method or direct dependency identified by the root source review; current build/dependency equivalence remains unproved.",
+        "reuseApproved": false,
+        "finalBFT": null,
+        "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testCompileTimeMetadataSurvivesLiveCatalogBridge",
+        "group": "historical Core7 candidates",
+        "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+        "historicalPhaseReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "testFile": "ios/CherriTests/CherriReleaseCoreIntegrationTests.swift",
+        "testFileSHA256": "aae3e44cec553342a0544bece61ecfca7cdde4d64d36a6500ef7af720d589cca",
+        "directScope": "C catalog export; callActionCatalogBridge; compileTimeMetadata; decodeBridgeResponse",
+        "reason": "Checks compileTimeMetadata decoding from the C catalog export. The selected method, CherriCompiler catalog bridge and decoder bytes remain unchanged; native Session/CodeView are not called.",
+        "events": [
+          {
+            "line": 29,
+            "event": "started",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testCompileTimeMetadataSurvivesLiveCatalogBridge]' started."
+          },
+          {
+            "line": 31,
+            "event": "passed",
+            "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testCompileTimeMetadataSurvivesLiveCatalogBridge]' passed (0.023 seconds)."
+          }
+        ],
+        "eventProvenance": "This task's bounded reader independently verified all six original file pins and exact started-then-passed lines; no Native rerun.",
+        "priorApprovalScope": "Historical Core7 were candidates only; production reuse was not approved."
+      }
+    ]
+  },
+  "historicalEvidence": {
+    "reviewRefs": [
+      {
+        "path": "/mnt/development/projects/agent-evidence/cherri-native-release-a6320985/release-preparation/ROOT_RETAINED6_IMPACT_4a60.json",
+        "bytes": 10594,
+        "sha256": "a836e10b8ca44e96f63a1ef0f93d2ae92db362654b71f5ef9e18773b71f54680"
+      },
+      {
+        "path": "/mnt/development/projects/agent-evidence/cherri-native-release-a6320985/release-preparation/ROOT_RETAINED6_ENTRY_4a60.json",
+        "bytes": 2637,
+        "sha256": "f6f5ff417a4756c694e03fd1e03566d8694c2b5ef3472a6856bfa3714f387f54"
+      },
+      {
+        "path": "/mnt/development/projects/agent-evidence/cherri-native-release-a6320985/release-preparation/ROOT_NATIVE24_REVIEW.json",
+        "bytes": 8553,
+        "sha256": "c8eaf18261eb865d8b8c28cd2249a49dd66e46839a807f05c1cefe153fd8e6d5"
+      }
+    ],
+    "retained6Entry": {
+      "cases": [
+        "CherriTests/CherriCoreIntegrationTests/testRP52DefaultRejectsLegacyAndKeepsExplicitReference",
+        "CherriTests/CherriCoreIntegrationTests/testRepeatedCompileResetsIncludedActions",
+        "CherriTests/CherriCoreIntegrationTests/testPaletteSnippetSuppliesRequiredArguments",
+        "CherriTests/CherriCoreIntegrationTests/testBuildProfilesPreserveSourceThroughCABI",
+        "CherriTests/CherriActionMetadataTests/testCanonicalMetadataBooleansAndOmittedFlagDecodeStrictly",
+        "CherriTests/CherriActionMetadataTests/testPresentMetadataFlagRejectsNullAndNonBooleanValues"
+      ],
+      "closure": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/qa-closure01.json",
+        "sha256": "0813ff2bc86931c58645881e660a582f9ad0f5f9b6f7f670ba1ac1df269ea914"
+      },
+      "config": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/native315-ipad01-full499714d0-config.json",
+        "sha256": "7c183b9415b2c766cba5c5642adf73c302c2836bab5aa29cd09b04548bbe8cdd"
+      },
+      "custody": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/CUSTODY.json",
+        "sha256": "2cfa6114eb1700d8996f9f7c3939fb3eca952ee1210143a11d062dae7bc4aca6"
+      },
+      "impactReview": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/ROOT_RETAINED6_IMPACT_4a60.json",
+        "sha256": "a836e10b8ca44e96f63a1ef0f93d2ae92db362654b71f5ef9e18773b71f54680"
+      },
+      "process": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/xcodebuild.process.original.json",
+        "sha256": "d33ef2bf70b6c218f1f72a65173cba0e4897267e0da6393c50ae479a5df587b4"
+      },
+      "receipt": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/phase-receipt.json",
+        "sha256": "f9f3171a349cba6ebba957ec973e7134f0e4133a017f20adcb9945e073452c25"
+      },
+      "stderr": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/xcodebuild.stderr.original",
+        "sha256": "23b50d81c65e172a3a39d38234b74de6d8015d338faa77094f07a2f4b38439d1"
+      },
+      "stdout": {
+        "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/release-controls/retained6-originals-4a60/original315/xcodebuild.stdout.original",
+        "sha256": "ebf1b23fc02a2a3964575dad3ed366e718def26c02d43410464a31b16edd77e1"
+      }
+    },
+    "retained6PriorApprovalAppliesTo": "4a60/BFT13 only",
+    "core7Originals": {
+      "phase-receipt.json": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/phase-receipt.json",
+        "sha256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+        "bytes": 256267
+      },
+      "xcodebuild.process.original.json": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/xcodebuild.process.original.json",
+        "sha256": "191b8599e0e9fbc4d94e851bae61615f59471b1d0b2e7702c837baff470f29a3",
+        "bytes": 4963
+      },
+      "xcodebuild.stdout.original": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/xcodebuild.stdout.original",
+        "sha256": "9b154727ae68dbc4fa1e1904ebff4dd3210b2da6283002488a86bbd8d46d40fb",
+        "bytes": 56351
+      },
+      "xcodebuild.stderr.original": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/xcodebuild.stderr.original",
+        "sha256": "23b50d81c65e172a3a39d38234b74de6d8015d338faa77094f07a2f4b38439d1",
+        "bytes": 24
+      },
+      "physical-closure.json": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/physical-closure.json",
+        "sha256": "3e2309dd243704af6e8d89a57ccffe9737b39e870a3d08f7252f757e5d9105e7",
+        "bytes": 12801
+      },
+      "warm-installed-current4a.json": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/warm-installed-current4a.json",
+        "sha256": "f46833c7f1da16ee1c09a302f81d36f47f9323a74179956d6d2f7368c769b3b4",
+        "bytes": 2904
+      },
+      "owned-diagnostic-originals/Cherri-2026-12-11-100852.ips": {
+        "path": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13/owned-diagnostic-originals/Cherri-2026-12-11-100852.ips",
+        "sha256": "fc54d8129ba3dc6b8c3aa339d5350bb96665cf15af3692fa6f606d847bc41df7",
+        "bytes": 52057
+      }
+    },
+    "core7WholeRun": {
+      "status": "FAIL",
+      "processExit": -15,
+      "counts": {
+        "NOT_RUN": 13,
+        "PASS": 8,
+        "INTERRUPTED": 1,
+        "FAIL": 2
+      },
+      "source": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+      "BFTReceiptSHA256": "a4e435dba4f9a9f3665197247c4a6ada6407ad99034aba1102e0735a5e645ed1",
+      "rawXctestrunSHA256": "73617a91658dcafbced919440d7238f9ce14ee280fe9febc62b948353344aa48"
+    },
+    "core7Audit": {
+      "code": "audit_original_core7.py",
+      "result": "ORIGINAL_CORE7_AUDIT.json",
+      "syntheticControls": "SYNTHETIC_CONTROLS.json",
+      "scope": "Fixed original file pins and exact seven started-then-passed events. No run, repair, current-source acceptance or contract extension.",
+      "nativeTestsExecuted": 0
+    }
+  },
+  "acceptance": {
+    "sealed": false,
+    "finalBFT": null,
+    "reuseApproved": false,
+    "rootReuseApproval": null,
+    "sourceAccepted": false,
+    "nativeAccepted": false,
+    "releaseAccepted": false,
+    "archiveAuthorized": false,
+    "signingAuthorized": false,
+    "uploadAuthorized": false,
+    "mergeAuthorized": false,
+    "originalReleaseContractSHA256": "59ffafa126b4af99de46753ad29f044296c0dce5d0624ba263702dcf6cecd53d",
+    "originalReleaseContractModified": false,
+    "historicalCore7CandidateSHA256": "7634072efb124caef964f2965b1090d8ec778b7f481625811f057712781dc267",
+    "historicalCore7CandidateRecovered": false,
+    "historicalCore7CandidateReconstructed": false,
+    "core7ContractInstalledByThisPack": false
+  },
+  "remainingRequiredOwnerChecks": [
+    "Admit, execute and close the actual candidate BFT under the original resource/ownership gates; bind its exact source,394 map, original 607 Core outputs and selected test bundles.",
+    "Review actual generated project, package locks, effective CodeEditor patched files, flags, SDK/compiler context and dependency check receipts against the historical builds. The new CodeView patch prevents assuming old dependency equality.",
+    "Root must decide case-specific reuse for each of 13 cases using current BFT/flags/dependency evidence. The six-case historical approval applies only to 4a; the seven Core cases were candidates only.",
+    "Resolve the production Core7 acceptance mechanism separately: original candidate763407 has not been recovered or installed, and this bounded reader does not replace or extend contract59ff.",
+    "Complete the required current-source Native/Undo and real UI matrix evidence, including changed test-language/appearance helpers and shared minimap input behavior, under the designated Native owner.",
+    "Complete root beta/release gates independently. This source packet provides no merge, signing, archive, export, upload, assignment or compliance authority."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "auditScriptSHA256": "03507809400faca6c21534c37cdd34a8b1e77046fe6bfba2453f75a263a1ccf7",
+  "cases": [
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 38,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLinkedCoreMatchesCanonicalReleaseCatalog]' started."
+        },
+        {
+          "event": "passed",
+          "line": 40,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLinkedCoreMatchesCanonicalReleaseCatalog]' passed (0.123 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testLinkedCoreMatchesCanonicalReleaseCatalog",
+      "status": "HISTORICAL_PASS"
+    },
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 32,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge]' started."
+        },
+        {
+          "event": "passed",
+          "line": 37,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge]' passed (0.127 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge",
+      "status": "HISTORICAL_PASS"
+    },
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 43,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testRejectedCompileDoesNotPoisonTheNextRealCompile]' started."
+        },
+        {
+          "event": "passed",
+          "line": 46,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testRejectedCompileDoesNotPoisonTheNextRealCompile]' passed (0.132 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testRejectedCompileDoesNotPoisonTheNextRealCompile",
+      "status": "HISTORICAL_PASS"
+    },
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 41,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testNewJournalActionsCompileAndRoundTripThroughLinkedCore]' started."
+        },
+        {
+          "event": "passed",
+          "line": 42,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testNewJournalActionsCompileAndRoundTripThroughLinkedCore]' passed (0.199 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testNewJournalActionsCompileAndRoundTripThroughLinkedCore",
+      "status": "HISTORICAL_PASS"
+    },
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 19,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge]' started."
+        },
+        {
+          "event": "passed",
+          "line": 28,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge]' passed (0.712 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge",
+      "status": "HISTORICAL_PASS"
+    },
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 15,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge]' started."
+        },
+        {
+          "event": "passed",
+          "line": 18,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge]' passed (0.467 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge",
+      "status": "HISTORICAL_PASS"
+    },
+    {
+      "events": [
+        {
+          "event": "started",
+          "line": 29,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testCompileTimeMetadataSurvivesLiveCatalogBridge]' started."
+        },
+        {
+          "event": "passed",
+          "line": 31,
+          "originalLine": "Test Case '-[CherriTests.CherriReleaseCoreIntegrationTests testCompileTimeMetadataSurvivesLiveCatalogBridge]' passed (0.023 seconds)."
+        }
+      ],
+      "selector": "CherriTests/CherriReleaseCoreIntegrationTests/testCompileTimeMetadataSurvivesLiveCatalogBridge",
+      "status": "HISTORICAL_PASS"
+    }
+  ],
+  "currentSource": null,
+  "finalBFT": null,
+  "historicalBFTReceiptSHA256": "a4e435dba4f9a9f3665197247c4a6ada6407ad99034aba1102e0735a5e645ed1",
+  "historicalSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+  "nativeAcceptanceCredit": false,
+  "nativeTestsExecuted": 0,
+  "originalFiles": {
+    "phase-receipt.json": {
+      "bytes": 256267,
+      "sha256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154"
+    },
+    "physical-closure.json": {
+      "bytes": 12801,
+      "sha256": "3e2309dd243704af6e8d89a57ccffe9737b39e870a3d08f7252f757e5d9105e7"
+    },
+    "warm-installed-current4a.json": {
+      "bytes": 2904,
+      "sha256": "f46833c7f1da16ee1c09a302f81d36f47f9323a74179956d6d2f7368c769b3b4"
+    },
+    "xcodebuild.process.original.json": {
+      "bytes": 4963,
+      "sha256": "191b8599e0e9fbc4d94e851bae61615f59471b1d0b2e7702c837baff470f29a3"
+    },
+    "xcodebuild.stderr.original": {
+      "bytes": 24,
+      "sha256": "23b50d81c65e172a3a39d38234b74de6d8015d338faa77094f07a2f4b38439d1"
+    },
+    "xcodebuild.stdout.original": {
+      "bytes": 56351,
+      "sha256": "9b154727ae68dbc4fa1e1904ebff4dd3210b2da6283002488a86bbd8d46d40fb"
+    }
+  },
+  "originalInstalledSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+  "originalPhaseStatus": "FAIL",
+  "originalPhysicalClosureStatus": "PHYSICAL_CLOSURE_VERIFIED",
+  "originalProcessExit": -15,
+  "originalProcessStatus": "FAILED",
+  "originalWholeRunCaseCounts": {
+    "FAIL": 2,
+    "INTERRUPTED": 1,
+    "NOT_RUN": 13,
+    "PASS": 8
+  },
+  "originalsDirectory": "/Users/m1/builds/cherri-native-release-a6320985/qa/native/native24-mac2-affected13",
+  "productionContractModified": false,
+  "releaseAccepted": false,
+  "reuseApproved": false,
+  "schema": "cherri-original-core7-evidence-audit/1",
+  "scope": "original six file pins and seven started-then-passed events only",
+  "status": "VERIFIED_PINNED_ORIGINAL_EVENTS"
+}
