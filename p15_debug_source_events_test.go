@@ -681,12 +681,16 @@ func TestP15DebugSourceProvenanceRejectsDriftAndNativeGuesses(t *testing.T) {
 		}
 	}
 	for name, mutate := range map[string]func(*WFTextTokenAttachment){
-		"trigger":        func(ref *WFTextTokenAttachment) { ref.Value.TriggerIdentifier = "foreign" },
-		"variable name":  func(ref *WFTextTokenAttachment) { ref.Value.VariableName = "foreign" },
-		"payload":        func(ref *WFTextTokenAttachment) { ref.Value.Value = "foreign" },
-		"variable":       func(ref *WFTextTokenAttachment) { ref.Value.Variable = "foreign" },
-		"dictionary":     func(ref *WFTextTokenAttachment) { ref.Value.WFDictionaryFieldValueItems = []WFDictionaryFieldValueItem{{WFKey: "foreign", WFValue: "payload"}} },
-		"attachments":    func(ref *WFTextTokenAttachment) { ref.Value.AttachmentsByRange = map[string]Value{"{0,1}": {Type: "Variable", VariableName: "foreign"}} },
+		"trigger":       func(ref *WFTextTokenAttachment) { ref.Value.TriggerIdentifier = "foreign" },
+		"variable name": func(ref *WFTextTokenAttachment) { ref.Value.VariableName = "foreign" },
+		"payload":       func(ref *WFTextTokenAttachment) { ref.Value.Value = "foreign" },
+		"variable":      func(ref *WFTextTokenAttachment) { ref.Value.Variable = "foreign" },
+		"dictionary": func(ref *WFTextTokenAttachment) {
+			ref.Value.WFDictionaryFieldValueItems = []WFDictionaryFieldValueItem{{WFKey: "foreign", WFValue: "payload"}}
+		},
+		"attachments": func(ref *WFTextTokenAttachment) {
+			ref.Value.AttachmentsByRange = map[string]Value{"{0,1}": {Type: "Variable", VariableName: "foreign"}}
+		},
 		"string":         func(ref *WFTextTokenAttachment) { ref.Value.String = "foreign" },
 		"prompt":         func(ref *WFTextTokenAttachment) { ref.Value.Prompt = "foreign" },
 		"serializer":     func(ref *WFTextTokenAttachment) { ref.WFSerializationType = "Other" },
