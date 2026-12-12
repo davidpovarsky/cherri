@@ -1,0 +1,50 @@
+{
+  "candidateSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "files": [
+    {
+      "bytes": 6664,
+      "path": "ORIGINAL_CORE7_AUDIT.json",
+      "sha256": "c6e0e8d3eef63006ecaf04a78bbba7f943873713b2d869e49c61768117c002f8"
+    },
+    {
+      "bytes": 569,
+      "path": "PACK_VALIDATION.json",
+      "sha256": "aff8de52c43a399fecd4a6c50f64d3cd6aabc7e73f392375d553b8474df98e72"
+    },
+    {
+      "bytes": 10516,
+      "path": "README.md",
+      "sha256": "19ba882a00442bc2b2dda59d4195fa834540006bcb5ae63d5c31e2a6d4dbddf2"
+    },
+    {
+      "bytes": 48722,
+      "path": "SOURCE_IMPACT_ONLY.json",
+      "sha256": "2de25c9b7d4e2a63679e61c316ba607d35f5d1ba4468e0f033a8246d736f4e70"
+    },
+    {
+      "bytes": 1071,
+      "path": "SYNTHETIC_CONTROLS.json",
+      "sha256": "bd716e96482f03ff014ca4d766ac47a6675fe940897d173b9c2b0478b66a00d2"
+    },
+    {
+      "bytes": 10294,
+      "path": "audit_original_core7.py",
+      "sha256": "03507809400faca6c21534c37cdd34a8b1e77046fe6bfba2453f75a263a1ccf7"
+    },
+    {
+      "bytes": 52438,
+      "path": "ios-tracked-file-sha256-2eac59ff.json",
+      "sha256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be"
+    },
+    {
+      "bytes": 4233,
+      "path": "test_audit_original_core7.py",
+      "sha256": "89997f8e6b735eaf15c43a92e2c72c7206c118d16ab2a1a9772f60fa629d44ee"
+    }
+  ],
+  "finalBFT": null,
+  "reuseApproved": false,
+  "schema": "cherri-source-impact-packet-manifest/1",
+  "sealed": false,
+  "totalBytes": 134507
+}
