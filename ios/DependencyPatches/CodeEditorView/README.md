@@ -57,7 +57,7 @@ acceptance records.
 
 The same immutable revision also receives the explicit CodeEditor.swift entry
 in generated-closers.json. Its original Git blob and full original/patched SHA256
-remain required by the existing preparer. The three generated-closer entries
+remain required by the existing preparer. The existing generated-closer replacements
 remain unchanged. The additive iOS callback reports the actual UITextView at
 update/dismantle; it neither replaces the editor nor intercepts its delegate.
 Two iOS String comparisons use exact UTF8 so canonically equivalent source bytes
@@ -66,3 +66,28 @@ allows validated app edits and source restoration to use the existing native
 UndoManager and current text storage with a valid selection. Keyboard input and
 the existing token-completion patch remain active. Product tests exercise this
 same callback and editor; standalone history tests do not establish app delivery.
+
+## Shared source storage and native history
+
+The original iOS minimap is a second `UITextView` attached to the same TextKit 2
+content storage, even when hidden. It previously retained UIKit's default text
+traits while the main editor explicitly disabled smart punctuation and
+correction. The patch now configures those same code traits before attaching
+the minimap's layout manager. It keeps the original minimap and shared storage;
+macOS initialization and all generated-closer replacements are unchanged.
+
+The source session uses the original `UITextInput.replace` path with its
+validated UTF-16 range. Direct storage replacement was observed to reenable
+the same disabled UndoManager inside `replaceCharacters`, before notifications
+or selection changes, causing the later balanced enable to throw. The native
+input transaction retains UIKit's history bookkeeping. Its balanced registration
+suppression covers only native replacement, not document-writer or rollback
+callbacks, which may themselves edit storage. Exact source checks,
+document identity, literal replacement spans, rollback, coalescing and the
+original manager remain required. No exception is hidden or history replaced.
+
+The unchanged `CherriSourceEditorSessionTests` Find/Replace and coalesced-session
+methods are the first runtime regressions to verify. The original native Unicode
+and adapter Undo/Redo methods, keyboard interleaving, and generated-closer input
+controls also require source-impact review. Manifest/static checks alone do not
+establish UIKit acceptance.
