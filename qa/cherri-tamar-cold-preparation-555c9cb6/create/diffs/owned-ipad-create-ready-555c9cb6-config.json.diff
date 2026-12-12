@@ -1,0 +1,321 @@
+--- owned-ipad-create-ready01-a6320985-config.json
++++ owned-ipad-create-ready-555c9cb6-config.json
+@@ -1,5 +1,5 @@
+ {
+-  "CIHold": false,
++  "CIHold": true,
+   "OSDiskMarginGiB": 2,
+   "base": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508",
+   "buildArchitecture": "arm64",
+@@ -10,7 +10,9 @@
+   "compilerInputCount": 607,
+   "compilerInputManifestSHA256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+   "compilerSource": "67a6cf7ac57094859a4dda5d69cb137cdebc69ba",
+-  "conversation": "conv-a6320985b8f54de98db2f58a2e06951e",
++  "controlPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls",
++  "conversation": "conv-555c9cb643b049e29e1371e2864e5569",
++  "conversationTitle": "הדס | Cherri focused Native QA runner",
+   "coreReceiptSHA256": "83dc94ae3b8d74a7964407235c5d67a4030a6a63178c92faa72dfdc69fbf92b6",
+   "coreSourcePath": "/Users/m1/builds/cherri-native-recovery-core-870a6508/source",
+   "dependencyProducerSource": "3edbb2ad4bc701c18f988523ab4b4594ebed1418",
+@@ -18,17 +20,24 @@
+   "documentationIndexSHA256": "f750509691276eba9810582aad0239b54bc15d83c14d1b3b8b50f0e25e98689d",
+   "documentationReceiptSHA256": "e785d0b225feb9868bd9a67eac06ae34104da6087ccbc561554701d08049bd07",
+   "effectivePlan": {
+-    "derived": "/Users/m1/caches/managed/derived/5286bef6ec87bc4662ace52c",
+-    "job_key": "5286bef6ec87bc4662ace52c",
+-    "package_key": "8efceeea3f2f95a96be68be9",
+-    "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9",
++    "derived": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/derived",
++    "job_key": "cherri-tamar-555c9cb6-2eac59ff",
++    "package_key": "cherri-tamar-555c9cb6-private-pinned",
++    "packages": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/packages",
+     "profile": "recovery-ios27-debug",
+     "project": "CherriNativeRecoveryLatestMac2",
+-    "sources": "/Users/m1/caches/managed/sources/5286bef6ec87bc4662ace52c",
++    "sources": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/sources",
+     "workspace": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source",
+     "workspace_lock_key": "f4b238533e7d8e4edaac5a5c.workspace.lock"
+   },
+-  "evidenceRoot": "/Users/m1/builds/cherri-native-release-a6320985/qa/native",
++  "evidenceRoot": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/native-devices",
++  "executionAuthorized": false,
++  "executionNamespace": "/Users/m1/builds/cherri-tamar-555c9cb6/qa",
++  "historicalOriginalConfiguration": {
++    "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/controls/owned-ipad-create-ready01-a6320985-config.json",
++    "sha256": "d73f22ad0753813e3e32c0a57430334a427d8aca84ebf60c3b52a04dead69784"
++  },
++  "iphoneCreationAuthorized": false,
+   "linuxOwnedProcessHelperSHA256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+   "macHost": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+   "macOwnedProcessHelperSHA256": "e6c8c1ef87c47477d5ae67f9f45ee43a965f88286e399dd138a9b6da980a3f7a",
+@@ -46,126 +55,8 @@
+   "minimumMemoryFreePercent": 25,
+   "nativePresentationLockSHA256": "97581a2f49282bb16e4c8982b0b2698f01ca60bf6fe7cec07c116c929ad026d6",
+   "nativePresentationSource": "/Users/m1/builds/cherri-final-native-references-af233cf2/shared-presentation-b9e1379",
++  "nativeTestsAuthorized": false,
+   "newCaseSeconds": 300,
+-  "newNextWave50": [
+-    "CherriTests/CherriActionIdentityHistoryTests/testRepeatedIdentifierMoveRestoresLogicalIDsAcrossUndoRedo",
+-    "CherriTests/CherriActionIdentityHistoryTests/testDeleteRestoresTheRemovedOriginalIDsInsteadOfAllocatingNeighbors",
+-    "CherriTests/CherriActionIdentityHistoryTests/testDuplicateReusesExactlyTheSameFreshCopyIDsOnRedo",
+-    "CherriTests/CherriActionIdentityHistoryTests/testWholeRepeatedGroupsRetainTheirHeaderBodyAndGeneratedIDs",
+-    "CherriTests/CherriActionIdentityHistoryTests/testDuplicatedGroupCopiesKeepTheirAllocatedIDsThroughHistory",
+-    "CherriTests/CherriActionIdentityHistoryTests/testSuccessiveEntriesResolveFromTheirOwnCapturedBeforeMaps",
+-    "CherriTests/CherriActionIdentityHistoryTests/testUndoRedoBeforeCompilationRejectsObsoleteRevisionAndAllocatesOnce",
+-    "CherriTests/CherriActionIdentityHistoryTests/testRestoredSourceCannotRebindDifferentAssetsURIOrMode",
+-    "CherriTests/CherriActionIdentityHistoryTests/testHistoricalEntryDoesNotMatchCanonicalEquivalentUnicodeBytes",
+-    "CherriTests/CherriActionIdentityHistoryTests/testSelectionMetadataDepartsWhenNativeHistoryEvictsItsEntry",
+-    "CherriTests/CherriActionIdentityHistoryTests/testDocumentHistoryInvalidationReleasesCapturedGraphsAndSelection",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testAppendPreservesUnicodeAndBothEOFPolicies",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testAppendDoesNotReassignAnAuthoredNothingToANewFallthroughBoundary",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testInsertAtExactBoundaryPreservesCRLFAndComments",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testInsertionWithinExistingBranchUsesItsIndentAndPreservesSuffix",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testInsertionIntoEmptyBranchPreservesOuterGroup",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testMultilineSnippetAndEscapedUnicodeLiteralRemainExact",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testInsertedGroupMayRenumberOnlyProvenGeneratedNumberNames",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testChangedRetainedActionCannotPassInsertionVerification",
+-    "CherriTests/CherriCatalogInsertionBridgeTests/testUnmappedBoundaryAndUnauthenticatedSourceCannotInsert",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testMovesAdjacentUnicodeActionsAndInterveningCommentAsOneRegion",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testNonadjacentSelectionCannotDeleteAnUnselectedAction",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testSelectedGroupAbsorbsSelectedDescendantWithoutDuplicatingIdentity",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testDifferentControlBranchesCannotBecomeOneSelection",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testDuplicateSelectionCreatesOnlyFreshCopiedCardIdentities",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testDeleteSelectionLeavesOtherSourceAndCompilerSentinelsExact",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testMovesSelectedProducerAndConsumerTogetherAcrossScope",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testSelectedProducerWithUnselectedOutgoingConsumerCannotLeaveScope",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testEveryExistingWrapperPreservesTheSameTwoSelectedStatements",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testGeneratedAndRepeatedIndicesCannotAuthorizeSelection",
+-    "CherriTests/CherriSourceHistoryIdentitySessionTests/testEntryMetadataIsRestoredAfterNativeSourceAndBeforeGlobalCallback",
+-    "CherriTests/CherriSourceHistoryIdentitySessionTests/testRejectedStaleSourceDoesNotInvokeIdentityRestoration",
+-    "CherriTests/CherriWrapSourcePublicationTests/testAllWrappersPrepareExactUnicodeEOFSourceBeforeAnyCompilerCall",
+-    "CherriTests/CherriWrapSourcePublicationTests/testNestedCRLFSelectionUsesTheOriginalDelimiterAndGraphProof",
+-    "CherriTests/CherriWrapSourcePublicationTests/testNonadjacentCrossBranchAndEscapingReferenceSelectionsFailBeforeCompilation",
+-    "CherriTests/CherriWrapSourcePublicationTests/testGeneratedOriginsAndInvalidWrapperInputsRemainRejectedSynchronously",
+-    "CherriTests/CherriWrapSourcePublicationTests/testConcurrentHistoryWaitersShareOneRealTemplateCompilation",
+-    "CherriTests/CherriWrapSourcePublicationTests/testDifferentRealTemplateRequestCannotAuthorizeThePublishedSource",
+-    "CherriTests/CherriWrapSourcePublicationTests/testUndoRedoDuringTemplatePreparationRejectsLateRequestsAndKeepsWrapperIDs",
+-    "CherriTests/NativeCatalogDragSessionTests/testCatalogTypeIsDeclaredAndDistinctFromStructuralPayload",
+-    "CherriTests/NativeCatalogDragSessionTests/testOnlyActiveCatalogPayloadAndCompilationCanAuthorizeDrop",
+-    "CherriTests/NativeCatalogDragSessionTests/testSupersededDropCompletionCannotClearNewGestureWithIdenticalPayload",
+-    "CherriTests/NativeCatalogDragSessionTests/testStructuralDropCompletionCannotClearNewCatalogGesture",
+-    "CherriTests/NativeCatalogDragSessionTests/testProviderReleaseDoesNotFinishAnAcceptedPendingDrop",
+-    "CherriTests/NativeCatalogDragSessionTests/testCatalogEdgeScrollRespectsAvailableActionAndFooterAnchors",
+-    "CherriUITests/NativeSelectionCatalogUITests/testSelectedHeadersMoveAtomicallyWithSharedUndoRedo",
+-    "CherriUITests/NativeSelectionCatalogUITests/testHebrewSourceSelectionDeleteIsOneUndoableSourceTransaction",
+-    "CherriUITests/NativeSelectionCatalogUITests/testActualCatalogRowDragInsertsExactSharedSnippetAtFirstBoundary",
+-    "CherriUITests/NativeSelectionCatalogUITests/testHebrewShowWrapPublishesVisibleBothSourceBeforeCompilationWait",
+-    "CherriUITests/NativeSelectionCatalogUITests/testStationaryEdgeDragReachesEndAndPreservesEveryOtherAction"
+-  ],
+-  "newNextWaveUICases": [
+-    "CherriUITests/NativeSelectionCatalogUITests/testSelectedHeadersMoveAtomicallyWithSharedUndoRedo",
+-    "CherriUITests/NativeSelectionCatalogUITests/testHebrewSourceSelectionDeleteIsOneUndoableSourceTransaction",
+-    "CherriUITests/NativeSelectionCatalogUITests/testActualCatalogRowDragInsertsExactSharedSnippetAtFirstBoundary",
+-    "CherriUITests/NativeSelectionCatalogUITests/testHebrewShowWrapPublishesVisibleBothSourceBeforeCompilationWait",
+-    "CherriUITests/NativeSelectionCatalogUITests/testStationaryEdgeDragReachesEndAndPreservesEveryOtherAction"
+-  ],
+-  "newQA14": [
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationHebrew",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapEnglish",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapHebrew"
+-  ],
+-  "newlyEnrolledEnumAndWholeGroup": [
+-    "CherriTests/NativeParameterOptionsTests/testOriginalCatalogOptionsPublishExactWireValuesBeforeRecompilation",
+-    "CherriTests/NativeParameterOptionsTests/testOptionsRequireOneOriginalMappedContractAndKnownExactValue",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testWholeIfHeaderDragPreservesBothBranchesAndNativeHistory",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testWholeMenuHeaderDragPreservesAllChoicesAndNativeHistory",
+-    "CherriUITests/NativeCrossScopeSourceEditingUITests/testCatalogEnumPickerPublishesWireValueBeforeCodeFocusHebrew"
+-  ],
+-  "newlyEnrolledGapAndTerminalScroll": [
+-    "CherriTests/NativeStructureDropGeometryTests/testNestedGapKeepsIndentationAndChoosesNearestMeasuredEdge",
+-    "CherriTests/NativeStructureDropGeometryTests/testGapCannotClaimCardControlsUnmeasuredRowsOrOffscreenSpace",
+-    "CherriTests/CherriSelectedActionsBridgeTests/testNestedGapUsesOriginalSourceBoundaryAndRejectsParentIntoItself",
+-    "CherriUITests/NativeSelectionCatalogUITests/testActualGapDropsMoveAndInsertBeforeFocusWithExactUndoRedo",
+-    "CherriTests/NativeStructureDropGeometryTests/testPartiallyVisibleTerminalFooterScrollsOnceThenStops",
+-    "CherriTests/NativeStructureDropGeometryTests/testPartiallyVisibleFirstRowScrollsOnceThenStops"
+-  ],
+-  "newlyEnrolledIdentityPreservation": [
+-    "CherriTests/CherriLiveSourceParameterTests/testNestedProducerPreservesUnrelatedActionIdentitiesAcrossAcceptedRevisions",
+-    "CherriTests/CherriLiveSourceParameterTests/testSourceIdentityMappingRejectsStaleAndAmbiguousWitnesses"
+-  ],
+-  "newlyEnrolledLiveParameters": [
+-    "CherriTests/CherriLiveSourceParameterTests/testNestedCollectionInputPublishesEveryValidValueBeforeRecompile",
+-    "CherriTests/CherriLiveSourceParameterTests/testLiveCollectionAndScalarEditsShareHistoryWithoutLosingOtherFields",
+-    "CherriTests/CherriLiveSourceParameterTests/testInvalidExpressionAndExternalSourceCannotOverwriteLastAcceptedDraft",
+-    "CherriTests/CherriLiveSourceParameterTests/testLiveNativeCardStillRequiresOriginalPlistAndSourceMapWitness",
+-    "CherriTests/CherriSourceEditorSessionTests/testCoalescedParameterSessionPreservesExactSourceAndNativePositions",
+-    "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+-  ],
+-  "newlyEnrolledOriginalP0UI": [
+-    "CherriUITests/NativeRichVariableLocalizationUITests/testPreparedHebrewVariablePopoverPreservesSourceAndReference",
+-    "CherriUITests/CherriEditorUITests/testE03EditorActionsHoverRenameUI",
+-    "CherriUITests/CherriEditorUITests/testE03EnumMemberRenamePreservesWireValueAndNativeHistoryUI",
+-    "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+-    "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedHebrewWorkspaceLocalizesModeAndResizeControls"
+-  ],
+-  "newlyEnrolledOriginalSession8": [
+-    "CherriTests/CherriSourceEditorSessionTests/testActualEditorUndoRedoRestoresExactSourceAndSelection",
+-    "CherriTests/CherriSourceEditorSessionTests/testProgrammaticHistoryInterleavesWithActualKeyboardUndo",
+-    "CherriTests/CherriSourceEditorSessionTests/testCanonicalEquivalentNativeAndProgrammaticEditsRemainByteExact",
+-    "CherriTests/CherriSourceEditorSessionTests/testDocumentSwitchAndDetachedEditorCannotReceiveOldUndo",
+-    "CherriTests/CherriSourceEditorSessionTests/testDetachingRemovesOnlySessionEntriesFromActualNativeManager",
+-    "CherriTests/CherriSourceEditorSessionTests/testRejectedPublicationRollsBackOnlyTheSameDocument",
+-    "CherriTests/CherriSourceEditorSessionTests/testActualNativeFindReplacePublishesSourceAndRetainsKeyboardUndo",
+-    "CherriTests/CherriSourceEditorSessionTests/testNativeFindRejectsStaleDocumentDetachedViewAndReadOnlyReplacement"
+-  ],
+   "noAutomaticCleanup": true,
+   "noCoreProducer": true,
+   "noNativeLaunch": true,
+@@ -180,119 +71,49 @@
+     "native_presentation_prepare": 210,
+     "toolbar": 8
+   },
+-  "originalDependencyReceiptSHA256": "fb73bb6078ccdcdf20834ce1fe862e53f9eee5ef1203310690a57c801d1f1711",
+-  "originalNative17": [
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testLinkedCoreMatchesCanonicalReleaseCatalog",
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge",
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testRejectedCompileDoesNotPoisonTheNextRealCompile",
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testNewJournalActionsCompileAndRoundTripThroughLinkedCore",
+-    "CherriTests/CherriCoreIntegrationTests/testRP52DefaultRejectsLegacyAndKeepsExplicitReference",
+-    "CherriTests/CherriCoreIntegrationTests/testRepeatedCompileResetsIncludedActions",
+-    "CherriTests/CherriCoreIntegrationTests/testPaletteSnippetSuppliesRequiredArguments",
+-    "CherriTests/CherriCoreIntegrationTests/testBuildProfilesPreserveSourceThroughCABI",
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge",
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge",
+-    "CherriTests/CherriActionMetadataTests/testCanonicalMetadataBooleansAndOmittedFlagDecodeStrictly",
+-    "CherriTests/CherriActionMetadataTests/testPresentMetadataFlagRejectsNullAndNonBooleanValues",
+-    "CherriTests/CherriReleaseCoreIntegrationTests/testCompileTimeMetadataSurvivesLiveCatalogBridge",
+-    "CherriTests/DocumentationIndexTests/testD03BundledCurrentDocumentationSearch",
+-    "CherriTests/DocumentationIndexTests/testD03RejectsHistoricalAndDamagedBundleRows",
+-    "CherriUITests/CherriEditorUITests/testD03CurrentDocumentationSearchUI",
+-    "CherriUITests/NativeSourceParameterUITests/testFunctionBodyParameterCardPreservesDeclarationCallAndUndo"
+-  ],
+-  "owner": "agent-a54156802b514ae89a727798c833d90e",
+-  "ownershipPurpose": "ROOT-authorized fresh Cherri owned simulator after physically absent Dec9 device; BFT11 actual PASS2093fe90 source3ed; readiness OS-only, no test credit.",
++  "owner": "agent-ab24f41f82b54ad3bee99c432e71294f",
++  "ownershipPurpose": "Root-authorized preparation of the original guarded Cherri-owned iPad creator after observed89E absence. No device currently created; actual UUID only from original create stdout. OS readiness only, no application/test acceptance; independent fresh admission and root config review required.",
+   "packageLockSHA256": "70694ff6814a1821dbca93bb308406c0c05a4b16ee1e8cf450494af4250ab048",
+   "phaseEvidence": {
+-    "advance": "candidate-source-advance11-full499714d0",
+-    "build": "cold-build11",
+-    "create": "owned-ipad-create-ready01",
+-    "prepare": "cold-dependencies01",
+-    "restore": "cold-source-restore02",
+-    "stage": "candidate-stage01",
+-    "test": "candidate-native-not-launched"
++    "create": "owned-ipad-create-ready01"
+   },
+   "phaseForecasts": {
+-    "advance": {
+-      "RAMGiB": 0.5,
+-      "basis": "ROOT frozen diagnostic3edbb2ad; one native source file adds DEBUG-only rejection telemetry; all355 original test methods and607Core inputs unchanged; BFT10 source/products archive preserved.",
+-      "incrementalDiskGiB": 0.125
+-    },
+-    "build": {
+-      "RAMGiB": 3,
+-      "basis": "ROOT-authorized cold app-only BFT11 after direct cache-loss observation; two compiler jobs, original355 selectors; no Core rebuild.",
+-      "incrementalDiskGiB": 4
+-    },
+     "create": {
+       "RAMGiB": 3,
+-      "basis": "Original creator2GiB/3GiB scope; fresh Cherri owned iPadPro13M5 runtimeiOS27; original120create120boot300bootstatus45shutdown600whole",
++      "basis": "Original2GiB NEW/3GiB RSS; original120create120boot300bootstatus45shutdown600whole; one fresh privately owned iPad, no parallel iPhone.",
+       "incrementalDiskGiB": 2
+-    },
+-    "prepare": {
+-      "RAMGiB": 1.5,
+-      "basis": "Four exact original resolved SPM packages; original patch manifests; no Core rebuild.",
+-      "incrementalDiskGiB": 1
+-    },
+-    "restore": {
+-      "RAMGiB": 0.5,
+-      "basis": "Exact two original Core08 static libraries153.4MB from preserved authenticated transport archive; source already3ed, do not replay Git advance.",
+-      "incrementalDiskGiB": 0.25
+-    },
+-    "stage": {
+-      "RAMGiB": 0.5,
+-      "basis": "Fresh ordinary Git source from exact67 local prerequisite plus fb67 incremental bundle; qualified153.4MB Core08, source/docs/controls retained under original1.5GiB stage cap.",
+-      "incrementalDiskGiB": 1.5
+-    },
+-    "test": {
+-      "RAMGiB": 3,
+-      "basis": "Not launched by this build lane; old cases180s and newQA14 individually300s in separately declared batches; all original gates preserved.",
+-      "incrementalDiskGiB": 0.8
+     }
+   },
+   "phaseWholeSeconds": {
+-    "advance": 240,
+-    "build": 2040,
+-    "create": 600,
+-    "prepare": 840,
+-    "restore": 300,
+-    "stage": 600,
+-    "test": 1200
++    "create": 600
+   },
+-  "preparedOnly": false,
+-  "previousProductsExportBytes": 196376064,
+-  "previousProductsExportSHA256": "dccf3c8a9be3a157a468383c9e93fc6da8448ad20b4b831529f1c30db83908bb",
+-  "previousQualifiedBFTReceiptSHA256": "bbec0202270e3f86e2b4424abed558b18cff19a09c83a0bcc0b9b2117ecbe136",
+-  "previousSource": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+-  "previousTrackedIOSFileMapSHA256": "6c63ef1ae963a8f3bcd451ebaec182b867694a0056e2e67ff5afc81264c2217c",
+-  "recoveryReason": "Original warm caches physically absent on both Macs; original source/Core/docs/presentation preserved; exact cold dependencies required.",
++  "preparedOnly": true,
++  "recoveryReason": "Original89E device.plist absent at2026-12-12T19:18:14Z. Historical owner/custody/warm receipts preserved; no foreign device reuse, no restoration claim.",
+   "requiredBootstrapManager": "Aqua",
+-  "resumeAdvanceReceipt": "/Users/m1/builds/cherri-native-recovery-app-870a6508/evidence/candidate-source-advance06-full499714d0-attempt02/phase-receipt.json",
+-  "resumeAdvanceReceiptSHA256": "3a19bdfa627b7e7116664cf5837cfbe5319482ca2ab9dad6d662ad3bc3b5139c",
+-  "run": "chat-543ecfbf9c114842bd01d963e4768417",
++  "run": "chat-2afb9b398a7f472187f971e5f7cef6f6",
+   "samplerBinarySHA256": "18f9c69456b0d9dcf018e331f1954eac01efacd8ce1b4ab91d45899e34d97a3c",
+   "samplerSourceSHA256": "1b877b348fe4e535d16b23a6040fb66d02a448314fc6f8ebb1e80721ca9b2bec",
+   "selectedTests": [],
+   "simulator": "",
+   "simulatorDeviceType": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB",
+-  "simulatorName": "Cherri Recovery a6320985 iPad01",
+-  "simulatorOwnerSHA256": "bc5888b7a850be035bc3c5d0352e3e7b52758943f4ff97c336f49812c4d82f1d",
++  "simulatorName": "Cherri Tamar 555c9cb6 iPad01",
++  "simulatorOwnerSHA256": null,
+   "simulatorRuntime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+   "skillVersion": "2.1.9-870a6508",
+-  "source": "3edbb2ad4bc701c18f988523ab4b4594ebed1418",
+-  "sourceAdvanceAllowedChanges": [
+-    "ios/CherriApp/Editor/CherriSourceEditorSession.swift"
+-  ],
+-  "sourceAdvanceCommits": [
+-    "3edbb2ad4bc701c18f988523ab4b4594ebed1418"
+-  ],
+-  "sourceBundleBytes": 1482,
+-  "sourceBundlePrerequisite": "9b2806036ed27af8f9833973cb26e4d72fe75f16",
+-  "sourceBundleSHA256": "5b98dfa4c81f34e5c498d1025a146c528e02b94b0165d9075aa317f1b46b00db",
++  "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
++  "sourceAcceptance": {
++    "phaseEntryRequiresFinalRootReview": true,
++    "productAcceptance": false,
++    "rootAgent": "agent-3f42af38296b49e18bc07780fa1f8783",
++    "rootConversation": "conv-555c9cb643b049e29e1371e2864e5569",
++    "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
++    "status": "REVIEWED_FOR_GUARDED_PREPARATION_ONLY"
++  },
+   "sourcePath": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source",
+-  "sourceTreeSHA256": "d685454393fa26edadf05e90d0e1eee3ed60297489342c68dd492e98c4219ded",
++  "sourceTreeSHA256": "ebe56cd327b2ea6f54f726f0e39b7608cd0312bc32834604c531d1489b858fa3",
+   "testAggregateSeconds": 600,
+   "testCaseSeconds": 180,
+   "testCount": 0,
+-  "trackedIOSFileMap": "ios-tracked-file-sha256-build11-full499714d0.json",
+-  "trackedIOSFileMapSHA256": "4376e8c67c82a6fdf3447cbaaaef09d324a76b43adb35240b366f0103d1f3aaf"
++  "trackedIOSFileMap": "ios-tracked-file-sha256-2eac59ff.json",
++  "trackedIOSFileMapSHA256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be"
+ }

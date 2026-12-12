@@ -1,0 +1,184 @@
+--- original14/bft14_source_advance_a6320985.py
++++ cold_app_bft_2eac59ff_v2.py
+@@ -4,12 +4,13 @@
+ import os,sys,json,hashlib,datetime,time,shutil,stat,re,plistlib,traceback,fcntl,importlib.util
+ os.umask(0o077)
+ CONTROL=Path(__file__).resolve().parent
+-CFG=json.loads((CONTROL/'bft14-source-advance-a6320985-config.json').read_text())
+-BASE=Path(CFG['base']);SRC=BASE/'source'
++CFG=json.loads((CONTROL/'cold_app_bft_2eac59ff-config-v2.json').read_text())
++BASE=Path(CFG['base']);SRC=Path(CFG['sourcePath'])
+ PHASE=sys.argv[1] if len(sys.argv)==2 else ''
+-assert PHASE in ('advance',)
++assert PHASE == 'build'
+ assert PHASE!='test' or not CFG.get('noNativeLaunch'),'This Mac1 candidate lane is authorized for build preparation; root owns native execution'
+ assert not CFG['preparedOnly'] and not CFG['CIHold'],'Source-only proposal has no launch admission'
++assert CFG['executionAuthorized'] and CFG['sourceAcceptance'] and CFG['source']!=CFG['previousSource'],'Exact reviewed new source and phase entry required'
+ EV=Path(CFG['evidenceRoot'])/CFG['phaseEvidence'][PHASE]
+ EV.mkdir(mode=0o700,parents=True,exist_ok=False)
+ spec=importlib.util.spec_from_file_location('owned_source_process_mac',CONTROL/'owned_source_process_mac_v3_earlyexit.py')
+@@ -21,16 +22,16 @@
+ PY=ENV['CHERRI_NATIVE_PRESENTATION_PYTHON'];GIB=1024**3
+ TARGET=CFG['source'];COMPILER=CFG['compilerSource'];PLAN=CFG['effectivePlan']
+ DEVICE=CFG['simulator'];METHODS=CFG['selectedTests']
+-RECORD={'schema':'cherri-recovery-incremental-bft14/1','phase':PHASE,'status':'PREPARING',
++RECORD={'schema':'cherri-tamar-cold-native/1','phase':PHASE,'status':'PREPARING',
+  'source':TARGET,'compilerSource':COMPILER,'coreReceiptSHA256':CFG['coreReceiptSHA256'],
+  'owner':CFG['owner'],'run':CFG['run'],'conversation':CFG['conversation'],
+  'startedAt':owner.utc(),'controllerPID':os.getpid(),'stages':[],
+  'automaticCleanup':False,'noCoreProducer':True,'noSigning':True,
+- 'configurationSHA256':hashlib.sha256((CONTROL/'bft14-source-advance-a6320985-config.json').read_bytes()).hexdigest(),
++ 'configurationSHA256':hashlib.sha256((CONTROL/'cold_app_bft_2eac59ff-config-v2.json').read_bytes()).hexdigest(),
+  'selectedTests':METHODS,'plan':PLAN}
+ LOCK=None;BUDGET=None;LEASE=None;PEER_GROWTH=0;BASELINE=0;PROBE=0;ACTIVE_PID=None;LAST_MONITOR=0
+ LEGACY_EXECUTION_EXCLUSIONS={}
+-LEASE_PATH=Path('/Users/m1/.local/state/mac-storage/leases')/('cherri-recovery-a6320985-'+CFG['phaseEvidence'][PHASE]+'-'+str(os.getpid())+'.json')
++LEASE_PATH=Path('/Users/m1/.local/state/mac-storage/leases')/('cherri-tamar-555c9cb6-'+CFG['phaseEvidence'][PHASE]+'-'+str(os.getpid())+'.json')
+ def require(value,message):
+  if not value:raise AssertionError(message)
+ def digest(path):
+@@ -54,7 +55,7 @@
+     with os.scandir(p) as rows:stack.extend(Path(x.path) for x in rows)
+  return total
+ def own_paths():
+- return [BASE,Path(CFG['evidenceRoot']),Path(PLAN['derived']),Path(PLAN['sources']),Path(PLAN['packages'])]
++ return [BASE,CONTROL,Path(CFG['evidenceRoot']),Path(PLAN['derived']),Path(PLAN['sources']),Path(PLAN['packages'])]
+ def write_lease():
+  if LEASE is not None:LEASE_PATH.write_text(json.dumps(LEASE,indent=2)+'\n')
+ def alive(pid):
+@@ -261,21 +262,28 @@
+ def advance():
+  require(git('advance-old-head','rev-parse','HEAD').strip()==CFG['previousSource'],'EXACT_PREVIOUS_CLEAN_SOURCE')
+  require(git('advance-old-status','status','--porcelain=v1','--untracked-files=no')=='','PREVIOUS_SOURCE_DIRTY')
++ require((SRC/'.git').is_dir() and not (SRC/'.git/objects/info/alternates').exists(),'ORDINARY_NO_ALTERNATES_SOURCE')
++ require(all(not Path(p).exists() and not Path(p).is_symlink() for p in CFG['absentHistoricalCacheRoots']),'CONFIRMED_COLD_CACHE_ABSENCE_REQUIRED')
++ require(all(not Path(PLAN[k]).exists() and not Path(PLAN[k]).is_symlink() for k in ('derived','sources','packages')),'FRESH_PRIVATE_COLD_OUTPUTS_REQUIRED')
++ require(all(Path(PLAN[k]).is_relative_to(Path(CFG['executionNamespace'])) for k in ('derived','sources','packages')),'OWNED_COLD_CACHE_NAMESPACE')
++ previous=Path(CFG['previousBuildReceiptPath'])
++ require(digest(previous)==CFG['previousQualifiedBFTReceiptSHA256'],'EXACT_HISTORICAL_BFT14_RECEIPT')
++ prior=json.loads(previous.read_text())
++ require(prior['status']=='PASS' and prior['source']==CFG['previousSource'],'HISTORICAL_BFT14_SOURCE_PASS')
++ manifest=Path(CFG['previousBuildProductsManifestPath'])
++ require(digest(manifest)==CFG['previousBuildProductsManifestSHA256'],'EXACT_HISTORICAL_BFT14_MANIFEST')
++ products=json.loads(manifest.read_text())
++ require(len(products)==109 and all(name.startswith('Build/Products/') for name in products),'EXACT_HISTORICAL_BFT14_PRODUCT_RECORD')
++ save('historical-custody-reference.json',{'source':CFG['previousSource'],'receiptPath':str(previous),'receiptSHA256':digest(previous),'manifestPath':str(manifest),'manifestSHA256':digest(manifest),'originalProductsReused':False,'historicalCacheRootsAbsent':CFG['absentHistoricalCacheRoots'],'noDeletion':True})
++ doc_origin=CONTROL/'documentation-receipt.json';doc_dest=SRC/'ios/.build/documentation-receipt.json'
++ require(doc_origin.stat().st_size==251 and digest(doc_origin)==CFG['documentationReceiptSHA256'],'EXACT_ORIGINAL_DOCUMENTATION_RECEIPT_INPUT')
++ require(doc_dest.resolve().is_relative_to(SRC),'OWNED_DOCUMENTATION_DESTINATION')
++ require(not doc_dest.exists(),'CREATE_ONLY_DOCUMENTATION_RECEIPT_DESTINATION')
++ doc_dest.parent.mkdir(parents=True,exist_ok=True)
++ with doc_dest.open('xb') as out:out.write(doc_origin.read_bytes())
++ require(digest(doc_dest)==CFG['documentationReceiptSHA256'],'EXACT_RESTORED_DOCUMENTATION_RECEIPT')
++ save('original-documentation-restore.json',{'sourcePath':str(doc_origin),'destinationPath':str(doc_dest),'bytes':251,'sha256':digest(doc_dest),'originalBytesOnly':True,'regenerated':False})
+  core_docs_check()
+- previous=Path(CFG['previousBuildReceiptPath'])
+- require(digest(previous)==CFG['previousQualifiedBFTReceiptSHA256'],'EXACT_PREVIOUS_BFT11_RECEIPT')
+- prior=json.loads(previous.read_text())
+- require(prior['status']=='PASS' and prior['source']==CFG['previousSource'],'PREVIOUS_BFT11_SOURCE_PASS')
+- manifest=Path(CFG['previousBuildProductsManifestPath'])
+- require(digest(manifest)==CFG['previousBuildProductsManifestSHA256'],'EXACT_PREVIOUS_BFT11_PRODUCTS_MANIFEST')
+- products=json.loads(manifest.read_text());derived=Path(PLAN['derived'])
+- require(len(products)==109 and all(name.startswith('Build/Products/') for name in products),'EXACT_PREVIOUS_109_BFT13_PRODUCTS')
+- require(all(digest(derived/name)==pin for name,pin in products.items()),'ORIGINAL_BFT11_PRODUCTS_UNCHANGED_BEFORE_ADVANCE')
+- preserved=Path(CFG['preservedBFT11ProductsRoot'])
+- require(preserved.parent==Path(CFG['evidenceRoot']) and not preserved.exists(),'NEW_PRIVATE_ORIGINAL_PRODUCTS_CUSTODY')
+- run('preserve-original-products',['/bin/cp','-cR',str(derived/'Build/Products'),str(preserved)],60,monitored=True)
+- require(all(digest(preserved/Path(name).relative_to('Build/Products'))==pin for name,pin in products.items()),'EXACT_CLONED_ORIGINAL_BFT11_PRODUCTS')
+- save('original-products-custody.json',{'source':CFG['previousSource'],'originalBuildReceiptSHA256':digest(previous),'originalManifestSHA256':digest(manifest),'preservedRoot':str(preserved),'files':products,'noDeletion':True})
+  bundle=CONTROL/CFG['sourceBundleName']
+  require(bundle.stat().st_size==CFG['sourceBundleBytes'] and digest(bundle)==CFG['sourceBundleSHA256'],'EXACT_REVIEWED_SOURCE_BUNDLE')
+  run('advance-bundle-verify',['/usr/bin/git','-C',str(SRC),'bundle','verify',str(bundle)],30)
+@@ -284,16 +292,14 @@
+  run('advance-ancestry',['/usr/bin/git','-C',str(SRC),'merge-base','--is-ancestor',CFG['previousSource'],TARGET],30)
+  require(git('advance-commits','rev-list','--reverse',CFG['previousSource']+'..'+TARGET).splitlines()==CFG['sourceAdvanceCommits'],'EXACT_REVIEWED_INTEGRATION_COMMITS')
+  require(git('advance-changed','diff','--name-only',CFG['previousSource'],TARGET).splitlines()==CFG['sourceAdvanceAllowedChanges'],'ONLY_REVIEWED_SOURCE_FILES')
+- require(CFG['sourceAdvanceAllowedChanges']==['ios/CherriApp/Editor/CherriSourceEditorSession.swift'],'DIAGNOSTIC_ONE_EXISTING_SWIFT_FILE_ONLY')
++ require(CFG['sourceAdvanceAllowedChanges']==['ios/CherriApp/Editor/CherriSourceEditorSession.swift','ios/CherriUITests/NativeSelectionCatalogUITests.swift','ios/CherriUITests/NativeSourceParameterUITests.swift','ios/CherriUITests/NativeWorkspaceLayoutUITests.swift','ios/DependencyPatches/CodeEditorView/README.md','ios/DependencyPatches/CodeEditorView/generated-closers.json'],'EXACT_ROOT_REVIEWED_SIX_SOURCE_PATHS')
+  project=SRC/'ios/Cherri.xcodeproj/project.pbxproj';project_before=digest(project)
+  require(project_before==CFG['existingProjectSHA256'],'EXISTING_ORIGINAL_GENERATED_PROJECT')
+  run('advance-checkout',['/usr/bin/git','-C',str(SRC),'checkout','--detach',TARGET],60,monitored=True)
+  source_check('advanced');core_docs_check()
+- require(digest(project)==project_before,'NO_PROJECT_REGENERATION_FOR_EXISTING_SWIFT_FILE')
++ require(digest(project)==project_before,'NO_PROJECT_REGENERATION')
+  require(digest(SRC/'ios/Cherri.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved')==CFG['packageLockSHA256'],'UNCHANGED_DEPENDENCY_LOCK')
+- for name,script in [('editor','prepare_editor_dependency.py'),('shortcuts','prepare_shortcuts_dependency.py')]:
+-  run(name+'-adapter-carry-check',[PY,str(SRC/'ios/scripts'/script),'--checkouts',str(Path(PLAN['sources'])/'checkouts'),'--check-only','--receipt',str(EV/(name+'-dependency-carry-check.json'))],60)
+- RECORD.update(status='PASS',dependencyCarryForward=True,originalDependencyReceiptSHA256=CFG['originalDependencyReceiptSHA256'],originalDependenciesUnchanged=True,CoreProducerStarted=False,sourceCompilerInputsMatchCore08=True,generatedProjectSHA256=digest(project),originalProductsCustodySHA256=digest(EV/'original-products-custody.json'))
++ RECORD.update(status='PASS',dependencyCarryForward=False,originalProductsReused=False,coldDependencyPreparationRequired=True,originalDependenciesUnchanged=False,CoreProducerStarted=False,sourceCompilerInputsMatchCore08=True,generatedProjectSHA256=digest(project),historicalCustodyReferenceSHA256=digest(EV/'historical-custody-reference.json'),documentationRestoreReceiptSHA256=digest(EV/'original-documentation-restore.json'))
+ 
+ 
+ def restore():
+@@ -332,8 +338,11 @@
+  RECORD.update(status='PASS',restoredOriginalDocumentation=True,CoreProducerStarted=False,sourceCompilerInputsMatchCore08=True,generatedProjectSHA256=digest(SRC/'ios/Cherri.xcodeproj/project.pbxproj'))
+ 
+ def prepare():
+- staged=json.loads((Path(CFG['evidenceRoot'])/CFG['phaseEvidence']['restore']/'phase-receipt.json').read_text())
+- require(staged['status']=='PASS' and staged['source']==TARGET,'CLOSED_SOURCE_STAGE')
++ staged_path=Path(CFG['evidenceRoot'])/CFG['phaseEvidence']['advance']/'phase-receipt.json'
++ require(digest(staged_path)==CFG['completedSourceAdvanceReceiptSHA256'],'EXACT_CLOSED_SOURCE_ADVANCE_RECEIPT')
++ staged=json.loads(staged_path.read_text())
++ require(staged['status']=='PASS' and staged['source']==TARGET and staged['coldDependencyPreparationRequired'] is True,'CLOSED_SOURCE_STAGE')
++ RECORD['sourceAdvanceReceiptSHA256']=digest(staged_path)
+  source_check('prepare-before');core_docs_check()
+  lock=SRC/'ios/Cherri.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+  require(digest(lock)==CFG['packageLockSHA256'],'PINNED_RESOLVED_INPUT')
+@@ -345,7 +354,7 @@
+  run('editor-adapter',[PY,str(SRC/'ios/scripts/prepare_editor_dependency.py'),'--checkouts',str(Path(PLAN['sources'])/'checkouts'),'--receipt',str(EV/'editor-dependency-receipt.json')],60)
+  run('shortcuts-adapter',[PY,str(SRC/'ios/scripts/prepare_shortcuts_dependency.py'),'--checkouts',str(Path(PLAN['sources'])/'checkouts'),'--receipt',str(EV/'shortcuts-dependency-receipt.json')],60)
+  core_docs_check();source_check('prepare-after')
+- RECORD.update(status='PASS',packageLockSHA256=digest(lock),nativePresentationLockSHA256=CFG['nativePresentationLockSHA256'],isolatedMutableSources=True,compatibleDownloadCacheReused=True)
++ RECORD.update(status='PASS',packageLockSHA256=digest(lock),nativePresentationLockSHA256=CFG['nativePresentationLockSHA256'],isolatedMutableSources=True,compatibleDownloadCacheReused=False)
+ 
+ def source_pins():
+  paths=git('tracked-app-inputs','ls-files','-z','ios/CherriApp','ios/CherriBridge','ios/CherriTests',
+@@ -358,19 +367,9 @@
+  paths+=list(core_docs_check())
+  return {name:digest(SRC/name) for name in sorted(set(paths))}
+ def build():
+- advance_path=Path(CFG['evidenceRoot'])/CFG['phaseEvidence']['advance']/'phase-receipt.json'
+- advance_receipt=json.loads(advance_path.read_text())
+- require(digest(advance_path)==CFG['completedSourceAdvanceReceiptSHA256'],'EXACT_COMPLETED_SOURCE_ADVANCE12')
+- require(advance_receipt['status']=='PASS' and advance_receipt['source']==TARGET and advance_receipt['originalDependenciesUnchanged'] is True,'EXACT_CLOSED_SOURCE_ADVANCE')
+- RECORD['sourceAdvanceReceiptSHA256']=digest(advance_path)
+- prep_path=Path(CFG['existingDependencyPreparationReceipt'])
+- require(digest(prep_path)==CFG['existingDependencyPreparationReceiptSHA256'],'EXACT_RETAINED_DEPENDENCY_PREPARATION')
++ prep_path=Path(CFG['evidenceRoot'])/CFG['phaseEvidence']['prepare']/'phase-receipt.json'
+  prep=json.loads(prep_path.read_text())
+- require(prep['status']=='PASS' and prep['source']==CFG['dependencyProducerSource'],'CLOSED_EXACT_ORIGINAL_DEPENDENCY_PREPARATION')
+- carry_path=Path(CFG['priorDependencyCarryForwardReceipt'])
+- require(digest(carry_path)==CFG['priorDependencyCarryForwardReceiptSHA256'],'EXACT_PRIOR_DEPENDENCY_CARRY_FORWARD')
+- carry=json.loads(carry_path.read_text())
+- require(carry['status']=='PASS' and carry['source']==CFG['previousSource'] and carry['originalDependenciesUnchanged'] is True and carry['originalDependencyReceiptSHA256']==CFG['originalDependencyReceiptSHA256'],'EXACT_PREVIOUS_SOURCE_UNCHANGED_DEPENDENCY_CHAIN')
++ require(prep['status']=='PASS' and prep['source']==TARGET,'CLOSED_CURRENT_EXACT_COLD_DEPENDENCY_PREPARATION')
+  require(prep['packageLockSHA256']==CFG['packageLockSHA256'] and prep['nativePresentationLockSHA256']==CFG['nativePresentationLockSHA256'],'ORIGINAL_DEPENDENCY_PINS_RESTORED')
+  RECORD['coldDependencyPreparationReceiptSHA256']=digest(prep_path)
+  source_check('build-before')
+@@ -479,15 +478,15 @@
+  with owner.WholeBudget(CFG['phaseWholeSeconds'][PHASE],cleanup_seconds=8,final_reserve=110 if PHASE=='test' else 20) as budget:
+   BUDGET=budget
+   require(os.uname().nodename==CFG['macHost'] and os.getuid()==501,'PINNED_MAC_HOST_UID')
+-  require(BASE.resolve()==BASE and CONTROL==BASE/'controls','EXACT_PRIVATE_NAMESPACE')
+-  require(digest(CONTROL/'bft14-source-advance-a6320985-config.json')=='7afe0ec438f2abfffe140c6a471ea6665e8c23f4863c00b298af054f6d7bb4ae','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
++  require(BASE.resolve()==BASE and SRC==BASE/'source' and CONTROL==Path(CFG['controlPath']) and CONTROL.resolve()==CONTROL and CONTROL.is_relative_to(Path(CFG['executionNamespace'])),'EXACT_PRIVATE_NAMESPACE')
++  require(digest(CONTROL/'cold_app_bft_2eac59ff-config-v2.json')=='6044ed54f7f8e708b4052ae120e3b7095aece95df588b189ba4ebc1020b49575','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
+   manager=text('bootstrap-managername',['/bin/launchctl','managername'],10).strip()
+   manager_uid=text('bootstrap-manageruid',['/bin/launchctl','manageruid'],10).strip()
+   RECORD['bootstrapContext']={'managerName':manager,'managerUID':manager_uid,'euid':os.geteuid()}
+   require(manager==CFG['requiredBootstrapManager'] and manager_uid=='501' and os.geteuid()==501,'EXISTING_GUI501_BOOTSTRAP_REQUIRED')
+   require(digest(CONTROL/'owned_source_process_mac_v3_earlyexit.py')==CFG['macOwnedProcessHelperSHA256'],'QUALIFIED_MAC_PROCESS_HELPER')
+   require(digest(CONTROL/'darwin_owned_rss.c')==CFG['samplerSourceSHA256'] and digest(CONTROL/'darwin-owned-rss')==CFG['samplerBinarySHA256'],'QUALIFIED_DARWIN_RSS_SAMPLER')
+-  peer=json.loads((CONTROL/('peer-bft14-source-advance-a6320985-'+PHASE+'.json')).read_text())
++  peer=json.loads((CONTROL/('peer-cold-2eac59ff-'+PHASE+'.json')).read_text())
+   require(peer['source']==TARGET and peer['status']=='ADMITTED_FOR_RECHECK','ROOT_SOURCE_AND_PEER_ADMISSION')
+   require(peer.get('rootSourceGrant') and peer.get('manualMemoryAndCPUReviewSafe') is True,'CURRENT_MANUAL_PEER_REVIEW_REQUIRED')
+   now=datetime.datetime.now(datetime.timezone.utc)
+@@ -512,7 +511,7 @@
+    'estimate_incremental_bytes':int(CFG['phaseForecasts'][PHASE]['incrementalDiskGiB']*GIB),
+    'estimate_ram_bytes':int(CFG['phaseForecasts'][PHASE]['RAMGiB']*GIB)}
+   with LEASE_PATH.open('x') as f:f.write(json.dumps(LEASE,indent=2)+'\n')
+-  {'advance':advance,'build':build}[PHASE]()
++  {'advance':advance,'prepare':prepare,'build':build}[PHASE]()
+   resource_sample('terminal')
+   budget.check()
+ except BaseException as error:

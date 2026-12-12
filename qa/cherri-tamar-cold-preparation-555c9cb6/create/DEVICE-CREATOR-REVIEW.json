@@ -1,0 +1,106 @@
+{
+  "UUIDOnlyFromActualCreateStdout": true,
+  "actualDeviceUUID": null,
+  "at": "2026-12-12T19:25:31.667713+00:00",
+  "changedFunctionNames": [
+    "own_paths"
+  ],
+  "configPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned-ipad-create-ready-555c9cb6-config.json",
+  "configSHA256": "f05c38e48e91c18053bf367144a9cd55e259b9261b3e30769a656011e9caa54e",
+  "controllerPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned_ipad_create_ready_555c9cb6.py",
+  "controllerSHA256": "765c4d24eb0cda8e6b8ddb3911d1e1eacd5f404190149815c2b770c63cbffcb0",
+  "deviceCreated": false,
+  "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB",
+  "executionAuthorized": false,
+  "files": [
+    {
+      "bytes": 59687,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned-ipad-create-ready-555c9cb6-config.json",
+      "sha256": "f05c38e48e91c18053bf367144a9cd55e259b9261b3e30769a656011e9caa54e"
+    },
+    {
+      "bytes": 17727,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned_ipad_create_ready_555c9cb6.py",
+      "sha256": "765c4d24eb0cda8e6b8ddb3911d1e1eacd5f404190149815c2b770c63cbffcb0"
+    },
+    {
+      "bytes": 14019,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned_source_process_mac_v2.py",
+      "sha256": "e6c8c1ef87c47477d5ae67f9f45ee43a965f88286e399dd138a9b6da980a3f7a"
+    },
+    {
+      "bytes": 4390,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/darwin_owned_rss.c",
+      "sha256": "1b877b348fe4e535d16b23a6040fb66d02a448314fc6f8ebb1e80721ca9b2bec"
+    },
+    {
+      "bytes": 34240,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/darwin-owned-rss",
+      "sha256": "18f9c69456b0d9dcf018e331f1954eac01efacd8ce1b4ab91d45899e34d97a3c"
+    },
+    {
+      "bytes": 56692,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/compiler-inputs.git-tree.original.txt",
+      "sha256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b"
+    },
+    {
+      "bytes": 68835,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/compiler-production-inputs.json",
+      "sha256": "316cf4b61d32745462cfef2987c585ea55ceac4cf68d85cdf966a53ac8c284fa"
+    },
+    {
+      "bytes": 85560,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/core-receipt.original.json",
+      "sha256": "83dc94ae3b8d74a7964407235c5d67a4030a6a63178c92faa72dfdc69fbf92b6"
+    },
+    {
+      "bytes": 52438,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/ios-tracked-file-sha256-2eac59ff.json",
+      "sha256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be"
+    },
+    {
+      "bytes": 4830,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/owned_ipad_create_ready_555c9cb6.py.diff",
+      "sha256": "135973aa7e5288481ed1a3b04fe5675a5dab90741832b07f7251d0cae3995cf5"
+    },
+    {
+      "bytes": 23684,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/owned-ipad-create-ready-555c9cb6-config.json.diff",
+      "sha256": "a8610501e5fc2e1bc22d12ec394fbacbe59aaf1cfddf9205ce9ce51dccd49f71"
+    },
+    {
+      "bytes": 425,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/IPHONE-CREATE-PLAN-HELD.json",
+      "sha256": "f1a97fd3dfcf1b7c764546fdea888f4821642a8c6c5215f3685f2d05330adf43"
+    }
+  ],
+  "noTestCredit": true,
+  "originalConfigSHA256": "d73f22ad0753813e3e32c0a57430334a427d8aca84ebf60c3b52a04dead69784",
+  "originalControllerPath": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/controls/owned_ipad_create_ready01_a6320985.py",
+  "originalControllerSHA256": "bdd59d149572b1c26f8d5d5840964e30134646d4eaf55b8aa5dfe8972886366c",
+  "originalCreateASTUnchanged": true,
+  "originalProcessHelperSHA256": "e6c8c1ef87c47477d5ae67f9f45ee43a965f88286e399dd138a9b6da980a3f7a",
+  "originalResourceAndClosureFunctionsUnchanged": true,
+  "ownPathsChange": "Add relocated CONTROL only; original paths and actual-created-device conditional preserved.",
+  "phaseForecast": {
+    "RAMGiB": 3,
+    "basis": "Original2GiB NEW/3GiB RSS; original120create120boot300bootstatus45shutdown600whole; one fresh privately owned iPad, no parallel iPhone.",
+    "incrementalDiskGiB": 2
+  },
+  "plannedName": "Cherri Tamar 555c9cb6 iPad01",
+  "remainingGates": [
+    "Root create/config review",
+    "Actual source advance and exact source607/Core/docs pins",
+    "Current paired resources level1 and known peer forecasts",
+    "Original workspace lock/active leases",
+    "Original unique name check and actual create/readiness/Shutdown/child closure"
+  ],
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "schema": "cherri-owned-device-create-preparation/1",
+  "simctlInvoked": false,
+  "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "sourceAdvanced": false,
+  "sourceFileMapSHA256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be",
+  "status": "HELD_FOR_ROOT_CONFIG_REVIEW",
+  "wholeSeconds": 600
+}

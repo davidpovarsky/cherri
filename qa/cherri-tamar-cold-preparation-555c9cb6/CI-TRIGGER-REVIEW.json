@@ -1,0 +1,222 @@
+{
+  "schema": "cherri-held-qa-ci-trigger-review/1",
+  "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "branch": "qa/cherri-tamar-cold-preparation-555c9cb6",
+  "workflows": [
+    {
+      "path": ".github/workflows/build-test.yml",
+      "blobSHA": "75e8ea47c9eb136463a7b36254377c9b38b4da08",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/cherri-ios27-shortcuts-simulator-qa.yml",
+      "blobSHA": "86575510e8b9723ca06547b998bbc75493d7ac99",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/cherri-shortcut-builder.yml",
+      "blobSHA": "18c8f3fa23272b71b5820b842bb2d41b3deb40cd",
+      "eventKeys": [
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/current-catalog-format.yml",
+      "blobSHA": "a87174b9c43e5ff866c5768b10c664eaaa0807c2",
+      "eventKeys": [
+        "push"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/hybrid-plan-cache-format.yml",
+      "blobSHA": "2db07068bb0c661aae3e95e406387acdecc37680",
+      "eventKeys": [
+        "push"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/ios-build.yml",
+      "blobSHA": "7a78e8d6d37d107522e92cc6e9e3aa2b6e0bf6c2",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/ios27-shortcuts-runtime-poc.yml",
+      "blobSHA": "0fd8a2ebf3b77273e45e3df5409fca649e9c76c3",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/legacy-preview-format.yml",
+      "blobSHA": "4351f10cf44df35d5bf76afbd35d1343b15cace8",
+      "eventKeys": [
+        "push"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/live-activity-bridge.yml",
+      "blobSHA": "13feea088bfbd5fcc0f07dcf4d77b7d250de7c5b",
+      "eventKeys": [
+        "workflow_run"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/lumen-kilo-diagnostics.yml",
+      "blobSHA": "fe9db5b0838a21a2169ec1a518173e12701abccb",
+      "eventKeys": [
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/lumen-kilo-smoke.yml",
+      "blobSHA": "01fea883fa3083618c4eb6b43fad74d858a82ccc",
+      "eventKeys": [
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/macos-shortcuts-deep-extract.yml",
+      "blobSHA": "3c6a8f480b3167c36620d0983eb3677e7706b1e4",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/macos-shortcuts-engine-probe.yml",
+      "blobSHA": "1bef2ceb73bd3308cc0a47977875049564470855",
+      "eventKeys": [
+        "workflow_dispatch",
+        "pull_request"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/openminis-skill.yml",
+      "blobSHA": "27153cb90d63a5adc59ae842810ca3b4c74b6c09",
+      "eventKeys": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/p10r15-cli-output-evidence.yml",
+      "blobSHA": "f5b4927cc95050bd30c122261668740c1d38c929",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/p10r15-documentation-consumers.yml",
+      "blobSHA": "9c1ad90dab14cce8c3649de9d55c732ea9b35877",
+      "eventKeys": [
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/p10r15-fn04-native.yml",
+      "blobSHA": "93c304e4cc7a173d967a584eede570e2b58bbc89",
+      "eventKeys": [],
+      "inlineCreateEvent": true
+    },
+    {
+      "path": ".github/workflows/p10r15-local-acceptance.yml",
+      "blobSHA": "4638239bc34a9e14899d4c3d058d844224b00913",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/p10r15-packaging-evidence.yml",
+      "blobSHA": "cc7d45405e55268c23ff26a6c04d8ec9c6c91ac7",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/p10r15-state-race.yml",
+      "blobSHA": "d19dfb0ed3c543990a24780fbe9af15ac5a490ea",
+      "eventKeys": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/shortcut-corpus.yml",
+      "blobSHA": "c7e0fac6265368915562023b86ce12da84c46a07",
+      "eventKeys": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/sign-apple-shortcut.yml",
+      "blobSHA": "5a599fe0a8988d21c45b098866aa9de6e90d6eea",
+      "eventKeys": [
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/upstream-sync.yml",
+      "blobSHA": "be290d6b02679212bbbbd239677b966f1433c852",
+      "eventKeys": [
+        "schedule",
+        "workflow_dispatch"
+      ],
+      "inlineCreateEvent": false
+    },
+    {
+      "path": ".github/workflows/working-brg32-format.yml",
+      "blobSHA": "6e82091e6bc16ee351b5172aa73517b5ddbe9fd6",
+      "eventKeys": [
+        "push"
+      ],
+      "inlineCreateEvent": false
+    }
+  ],
+  "pushBranchMatches": [],
+  "manualDispatchPerformed": false,
+  "createWorkflow": {
+    "path": ".github/workflows/p10r15-fn04-native.yml",
+    "sha": "93c304e4cc7a173d967a584eede570e2b58bbc89",
+    "event": "create",
+    "soleJobRequiredExactBranch": "probe/cherri-p10r15-fn04-native-sealed-20261127",
+    "thisBranchCanRunNativeJob": false,
+    "skippedEventRecordPossible": true
+  },
+  "workflowFilesChanged": false
+}

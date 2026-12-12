@@ -1,0 +1,257 @@
+--- original14-config_without_394_and_355
++++ cold_app_bft_2eac59ff-config-v2.json
+@@ -1,44 +1,51 @@
+ {
+-  "CIHold": false,
++  "CIHold": true,
+   "OSDiskMarginGiB": 2,
++  "absentHistoricalCacheRoots": [
++    "/Users/m1/caches/managed/derived/5286bef6ec87bc4662ace52c",
++    "/Users/m1/caches/managed/sources/5286bef6ec87bc4662ace52c",
++    "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9"
++  ],
++  "allowedPhase": "build",
+   "base": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508",
+   "buildArchitecture": "arm64",
+   "buildDestination": "generic/platform=iOS Simulator",
+-  "bundleRef": "HEAD",
++  "bundleRef": "refs/heads/native-candidate",
+   "compatibilityManifestSHA256": "7b2ff624f8a357a21c0519ca2ae8abef09348804c4ed49ec91c1694f46e3c04c",
+   "compilerFileManifestSHA256": "316cf4b61d32745462cfef2987c585ea55ceac4cf68d85cdf966a53ac8c284fa",
+   "compilerInputCount": 607,
+   "compilerInputManifestSHA256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+   "compilerSource": "67a6cf7ac57094859a4dda5d69cb137cdebc69ba",
+-  "completedSourceAdvanceReceiptSHA256": "UNSEALED_UNTIL_ACTUAL_SOURCE_ADVANCE14",
+-  "conversation": "conv-a6320985b8f54de98db2f58a2e06951e",
++  "completedSourceAdvanceReceiptSHA256": null,
++  "controlPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls",
++  "conversation": "conv-555c9cb643b049e29e1371e2864e5569",
++  "conversationTitle": "הדס | Cherri focused Native QA runner",
+   "coreReceiptSHA256": "83dc94ae3b8d74a7964407235c5d67a4030a6a63178c92faa72dfdc69fbf92b6",
+   "coreSourcePath": "/Users/m1/builds/cherri-native-recovery-core-870a6508/source",
+-  "dependencyProducerSource": "3edbb2ad4bc701c18f988523ab4b4594ebed1418",
++  "dependencyProducerSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+   "docsSource": "35eb7dce5815f8df9a503a3a32c4a77003f0d61f",
+   "documentationIndexSHA256": "f750509691276eba9810582aad0239b54bc15d83c14d1b3b8b50f0e25e98689d",
+   "documentationReceiptSHA256": "e785d0b225feb9868bd9a67eac06ae34104da6087ccbc561554701d08049bd07",
+   "effectivePlan": {
+-    "derived": "/Users/m1/caches/managed/derived/5286bef6ec87bc4662ace52c",
+-    "job_key": "5286bef6ec87bc4662ace52c",
+-    "package_key": "8efceeea3f2f95a96be68be9",
+-    "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9",
++    "derived": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/derived",
++    "job_key": "cherri-tamar-555c9cb6-2eac59ff",
++    "package_key": "cherri-tamar-555c9cb6-private-pinned",
++    "packages": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/packages",
+     "profile": "recovery-ios27-debug",
+     "project": "CherriNativeRecoveryLatestMac2",
+-    "sources": "/Users/m1/caches/managed/sources/5286bef6ec87bc4662ace52c",
++    "sources": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/sources",
+     "workspace": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source",
+     "workspace_lock_key": "f4b238533e7d8e4edaac5a5c.workspace.lock"
+   },
+-  "evidenceRoot": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft14",
+-  "existingDependencyPreparationReceipt": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft11/cold-dependencies01/phase-receipt.json",
+-  "existingDependencyPreparationReceiptSHA256": "5094c6788ada4f32963198162173379344ec86992d7b6861895ba1e34742ec97",
++  "evidenceRoot": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/evidence",
++  "executionAuthorized": false,
++  "executionNamespace": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff",
+   "existingProjectSHA256": "39955f14b8a4d2be1b5109b909c62645558641217f3e83279197ca0d8df967a8",
+-  "historicalLiteralStorageFixReview": {
+-    "firstRuntimeDiagnosticFlag": "OFF_ORIGINAL_UNMODIFIED_XCTESTRUN",
+-    "nativeAcceptanceStatus": "NOT_RUN_ON_4a60",
+-    "originalTestSHA256": "6767f0963bbaa0e097fa12db3bc51657dbc6baef7f5f157b1f3ba80e82d7e300",
+-    "rootCanonicalReceiptSHA256": "0670a38abff098c95bc227b0a65986ec7bc4e1667c830cc656792c802816f65a"
+-  },
++  "historicalOriginalConfiguration": {
++    "path": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/controls/bft14-source-advance-a6320985-config.json",
++    "sha256": "7afe0ec438f2abfffe140c6a471ea6665e8c23f4863c00b298af054f6d7bb4ae"
++  },
++  "historicalOriginalDependencyReceiptSHA256": "fb73bb6078ccdcdf20834ce1fe862e53f9eee5ef1203310690a57c801d1f1711",
+   "legacyClosedForeignExecution": {
+     "leasePath": "/Users/m1/.local/state/mac-storage/leases/otz-expo-archive-preparation-66505ff9.json",
+     "leaseSHA256": "e4e0c4792bf921423175a0a07c204c41eca039bd6c7f47a43342ccce9c690cb9",
+@@ -54,13 +61,6 @@
+   "legacyExecutionRequalification": {
+     "path": "/Users/m1/builds/cherri-native-release-a6320985/legacy-execution-review01/review.json",
+     "sha256": "9b5e5ce51c87c1135c2137a4dde1384e5321404f40650e0728fed213839b63a8"
+-  },
+-  "legacyTrackedMapProvenance": {
+-    "newMapUsesExactCurrent394SourcePins": true,
+-    "oldMapSessionSHA256": "44b3229555ab526ede6e23b0d0b84dd272311ff3545f1bf939bf1e918681af51",
+-    "oldMapUnchanged": true,
+-    "operativeBFT12SourceSessionSHA256": "173299e2af4846efa0ad213fb9b105dddb9d4884b91073d364f2d805ce0cf4b9",
+-    "retainedOldMapSHA256": "4376e8c67c82a6fdf3447cbaaaef09d324a76b43adb35240b366f0103d1f3aaf"
+   },
+   "linuxOwnedProcessHelperSHA256": "4672474ddb270a5857914041ebb279f20431f87e9da173e6cd8bf83b3fb11c85",
+   "macHost": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+@@ -213,7 +213,6 @@
+     "native_presentation_prepare": 210,
+     "toolbar": 8
+   },
+-  "originalDependencyReceiptSHA256": "fb73bb6078ccdcdf20834ce1fe862e53f9eee5ef1203310690a57c801d1f1711",
+   "originalNative17": [
+     "CherriTests/CherriReleaseCoreIntegrationTests/testLinkedCoreMatchesCanonicalReleaseCatalog",
+     "CherriTests/CherriReleaseCoreIntegrationTests/testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge",
+@@ -233,116 +232,83 @@
+     "CherriUITests/CherriEditorUITests/testD03CurrentDocumentationSearchUI",
+     "CherriUITests/NativeSourceParameterUITests/testFunctionBodyParameterCardPreservesDeclarationCallAndUndo"
+   ],
+-  "owner": "agent-4244882b0a5b49cbbfdf20182a5994cd",
++  "owner": "agent-ab24f41f82b54ad3bee99c432e71294f",
+   "packageLockSHA256": "70694ff6814a1821dbca93bb308406c0c05a4b16ee1e8cf450494af4250ab048",
+   "phaseEvidence": {
+-    "advance": "source-advance14",
+-    "build": "incremental-build14",
++    "advance": "source-advance01",
++    "build": "cold-app-bft01",
+     "prepare": "cold-dependencies01",
+-    "restore": "cold-source-restore02",
+-    "stage": "candidate-stage01",
+-    "test": "candidate-native-not-launched"
++    "test": "session2-acceptance01"
+   },
+   "phaseForecasts": {
+     "advance": {
+       "RAMGiB": 0.5,
+-      "basis": "Existing .5GiB NEW/.5GiB RSS/240s one-file advance; verify and APFS-clone all109 pinned BFT13 products before checkout.",
++      "basis": "Original0.5GiB NEW/0.5GiB RSS/240s; exact tiny bundle, 251B original receipt restore, cold absence guards; no product clone/reuse.",
+       "incrementalDiskGiB": 0.5
+     },
+     "build": {
+       "RAMGiB": 3,
+-      "basis": "Existing4GiB NEW/3GiB own RSS/1800s command/2040s whole affected Swift build; original355 selectors/Core/SPM/project unchanged.",
++      "basis": "Original cold11 4GiB NEW/3GiB RSS/1800s command/2040s whole; app-only355 selectors, no Core producer.",
+       "incrementalDiskGiB": 4
+     },
+     "prepare": {
+       "RAMGiB": 1.5,
+-      "basis": "Four exact original resolved SPM packages; original patch manifests; no Core rebuild.",
++      "basis": "Original cold11 1GiB NEW/1.5GiB RSS/840s; exact pinned original prepare commands, private fresh Sources/packages, reviewed CodeEditorView manifest.",
+       "incrementalDiskGiB": 1
+-    },
+-    "restore": {
+-      "RAMGiB": 0.5,
+-      "basis": "Exact two original Core08 static libraries153.4MB from preserved authenticated transport archive; source already3ed, do not replay Git advance.",
+-      "incrementalDiskGiB": 0.25
+-    },
+-    "stage": {
+-      "RAMGiB": 0.5,
+-      "basis": "Fresh ordinary Git source from exact67 local prerequisite plus fb67 incremental bundle; qualified153.4MB Core08, source/docs/controls retained under original1.5GiB stage cap.",
+-      "incrementalDiskGiB": 1.5
+-    },
+-    "test": {
+-      "RAMGiB": 3,
+-      "basis": "Not launched by this build lane; old cases180s and newQA14 individually300s in separately declared batches; all original gates preserved.",
+-      "incrementalDiskGiB": 0.8
+     }
+   },
+   "phaseWholeSeconds": {
+     "advance": 240,
+     "build": 2040,
+-    "prepare": 840,
+-    "restore": 300,
+-    "stage": 600,
+-    "test": 1200
+-  },
+-  "preparedOnly": false,
+-  "preservedBFT11ProductsRoot": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft14/original-bft13-products",
+-  "previousBuildProductsManifestPath": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft13/incremental-build13/products.json",
+-  "previousBuildProductsManifestSHA256": "50c9eb731e63aaf4b98bc498065fc36ab253eafecf02e85d44dc28a8d48a6ce9",
+-  "previousBuildReceiptPath": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft13/incremental-build13/phase-receipt.json",
+-  "previousProductsExportBytes": 196376064,
+-  "previousProductsExportSHA256": "dccf3c8a9be3a157a468383c9e93fc6da8448ad20b4b831529f1c30db83908bb",
+-  "previousQualifiedBFTReceiptSHA256": "a4e435dba4f9a9f3665197247c4a6ada6407ad99034aba1102e0735a5e645ed1",
+-  "previousSource": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+-  "previousTrackedIOSFileMapSHA256": "20ee93d5acd138ca540b238b3009e599a5326d5f0bb731052cf9cc7482e681f0",
+-  "priorDependencyCarryForwardReceipt": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft13/source-advance13/phase-receipt.json",
+-  "priorDependencyCarryForwardReceiptSHA256": "790cd3fbccc25ca9d8dacb1a9731077884f0b341531de54846adb8ed24a71d0c",
+-  "priorDiagnosticSourceReview": {
+-    "nativeReceipt": "342946667d864ff08e21444872858540ccd84469ee47a4768e0297343334303a",
+-    "noProductFixClaim": true,
+-    "optInRuntimeEnvironment": {
+-      "CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS": "1"
+-    },
+-    "originalTestSHA256": "6767f0963bbaa0e097fa12db3bc51657dbc6baef7f5f157b1f3ba80e82d7e300",
+-    "rootCanonicalReceipt": "cc95d0c35d8f182292d2c1dc0dcbc4996b6554b3a942fc0ed98a02cc00c075c0"
+-  },
+-  "recoveryReason": "Actual4a FindReplace and Coalesced failures require opt-in one-file diagnostics. Preserve all109 BFT13 products and original test assertions; no Core, package or generated-project regeneration.",
++    "prepare": 840
++  },
++  "preparationRevision": 2,
++  "preparedOnly": true,
++  "previousBuildProductsManifestPath": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft14/incremental-build14/products.json",
++  "previousBuildProductsManifestSHA256": "8464d5a0690b4dc3ceda2a7b07b273d63ce1839286bd4bb038746a11d2351129",
++  "previousBuildReceiptPath": "/Users/m1/builds/cherri-native-release-a6320985/qa/bft14/incremental-build14/phase-receipt.json",
++  "previousQualifiedBFTReceiptSHA256": "193039e44520c42e3ac79d5ac0fe2d2d6178ce8d503524ffad36925f8618a33f",
++  "previousSource": "69d659f892c4d6299a56761dfd22a0b83f1f5cb3",
++  "previousTrackedIOSFileMapSHA256": "95f657ac841b75b9fdc13a4b805b00797c4ce9dba9620584f038eab6ced61d57",
++  "recoveryReason": "Exact 2eac product+existing QA helpers; historical mutable caches absent. Original cold11 app-only preparation/BFT with late14 resource guards, original355 selectors, exact607/Core/docs/Resolved/project. No historical BFT14 product reuse or Core rebuild.",
+   "requiredBootstrapManager": "Aqua",
+-  "resumeAdvanceReceipt": "/Users/m1/builds/cherri-native-recovery-app-870a6508/evidence/candidate-source-advance06-full499714d0-attempt02/phase-receipt.json",
+-  "resumeAdvanceReceiptSHA256": "3a19bdfa627b7e7116664cf5837cfbe5319482ca2ab9dad6d662ad3bc3b5139c",
+-  "run": "chat-380d834dc534468eb6487684c1a373ec",
++  "run": "chat-2afb9b398a7f472187f971e5f7cef6f6",
+   "samplerBinarySHA256": "18f9c69456b0d9dcf018e331f1954eac01efacd8ce1b4ab91d45899e34d97a3c",
+   "samplerSourceSHA256": "1b877b348fe4e535d16b23a6040fb66d02a448314fc6f8ebb1e80721ca9b2bec",
+-  "sessionFailureDiagnosticReview": {
+-    "diagnosticOnly": true,
+-    "nativeCommitReceiptSHA256": "a2862e7bde333e1a5b63e2176e2e21e620d59b8257f45f2ba384f59e585f0ec9",
+-    "noCoreOrOriginalUndo2Replay": true,
+-    "onlyTwoFailedCasesNext": true,
+-    "priorActual24OutcomeSHA256": "42e8c5deb749501f6d2c3da4dd23c2f3fdeb2ba0dcb19de3e68f5947d49c62b7",
+-    "priorActual24ReceiptSHA256": "c22dfed9f6c9bbcba4871bb3c3d03f05c11030387ff0a265fb56491a08eeb154",
+-    "productFixClaimed": false,
+-    "rootCanonicalReceiptSHA256": "b2f9bf2844f9423576ad1dd7d6f18f706f1587064d5a13ac903362aa562a97e1",
+-    "runtimeEnvironment": {
+-      "CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS": "1"
+-    }
+-  },
+   "simulator": "D076BB55-83C2-45BC-9984-FC6A4CDC226D",
+   "simulatorName": "CherriRecovery-870a6508-QA-iPad",
+   "simulatorOwnerSHA256": "bc5888b7a850be035bc3c5d0352e3e7b52758943f4ff97c336f49812c4d82f1d",
+   "skillVersion": "2.1.9-870a6508",
+-  "source": "69d659f892c4d6299a56761dfd22a0b83f1f5cb3",
++  "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
++  "sourceAcceptance": {
++    "phaseEntryRequiresFinalRootReview": true,
++    "productAcceptance": false,
++    "rootAgent": "agent-3f42af38296b49e18bc07780fa1f8783",
++    "rootConversation": "conv-555c9cb643b049e29e1371e2864e5569",
++    "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
++    "status": "REVIEWED_FOR_GUARDED_PREPARATION_ONLY"
++  },
+   "sourceAdvanceAllowedChanges": [
+-    "ios/CherriApp/Editor/CherriSourceEditorSession.swift"
++    "ios/CherriApp/Editor/CherriSourceEditorSession.swift",
++    "ios/CherriUITests/NativeSelectionCatalogUITests.swift",
++    "ios/CherriUITests/NativeSourceParameterUITests.swift",
++    "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
++    "ios/DependencyPatches/CodeEditorView/README.md",
++    "ios/DependencyPatches/CodeEditorView/generated-closers.json"
+   ],
+   "sourceAdvanceCommits": [
+-    "69d659f892c4d6299a56761dfd22a0b83f1f5cb3"
+-  ],
+-  "sourceBundleBytes": 2100,
+-  "sourceBundleName": "source-69d659f8-a6320985.bundle",
+-  "sourceBundlePrerequisite": "4a60d29e9590f925059b464f9a2a8d30a919bb41",
+-  "sourceBundleSHA256": "aa07d63bd4d0b2c7ada7bc3af20d6b4654b2697ee306a4d230acc7dffff6b6df",
+-  "sourceTreeSHA256": "127c8bb5f2d10b9433502772ced199cf5bc66a42d849d651634ee17600c3b568",
++    "77390b7aa82960e93360e3b00ca43059376e5fd4",
++    "2eac59ff74d219ea8521c38f40ecbb01aa278bff"
++  ],
++  "sourceBundleBytes": 6694,
++  "sourceBundleName": "source-2eac59ff-555c9cb6.bundle",
++  "sourceBundlePrerequisite": "69d659f892c4d6299a56761dfd22a0b83f1f5cb3",
++  "sourceBundleSHA256": "0262526eac3cbabddf2210bdabc01ff2b4276d1d61c292a758cdf0e1cd6fe812",
++  "sourcePath": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source",
++  "sourceTreeSHA256": "ebe56cd327b2ea6f54f726f0e39b7608cd0312bc32834604c531d1489b858fa3",
+   "testAggregateSeconds": 600,
+   "testCaseSeconds": 180,
+   "testCount": 355,
+-  "trackedIOSFileMap": "ios-tracked-file-sha256-bft14-69d659f8.json",
+-  "trackedIOSFileMapSHA256": "95f657ac841b75b9fdc13a4b805b00797c4ce9dba9620584f038eab6ced61d57"
++  "trackedIOSFileMap": "ios-tracked-file-sha256-2eac59ff.json",
++  "trackedIOSFileMapSHA256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be"
+ }

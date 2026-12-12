@@ -1,0 +1,282 @@
+{
+  "blockingGates": [
+    "root final source/config/guard review",
+    "actual complete fresh peer growth/RAM/deadline and paired observations",
+    "original workspace lock and lease guards including unresolved foreign failed leases",
+    "prepare/build config seals from actual predecessor receipts",
+    "native raw BFT/custody/installed-app seals after actual BFT"
+  ],
+  "cacheDirectoriesCreated": false,
+  "coldBuildASTExactOriginal11": true,
+  "compilerInputCount": 607,
+  "compilerInputManifestSHA256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+  "controlsOnly": true,
+  "createdAt": "2026-12-12T19:17:09.054273+00:00",
+  "effectivePlan": {
+    "derived": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/derived",
+    "job_key": "cherri-tamar-555c9cb6-2eac59ff",
+    "package_key": "cherri-tamar-555c9cb6-private-pinned",
+    "packages": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/packages",
+    "profile": "recovery-ios27-debug",
+    "project": "CherriNativeRecoveryLatestMac2",
+    "sources": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/sources",
+    "workspace": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source",
+    "workspace_lock_key": "f4b238533e7d8e4edaac5a5c.workspace.lock"
+  },
+  "executionAuthorized": false,
+  "files": [
+    {
+      "bytes": 52438,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/ios-tracked-file-sha256-2eac59ff.json",
+      "sha256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be"
+    },
+    {
+      "bytes": 15769,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/owned_source_process_mac_v3_earlyexit.py",
+      "sha256": "05a0a24dc6c22c5df4a18183d8573a7eb4b6c2301255126c1f20356c3dbba1f9"
+    },
+    {
+      "bytes": 4390,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/darwin_owned_rss.c",
+      "sha256": "1b877b348fe4e535d16b23a6040fb66d02a448314fc6f8ebb1e80721ca9b2bec"
+    },
+    {
+      "bytes": 34240,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/darwin-owned-rss",
+      "sha256": "18f9c69456b0d9dcf018e331f1954eac01efacd8ce1b4ab91d45899e34d97a3c"
+    },
+    {
+      "bytes": 56692,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/compiler-inputs.git-tree.original.txt",
+      "sha256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b"
+    },
+    {
+      "bytes": 68835,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/compiler-production-inputs.json",
+      "sha256": "316cf4b61d32745462cfef2987c585ea55ceac4cf68d85cdf966a53ac8c284fa"
+    },
+    {
+      "bytes": 85560,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/core-receipt.original.json",
+      "sha256": "83dc94ae3b8d74a7964407235c5d67a4030a6a63178c92faa72dfdc69fbf92b6"
+    },
+    {
+      "bytes": 251,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/documentation-receipt.json",
+      "sha256": "e785d0b225feb9868bd9a67eac06ae34104da6087ccbc561554701d08049bd07"
+    },
+    {
+      "bytes": 6694,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/source-2eac59ff-555c9cb6.bundle",
+      "sha256": "0262526eac3cbabddf2210bdabc01ff2b4276d1d61c292a758cdf0e1cd6fe812"
+    },
+    {
+      "bytes": 1807,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/NATIVE2-BINDING-PLAN.json",
+      "sha256": "9d34d0f28e4c3746edf84657353e94f1d284b08214b40b91048e7accc4149adf"
+    },
+    {
+      "bytes": 113639,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_source_advance_2eac59ff-config-v2.json",
+      "sha256": "ab93518bcb028ca45541d95be540f5d17e38a0d789aa60f62dda75dcdec0d5eb"
+    },
+    {
+      "bytes": 44061,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_source_advance_2eac59ff_v2.py",
+      "sha256": "4e4156e8a36218d45d05cc0210d29ba1ab4fd44189761a5e8ccf8ddbad8b88d9"
+    },
+    {
+      "bytes": 16984,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_source_advance_2eac59ff_v2.py.diff",
+      "sha256": "3068dcfb01c42c9255b80f7d519659a2d585fd4034cdaab380fdcc40f3c2f08a"
+    },
+    {
+      "bytes": 15468,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_source_advance_2eac59ff-config-v2.json.diff",
+      "sha256": "5203d9f13812e82f712caa726b968702a78893918da7d594c5556ead17063efe"
+    },
+    {
+      "bytes": 113637,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_app_bft_2eac59ff-config-v2.json",
+      "sha256": "6044ed54f7f8e708b4052ae120e3b7095aece95df588b189ba4ebc1020b49575"
+    },
+    {
+      "bytes": 44038,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_app_bft_2eac59ff_v2.py",
+      "sha256": "0b26bab8b4a55035c4ed39f4b70a4edefae5452e65a545fb2f8c1de1eea50815"
+    },
+    {
+      "bytes": 16954,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_app_bft_2eac59ff_v2.py.diff",
+      "sha256": "e7875c649dc72dc1d39eab2945632a3e05aed761f766094bf18de47df8649ca7"
+    },
+    {
+      "bytes": 15459,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_app_bft_2eac59ff-config-v2.json.diff",
+      "sha256": "e6ad7e66e6faf40a3e1405b345fe979c3f334515d5e15b6531adc108baed2f2d"
+    },
+    {
+      "bytes": 113639,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_dependency_prepare_2eac59ff-config-v2.json",
+      "sha256": "9005d2de72271ad5cd38367d2ee2b3966f145699bb54d0343b29c9a8779d9191"
+    },
+    {
+      "bytes": 44073,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_dependency_prepare_2eac59ff_v2.py",
+      "sha256": "6012e2f1b6932697a8577526a7e3d3f498a44320a180a06ae8e7f42205713f8a"
+    },
+    {
+      "bytes": 17000,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_dependency_prepare_2eac59ff_v2.py.diff",
+      "sha256": "d1a3eecdbecc37caf5422f45ec5dbdc036e4a8dc9db492c0f3f73de09361c846"
+    },
+    {
+      "bytes": 15472,
+      "path": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_dependency_prepare_2eac59ff-config-v2.json.diff",
+      "sha256": "133237e838f02c96a9a2256c5e2b97efb84fab0f12f20eeec9e73361be5b96c5"
+    }
+  ],
+  "managedPlan": {
+    "derived": "/Users/m1/caches/managed/derived/5286bef6ec87bc4662ace52c",
+    "job_key": "5286bef6ec87bc4662ace52c",
+    "package_key": "8efceeea3f2f95a96be68be9",
+    "packages": "/Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9",
+    "profile": "recovery-ios27-debug",
+    "project": "CherriNativeRecoveryLatestMac2",
+    "sources": "/Users/m1/caches/managed/sources/5286bef6ec87bc4662ace52c",
+    "workspace": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source",
+    "workspace_lock_key": "f4b238533e7d8e4edaac5a5c.workspace.lock"
+  },
+  "originalDocumentationDestinationScopeGuard": true,
+  "ownershipPathCoverageChange": "Only add relocated CONTROL to own_paths; previous BASE implicitly contained controls. Preserve allocated/leases/resource_sample/monitor/run semantics and caps.",
+  "phaseForecasts": {
+    "advance": {
+      "RAMGiB": 0.5,
+      "basis": "Original0.5GiB NEW/0.5GiB RSS/240s; exact tiny bundle, 251B original receipt restore, cold absence guards; no product clone/reuse.",
+      "incrementalDiskGiB": 0.5
+    },
+    "build": {
+      "RAMGiB": 3,
+      "basis": "Original cold11 4GiB NEW/3GiB RSS/1800s command/2040s whole; app-only355 selectors, no Core producer.",
+      "incrementalDiskGiB": 4
+    },
+    "prepare": {
+      "RAMGiB": 1.5,
+      "basis": "Original cold11 1GiB NEW/1.5GiB RSS/840s; exact pinned original prepare commands, private fresh Sources/packages, reviewed CodeEditorView manifest.",
+      "incrementalDiskGiB": 1
+    }
+  },
+  "phaseWholeSeconds": {
+    "advance": 240,
+    "build": 2040,
+    "prepare": 840
+  },
+  "preparationRevision": 2,
+  "previousTrackedIOSFileMapSHA256": "95f657ac841b75b9fdc13a4b805b00797c4ce9dba9620584f038eab6ced61d57",
+  "resourceEnforcementFunctionsASTUnchangedFromLate14": true,
+  "resourceFunctionsASTUnchangedFromLate14": false,
+  "schema": "cherri-tamar-cold-preparation-review/1",
+  "selectedBFTCount": 355,
+  "selectedBFTUnchanged": true,
+  "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "sourceAdvanceAllowedChanges": [
+    "ios/CherriApp/Editor/CherriSourceEditorSession.swift",
+    "ios/CherriUITests/NativeSelectionCatalogUITests.swift",
+    "ios/CherriUITests/NativeSourceParameterUITests.swift",
+    "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
+    "ios/DependencyPatches/CodeEditorView/README.md",
+    "ios/DependencyPatches/CodeEditorView/generated-closers.json"
+  ],
+  "sourceAdvanced": false,
+  "sourceFileMapSHA256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be",
+  "sourceFilePinChanges": [
+    "ios/CherriApp/Editor/CherriSourceEditorSession.swift",
+    "ios/CherriUITests/NativeSelectionCatalogUITests.swift",
+    "ios/CherriUITests/NativeSourceParameterUITests.swift",
+    "ios/CherriUITests/NativeWorkspaceLayoutUITests.swift",
+    "ios/DependencyPatches/CodeEditorView/README.md",
+    "ios/DependencyPatches/CodeEditorView/generated-closers.json"
+  ],
+  "sourceFilesCount": 394,
+  "sourceTransportReceiptSHA256": "1d52d54c623e7d4af367fa1b424026cb93f7ee960f7058ad660d0eb116c4de9c",
+  "sourceTreeSHA256": "ebe56cd327b2ea6f54f726f0e39b7608cd0312bc32834604c531d1489b858fa3",
+  "status": "HELD_FOR_ROOT_REVIEW",
+  "supersedesHeldReviewSHA256": "f770d838f649c6edcf6c03c4fb78e2501de1a47b2a9134b13bd8286275b3c9e4",
+  "temporaryOwnership": {
+    "cacheRoot": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache",
+    "conversation": "conv-555c9cb643b049e29e1371e2864e5569",
+    "notAllocatedBeforePhaseAdmission": true,
+    "owner": "agent-ab24f41f82b54ad3bee99c432e71294f",
+    "parentOwner": "agent-3f42af38296b49e18bc07780fa1f8783",
+    "run": "chat-2afb9b398a7f472187f971e5f7cef6f6",
+    "source": "/Users/m1/builds/cherri-native-recovery-latest-mac2-870a6508/source"
+  },
+  "variants": {
+    "advance": {
+      "changedFunctionNames": [
+        "own_paths",
+        "advance",
+        "prepare",
+        "build"
+      ],
+      "coldBuildASTExactOriginal11": true,
+      "configPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_source_advance_2eac59ff-config-v2.json",
+      "configSHA256": "ab93518bcb028ca45541d95be540f5d17e38a0d789aa60f62dda75dcdec0d5eb",
+      "controllerPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_source_advance_2eac59ff_v2.py",
+      "controllerSHA256": "4e4156e8a36218d45d05cc0210d29ba1ab4fd44189761a5e8ccf8ddbad8b88d9",
+      "unchangedResourceEnforcementFunctions": [
+        "allocated",
+        "leases",
+        "qualify_legacy_resource",
+        "qualify_closed_legacy_executions",
+        "run",
+        "resource_sample",
+        "monitor"
+      ]
+    },
+    "build": {
+      "changedFunctionNames": [
+        "own_paths",
+        "advance",
+        "prepare",
+        "build"
+      ],
+      "coldBuildASTExactOriginal11": true,
+      "configPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_app_bft_2eac59ff-config-v2.json",
+      "configSHA256": "6044ed54f7f8e708b4052ae120e3b7095aece95df588b189ba4ebc1020b49575",
+      "controllerPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_app_bft_2eac59ff_v2.py",
+      "controllerSHA256": "0b26bab8b4a55035c4ed39f4b70a4edefae5452e65a545fb2f8c1de1eea50815",
+      "unchangedResourceEnforcementFunctions": [
+        "allocated",
+        "leases",
+        "qualify_legacy_resource",
+        "qualify_closed_legacy_executions",
+        "run",
+        "resource_sample",
+        "monitor"
+      ]
+    },
+    "prepare": {
+      "changedFunctionNames": [
+        "own_paths",
+        "advance",
+        "prepare",
+        "build"
+      ],
+      "coldBuildASTExactOriginal11": true,
+      "configPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_dependency_prepare_2eac59ff-config-v2.json",
+      "configSHA256": "9005d2de72271ad5cd38367d2ee2b3966f145699bb54d0343b29c9a8779d9191",
+      "controllerPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_dependency_prepare_2eac59ff_v2.py",
+      "controllerSHA256": "6012e2f1b6932697a8577526a7e3d3f498a44320a180a06ae8e7f42205713f8a",
+      "unchangedResourceEnforcementFunctions": [
+        "allocated",
+        "leases",
+        "qualify_legacy_resource",
+        "qualify_closed_legacy_executions",
+        "run",
+        "resource_sample",
+        "monitor"
+      ]
+    }
+  }
+}

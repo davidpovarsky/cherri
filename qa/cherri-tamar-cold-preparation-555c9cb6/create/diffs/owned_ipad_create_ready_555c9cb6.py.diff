@@ -1,0 +1,58 @@
+--- owned_ipad_create_ready01_a6320985.py
++++ owned_ipad_create_ready_555c9cb6.py
+@@ -4,12 +4,13 @@
+ import os,sys,json,hashlib,datetime,time,shutil,stat,re,plistlib,traceback,fcntl,importlib.util
+ os.umask(0o077)
+ CONTROL=Path(__file__).resolve().parent
+-CFG=json.loads((CONTROL/'owned-ipad-create-ready01-a6320985-config.json').read_text())
++CFG=json.loads((CONTROL/'owned-ipad-create-ready-555c9cb6-config.json').read_text())
+ BASE=Path(CFG['base']);SRC=Path(CFG['sourcePath'])
+ PHASE=sys.argv[1] if len(sys.argv)==2 else ''
+ assert PHASE == 'create'
+ assert PHASE!='test' or not CFG.get('noNativeLaunch'),'This Mac1 candidate lane is authorized for build preparation; root owns native execution'
+ assert not CFG['preparedOnly'] and not CFG['CIHold'],'Source-only proposal has no launch admission'
++assert CFG['executionAuthorized'] and CFG['sourceAcceptance'] and not CFG['simulator'],'One reviewed fresh owned device only'
+ EV=Path(CFG['evidenceRoot'])/CFG['phaseEvidence'][PHASE]
+ EV.mkdir(mode=0o700,parents=True,exist_ok=False)
+ spec=importlib.util.spec_from_file_location('owned_source_process_mac',CONTROL/'owned_source_process_mac_v2.py')
+@@ -26,10 +27,10 @@
+  'owner':CFG['owner'],'run':CFG['run'],'conversation':CFG['conversation'],
+  'startedAt':owner.utc(),'controllerPID':os.getpid(),'stages':[],
+  'automaticCleanup':False,'noCoreProducer':True,'noSigning':True,
+- 'configurationSHA256':hashlib.sha256((CONTROL/'owned-ipad-create-ready01-a6320985-config.json').read_bytes()).hexdigest(),
++ 'configurationSHA256':hashlib.sha256((CONTROL/'owned-ipad-create-ready-555c9cb6-config.json').read_bytes()).hexdigest(),
+  'selectedTests':METHODS,'plan':PLAN}
+ LOCK=None;BUDGET=None;LEASE=None;PEER_GROWTH=0;BASELINE=0;PROBE=0;ACTIVE_PID=None;LAST_MONITOR=0
+-LEASE_PATH=Path('/Users/m1/.local/state/mac-storage/leases')/('cherri-recovery-a6320985-'+CFG['phaseEvidence'][PHASE]+'-'+str(os.getpid())+'.json')
++LEASE_PATH=Path('/Users/m1/.local/state/mac-storage/leases')/('cherri-tamar-555c9cb6-'+CFG['phaseEvidence'][PHASE]+'-'+str(os.getpid())+'.json')
+ def require(value,message):
+  if not value:raise AssertionError(message)
+ def digest(path):
+@@ -65,7 +66,7 @@
+      if error.errno!=2 or p==top or not p.is_relative_to(transient):raise
+  return total
+ def own_paths():
+- return [BASE,Path(CFG['evidenceRoot']),SRC,Path(PLAN['derived']),Path(PLAN['sources'])]+([Path('/Users/m1/Library/Developer/CoreSimulator/Devices')/DEVICE] if DEVICE else [])
++ return [BASE,CONTROL,Path(CFG['evidenceRoot']),SRC,Path(PLAN['derived']),Path(PLAN['sources'])]+([Path('/Users/m1/Library/Developer/CoreSimulator/Devices')/DEVICE] if DEVICE else [])
+ def write_lease():
+  if LEASE is not None:LEASE_PATH.write_text(json.dumps(LEASE,indent=2)+'\n')
+ def alive(pid):
+@@ -202,15 +203,15 @@
+  with owner.WholeBudget(CFG['phaseWholeSeconds'][PHASE],cleanup_seconds=8,final_reserve=90) as budget:
+   BUDGET=budget
+   require(os.uname().nodename==CFG['macHost'] and os.getuid()==501,'PINNED_MAC_HOST_UID')
+-  require(BASE.resolve()==BASE and CONTROL==BASE/'controls','EXACT_PRIVATE_NAMESPACE')
+-  require(digest(CONTROL/'owned-ipad-create-ready01-a6320985-config.json')=='d73f22ad0753813e3e32c0a57430334a427d8aca84ebf60c3b52a04dead69784','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
++  require(BASE.resolve()==BASE and SRC==BASE/'source' and CONTROL==Path(CFG['controlPath']) and CONTROL.resolve()==CONTROL and CONTROL.is_relative_to(Path(CFG['executionNamespace'])),'EXACT_PRIVATE_NAMESPACE')
++  require(digest(CONTROL/'owned-ipad-create-ready-555c9cb6-config.json')=='f05c38e48e91c18053bf367144a9cd55e259b9261b3e30769a656011e9caa54e','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
+   manager=text('bootstrap-managername',['/bin/launchctl','managername'],10).strip()
+   manager_uid=text('bootstrap-manageruid',['/bin/launchctl','manageruid'],10).strip()
+   RECORD['bootstrapContext']={'managerName':manager,'managerUID':manager_uid,'euid':os.geteuid()}
+   require(manager==CFG['requiredBootstrapManager'] and manager_uid=='501' and os.geteuid()==501,'EXISTING_GUI501_BOOTSTRAP_REQUIRED')
+   require(digest(CONTROL/'owned_source_process_mac_v2.py')==CFG['macOwnedProcessHelperSHA256'],'QUALIFIED_MAC_PROCESS_HELPER')
+   require(digest(CONTROL/'darwin_owned_rss.c')==CFG['samplerSourceSHA256'] and digest(CONTROL/'darwin-owned-rss')==CFG['samplerBinarySHA256'],'QUALIFIED_DARWIN_RSS_SAMPLER')
+-  peer=json.loads((CONTROL/('peer-creator01-a6320985-'+PHASE+'.json')).read_text())
++  peer=json.loads((CONTROL/('peer-creator-555c9cb6-'+PHASE+'.json')).read_text())
+   require(peer['source']==TARGET and peer['status']=='ADMITTED_FOR_RECHECK','ROOT_SOURCE_AND_PEER_ADMISSION')
+   require(peer.get('rootSourceGrant') and peer.get('manualMemoryAndCPUReviewSafe') is True,'CURRENT_MANUAL_PEER_REVIEW_REQUIRED')
+   now=datetime.datetime.now(datetime.timezone.utc)

@@ -1,0 +1,17 @@
+{
+  "schema": "cherri-cold-admission-scope-addendum/1",
+  "at": "2026-12-12T19:21:48.448790+00:00",
+  "reviewSHA256": "0acd9c5e7aae7427aedb3c2e588b850b521dce85eb27b79008e9a2c93d6b651c",
+  "correction": "Five failed ASC release leases are not an additional cold BFT gate. The original14 leases() enumerates running/preparing/reserved/active only; V2 is AST identical. No failed-lease closure condition or exclusion was added. Live actual resource and original legacy/exclusive workspace checks remain mandatory.",
+  "originalIncludedLeaseStates": [
+    "running",
+    "preparing",
+    "reserved",
+    "active"
+  ],
+  "rootIndependentCodeASTReview": "PASS reported by Tamar 2026-12-12 19:20 UTC",
+  "currentEntryStatus": "HELD_NO_DISPATCH",
+  "currentBlocker": "Root observed pressure level2 on both Macs at19:20:23/19:20:37 UTC; original1 required; no waiver.",
+  "nativeSeparateBlocker": "Original89E device.plist absent19:18:14; original guarded creation/readiness preparation only.",
+  "controllerConfigBytesChanged": false
+}

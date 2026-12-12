@@ -1,0 +1,355 @@
+{
+  "schema": "cherri-held-qa-code-preservation/1",
+  "status": "HELD_NOT_EXECUTED",
+  "candidateSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "sourceWorkspaceStill": "69d659f892c4d6299a56761dfd22a0b83f1f5cb3",
+  "branch": "qa/cherri-tamar-cold-preparation-555c9cb6",
+  "owner": "agent-ab24f41f82b54ad3bee99c432e71294f",
+  "run": "chat-2afb9b398a7f472187f971e5f7cef6f6",
+  "conversation": "conv-555c9cb643b049e29e1371e2864e5569",
+  "rootAgent": "agent-3f42af38296b49e18bc07780fa1f8783",
+  "reviewPins": {
+    "cold": "0acd9c5e7aae7427aedb3c2e588b850b521dce85eb27b79008e9a2c93d6b651c",
+    "admissionScopeAddendum": "9698ca47c6a2e027e00869a7f1ac8916d0f3139bc074ec9af03145e253effabb",
+    "creator": "d8948bf20f94e3ebb338071db547c09acfcb8f7cc39a656280d78b892e6eb73a",
+    "dispatch": "ec9c59cde1a5375c2169747fac6c17ee3cee9cce9d468fd8c2e02b49702ac0aa"
+  },
+  "files": [
+    {
+      "relativePath": "cold/controls/cold_source_advance_2eac59ff_v2.py",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_source_advance_2eac59ff_v2.py",
+      "bytes": 44061,
+      "sha256": "4e4156e8a36218d45d05cc0210d29ba1ab4fd44189761a5e8ccf8ddbad8b88d9",
+      "gitBlobSHA": "bafb8ee4809ea1943a1b931aea29adddb6a86dd9",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/controls/cold_source_advance_2eac59ff_v2.py"
+    },
+    {
+      "relativePath": "cold/controls/cold_source_advance_2eac59ff-config-v2.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_source_advance_2eac59ff-config-v2.json",
+      "bytes": 113639,
+      "sha256": "ab93518bcb028ca45541d95be540f5d17e38a0d789aa60f62dda75dcdec0d5eb",
+      "gitBlobSHA": "12a29f8ce5eb32986bee26a7385aa87ddef603e6",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/controls/cold_source_advance_2eac59ff-config-v2.json"
+    },
+    {
+      "relativePath": "cold/diffs/cold_source_advance_2eac59ff_v2.py.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_source_advance_2eac59ff_v2.py.diff",
+      "bytes": 16984,
+      "sha256": "3068dcfb01c42c9255b80f7d519659a2d585fd4034cdaab380fdcc40f3c2f08a",
+      "gitBlobSHA": "b12e5360d200397e1a1cb5f71c0e069ba35a6dcc",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/diffs/cold_source_advance_2eac59ff_v2.py.diff"
+    },
+    {
+      "relativePath": "cold/diffs/cold_source_advance_2eac59ff-config-v2.json.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_source_advance_2eac59ff-config-v2.json.diff",
+      "bytes": 15468,
+      "sha256": "5203d9f13812e82f712caa726b968702a78893918da7d594c5556ead17063efe",
+      "gitBlobSHA": "66e8f6e3ef204c0d43aae874c478930ecd5f69d3",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/diffs/cold_source_advance_2eac59ff-config-v2.json.diff"
+    },
+    {
+      "relativePath": "cold/controls/cold_dependency_prepare_2eac59ff_v2.py",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_dependency_prepare_2eac59ff_v2.py",
+      "bytes": 44073,
+      "sha256": "6012e2f1b6932697a8577526a7e3d3f498a44320a180a06ae8e7f42205713f8a",
+      "gitBlobSHA": "51b26943c540f26b4c11e70e7aacab45cd24cdad",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/controls/cold_dependency_prepare_2eac59ff_v2.py"
+    },
+    {
+      "relativePath": "cold/controls/cold_dependency_prepare_2eac59ff-config-v2.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_dependency_prepare_2eac59ff-config-v2.json",
+      "bytes": 113639,
+      "sha256": "9005d2de72271ad5cd38367d2ee2b3966f145699bb54d0343b29c9a8779d9191",
+      "gitBlobSHA": "26752519a8f9aeac0f92a280e54df0e8a9256c89",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/controls/cold_dependency_prepare_2eac59ff-config-v2.json"
+    },
+    {
+      "relativePath": "cold/diffs/cold_dependency_prepare_2eac59ff_v2.py.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_dependency_prepare_2eac59ff_v2.py.diff",
+      "bytes": 17000,
+      "sha256": "d1a3eecdbecc37caf5422f45ec5dbdc036e4a8dc9db492c0f3f73de09361c846",
+      "gitBlobSHA": "6841662701c77906a86f5c0c6da5f14654405029",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/diffs/cold_dependency_prepare_2eac59ff_v2.py.diff"
+    },
+    {
+      "relativePath": "cold/diffs/cold_dependency_prepare_2eac59ff-config-v2.json.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_dependency_prepare_2eac59ff-config-v2.json.diff",
+      "bytes": 15472,
+      "sha256": "133237e838f02c96a9a2256c5e2b97efb84fab0f12f20eeec9e73361be5b96c5",
+      "gitBlobSHA": "c932357145da8c2dd4e14e4257602b8d7f382a60",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/diffs/cold_dependency_prepare_2eac59ff-config-v2.json.diff"
+    },
+    {
+      "relativePath": "cold/controls/cold_app_bft_2eac59ff_v2.py",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_app_bft_2eac59ff_v2.py",
+      "bytes": 44038,
+      "sha256": "0b26bab8b4a55035c4ed39f4b70a4edefae5452e65a545fb2f8c1de1eea50815",
+      "gitBlobSHA": "f054251c4ee66f52422963d0a4b8ead66e921f1d",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/controls/cold_app_bft_2eac59ff_v2.py"
+    },
+    {
+      "relativePath": "cold/controls/cold_app_bft_2eac59ff-config-v2.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/cold_app_bft_2eac59ff-config-v2.json",
+      "bytes": 113637,
+      "sha256": "6044ed54f7f8e708b4052ae120e3b7095aece95df588b189ba4ebc1020b49575",
+      "gitBlobSHA": "67ef214e1070e127f32962278f941e5fb4615beb",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/controls/cold_app_bft_2eac59ff-config-v2.json"
+    },
+    {
+      "relativePath": "cold/diffs/cold_app_bft_2eac59ff_v2.py.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_app_bft_2eac59ff_v2.py.diff",
+      "bytes": 16954,
+      "sha256": "e7875c649dc72dc1d39eab2945632a3e05aed761f766094bf18de47df8649ca7",
+      "gitBlobSHA": "0644b3419ac583bc2dbdf2d6aa32cafb122b6f54",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/diffs/cold_app_bft_2eac59ff_v2.py.diff"
+    },
+    {
+      "relativePath": "cold/diffs/cold_app_bft_2eac59ff-config-v2.json.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/cold_app_bft_2eac59ff-config-v2.json.diff",
+      "bytes": 15459,
+      "sha256": "e6ad7e66e6faf40a3e1405b345fe979c3f334515d5e15b6531adc108baed2f2d",
+      "gitBlobSHA": "efa6c3bac49c6de37306d68fff50b9f3f13beb2d",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/diffs/cold_app_bft_2eac59ff-config-v2.json.diff"
+    },
+    {
+      "relativePath": "cold/COLD-PREPARATION-REVIEW-V2.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/COLD-PREPARATION-REVIEW-V2.json",
+      "bytes": 13452,
+      "sha256": "0acd9c5e7aae7427aedb3c2e588b850b521dce85eb27b79008e9a2c93d6b651c",
+      "gitBlobSHA": "3f1b6a97ea366471ae383d1fad4348fb83379b32",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/COLD-PREPARATION-REVIEW-V2.json"
+    },
+    {
+      "relativePath": "cold/COLD-ADMISSION-SCOPE-ADDENDUM.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/COLD-ADMISSION-SCOPE-ADDENDUM.json",
+      "bytes": 1028,
+      "sha256": "9698ca47c6a2e027e00869a7f1ac8916d0f3139bc074ec9af03145e253effabb",
+      "gitBlobSHA": "46e315ffabac393313fe5e6e92288191b6bd3eef",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/COLD-ADMISSION-SCOPE-ADDENDUM.json"
+    },
+    {
+      "relativePath": "cold/NATIVE2-BINDING-PLAN.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/NATIVE2-BINDING-PLAN.json",
+      "bytes": 1807,
+      "sha256": "9d34d0f28e4c3746edf84657353e94f1d284b08214b40b91048e7accc4149adf",
+      "gitBlobSHA": "6f00c652d747d2cffe4ff5e534b8993d43969408",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/cold/NATIVE2-BINDING-PLAN.json"
+    },
+    {
+      "relativePath": "dispatch/launch_cold_advance_555c9cb6_v2.py",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/launch_cold_advance_555c9cb6_v2.py",
+      "bytes": 8803,
+      "sha256": "b6bd3020ba4687fcaba548f1f3cc780b9c536687402945f349d390d545237768",
+      "gitBlobSHA": "9a2e2b1a4c173631af9e3110287e11f8df9a0b33",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/launch_cold_advance_555c9cb6_v2.py"
+    },
+    {
+      "relativePath": "dispatch/diffs/launch_cold_advance_555c9cb6_v2.py.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/launch_cold_advance_555c9cb6_v2.py.diff",
+      "bytes": 8602,
+      "sha256": "3161e421d84f834a75d87cee3f6f81918a69003330d7a8cd3bef0de67c0175dc",
+      "gitBlobSHA": "fc65e27a0ed4c6a4041076cbe3e53045192024dc",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/diffs/launch_cold_advance_555c9cb6_v2.py.diff"
+    },
+    {
+      "relativePath": "dispatch/launch_cold_prepare_555c9cb6_v2.py",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/launch_cold_prepare_555c9cb6_v2.py",
+      "bytes": 8815,
+      "sha256": "0af8be0ab604ed9468020e8216557744b1743b19c620a3ba71116a34e028d65d",
+      "gitBlobSHA": "00fb468f4a2a15fdf7abb554588a7244aaa7ade2",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/launch_cold_prepare_555c9cb6_v2.py"
+    },
+    {
+      "relativePath": "dispatch/diffs/launch_cold_prepare_555c9cb6_v2.py.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/launch_cold_prepare_555c9cb6_v2.py.diff",
+      "bytes": 8641,
+      "sha256": "2114a3693b6ae35c2aefee2403105cbb20ef2fc3e90ab8b4906163ea51e6c70a",
+      "gitBlobSHA": "81003c6a55867dcc1ffe822403b1e73d4c10d987",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/diffs/launch_cold_prepare_555c9cb6_v2.py.diff"
+    },
+    {
+      "relativePath": "dispatch/launch_cold_build_555c9cb6_v2.py",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/launch_cold_build_555c9cb6_v2.py",
+      "bytes": 8780,
+      "sha256": "74920d5da23b4c2b3fe9c2fcfa52664d89c360e0aebf5b82d3a88c333812f5f5",
+      "gitBlobSHA": "850074f5c0acae7464da593c8d23d28d1b7cc864",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/launch_cold_build_555c9cb6_v2.py"
+    },
+    {
+      "relativePath": "dispatch/diffs/launch_cold_build_555c9cb6_v2.py.diff",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/launch_cold_build_555c9cb6_v2.py.diff",
+      "bytes": 8604,
+      "sha256": "14527abcb9fa03c92cccdd542c6377880200571b5130208a6aa66f9c6db417fe",
+      "gitBlobSHA": "8331474df7602b9463b43311ca9a7151433c753e",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/diffs/launch_cold_build_555c9cb6_v2.py.diff"
+    },
+    {
+      "relativePath": "dispatch/DISPATCH-PREPARATION-REVIEW-V2.json",
+      "sourcePath": "/mnt/development/projects/agent-evidence/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/DISPATCH-PREPARATION-REVIEW-V2.json",
+      "bytes": 8610,
+      "sha256": "ec9c59cde1a5375c2169747fac6c17ee3cee9cce9d468fd8c2e02b49702ac0aa",
+      "gitBlobSHA": "f18ac602efa8ec4de24a29d29f3f351a21cdb1c1",
+      "host": "gcp",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/dispatch/DISPATCH-PREPARATION-REVIEW-V2.json"
+    },
+    {
+      "relativePath": "create/controls/owned_ipad_create_ready_555c9cb6.py",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned_ipad_create_ready_555c9cb6.py",
+      "bytes": 17727,
+      "sha256": "765c4d24eb0cda8e6b8ddb3911d1e1eacd5f404190149815c2b770c63cbffcb0",
+      "gitBlobSHA": "ea74ce95411e0bc8cd5715ca53e7b32166fe3e0c",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/create/controls/owned_ipad_create_ready_555c9cb6.py"
+    },
+    {
+      "relativePath": "create/controls/owned-ipad-create-ready-555c9cb6-config.json",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned-ipad-create-ready-555c9cb6-config.json",
+      "bytes": 59687,
+      "sha256": "f05c38e48e91c18053bf367144a9cd55e259b9261b3e30769a656011e9caa54e",
+      "gitBlobSHA": "f1e119cb9fc0cf8694926c7751e2c28f422b2d0a",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/create/controls/owned-ipad-create-ready-555c9cb6-config.json"
+    },
+    {
+      "relativePath": "create/diffs/owned_ipad_create_ready_555c9cb6.py.diff",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/owned_ipad_create_ready_555c9cb6.py.diff",
+      "bytes": 4830,
+      "sha256": "135973aa7e5288481ed1a3b04fe5675a5dab90741832b07f7251d0cae3995cf5",
+      "gitBlobSHA": "eb4ab92c1971bf40f1919123b255081c8741de8b",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/create/diffs/owned_ipad_create_ready_555c9cb6.py.diff"
+    },
+    {
+      "relativePath": "create/diffs/owned-ipad-create-ready-555c9cb6-config.json.diff",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/owned-ipad-create-ready-555c9cb6-config.json.diff",
+      "bytes": 23684,
+      "sha256": "a8610501e5fc2e1bc22d12ec394fbacbe59aaf1cfddf9205ce9ce51dccd49f71",
+      "gitBlobSHA": "8e05fd62d67a0109d3cf9c3e0085dbe5ded969f8",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/create/diffs/owned-ipad-create-ready-555c9cb6-config.json.diff"
+    },
+    {
+      "relativePath": "create/DEVICE-CREATOR-REVIEW.json",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/DEVICE-CREATOR-REVIEW.json",
+      "bytes": 5358,
+      "sha256": "d8948bf20f94e3ebb338071db547c09acfcb8f7cc39a656280d78b892e6eb73a",
+      "gitBlobSHA": "51f2603e36d19390c482769fdc92262eb910bd8c",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/create/DEVICE-CREATOR-REVIEW.json"
+    },
+    {
+      "relativePath": "create/IPHONE-CREATE-PLAN-HELD.json",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/IPHONE-CREATE-PLAN-HELD.json",
+      "bytes": 425,
+      "sha256": "f1a97fd3dfcf1b7c764546fdea888f4821642a8c6c5215f3685f2d05330adf43",
+      "gitBlobSHA": "4546046e541f44d120e25d2404e9a373883d7b77",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/create/IPHONE-CREATE-PLAN-HELD.json"
+    },
+    {
+      "relativePath": "qualified-inputs/owned_source_process_mac_v3_earlyexit.py",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/owned_source_process_mac_v3_earlyexit.py",
+      "bytes": 15769,
+      "sha256": "05a0a24dc6c22c5df4a18183d8573a7eb4b6c2301255126c1f20356c3dbba1f9",
+      "gitBlobSHA": "11edc6ed0735a358d0c7d1a5c3b67e4fbccf0f5b",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/owned_source_process_mac_v3_earlyexit.py"
+    },
+    {
+      "relativePath": "qualified-inputs/darwin_owned_rss.c",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/darwin_owned_rss.c",
+      "bytes": 4390,
+      "sha256": "1b877b348fe4e535d16b23a6040fb66d02a448314fc6f8ebb1e80721ca9b2bec",
+      "gitBlobSHA": "37e324f1ad7baab1518bb5fbb982d88eb8815656",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/darwin_owned_rss.c"
+    },
+    {
+      "relativePath": "qualified-inputs/compiler-inputs.git-tree.original.txt",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/compiler-inputs.git-tree.original.txt",
+      "bytes": 56692,
+      "sha256": "8a7a11daa6d4c1ea62f70ed4908812e1d5ba19628053ae9bc15d2f1e8f12c06b",
+      "gitBlobSHA": "68acc921c434c840bfe8cbbb6ad3f5ec236812a8",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/compiler-inputs.git-tree.original.txt"
+    },
+    {
+      "relativePath": "qualified-inputs/compiler-production-inputs.json",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/compiler-production-inputs.json",
+      "bytes": 68835,
+      "sha256": "316cf4b61d32745462cfef2987c585ea55ceac4cf68d85cdf966a53ac8c284fa",
+      "gitBlobSHA": "0bc5cd39ad19e35d77d19ecbc0ffb33c26c5e013",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/compiler-production-inputs.json"
+    },
+    {
+      "relativePath": "qualified-inputs/ios-tracked-file-sha256-2eac59ff.json",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/ios-tracked-file-sha256-2eac59ff.json",
+      "bytes": 52438,
+      "sha256": "cee7c0fdf77b18a3b39a0190575c35d42bdb7269cae106f7025634f22989f4be",
+      "gitBlobSHA": "37f3bb7d2ff9c2f53eaeb97ae86013400b168d7d",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/ios-tracked-file-sha256-2eac59ff.json"
+    },
+    {
+      "relativePath": "qualified-inputs/documentation-receipt.json",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/preparation01/controls/documentation-receipt.json",
+      "bytes": 251,
+      "sha256": "e785d0b225feb9868bd9a67eac06ae34104da6087ccbc561554701d08049bd07",
+      "gitBlobSHA": "dee0ebfdf71b7301ed3488d9fa8ced2b6a83d0af",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/documentation-receipt.json"
+    },
+    {
+      "relativePath": "qualified-inputs/owned_source_process_mac_v2.py",
+      "sourcePath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/device-create-preparation01/controls/owned_source_process_mac_v2.py",
+      "bytes": 14019,
+      "sha256": "e6c8c1ef87c47477d5ae67f9f45ee43a965f88286e399dd138a9b6da980a3f7a",
+      "gitBlobSHA": "0545f869f7c4cfc4767ca69341ee0f4d1a0f1cc7",
+      "host": "mac2",
+      "repositoryPath": "qa/cherri-tamar-cold-preparation-555c9cb6/qualified-inputs/owned_source_process_mac_v2.py"
+    }
+  ],
+  "originalFileCount": 35,
+  "originalBytes": 971671,
+  "literalPrivateKeyTokenScan": {
+    "scannedFiles": 35,
+    "findings": 0,
+    "actualEnvironmentDumpIncluded": false
+  },
+  "excluded": {
+    "binaryProducts": true,
+    "sourceBundles": true,
+    "coreArchives": true,
+    "xcresult": true,
+    "signingMaterial": true,
+    "credentials": true
+  },
+  "sourceAdvanced": false,
+  "BFTStarted": false,
+  "simulatorCreated": false,
+  "nativeTestsStarted": false,
+  "manualCIDispatch": false,
+  "release": false
+}

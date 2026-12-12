@@ -1,0 +1,38 @@
+{
+  "diagnosticsOFF": true,
+  "executionAuthorized": false,
+  "forbiddenInheritedEnvironment": [
+    "CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS",
+    "TEST_RUNNER_CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS",
+    "CHERRI_UI_LANGUAGE",
+    "CHERRI_UI_APPEARANCE",
+    "TEST_RUNNER_CHERRI_UI_LANGUAGE",
+    "TEST_RUNNER_CHERRI_UI_APPEARANCE"
+  ],
+  "noNativeExecutionFromThisDraft": true,
+  "phaseForecast": {
+    "RAMGiB": 4,
+    "basis": "Unchanged4GiB full owned physical/2GiB NEW and2GiB client RSS; aggregate report-only. Only two actual failed Session methods on diagnostic69d; prior4a original2/Core7 PASS not replayed.",
+    "incrementalDiskGiB": 2
+  },
+  "phaseWholeSeconds": 1200,
+  "preservedRawControllerDraft": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/focused-session-preparation/native2_session_acceptance_555c9cb6.py",
+  "rawRunfileExpectedPath": "/Users/m1/builds/cherri-tamar-555c9cb6/qa/cold-native-2eac59ff/cache/derived/Build/Products/Cherri_iphonesimulator27.0-arm64.xctestrun",
+  "rawRunfileMustRemainUnmodified": true,
+  "selectedTests": [
+    "CherriTests/CherriSourceEditorSessionTests/testActualNativeFindReplacePublishesSourceAndRetainsKeyboardUndo",
+    "CherriTests/CherriSourceEditorSessionTests/testCoalescedParameterSessionPreservesExactSourceAndNativePositions"
+  ],
+  "source": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "status": "HELD_PENDING_ACTUAL_BFT_AND_NATIVE_BINDINGS",
+  "testAggregateSeconds": 600,
+  "testCaseSeconds": 180,
+  "testCount": 2,
+  "unsealedBindings": [
+    "actual cold BFT phase receipt and products/sourcepins/raw runfile SHA256",
+    "actual fresh resource/paired peer admission",
+    "actual simulator custody chain and prior owner closure",
+    "actual warm installed app path/producer identity",
+    "final root review and phase authorization"
+  ]
+}
