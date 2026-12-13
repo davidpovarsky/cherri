@@ -93,7 +93,27 @@ func TestCherri(_ *testing.T) {
 	}
 }
 
+// The CLI mutates global flags, action definitions and parser declarations
+// across resetParser. Exercise each CLI operation in a fresh process while
+// keeping the same test assertions and the generated Shortcut files.
+func runFreshCLI(t *testing.T) bool {
+	t.Helper()
+	if os.Getenv("CHERRI_TEST_CHILD") == t.Name() {
+		return false
+	}
+	cmd := exec.Command(os.Args[0], "-test.run=^"+t.Name()+"$", "-test.v")
+	cmd.Env = append(os.Environ(), "CHERRI_TEST_CHILD="+t.Name())
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("CLI operation: %v", err)
+	}
+	return true
+}
+
 func TestCherriNoSign(t *testing.T) {
+	if runFreshCLI(t) {
+		return
+	}
 	args.Args["skip-sign"] = ""
 	TestCherri(t)
 }
@@ -149,6 +169,9 @@ func TestPackages(t *testing.T) {
 }
 
 func TestDecomp(t *testing.T) {
+	if runFreshCLI(t) {
+		return
+	}
 	defer resetParser()
 
 	fmt.Println("Decompiling...")
@@ -175,11 +198,14 @@ func TestDecomp(t *testing.T) {
 //
 //	go test -run TestCherriNoSign && go test -run TestRoundTrip
 func TestRoundTrip(t *testing.T) {
+	if runFreshCLI(t) {
+		return
+	}
 	args.Args["no-ansi"] = ""
 
 	// Chosen because their plist structures are within the decompiler's action handlers.
 	var candidates = []string{
-		"tests/calc_unsigned.shortcut",
+		"tests/math_unsigned.shortcut",
 		"tests/numbers_unsigned.shortcut",
 		"tests/repeats_unsigned.shortcut",
 		"tests/conditionals_unsigned.shortcut",
@@ -210,14 +236,7 @@ func TestRoundTrip(t *testing.T) {
 }
 
 func TestActionIdentifiers(t *testing.T) {
-	// The fixture also runs in TestCherriNoSign. The parser keeps user
-	// declarations across resetParser(), so give this assertion a fresh CLI.
-	if os.Getenv("CHERRI_IDENTIFIER_CHILD") != "1" {
-		cmd := exec.Command(os.Args[0], "-test.run=^TestActionIdentifiers$")
-		cmd.Env = append(os.Environ(), "CHERRI_IDENTIFIER_CHILD=1")
-		if out, err := cmd.CombinedOutput(); err != nil {
-			t.Fatalf("isolated identifier check: %v\n%s", err, out)
-		}
+	if runFreshCLI(t) {
 		return
 	}
 	args.Args["no-ansi"] = ""

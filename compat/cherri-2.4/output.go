@@ -50,6 +50,20 @@ func getOutputPath(name string) string {
 
 // createShortcut writes the Shortcut files to disk and signs them if the unsigned argument is not unused.
 func createShortcut() {
+	// A consumer staging an unsigned build must never discover output from a
+	// source-defined workflow name or replace a file next to the input.
+	if args.Using("unsigned-output") {
+		if !args.Using("skip-sign") || args.Using("debug") || args.Using("output") {
+			exit("--unsigned-output requires --skip-sign without --debug or --output")
+		}
+		f, err := os.OpenFile(args.Value("unsigned-output"), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0600)
+		handle(err)
+		encodeErr := plist.NewEncoder(f).Encode(shortcut)
+		closeErr := f.Close()
+		handle(encodeErr)
+		handle(closeErr)
+		return
+	}
 	outputPath = getOutputPath(workflowName + ".shortcut")
 	var relativeFile = fmt.Sprintf("%s%s", relativePath, workflowName)
 	if args.Using("debug") {

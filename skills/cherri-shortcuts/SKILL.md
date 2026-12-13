@@ -74,6 +74,16 @@ execution.
 sh "$SKILL_DIR/scripts/search-docs.sh" "topic"
 ```
 
+For an existing official 2.4 source only, use the paired build from
+`scripts/build-cherri-compilers` in the fork and set `CHERRI_UPSTREAM_BIN` to
+the absolute `cherri-2.4` path. Keep the verified V2 installation in place. Use the official syntax and catalog for that
+source. This opt-in supports unsigned compilation only. Keep native edits,
+action discovery for V2, and signing on the default V2 route.
+
+```sh
+sh "$SKILL_DIR/scripts/build.sh" official.cherri staged.shortcut --unsigned --compiler=upstream-2.4
+```
+
 4. Write a `.cherri` source file using Cherri Language v2.0:
    - Use `let` for immutable bindings and `var` for mutable variables. Never use `@variable` or `const` (legacy syntax will be rejected with `E_LEGACY_SYNTAX`).
    - Use `f"Hello {name}"` for string interpolation. Braces in plain strings `"..."` are literal.
