@@ -408,6 +408,13 @@ struct NativeSourceVariableChoice: Identifiable, Sendable {
     let name: String
     var id: Data { Data(name.utf8) }
 
+    static func choices(from completions: [CherriCompletionItem]) -> [Self] {
+        // CherriComplete preserves the service's mobile kind values, not LSP
+        // CompletionItemKind. Lexical bindings (including function arguments)
+        // are Variable=1; Parameter=2 is an argument label, not a value.
+        choices(from: completions.filter { $0.kind == 1 }.map(\.label))
+    }
+
     static func choices(from names: [String]) -> [Self] {
         var seen = Set<Data>()
         return names.filter { NativeSourceExpressionIndex.identifier($0) && seen.insert(Data($0.utf8)).inserted }

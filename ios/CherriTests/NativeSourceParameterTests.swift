@@ -195,6 +195,49 @@ final class NativeSourceParameterTests: XCTestCase {
         XCTAssertNotEqual(choices[0].id, choices[1].id)
     }
 
+    func testVariableChoicesUseMobileKindsInsteadOfLSPKinds() {
+        let items = [
+            CherriCompletionItem(label: "show", kind: 0),
+            CherriCompletionItem(label: "selected", kind: 1),
+            CherriCompletionItem(label: "input", kind: 2, insertText: "input: "),
+            CherriCompletionItem(label: "Color", kind: 3),
+            CherriCompletionItem(label: "return", kind: 4),
+            CherriCompletionItem(label: "repeat", kind: 5),
+            CherriCompletionItem(label: "Record", kind: 6),
+            CherriCompletionItem(label: "lspConstant", kind: 21),
+            CherriCompletionItem(label: "futureKind", kind: 999),
+            CherriCompletionItem(label: "selected", kind: 1),
+            CherriCompletionItem(label: "not a binding", kind: 1)
+        ]
+        XCTAssertEqual(NativeSourceVariableChoice.choices(from: items).map(\.name), ["selected"])
+    }
+
+    func testMobileVariableChoicesPreserveExactUnicodeSpellings() {
+        let composed = "caf\u{00e9}", decomposed = "cafe\u{0301}"
+        let items = [
+            CherriCompletionItem(label: composed, kind: 1),
+            CherriCompletionItem(label: decomposed, kind: 1),
+            CherriCompletionItem(label: composed, kind: 1),
+            CherriCompletionItem(label: "\u{05e9}\u{05dc}\u{05d5}\u{05dd}", kind: 1)
+        ]
+        let choices = NativeSourceVariableChoice.choices(from: items)
+        XCTAssertEqual(choices.count, 3)
+        XCTAssertEqual(Set(choices.map(\.id)), Set(items.map { Data($0.label.utf8) }))
+    }
+
+    @MainActor
+    func testRealMobileVariableChoicesIncludeFunctionBindings() async throws {
+        let source = "function greet(person: Text) -> Void {\n    let local = \"hello\"\n    show(person)\n}\nlet outer = \"world\"\ngreet(outer)\n"
+        let items = try await CherriCompiler.complete(source: source, line: 3, column: 10)
+        let choices = NativeSourceVariableChoice.choices(from: items)
+        XCTAssertTrue(choices.contains { $0.name == "person" },
+                      "A lexical function argument must be available as a value")
+        XCTAssertTrue(choices.contains { $0.name == "local" },
+                      "The current function's local binding must be available")
+        XCTAssertFalse(choices.contains { ["show", "Text", "input"].contains($0.name) },
+                       "Actions, types and named-argument labels are not variable values")
+    }
+
     func testNestedCompletionContextUsesCurrentDraftAndUTF8Offset() throws {
         let prefix = "// \u{05e9}\u{05dc}\u{05d5}\u{05dd}\nlet values = "
         let original = "[\"old\", [0]]", suffix = "\nshow(values)\n"

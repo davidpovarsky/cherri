@@ -256,10 +256,7 @@ struct NativeSourceExpressionView: View {
             let col = (lines.last ?? "").utf16.count + 1
             let values = (try? await CherriCompiler.complete(source: context, line: line, column: col)) ?? []
             guard !Task.isCancelled else { return }
-            // LSP CompletionItemKind: variable=6, field=5, constant=21.
-            candidates = NativeSourceVariableChoice.choices(
-                from: values.filter { [5,6,21].contains($0.kind) }.map(\.label)
-            )
+            candidates = NativeSourceVariableChoice.choices(from: values)
         }
     }
 
