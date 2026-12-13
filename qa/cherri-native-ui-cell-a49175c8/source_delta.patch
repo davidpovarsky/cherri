@@ -1,0 +1,61 @@
+--- a/qa/cherri-native-ui-cell-555c9cb6/candidate/native_ui_cell.py
++++ b/qa/cherri-native-ui-cell-a49175c8/native_ui_cell_a49175c8.py
+@@ -8,7 +8,7 @@
+ import re
+ from pathlib import Path
+ 
+-SOURCE = "2eac59ff74d219ea8521c38f40ecbb01aa278bff"
++SOURCE = "37020c4315cf2284ba0efb4fd3abc65cd218910f"
+ RECOVERY_CLASS = "CherriUITests/NativeCrossScopeSourceEditingUITests/"
+ RECOVERY_FAMILIES = (
+     "testRecoveryShowWrapWithoutFinalNewline",
+@@ -26,6 +26,7 @@
+     "testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+     "testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+     "testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused",
++    "testScriptParameterListAndReentryKeepPublishedDraftAndSingleUndo",
+ )) + ("CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",) + tuple(
+     "CherriUITests/NativeSelectionCatalogUITests/" + name for name in (
+         "testSelectedHeadersMoveAtomicallyWithSharedUndoRedo",
+@@ -46,7 +47,7 @@
+     cell = cfg["uiCell"]
+     require(set(cell) == {"shardID", "deviceID", "deviceTypeIdentifier", "deviceFamily",
+                           "language", "appearance", "selectedTests"}, "EXACT_CELL_FIELDS")
+-    require(cfg["source"] == SOURCE, "FROZEN_QA_SOURCE_2EAC_REQUIRED")
++    require(cfg["source"] == SOURCE, "FROZEN_QA_SOURCE_37020C43_REQUIRED")
+     require(cell["language"] in ("he", "en") and cell["appearance"] in ("light", "dark"), "CELL_LANGUAGE_APPEARANCE")
+     require(cell["deviceFamily"] in ("iPhone", "iPad"), "CELL_DEVICE_FAMILY")
+     require(re.fullmatch(r"[A-F0-9]{8}(?:-[A-F0-9]{4}){3}-[A-F0-9]{12}", cell["deviceID"]) is not None
+--- a/qa/cherri-native-ui-cell-555c9cb6/candidate/native24_ui_cell_555c9cb6.py
++++ b/qa/cherri-native-ui-cell-a49175c8/native24_ui_cell_a49175c8.py
+@@ -5,7 +5,7 @@
+ sys.dont_write_bytecode=True
+ os.umask(0o077)
+ CONTROL=Path(__file__).resolve().parent
+-CFG=json.loads((CONTROL/'native-ui-cell-555c9cb6-config.json').read_text())
++CFG=json.loads((CONTROL/'native-ui-cell-a49175c8-config.json').read_text())
+ BASE=Path(CFG['base']);SRC=Path(CFG['sourcePath'])
+ PHASE=sys.argv[1] if len(sys.argv)==2 else ''
+ assert PHASE == 'test'
+@@ -27,7 +27,7 @@
+  'owner':CFG['owner'],'run':CFG['run'],'conversation':CFG['conversation'],
+  'startedAt':owner.utc(),'controllerPID':os.getpid(),'stages':[],
+  'automaticCleanup':False,'noCoreProducer':True,'noSigning':True,
+- 'configurationSHA256':hashlib.sha256((CONTROL/'native-ui-cell-555c9cb6-config.json').read_bytes()).hexdigest(),
++ 'configurationSHA256':hashlib.sha256((CONTROL/'native-ui-cell-a49175c8-config.json').read_bytes()).hexdigest(),
+  'selectedTests':METHODS,'plan':PLAN}
+ CELL=None;cell_adapter=None
+ PHYSICAL_METRIC=None
+@@ -604,9 +604,9 @@
+   BUDGET=budget
+   require(os.uname().nodename==CFG['macHost'] and os.getuid()==501,'PINNED_MAC_HOST_UID')
+   require(BASE.resolve()==BASE and CONTROL==BASE/'controls','EXACT_PRIVATE_NAMESPACE')
+-  require(digest(CONTROL/'native-ui-cell-555c9cb6-config.json')=='REVIEW_REQUIRED_CELL_CONFIGURATION_SHA256','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
+-  require(digest(CONTROL/'native_ui_cell.py')=='eb628156a63a395c7d5c2f1bf67fad2fbd8078e465b4b88c1e8e6b9515e32f13','EXACT_REVIEWED_UI_CELL_HELPER')
+-  cell_spec=importlib.util.spec_from_file_location('cherri_native_ui_cell',CONTROL/'native_ui_cell.py')
++  require(digest(CONTROL/'native-ui-cell-a49175c8-config.json')=='REVIEW_REQUIRED_CELL_CONFIGURATION_SHA256','EXACT_REVIEWED_CANDIDATE_CONFIGURATION')
++  require(digest(CONTROL/'native_ui_cell_a49175c8.py')=='65f2666dc89b793890c5095cbfc328d6d8e97824cc27ff332f80cddd17d7a3bc','EXACT_REVIEWED_UI_CELL_HELPER')
++  cell_spec=importlib.util.spec_from_file_location('cherri_native_ui_cell',CONTROL/'native_ui_cell_a49175c8.py')
+   cell_adapter=importlib.util.module_from_spec(cell_spec);cell_spec.loader.exec_module(cell_adapter)
+   CELL=cell_adapter.validate_scope(CFG,METHODS,DEVICE)
+   manager=text('bootstrap-managername',['/bin/launchctl','managername'],10).strip()

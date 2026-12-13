@@ -1,0 +1,75 @@
+{
+  "status": "QA_SOURCE_SUCCESSOR_NOT_RUNTIME_ACCEPTANCE",
+  "applicationSource": "37020c4315cf2284ba0efb4fd3abc65cd218910f",
+  "parentQASource": "2085537485571cb73ce29604f400c678ecc38efd",
+  "includesOwnManifest": false,
+  "files": [
+    {
+      "path": "CHANGED_BOUNDARY_RESULTS.json",
+      "bytes": 1404,
+      "sha256": "a7a9f8a2ff7e25a79c061bbbc8ebd0628b1c58cbe2ff6535bd9ad0df8b1236ef",
+      "gitBlobSHA": "25067a0444cde8670539d6bfd832b5bd191984ea"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4439,
+      "sha256": "d13687c99a86650312ed79337e84d1d4f72bbb7dd121e0437ec23c7cb0af8945",
+      "gitBlobSHA": "683a525e933efc3161acc6faffe9bd268d9d34a4"
+    },
+    {
+      "path": "SOURCE_REVIEW.json",
+      "bytes": 2603,
+      "sha256": "ba3c0c19d46cac0effc0861f4482552469aa3c2fcd6a84c3a7847fd801863a6c",
+      "gitBlobSHA": "4d026f7a17f18ca976e24c70bb8e89158b8df635"
+    },
+    {
+      "path": "changed-boundary.stderr.original",
+      "bytes": 690,
+      "sha256": "b82e18ffbf8916022cf6f112bd4bd876e7223e4c706f64cc8ce4d5b63179bfd2",
+      "gitBlobSHA": "99ba4bb748ebedf56a122491ad3f3685217ee72c"
+    },
+    {
+      "path": "changed-boundary.stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "native24_ui_cell_a49175c8.py",
+      "bytes": 59387,
+      "sha256": "a0eb77c7d21cfff784cd2068261f6926efea4ff53417e9083e655bd24faf0b3e",
+      "gitBlobSHA": "2b2c283c7aafd3f72647d3487bc198405e804429"
+    },
+    {
+      "path": "native_ui_cell_a49175c8.py",
+      "bytes": 9714,
+      "sha256": "65f2666dc89b793890c5095cbfc328d6d8e97824cc27ff332f80cddd17d7a3bc",
+      "gitBlobSHA": "3922939bfdc08a903facf6dce8d6e6466075a64b"
+    },
+    {
+      "path": "prepare_successor.py",
+      "bytes": 5233,
+      "sha256": "901607294e08cbfd7282c249d38ac45f98162ba2f3c5860f9ff3f92e5686fade",
+      "gitBlobSHA": "29986605bf603613c4218c463df59d14402a7ed4"
+    },
+    {
+      "path": "source_delta.patch",
+      "bytes": 4041,
+      "sha256": "2eb85033ccd1cb49b71c6db3dfaca431ce996b60033bec682f3ec4681c646984",
+      "gitBlobSHA": "83d222244b0f7a5d97ea1af803583615d8c0726f"
+    },
+    {
+      "path": "test_changed_boundary.py",
+      "bytes": 2726,
+      "sha256": "8eddb35a537d6aa24db03dc6bf8a1307497d369e731836d23e0b8ca3b688f423",
+      "gitBlobSHA": "ee06c509fdc80bbc818613ce7657c13f07d78b99"
+    }
+  ],
+  "totalBytesExcludingManifest": 90237,
+  "newBoundaryMethods": 4,
+  "original32ControlsReplayed": false,
+  "nativeTestsExecuted": 0,
+  "cellAcceptance": null,
+  "environmentReceipt": null,
+  "rootVisualReview": null
+}
