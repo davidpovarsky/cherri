@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 import re
 
-PIN = "b9e13793999165253e39be7f918b5d4dadf0eb75"
-INPUT_SHA256 = {'render.ts': '79597088245994603eb2c0bfc1d5bc226b47bcb8c3a18fb0dd45635e9e729a32', 'value.ts': 'e3de98582b84486ee8655597b5506295c58854ed88085682063ba8e33683befb'}
+PIN = "692c5938261b72a18617f02165b6d878407a8cba"
+INPUT_SHA256 = {'render.ts': '1ce81df44856438f706cd6e2b294230f52a940fda4d3e37456083711902a36b7', 'value.ts': '15437f781dec8c62ab3235e32277c04669aeb0593555f1c2a6dd0a37fdd7d630'}
 
 
 def extract(value, render):

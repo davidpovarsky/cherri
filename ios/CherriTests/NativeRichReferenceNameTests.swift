@@ -8,7 +8,7 @@ final class NativeRichReferenceNameTests: XCTestCase {
 
     private func context(actions: [NativeShortcutAction] = []) throws -> NativeRichValue.Context {
         let metadata = try XCTUnwrap(NativeVariablePresentationMetadata.bundled)
-        XCTAssertEqual(metadata.source, "davidpovarsky/preview-shortcut@3c8e19cb2c331d0572394fcbd3a1b385dfaaf3a3")
+        XCTAssertEqual(metadata.source, "davidpovarsky/preview-shortcut@692c5938261b72a18617f02165b6d878407a8cba")
         return NativeRichValue.Context(actions: actions, metadata: metadata)
     }
 

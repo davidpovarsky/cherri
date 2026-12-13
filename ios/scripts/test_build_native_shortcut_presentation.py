@@ -2,7 +2,7 @@
 
 These controls install nothing and give no generated-byte or native-app credit.
 The interpreter-routing control uses bounded local shell fixtures; the separate
-future real generation comparison must cover the exact 106 + 1 output union.
+future real generation comparison must cover the exact 112 + 1 output union.
 """
 import hashlib
 import importlib.util
