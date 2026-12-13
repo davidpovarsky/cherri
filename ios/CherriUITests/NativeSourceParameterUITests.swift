@@ -58,7 +58,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         // Translate chrome only, preserving every authored byte after the prefix.
         if value.hasPrefix("Value: ") { return "ערך: " + String(value.dropFirst("Value: ".count)) }
         if value.hasPrefix("Key: ") { return "מפתח: " + String(value.dropFirst("Key: ".count)) }
-        return ["Dictionary": "מילון", "Expression": "ביטוי", "Close": "סגירה",
+        return ["Dictionary": "מילון", "Expression": "ביטוי", "Close": "סגירה", "Done": "סיום",
                 "Source Expression": "ביטוי בקוד המקור", "Remove item": "הסרת פריט",
                 "Code": "קוד", "Preview": "תצוגה מקדימה",
                 "Enter a single valid Cherri expression.": "יש להזין ביטוי תקין אחד בשפת Cherri."][value] ?? value
@@ -418,6 +418,87 @@ final class NativeSourceParameterUITests: XCTestCase {
         if !persisted { attachFullSourceObservation("Full reopened source at persistence mismatch") }
         XCTAssertTrue(persisted, "Closing and reopening the same real document must preserve every edited UTF-16 unit")
         print("[CHERRI_NATIVE_COLLECTION_PERSISTENCE] nativeCloseAndReopen=true exactSourcePreserved=\(persisted)")
+    }
+
+    func testScriptParameterListAndReentryKeepPublishedDraftAndSingleUndo() throws {
+        let prefix = "// שלום🍒\nshow("
+        let suffix = ")\n"
+        let original = "\"old\""
+        let source = prefix + original + suffix
+        let published = prefix + "\"published\"" + suffix
+        let continued = prefix + "\"publishedAgain\"" + suffix
+        // The browser retains the original UTF-8 region across publications,
+        // including when the replacement has a different byte length.
+        let regionID = "nativeSourceRegion_\(prefix.utf8.count):\(prefix.utf8.count + original.utf8.count)"
+        continueAfterFailure = false
+        app = XCUIApplication()
+        try launchFixtureApp()
+        let editor = try openFixture(source: source)
+        expectCollectionDocument(editor, source)
+        let build = try button("buildButton")
+        XCTAssertTrue(wait { build.isEnabled })
+        build.tap()
+        XCTAssertTrue(wait(15) { self.app.staticTexts["compiledStatusText"].exists })
+        // Keep the real code pane exposed while the parameter sheet publishes.
+        try button("workspaceDisplayModeMenu").tap()
+        try button("workspaceMode_both").tap()
+        try button("nativeSourceParameters").tap()
+        let originalRow = try button(regionID)
+        XCTAssertTrue(originalRow.label.contains("\"old\""))
+        originalRow.tap()
+
+        let inputs = app.descendants(matching: .any).matching(identifier: "nativeSourceScalarInput")
+        XCTAssertTrue(wait { self.visible(inputs) != nil })
+        let firstInput = try XCTUnwrap(visible(inputs))
+        XCTAssertEqual(firstInput.value as? String, "old")
+        firstInput.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        firstInput.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3) + "published")
+        XCTAssertTrue(wait { (firstInput.value as? String) == "published" })
+        expectCollectionDocument(editor, published)
+
+        // Use the native Back action before Done, retaining the same browser
+        // and immutable compilation rather than opening a new preview sheet.
+        try button("BackButton").tap()
+        let publishedRow = try button(regionID)
+        XCTAssertTrue(wait { publishedRow.label.contains("\"published\"") },
+                      "The retained Script Parameters list must show the acknowledged publication")
+        XCTAssertFalse(publishedRow.label.contains("\"old\""))
+        attachCollectionState("Script Parameters reflects the first published edit")
+        publishedRow.tap()
+
+        XCTAssertTrue(wait { self.visible(inputs) != nil })
+        let reopenedInput = try XCTUnwrap(visible(inputs))
+        XCTAssertEqual(reopenedInput.value as? String, "published",
+                       "Reopening the same original region must begin with its published draft")
+        reopenedInput.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        reopenedInput.typeText("Again")
+        XCTAssertTrue(wait { (reopenedInput.value as? String) == "publishedAgain" })
+        expectCollectionDocument(editor, continued)
+        try button("BackButton").tap()
+        let continuedRow = try button(regionID)
+        XCTAssertTrue(wait { continuedRow.label.contains("\"publishedAgain\"") },
+                      "A second edit must publish through the unchanged original source anchor")
+        attachCollectionState("Script Parameters reflects the continued edit after reentry")
+        try button("Done").tap()
+        try paneButton("code").tap()
+        expectCollectionDocument(editor, continued)
+
+        try button("workspaceOptionsButton").tap()
+        let undo = try button("undoSourceButton")
+        XCTAssertTrue(undo.isEnabled)
+        undo.tap()
+        expectCollectionDocument(editor, source)
+        XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists })
+        try button("workspaceOptionsButton").tap()
+        let redo = try button("redoSourceButton")
+        XCTAssertTrue(redo.isEnabled)
+        redo.tap()
+        expectCollectionDocument(editor, continued)
+        XCTAssertFalse(app.staticTexts["compiledStatusText"].exists)
+        XCTAssertFalse(app.webViews.firstMatch.exists)
+        attachCollectionState("One Redo restores both edits made through the same browser")
     }
 
     func testFunctionBodyParameterCardPreservesDeclarationCallAndUndo() throws {
