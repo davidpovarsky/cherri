@@ -1,0 +1,31 @@
+{
+  "scope": "only changed frozen-source and added-selector boundary",
+  "startedAt": "2026-12-13T04:04:53.059407+00:00",
+  "completedAt": "2026-12-13T04:04:53.139422+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "test_changed_boundary.py"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 0.08000031200208468,
+  "sourcesBefore": {
+    "native_ui_cell_a49175c8.py": "65f2666dc89b793890c5095cbfc328d6d8e97824cc27ff332f80cddd17d7a3bc",
+    "native24_ui_cell_a49175c8.py": "a0eb77c7d21cfff784cd2068261f6926efea4ff53417e9083e655bd24faf0b3e",
+    "test_changed_boundary.py": "8eddb35a537d6aa24db03dc6bf8a1307497d369e731836d23e0b8ca3b688f423"
+  },
+  "sourcesAfter": {
+    "native_ui_cell_a49175c8.py": "65f2666dc89b793890c5095cbfc328d6d8e97824cc27ff332f80cddd17d7a3bc",
+    "native24_ui_cell_a49175c8.py": "a0eb77c7d21cfff784cd2068261f6926efea4ff53417e9083e655bd24faf0b3e",
+    "test_changed_boundary.py": "8eddb35a537d6aa24db03dc6bf8a1307497d369e731836d23e0b8ca3b688f423"
+  },
+  "sourceUnchanged": true,
+  "methodCount": 4,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "b82e18ffbf8916022cf6f112bd4bd876e7223e4c706f64cc8ce4d5b63179bfd2",
+  "original32ControlsReplayed": false,
+  "nativeTestsExecuted": 0,
+  "cellAcceptance": null,
+  "environmentReceipt": null,
+  "rootVisualReview": null
+}

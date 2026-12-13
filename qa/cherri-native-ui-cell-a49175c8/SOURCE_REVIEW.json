@@ -1,0 +1,84 @@
+{
+  "status": "SOURCE_PREPARATION_NOT_NATIVE_ACCEPTANCE",
+  "applicationSource": "37020c4315cf2284ba0efb4fd3abc65cd218910f",
+  "previousApplicationSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "originalInputsSHA256": {
+    "native_ui_cell.py": "eb628156a63a395c7d5c2f1bf67fad2fbd8078e465b4b88c1e8e6b9515e32f13",
+    "native24_ui_cell_555c9cb6.py": "3e8ac350d80b9da68e29fef92501cf785c71235d8dabc71d3ec9765bb6cce878"
+  },
+  "newConfigurableSelector": "CherriUITests/NativeSourceParameterUITests/testScriptParameterListAndReentryKeepPublishedDraftAndSingleUndo",
+  "originalSourceAndSelectorControlsReplayed": false,
+  "helperChanges": [
+    "exact frozen source",
+    "source rejection diagnostic",
+    "one configurable selector"
+  ],
+  "controllerChanges": [
+    "private config filename (3 references)",
+    "private helper filename (2 references)",
+    "exact helper SHA256"
+  ],
+  "controllerFunctionsUnchanged": [
+    "OwnedScopeReobservationRequired",
+    "alive",
+    "allocated",
+    "allocated_runtime",
+    "core_docs_check",
+    "digest",
+    "enforce_measured_partial_caps",
+    "git",
+    "journal",
+    "leases",
+    "monitor",
+    "native",
+    "observation_remaining",
+    "own_paths",
+    "physical_footprint_scope",
+    "proven_owned_premetric_extinction",
+    "qualify_closed_legacy_executions",
+    "require",
+    "resource_sample",
+    "resource_sample_once",
+    "run",
+    "save",
+    "selected",
+    "simulator_attributed_rss",
+    "source_check",
+    "text",
+    "topology_owned_pg_transition_proof",
+    "verified_original_runfile",
+    "write_lease"
+  ],
+  "helperFunctionsUnchanged": [
+    "appearance_observation",
+    "empty_evidence",
+    "finish_appearance",
+    "index_exports",
+    "observe_device",
+    "prepare_appearance",
+    "reject_plist_overrides",
+    "require",
+    "restore_appearance",
+    "xcodebuild_environment"
+  ],
+  "helperValidateScopeOnlyDiagnosticTextChanged": true,
+  "originalFamiliesAndAllOtherHelperBytesPreserved": true,
+  "originalControllerOtherBytesPreserved": true,
+  "configurationPin": "REVIEW_REQUIRED_CELL_CONFIGURATION_SHA256",
+  "runnableConfigurationProvided": false,
+  "outputs": {
+    "native_ui_cell_a49175c8.py": {
+      "bytes": 9714,
+      "sha256": "65f2666dc89b793890c5095cbfc328d6d8e97824cc27ff332f80cddd17d7a3bc"
+    },
+    "native24_ui_cell_a49175c8.py": {
+      "bytes": 59387,
+      "sha256": "a0eb77c7d21cfff784cd2068261f6926efea4ff53417e9083e655bd24faf0b3e"
+    }
+  },
+  "nativeTestsExecuted": 0,
+  "sourceAcceptance": null,
+  "cellAcceptance": null,
+  "environmentReceipt": null,
+  "rootVisualReview": null
+}

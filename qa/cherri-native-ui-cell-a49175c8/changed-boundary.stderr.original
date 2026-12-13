@@ -1,0 +1,9 @@
+test_added_selector_does_not_admit_a_near_match (__main__.ChangedBoundaryTests.test_added_selector_does_not_admit_a_near_match) ... ok
+test_exact_frozen_source_accepts_exact_added_selector (__main__.ChangedBoundaryTests.test_exact_frozen_source_accepts_exact_added_selector) ... ok
+test_original_source_is_not_accepted_for_new_candidate (__main__.ChangedBoundaryTests.test_original_source_is_not_accepted_for_new_candidate) ... ok
+test_parent_without_new_document_qa_is_not_the_frozen_source (__main__.ChangedBoundaryTests.test_parent_without_new_document_qa_is_not_the_frozen_source) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
