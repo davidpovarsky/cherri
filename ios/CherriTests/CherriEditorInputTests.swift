@@ -30,6 +30,57 @@ final class CherriEditorInputTests: XCTestCase {
         for character in source { view.insertText(String(character)) }
     }
 
+    func testLiteralCodeTraitsSurviveConfigurationUpdatesInSharedViews() throws {
+        let source = "text(\"ASCII ' and authored “ ” ‘ ’ -- שָׁלוֹם e\u{301} 👩‍💻\")\r\n"
+        let view = editor(source: source)
+        let minimap = try XCTUnwrap(view.minimapView)
+        let storage = try XCTUnwrap(view.textLayoutManager?.textContentManager)
+        XCTAssertTrue(minimap.textLayoutManager?.textContentManager === storage)
+
+        func literalTraits(_ textView: UITextView, file: StaticString = #filePath, line: UInt = #line) {
+            XCTAssertEqual(textView.autocapitalizationType, .none, file: file, line: line)
+            XCTAssertEqual(textView.autocorrectionType, .no, file: file, line: line)
+            XCTAssertEqual(textView.spellCheckingType, .no, file: file, line: line)
+            XCTAssertEqual(textView.smartQuotesType, .no, file: file, line: line)
+            XCTAssertEqual(textView.smartDashesType, .no, file: file, line: line)
+            XCTAssertEqual(textView.smartInsertDeleteType, .no, file: file, line: line)
+        }
+
+        // UIKit and hosts can reapply text traits after initialization. Exercise
+        // their public setters through UITextView, including the shared minimap.
+        let textViews: [UITextView] = [view, minimap]
+        for textView in textViews {
+            textView.autocapitalizationType = .sentences
+            textView.autocorrectionType = .yes
+            textView.spellCheckingType = .yes
+            textView.smartQuotesType = .yes
+            textView.smartDashesType = .yes
+            textView.smartInsertDeleteType = .yes
+            literalTraits(textView)
+
+            textView.autocapitalizationType = .allCharacters
+            textView.autocorrectionType = .default
+            textView.spellCheckingType = .default
+            textView.smartQuotesType = .default
+            textView.smartDashesType = .default
+            textView.smartInsertDeleteType = .default
+            literalTraits(textView)
+            XCTAssertTrue((textView.text ?? "").utf8.elementsEqual(source.utf8),
+                          "Literal policy must not normalize authored punctuation or Unicode")
+        }
+
+        // Exercise UIKit's backing input behavior after the attempted updates,
+        // not only the overridden getters, with the code view still unfocused.
+        let suffix = "// appended \"ASCII\" 'literal' “curly” ‘curly’ -- e\u{301} 👩‍💻\r\n"
+        let end = view.endOfDocument
+        let insertion = try XCTUnwrap(view.textRange(from: end, to: end))
+        view.replace(insertion, withText: suffix)
+        for textView in textViews {
+            XCTAssertTrue((textView.text ?? "").utf8.elementsEqual((source + suffix).utf8),
+                          "Native replacement must retain the exact authored source in both shared views")
+        }
+    }
+
     func testGeneratedCloserSurvivesUntilMatchingKeyAndIsConsumedOnce() {
         let view = editor()
         type("text(\"x\"", into: view)
