@@ -63,7 +63,7 @@ final class ActionsProviderCatalogTests: XCTestCase {
         let value = try catalog()
         XCTAssertEqual(value.actions.count, 227)
         XCTAssertEqual(value.actions.reduce(0) { $0 + $1.parameterCount }, 570)
-        XCTAssertEqual(value.actions.filter { $0.authoringStatus == "NEEDS_NATIVE_DESCRIPTOR_EVIDENCE" }.count, 122)
+        XCTAssertEqual(value.actions.filter { $0.authoringStatus == "NEEDS_NATIVE_DESCRIPTOR_EVIDENCE" }.count, 119)
         XCTAssertEqual(Set(value.actions.map(\.id)).count, 227)
         XCTAssertTrue(value.actions.allSatisfy { !$0.canInsert })
     }
@@ -72,8 +72,8 @@ final class ActionsProviderCatalogTests: XCTestCase {
         let inputs = try catalog().sourceInputs
         XCTAssertEqual(inputs.count, 4)
         XCTAssertEqual(inputs["tools/actions-app/source/4.0.1/actions-app-intents.json"], "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062")
-        XCTAssertEqual(inputs["tools/actions-app/source/4.0.1/actions-app-discovery.json"], "c97a98e809d03c26333f4fd48aa0a89ce7882825184a154a76452019a377e3eb")
-        XCTAssertEqual(inputs["tools/actions-app/source/4.0.1/actions-app-native-descriptors.json"], "03108b4bd29e548948afc7537a800713cd775b367acc4d4e5b61cccd3ce8f166")
+        XCTAssertEqual(inputs["tools/actions-app/source/4.0.1/actions-app-discovery.json"], "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04")
+        XCTAssertEqual(inputs["tools/actions-app/source/4.0.1/actions-app-native-descriptors.json"], "2331be1f7a81e47d19d7b8290dc913b9d7d6ecd9ad32c980e4eb085b08462de4")
     }
 
     func testCorruptResourcePayloadCannotLoad() throws {

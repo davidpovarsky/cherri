@@ -167,31 +167,60 @@ matchText("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}", text: pattern)
 		t.Fatalf("expected text.match action not found")
 	}
 
-	assertUnadulteratedRegex := func(label string, rawVal any) {
+	unadulteratedRegexError := func(label string, rawVal any) error {
 		switch v := rawVal.(type) {
 		case string:
 			if v != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
-				t.Fatalf("CRITICAL BUG (%s): regex pattern string corrupted: got %q", label, v)
+				return fmt.Errorf("CRITICAL BUG (%s): regex pattern string corrupted: got %q", label, v)
 			}
 		case map[string]any:
-			if ser, hasSer := v["WFSerializationType"]; hasSer && ser == "WFTextTokenString" {
-				val := v["Value"].(map[string]any)
-				if s, ok := val["string"].(string); ok && s != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
-					t.Fatalf("CRITICAL BUG (%s): regex WFTextTokenString corrupted: got %q", label, s)
+			if len(v) != 2 || v["WFSerializationType"] != "WFTextTokenString" {
+				return fmt.Errorf("%s: expected exact WFTextTokenString envelope", label)
+			}
+			var val, ok = v["Value"].(map[string]any)
+			if !ok {
+				return fmt.Errorf("%s: expected WFTextTokenString Value dictionary", label)
+			}
+			for key := range val {
+				if key != "string" && key != "attachmentsByRange" {
+					return fmt.Errorf("%s: unexpected WFTextTokenString field %q", label, key)
 				}
-				if atts, hasAtts := val["attachmentsByRange"].(map[string]any); hasAtts && len(atts) > 0 {
-					t.Fatalf("CRITICAL BUG (%s): regex quantifier turned into variable attachments: %v", label, atts)
+			}
+			var s, isString = val["string"].(string)
+			if !isString {
+				return fmt.Errorf("%s: expected WFTextTokenString string field", label)
+			}
+			if s != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
+				return fmt.Errorf("CRITICAL BUG (%s): regex WFTextTokenString corrupted: got %q", label, s)
+			}
+			if raw, present := val["attachmentsByRange"]; present {
+				var atts, ok = raw.(map[string]any)
+				if !ok {
+					return fmt.Errorf("%s: expected WFTextTokenString attachment dictionary", label)
+				}
+				if len(atts) > 0 {
+					return fmt.Errorf("CRITICAL BUG (%s): regex quantifier turned into variable attachments: %v", label, atts)
 				}
 			}
 		case WFTextTokenString:
+			if v.WFSerializationType != "WFTextTokenString" {
+				return fmt.Errorf("%s: unexpected typed regex serializer", label)
+			}
 			if v.Value.String != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
-				t.Fatalf("CRITICAL BUG (%s): regex WFTextTokenString struct corrupted: got %q", label, v.Value.String)
+				return fmt.Errorf("CRITICAL BUG (%s): regex WFTextTokenString struct corrupted: got %q", label, v.Value.String)
 			}
 			if len(v.Value.AttachmentsByRange) > 0 {
-				t.Fatalf("CRITICAL BUG (%s): regex quantifier turned into variable attachments: %v", label, v.Value.AttachmentsByRange)
+				return fmt.Errorf("CRITICAL BUG (%s): regex quantifier turned into variable attachments: %v", label, v.Value.AttachmentsByRange)
 			}
 		default:
-			t.Fatalf("unexpected type for %s: %T (%v)", label, rawVal, rawVal)
+			return fmt.Errorf("unexpected type for %s: %T (%v)", label, rawVal, rawVal)
+		}
+		return nil
+	}
+	assertUnadulteratedRegex := func(label string, rawVal any) {
+		t.Helper()
+		if err := unadulteratedRegexError(label, rawVal); err != nil {
+			t.Fatal(err)
 		}
 	}
 
@@ -215,6 +244,84 @@ matchText("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}", text: pattern)
 	}
 	if matches != 1 {
 		t.Fatalf("expected one actual Legacy regex consumer, got %d", matches)
+	}
+
+	// The compiled fixtures above must pass before these controls ask the
+	// same oracle to reject malformed versions of its admitted carrier.
+	const want = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}"
+	var token = func() map[string]any {
+		return map[string]any{
+			"WFSerializationType": "WFTextTokenString",
+			"Value":               map[string]any{"string": want},
+		}
+	}
+	var typed = WFTextTokenString{
+		WFSerializationType: "WFTextTokenString",
+		Value:               WFTextTokenStringValue{String: want},
+	}
+	var emptyAttachments = token()
+	emptyAttachments["Value"].(map[string]any)["attachmentsByRange"] = map[string]any{}
+	var nilAttachments = token()
+	nilAttachments["Value"].(map[string]any)["attachmentsByRange"] = map[string]any(nil)
+	var typedEmpty = typed
+	typedEmpty.Value.AttachmentsByRange = map[string]Value{}
+	for name, value := range map[string]any{
+		"string": want, "token": token(), "empty_attachments": emptyAttachments,
+		"nil_attachments": nilAttachments, "typed": typed, "typed_empty_attachments": typedEmpty,
+	} {
+		t.Run("oracle_accepts/"+name, func(t *testing.T) {
+			if err := unadulteratedRegexError(name, value); err != nil {
+				t.Fatal("unchanged literal carrier rejected", err)
+			}
+		})
+	}
+	for name, mutate := range map[string]func(map[string]any){
+		"missing_serializer": func(value map[string]any) { delete(value, "WFSerializationType") },
+		"wrong_serializer":   func(value map[string]any) { value["WFSerializationType"] = "WFTextTokenAttachment" },
+		"serializer_type":    func(value map[string]any) { value["WFSerializationType"] = 1 },
+		"missing_value":      func(value map[string]any) { delete(value, "Value") },
+		"value_type":         func(value map[string]any) { value["Value"] = want },
+		"value_null":         func(value map[string]any) { value["Value"] = nil },
+		"missing_string":     func(value map[string]any) { delete(value["Value"].(map[string]any), "string") },
+		"string_type":        func(value map[string]any) { value["Value"].(map[string]any)["string"] = []byte(want) },
+		"string_bytes":       func(value map[string]any) { value["Value"].(map[string]any)["string"] = "changed" },
+		"attachments_type":   func(value map[string]any) { value["Value"].(map[string]any)["attachmentsByRange"] = []any{} },
+		"attachments_null":   func(value map[string]any) { value["Value"].(map[string]any)["attachmentsByRange"] = nil },
+		"attachments_value": func(value map[string]any) {
+			value["Value"].(map[string]any)["attachmentsByRange"] = map[string]any{
+				"{12, 1}": map[string]any{"Type": "Variable", "VariableName": "8"},
+			}
+		},
+		"extra_outer_key": func(value map[string]any) { value["Unexpected"] = true },
+		"extra_value_key": func(value map[string]any) { value["Value"].(map[string]any)["Unexpected"] = true },
+	} {
+		t.Run("oracle_rejects/"+name, func(t *testing.T) {
+			var value = token()
+			if err := unadulteratedRegexError("healthy token", value); err != nil {
+				t.Fatal(err)
+			}
+			mutate(value)
+			defer func() {
+				if failure := recover(); failure != nil {
+					t.Fatalf("oracle panicked instead of rejecting malformed carrier: %v", failure)
+				}
+			}()
+			if err := unadulteratedRegexError(name, value); err == nil {
+				t.Fatal("oracle accepted malformed regex carrier")
+			}
+		})
+	}
+	for _, serializer := range []string{"", "WFTextTokenAttachment"} {
+		t.Run("oracle_rejects/typed_serializer_"+serializer, func(t *testing.T) {
+			var value = typed
+			if err := unadulteratedRegexError("healthy typed token", value); err != nil {
+				t.Fatal(err)
+			}
+			value.WFSerializationType = serializer
+			if err := unadulteratedRegexError("typed serializer", value); err == nil {
+				t.Fatal("oracle accepted malformed typed regex carrier")
+			}
+		})
 	}
 }
 
