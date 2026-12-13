@@ -22,7 +22,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "d1799d190b7e7ba90e8d053ed3af8d2fefe6f921b1aa36ee59ca2fed02ed5994"
+NATIVE_DESCRIPTORS_SHA256 = "2331be1f7a81e47d19d7b8290dc913b9d7d6ecd9ad32c980e4eb085b08462de4"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -214,8 +214,23 @@ def _parameter_profiles(observations: list[dict]) -> dict[str, dict]:
                                              "positive-decimal-text", "observed-enum",
                                              "literal-text", "literal-boolean", "observed-integer",
                                              "system-input-attachment", "current-date-text-token",
-                                             "observed-real", "repeat-item-text-token"}:
+                                             "observed-real", "repeat-item-text-token",
+                                             "formatted-current-date-text-token"}:
                 raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
+            if parameter["wireType"] == "formatted-current-date-text-token":
+                reference = parameter.get("nativeReference")
+                if (type(reference) is not dict or set(reference) != {"Type", "Aggrandizements"}
+                        or reference["Type"] != "CurrentDate"
+                        or type(reference["Aggrandizements"]) is not list
+                        or len(reference["Aggrandizements"]) != 1):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The formatted date profile lacks its exact native system reference")
+                date_format = reference["Aggrandizements"][0]
+                if (type(date_format) is not dict
+                        or set(date_format) != {"Type", "WFDateFormatStyle", "WFISO8601IncludeTime"}
+                        or date_format["Type"] != "WFDateFormatVariableAggrandizement"
+                        or date_format["WFDateFormatStyle"] != "RFC 2822"
+                        or date_format["WFISO8601IncludeTime"] is not False):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The formatted date profile lacks its observed format and Boolean false")
             if parameter["wireType"] == "observed-real":
                 values = parameter.get("values")
                 if (type(values) is not list or not values
@@ -329,6 +344,73 @@ def enabled_parameter_profiles(include_observed_parameters: bool,
         raise GateError("E_PARAMETER_VARIANT_DISABLED", "A native variant also requires observed-parameter opt-in")
     profiles = parameter_profiles(parameter_variants)
     return profiles if include_observed_parameters else {}
+
+
+def parse_parameter_variant_occurrences(values: list[str] | None) -> dict[str, dict[int, str]]:
+    """Parse explicit one-based slots without changing an action's default profile."""
+    if values is not None and type(values) is not list:
+        raise GateError("E_PARAMETER_OCCURRENCE", "Occurrence selections must be a list")
+    result = {}
+    for value in values or []:
+        if type(value) is not str or value.count("=") != 1 or value.count("@") != 1:
+            raise GateError("E_PARAMETER_OCCURRENCE", "Use NATIVE_ID@N=VARIANT for an exact action occurrence")
+        target, variant = value.split("=", 1)
+        identifier, ordinal = target.split("@", 1)
+        if not identifier or not variant or re.fullmatch(r"[1-9][0-9]*", ordinal) is None:
+            raise GateError("E_PARAMETER_OCCURRENCE", "The occurrence must be a canonical positive one-based integer")
+        try:
+            occurrence = int(ordinal)
+        except ValueError as exc:
+            raise GateError("E_PARAMETER_OCCURRENCE", "The occurrence integer is outside the supported parser range") from exc
+        slots = result.setdefault(identifier, {})
+        if occurrence in slots:
+            raise GateError("E_PARAMETER_OCCURRENCE", "Each exact action occurrence may select one variant")
+        slots[occurrence] = variant
+    return result
+
+
+def parameter_occurrence_profiles(rows: list[dict], state: dict, include_observed_parameters: bool,
+                                  parameter_variants: dict[str, str] | None = None,
+                                  parameter_variant_occurrences: dict[str, dict[int, str]] | None = None
+                                  ) -> dict[str, dict[int, dict]]:
+    """Use existing profiles only when both original declaration libraries are identical."""
+    if parameter_variant_occurrences is None:
+        return {}
+    if (type(parameter_variant_occurrences) is not dict
+            or any(type(identifier) is not str or not identifier or type(slots) is not dict or not slots
+                   or any(type(number) is not int or number < 1 or type(variant) is not str or not variant
+                          for number, variant in slots.items())
+                   for identifier, slots in parameter_variant_occurrences.items())):
+        raise GateError("E_PARAMETER_OCCURRENCE", "Select variants by exact native identity and positive integer occurrence")
+    if not parameter_variant_occurrences:
+        return {}
+    if not include_observed_parameters:
+        raise GateError("E_PARAMETER_VARIANT_DISABLED", "Occurrence variants also require observed-parameter opt-in")
+    defaults = enabled_parameter_profiles(include_observed_parameters, parameter_variants)
+    variants = parameter_variant_profiles()
+    result = {}
+    declarations = {}
+    for identifier, slots in parameter_variant_occurrences.items():
+        if identifier in (parameter_variants or {}):
+            raise GateError("E_PARAMETER_OCCURRENCE_CONFLICT", "An exact action ID cannot use both global and occurrence variants")
+        eligible = [row for row in rows if row["shortcutActionIdentifier"] == identifier
+                    and available(row, state["platform"], state["osVersion"])]
+        if identifier not in defaults or len(eligible) != 1:
+            raise GateError("E_PARAMETER_VARIANT", "The occurrence requires one available observed action")
+        choices = variants.get(identifier, {})
+        if any(variant not in choices for variant in slots.values()):
+            raise GateError("E_PARAMETER_VARIANT", "The requested native occurrence variant is unavailable")
+        if not declarations:
+            declarations = {mode: library(rows, state, mode, include_observed_parameters, parameter_variants)
+                            for mode in ("legacy", "v2")}
+        for variant in sorted(set(slots.values())):
+            selected = {**(parameter_variants or {}), identifier: variant}
+            if any(library(rows, state, mode, include_observed_parameters, selected) != declarations[mode]
+                   for mode in ("legacy", "v2")):
+                raise GateError("E_PARAMETER_OCCURRENCE_SIGNATURE",
+                                "Occurrence variants require byte-identical original declarations in both dialects")
+        result[identifier] = {number: choices[variant] for number, variant in slots.items()}
+    return result
 
 
 def version_parts(value: str) -> tuple[int, ...]:
@@ -521,7 +603,8 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
         elif kind == "observed-real":
             valid = (type(value) is float and math.isfinite(value)
                      and value.hex() in {v.hex() for v in parameter["values"]})
-        elif kind in {"system-input-attachment", "current-date-text-token", "repeat-item-text-token"}:
+        elif kind in {"system-input-attachment", "current-date-text-token", "repeat-item-text-token",
+                      "formatted-current-date-text-token"}:
             serialization = ("WFTextTokenAttachment" if kind == "system-input-attachment"
                              else "WFTextTokenString")
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
@@ -537,6 +620,18 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
                          and reference["Type"] == "Variable"
                          and reference["VariableName"] == parameter["nativeVariableName"]
                          and repeat_context == profile["requiredRepeatContext"])
+            elif kind == "formatted-current-date-text-token":
+                expected = parameter["nativeReference"]
+                valid = (valid and type(reference) is dict and set(reference) == set(expected)
+                         and reference["Type"] == expected["Type"])
+                if valid:
+                    transforms = reference["Aggrandizements"]
+                    expected_format = expected["Aggrandizements"][0]
+                    valid = (type(transforms) is list and len(transforms) == 1
+                             and type(transforms[0]) is dict and set(transforms[0]) == set(expected_format))
+                    if valid:
+                        valid = all(type(transforms[0][key]) is type(value) and transforms[0][key] == value
+                                    for key, value in expected_format.items())
             else:
                 expected = "CurrentDate" if kind == "current-date-text-token" else "ExtensionInput"
                 valid = (valid and type(reference) is dict and set(reference) == {"Type"}
@@ -593,19 +688,24 @@ def repeat_contexts(actions: list[dict]) -> dict[int, list[str]]:
 
 
 def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_observed_parameters: bool = False,
-                       parameter_variants: dict[str, str] | None = None) -> int:
+                       parameter_variants: dict[str, str] | None = None,
+                       parameter_variant_occurrences: dict[str, dict[int, str]] | None = None) -> int:
     profiles = enabled_parameter_profiles(include_observed_parameters, parameter_variants)
+    occurrence_profiles = parameter_occurrence_profiles(
+        rows, state, include_observed_parameters, parameter_variants, parameter_variant_occurrences)
     expected = {row["shortcutActionIdentifier"]: row["appIntentDescriptor"] for row in rows
                 if (not row["parameters"] or row["shortcutActionIdentifier"] in profiles)
                 and available(row, state["platform"], state["osVersion"])}
     actions = plistlib.loads(data).get("WFWorkflowActions", [])
-    contexts = repeat_contexts(actions) if any("requiredRepeatContext" in p for p in profiles.values()) else {}
+    needs_context = (any("requiredRepeatContext" in p for p in profiles.values())
+                     or any("requiredRepeatContext" in p for slots in occurrence_profiles.values() for p in slots.values()))
+    contexts = repeat_contexts(actions) if needs_context else {}
     producers = {}
     for index, action in enumerate(actions):
         params = action.get("WFWorkflowActionParameters", {})
         if type(params.get("UUID")) is str:
             producers.setdefault(params["UUID"].casefold(), []).append((index, params))
-    count = 0
+    count, occurrences, consumed = 0, {}, set()
     for index, action in enumerate(actions):
         identifier = action.get("WFWorkflowActionIdentifier", "")
         if not identifier.startswith(BUNDLE + "."):
@@ -615,10 +715,21 @@ def verify_descriptors(data: bytes, rows: list[dict], state: dict, include_obser
         # dictionary equality. This is validation of compiler output, not emission.
         if identifier not in expected or json.dumps(descriptor, sort_keys=True) != json.dumps(expected[identifier], sort_keys=True):
             raise GateError("E_DESCRIPTOR", "The compiled Actions descriptor is unsupported or differs from the original: " + identifier)
-        if identifier in profiles:
-            verify_parameter_profile(action["WFWorkflowActionParameters"], profiles[identifier], producers, index,
+        occurrence = occurrences.get(identifier, 0) + 1
+        occurrences[identifier] = occurrence
+        profile = occurrence_profiles.get(identifier, {}).get(occurrence)
+        if profile is not None:
+            consumed.add((identifier, occurrence))
+        else:
+            profile = profiles.get(identifier)
+        if profile is not None:
+            verify_parameter_profile(action["WFWorkflowActionParameters"], profile, producers, index,
                                      contexts.get(index))
         count += 1
+    unused = {(identifier, number) for identifier, slots in occurrence_profiles.items() for number in slots} - consumed
+    if unused:
+        targets = ", ".join(identifier + "@" + str(number) for identifier, number in sorted(unused))
+        raise GateError("E_PARAMETER_OCCURRENCE_UNUSED", "Configured action occurrences were not emitted: " + targets)
     return count
 
 
@@ -639,7 +750,8 @@ def capture_provider(app: Path) -> dict:
 
 def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: list[dict], state: dict,
                    include_observed_parameters: bool = False,
-                   parameter_variants: dict[str, str] | None = None) -> dict:
+                   parameter_variants: dict[str, str] | None = None,
+                   parameter_variant_occurrences: dict[str, dict[int, str]] | None = None) -> dict:
     compiler = compiler.resolve(strict=True)
     compiler_sha = digest(compiler.read_bytes())
     source = source.resolve(strict=True)
@@ -650,6 +762,10 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
         raise GateError("E_MODE", "The compiler mode must be legacy or v2")
     original = source.read_bytes()
     declarations = library(rows, state, mode, include_observed_parameters, parameter_variants).encode()
+    resolved = parameter_occurrence_profiles(rows, state, include_observed_parameters,
+                                             parameter_variants, parameter_variant_occurrences)
+    occurrence_selections = {identifier: {number: profile["variantIdentifier"] for number, profile in slots.items()}
+                             for identifier, slots in resolved.items()}
     # Keep the source's directory so relative includes retain their original base.
     fd, prepared = tempfile.mkstemp(prefix=".cherri-actions-app-", suffix=".cherri", dir=source.parent)
     try:
@@ -667,12 +783,13 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
             if source.read_bytes() != original:
                 raise GateError("E_SOURCE_CHANGED", "The source changed during compilation")
             compiled = staged.read_bytes()
-            action_count = verify_descriptors(compiled, rows, state, include_observed_parameters, parameter_variants)
+            action_count = verify_descriptors(compiled, rows, state, include_observed_parameters,
+                                              parameter_variants, occurrence_selections)
             product_sha = digest(compiled)
             if digest(compiler.read_bytes()) != compiler_sha:
                 raise GateError("E_COMPILER_CHANGED", "The compiler changed during compilation")
             os.replace(staged, output)
-        return {"status": "COMPILED_UNSIGNED", "mode": mode, "sourceSha256": digest(original),
+        receipt = {"status": "COMPILED_UNSIGNED", "mode": mode, "sourceSha256": digest(original),
                 "metadataSha256": SOURCE_SHA256, "discoverySha256": DISCOVERY_SHA256,
                 "librarySha256": digest(declarations),
                 "compilerSha256": compiler_sha, "outputSha256": product_sha,
@@ -681,6 +798,11 @@ def compile_source(compiler: Path, source: Path, output: Path, mode: str, rows: 
                 "selectedParameterVariants": dict(parameter_variants or {}),
                 "nativeDescriptorsSha256": NATIVE_DESCRIPTORS_SHA256,
                 "signed": False, "imported": False, "executed": False, "nativeRuntimeVerified": False}
+        if occurrence_selections:
+            receipt["selectedParameterVariantOccurrences"] = [
+                {"nativeActionIdentifier": identifier, "occurrence": number, "variantIdentifier": variant}
+                for identifier, slots in sorted(occurrence_selections.items()) for number, variant in sorted(slots.items())]
+        return receipt
     finally:
         Path(prepared).unlink(missing_ok=True)
 
@@ -701,6 +823,8 @@ def main() -> int:
                              help="Enable only observed parameter profiles; native runtime remains unverified")
         command.add_argument("--parameter-variant", action="append", default=[], metavar="NATIVE_ID=VARIANT",
                              help="Select an observed alternative for one exact native action ID; defaults stay unchanged")
+    build.add_argument("--parameter-variant-at", action="append", default=[], metavar="NATIVE_ID@N=VARIANT",
+                       help="Compile-only one-based occurrence override; unspecified calls keep their default profile")
     build.add_argument("source", type=Path)
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--compiler", type=Path, required=True)
@@ -717,7 +841,8 @@ def main() -> int:
                 state = provider_state(args.provider_state, args.enable_actions_app, args.platform)
             variants = parse_parameter_variants(args.parameter_variant)
             result = catalog(rows, state, args.enable_observed_parameters, variants) if args.command == "catalog" else compile_source(
-                args.compiler, args.source, args.output, args.mode, rows, state, args.enable_observed_parameters, variants)
+                args.compiler, args.source, args.output, args.mode, rows, state, args.enable_observed_parameters, variants,
+                parse_parameter_variant_occurrences(args.parameter_variant_at))
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
     except (GateError, OSError, ValueError, subprocess.SubprocessError) as exc:
