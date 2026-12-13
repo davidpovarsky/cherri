@@ -18,4 +18,28 @@ With V2 installed and CHERRI_UPSTREAM_BIN set to the absolute path of
 the resulting cherri-2.4 executable, run
 sh skills/cherri-shortcuts/scripts/test-compiler-pair.sh to exercise both
 compilers and the shared V2 document verification gate.
-This standalone CLI selector does not change the bundled iOS compiler.
+## iOS editor
+
+Use ios/scripts/build_cherri_core.sh with the Go 1.27 guest toolchain available.
+The editor defaults to V2. Select Cherri 2.4 (unsigned) for a single-file
+official build. Automatic mode does not select 2.4. The embedded WASI guest
+uses the official parser and action definitions with no mounted directories,
+environment, network, package manager, or signing service. Only embedded
+standard includes are supported. Each invocation has fresh memory, a 15 s
+timeout, 128 MiB linear memory, 1 MiB source and 16 MiB plist limits.
+The official mode does not expose V2 source maps, formatting, or native edits.
+
+Run the linked Swift probe from the repository root after building CherriCore
+with an owned, booted simulator UDID in SIMULATOR_UDID.
+
+```sh
+SLICE=.build/ios-cherri-core/iphonesimulator-arm64
+xcrun --sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator \
+  -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -I "$SLICE/Headers" \
+  ios/CherriApp/Compiler/*.swift ios/CherriApp/Editor/CherriEditorBuildRequest.swift \
+  ios/scripts/verify_compiler_pair.swift "$SLICE/libCherriCore.a" \
+  -framework Security -framework CoreFoundation -framework SystemConfiguration \
+  -lresolv -o .build/verify-compiler-pair
+xcrun simctl spawn "$SIMULATOR_UDID" "$PWD/.build/verify-compiler-pair"
+go test -tags=cherri24 -run '^TestOfficial24MobileIsolation$' .
+```

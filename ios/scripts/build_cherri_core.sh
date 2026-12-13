@@ -12,6 +12,14 @@ PARSER_BACKUP="$BUILD_DIR/parser.go.original"
 rm -rf "$BUILD_DIR" "$XCFRAMEWORK"
 mkdir -p "$BUILD_DIR" "$VENDOR_DIR"
 
+# Build once for all slices. The embedded guest is interpreted locally with
+# fresh memory on each explicit official 2.4 request.
+(
+  cd "$ROOT_DIR/compat/cherri-2.4"
+  GOWORK=off GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 \
+    go build -mod=readonly -trimpath -ldflags='-s -w' -o "$BUILD_DIR/compiler24.wasm" .
+)
+
 # Cherri is primarily a CLI and parserError() intentionally terminates the CLI
 # with os.Exit(1). An in-process iOS compiler cannot allow a source error to
 # terminate the host app. Keep the upstream parser source untouched in git and

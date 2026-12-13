@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 
@@ -143,6 +144,9 @@ func parseInclude() (includedPath string, includeSource string) {
 			parserError(fmt.Sprintf("Undefined actions include '%s'.", actionCat))
 		}
 	} else {
+		if runtime.GOOS == "wasip1" {
+			parserError("Local includes are unavailable in the isolated Cherri 2.4 compiler.")
+		}
 		if _, statErr := os.Stat(resolvedPath); os.IsNotExist(statErr) {
 			parserError(fmt.Sprintf("File '%s' does not exist!", resolvedPath))
 		}

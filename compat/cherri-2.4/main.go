@@ -31,6 +31,9 @@ const unsignedEnd = "_unsigned.shortcut"
 const darwin = runtime.GOOS == "darwin"
 
 func main() {
+	if compileEmbedded() {
+		return
+	}
 	filePath = fileArg()
 	if filePath != "" {
 		filename = checkFile(filePath)
