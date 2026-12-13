@@ -45,9 +45,29 @@ def provider(platform="macos", **changes):
     return value
 
 
-def original_consumer_source():
-    """Restore only the declared occurrence forwarding additions for its prior-byte witness."""
+
+def consumer_before_formatted_extension():
+    """Reverse only the two reviewed formatted-reference expression conditions."""
     source = Path(CONSUMER.__file__).read_text()
+    replacements = [
+        {
+                "old": "        if kind in {\"single-output-text-token\", \"output-attachment\"}:",
+                "new": "        if kind in {\"single-output-text-token\", \"output-attachment\", \"formatted-current-date-text-token\"}:"
+        },
+        {
+                "old": "                               if kind == \"single-output-text-token\" else name)",
+                "new": "                               if kind in {\"single-output-text-token\", \"formatted-current-date-text-token\"} else name)"
+        }
+]
+    for replacement in reversed(replacements):
+        if source.count(replacement["new"]) != 1:
+            raise AssertionError("The consumer formatted-reference delta is not exact")
+        source = source.replace(replacement["new"], replacement["old"], 1)
+    return source.encode()
+
+def original_consumer_source():
+    """Restore only the declared formatter and occurrence additions for its prior-byte witness."""
+    source = consumer_before_formatted_extension().decode()
     additions = ("    build.add_argument(\"--parameter-variant-at\", action=\"append\", default=[], metavar=\"NATIVE_ID@N=VARIANT\",\n                       help=\"Compile-only observed variant for a one-based exact native action occurrence\")\n",
                  "            if args.parameter_variant_at:\n                options[\"parameter_variant_occurrences\"] = adapter.parse_parameter_variant_occurrences(args.parameter_variant_at)\n")
     for addition in additions:
