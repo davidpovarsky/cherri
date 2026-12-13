@@ -1,0 +1,9 @@
+// compile-only: type declaration syntax
+
+@string: text
+@integer: number
+@boolean: bool
+@dict: dictionary
+@collection: array
+@ref: variable
+@real: float

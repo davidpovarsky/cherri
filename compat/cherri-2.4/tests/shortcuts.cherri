@@ -1,0 +1,21 @@
+// compile-only: system actions (openShortcut, runSelf)
+
+getShortcuts()
+
+openShortcut("shortcuts")
+
+@intVar = 2
+
+run("shortcuts", @intVar)
+run('shortcuts', @intVar)
+run(ShortcutInput, @intVar)
+
+runSelf(nil)
+
+@shortcutToLink = "shortcuts"
+createShortcutLink(@shortcutToLink)
+run(@shortcutToLink, @intVar)
+run("{@shortcutToLink}", @intVar)
+
+makeShortcut("New Shortcut")
+searchShortcuts("Cherri")

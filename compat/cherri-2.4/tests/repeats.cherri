@@ -1,0 +1,152 @@
+// repeat N times: verify loop ran exactly N times
+@count = 0
+repeat i for 5 {
+    @count += 1
+}
+if @count != 5 {
+    mustOutput("❌ FAIL: repeat count — got {@count}, expected '5'", "❌ FAIL: repeat count — got {@count}, expected '5'")
+}
+
+// repeat index variable starts at 1
+@firstIndex = 0
+repeat i for 3 {
+    if @firstIndex == 0 {
+        @firstIndex = i
+    }
+}
+if @firstIndex != 1 {
+    mustOutput("❌ FAIL: repeat index start — got {@firstIndex}, expected '1'", "❌ FAIL: repeat index start — got {@firstIndex}, expected '1'")
+}
+
+// for/in: verify last item
+@items = list("alpha", "beta", "gamma")
+@last = ""
+for item in @items {
+    @last = "{item}"
+}
+if @last != "gamma" {
+    mustOutput("❌ FAIL: for/in last item — got {@last}, expected 'gamma'", "❌ FAIL: for/in last item — got {@last}, expected 'gamma'")
+}
+
+// for/in: verify RepeatIndex reaches end of list
+@lastIndex = 0
+for item in @items {
+    @lastIndex = RepeatIndex
+}
+if @lastIndex != 3 {
+    mustOutput("❌ FAIL: for/in RepeatIndex — got {@lastIndex}, expected '3'", "❌ FAIL: for/in RepeatIndex — got {@lastIndex}, expected '3'")
+}
+
+// for/in: verify RepeatItem reaches end of list
+@lastItem = ""
+for item in @items {
+    @lastItem = RepeatItem
+}
+if @lastItem != "gamma" {
+    mustOutput("❌ FAIL: for/in RepeatItem — got {@lastItem}, expected 'gamma'", "❌ FAIL: for/in RepeatIndex — got {@lastItem}, expected 'gamma'")
+}
+
+// nested for/in: inner item via string interpolation (exercises Repeat Item N plist name)
+@nestedItems = list("x", "y")
+@innerLast = ""
+for outer in @items {
+    for inner in @nestedItems {
+        @innerLast = "{inner}"
+    }
+}
+if @innerLast != "y" {
+    mustOutput("❌ FAIL: nested for/in inner item — got {@innerLast}, expected 'y'", "❌ FAIL: nested for/in inner item — got {@innerLast}, expected 'y'")
+}
+
+// nested for/in: outer item accessible inside inner body
+@outerCapture = ""
+for outer2 in @items {
+    for inner2 in @nestedItems {
+        @outerCapture = "{outer2}"
+    }
+}
+if @outerCapture != "gamma" {
+    mustOutput("❌ FAIL: nested for/in outer item — got {@outerCapture}, expected 'gamma'", "❌ FAIL: nested for/in outer item — got {@outerCapture}, expected 'gamma'")
+}
+
+// nested repeat: inner index variable injected as Repeat Index 2 (direct reference)
+@innerRepeatIdx = 0
+repeat i2 for 2 {
+    repeat j for 3 {
+        @innerRepeatIdx = j
+    }
+}
+if @innerRepeatIdx != 3 {
+    mustOutput("❌ FAIL: nested repeat inner index — got {@innerRepeatIdx}, expected '3'", "❌ FAIL: nested repeat inner index — got {@innerRepeatIdx}, expected '3'")
+}
+
+// nested repeat: inner index via string interpolation (exercises Repeat Index N in makeAttachmentValues)
+@innerIdxStr = ""
+repeat i3 for 2 {
+    repeat k for 3 {
+        @innerIdxStr = "{k}"
+    }
+}
+if @innerIdxStr != "3" {
+    mustOutput("❌ FAIL: nested repeat inner index interpolation — got {@innerIdxStr}, expected '3'", "❌ FAIL: nested repeat inner index interpolation — got {@innerIdxStr}, expected '3'")
+}
+
+// nested for/in: outer RepeatIndex accessible inside inner body
+@outerIdxCapture = 0
+for outer3 in @items {
+    for inner3 in @nestedItems {
+        @outerIdxCapture = RepeatIndex
+    }
+}
+if @outerIdxCapture != 3 {
+    mustOutput("❌ FAIL: nested for/in outer RepeatIndex — got {@outerIdxCapture}, expected '3'", "❌ FAIL: nested for/in outer RepeatIndex — got {@outerIdxCapture}, expected '3'")
+}
+
+// repeat count from an inline action call
+@inlineCountRuns = 0
+repeat i4 for count(@items) {
+    @inlineCountRuns += 1
+}
+if @inlineCountRuns != 3 {
+    mustOutput("❌ FAIL: repeat inline action count - got {@inlineCountRuns}, expected '3'", "❌ FAIL: repeat inline action count - got {@inlineCountRuns}, expected '3'")
+}
+
+// for/in over an inline action call
+@inlineLast = ""
+for inlineItem in list("one", "two") {
+    @inlineLast = "{inlineItem}"
+}
+if @inlineLast != "two" {
+    mustOutput("❌ FAIL: for/in inline action - got {@inlineLast}, expected 'two'", "❌ FAIL: for/in inline action - got {@inlineLast}, expected 'two'")
+}
+
+// a loop variable name can be declared again by a loop at another depth
+@reuseInner = 0
+repeat n for 2 {
+    repeat m for 3 {
+        @reuseInner = m
+    }
+}
+@reuseOuter = 0
+repeat m for 4 {
+    @reuseOuter = m
+}
+if @reuseInner != 3 {
+    mustOutput("❌ FAIL: loop variable reused at another depth, inner - got {@reuseInner}, expected '3'", "❌ FAIL: loop variable reused at another depth, inner - got {@reuseInner}, expected '3'")
+}
+if @reuseOuter != 4 {
+    mustOutput("❌ FAIL: loop variable reused at another depth, outer - got {@reuseOuter}, expected '4'", "❌ FAIL: loop variable reused at another depth, outer - got {@reuseOuter}, expected '4'")
+}
+
+// both loops make a Repeat Index, so a repeat in a for is numbered after it
+@repeatInFor = 0
+for forItem in @items {
+    repeat r for 2 {
+        @repeatInFor = r
+    }
+}
+if @repeatInFor != 2 {
+    mustOutput("❌ FAIL: repeat in for index - got {@repeatInFor}, expected '2'", "❌ FAIL: repeat in for index - got {@repeatInFor}, expected '2'")
+}
+
+show("✅ All tests passed")
