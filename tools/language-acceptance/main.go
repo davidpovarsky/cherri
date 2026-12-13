@@ -1373,6 +1373,9 @@ func ValidateEvidenceManifest(manifest *EvidenceManifest, contracts *ContractsSe
 }
 
 func main() {
+	if handled, code := publicationSecurityCommand(os.Args[1:]); handled {
+		os.Exit(code)
+	}
 	if handled, code := finalProvenanceCommand(os.Args[1:]); handled {
 		os.Exit(code)
 	}

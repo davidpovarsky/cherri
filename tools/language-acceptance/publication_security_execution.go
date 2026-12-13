@@ -37,6 +37,11 @@ var publicationSecuritySources = []string{
 	"tools/language-acceptance/docs_publication_execution_test.go",
 	"tools/language-acceptance/publication_security_execution.go",
 	"tools/language-acceptance/publication_security_execution_test.go",
+	"tools/language-acceptance/publication_current_suite.go",
+	"tools/language-acceptance/publication_current_suite_test.go",
+	"tools/p10r15/run_full_go_suite.py",
+	"tools/p10r15/verify_publication_suite.py",
+	"tools/p10r15/test_verify_publication_suite.py",
 	"tools/language-acceptance/publication_r22_seal_execution_test.go",
 	"tools/p10r3/observe_r22_native_gate.py",
 	"tools/p10r3/test_observe_r22_native_gate.py",
@@ -117,10 +122,11 @@ type publicationSealedProof struct {
 }
 
 type publicationSanitizerObservation struct {
-	Checkout      ciCheckoutObservation `json:"checkout"`
-	SuiteReport   ciMemberReference     `json:"suiteReport"`
-	SuiteStep     int64                 `json:"suiteStep"`
-	SuiteStepName string                `json:"suiteStepName"`
+	Checkout      ciCheckoutObservation               `json:"checkout"`
+	SuiteReport   ciMemberReference                   `json:"suiteReport"`
+	SuiteStep     int64                               `json:"suiteStep"`
+	SuiteStepName string                              `json:"suiteStepName"`
+	CurrentSuite  *publicationCurrentSuiteObservation `json:"currentSuite,omitempty"`
 }
 
 type publicationSecurityExpected struct {
@@ -1578,7 +1584,7 @@ func executePublicationSecurity(config publicationSecurityConfig, source, output
 		err = publicationValidateSealed(ctx, in, expected, archives)
 	}
 	if err == nil {
-		err = publicationValidateSanitizer(in, expected, archives)
+		err = publicationValidateSelectedSanitizer(ctx, in, expected, archives)
 		if err == nil {
 			observed.SanitizerTests = append([]string{}, publicationSanitizerTests...)
 		}
