@@ -1,0 +1,18 @@
+// compile-only: stdfunc functions, interactive at runtime
+
+#include 'stdfunc'
+
+const returnStr = "Hello, World"
+
+const jsResult = runJS("document.body.append(document.createTextNode('{returnStr}'));")
+if jsResult.text != returnStr {
+    mustOutput("❌ FAIL: JS returned unexpected value", "❌ FAIL: JS returned unexpected value")
+}
+
+@items = []
+repeat i for 6 {
+    @items += makeVCard("Title", "Subtitle")
+}
+
+@choice = chooseFromVCard(@items, "Prompt")
+show("{@choice}")

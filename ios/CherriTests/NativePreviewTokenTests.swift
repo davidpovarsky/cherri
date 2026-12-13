@@ -10,7 +10,7 @@ final class NativePreviewTokenTests: XCTestCase {
         let metadata = try XCTUnwrap(NativeVariablePresentationMetadata.bundled)
         XCTAssertEqual(metadata.version, 1)
         XCTAssertEqual(metadata.source,
-                       "davidpovarsky/preview-shortcut@3c8e19cb2c331d0572394fcbd3a1b385dfaaf3a3")
+                       "davidpovarsky/preview-shortcut@692c5938261b72a18617f02165b6d878407a8cba")
         XCTAssertEqual(metadata.globalIcons["ExtensionInput"], "layers_fill")
     }
 

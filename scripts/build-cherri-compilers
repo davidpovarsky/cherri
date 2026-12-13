@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+out=${1:?Usage: build-cherri-compilers NEW_DIRECTORY}
+mkdir "$out"
+out=$(cd "$out" && pwd)
+export GOWORK=off
+(cd "$root" && go build -mod=readonly -o "$out/cherri-v2" .)
+(cd "$root/compat/cherri-2.4" && go build -mod=readonly -o "$out/cherri-2.4" .)
+cp "$root/scripts/cherri-select" "$out/cherri"

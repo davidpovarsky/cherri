@@ -3,7 +3,7 @@
 
 ``prepare`` is the only network-capable phase. Xcode's ``verify`` phase requires
 its completed private dependency directory and never installs or fetches inputs.
-All exporters and their shared inputs are pinned. The original 106 outputs and
+All exporters and their shared inputs are pinned. The 112 icon and presentation outputs and
 one variable metadata output share a single exact comparison; verification
 never overwrites the working tree.
 """
@@ -404,7 +404,7 @@ def main():
     lock_path = repo / "ios/scripts/native_presentation_inputs.json"
     lock_bytes, lock_identity = read_regular(lock_path)
     lock = json.loads(lock_bytes)
-    if lock["schema"] != "cherri-native-presentation-build-inputs/1" or len(lock["outputs"]) != 106:
+    if lock["schema"] != "cherri-native-presentation-build-inputs/1" or len(lock["outputs"]) != 112:
         raise ValueError("PINNED_BUILD_INPUT_SCHEMA")
     requirement = repo / "ios/scripts/native-presentation-requirements.txt"
     _, requirement_identity = checked_file(requirement, lock["requirements"])

@@ -1,24 +1,24 @@
 {
   "nativeExporter": {
     "bytes": 2888,
-    "sha256": "2971c57c51963efcbb8a1560dee718f123709bee27347f111ababdb5774a7537"
+    "sha256": "cb040b329647468c5e0c235d2764cf3cb99e13541aa7fba1a38a69e9e77972a1"
   },
   "outputs": {
     "ShortcutPresentation/variable-presentation.json": {
-      "bytes": 1535,
-      "sha256": "b506239197a3b947c265a21177b578ffb29978285f7d1f353d8cd7e63ca0f050"
+      "bytes": 1576,
+      "sha256": "600555544ec14b2b64d4b0d768924cbbc0290b9b572a897b859dde9dafc68545"
     }
   },
   "schema": "cherri-native-variable-presentation-build-inputs/1",
-  "sharedCommit": "b9e13793999165253e39be7f918b5d4dadf0eb75",
+  "sharedCommit": "692c5938261b72a18617f02165b6d878407a8cba",
   "sourceFiles": {
     "src/render.ts": {
-      "bytes": 39768,
-      "sha256": "79597088245994603eb2c0bfc1d5bc226b47bcb8c3a18fb0dd45635e9e729a32"
+      "bytes": 42950,
+      "sha256": "1ce81df44856438f706cd6e2b294230f52a940fda4d3e37456083711902a36b7"
     },
     "src/value.ts": {
-      "bytes": 13211,
-      "sha256": "e3de98582b84486ee8655597b5506295c58854ed88085682063ba8e33683befb"
+      "bytes": 14967,
+      "sha256": "15437f781dec8c62ab3235e32277c04669aeb0593555f1c2a6dd0a37fdd7d630"
     }
   }
 }

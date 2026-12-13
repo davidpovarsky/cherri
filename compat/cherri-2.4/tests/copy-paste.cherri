@@ -1,0 +1,63 @@
+// copy/paste: compiler feature that inlines the block at each paste site
+@testVal = "cherri-test"
+copy carbon {
+    setClipboard(@testVal)
+}
+
+paste carbon
+
+// clipboard round-trip: assert the pasted setClipboard took effect
+const clip = getClipboard()
+@clipStr = "{clip}"
+if @clipStr != "cherri-test" {
+    mustOutput("❌ FAIL: clipboard round-trip — got {@clipStr}, expected 'cherri-test'", "❌ FAIL: clipboard round-trip — got {@clipStr}, expected 'cherri-test'")
+}
+
+// decoys: prose that mentions copy and paste must not be read as a copy or paste statement
+/*
+copy this value to the clipboard,
+paste it somewhere else later.
+*/
+comment('
+copy this value to the clipboard,
+paste it somewhere else later.
+')
+// remember to copy this, then paste it
+@decoyText = "tap to copy or paste"
+if @decoyText != "tap to copy or paste" {
+    alert("❌ FAIL: copy/paste decoy - got {@decoyText}, expected 'tap to copy or paste'")
+}
+
+// a real statement after the decoys must still be found
+copy afterDecoys {
+    @afterDecoysValue = "pasted"
+}
+
+paste afterDecoys
+
+if @afterDecoysValue != "pasted" {
+    alert("❌ FAIL: copy/paste after decoys - got {@afterDecoysValue}, expected 'pasted'")
+}
+
+// a paste indented in a branch is expanded
+copy inBranch {
+    @branchValue = "pasted in branch"
+}
+
+@branchValue = "not pasted"
+@takeBranch = true
+if @takeBranch == true {
+    paste inBranch
+}
+
+if @branchValue != "pasted in branch" {
+    alert("❌ FAIL: indented paste - got {@branchValue}, expected 'pasted in branch'")
+}
+
+// an identifier ending in paste is not a paste statement
+@toothpaste = "minty"
+if @toothpaste != "minty" {
+    alert("❌ FAIL: identifier ending in paste - got {@toothpaste}, expected 'minty'")
+}
+
+show("✅ All tests passed")

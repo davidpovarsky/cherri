@@ -1,0 +1,20 @@
+// compile-only: contacts are changed on the device
+
+@contact = "contact"
+@phone = "555-0100"
+@email = "ada@example.com"
+
+newContact("Ada", "Lovelace", "555-0100", "ada@example.com", "Analytical Engines", "First programmer")
+newContact("Ada", "Lovelace", @phone, @email, "Analytical Engines", "First programmer", true)
+
+updateContact(@contact, "First Name", "Ada")
+updateContact(@contact, "Company", "Analytical Engines")
+
+const notes = getContactDetail(@contact, "Notes")
+
+@email = emailAddress("ada@example.com")
+@emails = emailAddress("ada@example.com", "lovelace@example.com")
+@number = phoneNumber("555-0100")
+@numbers = phoneNumber("555-0100", "555-0101")
+
+show("✅ All tests passed")

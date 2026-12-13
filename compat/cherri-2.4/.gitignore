@@ -1,0 +1,43 @@
+# Binaries for programs and plugins
+/cherri
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+
+# Tests
+*.cherri
+!/actions/*.cherri
+!/tests/*.cherri
+!/tests/include-errors/**/*.cherri
+!/tests/include-errors/*.cherri
+!/tests/loop-errors/*.cherri
+!/tests/conditional-errors/*.cherri
+!/tests/include-tree/**/*.cherri
+/tests/decomp-me.cherri
+*_decompiled.plist
+*_processed.cherri
+!stdfunc.cherri
+*.prof
+
+# Development
+.DS_Store
+/.idea/
+
+# Output
+*.shortcut
+*.plist
+*.xml
+
+# Packages
+/packages/
+
+# Nix
+result
