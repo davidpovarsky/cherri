@@ -640,6 +640,110 @@ func TestP15DebugSourceProvenanceRejectsDriftAndNativeGuesses(t *testing.T) {
 		t.Fatal("native conversion inherited the original source type")
 	}
 
+	// Exact references carry the producer's proof through both source
+	// backends. Extra native fields must not become proof by projection.
+	var checkForwarding = func(t *testing.T, raw any, want string) {
+		t.Helper()
+		var prior = []ShortcutAction{makeProducer()}
+		var exact, accepted = debugExactSourceOutput(raw)
+		if accepted != (want == "Bool") || (accepted && exact.OutputUUID != "ONE") {
+			t.Fatalf("exact reference accepted=%t, value=%+v, want %s", accepted, exact, want)
+		}
+		if got := debugGetVariableSourceType(raw, prior); got.Kind != want {
+			t.Fatalf("direct forwarding = %+v, want %s", got, want)
+		}
+		for _, route := range []string{"legacy", "canonical"} {
+			var forward = ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.getvariable",
+				WFWorkflowActionParameters: map[string]any{"UUID": "FORWARD", "WFVariable": raw}}
+			if route == "legacy" {
+				debugMarkLegacyAction(&forward, "getVariable", Variable, nil, prior)
+			} else {
+				debugMarkCanonicalProducer(&forward, "getVariable", backend.DebugSourceType{Kind: "Unknown"}, prior)
+			}
+			if got := debugCheckedProducerType(forward); got.Kind != want {
+				t.Fatalf("%s forwarding = %+v, want %s", route, got, want)
+			}
+		}
+	}
+	for _, name := range []string{"", "Original Bool"} {
+		for i, empty := range [][]Aggrandizement{nil, {}} {
+			t.Run(fmt.Sprintf("exact_forward/%q/empty_%d", name, i), func(t *testing.T) {
+				var valid = debugOutputRef("ONE")
+				valid.Value.OutputName = name
+				valid.Value.Aggrandizements = empty
+				checkForwarding(t, valid, "Bool")
+				checkForwarding(t, &valid, "Bool")
+				var exact, okay = debugExactSourceOutput(valid)
+				if !okay || exact.OutputName != name {
+					t.Fatal("exact reference lost its output name")
+				}
+			})
+		}
+	}
+	for name, mutate := range map[string]func(*WFTextTokenAttachment){
+		"trigger":       func(ref *WFTextTokenAttachment) { ref.Value.TriggerIdentifier = "foreign" },
+		"variable name": func(ref *WFTextTokenAttachment) { ref.Value.VariableName = "foreign" },
+		"payload":       func(ref *WFTextTokenAttachment) { ref.Value.Value = "foreign" },
+		"variable":      func(ref *WFTextTokenAttachment) { ref.Value.Variable = "foreign" },
+		"dictionary": func(ref *WFTextTokenAttachment) {
+			ref.Value.WFDictionaryFieldValueItems = []WFDictionaryFieldValueItem{{WFKey: "foreign", WFValue: "payload"}}
+		},
+		"attachments": func(ref *WFTextTokenAttachment) {
+			ref.Value.AttachmentsByRange = map[string]Value{"{0,1}": {Type: "Variable", VariableName: "foreign"}}
+		},
+		"string":         func(ref *WFTextTokenAttachment) { ref.Value.String = "foreign" },
+		"prompt":         func(ref *WFTextTokenAttachment) { ref.Value.Prompt = "foreign" },
+		"serializer":     func(ref *WFTextTokenAttachment) { ref.WFSerializationType = "Other" },
+		"type":           func(ref *WFTextTokenAttachment) { ref.Value.Type = "Variable" },
+		"missing output": func(ref *WFTextTokenAttachment) { ref.Value.OutputUUID = "" },
+		"property": func(ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFPropertyVariableAggrandizement", PropertyName: "Count"}}
+		},
+		"coercion": func(ref *WFTextTokenAttachment) {
+			ref.Value.Aggrandizements = []Aggrandizement{{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: "WFStringContentItem"}}
+		},
+	} {
+		t.Run("exact_forward_guard/"+name, func(t *testing.T) {
+			var changed = debugOutputRef("ONE")
+			mutate(&changed)
+			checkForwarding(t, changed, "Unknown")
+			checkForwarding(t, &changed, "Unknown")
+		})
+	}
+	checkForwarding(t, (*WFTextTokenAttachment)(nil), "Unknown")
+	for _, tc := range []struct {
+		name    string
+		present bool
+		value   any
+		want    string
+	}{
+		{"omitted", false, nil, "Bool"},
+		{"empty", true, "", "Bool"},
+		{"named", true, "Original Bool", "Bool"},
+		{"null", true, nil, "Unknown"},
+		{"number", true, 1, "Unknown"},
+		{"bool", true, true, "Unknown"},
+		{"object", true, map[string]any{"VariableName": "foreign"}, "Unknown"},
+	} {
+		t.Run("exact_map_name/"+tc.name, func(t *testing.T) {
+			var value = map[string]any{"Type": "ActionOutput", "OutputUUID": "ONE"}
+			if tc.present {
+				value["OutputName"] = tc.value
+			}
+			var raw = map[string]any{"WFSerializationType": "WFTextTokenAttachment", "Value": value}
+			checkForwarding(t, raw, tc.want)
+			if tc.want == "Bool" {
+				var exact, okay = debugExactSourceOutput(raw)
+				var name, _ = tc.value.(string)
+				if !okay || exact.OutputName != name {
+					t.Fatal("exact map reference lost its output name")
+				}
+			}
+			value["VariableName"] = "foreign"
+			checkForwarding(t, raw, "Unknown")
+		})
+	}
+
 	// The text-only List action keeps its original contract. These are the
 	// invalid numeric expressions retained from the first actual failing run.
 	for _, legacy := range []bool{false, true} {
@@ -848,8 +952,47 @@ func TestP15DebugSourceCurrentDateBothFrontends(t *testing.T) {
 	}
 }
 
+func TestP15DebugSourceCurrentDateScopedMeasureBothFrontends(t *testing.T) {
+	for _, legacy := range []bool{false, true} {
+		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
+			var decl = "let"
+			if legacy {
+				decl = "const"
+			}
+			// A Bool enrolls the original event consumer. The measured Date
+			// must survive its snapshot and later forwarding without being
+			// inferred from the elapsed Number or a later parser environment.
+			var source = "debugClearLogs()\n" + decl + " flag = true\ndebugLog()\n" +
+				decl + " captured = measure(\"scoped-current-date\") {\nyield CurrentDate\n}\ndebugLog()\n" +
+				"getVariable(captured)\ndebugLogPrevious()\ndebugExport(\"json\",true,true,false)\n"
+			var actions, events = p15SourceEventActions(t, source, legacy)
+			var shapes []string
+			for _, event := range events {
+				shapes = append(shapes, event.shape)
+			}
+			if !reflect.DeepEqual(shapes, []string{"Bool", "Number", "Date", "Date"}) {
+				t.Fatalf("scoped CurrentDate source contract lost: %v", shapes)
+			}
+			if !p15ExportMetadataStringContains(actions, "SOURCE_EVENT_COVERAGE_VERIFIED") {
+				t.Fatal("source event consumer missing")
+			}
+			// With only known scalar results, measure must not enroll an
+			// Unknown sidecar merely because its Date required a snapshot.
+			actions = compileDebugFixture(t, decl+" captured = measure(\"scoped-date-only\") {\nyield CurrentDate\n}\ndebugLog()\ndebugExport()\n", legacy)
+			for _, action := range actions {
+				if action.WFWorkflowActionParameters["WFVariableName"] == debugSourceEventVariableName {
+					t.Fatal("known scoped CurrentDate enrolled an unproven source event")
+				}
+			}
+		})
+	}
+}
+
 func TestP15DebugSourceCurrentDateReferenceGuards(t *testing.T) {
 	var exact = WFTextTokenAttachment{WFSerializationType: "WFTextTokenAttachment", Value: Value{Type: "CurrentDate"}}
+	if got := debugLegacyScopedSnapshotType(nil, exact, nil); got.Kind != "Date" {
+		t.Fatalf("exact builtin scoped snapshot lost Date: %+v", got)
+	}
 	for _, ref := range []any{exact, &exact, debugCurrentDateRef()} {
 		for _, legacy := range []bool{false, true} {
 			var action = ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.getvariable",
@@ -887,6 +1030,9 @@ func TestP15DebugSourceCurrentDateReferenceGuards(t *testing.T) {
 			mutate(&changed)
 			if got := debugGetVariableSourceType(changed, nil); got.Kind != "Unknown" {
 				t.Fatalf("unproven or transformed reference admitted: %+v", got)
+			}
+			if got := debugLegacyScopedSnapshotType(nil, changed, nil); got.Kind != "Unknown" {
+				t.Fatalf("unproven or transformed scoped reference admitted: %+v", got)
 			}
 		})
 	}

@@ -179,8 +179,15 @@ func debugSourceExportVariable(name string) bool {
 func debugExactSourceOutput(raw any) (Value, bool) {
 	switch ref := raw.(type) {
 	case WFTextTokenAttachment:
+		var expected = Value{
+			Type: "ActionOutput", OutputUUID: ref.Value.OutputUUID, OutputName: ref.Value.OutputName,
+			Aggrandizements: ref.Value.Aggrandizements,
+		}
+		// A source proof belongs to the complete immutable reference, not a
+		// projection that silently drops payload or mutable-variable fields.
 		return ref.Value, ref.WFSerializationType == "WFTextTokenAttachment" &&
-			ref.Value.Type == "ActionOutput" && ref.Value.OutputUUID != "" && len(ref.Value.Aggrandizements) == 0
+			ref.Value.OutputUUID != "" && len(ref.Value.Aggrandizements) == 0 &&
+			reflect.DeepEqual(ref.Value, expected)
 	case *WFTextTokenAttachment:
 		if ref != nil {
 			return debugExactSourceOutput(*ref)
@@ -193,8 +200,11 @@ func debugExactSourceOutput(raw any) (Value, bool) {
 		if !ok || value["Type"] != "ActionOutput" {
 			break
 		}
-		for key := range value {
+		for key, field := range value {
 			if key != "Type" && key != "OutputUUID" && key != "OutputName" {
+				return Value{}, false
+			}
+			if _, text := field.(string); !text {
 				return Value{}, false
 			}
 		}
@@ -255,6 +265,9 @@ func debugMarkCanonicalProducer(action *ShortcutAction, canonicalName string, so
 // parser environment, native item class, or arbitrary mutable value is read.
 func debugLegacyScopedSnapshotType(block *legacyScopedBlock, value WFTextTokenAttachment, prior []ShortcutAction) backend.DebugSourceType {
 	unknown := backend.DebugSourceType{Kind: "Unknown"}
+	if debugExactCurrentDateSource(value) {
+		return debugLegacySourceType(globals["CurrentDate"].valueType)
+	}
 	if ref, okay := debugExactSourceOutput(value); okay {
 		exact := WFTextTokenAttachment{WFSerializationType: "WFTextTokenAttachment",
 			Value: Value{Type: "ActionOutput", OutputUUID: ref.OutputUUID, OutputName: ref.OutputName}}

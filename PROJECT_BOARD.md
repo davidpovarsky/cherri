@@ -883,3 +883,31 @@ All fourteen original collector test methods and the original Go intake tests
 are unchanged. Only Python syntax, Go formatting and source-preservation checks
 have run; behavioral/production D03 acceptance is pending. See
 [the contract and next-tuple dependencies](docs/language-v2/p15-d03-preview-contract-20261208.md).
+
+### 2026-12-04 — Explicit provider profile by emitted occurrence
+
+- Owner: conv-ca9ecd5fa1ee4608b4b1e077d699ebac / agent-116ea75951204f34b8045004246dc826; claim 1221185747378314. Isolated coverage/actions-occurrences-ca9ecd5f from published fe192.
+- The same original issue316 native action uses ShortcutInput at 0 and an earlier image output at 4. Two unchanged-S2 baseline compiles prove both shapes are representable, while the original default wrapper refuses their mixture and preserves prior output (c5656ba7; owned process f7d09f55).
+- Add compile-only explicit NATIVE_ID@N=VARIANT selection, with one-based per-exact-ID order, original-library byte equality in both dialects, no global/same-ID conflict, and complete slot consumption before atomic output replacement. Keep unspecified calls on their original default; retain the existing exact wire/descriptor/producer guards.
+- Native observations d179, original 99/discovery and 24 original adapter authority definitions (23 functions and the GateError class) are unchanged. ROOT explicitly widened the scope after fresh ownership c34a09b6: only four compile-parser/forwarding lines in consumer.main; all original non-main consumer functions and shell/common bytes remain exact. No Pure/Duration/Go/UI/new catalog/native execution change; C3 source63a remains frozen.
+- Qualification d140908d passed 27 static, 8 core compiler and 2 real Skill shell methods: 4 typed products, 22 rejected mutations, 6 causal refusals with previous bytes preserved. Initial 20s transport interruption retained 27 static + 3 core; unchanged continuation 059e367c / owner 6600375c passed only 5 core + 2 shell, no replay. Original initial owner completion receipt remains absent. Command inventory d28e7cbf distinguishes 8 directly captured compiler processes from 4 nested commands bound to 2 actual shell parents (10 compile + 2 capabilities total). Baseline 2 is separate. Independent closing peer is recorded in the component provenance; native execution NOT_RUN.
+
+
+### Actions formatted CurrentDate variant — scoped source candidate
+
+- Owner: CHERRI-ACTION-COVERAGE-PRO / agent-116ea75951204f34b8045004246dc826,
+  conversation conv-ca9ecd5fa1ee4608b4b1e077d699ebac.
+- Claim: Asana1221187897274087 on1220372963578685; branch
+  coverage/actions-formatted-date-ca9ecd5f from278b8eb4724ff55e2084dc364280b3c4f5b9c318.
+- One native-source variant for existing SetImageCaptureDate: original316/action3
+  CurrentDate, one RFC 2822 transformation, strict Booleanfalse, earlier image output.
+  Existing original99/discovery, sixteen observations, two prior variants,
+  default declarations, selectors and encoder remain unchanged.
+- Adapter/profile and consumer expression extension plus exact historical inverse
+  witnesses are staged. Candidate tests/CLI calls are NOT_RUN pending independent
+  source/runner peer; the two completed representation calls remain separate.
+- Intended qualification is bounded to18 new static methods, four affected
+  historical witnesses, four direct compiler methods and two real Skill methods:
+  eight compiles plus two capabilities, using existing S2 without Go/native work.
+- C3/package/projection integration stays root-owned; broad Actions/native
+  acceptance remains open.
