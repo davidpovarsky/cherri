@@ -91,3 +91,34 @@ methods are the first runtime regressions to verify. The original native Unicode
 and adapter Undo/Redo methods, keyboard interleaving, and generated-closer input
 controls also require source-impact review. Manifest/static checks alone do not
 establish UIKit acceptance.
+
+## Persistent literal input policy
+
+Native2 on `37020c4315cf2284ba0efb4fd3abc65cd218910f` returned an ASCII
+quote as U+201C during native Find/Replace and rejected the third coalesced
+source publication before rollback. One-time initialization of text traits did
+not establish the required literal-input behavior for those operations.
+
+The iOS/visionOS CodeView and its original shared-storage MinimapView now derive
+from a small internal `LiteralCodeTextView`. Its six public input-trait getters
+always report the existing code settings, and its setters forward only those
+settings to UIKit. The original initialization assignments remain. Subsequent
+configuration cannot re-enable automatic capitalization, correction, spelling,
+smart quotes, smart dashes, or smart insertion/deletion on either source view.
+
+The patch does not intercept Find, replace, keyboard input, or Undo. It changes
+no source characters, does not normalize authored quotes, and keeps the original
+views, TextKit storage, delegates, manager, native transactions and macOS code.
+It adds the original MinimapView.swift blob to the same strict pinned preparer;
+all existing generated-closer and binding replacements remain byte-for-byte.
+
+`CherriEditorInputTests/testLiteralCodeTraitsSurviveConfigurationUpdatesInSharedViews`
+exercises public trait updates on both actual views, then performs a real UIKit
+replacement while unfocused and retains authored ASCII and curly punctuation,
+decomposed Unicode, Hebrew, emoji and CRLF. This control
+covers the new invariant; it does not replace the two failed Session methods.
+The original Find/Replace and coalesced methods, PR104 observations, Session9,
+Native Undo2 and affected keyboard/paste/generated-closer controls remain
+required on the exact candidate. The prior UIKit failure cause is not proven
+solely by this source invariant, and runtime acceptance remains open until the
+original methods pass.
