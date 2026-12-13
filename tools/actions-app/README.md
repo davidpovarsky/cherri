@@ -974,3 +974,79 @@ Qualification receipt:
 `d140908df4d462ced9a6fd29e6e78f10ca2042e7c0365c130057d809d9374884`.
 No native execution, signing, new provider version or date-format support is
 established by this extension.
+
+
+## Observed formatted CurrentDate variant (source candidate)
+
+The existing appActionsSetImageCaptureDate action has an explicit alternative,
+**formatted-current-date-image-output**. It comes from action 3 of the retained
+public issue 316 shortcut, SHA256
+612818d590ff0043a283293521b7ed4d8e76953ea866e1da014b15faaaef8753.
+Its captureDate is a single CurrentDate text token with exactly one
+WFDateFormatVariableAggrandizement, WFDateFormatStyle "RFC 2822" and
+Boolean WFISO8601IncludeTime false. Its images is an attachment to an earlier
+action output. Other formats, additional transformations, date literals, and
+substitutions for the Boolean flag are outside this profile.
+
+The default remains bare CurrentDate plus ShortcutInput. Select the alternative
+by its existing native identifier:
+
+    --parameter-variant com.sindresorhus.Actions.SetImageCaptureDate=formatted-current-date-image-output
+
+For a workflow containing both forms, use the existing compile-only selector:
+
+    --parameter-variant-at com.sindresorhus.Actions.SetImageCaptureDate@2=formatted-current-date-image-output
+
+The ordinal counts this exact native identifier in emitted workflow order.
+Both forms have the same original declaration bytes in Legacy and V2; the
+existing occurrence preflight still requires that equality. Unspecified
+occurrences keep their defaults.
+
+The consumer accepts caller-supplied names:
+
+    {"captureDate":{"reference":"formattedDate"},"images":{"reference":"renamedImage"}}
+
+For example, request a V2 snippet using a current authorized target inventory:
+
+    python3 tools/actions-app/consumer.py snippet appActionsSetImageCaptureDate \
+      --mode v2 --enable-actions-app --provider-state actions-provider.json \
+      --platform macos --enable-observed-parameters \
+      --parameter-variant com.sindresorhus.Actions.SetImageCaptureDate=formatted-current-date-image-output \
+      --arguments-json '{"captureDate":{"reference":"formattedDate"},"images":{"reference":"renamedImage"}}'
+
+The snippet reports requiredBindings ["formattedDate", "renamedImage"],
+sourceBindingsVerified false and standaloneSource null. Supply those
+bindings in the caller's document with the original compiler primitives:
+
+    let renamedImage = setName(ShortcutInput, "Coverage image")
+    let formattedDate = native.ref("CurrentDate", aggrandizements: [{"WFDateFormatStyle":"RFC 2822","WFISO8601IncludeTime":false,"Type":"WFDateFormatVariableAggrandizement"}])
+    appActionsSetImageCaptureDate(f"{formattedDate}", renamedImage)
+
+The corresponding Legacy source uses the existing raw reference primitive:
+
+    const renamedImage = setName(ShortcutInput, "Coverage image")
+    const formattedDate = rawRef(CurrentDate, rawPlist("{\"Type\":\"CurrentDate\",\"Aggrandizements\":[{\"WFDateFormatStyle\":\"RFC 2822\",\"WFISO8601IncludeTime\":false,\"Type\":\"WFDateFormatVariableAggrandizement\"}]}"))
+    appActionsSetImageCaptureDate("{formattedDate}", renamedImage)
+
+Compile either source through the original Actions adapter or tracked Skill
+entrypoint with explicit provider/observed-parameter activation and the chosen
+variant. The original compiler creates all references and plist values. The
+adapter checks the resulting token and the actual earlier, uniquely identified,
+explicitly named image producer before publishing the output.
+
+This is one additional variant in the existing authority file, with all sixteen
+observations, two preceding variants, original 99 records and discovery metadata
+preserved. The original99 authoring descriptor includes
+ActionRequiresAppInstallation true; the native example omits that flag. The
+native action's UUID also differs from an unbound newly authored call. Parameter
+comparisons disclose the image producer mapping and those descriptor/UUID
+boundaries; no whole-original action or binary-container equality is claimed.
+
+Two representation probes already passed with the unchanged qualified S2
+compiler. They are retained separately from this component. Candidate static,
+compiler and tracked-Skill qualification is **NOT_RUN** pending the frozen
+source/runner peer and resource admission. The current provider package and C3
+remain unchanged. Original workflow creation used client 4404; its Actions app
+version is unknown. Installed 4.0.1 metadata and source-native wire observations
+remain distinct, and native execution, signing and device acceptance remain
+unperformed.

@@ -19,6 +19,7 @@ from unittest.mock import patch
 from test_actions_app import adapter, fixture_state, retain_compiler_case
 from test_actions_consumers import CONSUMER, original_consumer_source
 from test_public_native_examples import typed_plist_value, evidence_directory
+from test_formatted_date_parameter_variant import previous_adapter_source, previous_native_source, encoded_json
 
 IDENTIFIER = "com.sindresorhus.Actions.ApplyCaptureDateIntent"
 NAME = "appActionsApplyCaptureDate"
@@ -252,12 +253,12 @@ class OccurrenceContracts(unittest.TestCase):
             self.assertEqual([], list(directory.glob(".cherri-actions-*")))
 
     def test_native_authority_original_consumer_and_24_functions_are_exact(self):
-        source = Path(adapter.__file__).read_text()
+        source = previous_adapter_source().decode()
         definitions = {node.name: digest(ast.get_source_segment(source, node).encode())
                        for node in ast.parse(source).body if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
         self.assertEqual(24, len(PROTECTED_FUNCTIONS))
         self.assertEqual(PROTECTED_FUNCTIONS, {name: definitions[name] for name in PROTECTED_FUNCTIONS})
-        self.assertEqual(NATIVE_SHA256, digest(adapter.NATIVE_DESCRIPTORS.read_bytes()))
+        self.assertEqual(NATIVE_SHA256, digest(encoded_json(previous_native_source())))
         self.assertEqual("d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c062",
                          digest(adapter.SOURCE.read_bytes()))
         self.assertEqual("b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04",

@@ -14,6 +14,7 @@ from unittest.mock import patch
 from test_actions_app import adapter, fixture_state, retain_compiler_case
 from test_actions_consumers import CONSUMER, original_consumer_source
 from test_public_native_examples import typed_plist_value, evidence_directory
+from test_formatted_date_parameter_variant import previous_native_source, previous_variant_profiles
 
 IDENTIFIER = "com.sindresorhus.Actions.ApplyCaptureDateIntent"
 NAME = "appActionsApplyCaptureDate"
@@ -83,7 +84,7 @@ class OutputDateVariantContract(unittest.TestCase):
                                         arguments() if values is None else values)
 
     def test_complete_previous_source_is_exact_after_only_new_variant_removal(self):
-        native = adapter.load_native_descriptors()
+        native = previous_native_source()
         self.assertEqual(16, len(native["observations"]))
         self.assertEqual(2, len(native["parameterVariants"]))
         prior = copy.deepcopy(native)
@@ -108,7 +109,7 @@ class OutputDateVariantContract(unittest.TestCase):
         for profile in profiles.values():
             profile["sourceSha256"] = PRIOR_NATIVE_SHA256
         self.assertEqual(BASELINE_PROFILE_SHA256, digest((json.dumps(profiles, sort_keys=True, indent=2) + "\n").encode()))
-        variants = copy.deepcopy(adapter.parameter_variant_profiles())
+        variants = previous_variant_profiles()
         variants.pop(IDENTIFIER)
         for choices in variants.values():
             for profile in choices.values():

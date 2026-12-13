@@ -22,7 +22,7 @@ SOURCE_SHA256 = "d4390ac5bb39b3f025f0ad55ddad052678ae9585c586168c2a2cfd07e2c1c06
 DISCOVERY = Path(__file__).parent / "source/4.0.1/actions-app-discovery.json"
 DISCOVERY_SHA256 = "b7ae529497094cf7f7636802918a090118da7348a7a7c14c16358bf2e2d62c04"
 NATIVE_DESCRIPTORS = Path(__file__).parent / "source/4.0.1/actions-app-native-descriptors.json"
-NATIVE_DESCRIPTORS_SHA256 = "d1799d190b7e7ba90e8d053ed3af8d2fefe6f921b1aa36ee59ca2fed02ed5994"
+NATIVE_DESCRIPTORS_SHA256 = "2331be1f7a81e47d19d7b8290dc913b9d7d6ecd9ad32c980e4eb085b08462de4"
 VERSION = "4.0.1"
 BUNDLE = "com.sindresorhus.Actions"
 TEAM = "YG56YK5RN5"
@@ -214,8 +214,23 @@ def _parameter_profiles(observations: list[dict]) -> dict[str, dict]:
                                              "positive-decimal-text", "observed-enum",
                                              "literal-text", "literal-boolean", "observed-integer",
                                              "system-input-attachment", "current-date-text-token",
-                                             "observed-real", "repeat-item-text-token"}:
+                                             "observed-real", "repeat-item-text-token",
+                                             "formatted-current-date-text-token"}:
                 raise GateError("E_PARAMETER_EVIDENCE", "The observed parameter shape is not supported")
+            if parameter["wireType"] == "formatted-current-date-text-token":
+                reference = parameter.get("nativeReference")
+                if (type(reference) is not dict or set(reference) != {"Type", "Aggrandizements"}
+                        or reference["Type"] != "CurrentDate"
+                        or type(reference["Aggrandizements"]) is not list
+                        or len(reference["Aggrandizements"]) != 1):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The formatted date profile lacks its exact native system reference")
+                date_format = reference["Aggrandizements"][0]
+                if (type(date_format) is not dict
+                        or set(date_format) != {"Type", "WFDateFormatStyle", "WFISO8601IncludeTime"}
+                        or date_format["Type"] != "WFDateFormatVariableAggrandizement"
+                        or date_format["WFDateFormatStyle"] != "RFC 2822"
+                        or date_format["WFISO8601IncludeTime"] is not False):
+                    raise GateError("E_PARAMETER_EVIDENCE", "The formatted date profile lacks its observed format and Boolean false")
             if parameter["wireType"] == "observed-real":
                 values = parameter.get("values")
                 if (type(values) is not list or not values
@@ -588,7 +603,8 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
         elif kind == "observed-real":
             valid = (type(value) is float and math.isfinite(value)
                      and value.hex() in {v.hex() for v in parameter["values"]})
-        elif kind in {"system-input-attachment", "current-date-text-token", "repeat-item-text-token"}:
+        elif kind in {"system-input-attachment", "current-date-text-token", "repeat-item-text-token",
+                      "formatted-current-date-text-token"}:
             serialization = ("WFTextTokenAttachment" if kind == "system-input-attachment"
                              else "WFTextTokenString")
             valid = (type(value) is dict and set(value) == {"Value", "WFSerializationType"}
@@ -604,6 +620,18 @@ def verify_parameter_profile(parameters: dict, profile: dict, producers: dict, a
                          and reference["Type"] == "Variable"
                          and reference["VariableName"] == parameter["nativeVariableName"]
                          and repeat_context == profile["requiredRepeatContext"])
+            elif kind == "formatted-current-date-text-token":
+                expected = parameter["nativeReference"]
+                valid = (valid and type(reference) is dict and set(reference) == set(expected)
+                         and reference["Type"] == expected["Type"])
+                if valid:
+                    transforms = reference["Aggrandizements"]
+                    expected_format = expected["Aggrandizements"][0]
+                    valid = (type(transforms) is list and len(transforms) == 1
+                             and type(transforms[0]) is dict and set(transforms[0]) == set(expected_format))
+                    if valid:
+                        valid = all(type(transforms[0][key]) is type(value) and transforms[0][key] == value
+                                    for key, value in expected_format.items())
             else:
                 expected = "CurrentDate" if kind == "current-date-text-token" else "ExtensionInput"
                 valid = (valid and type(reference) is dict and set(reference) == {"Type"}

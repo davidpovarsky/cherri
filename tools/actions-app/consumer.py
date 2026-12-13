@@ -131,7 +131,7 @@ def parameterized_call(adapter, item, arguments, mode):
     expressions, bindings = [], []
     for parameter in parameters:
         value, kind = arguments[parameter["name"]], parameter["wireType"]
-        if kind in {"single-output-text-token", "output-attachment"}:
+        if kind in {"single-output-text-token", "output-attachment", "formatted-current-date-text-token"}:
             if (type(value) is not dict or set(value) != {"reference"}
                     or type(value["reference"]) is not str
                     or re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value["reference"]) is None):
@@ -140,7 +140,7 @@ def parameterized_call(adapter, item, arguments, mode):
             if name not in bindings:
                 bindings.append(name)
             expressions.append((('f' if mode == "v2" else '') + '"{' + name + '}"')
-                               if kind == "single-output-text-token" else name)
+                               if kind in {"single-output-text-token", "formatted-current-date-text-token"} else name)
         elif kind in {"system-input-attachment", "current-date-text-token"}:
             system = "ShortcutInput" if kind == "system-input-attachment" else "CurrentDate"
             if (type(value) is not dict or set(value) != {"system"}
