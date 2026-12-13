@@ -174,16 +174,38 @@ matchText("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}", text: pattern)
 				return fmt.Errorf("CRITICAL BUG (%s): regex pattern string corrupted: got %q", label, v)
 			}
 		case map[string]any:
-			if ser, hasSer := v["WFSerializationType"]; hasSer && ser == "WFTextTokenString" {
-				val := v["Value"].(map[string]any)
-				if s, ok := val["string"].(string); ok && s != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
-					return fmt.Errorf("CRITICAL BUG (%s): regex WFTextTokenString corrupted: got %q", label, s)
+			if len(v) != 2 || v["WFSerializationType"] != "WFTextTokenString" {
+				return fmt.Errorf("%s: expected exact WFTextTokenString envelope", label)
+			}
+			var val, ok = v["Value"].(map[string]any)
+			if !ok {
+				return fmt.Errorf("%s: expected WFTextTokenString Value dictionary", label)
+			}
+			for key := range val {
+				if key != "string" && key != "attachmentsByRange" {
+					return fmt.Errorf("%s: unexpected WFTextTokenString field %q", label, key)
 				}
-				if atts, hasAtts := val["attachmentsByRange"].(map[string]any); hasAtts && len(atts) > 0 {
+			}
+			var s, isString = val["string"].(string)
+			if !isString {
+				return fmt.Errorf("%s: expected WFTextTokenString string field", label)
+			}
+			if s != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
+				return fmt.Errorf("CRITICAL BUG (%s): regex WFTextTokenString corrupted: got %q", label, s)
+			}
+			if raw, present := val["attachmentsByRange"]; present {
+				var atts, ok = raw.(map[string]any)
+				if !ok {
+					return fmt.Errorf("%s: expected WFTextTokenString attachment dictionary", label)
+				}
+				if len(atts) > 0 {
 					return fmt.Errorf("CRITICAL BUG (%s): regex quantifier turned into variable attachments: %v", label, atts)
 				}
 			}
 		case WFTextTokenString:
+			if v.WFSerializationType != "WFTextTokenString" {
+				return fmt.Errorf("%s: unexpected typed regex serializer", label)
+			}
 			if v.Value.String != "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}" {
 				return fmt.Errorf("CRITICAL BUG (%s): regex WFTextTokenString struct corrupted: got %q", label, v.Value.String)
 			}
@@ -270,8 +292,8 @@ matchText("[0-9a-fA-F]{8}-[0-9a-fA-F]{4}", text: pattern)
 				"{12, 1}": map[string]any{"Type": "Variable", "VariableName": "8"},
 			}
 		},
-		"extra_outer_key":    func(value map[string]any) { value["Unexpected"] = true },
-		"extra_value_key":    func(value map[string]any) { value["Value"].(map[string]any)["Unexpected"] = true },
+		"extra_outer_key": func(value map[string]any) { value["Unexpected"] = true },
+		"extra_value_key": func(value map[string]any) { value["Value"].(map[string]any)["Unexpected"] = true },
 	} {
 		t.Run("oracle_rejects/"+name, func(t *testing.T) {
 			var value = token()
