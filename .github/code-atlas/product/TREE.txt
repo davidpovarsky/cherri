@@ -1,0 +1,589 @@
+cherri @ 3fdf58c53f9a5acbe09cfbc58ad5770701d5bb3b
+.agents/
+  agents/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  roles/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  rules/
+    ai-team-router.md
+  skills/
+    asana-team-coordination/
+      SKILL.md
+.codex/
+  agents/
+    dana.toml
+    eitan.toml
+    maya.toml
+    noam.toml
+    roni.toml
+    tomer.toml
+    yael.toml
+.github/
+  ISSUE_TEMPLATE/
+    bug_report.md
+  workflows/
+    build-test.yml
+    ios-build.yml
+    ios27-shortcuts-runtime-poc.yml
+    macos-shortcuts-deep-extract.yml
+    macos-shortcuts-engine-probe.yml
+    openminis-skill.yml
+    shortcut-corpus.yml
+    upstream-sync.yml
+  FUNDING.yml
+actions/
+  a11y.cherri
+  basic.cherri
+  calendar.cherri
+  contacts.cherri
+  crypto.cherri
+  device.cherri
+  documents.cherri
+  dropbox.cherri
+  images.cherri
+  intelligence.cherri
+  location.cherri
+  mac.cherri
+  math.cherri
+  media.cherri
+  music.cherri
+  network.cherri
+  pdf.cherri
+  photos.cherri
+  settings.cherri
+  sharing.cherri
+  shortcuts.cherri
+  storage.cherri
+  text.cherri
+  translation.cherri
+  web.cherri
+assets/
+  cherri_icon.png
+cmd/
+  cherri-migrate/
+    main.go
+docs/
+  ai-team/
+    handoffs/
+      cherri-legacy-v2-parity-final-gate-followup-2026-10-19.md
+      cherri-p10-legacy-parity-integration-2026-10-20.md
+    ASANA_POLICY.md
+    BRANCH_INTEGRATION.md
+    PLATFORMS.md
+    PROJECT_ASSIGNMENTS.md
+    TASK_HANDOFF_TEMPLATE.md
+    TEAM.md
+    VALIDATION.md
+  apple-runtime/
+    macos-26/
+      apple-runtime-manifest.json
+      apple-runtime-snapshot.json.gz
+      comparison-summary.json
+      encoding-roundtrips.json
+      encoding-table.json
+      missing-apple-app-intents.json
+      missing-builtins.json
+      missing-toolkit-apple-actions.json
+      parameter-encodings-summary.json
+      parameter-encodings.json.gz
+      parameter-errors.json
+      parameter-surface-gaps.json
+      parameter-timeouts.json
+      README.md
+      toolkit-apple-actions.json.gz
+      toolkit-names.json.gz
+      toolkit-registry.json.gz
+      toolkit-summary.json
+    macos-27/
+      app-provided-actions.json
+      app-provided-summary.json
+      apple-runtime-manifest.json
+      apple-runtime-snapshot.json
+      builtin-actions.json
+      builtin-summary.json
+      checksums.sha256
+      comparison-summary.json
+      derived-comparison-manifest.json
+      encoding-roundtrips.json
+      encoding-table.json
+      environment.json
+      gallery-summary.json
+      gallery-workflows.json
+      missing-apple-app-intents.json
+      missing-builtins.json
+      missing-toolkit-apple-actions.json
+      parameter-dispositions.json
+      parameter-encodings-shard-0.json
+      parameter-encodings-shard-1.json
+      parameter-encodings-shard-2.json
+      parameter-encodings-shard-3.json
+      parameter-encodings-summary.json
+      parameter-encodings.json
+      parameter-errors.json
+      parameter-surface-gaps.json
+      parameter-timeouts.json
+      private-framework-load.json
+      probe-summary.json
+      toolkit-apple-actions.json
+      toolkit-names.json
+      toolkit-registry.json
+      toolkit-summary.json
+    p10/
+      apple-discovered-not-supported.md
+      baseline-state.json
+      catalog-supported-by-compiler.md
+      consumer-compatibility-matrix.json
+      consumer-compatibility-matrix.md
+      coverage-evidence.schema.json
+      device-acceptance-manifest.json
+      macos-26-to-27-delta.json
+      p10-505-catalog-coverage-matrix.json
+      p10-505-execution-evidence.json
+      p10-505-parameter-contract-evidence.json
+      p10-action-ledger.json
+      p10-apple-cherri-crosswalk.json
+      p10-coverage-report.md
+      p10-pack-15-go-only-audit.json
+      p10r2-acceptance-contract.json
+      p10r2-baseline.json
+      p10r2-validation-audit.md
+      p10r2-validation-results.json
+      p10r3-baseline.json
+      p10r3-closure-audit.md
+      p10r3-gate-results.json
+      p10r5-negative-mutation-matrix.json
+      p10r5-negative-mutation-matrix.md
+      pure-pack-portability.md
+      suggested_asana_updates.md
+      task-evidence-matrix.md
+    apple-runtime-manifest.json
+    apple-runtime-snapshot.json
+    apple-runtime-snapshot.json.gz
+    checksums.sha256
+    cherri-actions.json
+    comparison-summary.json
+    encoding-roundtrips.json
+    encoding-table.json
+    missing-apple-app-intents.json
+    missing-builtins.json
+    missing-toolkit-apple-actions.json
+    parameter-dispositions.json
+    parameter-encodings-summary.json
+    parameter-encodings.json
+    parameter-encodings.json.gz
+    parameter-errors.json
+    parameter-surface-gaps.json
+    parameter-timeouts.json
+    README.md
+    toolkit-apple-actions.json
+    toolkit-apple-actions.json.gz
+    toolkit-names.json
+    toolkit-names.json.gz
+    toolkit-registry.json
+    toolkit-registry.json.gz
+    toolkit-summary.json
+  architecture/
+    action-definition-delta.json
+    action-emitter-ownership.json
+    architecture-before-after.md
+    known-action-variants.json
+    shared-engine-audit.md
+  language-v2/
+    backend-recovery/
+      takeover.md
+    acceptance-results.json
+    actions-reference.md
+    baseline-catalog.json
+    CHERRI-V2-LIVING-MASTER-PLAN.md
+    implementation-ledger.md
+    language-guide.md
+    legacy-feature-parity.md
+    legacy-parity-report.md
+    legacy-parity-results.json
+    parity-remediation-architecture-matrix.md
+    round3-closure-report.md
+    upstream-boundary.md
+  agent-technical-reference.md
+  corpus-platform.md
+  fork-action-provenance.json
+  shortcut-action-development-playbook.md
+  shortcut-corpus-operations.md
+internal/
+  icloudshortcut/
+    resolve.go
+    resolve_test.go
+  language/
+    analysis/
+      analyzer.go
+      analyzer_test.go
+      diagnostics.go
+      platform_check_test.go
+    backend/
+      contracts.go
+      control.go
+    ir/
+      ir.go
+    lower/
+      index_expr_test.go
+      lower.go
+      lower_test.go
+    lsp/
+      server.go
+      server_test.go
+    migrate/
+      migrate.go
+      migrate_test.go
+    protocol/
+      protocol.go
+      protocol_test.go
+    schema/
+      generated_registry.go
+      metadata.go
+      schema.go
+      schema_matrix_test.go
+      schema_test.go
+    service/
+      service.go
+      service_test.go
+    source/
+      span.go
+      span_test.go
+    syntax/
+      ast.go
+      format.go
+      format_test.go
+      lexer.go
+      lexer_test.go
+      parser.go
+      parser_test.go
+      token.go
+    types/
+      types.go
+      types_test.go
+  shortcutcompare/
+    compare.go
+    compare_test.go
+    functions_regression_test.go
+    normalize.go
+ios/
+  CherriApp/
+    App/
+      CherriApp.swift
+      WorkspaceView.swift
+    Compiler/
+      CherriCompiler.swift
+    Documents/
+      CherriDocument.swift
+    Editor/
+      ActionPaletteView.swift
+      CherriEditorView.swift
+      CherriLanguage.swift
+    Preview/
+      ShortcutPlistEditor.swift
+      ShortcutPreviewView.swift
+  CherriTests/
+    CherriCoreIntegrationTests.swift
+  CherriUITests/
+    CherriEditorUITests.swift
+  scripts/
+    bootstrap.sh
+    build_cherri_core.sh
+  WebPreview/
+    src/
+      main.ts
+    index.html
+    package-lock.json
+    package.json
+    postprocess.mjs
+  project.yml
+  README.md
+scripts/
+  generate-action-docs.sh
+  ios27_runtime_poc.sh
+  verify-backend-recovery.sh
+shortcuts/
+  mot_getroutes_raw.plist
+skills/
+  cherri-shortcuts/
+    agents/
+      openai.yaml
+    references/
+      openminis.md
+      workflow.md
+    scripts/
+      action.sh
+      build.sh
+      catalog.sh
+      common.sh
+      decompile.sh
+      doctor.sh
+      prepare-edit.sh
+      real-release-integration.sh
+      search-docs.sh
+      self-test.sh
+      setup.sh
+    compatibility-manifest.json
+    SKILL.md
+testdata/
+  native-specimens/
+    manifest.json
+    README.md
+tests/
+  ipad_acceptance/
+    01_run_fixed_and_dynamic_dict.cherri
+    02_conditional_getvalue_string.cherri
+    03_lumen_storage27_roundtrip.cherri
+    04_jsonrequest_dynamic_fields.cherri
+    05_filerequest_raw_vs_chained.cherri
+    06_html_preview_hebrew.cherri
+    07_content_item_filters.cherri
+    08_edit_reminder_and_event.cherri
+    09_app_intents_suite.cherri
+    README.md
+  language-v2/
+    acceptance-contract.json
+    backend-recovery-gates.json
+    repair-regression-plan.json
+    requirements-evidence-map.json
+    v2-dynamic-map-lookup.cherri
+  runtime_poc/
+    ImportHelper/
+      Sources/
+        App.swift
+      UITests/
+        UITests.swift
+      project.yml
+    CherriDictionaryRuntimePOC.cherri
+    CherriLegacyIfPOC.cherri
+    CherriMenuRuntimePOC.cherri
+    CherriRuntimePOC.cherri
+  a11y.cherri
+  ai.cherri
+  arrays.cherri
+  automations.cherri
+  calendar.cherri
+  conditionals.cherri
+  control-flow-output.cherri
+  copy-paste.cherri
+  corpus-batch001.cherri
+  crypto.cherri
+  date-comparisons.cherri
+  decomp-expected.cherri
+  decomp-me.plist
+  definitions.cherri
+  dictionary.cherri
+  empty-types.cherri
+  enum.cherri
+  external-shortcut-fixture.plist
+  fixtures-manifest.json
+  functions.cherri
+  getas-typecast.cherri
+  globals.cherri
+  hello-world.cherri
+  images.cherri
+  import-questions.cherri
+  include-actions.cherri
+  include.cherri
+  includes.cherri
+  math.cherri
+  measurements.cherri
+  menus.cherri
+  nil.cherri
+  numbers.cherri
+  qty-color.cherri
+  raw-action-output-capture.cherri
+  raw-action-variable-values.cherri
+  raw-action.cherri
+  repeats.cherri
+  shortcuts.cherri
+  smol.cherri
+  split-screen.cherri
+  standard.cherri
+  storage.cherri
+  text.cherri
+  toggle-set.cherri
+  types.cherri
+  variable-interpolation-utf16.cherri
+  variables.cherri
+  web.cherri
+  zz-action-identifiers.cherri
+tools/
+  ai-team/
+    ensure-team.ps1
+  ci-test-discovery/
+    main.go
+    main_test.go
+  inventory/
+    generate_inventory.go
+    generate_ownership.go
+  ios-runtime-verifier/
+    verifier.go
+    verifier_test.go
+  language-acceptance/
+    evidence_map.go
+    main.go
+    main_test.go
+    manifest_generator.go
+  language-docs/
+    main.go
+  language-migrate/
+    main.go
+    main_test.go
+  language-schema/
+    main.go
+    main_test.go
+  legacy-parity/
+    gate_test.go
+    main.go
+  p10r3/
+    generate_catalog_and_pack_ledgers.py
+    generate_negative_mutation_matrix.py
+    run_release_gates.py
+    test_coverage_and_gates.py
+    verify_consumer_compatibility.py
+    verify_ledger_consistency.py
+    verify_or_generate_pack.py
+  shortcut-corpus/
+    scripts/
+      roundtrip.sh
+    testdata/
+      catalog-fixture.json
+      sample-shortcut.plist
+      sample-variant.plist
+    acquire.go
+    acquire_test.go
+    analyze.go
+    analyze_test.go
+    candidates.go
+    catalog.go
+    compare.go
+    compare_test.go
+    ingest.go
+    main.go
+    normalize.go
+    queue.go
+    README.md
+    report.go
+    sanitize.go
+    sanitize_test.go
+    session.go
+    state_v2_test.go
+  shortcut-runtime/
+    jxa/
+      extract_encoding_table.js
+      inspect_actions_meta.js
+      private_framework_probe.js
+      probe_single_action.js
+      verify_encodings.js
+    tests/
+      test_runtime_extraction.py
+    action_dispositions.py
+    compare_cherri.py
+    extract_parameters.py
+    extract_toolkit.py
+    generate_p10_ledger.py
+    merge_parameters.py
+    normalize_snapshot.py
+    README.md
+    runtime_probe.py
+.gitignore
+action.go
+action_parity_test.go
+actions_catalog.go
+actions_catalog_test.go
+actions_std.go
+AGENTS.md
+app_intent_test.go
+architecture_cutover_test.go
+args.go
+automations.go
+backend_recovery_red_test.go
+cherri_test.go
+CLAUDE.md
+CODE_OF_CONDUCT.md
+codec_matrix_test.go
+compiler_isolation_test.go
+compiler_state.go
+CONTRIBUTING.md
+control_flow_matrix_test.go
+copy_paste.go
+core_variant_test.go
+decomp_includes_test.go
+decompile.go
+defects_repro_test.go
+docs.go
+docs_examples_test.go
+embedded.go
+enum_action_test.go
+flake.lock
+flake.nix
+fork_negative_test.go
+fork_provenance_test.go
+fork_roundtrip_test.go
+functions.go
+GEMINI.md
+glyphs.go
+go.mod
+go.sum
+import.go
+includes.go
+ios_bridge.go
+ios_bridge_matrix_test.go
+language_backend_adapter.go
+language_backend_session.go
+language_cli_adapter.go
+language_emit_adapter.go
+language_emit_adapter_test.go
+language_registry_adapter.go
+language_value_adapter.go
+LICENSE
+main.go
+metadata_matrix_test.go
+mobile_compiler.go
+modules_test.go
+modules_verification_test.go
+native_test.go
+native_verification_test.go
+output.go
+p10_catalog_execution_test.go
+p10_compiler_bugfixes_test.go
+p10_compiler_serialization_test.go
+p10_http_json_test.go
+p10_independent_oracle_test.go
+p10_native_specimen_test.go
+p10_ssot_propagation_test.go
+p10_structural_roundtrip_test.go
+p10r2_adversarial_test.go
+p10r_acceptance_test.go
+packages.go
+parser.go
+python_cmd.go
+raw_actions.go
+ReadMe.md
+references.go
+runtime_fixtures_test.go
+search.go
+shared_codec.go
+shared_control.go
+shortcut.go
+shortcutgen.go
+signing.go
+signing_test.go
+stdfunc.cherri
+token.go
+toolkit.go
+upstream_rehearsal_test.go
+variables.go
+version.go

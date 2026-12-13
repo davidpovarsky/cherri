@@ -1,0 +1,173 @@
+cherri @ a35312a7435e5648989234c45ed6f478e3ded6e6
+.agents/
+  agents/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  roles/
+    dana.md
+    eitan.md
+    maya.md
+    noam.md
+    roni.md
+    tomer.md
+    yael.md
+  rules/
+    ai-team-router.md
+  skills/
+    asana-team-coordination/
+      SKILL.md
+.codex/
+  agents/
+    dana.toml
+    eitan.toml
+    maya.toml
+    noam.toml
+    roni.toml
+    tomer.toml
+    yael.toml
+.github/
+  ISSUE_TEMPLATE/
+    bug_report.md
+  workflows/
+    build-test.yml
+    cherri-shortcut-builder.yml
+    live-activity-bridge.yml
+    lumen-kilo-diagnostics.yml
+    lumen-kilo-smoke.yml
+    sign-apple-shortcut.yml
+  FUNDING.yml
+actions/
+  a11y.cherri
+  basic.cherri
+  calendar.cherri
+  contacts.cherri
+  crypto.cherri
+  device.cherri
+  documents.cherri
+  dropbox.cherri
+  images.cherri
+  intelligence.cherri
+  location.cherri
+  mac.cherri
+  math.cherri
+  media.cherri
+  music.cherri
+  network.cherri
+  pdf.cherri
+  photos.cherri
+  settings.cherri
+  sharing.cherri
+  shortcuts.cherri
+  text.cherri
+  translation.cherri
+  web.cherri
+assets/
+  cherri_icon.png
+docs/
+  ai-team/
+    ASANA_POLICY.md
+    BRANCH_INTEGRATION.md
+    PLATFORMS.md
+    PROJECT_ASSIGNMENTS.md
+    TASK_HANDOFF_TEMPLATE.md
+    TEAM.md
+    VALIDATION.md
+scripts/
+  validate-project-board.sh
+shortcuts/
+  mot_getroutes_raw.cherri
+tests/
+  lumen/
+    diagnostics_note.md
+    kilo_compare.py
+    kilo_smoke.py
+  a11y.cherri
+  ai.cherri
+  arrays.cherri
+  conditionals.cherri
+  control-flow-output.cherri
+  copy-paste.cherri
+  crypto.cherri
+  date-comparisons.cherri
+  decomp-expected.cherri
+  decomp-me.plist
+  definitions.cherri
+  dictionary.cherri
+  empty-types.cherri
+  enum.cherri
+  functions.cherri
+  getas-typecast.cherri
+  globals.cherri
+  hello-world.cherri
+  images.cherri
+  import-questions.cherri
+  include-actions.cherri
+  include.cherri
+  includes.cherri
+  math.cherri
+  measurements.cherri
+  menus.cherri
+  nil.cherri
+  numbers.cherri
+  qty-color.cherri
+  raw-action-variable-values.cherri
+  raw-action.cherri
+  repeats.cherri
+  shortcuts.cherri
+  smol.cherri
+  split-screen.cherri
+  standard.cherri
+  text.cherri
+  toggle-set.cherri
+  types.cherri
+  variable-interpolation-utf16.cherri
+  variables.cherri
+  web.cherri
+  zz-action-identifiers.cherri
+tools/
+  ai-team/
+    ensure-team.ps1
+.gitignore
+action.go
+actions_std.go
+AGENTS.md
+args.go
+cherri_test.go
+CLAUDE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+copy_paste.go
+decompile.go
+docs.go
+flake.lock
+flake.nix
+functions.go
+GEMINI.md
+glyphs.go
+go.mod
+go.sum
+import.go
+includes.go
+LICENSE
+main.go
+output.go
+packages.go
+parser.go
+PROJECT_BOARD.md
+raw_actions.go
+ReadMe.md
+references.go
+search.go
+shortcut.go
+shortcutgen.go
+signing.go
+stdlib.cherri
+token.go
+toolkit.go
+variables.go
+version.go
