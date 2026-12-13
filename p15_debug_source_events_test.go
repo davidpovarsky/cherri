@@ -952,8 +952,47 @@ func TestP15DebugSourceCurrentDateBothFrontends(t *testing.T) {
 	}
 }
 
+func TestP15DebugSourceCurrentDateScopedMeasureBothFrontends(t *testing.T) {
+	for _, legacy := range []bool{false, true} {
+		t.Run(fmt.Sprint(legacy), func(t *testing.T) {
+			var decl = "let"
+			if legacy {
+				decl = "const"
+			}
+			// A Bool enrolls the original event consumer. The measured Date
+			// must survive its snapshot and later forwarding without being
+			// inferred from the elapsed Number or a later parser environment.
+			var source = "debugClearLogs()\n" + decl + " flag = true\ndebugLog()\n" +
+				decl + " captured = measure(\"scoped-current-date\") {\nyield CurrentDate\n}\ndebugLog()\n" +
+				"getVariable(captured)\ndebugLogPrevious()\ndebugExport(\"json\",true,true,false)\n"
+			var actions, events = p15SourceEventActions(t, source, legacy)
+			var shapes []string
+			for _, event := range events {
+				shapes = append(shapes, event.shape)
+			}
+			if !reflect.DeepEqual(shapes, []string{"Bool", "Number", "Date", "Date"}) {
+				t.Fatalf("scoped CurrentDate source contract lost: %v", shapes)
+			}
+			if !p15ExportMetadataStringContains(actions, "SOURCE_EVENT_COVERAGE_VERIFIED") {
+				t.Fatal("source event consumer missing")
+			}
+			// With only known scalar results, measure must not enroll an
+			// Unknown sidecar merely because its Date required a snapshot.
+			actions = compileDebugFixture(t, decl+" captured = measure(\"scoped-date-only\") {\nyield CurrentDate\n}\ndebugLog()\ndebugExport()\n", legacy)
+			for _, action := range actions {
+				if action.WFWorkflowActionParameters["WFVariableName"] == debugSourceEventVariableName {
+					t.Fatal("known scoped CurrentDate enrolled an unproven source event")
+				}
+			}
+		})
+	}
+}
+
 func TestP15DebugSourceCurrentDateReferenceGuards(t *testing.T) {
 	var exact = WFTextTokenAttachment{WFSerializationType: "WFTextTokenAttachment", Value: Value{Type: "CurrentDate"}}
+	if got := debugLegacyScopedSnapshotType(nil, exact, nil); got.Kind != "Date" {
+		t.Fatalf("exact builtin scoped snapshot lost Date: %+v", got)
+	}
 	for _, ref := range []any{exact, &exact, debugCurrentDateRef()} {
 		for _, legacy := range []bool{false, true} {
 			var action = ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.getvariable",
@@ -991,6 +1030,9 @@ func TestP15DebugSourceCurrentDateReferenceGuards(t *testing.T) {
 			mutate(&changed)
 			if got := debugGetVariableSourceType(changed, nil); got.Kind != "Unknown" {
 				t.Fatalf("unproven or transformed reference admitted: %+v", got)
+			}
+			if got := debugLegacyScopedSnapshotType(nil, changed, nil); got.Kind != "Unknown" {
+				t.Fatalf("unproven or transformed scoped reference admitted: %+v", got)
 			}
 		})
 	}

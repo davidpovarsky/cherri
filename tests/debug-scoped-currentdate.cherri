@@ -1,0 +1,13 @@
+// Compile-only fixture for the registered CurrentDate source contract.
+// The Bool enrolls source events; the measured Date must retain its own type.
+// Native execution and File materialization remain separate acceptance gates.
+debugClearLogs()
+const flag = true
+debugLog()
+const captured = measure("scoped-current-date") {
+    yield CurrentDate
+}
+debugLog()
+getVariable(captured)
+debugLogPrevious()
+debugExport("json", true, true, false)

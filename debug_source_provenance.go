@@ -265,6 +265,9 @@ func debugMarkCanonicalProducer(action *ShortcutAction, canonicalName string, so
 // parser environment, native item class, or arbitrary mutable value is read.
 func debugLegacyScopedSnapshotType(block *legacyScopedBlock, value WFTextTokenAttachment, prior []ShortcutAction) backend.DebugSourceType {
 	unknown := backend.DebugSourceType{Kind: "Unknown"}
+	if debugExactCurrentDateSource(value) {
+		return debugLegacySourceType(globals["CurrentDate"].valueType)
+	}
 	if ref, okay := debugExactSourceOutput(value); okay {
 		exact := WFTextTokenAttachment{WFSerializationType: "WFTextTokenAttachment",
 			Value: Value{Type: "ActionOutput", OutputUUID: ref.OutputUUID, OutputName: ref.OutputName}}
