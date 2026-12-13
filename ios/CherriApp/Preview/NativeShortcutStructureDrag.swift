@@ -22,6 +22,7 @@ final class NativeStructureDragSession: ObservableObject {
     @Published private(set) var catalogPayload: NativeCatalogDragPayload?
     var hasPayload: Bool { payload != nil || catalogPayload != nil }
     @Published private(set) var hover: NativeStructureDropMarker?
+    private var hoverFromViewport = false
     @Published private(set) var scrollDirection = 0
     private(set) var sessionID: UUID?
     private var dropPending = false
@@ -49,6 +50,7 @@ final class NativeStructureDragSession: ObservableObject {
         sessionID = id
         dropPending = false
         hover = nil
+        hoverFromViewport = false
         scrollDirection = 0
         let provider = NativeStructureItemProvider()
         provider.registerDataRepresentation(forTypeIdentifier: contentType.identifier, visibility: .ownProcess) { completion in
@@ -68,6 +70,7 @@ final class NativeStructureDragSession: ObservableObject {
         payload = nil
         catalogPayload = nil
         hover = nil
+        hoverFromViewport = false
         scrollDirection = 0
     }
 
@@ -76,13 +79,20 @@ final class NativeStructureDragSession: ObservableObject {
         finish()
     }
 
-    func setHover(index: Int, after: Bool, location: CGPoint) {
+    func setHover(index: Int, after: Bool, location: CGPoint, fromViewport: Bool = false) {
         hover = .init(index: index, after: after)
+        hoverFromViewport = fromViewport
         if let frame = frames[index] { updateViewportLocation(frame.minY + location.y) }
     }
 
     func clearHover(index: Int) {
-        if hover?.index == index { hover = nil }
+        if hover?.index == index { hover = nil; hoverFromViewport = false }
+    }
+
+    func clearViewportHover() {
+        guard hoverFromViewport else { return }
+        hover = nil
+        hoverFromViewport = false
     }
 
     func updateViewportLocation(_ y: CGFloat) {
@@ -95,7 +105,7 @@ final class NativeStructureDragSession: ObservableObject {
         if next != scrollDirection { scrollDirection = next }
     }
 
-    func leaveViewport() { scrollDirection = 0; hover = nil }
+    func leaveViewport() { scrollDirection = 0; hover = nil; hoverFromViewport = false }
 
     func nextScrollTarget(actionCount: Int) -> Int? {
         NativeStructureDropGeometry.nextScrollTarget(direction: scrollDirection, actionCount: actionCount,
@@ -209,7 +219,7 @@ struct NativeStructureDropTarget: ViewModifier {
 }
 
 @MainActor
-private struct NativeStructureActionDropDelegate: DropDelegate {
+struct NativeStructureActionDropDelegate: DropDelegate {
     let compilationID: UUID
     let index: Int
     let before: NativeStructureInsertionBoundary?
@@ -227,31 +237,41 @@ private struct NativeStructureActionDropDelegate: DropDelegate {
         (before != nil || after != nil) && receiver.validateDrop(info: info)
     }
 
-    func dropEntered(info: DropInfo) { update(info) }
+    func dropEntered(info: DropInfo) {
+        updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
+    }
     func dropExited(info: DropInfo) { session.clearHover(index: index) }
 
     func dropUpdated(info: DropInfo) -> DropProposal? {
-        guard validateDrop(info: info), boundary(info) != nil else { return DropProposal(operation: .cancel) }
-        update(info)
+        guard updateHover(at: info.location, acceptsDrop: validateDrop(info: info)) else {
+            return DropProposal(operation: .cancel)
+        }
         return DropProposal(operation: session.catalogPayload == nil ? .move : .copy)
     }
 
     func performDrop(info: DropInfo) -> Bool {
-        guard let boundary = boundary(info) else { return false }
+        guard let boundary = boundary(at: info.location) else { return false }
         return receiver.performDrop(info: info, boundary: boundary)
     }
 
-    private func isAfter(_ info: DropInfo) -> Bool {
-        info.location.y >= (session.frames[index]?.height ?? 44) / 2
+    private func isAfter(_ location: CGPoint) -> Bool {
+        location.y >= (session.frames[index]?.height ?? 44) / 2
     }
 
-    private func boundary(_ info: DropInfo) -> NativeStructureInsertionBoundary? {
-        isAfter(info) ? after : before
+    private func boundary(at location: CGPoint) -> NativeStructureInsertionBoundary? {
+        isAfter(location) ? after : before
     }
 
-    private func update(_ info: DropInfo) {
-        guard validateDrop(info: info), boundary(info) != nil else { return }
-        session.setHover(index: index, after: isAfter(info), location: info.location)
+    @discardableResult
+    func updateHover(at location: CGPoint, acceptsDrop: Bool) -> Bool {
+        // A source-proved group can allow only one half of its marker card.
+        // Crossing its midpoint does not produce dropExited.
+        guard acceptsDrop, boundary(at: location) != nil else {
+            session.clearHover(index: index)
+            return false
+        }
+        session.setHover(index: index, after: isAfter(location), location: location)
+        return true
     }
 }
 
@@ -331,9 +351,11 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
     }
 
     func validateDrop(info: DropInfo) -> Bool { receiver.validateDrop(info: info) }
-    func dropEntered(info: DropInfo) { update(info) }
+    func dropEntered(info: DropInfo) {
+        updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
+    }
     func dropUpdated(info: DropInfo) -> DropProposal? {
-        update(info)
+        updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
         guard validateDrop(info: info) else { return DropProposal(operation: .cancel) }
         // Keep the parent's existing proposal while child card delegates own
         // their interiors. Only performDrop resolves a viewport-only gap.
@@ -341,24 +363,30 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
     }
     func dropExited(info: DropInfo) { session.leaveViewport() }
     func performDrop(info: DropInfo) -> Bool {
-        guard let target = target(info) else { session.leaveViewport(); return false }
+        guard let target = target(at: info.location) else { session.leaveViewport(); return false }
         session.leaveViewport()
         return receiver.performDrop(info: info, boundary: target.boundary)
     }
 
-    private func target(_ info: DropInfo) -> (marker: NativeStructureDropMarker, boundary: NativeStructureInsertionBoundary)? {
-        for marker in NativeStructureDropGeometry.gapMarkers(at: info.location,
+    private func target(at location: CGPoint) -> (marker: NativeStructureDropMarker, boundary: NativeStructureInsertionBoundary)? {
+        for marker in NativeStructureDropGeometry.gapMarkers(at: location,
                 frames: session.frames, viewportHeight: session.viewportHeight) {
             if let resolved = boundary(marker.index, marker.after) { return (marker, resolved) }
         }
         return nil
     }
 
-    private func update(_ info: DropInfo) {
-        session.updateViewportLocation(info.location.y)
-        guard validateDrop(info: info), let target = target(info),
-              let frame = session.frames[target.marker.index] else { return }
+    func updateHover(at location: CGPoint, acceptsDrop: Bool) {
+        session.updateViewportLocation(location.y)
+        guard acceptsDrop, let target = target(at: location),
+              let frame = session.frames[target.marker.index] else {
+            // Parent updates also occur over child cards. Retire only a marker
+            // created by the viewport, leaving the card delegate's marker intact.
+            session.clearViewportHover()
+            return
+        }
         session.setHover(index: target.marker.index, after: target.marker.after,
-                         location: CGPoint(x: info.location.x - frame.minX, y: info.location.y - frame.minY))
+                         location: CGPoint(x: location.x - frame.minX, y: location.y - frame.minY),
+                         fromViewport: true)
     }
 }

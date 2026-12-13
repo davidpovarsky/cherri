@@ -85,6 +85,93 @@ final class NativeStructureGestureStateTests: XCTestCase {
     }
 
     @MainActor
+    func testCardHoverClearsWhenPointerCrossesIntoUnsupportedHalf() {
+        let session = NativeStructureDragSession()
+        let compilationID = UUID()
+        let payload = NativeStructureDragPayload(compilationID: compilationID, index: 0)
+        let provider = session.begin(payload)
+        session.viewportHeight = 300
+        session.frames = [2: CGRect(x: 20, y: 100, width: 240, height: 80)]
+        // A compact group's exterior can be a target while its interior is not.
+        for supportedAfter in [false, true] {
+            let target = NativeStructureActionDropDelegate(compilationID: compilationID, index: 2,
+                before: supportedAfter ? nil : .before(2), after: supportedAfter ? .after(2) : nil,
+                session: session, receive: { _ in false }, receiveCatalog: { _, _ in false })
+            let valid = CGPoint(x: 100, y: supportedAfter ? 70 : 10)
+            let invalid = CGPoint(x: 100, y: supportedAfter ? 10 : 70)
+            XCTAssertTrue(target.updateHover(at: valid, acceptsDrop: true))
+            XCTAssertEqual(session.hover, .init(index: 2, after: supportedAfter))
+            XCTAssertFalse(target.updateHover(at: invalid, acceptsDrop: true))
+            XCTAssertNil(session.hover, "An unsupported half must not retain the previous insertion marker")
+            XCTAssertTrue(target.updateHover(at: valid, acceptsDrop: true))
+            XCTAssertFalse(target.updateHover(at: valid, acceptsDrop: false))
+            XCTAssertNil(session.hover, "Losing drop authorization must also clear this card's marker")
+        }
+        XCTAssertEqual(session.payload, payload)
+        session.finish()
+        withExtendedLifetime(provider) {}
+    }
+
+    @MainActor
+    func testViewportHoverClearsOutsideMeasuredGapWithoutStoppingEdgeScroll() {
+        let session = NativeStructureDragSession()
+        let compilationID = UUID()
+        let provider = session.begin(.init(compilationID: compilationID, index: 0))
+        session.viewportHeight = 300
+        session.frames = [
+            4: CGRect(x: 20, y: 0, width: 240, height: 40),
+            5: CGRect(x: 20, y: 50, width: 240, height: 60)
+        ]
+        var acceptsBoundary = true
+        let target = NativeStructureViewportDropDelegate(compilationID: compilationID, session: session,
+            boundary: { index, after in acceptsBoundary ? (after ? .after(index) : .before(index)) : nil },
+            receive: { _ in false }, receiveCatalog: { _, _ in false })
+        let gap = CGPoint(x: 100, y: 43)
+        target.updateHover(at: gap, acceptsDrop: true)
+        XCTAssertEqual(session.hover, .init(index: 4, after: true))
+        XCTAssertEqual(session.scrollDirection, -1)
+        target.updateHover(at: CGPoint(x: 5, y: 43), acceptsDrop: true)
+        XCTAssertNil(session.hover, "Moving into indentation does not leave the viewport")
+        XCTAssertEqual(session.scrollDirection, -1, "Invalid insertion space can still drive viewport autoscroll")
+        target.updateHover(at: gap, acceptsDrop: true)
+        acceptsBoundary = false
+        target.updateHover(at: gap, acceptsDrop: true)
+        XCTAssertNil(session.hover, "Geometry alone cannot keep a marker without a source boundary")
+        acceptsBoundary = true
+        target.updateHover(at: gap, acceptsDrop: true)
+        target.updateHover(at: gap, acceptsDrop: false)
+        XCTAssertNil(session.hover)
+        session.finish()
+        withExtendedLifetime(provider) {}
+    }
+
+    @MainActor
+    func testViewportUpdatePreservesMarkerTransferredToCardDelegate() {
+        let session = NativeStructureDragSession()
+        let compilationID = UUID()
+        let provider = session.begin(.init(compilationID: compilationID, index: 0))
+        session.viewportHeight = 300
+        session.frames = [
+            4: CGRect(x: 20, y: 100, width: 240, height: 40),
+            5: CGRect(x: 20, y: 150, width: 240, height: 60)
+        ]
+        let viewport = NativeStructureViewportDropDelegate(compilationID: compilationID, session: session,
+            boundary: { index, after in after ? .after(index) : .before(index) },
+            receive: { _ in false }, receiveCatalog: { _, _ in false })
+        let card = NativeStructureActionDropDelegate(compilationID: compilationID, index: 4,
+            before: .before(4), after: .after(4), session: session,
+            receive: { _ in false }, receiveCatalog: { _, _ in false })
+        viewport.updateHover(at: CGPoint(x: 100, y: 143), acceptsDrop: true)
+        XCTAssertEqual(session.hover, .init(index: 4, after: true))
+        XCTAssertTrue(card.updateHover(at: CGPoint(x: 80, y: 30), acceptsDrop: true))
+        viewport.updateHover(at: CGPoint(x: 100, y: 130), acceptsDrop: true)
+        XCTAssertEqual(session.hover, .init(index: 4, after: true),
+            "A parent callback over a card must preserve the child's same-valued marker")
+        session.finish()
+        withExtendedLifetime(provider) {}
+    }
+
+    @MainActor
     private func drainMainQueue() async {
         await withCheckedContinuation { continuation in
             DispatchQueue.main.async { continuation.resume() }
