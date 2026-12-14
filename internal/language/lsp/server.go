@@ -245,7 +245,9 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 			} `json:"contentChanges"`
 		}
 		if s.decodeParams(msg, &p) && len(p.ContentChanges) > 0 {
-			s.svc.ChangeDocument(p.TextDocument.URI, p.TextDocument.Version, p.ContentChanges[0].Text)
+			// Full-sync changes replace all text in order. Only the last replacement
+			// belongs to the notification's final document version.
+			s.svc.ChangeDocument(p.TextDocument.URI, p.TextDocument.Version, p.ContentChanges[len(p.ContentChanges)-1].Text)
 			s.publishDiagnostics(p.TextDocument.URI)
 		}
 
