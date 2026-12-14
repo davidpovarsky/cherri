@@ -1,0 +1,151 @@
+{
+  "base": "418dc47f7ecb3becb9f3e72fd8895ddbfb9b6f70",
+  "final": {
+    "head_before": "418dc47f7ecb3becb9f3e72fd8895ddbfb9b6f70",
+    "head_after": "418dc47f7ecb3becb9f3e72fd8895ddbfb9b6f70",
+    "source_hashes_before": {
+      "internal/language/lsp/standard_references.go": "9b4f22de9e2923b53e90a8c556351d36b887de67a9fe2010d045b7e20a7a3bd9",
+      "internal/language/lsp/server.go": "b3df01bc3244d86d5837af464f87174d66e9eea370da9dd1c9209750c181789c",
+      "internal/language/lsp/standard_references_test.go": "a7c4664e5f356a78d0c05b3ceba84bd2450fee645abd9cbdef00921e9d189ae7",
+      "internal/language/lsp/type_rename_test.go": "38d781ef554ff2a72b03d254fa48d92ee711ff4c5ecaa2395c54cfec2137f628"
+    },
+    "source_hashes_after": {
+      "internal/language/lsp/standard_references.go": "9b4f22de9e2923b53e90a8c556351d36b887de67a9fe2010d045b7e20a7a3bd9",
+      "internal/language/lsp/server.go": "b3df01bc3244d86d5837af464f87174d66e9eea370da9dd1c9209750c181789c",
+      "internal/language/lsp/standard_references_test.go": "a7c4664e5f356a78d0c05b3ceba84bd2450fee645abd9cbdef00921e9d189ae7",
+      "internal/language/lsp/type_rename_test.go": "38d781ef554ff2a72b03d254fa48d92ee711ff4c5ecaa2395c54cfec2137f628"
+    },
+    "source_unchanged": true,
+    "results": [
+      {
+        "name": "frozen-green",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "-run",
+          "^TestLSPStandardReferences",
+          "./internal/language/lsp"
+        ],
+        "start": "2026-12-14T20:58:05.640298+00:00",
+        "end": "2026-12-14T20:58:10.926193+00:00",
+        "returncode": 0,
+        "summary": {
+          "pass": 35,
+          "fail": 0,
+          "skip": 0
+        },
+        "failed_tests": [],
+        "raw_sha256": "7446d3f0e8b0685aac412dd7179f97d1c3a199ea2387c899fac09888b3fb44a2",
+        "stderr": "",
+        "failure_output": []
+      },
+      {
+        "name": "full-lsp",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "./internal/language/lsp"
+        ],
+        "start": "2026-12-14T20:58:10.927121+00:00",
+        "end": "2026-12-14T20:58:24.855048+00:00",
+        "returncode": 0,
+        "summary": {
+          "pass": 303,
+          "fail": 0,
+          "skip": 0
+        },
+        "failed_tests": [],
+        "raw_sha256": "7348f563521b9b555a0f56153c5452a950ca86a0512409f8567924e1ba6aef4f",
+        "stderr": "",
+        "failure_output": []
+      },
+      {
+        "name": "original-reference-service",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "-run",
+          "^TestFINALReferences",
+          "./internal/language/service"
+        ],
+        "start": "2026-12-14T20:58:24.875409+00:00",
+        "end": "2026-12-14T20:58:34.436268+00:00",
+        "returncode": 0,
+        "summary": {
+          "pass": 39,
+          "fail": 0,
+          "skip": 0
+        },
+        "failed_tests": [],
+        "raw_sha256": "7b99d7902a1544685483a20e6d22ff91a505e2017346484a4025f329baf256e9",
+        "stderr": "",
+        "failure_output": []
+      }
+    ],
+    "status": " M internal/language/lsp/server.go\n M internal/language/lsp/type_rename_test.go\n?? internal/language/lsp/standard_references.go\n?? internal/language/lsp/standard_references_test.go\n"
+  },
+  "cli": {
+    "start": "2026-12-14T21:00:35.649596+00:00",
+    "end": "2026-12-14T21:01:52.635431+00:00",
+    "head": "418dc47f7ecb3becb9f3e72fd8895ddbfb9b6f70",
+    "source_hashes": {
+      "internal/language/lsp/standard_references.go": "9b4f22de9e2923b53e90a8c556351d36b887de67a9fe2010d045b7e20a7a3bd9",
+      "internal/language/lsp/server.go": "b3df01bc3244d86d5837af464f87174d66e9eea370da9dd1c9209750c181789c",
+      "internal/language/lsp/standard_references_test.go": "a7c4664e5f356a78d0c05b3ceba84bd2450fee645abd9cbdef00921e9d189ae7",
+      "internal/language/lsp/type_rename_test.go": "38d781ef554ff2a72b03d254fa48d92ee711ff4c5ecaa2395c54cfec2137f628"
+    },
+    "source_unchanged": true,
+    "build_command": [
+      "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+      "build",
+      "-p=2",
+      "-trimpath",
+      "-o",
+      "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/lsp-standard-references-cli01/cherri",
+      "."
+    ],
+    "build_returncode": 0,
+    "cli_command": [
+      "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/lsp-standard-references-cli01/cherri",
+      "lsp"
+    ],
+    "cli_returncode": 0,
+    "binary_sha256": "cfab878bdb6c5582c8c57d09ca62c37e736e7710027485979dd31238d848ef79",
+    "stdin_sha256": "25dfa96bb8fa728ab45a313cd5e1e8ea20a221667c17944da443b1172c2ad328",
+    "stdout_sha256": "e76d2c25a8e3497edd3e284081d0a5f0fa128418b62d67c1a8e25db2846e6dff",
+    "response_frames": 11,
+    "total_frames": 12,
+    "ids": [
+      "after",
+      "before",
+      "clamped",
+      "exclude",
+      "include",
+      "init",
+      "shutdown",
+      "stale",
+      "strict",
+      "symbols",
+      "unproven"
+    ],
+    "accepted": true
+  },
+  "source_review": "Lior CLEAR: standard readonly adapter, current-version binding, unchanged closure/service/strict extension, URI/range only",
+  "red": {
+    "named_pass": 0,
+    "named_fail": 35,
+    "named_skip": 0
+  },
+  "original_test_change": "Capability count 10 to 11 plus explicit referencesProvider == true; earlier assertions retained",
+  "native_execution": false,
+  "archive_sha256": "9608328cbfe69555bbd2e08b74ed2650af0d5f05264f05c55521c9ea9fbcd149"
+}
