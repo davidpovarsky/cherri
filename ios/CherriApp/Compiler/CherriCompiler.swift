@@ -52,10 +52,12 @@ struct CompiledShortcut: Sendable {
     let sourceRequest: CherriEditorBuildRequest
     let previewSourceMap: CherriPreviewSourceMap?
     let sourceSymbols: CherriDocumentCallableSymbols?
+    let previewNavigationMap: CherriPreviewNavigationMap?
 
     init(name: String, actualMode: String, plist: Data, signedShortcut: Data?,
          sourceRequest: CherriEditorBuildRequest, previewSourceMap: CherriPreviewSourceMap?,
-         sourceSymbols: CherriDocumentCallableSymbols? = nil) {
+         sourceSymbols: CherriDocumentCallableSymbols? = nil,
+         previewNavigationMap: CherriPreviewNavigationMap? = nil) {
         self.name = name
         self.actualMode = actualMode
         self.plist = plist
@@ -63,6 +65,7 @@ struct CompiledShortcut: Sendable {
         self.sourceRequest = sourceRequest
         self.previewSourceMap = previewSourceMap
         self.sourceSymbols = sourceSymbols
+        self.previewNavigationMap = previewNavigationMap
     }
 
     func validatedCallableNames() throws -> Set<String> {
@@ -337,6 +340,7 @@ private struct CompilerBridgeResponse: Decodable {
     let plistBase64: String?
     let signedBase64: String?
     let previewSourceMap: CherriPreviewSourceMap?
+    let previewNavigationMap: CherriPreviewNavigationPayload?
     let sourceSymbols: CherriDocumentCallableSymbols?
     let document: CherriDocumentCompileContext?
     let source: String?
@@ -674,6 +678,7 @@ enum CherriCompiler {
         let signed: Bool
         let document: CherriDocumentCompileContext?
         let previewSourceMapVersion: Int?
+        let previewNavigationMapVersion: Int?
         let deriveUUIDs: Bool?
     }
 
@@ -687,6 +692,7 @@ enum CherriCompiler {
                                              mode: request.mode, buildProfile: request.buildProfile.rawValue,
                                              signed: signed, document: request.document,
                                              previewSourceMapVersion: previewVersion,
+                                             previewNavigationMapVersion: request.mode == "v2" && previewVersion == 3 ? 1 : nil,
                                              deriveUUIDs: previewVersion == 3 ? true : nil)
         let json = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
@@ -734,7 +740,8 @@ enum CherriCompiler {
             signedShortcut: signedData,
             sourceRequest: request,
             previewSourceMap: response.previewSourceMap,
-            sourceSymbols: response.sourceSymbols
+            sourceSymbols: response.sourceSymbols,
+            previewNavigationMap: response.previewNavigationMap?.value
         )
     }
 
