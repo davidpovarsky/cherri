@@ -1,0 +1,430 @@
+{
+  "compiler_merge": {
+    "at": "2026-12-14T18:47:09.640504+00:00",
+    "base": "e2b68120db7b71107535c3c892b327f0ba3d7134",
+    "branch": "dev/nadav-v5-successor-e7c1ae98",
+    "head": "f9b3051ec68090eead6f5b74a1a881366076c214",
+    "tree": "362dbd86031a20270f903a9240e40c817d9a2481",
+    "merges": [
+      {
+        "component": "cache",
+        "source": "f8dffd76b0dbe32d1bd0dc6b197a1ce4323d4ba0",
+        "merge": "15045f7cf52a5fad0a42d8b9c2450b8cdede3ee5",
+        "log": "Merge made by the 'ort' strategy.\n compiler24.go                                      | 101 ++++++++-\n compiler24_benchmark_test.go                       | 168 ++++++++++++++\n compiler24_test.go                                 | 186 +++++++++++++++\n .../compiler24-idle-cache-20261214/README.md       |  92 ++++++++\n .../compiler24-idle-cache-20261214/validation.json | 251 +++++++++++++++++++++\n 5 files changed, 792 insertions(+), 6 deletions(-)\n create mode 100644 compiler24_benchmark_test.go\n create mode 100644 docs/evidence/compiler24-idle-cache-20261214/README.md\n create mode 100644 docs/evidence/compiler24-idle-cache-20261214/validation.json"
+      },
+      {
+        "component": "resolver",
+        "source": "ea8399a2fb88f97e0791cffdd89b98f980ab066b",
+        "merge": "f4eda648476a87145141eb054358171fe96db3c5",
+        "log": "Merge made by the 'ort' strategy.\n internal/icloudshortcut/bounds_test.go |  78 ++++++++++++++++++\n internal/icloudshortcut/resolve.go     | 139 ++++++++++++++++++++++++---------\n 2 files changed, 181 insertions(+), 36 deletions(-)\n create mode 100644 internal/icloudshortcut/bounds_test.go"
+      },
+      {
+        "component": "navigation",
+        "source": "7ed6f70f1353ef4dda3966223e65a5ce43984f36",
+        "merge": "f9b3051ec68090eead6f5b74a1a881366076c214",
+        "log": "Merge made by the 'ort' strategy.\n build_profile.go                                   |    3 +\n docs/language-v2/preview-navigation-v1/README.md   |  110 +\n .../preview-navigation-v1/compiler-vectors.json    |  242 ++\n .../preview-navigation-v1/integrity-vectors.json   |   72 +\n .../preview-navigation-v1/originals-manifest.json  |  247 ++\n .../preview-navigation-v1/originals.tar.gz         |  Bin 0 -> 241512 bytes\n .../preview-navigation-v1/qualification.json       | 3599 ++++++++++++++++++++\n internal/language/backend/preview_navigation.go    |   20 +\n internal/language/lower/lower.go                   |   13 +-\n internal/language/lower/preview_navigation.go      |  130 +\n internal/language/lower/preview_navigation_test.go |   49 +\n language_backend_adapter.go                        |    6 +\n language_emit_adapter.go                           |   11 +\n mobile_compiler.go                                 |   52 +-\n mobile_document_context.go                         |   19 +-\n preview_navigation.go                              |  240 ++\n preview_navigation_controls_test.go                |  139 +\n preview_navigation_test.go                         |  133 +\n 18 files changed, 5057 insertions(+), 28 deletions(-)\n create mode 100644 docs/language-v2/preview-navigation-v1/README.md\n create mode 100644 docs/language-v2/preview-navigation-v1/compiler-vectors.json\n create mode 100644 docs/language-v2/preview-navigation-v1/integrity-vectors.json\n create mode 100644 docs/language-v2/preview-navigation-v1/originals-manifest.json\n create mode 100644 docs/language-v2/preview-navigation-v1/originals.tar.gz\n create mode 100644 docs/language-v2/preview-navigation-v1/qualification.json\n create mode 100644 internal/language/backend/preview_navigation.go\n create mode 100644 internal/language/lower/preview_navigation.go\n create mode 100644 internal/language/lower/preview_navigation_test.go\n create mode 100644 preview_navigation.go\n create mode 100644 preview_navigation_controls_test.go\n create mode 100644 preview_navigation_test.go"
+      }
+    ],
+    "component_files_byte_identical": true,
+    "clean": true,
+    "changed_paths": [
+      "build_profile.go",
+      "compiler24.go",
+      "compiler24_benchmark_test.go",
+      "compiler24_test.go",
+      "docs/evidence/compiler24-idle-cache-20261214/README.md",
+      "docs/evidence/compiler24-idle-cache-20261214/validation.json",
+      "docs/language-v2/preview-navigation-v1/README.md",
+      "docs/language-v2/preview-navigation-v1/compiler-vectors.json",
+      "docs/language-v2/preview-navigation-v1/integrity-vectors.json",
+      "docs/language-v2/preview-navigation-v1/originals-manifest.json",
+      "docs/language-v2/preview-navigation-v1/originals.tar.gz",
+      "docs/language-v2/preview-navigation-v1/qualification.json",
+      "internal/icloudshortcut/bounds_test.go",
+      "internal/icloudshortcut/resolve.go",
+      "internal/language/backend/preview_navigation.go",
+      "internal/language/lower/lower.go",
+      "internal/language/lower/preview_navigation.go",
+      "internal/language/lower/preview_navigation_test.go",
+      "language_backend_adapter.go",
+      "language_emit_adapter.go",
+      "mobile_compiler.go",
+      "mobile_document_context.go",
+      "preview_navigation.go",
+      "preview_navigation_controls_test.go",
+      "preview_navigation_test.go"
+    ],
+    "diffstat": "build_profile.go                                   |    3 +\n compiler24.go                                      |  101 +-\n compiler24_benchmark_test.go                       |  168 +\n compiler24_test.go                                 |  186 +\n .../compiler24-idle-cache-20261214/README.md       |   92 +\n .../compiler24-idle-cache-20261214/validation.json |  251 ++\n docs/language-v2/preview-navigation-v1/README.md   |  110 +\n .../preview-navigation-v1/compiler-vectors.json    |  242 ++\n .../preview-navigation-v1/integrity-vectors.json   |   72 +\n .../preview-navigation-v1/originals-manifest.json  |  247 ++\n .../preview-navigation-v1/originals.tar.gz         |  Bin 0 -> 241512 bytes\n .../preview-navigation-v1/qualification.json       | 3599 ++++++++++++++++++++\n internal/icloudshortcut/bounds_test.go             |   78 +\n internal/icloudshortcut/resolve.go                 |  139 +-\n internal/language/backend/preview_navigation.go    |   20 +\n internal/language/lower/lower.go                   |   13 +-\n internal/language/lower/preview_navigation.go      |  130 +\n internal/language/lower/preview_navigation_test.go |   49 +\n language_backend_adapter.go                        |    6 +\n language_emit_adapter.go                           |   11 +\n mobile_compiler.go                                 |   52 +-\n mobile_document_context.go                         |   19 +-\n preview_navigation.go                              |  240 ++\n preview_navigation_controls_test.go                |  139 +\n preview_navigation_test.go                         |  133 +\n 25 files changed, 6030 insertions(+), 70 deletions(-)"
+  },
+  "native_source_commit": "644755aaa9ab36f78871725f73150c13ff4d2830",
+  "native_merge": "6909f3382be7fd20bcf4a8aa849a219c8c832e3c",
+  "native_paths": [
+    "ios/CherriApp/App/WorkspaceView.swift",
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift",
+    "ios/CherriApp/Preview/NativeShortcutStructureDrag.swift",
+    "ios/CherriApp/Preview/NativeSourceParameterBrowser.swift",
+    "ios/CherriUITests/NativeCrossScopeSourceEditingUITests.swift"
+  ],
+  "all_component_blobs_match": true,
+  "compiler_unchanged_after_native_merge": true,
+  "untagged": {
+    "started_at": "2026-12-14T18:47:45.358664+00:00",
+    "head": "f9b3051ec68090eead6f5b74a1a881366076c214",
+    "tree": "362dbd86031a20270f903a9240e40c817d9a2481",
+    "input_sha256": {
+      "build_profile.go": "0b0484d02550263ca2563bd0af098ecb1559b642cb723dbb038f1a7ec621cf31",
+      "compiler24.go": "70cca31baf0f393947725e676b0fa60e013d858f4edadb9997789bf85fecf8f7",
+      "compiler24_benchmark_test.go": "fc3762daf8a2d99de5f67585c8cc2eae68fc45422807b84ff959f23f76822862",
+      "compiler24_test.go": "5d5935774734ac49bb815c55300bce17fa55798fcc56ed2bab4d2ac2b4eeb1e7",
+      "docs/evidence/compiler24-idle-cache-20261214/README.md": "2ed2d576dbc89c3e943db0ee29935c846ddab3d5d550eb444fd852e4b58c7780",
+      "docs/evidence/compiler24-idle-cache-20261214/validation.json": "bc60e4694fd10742924ce31e57cb753346632d32edfe06fc55cb959380c7f167",
+      "docs/language-v2/preview-navigation-v1/README.md": "d59485e7a7e59a60c96ca0827d04468866d4e217e70850149beeb2070fb47f51",
+      "docs/language-v2/preview-navigation-v1/compiler-vectors.json": "85aa4fae2fb9bddaf884ef12dad73f72752f426e24938b31f7801d01666ee49b",
+      "docs/language-v2/preview-navigation-v1/integrity-vectors.json": "637ba93ae2c0902a25688f996f4b52f46933bdd38ae3cc81fd70e562530809ae",
+      "docs/language-v2/preview-navigation-v1/originals-manifest.json": "b64ede1f16c32231fe8148dc8dcffd7620a2d83f41f7fe0b4c5d4fabdcd6af3e",
+      "docs/language-v2/preview-navigation-v1/originals.tar.gz": "0aae1fe8e48fc1ac708d1ed55079c82d5b1485b5cfe51010f742e669f9046e75",
+      "docs/language-v2/preview-navigation-v1/qualification.json": "0d1c672452ee358c72858d856be0ee05b150c80d3fcaec0046d00df16bee0687",
+      "internal/icloudshortcut/bounds_test.go": "04ca5a711fd37a33bbcc4230150f5447f6c363bd0116356ad0951fe194c818b8",
+      "internal/icloudshortcut/resolve.go": "2ce3f6a54f95acd1a7f46bc58c1451c5deb1efef5bbeeab608c71e7e69fe0fac",
+      "internal/language/backend/preview_navigation.go": "c7c5218a6f2af9b0fd5ea1376ddf41da5af0f3b3da9efdd52ba32894f9f4451b",
+      "internal/language/lower/lower.go": "ae85f24fd1517c5fead103e26d71052d495d9064386d61d4b103a4d353cde886",
+      "internal/language/lower/preview_navigation.go": "36a7468157a0b0ad1ce30b8261e4f62ee2db09dac14ec28ede3b1d7de67b32f4",
+      "internal/language/lower/preview_navigation_test.go": "e59fe9347524933963ccfe4411b6955514fa10378eba04fa315688578b45c9fd",
+      "language_backend_adapter.go": "2d56a8d4a75ec0156d2d60a556131a936c0a561918a47840ca75b9694cf3ccfd",
+      "language_emit_adapter.go": "ca21673c35cacb8741f99598ababe39ef7c4b1dacb59a206d9e2ede6958a06d9",
+      "mobile_compiler.go": "146d04e09c488a4b511d3e723f06792c400584d9930d1aa5b48b5541fde892b5",
+      "mobile_document_context.go": "9826be610db2a4aa12c318f2b80040c0bba83e07ef48c7c5e2fe74e858619b18",
+      "preview_navigation.go": "a37e62adaaa0921287826f518af96b49867ffac50e97db25b5b13ed4197aea76",
+      "preview_navigation_controls_test.go": "87134b8237c10a3768d46324dabd4e3d4a87c1f79c14b71825ec289e5cfeb0d7",
+      "preview_navigation_test.go": "f5d65728a58bac02120192fc838ec05744be6cec4704d24b762d072c87a32613"
+    },
+    "steps": [
+      {
+        "name": "mobile_cache_navigation",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "-run",
+          "^(TestPreviewNavigation|TestOfficial24MobileIsolation|TestOfficial24RequestStateIsolation|TestOfficial24ConcurrentRequests|TestOfficial24CacheLifecycle|TestOfficial24IdleEvictionPreservesActiveGuest)",
+          "."
+        ],
+        "rc": 0,
+        "seconds": 159.31609853199916,
+        "named_counts": {
+          "pass": 27,
+          "fail": 0,
+          "skip": 0
+        },
+        "log_sha256": "ebd5147b320d498a089fc2ac9dfbcdb57bba689223f595970c847f907e2d1619"
+      },
+      {
+        "name": "lower_navigation_boundary",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "-run",
+          "^TestPreviewNavigationFrozenBoundary$",
+          "./internal/language/lower"
+        ],
+        "rc": 0,
+        "seconds": 15.72502508701291,
+        "named_counts": {
+          "pass": 10,
+          "fail": 0,
+          "skip": 0
+        },
+        "log_sha256": "61d25f7632ac60ea90fd0151c845502c729ff9740fe4d4917057332fb7b3673e"
+      },
+      {
+        "name": "icloud_source_bounds",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "./internal/icloudshortcut"
+        ],
+        "rc": 0,
+        "seconds": 4.204574727016734,
+        "named_counts": {
+          "pass": 28,
+          "fail": 0,
+          "skip": 0
+        },
+        "log_sha256": "8dc7d140c760c1caf63562fce382c83486565b7058dfb481ac35e5269529c63a"
+      }
+    ],
+    "source_unchanged": true,
+    "navigation_full_response_comparisons": [
+      {
+        "file": "TestPreviewNavigationCapabilityAndFailedBuild-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__authored_default-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__authored_default-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_argument-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_argument-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_first-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_first-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_binding-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_binding-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_macro-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_macro-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__literal_first-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__literal_first-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_arguments_first-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_arguments_first-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_fallback_to_second_function-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_fallback_to_second_function-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__ordinary_top_level-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__ordinary_top_level-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__unicode_crlf-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__unicode_crlf-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__uninvoked_function-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__uninvoked_function-1.json",
+        "byte_identical": true
+      }
+    ],
+    "finished_at": "2026-12-14T18:50:45.067428+00:00",
+    "maxrss_kib": 1997976
+  },
+  "tagged": {
+    "started_at": "2026-12-14T18:53:38.967386+00:00",
+    "head": "f9b3051ec68090eead6f5b74a1a881366076c214",
+    "tree": "362dbd86031a20270f903a9240e40c817d9a2481",
+    "input_sha256": {
+      "build_profile.go": "0b0484d02550263ca2563bd0af098ecb1559b642cb723dbb038f1a7ec621cf31",
+      "compiler24.go": "70cca31baf0f393947725e676b0fa60e013d858f4edadb9997789bf85fecf8f7",
+      "compiler24_benchmark_test.go": "fc3762daf8a2d99de5f67585c8cc2eae68fc45422807b84ff959f23f76822862",
+      "compiler24_test.go": "5d5935774734ac49bb815c55300bce17fa55798fcc56ed2bab4d2ac2b4eeb1e7",
+      "docs/evidence/compiler24-idle-cache-20261214/README.md": "2ed2d576dbc89c3e943db0ee29935c846ddab3d5d550eb444fd852e4b58c7780",
+      "docs/evidence/compiler24-idle-cache-20261214/validation.json": "bc60e4694fd10742924ce31e57cb753346632d32edfe06fc55cb959380c7f167",
+      "docs/language-v2/preview-navigation-v1/README.md": "d59485e7a7e59a60c96ca0827d04468866d4e217e70850149beeb2070fb47f51",
+      "docs/language-v2/preview-navigation-v1/compiler-vectors.json": "85aa4fae2fb9bddaf884ef12dad73f72752f426e24938b31f7801d01666ee49b",
+      "docs/language-v2/preview-navigation-v1/integrity-vectors.json": "637ba93ae2c0902a25688f996f4b52f46933bdd38ae3cc81fd70e562530809ae",
+      "docs/language-v2/preview-navigation-v1/originals-manifest.json": "b64ede1f16c32231fe8148dc8dcffd7620a2d83f41f7fe0b4c5d4fabdcd6af3e",
+      "docs/language-v2/preview-navigation-v1/originals.tar.gz": "0aae1fe8e48fc1ac708d1ed55079c82d5b1485b5cfe51010f742e669f9046e75",
+      "docs/language-v2/preview-navigation-v1/qualification.json": "0d1c672452ee358c72858d856be0ee05b150c80d3fcaec0046d00df16bee0687",
+      "internal/icloudshortcut/bounds_test.go": "04ca5a711fd37a33bbcc4230150f5447f6c363bd0116356ad0951fe194c818b8",
+      "internal/icloudshortcut/resolve.go": "2ce3f6a54f95acd1a7f46bc58c1451c5deb1efef5bbeeab608c71e7e69fe0fac",
+      "internal/language/backend/preview_navigation.go": "c7c5218a6f2af9b0fd5ea1376ddf41da5af0f3b3da9efdd52ba32894f9f4451b",
+      "internal/language/lower/lower.go": "ae85f24fd1517c5fead103e26d71052d495d9064386d61d4b103a4d353cde886",
+      "internal/language/lower/preview_navigation.go": "36a7468157a0b0ad1ce30b8261e4f62ee2db09dac14ec28ede3b1d7de67b32f4",
+      "internal/language/lower/preview_navigation_test.go": "e59fe9347524933963ccfe4411b6955514fa10378eba04fa315688578b45c9fd",
+      "language_backend_adapter.go": "2d56a8d4a75ec0156d2d60a556131a936c0a561918a47840ca75b9694cf3ccfd",
+      "language_emit_adapter.go": "ca21673c35cacb8741f99598ababe39ef7c4b1dacb59a206d9e2ede6958a06d9",
+      "mobile_compiler.go": "146d04e09c488a4b511d3e723f06792c400584d9930d1aa5b48b5541fde892b5",
+      "mobile_document_context.go": "9826be610db2a4aa12c318f2b80040c0bba83e07ef48c7c5e2fe74e858619b18",
+      "preview_navigation.go": "a37e62adaaa0921287826f518af96b49867ffac50e97db25b5b13ed4197aea76",
+      "preview_navigation_controls_test.go": "87134b8237c10a3768d46324dabd4e3d4a87c1f79c14b71825ec289e5cfeb0d7",
+      "preview_navigation_test.go": "f5d65728a58bac02120192fc838ec05744be6cec4704d24b762d072c87a32613"
+    },
+    "wasm_sha256": "46383c5ef93ccd3367ee4e304365a6fb3177e869f7b56eb96409e1864cb667e7",
+    "command": [
+      "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+      "test",
+      "-p=2",
+      "-tags=cherri24",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestPreviewNavigation|TestOfficial24MobileIsolation|TestOfficial24RequestStateIsolation|TestOfficial24ConcurrentRequests|TestOfficial24CacheLifecycle|TestOfficial24IdleEvictionPreservesActiveGuest)",
+      "."
+    ],
+    "rc": 0,
+    "seconds": 127.44578036299208,
+    "named_counts": {
+      "pass": 39,
+      "fail": 0,
+      "skip": 0
+    },
+    "required_parents": [
+      "TestOfficial24MobileIsolation",
+      "TestOfficial24RequestStateIsolation",
+      "TestOfficial24ConcurrentRequests",
+      "TestOfficial24CacheLifecycle",
+      "TestOfficial24IdleEvictionPreservesActiveGuest",
+      "TestPreviewNavigationRejectsChangedPrefix",
+      "TestPreviewNavigationCapabilityAndFailedBuild",
+      "TestPreviewNavigationIntegrityVectors",
+      "TestPreviewNavigationPublicContract"
+    ],
+    "missing_required_parents": [],
+    "log_sha256": "cfcbfcd19682fa8823987c496958fda8db219ec8fec3ff3aeac10fbd826782d2",
+    "source_unchanged": true,
+    "navigation_full_response_comparisons": [
+      {
+        "file": "TestPreviewNavigationCapabilityAndFailedBuild-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__authored_default-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__authored_default-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_argument-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_argument-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_first-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__complex_first-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_binding-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_binding-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_macro-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__first_macro-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__literal_first-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__literal_first-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_arguments_first-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_arguments_first-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_fallback_to_second_function-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__no_fallback_to_second_function-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__ordinary_top_level-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__ordinary_top_level-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__unicode_crlf-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__unicode_crlf-1.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__uninvoked_function-0.json",
+        "byte_identical": true
+      },
+      {
+        "file": "TestPreviewNavigationPublicContract__uninvoked_function-1.json",
+        "byte_identical": true
+      }
+    ],
+    "finished_at": "2026-12-14T18:55:46.994180+00:00",
+    "maxrss_kib": 1998556
+  },
+  "untagged_cache_evidence": false,
+  "native_acceptance_source": "PR119 original Roni receipts, not an integrated UI run",
+  "archive": {
+    "sha256": "5726108dcabb4cbc5345481b2a6e583c326a0e9351b889c93759e4e77fe4c777",
+    "members": 54,
+    "bytes": 327677
+  }
+}
