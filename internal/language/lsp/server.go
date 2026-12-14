@@ -209,6 +209,7 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 				},
 				"hoverProvider":              true,
 				"documentHighlightProvider":  true,
+				"documentSymbolProvider":     true,
 				"definitionProvider":         true,
 				"renameProvider":             true,
 				"documentFormattingProvider": true,
@@ -409,6 +410,9 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 				})
 			}
 		}
+
+	case "textDocument/documentSymbol":
+		s.handleDocumentSymbols(msg)
 
 	case "textDocument/documentHighlight":
 		s.handleDocumentHighlights(msg)
