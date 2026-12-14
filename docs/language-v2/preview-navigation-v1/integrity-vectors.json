@@ -1,0 +1,72 @@
+[
+  {
+    "name": "unicode_crlf_document_anchor",
+    "mapping": {
+      "version": 1,
+      "name": "ניווט 🍒\r\nבדיקה",
+      "mode": "v2",
+      "buildProfile": "debug",
+      "sourceSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plistSHA256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "actionCount": 32,
+      "document": {
+        "uri": "file:///tmp/בדיקה.cherri",
+        "documentId": "11111111-2222-4333-8444-555555555555",
+        "revision": 7,
+        "assetRevision": 2
+      },
+      "initialAction": {
+        "reason": "function-dispatch",
+        "actionIndex": 21,
+        "actionIdentifier": "is.workflow.actions.getclipboard",
+        "callStart": 57,
+        "callEnd": 71,
+        "generatedPrefixEnd": 21,
+        "function": {
+          "name": "עזר",
+          "declarationStart": 20,
+          "declarationEnd": 74
+        }
+      },
+      "integritySHA256": "f8c5f7cae79e030db76a5ba9e3d01637338fece13aad19e05b7a5ff6e915014e"
+    },
+    "canonicalUTF8Base64": "Q2hlcnJpUHJldmlld05hdmlnYXRpb24vdjEKMToxMjc616DXmdeV15XXmCDwn42SDQrXkdeT15nXp9eUMjp2MjU6ZGVidWc2NDphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhNjQ6YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYjI6MzIxOjEyOTpmaWxlOi8vL3RtcC/XkdeT15nXp9eULmNoZXJyaTM2OjExMTExMTExLTIyMjItNDMzMy04NDQ0LTU1NTU1NTU1NTU1NTE6NzE6MjE6MTE3OmZ1bmN0aW9uLWRpc3BhdGNoMjoyMTMyOmlzLndvcmtmbG93LmFjdGlvbnMuZ2V0Y2xpcGJvYXJkMjo1NzI6NzEyOjIxNjrXoteW16gyOjIwMjo3NA==",
+    "sha256": "f8c5f7cae79e030db76a5ba9e3d01637338fece13aad19e05b7a5ff6e915014e"
+  },
+  {
+    "name": "unicode_crlf_document_no_anchor",
+    "mapping": {
+      "version": 1,
+      "name": "ניווט 🍒\r\nבדיקה",
+      "mode": "v2",
+      "buildProfile": "debug",
+      "sourceSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plistSHA256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "actionCount": 32,
+      "document": {
+        "uri": "file:///tmp/בדיקה.cherri",
+        "documentId": "11111111-2222-4333-8444-555555555555",
+        "revision": 7,
+        "assetRevision": 2
+      },
+      "integritySHA256": "0c124a6d301e16240b1911cffc9419a787db8f4d427b6d26edc9e82aabadc2ad"
+    },
+    "canonicalUTF8Base64": "Q2hlcnJpUHJldmlld05hdmlnYXRpb24vdjEKMToxMjc616DXmdeV15XXmCDwn42SDQrXkdeT15nXp9eUMjp2MjU6ZGVidWc2NDphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhNjQ6YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYjI6MzIxOjEyOTpmaWxlOi8vL3RtcC/XkdeT15nXp9eULmNoZXJyaTM2OjExMTExMTExLTIyMjItNDMzMy04NDQ0LTU1NTU1NTU1NTU1NTE6NzE6MjE6MA==",
+    "sha256": "0c124a6d301e16240b1911cffc9419a787db8f4d427b6d26edc9e82aabadc2ad"
+  },
+  {
+    "name": "no_document_no_anchor",
+    "mapping": {
+      "version": 1,
+      "name": "Unsaved",
+      "mode": "v2",
+      "buildProfile": "debug",
+      "sourceSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plistSHA256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "actionCount": 32,
+      "integritySHA256": "aca7433bc7fdfca21ef3c2b5df8fb6280fcbad4d28b855eca5bf42fcdde0c4a8"
+    },
+    "canonicalUTF8Base64": "Q2hlcnJpUHJldmlld05hdmlnYXRpb24vdjEKMToxNzpVbnNhdmVkMjp2MjU6ZGVidWc2NDphYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhNjQ6YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYjI6MzIxOjAxOjA=",
+    "sha256": "aca7433bc7fdfca21ef3c2b5df8fb6280fcbad4d28b855eca5bf42fcdde0c4a8"
+  }
+]

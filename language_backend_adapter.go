@@ -34,6 +34,9 @@ type CanonicalBackendSession struct {
 	resolvedQuestionNodes    map[string]map[string]any
 	platformVersions         *canonicalPlatformVersionContext
 	previewSourceCandidates  []previewSourceCandidate
+	previewNavigationEnabled bool
+	previewNavigationPrefix  bool
+	previewNavigation        *previewNavigationCandidate
 }
 
 func NewCanonicalBackendSession() *CanonicalBackendSession {
@@ -306,6 +309,9 @@ func (s *CanonicalBackendSession) emitResolvedCallWithPageCallback(call backend.
 	}
 	debugMarkCanonicalProducer(&action, ident, call.SourceResultType, s.shortcut.WFWorkflowActions)
 	s.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, action)
+	if s.previewNavigationEnabled && ident != "rawAction" {
+		s.rememberPreviewNavigationCall(call, params, fullIdent)
+	}
 	if capturePreviewOrigin || (ident != "rawAction" && call.VisualSourceOrigin != nil && call.VisualSourceOrigin.StatementSpan != nil) {
 		s.rememberPreviewSourceCall(call, params, fullIdent, previewPositions, previewWrites)
 	}

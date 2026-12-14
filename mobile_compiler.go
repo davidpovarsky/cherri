@@ -30,18 +30,19 @@ const (
 )
 
 type mobileCompileResponse struct {
-	OK               bool                   `json:"ok"`
-	Name             string                 `json:"name,omitempty"`
-	PlistBase64      string                 `json:"plistBase64,omitempty"`
-	SignedBase64     string                 `json:"signedBase64,omitempty"`
-	Source           string                 `json:"source,omitempty"`
-	Error            string                 `json:"error,omitempty"`
-	Line             int                    `json:"line,omitempty"`
-	Column           int                    `json:"column,omitempty"`
-	Mode             string                 `json:"mode,omitempty"`
-	PreviewSourceMap *previewSourceMap      `json:"previewSourceMap,omitempty"`
-	Document         *mobileDocumentContext `json:"document,omitempty"`
-	SourceSymbols    *mobileSourceSymbols   `json:"sourceSymbols,omitempty"`
+	OK                   bool                   `json:"ok"`
+	Name                 string                 `json:"name,omitempty"`
+	PlistBase64          string                 `json:"plistBase64,omitempty"`
+	SignedBase64         string                 `json:"signedBase64,omitempty"`
+	Source               string                 `json:"source,omitempty"`
+	Error                string                 `json:"error,omitempty"`
+	Line                 int                    `json:"line,omitempty"`
+	Column               int                    `json:"column,omitempty"`
+	Mode                 string                 `json:"mode,omitempty"`
+	PreviewSourceMap     *previewSourceMap      `json:"previewSourceMap,omitempty"`
+	PreviewNavigationMap *previewNavigationMap  `json:"previewNavigationMap,omitempty"`
+	Document             *mobileDocumentContext `json:"document,omitempty"`
+	SourceSymbols        *mobileSourceSymbols   `json:"sourceSymbols,omitempty"`
 }
 
 type mobileActionParameter = catalogParameter
@@ -151,6 +152,7 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	defer func() {
 		if !response.OK {
 			response.SourceSymbols = nil
+			response.PreviewNavigationMap = nil
 		}
 	}()
 	if err := validateMobileDocumentContext(document); err != nil {
@@ -171,6 +173,9 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 		return mobileCompileResponse{OK: false, Error: previewVersionErr.Error(), Line: 1, Column: 1, Mode: mode}
 	}
 	if err := validatePreviewSourceMapMode(previewVersion, mode); err != nil {
+		return mobileCompileResponse{OK: false, Error: err.Error(), Line: 1, Column: 1, Mode: mode}
+	}
+	if err := validatePreviewNavigationRequest(options.PreviewNavigationMapVersion, previewVersion, mode); err != nil {
 		return mobileCompileResponse{OK: false, Error: err.Error(), Line: 1, Column: 1, Mode: mode}
 	}
 	if mode == "upstream-2.4" {
@@ -248,6 +253,11 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 
 	if selectedMode == MobileCompileModeV2 {
 		var previewMap previewSourceMap
+		var navigationMap *previewNavigationMap
+		if options.PreviewNavigationMapVersion == previewNavigationMapVersion {
+			navigationMap = &previewNavigationMap{}
+			options.previewNavigationMap = navigationMap
+		}
 		var callableNames []string
 		options.previewSourceMap = &previewMap
 		options.mobileCallableNames = &callableNames
@@ -258,13 +268,19 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 				previewMap.Document = document
 				previewMap.IntegritySHA256 = previewMapIntegrity(previewMap)
 			}
+			if navigationMap != nil {
+				navigationMap.Name = name
+				navigationMap.Document = document
+				navigationMap.IntegritySHA256 = previewNavigationIntegrity(*navigationMap)
+			}
 			response = mobileCompileResponse{
-				OK:               true,
-				Name:             name,
-				PlistBase64:      base64.StdEncoding.EncodeToString(v2Bytes),
-				Mode:             string(MobileCompileModeV2),
-				PreviewSourceMap: &previewMap,
-				SourceSymbols:    newMobileSourceSymbols(src, selectedMode, callableNames),
+				OK:                   true,
+				Name:                 name,
+				PlistBase64:          base64.StdEncoding.EncodeToString(v2Bytes),
+				Mode:                 string(MobileCompileModeV2),
+				PreviewSourceMap:     &previewMap,
+				PreviewNavigationMap: navigationMap,
+				SourceSymbols:        newMobileSourceSymbols(src, selectedMode, callableNames),
 			}
 			if sign {
 				service := hubSign()
