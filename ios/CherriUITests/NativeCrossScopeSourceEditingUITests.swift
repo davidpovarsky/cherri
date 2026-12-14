@@ -133,6 +133,20 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                               dy: (imageFrame.midY - frame.minY) / frame.height))
     }
 
+    private func observedCreationControl() -> XCUIElement? {
+        // iOS 27.2's original DocumentGroup landing presents the same native
+        // action as a Button above its local browser, rather than a File View
+        // cell. Accept only those observed roles and the exact creation name.
+        let cells = app.cells.matching(identifier: "Create Document")
+            .allElementsBoundByAccessibilityElement
+        let buttons = app.buttons.matching(NSPredicate(format: "label == %@", "Create Document"))
+            .allElementsBoundByAccessibilityElement
+        let matches = (cells + buttons).filter { $0.exists && $0.isEnabled && $0.isHittable }
+        guard let first = matches.first,
+              matches.allSatisfy({ $0.frame == first.frame && $0.label == first.label }) else { return nil }
+        return matches.last
+    }
+
     private func observedLocalCreation() -> XCUIElement? {
         // The native browser can label its local root "On My iPhone" or
         // "On My iPad" while its current folder menu is Cherri. Keep all three
@@ -143,7 +157,7 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         )).firstMatch
         let menu = app.buttons.matching(NSPredicate(format: "label == %@", "Cherri, Actions Menu"))
         guard local.exists, local.isHittable, visible(menu) != nil else { return nil }
-        return visible(app.collectionViews["File View"].cells.matching(identifier: "Create Document"))
+        return observedCreationControl()
     }
 
     private func openActualLocalFolder(deadline: TimeInterval) throws
@@ -251,15 +265,14 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline))
         }
         // The local-provider/menu/creation proof above already resolved the
-        // exact native cell. Observe again only when it was not yet available.
+        // exact native control. Observe again only when it was not yet available.
         if !editorReady, creationControl == nil {
-            let creation = app.cells.matching(identifier: "Create Document")
             XCTAssertTrue(waitForStartup(
                 deadline: min(deadline, ProcessInfo.processInfo.systemUptime + 16)
             ) {
                 editorReady = editor.exists && editor.isHittable
                 if editorReady { return true }
-                creationControl = self.visible(creation)
+                creationControl = self.observedCreationControl()
                 return creationControl != nil
             })
         }
@@ -269,7 +282,12 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                 throw CocoaError(.userCancelled)
             }
             let creation = try XCTUnwrap(creationControl)
-            XCTAssertEqual(creation.identifier, "Create Document")
+            if creation.elementType == .button {
+                XCTAssertEqual(creation.label, "Create Document")
+            } else {
+                XCTAssertEqual(creation.elementType, .cell)
+                XCTAssertEqual(creation.identifier, "Create Document")
+            }
             XCTAssertTrue(creation.isEnabled && creation.isHittable)
             attach("Actual Create Document route before new Show fixture")
         }
@@ -416,7 +434,14 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             }
         }
         attach("Actual source-history menu for \(identifier)")
-        let ready = wait(8) { currentHistoryButton() != nil }
+        let historyDeadline = ProcessInfo.processInfo.systemUptime + 8
+        var observedHistory: XCUIElement?
+        var observedAt: TimeInterval?
+        let ready = wait(8) {
+            observedHistory = currentHistoryButton()
+            if observedHistory != nil { observedAt = ProcessInfo.processInfo.systemUptime }
+            return observedHistory != nil
+        }
         if !ready {
             let details = "Any type query:\n" + app.descendants(matching: .any).matching(identifier: identifier).debugDescription
                 + "\nButton query:\n" + app.buttons.matching(identifier: identifier).debugDescription
@@ -427,10 +452,14 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             add(diagnostic)
         }
         XCTAssertTrue(ready)
-        let control = try XCTUnwrap(currentHistoryButton())
+        // Act on the exact successful observation. A second full descendant
+        // query can lose the transient system-menu element it just resolved.
+        let control = try XCTUnwrap(observedHistory)
         XCTAssertEqual(control.label, title)
         XCTAssertTrue(control.isEnabled)
         XCTAssertTrue(control.isHittable)
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, historyDeadline)
+        print("[CHERRI_NATIVE_HISTORY_TARGET] identifier=\(identifier) observedAt=\(observedAt ?? -1) invokedAt=\(ProcessInfo.processInfo.systemUptime)")
         control.tap()
         try expectSource(expected)
         XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists },
