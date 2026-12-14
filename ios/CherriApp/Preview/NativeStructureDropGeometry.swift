@@ -14,11 +14,7 @@ enum NativeStructureDropGeometry {
                            viewportHeight: CGFloat) -> [NativeStructureDropMarker] {
         guard point.x.isFinite, point.y.isFinite, viewportHeight.isFinite,
               viewportHeight > 0, point.y >= 0, point.y <= viewportHeight else { return [] }
-        let rows = frames.filter {
-            $0.key >= 0 && $0.value.minX.isFinite && $0.value.minY.isFinite
-                && $0.value.maxX.isFinite && $0.value.maxY.isFinite
-                && $0.value.width > 0 && $0.value.height > 0
-        }
+        let rows = frames.filter { $0.key >= 0 && isMeasured($0.value) }
         // Existing card delegates own card interiors, including group markers.
         guard !rows.values.contains(where: { point.y >= $0.minY && point.y <= $0.maxY }),
               let upperY = rows.values.filter({ $0.maxY < point.y }).map(\.maxY).max(),
@@ -41,9 +37,11 @@ enum NativeStructureDropGeometry {
     /// same row once while its relevant edge is clipped, then stop when visible.
     static func nextScrollTarget(direction: Int, actionCount: Int, frames: [Int: CGRect],
                                  viewportHeight: CGFloat) -> Int? {
-        guard direction != 0, actionCount > 0, viewportHeight > 0 else { return nil }
+        guard direction != 0, actionCount > 0, viewportHeight.isFinite,
+              viewportHeight > 0 else { return nil }
         let visible = frames.filter {
-            (0..<actionCount).contains($0.key) && $0.value.maxY > 0 && $0.value.minY < viewportHeight
+            (0..<actionCount).contains($0.key) && isMeasured($0.value)
+                && $0.value.maxY > 0 && $0.value.minY < viewportHeight
         }.keys.sorted()
         if direction < 0, let first = visible.first {
             if first > 0 { return first - 1 }
@@ -54,5 +52,12 @@ enum NativeStructureDropGeometry {
             if let frame = frames[last], frame.maxY > viewportHeight { return last }
         }
         return nil
+    }
+
+    /// Scrolling and drop targets must agree on whether layout measured a row.
+    private static func isMeasured(_ frame: CGRect) -> Bool {
+        frame.minX.isFinite && frame.minY.isFinite
+            && frame.maxX.isFinite && frame.maxY.isFinite
+            && frame.size.width > 0 && frame.size.height > 0
     }
 }
