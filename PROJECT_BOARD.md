@@ -911,3 +911,43 @@ have run; behavioral/production D03 acceptance is pending. See
   eight compiles plus two capabilities, using existing S2 without Go/native work.
 - C3/package/projection integration stays root-owned; broad Actions/native
   acceptance remains open.
+
+
+### 2026-12-04 — Inspector AX sibling-order validation
+
+- Source `3bece736216c5273a92cb33c393d5dde6591fceb` checks explicit sibling orders before hierarchy sorting; absent legacy fields, zero/sparse indices, repeated actions and valid later pages retain their original behavior.
+- One actual focused qualification: baseline seven methods retains 3 PASS and 4 distinct nonpass; candidate 38 PASS (21 original Inspector + 10 original group + 7 new), zero skips. Six frozen QA inputs per lane stayed exact.
+- Independent source/driver and original-output reviews closed. [Scope, original outcomes and limits](docs/apple-runtime/shortcuts-simulator-qa/inspector-sibling-order-20261204/README.md). No new Apple/OCR/compiler/device execution; full Inspector and integrated acceptance remain open.
+
+
+## Inspector expected native hierarchy — 2026-12-04
+
+Source `8b0ba5b5cb3de596f978fb83fe629fe76d0fc51f` on the closed sibling-order parent `7e564538b570b33157d06df791567ec9ba105146` adds a shallow
+`expectedNativeStructure` adjacency tree to Inspector JSON. Every compiled action,
+branch and end marker is retained; malformed supported control regions remain
+unresolved and require review. Compiled structure is explicitly not observed UI
+evidence, and original AX/card/source/compiler behavior is preserved.
+
+Actual focused qualification: baseline 15 methods = 3 PASS and 12 failed methods
+(35 failure events, including subtests; original exit 1); candidate 41 PASS, zero errors/skips, exit 0.
+Nine frozen inputs per lane unchanged. Existing 379-action original fixture and a
+1,100-level/2,201-action synthetic case are covered. Source/driver and original
+output peers closed without replay. No Apple/device/full-project acceptance.
+
+Details: [native hierarchy qualification](docs/apple-runtime/shortcuts-simulator-qa/inspector-native-hierarchy-20261204/README.md).
+
+
+## 2026-12-05 — Inspector occurrence identity mapping
+
+Source `f3bfdcd44c444db7d4b62a81dc6790a462e97b73` binds independently exposed
+AX identities before comparing native action parameters. Missing or extra
+containers no longer shift later valid bindings. Duplicate/conflicting claims
+remain unresolved, reordered identities remain mismatches, and every unbound
+observation stays visible. Expected Plist structure remains NOT_OBSERVED.
+
+Actual verification: original three-control baseline 2 FAIL / 1 ERROR; first
+candidate 63 PASS / 2 FAIL; corrected affected set 65 PASS; separate final CLI
+controls 2 PASS. Original failures and exact source hashes are retained. No
+new live AX, Apple/device or project acceptance. Independent source review
+closed; primary fingerprint-manifest integration remains with its owner.
+[Behavior, exact qualification and limits](docs/apple-runtime/shortcuts-simulator-qa/inspector-identity-mapping-20261205/README.md).

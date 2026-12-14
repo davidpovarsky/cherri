@@ -1,0 +1,172 @@
+{
+  "schema": "inspector-sibling-order-qualification/1",
+  "status": "EXECUTED_PASS_COMPONENT_ONLY",
+  "implementationCommit": "3bece736216c5273a92cb33c393d5dde6591fceb",
+  "parentCommit": "631b218cd2c2a0b93927a52155508ade981a4feb",
+  "implementationTree": "054750ec3925e40f63a36b0f32f12735f9abfee9",
+  "source": {
+    "editor": {
+      "bytes": 38640,
+      "sha256": "a41bc0ac679fe81de9ac052b835d7af3cb7ba8f3992a81417c6434d8ef992eec"
+    },
+    "regressions": {
+      "bytes": 4761,
+      "sha256": "2c14a2af9044dcd2d5ba4a2300048479118cb2bf3be2e7eef3ae00151baa5d29"
+    }
+  },
+  "behavior": {
+    "presentOrder": "exact integer >= 0",
+    "missingOrder": "unchanged historical node-index fallback",
+    "invalidPageDiagnostic": "AX_SIBLING_ORDER_INVALID_PAGE_n",
+    "validLaterPagesPreserved": true,
+    "inputDocumentsUnchanged": true
+  },
+  "originalProbe": {
+    "receiptSHA256": "d2b1964e37ec6f470fa355163bbfc3ec956a50de671376d934f1c3affda57963",
+    "observations": 19,
+    "validControlsPASS": 3,
+    "malformedReceiptsReturningPASS": 12,
+    "malformedReceiptsRaisingTypeError": 4,
+    "unchangedOriginalSourceInputs": 404,
+    "syntheticAX": true,
+    "newNativeCapture": false
+  },
+  "baseline": {
+    "receipt": {
+      "bytes": 7145,
+      "sha256": "0fae04b1e7ed95a6c35282b97b4fb47ba329cb76a017add40ddb98cf7fbb9e00"
+    },
+    "startedAt": "2026-12-04T21:44:41.559045+00:00",
+    "finishedAt": "2026-12-04T21:44:41.669285+00:00",
+    "exitCode": 1,
+    "methods": 7,
+    "passedMethodIDs": [
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_legacy_omission_preserves_identical_action_occurrences",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_mixed_omitted_and_present_orders_keep_existing_fallback",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_zero_and_sparse_integer_orders_preserve_three_page_observations"
+    ],
+    "failedMethodIDs": [
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_card_order_cannot_match_or_raise_a_sort_error",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_single_child_order_cannot_verify_its_value",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_negative_order_on_root_card_or_value_cannot_produce_match"
+    ],
+    "errorMethodIDs": [
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_bad_page_preserves_separate_valid_page_evidence",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_card_order_cannot_match_or_raise_a_sort_error"
+    ],
+    "distinctNonpassMethodIDs": [
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_bad_page_preserves_separate_valid_page_evidence",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_card_order_cannot_match_or_raise_a_sort_error",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_single_child_order_cannot_verify_its_value",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_negative_order_on_root_card_or_value_cannot_produce_match"
+    ],
+    "failureSubcases": 13,
+    "errorSubcases": 5,
+    "skips": 0,
+    "originalFailureRetained": true
+  },
+  "candidate": {
+    "receipt": {
+      "bytes": 21738,
+      "sha256": "56c841e8f9da69a10b59a5495fe04aff497abd67f509903043f6ef3e9ce9a75b"
+    },
+    "startedAt": "2026-12-04T21:44:53.085769+00:00",
+    "finishedAt": "2026-12-04T21:44:53.383991+00:00",
+    "exitCode": 0,
+    "methods": 38,
+    "passedMethodIDs": [
+      "test_editor_inspector.EditorInspectorTests.test_conflicting_native_identifiers_cannot_verify_a_card",
+      "test_editor_inspector.EditorInspectorTests.test_corrupted_visible_value_cannot_pass",
+      "test_editor_inspector.EditorInspectorTests.test_duplicate_missing_card_cannot_pass",
+      "test_editor_inspector.EditorInspectorTests.test_empty_tree_no_pass",
+      "test_editor_inspector.EditorInspectorTests.test_equal_adjacent_cards_remain_distinct",
+      "test_editor_inspector.EditorInspectorTests.test_hidden_structured_parameter_not_visually_verified",
+      "test_editor_inspector.EditorInspectorTests.test_multiple_native_uuids_on_one_card_are_ambiguous",
+      "test_editor_inspector.EditorInspectorTests.test_negative_mutations_zero_false_pass",
+      "test_editor_inspector.EditorInspectorTests.test_nonfinite_or_partial_geometry_never_passes",
+      "test_editor_inspector.EditorInspectorTests.test_reordered_identical_actions_need_instance_identity",
+      "test_editor_inspector.EditorInspectorTests.test_reordering_native_actions_is_detected",
+      "test_editor_inspector.EditorInspectorTests.test_same_title_elsewhere_does_not_verify_value",
+      "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_does_not_resolve_ambiguous_identity",
+      "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_keeps_conflicting_descendant_identity",
+      "test_editor_inspector.EditorInspectorTests.test_scroll_overlap_requires_unique_identity",
+      "test_editor_inspector.EditorInspectorTests.test_stale_run_and_wrong_editor_fail_closed",
+      "test_editor_inspector.EditorInspectorTests.test_toolbar_text_is_never_a_card",
+      "test_editor_inspector.EditorInspectorTests.test_unexposed_native_identity_is_unknown",
+      "test_editor_inspector.EditorInspectorTests.test_unicode_rtl_values_are_exact",
+      "test_editor_inspector.EditorInspectorTests.test_unique_native_identifier_can_match_without_uuid",
+      "test_editor_inspector.EditorInspectorTests.test_virtualized_reused_container_never_collapses_new_card",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_dictionary_rows_never_become_actions_when_header_is_unexposed",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_duplicate_node_identity_rejects_page",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_expected_plan_cannot_supply_missing_native_identity",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_geometry_overlap_cannot_be_silently_accepted",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_input_array_order_does_not_change_geometry_observation",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_number_editable_title_requires_actual_nested_button",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_real_outer_groups_replace_nested_dictionary_rows",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_repeated_page_keeps_observations_separate_without_native_identity",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_sibling_order_disagreement_is_reported",
+      "test_editor_ax_groups.ActualLegacyAXGroupingTests.test_visible_anchor_is_not_a_native_parameter_match_without_identity",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_bad_page_preserves_separate_valid_page_evidence",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_legacy_omission_preserves_identical_action_occurrences",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_card_order_cannot_match_or_raise_a_sort_error",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_malformed_single_child_order_cannot_verify_its_value",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_mixed_omitted_and_present_orders_keep_existing_fallback",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_negative_order_on_root_card_or_value_cannot_produce_match",
+      "test_editor_sibling_order.EditorSiblingOrderTests.test_zero_and_sparse_integer_orders_preserve_three_page_observations"
+    ],
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "cohort": {
+      "existingInspector": 21,
+      "existingAXGroups": 10,
+      "newSiblingOrder": 7
+    }
+  },
+  "sourceBinding": {
+    "inputsPerLane": 6,
+    "beforeAndAfterExact": true,
+    "onlyEditorDiffersBetweenLaneMaps": true,
+    "driver": {
+      "bytes": 8338,
+      "sha256": "3e56e35967b387c616d1c604a23c5b47197224c50dcce2ce2ab51bb106b7736a"
+    },
+    "manifest": {
+      "bytes": 12708,
+      "sha256": "5ae3e4a0043f2a384fe2aac605413905deba80549524e16c5fbe49208cbc7f66"
+    },
+    "collector": {
+      "bytes": 85607,
+      "sha256": "41b8e50d57ffee16bd7d60f5dc19d67f770ff5080f03c41cdd78fa289b25b274"
+    },
+    "canonicalReadback": {
+      "sha256": "4ee640b59866fd3c24aa89cdb9dd048f413f6fbab2cfa4b3cd50e4ec0bbe37bb",
+      "leafIdentities": 8856,
+      "sourceBodies": 2,
+      "exactCommitImported": true
+    }
+  },
+  "independentReviews": {
+    "sourceDriver": {
+      "sha256": "24bcf3c4312512725f062a802275ba7836c2ed18187972555b623ec07961c673",
+      "checks": 50,
+      "runtimeReplayed": false
+    },
+    "originalOutput": {
+      "sha256": "b4dc70952cbdcc577a9c81a484ff3c1b4d19a7efff70754c1cb18fa10dab6725",
+      "checks": 37,
+      "runtimeReplayed": false
+    }
+  },
+  "limits": {
+    "fullInspectorAccepted": false,
+    "integratedAcceptanceGranted": false,
+    "newAppleRuntime": false,
+    "newSwiftOrSDKBuild": false,
+    "newOCRExecution": false,
+    "newCompilerExecution": false,
+    "newPhysicalDeviceExecution": false,
+    "releasePromoted": false,
+    "rawEvidencePublished": false
+  }
+}
