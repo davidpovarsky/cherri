@@ -2,10 +2,14 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 )
 
 type retainedLocalEvidence struct {
@@ -28,12 +32,14 @@ func retainOriginalLocalEvidence(t *testing.T, runner *Runner, report *Acceptanc
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The optional file sink may fail; keep the original evidence in the test
+	// log before that failure can terminate the test.
+	t.Log("P15_RETAINED_LOCAL_EVIDENCE_JSON:" + string(raw))
 	if directory := os.Getenv(namedProductionEvidenceDirectory); directory != "" {
 		if _, err := writeRetainedLocalEvidence(directory, raw); err != nil {
 			t.Fatal(err)
 		}
 	}
-	t.Log("P15_RETAINED_LOCAL_EVIDENCE_JSON:" + string(raw))
 }
 
 // The workflow already retains the named-production directory. Each invocation
@@ -170,5 +176,60 @@ func TestRetainedLocalEvidencePreservesBytesAndCallerFiles(t *testing.T) {
 	after, err = os.ReadFile(marker)
 	if err != nil || !bytes.Equal(before, after) {
 		t.Fatal("a failed retention attempt changed caller data")
+	}
+}
+
+func TestRetainedLocalEvidenceLogsWhenSinkFails(t *testing.T) {
+	var sink = filepath.Join(t.TempDir(), "caller-data.json")
+	var before = []byte("Caller-owned sink rejection control.\n")
+	if err := os.WriteFile(sink, before, 0600); err != nil {
+		t.Fatal(err)
+	}
+	var executable, err = os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ctx, cancel = context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	var command = exec.CommandContext(ctx, executable, "-test.run=^TestSchemaPropagationProductionEvidence$", "-test.v")
+	// Exercise the actual serializer with a file where its optional directory
+	// is required. The original producer also fails to start without PATH.
+	command.Env = append(os.Environ(), "PATH=", namedProductionEvidenceDirectory+"="+sink)
+	var output, processErr = command.CombinedOutput()
+	if ctx.Err() != nil {
+		t.Fatalf("sink-failure control timed out: %v", ctx.Err())
+	}
+	if processErr == nil || !strings.Contains(string(output), "original-local-records-") {
+		t.Fatalf("invalid sink did not fail retention: %v\n%s", processErr, output)
+	}
+	if strings.Contains(string(output), "P15_SCHEMA_PROPAGATION_RECEIPT:") {
+		t.Fatalf("sink failure was reported as successful propagation:\n%s", output)
+	}
+	var raw []byte
+	var entries int
+	const marker = "P15_RETAINED_LOCAL_EVIDENCE_JSON:"
+	for _, line := range strings.Split(string(output), "\n") {
+		if index := strings.Index(line, marker); index >= 0 {
+			entries++
+			raw = []byte(strings.TrimSpace(line[index+len(marker):]))
+		}
+	}
+	if entries != 1 {
+		t.Fatalf("sink failure lost or duplicated the original log entry: entries=%d\n%s", entries, output)
+	}
+	var retained retainedLocalEvidence
+	if err := json.Unmarshal(raw, &retained); err != nil {
+		t.Fatal(err)
+	}
+	var result = retained.Results["U03"]
+	if retained.ParentTest != "TestSchemaPropagationProductionEvidence" || result.Passed || result.Status != "FAILED" || len(retained.Records) != 1 {
+		t.Fatalf("original failed result was lost or promoted: %+v", retained)
+	}
+	if retained.Records[0].Result != "failed" || retained.Records[0].ExitCode == 0 || retained.Report == nil || retained.Report.PassedCases != 0 || retained.Report.FailedCases != 1 || retained.Report.ClosureComplete {
+		t.Fatalf("original failed records or report were lost or promoted: %+v", retained)
+	}
+	var after, readErr = os.ReadFile(sink)
+	if readErr != nil || !bytes.Equal(before, after) {
+		t.Fatalf("failed retention changed caller-owned data: %v", readErr)
 	}
 }
