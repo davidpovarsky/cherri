@@ -9,7 +9,9 @@ import (
 	_ "embed"
 	"errors"
 	"fmt"
+	runtimedebug "runtime/debug"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/tetratelabs/wazero"
@@ -19,6 +21,85 @@ import (
 
 //go:embed .build/ios-cherri-core/compiler24.wasm
 var compiler24 []byte
+
+// Briefly retain the fixed embedded program and its WASI imports between
+// editor requests. Every guest has fresh memory, globals, parser state and
+// streams. Idle eviction releases code; no user source or Shortcut is cached.
+type compiler24Cache struct {
+	mu         sync.Mutex
+	wasm       []byte // Fixed at construction; never contains an editor request.
+	idleTTL    time.Duration
+	runtime    wazero.Runtime
+	program    wazero.CompiledModule
+	active     int
+	generation uint64
+	idleTimer  *time.Timer
+}
+
+var preparedCompiler24 = compiler24Cache{wasm: compiler24, idleTTL: 2 * time.Second}
+
+func (cache *compiler24Cache) acquire(ctx context.Context) (wazero.Runtime, wazero.CompiledModule, error) {
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	if err := ctx.Err(); err != nil {
+		return nil, nil, err
+	}
+	if cache.program == nil {
+		// Runtime and imports may outlive one request, but are released when
+		// idle. Only compilation and guest execution use the request deadline.
+		var runtimeContext = context.Background()
+		var runtime = wazero.NewRuntimeWithConfig(runtimeContext, wazero.NewRuntimeConfigInterpreter().WithMemoryLimitPages(2048).WithCloseOnContextDone(true))
+		if _, err := wasi_snapshot_preview1.Instantiate(runtimeContext, runtime); err != nil {
+			runtime.Close(context.Background())
+			return nil, nil, err
+		}
+		var program, err = runtime.CompileModule(ctx, cache.wasm)
+		if err == nil {
+			err = ctx.Err()
+		}
+		if err != nil {
+			runtime.Close(context.Background())
+			return nil, nil, err
+		}
+		// Initialization failures are not cached, so a later request can recover.
+		cache.runtime, cache.program = runtime, program
+	}
+	cache.generation++
+	if cache.idleTimer != nil {
+		cache.idleTimer.Stop()
+		cache.idleTimer = nil
+	}
+	cache.active++
+	return cache.runtime, cache.program, nil
+}
+
+func (cache *compiler24Cache) release() {
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	cache.active--
+	if cache.active != 0 {
+		return
+	}
+	var generation = cache.generation
+	cache.idleTimer = time.AfterFunc(cache.idleTTL, func() {
+		cache.evictIdle(generation)
+	})
+}
+
+func (cache *compiler24Cache) evictIdle(generation uint64) {
+	cache.mu.Lock()
+	defer cache.mu.Unlock()
+	if cache.active != 0 || cache.generation != generation || cache.program == nil {
+		return
+	}
+	cache.program.Close(context.Background())
+	cache.runtime.Close(context.Background())
+	cache.program, cache.runtime, cache.idleTimer = nil, nil, nil
+	cache.generation++
+	// The interpreter program retains hundreds of MiB. Returning its idle
+	// pages promptly matters on iOS; do this only after every guest is closed.
+	runtimedebug.FreeOSMemory()
+}
 
 type limitedStream24 struct {
 	bytes.Buffer
@@ -38,17 +119,25 @@ func runCompiler24(src string) ([]byte, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
-	r := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfigInterpreter().WithMemoryLimitPages(2048).WithCloseOnContextDone(true))
-	defer r.Close(context.Background())
-	if _, err := wasi_snapshot_preview1.Instantiate(ctx, r); err != nil {
-		return nil, err
+	var r, program, prepareErr = preparedCompiler24.acquire(ctx)
+	if prepareErr != nil {
+		if ctx.Err() != nil {
+			return nil, errors.New("Cherri 2.4 compilation timed out")
+		}
+		return nil, prepareErr
 	}
+	// This defer runs after guest.Close below, so eviction cannot close a live guest.
+	defer preparedCompiler24.release()
 	// No mounts, environment or host networking. Each request gets a fresh
 	// process image so exit, panic and mutable parser state stay isolated.
 	out := &limitedStream24{limit: 16 << 20}
 	diag := &limitedStream24{limit: 16 << 10}
-	cfg := wazero.NewModuleConfig().WithArgs("cherri", "--no-ansi", "--skip-sign", "--no-toolkit").WithRandSource(rand.Reader).WithStdin(strings.NewReader(src)).WithStdout(out).WithStderr(diag)
-	if _, err := r.InstantiateWithConfig(ctx, compiler24, cfg); err != nil {
+	cfg := wazero.NewModuleConfig().WithName("").WithArgs("cherri", "--no-ansi", "--skip-sign", "--no-toolkit").WithRandSource(rand.Reader).WithStdin(strings.NewReader(src)).WithStdout(out).WithStderr(diag)
+	var guest, err = r.InstantiateModule(ctx, program, cfg)
+	if guest != nil {
+		defer guest.Close(context.Background())
+	}
+	if err != nil {
 		if ctx.Err() != nil {
 			return nil, errors.New("Cherri 2.4 compilation timed out")
 		}
