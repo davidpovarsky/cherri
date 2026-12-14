@@ -118,14 +118,12 @@ struct NativeShortcutPreview: View {
                 .padding(16)
             }
             .coordinateSpace(name: "nativeShortcutViewport")
-            .background {
-                GeometryReader { geometry in
-                    Color.clear.preference(key: NativeStructureViewportHeight.self, value: geometry.size.height)
-                }
-                .accessibilityHidden(true)
-            }
             .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
-            .onPreferenceChange(NativeStructureViewportHeight.self) { dragSession.viewportHeight = $0 }
+            .onGeometryChange(for: CGFloat.self) { geometry in
+                geometry.size.height
+            } action: { height in
+                dragSession.viewportHeight = height
+            }
             .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType],
                     delegate: NativeStructureViewportDropDelegate(
                         compilationID: compiled.id, session: dragSession,

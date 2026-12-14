@@ -147,11 +147,6 @@ struct NativeStructureRowFrames: PreferenceKey {
     }
 }
 
-struct NativeStructureViewportHeight: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}
-
 struct NativeStructureDragSource: ViewModifier {
     let payload: NativeStructureDragPayload
     let enabled: Bool
