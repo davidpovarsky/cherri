@@ -208,6 +208,7 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 					"triggerCharacters": []string{".", ":", "\""},
 				},
 				"hoverProvider":              true,
+				"documentHighlightProvider":  true,
 				"definitionProvider":         true,
 				"renameProvider":             true,
 				"documentFormattingProvider": true,
@@ -408,6 +409,9 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 				})
 			}
 		}
+
+	case "textDocument/documentHighlight":
+		s.handleDocumentHighlights(msg)
 
 	case "cherri/findReferences":
 		s.handleSymbolReferences(msg)
