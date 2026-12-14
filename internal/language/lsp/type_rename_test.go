@@ -486,7 +486,7 @@ func TestNEXTLSPTypeRenameStandardRouteUnchanged(t *testing.T) {
 	caps := p15Object(t, p15Object(t, p15Result(t, messages, "init"))["capabilities"])
 	// Document highlighting adds one navigation capability; the standard
 	// rename contract and the exact capability count remain checked.
-	if len(caps) != 10 || caps["documentSymbolProvider"] != true || caps["documentHighlightProvider"] != true || caps["positionEncoding"] != "utf-16" || caps["renameProvider"] != true {
+	if len(caps) != 11 || caps["referencesProvider"] != true || caps["documentSymbolProvider"] != true || caps["documentHighlightProvider"] != true || caps["positionEncoding"] != "utf-16" || caps["renameProvider"] != true {
 		t.Fatal("original initialize capability contract changed", caps)
 	}
 	nextTypeRenameLSPError(t, messages, "unknown", -32601)
