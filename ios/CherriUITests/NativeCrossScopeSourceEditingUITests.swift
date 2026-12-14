@@ -388,13 +388,40 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         XCTAssertFalse(app.webViews.firstMatch.exists)
     }
 
+    /// A full swipe can move an observed row past a short Both-mode viewport.
+    /// Scroll toward that exact control using a bounded gesture inside the real
+    /// container; the original lookup attempts and interaction checks still apply.
+    private func scrollTowardObservedControl(_ query: XCUIElementQuery,
+                                             in preview: XCUIElement) -> Bool {
+        let candidates = query.allElementsBoundByAccessibilityElement.filter { $0.exists }
+        guard candidates.count == 1 else { return false }
+        let target = candidates[0].frame
+        let viewport = app.frame.intersection(preview.frame).insetBy(dx: 6, dy: 6)
+        guard !viewport.isNull, viewport.width > 20, viewport.height > 20,
+              target.minY.isFinite, target.maxY.isFinite,
+              target.width > 0, target.height > 0 else { return false }
+        let distance = target.midY - viewport.midY
+        guard abs(distance) > 8 else { return false }
+        let step = min(abs(distance), viewport.height * 0.6)
+        let direction: CGFloat = distance > 0 ? 1 : -1
+        let start = CGPoint(x: viewport.maxX, y: viewport.midY + direction * step / 2)
+        let end = CGPoint(x: viewport.maxX, y: viewport.midY - direction * step / 2)
+        print("[CHERRI_MEASURED_REVEAL] target=\(target) viewport=\(viewport) start=\(start) end=\(end)")
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: start.x - app.frame.minX, dy: start.y - app.frame.minY))
+            .press(forDuration: 0.05,
+                   thenDragTo: origin.withOffset(CGVector(dx: end.x - app.frame.minX, dy: end.y - app.frame.minY)),
+                   withVelocity: .slow, thenHoldForDuration: 0)
+        return true
+    }
+
     private func reveal(_ identifier: String) throws -> XCUIElement {
         let query = app.buttons.matching(identifier: identifier)
         let preview = app.scrollViews["nativeShortcutPreview"]
         for _ in 0..<6 {
             if let found = visible(query) { return found }
             XCTAssertTrue(preview.exists)
-            preview.swipeUp()
+            if !scrollTowardObservedControl(query, in: preview) { preview.swipeUp() }
         }
         attach("Missing expected source-bound native control")
         XCTFail("Missing source-bound native control: \(identifier)")
@@ -604,7 +631,25 @@ extension NativeCrossScopeSourceEditingUITests {
         // localized native menu row after opening the source-bound action.
         let titles = ["Wrap in If": "עטיפה בתנאי", "Wrap in Repeat": "עטיפה בחזרה",
                       "Wrap in Menu": "עטיפה בתפריט"]
-        try button(language == "he" ? try XCTUnwrap(titles[kind]) : kind).tap()
+        let title = language == "he" ? try XCTUnwrap(titles[kind]) : kind
+        let deadline = ProcessInfo.processInfo.systemUptime + 8
+        let query = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title))
+        var observed: XCUIElement?
+        // LiveControls2 records the real UIKit menu row but XCTest cannot rebind
+        // its Button-only query after the successful observation. Keep that same
+        // exact visible row, independent of its legacy/modern automation type.
+        guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
+            observed = self.visible(query)
+            return observed != nil
+        }), ProcessInfo.processInfo.systemUptime < deadline else {
+            XCTFail("Missing unique visible Wrap menu row: \(title)")
+            throw CocoaError(.userCancelled)
+        }
+        let control = try XCTUnwrap(observed)
+        XCTAssertEqual(control.label, title)
+        XCTAssertTrue(control.isEnabled && control.isHittable)
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+        control.tap()
         XCTAssertTrue(app.buttons["nativeWrapApply"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.webViews.firstMatch.exists)
     }
@@ -862,7 +907,7 @@ extension NativeCrossScopeSourceEditingUITests {
         for attempt in 0..<6 {
             if let field = visible(query) { return field }
             guard scroll, attempt < 5, preview.exists && preview.isHittable else { break }
-            preview.swipeUp()
+            if !scrollTowardObservedControl(query, in: preview) { preview.swipeUp() }
         }
         attach("Recovery missing actual field " + identifier)
         XCTFail("The actual native field must be visible: \(identifier)")
