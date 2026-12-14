@@ -71,4 +71,53 @@ final class NativeStructureDropGeometryTests: XCTestCase {
         XCTAssertEqual(NativeStructureDropGeometry.nextScrollTarget(direction: -1, actionCount: 3,
             frames: frames, viewportHeight: 300), 0, "Existing ordinary row-to-row progression is unchanged")
     }
+
+    func testScrollIgnoresUnmeasuredAndNonFiniteRows() {
+        let invalid = [
+            CGRect(x: 0, y: 150, width: 250, height: 0),
+            CGRect(x: 0, y: 150, width: 0, height: 50),
+            CGRect(x: 0, y: 150, width: -1, height: 50),
+            CGRect(x: 0, y: 150, width: 250, height: -1),
+            CGRect(x: 0, y: 150, width: 250, height: CGFloat.infinity),
+            CGRect(x: CGFloat.infinity, y: 150, width: 250, height: 50)
+        ]
+        for frame in invalid {
+            for direction in [-1, 1] {
+                XCTAssertNil(NativeStructureDropGeometry.nextScrollTarget(
+                    direction: direction, actionCount: 3, frames: [1: frame], viewportHeight: 300),
+                    "An unmeasured or non-finite row cannot select a scroll target")
+            }
+        }
+        let valid = CGRect(x: 20, y: 100, width: 240, height: 40)
+        for frame in invalid {
+            XCTAssertEqual(NativeStructureDropGeometry.nextScrollTarget(direction: 1, actionCount: 4,
+                frames: [1: valid, 3: frame], viewportHeight: 300), 2,
+                "Invalid terminal geometry must not hide the next measured-row progression")
+            XCTAssertEqual(NativeStructureDropGeometry.nextScrollTarget(direction: -1, actionCount: 4,
+                frames: [0: frame, 2: valid], viewportHeight: 300), 1)
+        }
+    }
+
+    func testScrollRejectsUnmeasuredViewport() {
+        let rows = [1: CGRect(x: 20, y: 100, width: 240, height: 40)]
+        for height in [CGFloat.zero, -1, .nan, .infinity, -.infinity] {
+            for direction in [-1, 1] {
+                XCTAssertNil(NativeStructureDropGeometry.nextScrollTarget(
+                    direction: direction, actionCount: 3, frames: rows, viewportHeight: height))
+            }
+        }
+    }
+
+    func testGapRejectsInvertedMeasuredFrames() {
+        let lower = CGRect(x: 20, y: 150, width: 240, height: 60)
+        let inverted = [
+            CGRect(x: 260, y: 100, width: -240, height: 40),
+            CGRect(x: 20, y: 140, width: 240, height: -40)
+        ]
+        for frame in inverted {
+            XCTAssertTrue(NativeStructureDropGeometry.gapMarkers(at: CGPoint(x: 100, y: 145),
+                frames: [4: frame, 5: lower], viewportHeight: 300).isEmpty,
+                "Standardized CGRect bounds do not make an inverted layout frame measured")
+        }
+    }
 }
