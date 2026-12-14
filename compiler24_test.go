@@ -3,7 +3,9 @@
 package main
 
 import (
+	"bytes"
 	"encoding/base64"
+	"encoding/xml"
 	"strings"
 	"testing"
 
@@ -19,6 +21,7 @@ func TestOfficial24MobileIsolation(t *testing.T) {
 		sign                 bool
 	}{
 		{"official", valid, "", false},
+		{"nonfatal warning", "stop()\nshow(\"unreachable\")\n", "", false},
 		{"syntax", "show(\n", "Value expected", false},
 		{"local file", "#include 'input.cherri'\n", "Local includes", false},
 		{"sign", valid, "unsigned", true},
@@ -42,6 +45,9 @@ func TestOfficial24MobileIsolation(t *testing.T) {
 			data, err := base64.StdEncoding.DecodeString(r.PlistBase64)
 			if err != nil {
 				t.Fatal(err)
+			}
+			if !bytes.HasPrefix(data, []byte(xml.Header)) {
+				t.Fatal("Shortcut output contains text before its XML declaration")
 			}
 			var result struct {
 				WFWorkflowActions []struct{ WFWorkflowActionIdentifier string }
