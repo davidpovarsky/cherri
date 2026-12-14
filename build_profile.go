@@ -34,6 +34,9 @@ type CompileOptions struct {
 	// PreviewSourceMapVersion is an explicit mobile provenance capability.
 	// Zero/one preserves the original top-level map; two adds authored control bodies.
 	PreviewSourceMapVersion int
+	// Navigation is an independent explicit capability, never edit authority.
+	PreviewNavigationMapVersion int
+	previewNavigationMap        *previewNavigationMap
 	// mobileWorkflowName separates display identity from rooted source location.
 	mobileWorkflowName string
 	// mobileCallableNames is a request-owned output, published only after a
