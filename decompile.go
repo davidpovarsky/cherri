@@ -198,7 +198,7 @@ func decodeShortcutDocument(b []byte) (string, error) {
 	return "unknown", fmt.Errorf("unrecognized or invalid shortcut file format: %w", plistErr)
 }
 
-func decompile(b []byte) {
+func decompile(b []byte) (preservedWorkflow bool) {
 	if isLosslessImportFidelity() {
 		doc, err := decodeShortcutRawMap(b)
 		handle(err)
@@ -208,7 +208,7 @@ func decompile(b []byte) {
 		if writeErr := os.WriteFile(outputPath, []byte(src), 0600); writeErr != nil {
 			handle(writeErr)
 		}
-		return
+		return true
 	}
 
 	_, err := decodeShortcutDocument(b)
@@ -240,9 +240,16 @@ func decompile(b []byte) {
 	decompileIcon()
 	rawDocument, documentErr := DecodeNativeShortcutDocument(b)
 	handle(documentErr)
-	decompileWorkflowMetadata(rawDocument.Header)
-
-	decompileActions()
+	preservedWorkflow = semanticTextWorkflowNeedsPreservation(rawDocument)
+	if preservedWorkflow {
+		src, renderErr := RenderLosslessLegacySourceFromDocument(rawDocument)
+		handle(renderErr)
+		code.Reset()
+		code.WriteString(src)
+	} else {
+		decompileWorkflowMetadata(rawDocument.Header)
+		decompileActions()
+	}
 
 	if args.Using("debug") {
 		printDecompDebug()
@@ -250,6 +257,7 @@ func decompile(b []byte) {
 
 	var writeErr = os.WriteFile(outputPath, []byte(code.String()), 0600)
 	handle(writeErr)
+	return preservedWorkflow
 }
 
 func countUUIDsInParams(val any, counts map[string]int) {

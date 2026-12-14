@@ -486,18 +486,28 @@ func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode
 	}
 
 	// semantic + v2
-	legResp := decompileForMobile(plistBytes, requestedName)
+	legResp, preservedWorkflow := decompileForMobileWithPreservation(plistBytes, requestedName)
 	if !legResp.OK {
 		return legResp
 	}
-	v2Src, err := MigrateSemanticLegacySourceToV2Strict(legResp.Source)
+	var v2Src string
+	if preservedWorkflow {
+		v2Src, err = RenderLosslessV2SourceFromDocument(doc)
+	} else {
+		v2Src, err = MigrateSemanticLegacySourceToV2Strict(legResp.Source)
+	}
 	if err != nil {
 		return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: "v2"}
 	}
 	return mobileCompileResponse{OK: true, Name: name, Source: v2Src, Mode: "v2"}
 }
 
-func decompileForMobile(plistBytes []byte, requestedName string) (response mobileCompileResponse) {
+func decompileForMobile(plistBytes []byte, requestedName string) mobileCompileResponse {
+	response, _ := decompileForMobileWithPreservation(plistBytes, requestedName)
+	return response
+}
+
+func decompileForMobileWithPreservation(plistBytes []byte, requestedName string) (response mobileCompileResponse, preservedWorkflow bool) {
 	mobileCompileMu.Lock()
 	defer mobileCompileMu.Unlock()
 	// This embedded request shares state ownership with canonical emission.
@@ -563,6 +573,13 @@ func decompileForMobile(plistBytes []byte, requestedName string) (response mobil
 	if documentErr != nil {
 		panic(embeddedCompilerPanic{message: documentErr.Error()})
 	}
+	if semanticTextWorkflowNeedsPreservation(rawDocument) {
+		src, renderErr := RenderLosslessLegacySourceFromDocument(rawDocument)
+		if renderErr != nil {
+			panic(embeddedCompilerPanic{message: renderErr.Error()})
+		}
+		return mobileCompileResponse{OK: true, Name: name, Source: src}, true
+	}
 	decompileWorkflowMetadata(rawDocument.Header)
 	decompileActions()
 
@@ -570,7 +587,7 @@ func decompileForMobile(plistBytes []byte, requestedName string) (response mobil
 		OK:     true,
 		Name:   name,
 		Source: code.String(),
-	}
+	}, false
 }
 
 func currentMobileActionCatalog() []mobileActionInfo {

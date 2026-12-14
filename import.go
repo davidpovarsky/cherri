@@ -167,7 +167,8 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	}
 
 	args.Args["fidelity"] = "semantic"
-	if err := runSemanticDecompileSafely(shortcutBytes, mode == "v2"); err != nil {
+	preservedWorkflow, err := runSemanticDecompileWithPreservation(shortcutBytes, mode == "v2")
+	if err != nil {
 		return nil, err
 	}
 
@@ -179,7 +180,11 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	finalSrc := legacySrc
 
 	if mode == "v2" {
-		finalSrc, err = MigrateSemanticLegacySourceToV2Strict(legacySrc)
+		if preservedWorkflow {
+			finalSrc, err = RenderLosslessV2SourceFromDocument(doc)
+		} else {
+			finalSrc, err = MigrateSemanticLegacySourceToV2Strict(legacySrc)
+		}
 		if err != nil {
 			return nil, err
 		}
@@ -222,7 +227,12 @@ func MigrateSemanticLegacySourceToV2Strict(legacySrc string) (string, error) {
 	return migrated, nil
 }
 
-func runSemanticDecompileSafely(shortcutBytes []byte, v2OutputIdentifiers bool) (err error) {
+func runSemanticDecompileSafely(shortcutBytes []byte, v2OutputIdentifiers bool) error {
+	_, err := runSemanticDecompileWithPreservation(shortcutBytes, v2OutputIdentifiers)
+	return err
+}
+
+func runSemanticDecompileWithPreservation(shortcutBytes []byte, v2OutputIdentifiers bool) (preservedWorkflow bool, err error) {
 	prevIdentifiers := semanticDecompileV2OutputIdentifiers
 	semanticDecompileV2OutputIdentifiers = v2OutputIdentifiers
 	prevEmbedded := embeddedCompilerMode
@@ -234,8 +244,8 @@ func runSemanticDecompileSafely(shortcutBytes []byte, v2OutputIdentifiers bool) 
 			err = fmt.Errorf("semantic decompile error: %s", embeddedErrorMessage(recovered))
 		}
 	}()
-	decompile(shortcutBytes)
-	return nil
+	preservedWorkflow = decompile(shortcutBytes)
+	return preservedWorkflow, nil
 }
 
 func readShortcutBytesForPipeline(path string) ([]byte, error) {
