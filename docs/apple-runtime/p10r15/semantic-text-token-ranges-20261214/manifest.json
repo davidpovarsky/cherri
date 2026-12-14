@@ -1,0 +1,881 @@
+{
+  "archive_sha256": "35096e151f8fe29258be6f1322fbb3bde3a1a1437dabb42714f89c3c6b02830e",
+  "archive_bytes": 422812,
+  "members": [
+    {
+      "path": "semantic-token-boundary-observation01/past_end/input.shortcut",
+      "bytes": 1526,
+      "sha256": "9b966c2fa72ce2c461ae2b2b2b6c9212c99139ac9fb87c3e7157a479d7186935"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-legacy.cherri",
+      "bytes": 1408,
+      "sha256": "567b14bcfb204b31ee96895db9ff2060f5972fb866e3fc9cbe7f5f8205d9dada"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-legacy.shortcut",
+      "bytes": 1313,
+      "sha256": "643105e3d05e0ebbc3ba3fd073319c8ca4eb92ee502c750b2de294c1131572fd"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-v2.cherri",
+      "bytes": 1456,
+      "sha256": "019559239b5a608eeebe94ba85ee9f1c762f39127a69bc0a7262e7559a83c9cb"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-v2.shortcut",
+      "bytes": 1590,
+      "sha256": "dc0c783f32b7a470877fd7d47cb5fcafe74bd6a3e0d6a48660a8f652baa537a6"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/lossless-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-legacy.cherri",
+      "bytes": 130,
+      "sha256": "83ed0c0b9e449c8320c6c6bb55d1dff58d8b09a90ee61bc0c9417c7132d5ddae"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-legacy.shortcut",
+      "bytes": 1103,
+      "sha256": "137a3579fd0422814c81560c869263d6b9cfeae8a5a80d78cdfb1f22143d4955"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-v2.cherri",
+      "bytes": 183,
+      "sha256": "d15813a7baae7fef7e9f47489206b98ae7913e5334a04bb64de01b67fb7f2e7c"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-v2.shortcut",
+      "bytes": 1252,
+      "sha256": "1179f857969a7f76f4d5b78609915e9f6bbd0e938d3412c230c50225befdd121"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/past_end/semantic-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/receipt.original.json",
+      "bytes": 38260,
+      "sha256": "532445cdbf4e8756bd3098ef9b9bef7fe44ec5ecada0c5286ebf10e3d7dfbd7b"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/input.shortcut",
+      "bytes": 1525,
+      "sha256": "65627b6ea9a04470d7a766751ffa9b90558cd4c8e60ad63488e158b9838fc29b"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-legacy.cherri",
+      "bytes": 1407,
+      "sha256": "a7f77194543f3a949f90b6cf6803632ba43d175b201028b2c8f54579f6502f7c"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-legacy.shortcut",
+      "bytes": 1312,
+      "sha256": "a1c520a0bd7ae620d2929237c297d7cc357dcd406929c12f892095af2a77aaa6"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-v2.cherri",
+      "bytes": 1455,
+      "sha256": "4df2bd56250c71bf84a99520c967d36e597b81c5927b05428f50005e163855d4"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-v2.shortcut",
+      "bytes": 1589,
+      "sha256": "d680c30b76da6a098166b76b3b193ada0c2ee9d2f99838199b4c43d4ef29e87d"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/lossless-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-legacy.cherri",
+      "bytes": 142,
+      "sha256": "88dce50c3a3f9d795f6ad6f27d0f0a3730c62ee753768a230ea807195ad9e905"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-legacy.shortcut",
+      "bytes": 1343,
+      "sha256": "4e47167e1975b96b73d6ab2d440eb7d1849e5b1af3354bce84e5c771f261a504"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-v2.cherri",
+      "bytes": 196,
+      "sha256": "2d90a4dd2c7e5e504533b6c04469fa98d3e5aee33ea2b518b6551209b89656c9"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-v2.shortcut",
+      "bytes": 1620,
+      "sha256": "2ba7f4279725e4dbe9311ffc229e0a082ddd5443e221dc09f7a24ad5a92e73be"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/split_emoji/semantic-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/input.shortcut",
+      "bytes": 1525,
+      "sha256": "80a9d3fd5e6bc8484992a542bd896d32af05201ac04feb826c3ffc1c6f18147d"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-legacy.cherri",
+      "bytes": 1407,
+      "sha256": "205d0a0cc7a93fc342594eeda111479d000d7008c861ce61f978d8427f6da2b6"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-legacy.shortcut",
+      "bytes": 1312,
+      "sha256": "6a25d577b1d509acf03744de98a7d81a9d564d9a41ca4ca2515e10a6624f8204"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-v2.cherri",
+      "bytes": 1455,
+      "sha256": "0145539fa3264684aadee852d7ecf297b0a8ad5f0b87e7e9adcc41bdc629b353"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-v2.shortcut",
+      "bytes": 1589,
+      "sha256": "a9739b81017f76d0c46f3195ec9fa6cf7f9f577f00777276e84afcde7de6b4f4"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/lossless-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-legacy.cherri",
+      "bytes": 142,
+      "sha256": "88dce50c3a3f9d795f6ad6f27d0f0a3730c62ee753768a230ea807195ad9e905"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-legacy.shortcut",
+      "bytes": 1343,
+      "sha256": "4e47167e1975b96b73d6ab2d440eb7d1849e5b1af3354bce84e5c771f261a504"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-v2.cherri",
+      "bytes": 196,
+      "sha256": "2d90a4dd2c7e5e504533b6c04469fa98d3e5aee33ea2b518b6551209b89656c9"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-v2.shortcut",
+      "bytes": 1620,
+      "sha256": "2ba7f4279725e4dbe9311ffc229e0a082ddd5443e221dc09f7a24ad5a92e73be"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-boundary-observation01/valid_emoji/semantic-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-red01/fixture.original.go",
+      "bytes": 5406,
+      "sha256": "225c983b685536d0e1642dd25da65735b6dcdbc3a169ea7ab9c39c47dd3d0ccf"
+    },
+    {
+      "path": "semantic-token-ranges-red01/go-test.original.jsonl",
+      "bytes": 167047,
+      "sha256": "d6ae9160d0717c7bcd72991c4ecefd182f29f6b4ea654763f1e1b44442adfc57"
+    },
+    {
+      "path": "semantic-token-ranges-red01/go-test.original.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-red01/receipt.original.json",
+      "bytes": 795,
+      "sha256": "d928ee48c6660d83c4bd7c8ba43ef751a20643e63340071fbf2a1d691639b4c2"
+    },
+    {
+      "path": "semantic-token-ranges-red02/fixture.original.go",
+      "bytes": 5704,
+      "sha256": "0d3f97bf9a98e12c6e51ba75a9804e1836e8961bcace03a90a5d19b4e7df24c9"
+    },
+    {
+      "path": "semantic-token-ranges-red02/go-test.original.jsonl",
+      "bytes": 236432,
+      "sha256": "1240ecee8185b869830856bcff75ff4f7f0243dd41dd3585a9fac2f9a3ad32ac"
+    },
+    {
+      "path": "semantic-token-ranges-red02/go-test.original.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-red02/receipt.original.json",
+      "bytes": 795,
+      "sha256": "7bb7042bf2dacd4196ab89c34c01357ea45e0a5a00ddf9ea87dd7d892b1fc0aa"
+    },
+    {
+      "path": "semantic-token-ranges-candidate01/decompile.original.diff",
+      "bytes": 1861,
+      "sha256": "a11c976e0de44a4d88e5089eff9c5d32f4d6b5085edb443eaa7e2ab42caa407f"
+    },
+    {
+      "path": "semantic-token-ranges-qualified01/candidate.original.diff",
+      "bytes": 1861,
+      "sha256": "a11c976e0de44a4d88e5089eff9c5d32f4d6b5085edb443eaa7e2ab42caa407f"
+    },
+    {
+      "path": "semantic-token-ranges-qualified01/fixture.original.go",
+      "bytes": 5704,
+      "sha256": "0d3f97bf9a98e12c6e51ba75a9804e1836e8961bcace03a90a5d19b4e7df24c9"
+    },
+    {
+      "path": "semantic-token-ranges-qualified01/git-index.original.txt",
+      "bytes": 1458290,
+      "sha256": "97e5f22026d26a05277e49676460e35fddb1e7b17b4587e6a4313908263f5300"
+    },
+    {
+      "path": "semantic-token-ranges-qualified01/go-test.original.jsonl",
+      "bytes": 188853,
+      "sha256": "6b2e41ed5ceebb30a41dd1259e48f8da54a9b3ff2d5b35e2c22f66445c03e887"
+    },
+    {
+      "path": "semantic-token-ranges-qualified01/go-test.original.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-qualified01/receipt.original.json",
+      "bytes": 3120,
+      "sha256": "c6a6246d92059808aea7c9e38372cb9af03439337cc87ddec074c41ea13232e5"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/build.original.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/build.original.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/input.shortcut",
+      "bytes": 1526,
+      "sha256": "9b966c2fa72ce2c461ae2b2b2b6c9212c99139ac9fb87c3e7157a479d7186935"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-legacy.cherri",
+      "bytes": 1408,
+      "sha256": "567b14bcfb204b31ee96895db9ff2060f5972fb866e3fc9cbe7f5f8205d9dada"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-legacy.shortcut",
+      "bytes": 1313,
+      "sha256": "643105e3d05e0ebbc3ba3fd073319c8ca4eb92ee502c750b2de294c1131572fd"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-v2.cherri",
+      "bytes": 1456,
+      "sha256": "019559239b5a608eeebe94ba85ee9f1c762f39127a69bc0a7262e7559a83c9cb"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-v2.shortcut",
+      "bytes": 1590,
+      "sha256": "dc0c783f32b7a470877fd7d47cb5fcafe74bd6a3e0d6a48660a8f652baa537a6"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/lossless-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-legacy.cherri",
+      "bytes": 358,
+      "sha256": "b1372e5383407430e3063a25ccb1a2cf5ecaf9c862d7ee27cb912f21bc6d7799"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-legacy.shortcut",
+      "bytes": 1345,
+      "sha256": "90dc7cf919e3619f29b00c461a98aef27b53e318412d241dbd5b5a238e9ce78f"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-v2.cherri",
+      "bytes": 371,
+      "sha256": "dc84b736ea7ac8f73af4c699cdd875f2b1b4d269e4e799ac2aa147bdd391079a"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-v2.shortcut",
+      "bytes": 1622,
+      "sha256": "ba9da61aed96522e4b1b2e5189a01a13b4989d0b421481b64d3aaf173e12e06c"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/past_end/semantic-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/producer.original.py",
+      "bytes": 4909,
+      "sha256": "bc33442ac0b0a03c26cf60a5e29d6c0bdf464d1a134a1bd60760ca4b9e7083bb"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/receipt.original.json",
+      "bytes": 42759,
+      "sha256": "30b5dea5073d43e529b4baeb369ece3e1ed012c35b15c29c7df399a0ae1bf017"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/input.shortcut",
+      "bytes": 1525,
+      "sha256": "65627b6ea9a04470d7a766751ffa9b90558cd4c8e60ad63488e158b9838fc29b"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-legacy.cherri",
+      "bytes": 1407,
+      "sha256": "a7f77194543f3a949f90b6cf6803632ba43d175b201028b2c8f54579f6502f7c"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-legacy.shortcut",
+      "bytes": 1312,
+      "sha256": "a1c520a0bd7ae620d2929237c297d7cc357dcd406929c12f892095af2a77aaa6"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-v2.cherri",
+      "bytes": 1455,
+      "sha256": "4df2bd56250c71bf84a99520c967d36e597b81c5927b05428f50005e163855d4"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-v2.shortcut",
+      "bytes": 1589,
+      "sha256": "d680c30b76da6a098166b76b3b193ada0c2ee9d2f99838199b4c43d4ef29e87d"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/lossless-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-legacy.cherri",
+      "bytes": 357,
+      "sha256": "76b492e41d4ae91ede46782b0be4f852004653cc467c23945aba54f41e43efda"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-legacy.shortcut",
+      "bytes": 1344,
+      "sha256": "4a8d8dcde6e06bd5d6d35ddd3b0313b3dc30a18ebb72fd0a7f7a023e902da69c"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-v2.cherri",
+      "bytes": 370,
+      "sha256": "0c9020b767c5d071808708442c75b72b937b109ba5fd7622b35d1814c3fd7bec"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-v2.shortcut",
+      "bytes": 1621,
+      "sha256": "67d9157f5466f9d680a3c1f791d0004a45bbaa07dac17200e49faed764a7de22"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/split_emoji/semantic-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/input.shortcut",
+      "bytes": 1525,
+      "sha256": "80a9d3fd5e6bc8484992a542bd896d32af05201ac04feb826c3ffc1c6f18147d"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-legacy.cherri",
+      "bytes": 1407,
+      "sha256": "205d0a0cc7a93fc342594eeda111479d000d7008c861ce61f978d8427f6da2b6"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-legacy.shortcut",
+      "bytes": 1312,
+      "sha256": "6a25d577b1d509acf03744de98a7d81a9d564d9a41ca4ca2515e10a6624f8204"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-v2.cherri",
+      "bytes": 1455,
+      "sha256": "0145539fa3264684aadee852d7ecf297b0a8ad5f0b87e7e9adcc41bdc629b353"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-v2.shortcut",
+      "bytes": 1589,
+      "sha256": "a9739b81017f76d0c46f3195ec9fa6cf7f9f577f00777276e84afcde7de6b4f4"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/lossless-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-legacy.cherri",
+      "bytes": 142,
+      "sha256": "88dce50c3a3f9d795f6ad6f27d0f0a3730c62ee753768a230ea807195ad9e905"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-legacy.shortcut",
+      "bytes": 1343,
+      "sha256": "4e47167e1975b96b73d6ab2d440eb7d1849e5b1af3354bce84e5c771f261a504"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-legacy.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-legacy.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-legacy.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-legacy.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-v2.cherri",
+      "bytes": 196,
+      "sha256": "2d90a4dd2c7e5e504533b6c04469fa98d3e5aee33ea2b518b6551209b89656c9"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-v2.shortcut",
+      "bytes": 1620,
+      "sha256": "2ba7f4279725e4dbe9311ffc229e0a082ddd5443e221dc09f7a24ad5a92e73be"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-v2.step0.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-v2.step0.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-v2.step1.stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-cli01/valid_emoji/semantic-v2.step1.stdout.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "semantic-token-ranges-producers/baseline-cli.original.py",
+      "bytes": 4266,
+      "sha256": "d774ead4ef1be9084d054077056fb18c06085a05ced17603435daf9df483536d"
+    },
+    {
+      "path": "semantic-token-ranges-producers/cli01.original.py",
+      "bytes": 4909,
+      "sha256": "bc33442ac0b0a03c26cf60a5e29d6c0bdf464d1a134a1bd60760ca4b9e7083bb"
+    },
+    {
+      "path": "semantic-token-ranges-producers/qualified01.original.py",
+      "bytes": 3417,
+      "sha256": "3930e685dafd57c5b2714ef0c2566bef6cf220760bbc1d3080db1ce841fa210c"
+    },
+    {
+      "path": "semantic-token-ranges-producers/red01.original.py",
+      "bytes": 2627,
+      "sha256": "73ba811c7a518d90704b55339ee1679d8524b4a00615a56e2cc2d240a4c30bc0"
+    },
+    {
+      "path": "semantic-token-ranges-producers/red02.original.py",
+      "bytes": 2627,
+      "sha256": "047500db7e719cb17b09f7a2ec9059ea4a1f41616a7a4a0d7edf2c42ab690bbf"
+    }
+  ]
+}

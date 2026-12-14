@@ -2677,6 +2677,26 @@ func isOrphanedActionOutput(attMap map[string]any) bool {
 	return false
 }
 
+// textTokenAttachmentRangesRepresentable requires the exact range spelling
+// emitted by the text codec: one U+FFFC at a UTF-16 offset. Looking up canonical
+// positions avoids parsing, rounding, or clamping unsupported incoming ranges.
+func textTokenAttachmentRangesRepresentable(text string, attachments map[string]any) bool {
+	unmatched := len(attachments)
+	utf16Offset := 0
+	for _, r := range text {
+		if r == ObjectReplaceChar {
+			if _, ok := attachments[fmt.Sprintf("{%d, 1}", utf16Offset)]; ok {
+				unmatched--
+			}
+		}
+		utf16Offset++
+		if r >= utf16BMPThreshold {
+			utf16Offset++
+		}
+	}
+	return unmatched == 0
+}
+
 func hasUnrepresentableTextTokenRaw(v any, allowTopLevelRaw bool) bool {
 	if str, isStr := v.(string); isStr {
 		if strings.Contains(str, "{") && checkInlineVarRegex.MatchString(str) {
@@ -2707,8 +2727,16 @@ func hasUnrepresentableTextTokenRaw(v any, allowTopLevelRaw bool) bool {
 		if !ok {
 			return false
 		}
-		// 1. Check for orphaned ActionOutput references in attachmentsByRange
+		// 1. Preserve any range that the text codec cannot reproduce exactly.
+		// The whole carrier must fall back, including its other attachments.
 		if atts, ok := valMap["attachmentsByRange"].(map[string]any); ok {
+			if len(atts) > 0 {
+				str, ok := valMap["string"].(string)
+				if !ok || !textTokenAttachmentRangesRepresentable(str, atts) {
+					return true
+				}
+			}
+			// Also retain the existing orphaned/unsupported reference guards.
 			for _, a := range atts {
 				if attMap, ok := a.(map[string]any); ok {
 					if isOrphanedActionOutput(attMap) || isUnrepresentableTriggerInput(attMap) {
