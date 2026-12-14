@@ -1,0 +1,68 @@
+{
+  "component_base": "ab79d054e9e7b36ca791e3a04077c6e84d6cae98",
+  "final": {
+    "head": "ab79d054e9e7b36ca791e3a04077c6e84d6cae98",
+    "phases": [
+      {
+        "name": "lsp",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "./internal/language/lsp"
+        ],
+        "start": "2026-12-14T20:27:21.155645+00:00",
+        "end": "2026-12-14T20:27:34.683658+00:00",
+        "returncode": 0,
+        "summary": {
+          "pass": 256,
+          "fail": 0,
+          "skip": 0
+        },
+        "raw_sha256": "4e2d81193572a99387e952ea87660b4066a5c4c7b8f61e18bea53bf4ace74fe9",
+        "stderr": ""
+      },
+      {
+        "name": "scoped-symbols-references",
+        "command": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-count=1",
+          "-json",
+          "-run",
+          "^(TestRepeatIndexDeclarationBoundaries|TestP15E03|TestFINALReferences)",
+          "./internal/language/service"
+        ],
+        "start": "2026-12-14T20:27:34.695976+00:00",
+        "end": "2026-12-14T20:27:42.148369+00:00",
+        "returncode": 0,
+        "summary": {
+          "pass": 112,
+          "fail": 0,
+          "skip": 0
+        },
+        "raw_sha256": "aec6b3f01045a80ca5f777efbf199aa3de6c1b6972d2c40120eafe13802dbaa2",
+        "stderr": ""
+      }
+    ],
+    "source_hashes": {
+      "internal/language/service/service.go": "894234a6e28299d1d7fcc41a71f0afb0133f50167d12574795eab515604f87ad",
+      "internal/language/service/repeat_index_shadow_test.go": "6eb370751b00f4f8e0b0d5a8158f9a0dc9ecff54565e350f6c487b6e871bc95b",
+      "internal/language/lsp/repeat_index_test.go": "a3bcece49ce216e2bc64b92d3f2e796bf92c6718299d24e626ff898c770ab212"
+    },
+    "source_unchanged": true
+  },
+  "source_review": "Lior CLEAR: same AST Count span, modern index only; walkExpr/count ownership and Legacy path preserved",
+  "red": {
+    "service_named_pass": 4,
+    "service_named_fail": 7,
+    "protocol_named_fail": 1
+  },
+  "focused_green_named_pass": 12,
+  "original_tests_modified": false,
+  "native_execution": false,
+  "archive_sha256": "6704c9a7c76fe9354391a3ed560feffdc4f9817257554ac2a4c3fe6ab0e2e50c"
+}
