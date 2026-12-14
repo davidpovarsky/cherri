@@ -1,0 +1,183 @@
+{
+  "source_binding": {
+    "combined_head": "19d44e29a397940a4f3380b81bda7b608b474ce1",
+    "combined_tree": "22159f40a0d8676d666f446e7ebb2575de7afabd",
+    "go_component": "7eeb260c2a3659ec33b04056ea2f0c5828fe3d23",
+    "go_all_source_identical": true,
+    "native_component": "459890ae5f6d03cd27b30d148fe5f817a9ccbc4e",
+    "native_component_blobs_identical": {
+      "docs/language-v2/preview-navigation-v1/native-consumer-acceptance.json": "c332c6cb48b0bf51a2af82a383c1da7408ada0e8",
+      "docs/language-v2/preview-navigation-v1/native-consumer.md": "98ed33539761d34ef2da076214729cd3f33e0a4f",
+      "ios/CherriApp/App/WorkspaceView.swift": "56e53dd16d5a40d1b13fcfffd1a41969339d6cc8",
+      "ios/CherriApp/Compiler/CherriCompiler.swift": "383714dd63bb2d88d23363aefc9fc28c55543ac8",
+      "ios/CherriApp/Compiler/CherriPreviewNavigationMap.swift": "f2a48dc053d8e6fc7699a0842aaf9b57ba1102ca",
+      "ios/CherriApp/Preview/NativePreviewInitialNavigation.swift": "affc6f9467d1f4e243061194ef23a58aca731e56",
+      "ios/CherriApp/Preview/NativePreviewScrollInteractionObserver.swift": "436706355bda767fcc29b7ad93263a76e3ff1881",
+      "ios/CherriApp/Preview/NativeShortcutPreview.swift": "0d5e97f4ebe042473a9098393dbd9dae91999df0",
+      "ios/CherriApp/Preview/NativeShortcutRenderSnapshot.swift": "bb016db53a78a056b690c6c70d6d18e6fa1e9760",
+      "ios/CherriTests/CherriPreviewNavigationTests.swift": "db730fe42923137abcf3204975afcf22eec0a64c",
+      "ios/TestFixtures/PreviewNavigation/compiler-vectors.json": "4302c77093006e7ad6605bc090dbe98bc7b85fdd",
+      "ios/TestFixtures/PreviewNavigation/integrity-vectors.json": "90d588ba49862bb3c57cdd5e4214a489bc0df7e6"
+    },
+    "native_execution_not_repeated": true
+  },
+  "combined_validation": {
+    "head": "19d44e29a397940a4f3380b81bda7b608b474ce1",
+    "tree": "22159f40a0d8676d666f446e7ebb2575de7afabd",
+    "start": "2026-12-14T20:13:17.849255+00:00",
+    "end": "2026-12-14T20:14:23.351636+00:00",
+    "command": [
+      "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+      "test",
+      "-p=2",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestPreviewNavigation|TestP15RP41PreviewSourceMapRejectsStaleAndCorruptWitnesses|TestNextFunctionPreviewVersionAndDocumentBinding|TestNextFunctionPreviewForgedOwnersAndRepeatedEmission|TestP15LegacyPreviewOriginalUTF8AndRequest|TestP15LegacyPreviewStaleAndCorruptWitnesses)",
+      "."
+    ],
+    "returncode": 0,
+    "summary": {
+      "pass": 100,
+      "fail": 0,
+      "skip": 0
+    },
+    "stdout_sha256": "6a3caab3a3bb8ead7f6c3affdc77d99ed2fee8cc6b0e17847871bb60793867b2",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_comparisons": [
+      {
+        "name": "TestPreviewNavigationCapabilityAndFailedBuild-1.json",
+        "identical": true,
+        "sha256": "d64fc92f1e98fc103b218b9684275cb515e519004b184be7992ddd84af688c5f"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__authored_default-0.json",
+        "identical": true,
+        "sha256": "2bf4f5ea16bb3375eac479e57663e8969d0bd5d54690c102c5bf7b82c553b474"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__authored_default-1.json",
+        "identical": true,
+        "sha256": "f4c4bad108870fb61fad8d10667fa44adc4e1af6ecb7a4cccb595e6a100c6c15"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__complex_argument-0.json",
+        "identical": true,
+        "sha256": "1335570acdcf1815d86f13718e1f080eb242fc366cf6281b43abdd2236c0533f"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__complex_argument-1.json",
+        "identical": true,
+        "sha256": "f5939022e84786763fbac8ab8ab4419c966158fd695b9b2d9dc26bdd1c32d926"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__complex_first-0.json",
+        "identical": true,
+        "sha256": "ccda66dc5da7a54c02c356c928afb8a652f22a37b36b1a3ed5e73d469708c8c7"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__complex_first-1.json",
+        "identical": true,
+        "sha256": "c08adbc091544135782fff412ef5b6af6ab0246228f6558a48b96e2ab24bc6ab"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__first_binding-0.json",
+        "identical": true,
+        "sha256": "47d53d79344ce30a11b19eb45e2aad1f952430ce0a2c5a2ef0a0b8dac8d4c38a"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__first_binding-1.json",
+        "identical": true,
+        "sha256": "57a5ced490b1c9616db706d1cdfbcecbf3bca38899e4853948fd419c3e68d367"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__first_macro-0.json",
+        "identical": true,
+        "sha256": "56c4f576a78385a2196ff1387c17013de1b7f61bcb6505152fa2b794a9565765"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__first_macro-1.json",
+        "identical": true,
+        "sha256": "5afc5b2aab5cb6ac41f0eae838ebf8159e83e709318af5cdd6be0dc7c925856c"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__literal_first-0.json",
+        "identical": true,
+        "sha256": "ac0f1343fbe72b10c605d29a41ba21ba1c2809565f9bf160e3062796e466a2a0"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__literal_first-1.json",
+        "identical": true,
+        "sha256": "95eaa396dabde533a1c22be747bca3deca6922daee8fee5e45a9ab7abd8f04d0"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__no_arguments_first-0.json",
+        "identical": true,
+        "sha256": "54b1c800d7fb583838320380512ae2cb6a47a5a54f14d6492b54e6e52dbb0673"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__no_arguments_first-1.json",
+        "identical": true,
+        "sha256": "9d057adef38693e96dbe817664a1853a4e0401d548bd69af55a6e824c039997a"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__no_fallback_to_second_function-0.json",
+        "identical": true,
+        "sha256": "45a25cd64e7e9c00b62d142e24554259f0336568bee393bace9667398198e248"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__no_fallback_to_second_function-1.json",
+        "identical": true,
+        "sha256": "76f9f9d2983c1405e20d710cf785ae3ec9276413367e093bdc9a0b6e7d6650f6"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__ordinary_top_level-0.json",
+        "identical": true,
+        "sha256": "59c140a17227b146f9186b51cfbb4d4b0754223f1fd5c02a3d74916c82dab198"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__ordinary_top_level-1.json",
+        "identical": true,
+        "sha256": "96a461eef4d2865cd811cd74981be5e87727ac097a8d741549e5ac04cbdf08c9"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__unicode_crlf-0.json",
+        "identical": true,
+        "sha256": "b2fe8dea031313e9dd72739be0bf5b5b9938b529d0d4094a008faa1e92876fe5"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__unicode_crlf-1.json",
+        "identical": true,
+        "sha256": "e3f7ac390a37b0db49400e5d87c60a61cac81580f137e3f3e5661cf5818e891a"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__uninvoked_function-0.json",
+        "identical": true,
+        "sha256": "f14b59871953666523939b80d3ef770dc10a2794567e92bc63ca55cf77fda22b"
+      },
+      {
+        "name": "TestPreviewNavigationPublicContract__uninvoked_function-1.json",
+        "identical": true,
+        "sha256": "727fff25186f4617ef5826989710b763ca6f3c945f5524f2a89593199a6cdae0"
+      }
+    ],
+    "source_unchanged": true,
+    "native_not_reexecuted": true
+  },
+  "prior_lsp_acceptance": {
+    "head": "7eeb260c2a3659ec33b04056ea2f0c5828fe3d23",
+    "full_lsp_source_named_pass": 263,
+    "original_utf16_references_named_pass": 40,
+    "actual_cli_response_frames": 12,
+    "path": "docs/language-v2/lsp-document-highlights-20261214/"
+  },
+  "native_acceptance": {
+    "source_head": "459890ae5f6d03cd27b30d148fe5f817a9ccbc4e",
+    "base": "ebf7c6911de492ce96bae272c33a1a6fd3f85c02",
+    "unit_pass": 12,
+    "original_function_ui_pass": 1,
+    "path": "docs/language-v2/preview-navigation-v1/native-consumer-acceptance.json",
+    "scope": "component source and Core acceptance, not a repeated integrated native run"
+  },
+  "archive_sha256": "3778ed9c1ec328b0f4350357d9895a5716a46544f966f483a9569c1a0a446c2a"
+}
