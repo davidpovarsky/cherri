@@ -605,6 +605,7 @@ struct WorkspaceView: View {
                     },
                     selectedActionIDs: $selectedActionIDs,
                     canEdit: previewCanEdit,
+                    isCurrentSource: !pending && !isCompiling,
                     actionIdentities: actionIdentities,
                     scalarValues: liveSourceEdits?.scalarValues ?? [:],
                     onStructureEdit: { operation in

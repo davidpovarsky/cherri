@@ -12,6 +12,7 @@ struct NativeShortcutPreview: View {
     let onEdit: (ShortcutPreviewEdit) -> Void
     @Binding var selectedActionIDs: Set<String>
     var canEdit = true
+    var isCurrentSource = true
     var actionIdentities: [Int: UUID] = [:]
     var scalarValues: [CherriLiveSourceEdits.Key: ShortcutPreviewValue] = [:]
     var onStructureEdit: (NativeStructureOperation) -> Void = { _ in }
@@ -52,6 +53,7 @@ struct NativeShortcutPreview: View {
     @State private var structureError: String?
     @StateObject private var dragSession = NativeStructureDragSession()
     @StateObject private var renderCache = NativeShortcutRenderCache()
+    @State private var initialNavigation = NativePreviewInitialNavigation()
 
     private let presentation = NativeShortcutPresentation.bundled
 
@@ -118,6 +120,7 @@ struct NativeShortcutPreview: View {
                 .padding(16)
             }
             .coordinateSpace(name: "nativeShortcutViewport")
+            .modifier(NativePreviewScrollInteractionObserver { initialNavigation.userDidScroll() })
             .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
             .onGeometryChange(for: CGFloat.self) { geometry in
                 geometry.size.height
@@ -142,13 +145,20 @@ struct NativeShortcutPreview: View {
                     try? await Task.sleep(for: .milliseconds(140))
                 }
             }
+            .onAppear { revealInitialAction(snapshot, proxy: proxy) }
+            .onChange(of: isCurrentSource) { _, _ in revealInitialAction(snapshot, proxy: proxy) }
+            .onChange(of: dragSession.viewportHeight) { _, _ in revealInitialAction(snapshot, proxy: proxy) }
             .onChange(of: compiled.id) { _, _ in
                 dragSession.finish()
                 // Historical selection is owned by the exact source Undo entry.
                 // The current view never accumulates deleted-ID tombstones.
                 selectedActionIDs.formIntersection(actionIdentities.values.map(\.uuidString))
+                revealInitialAction(snapshot, proxy: proxy)
             }
-            .onChange(of: isPresented) { _, visible in if !visible { dragSession.finish() } }
+            .onChange(of: isPresented) { _, visible in
+                if visible { revealInitialAction(snapshot, proxy: proxy) }
+                else { dragSession.finish() }
+            }
             .onDisappear { dragSession.finish() }
             .background(.quaternary.opacity(0.15))
             .accessibilityIdentifier("nativeShortcutPreview")
@@ -207,6 +217,18 @@ struct NativeShortcutPreview: View {
         } else {
             ContentUnavailableView(NativePreviewControlText.text("Preview Unavailable"), systemImage: "exclamationmark.triangle")
         }
+    }
+
+    @MainActor
+    private func revealInitialAction(_ snapshot: NativeShortcutRenderSnapshot, proxy: ScrollViewProxy) {
+        guard let target = initialNavigation.takeTarget(
+            isPresented: isPresented, isCurrentSource: isCurrentSource,
+            viewportHeight: dragSession.viewportHeight,
+            initialActionIndex: NativePreviewScrollInteractionObserver.isSupported
+                ? snapshot.initialNavigationActionIndex : nil,
+            hasSelection: !selectedActionIDs.isEmpty, isDragging: dragSession.hasPayload
+        ) else { return }
+        proxy.scrollTo(actionIdentity(target), anchor: .top)
     }
 
     private func catalogSheet(_ item: CatalogSelection) -> some View {

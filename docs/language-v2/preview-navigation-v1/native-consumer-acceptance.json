@@ -1,0 +1,108 @@
+{
+  "schema": "cherri-native-navigation-acceptance/1",
+  "base": "ebf7c6911de492ce96bae272c33a1a6fd3f85c02",
+  "scope": "Native optional previewNavigationMap consumer; scoped development acceptance",
+  "sourceManifestSHA256": "2418282d73a60eaacb12e131bbe44cbb108dcc6d0f1a531849acb02732524bb2",
+  "sourceRecordsMatchedBeforeAndAfter": 11228,
+  "overlaySHA256": {
+    "ios/CherriApp/App/WorkspaceView.swift": "6aa26b24e3c232e1c5596e0fe768af637d597229f995e3a74fae7184b931950c",
+    "ios/CherriApp/Compiler/CherriCompiler.swift": "5c143cc049037fc424a66caeeaca3119ad434c793632df88581fbd3a09e696f9",
+    "ios/CherriApp/Preview/NativeShortcutPreview.swift": "37a5b93527d02ec137581ad433c27330fb0993f7e83e9b0bb860be474987e8ca",
+    "ios/CherriApp/Preview/NativeShortcutRenderSnapshot.swift": "6a945e77942a6629bb7f6036e7d2d8722dbb2c837284960646f9d5a47b96ce94",
+    "ios/CherriApp/Compiler/CherriPreviewNavigationMap.swift": "bc37d7cd4aa3a52d098db704e089ea9fff184e4ddd4cb46ba0852e159ee3b843",
+    "ios/CherriApp/Preview/NativePreviewInitialNavigation.swift": "810c733a26ec6171d05667d538265c425a4719e569a664a9d41a93351ca4c386",
+    "ios/CherriApp/Preview/NativePreviewScrollInteractionObserver.swift": "fade790a56f1b07c3a7c49bf224dcd96ef229d2967af3ef5e0f4a627916b2b4b",
+    "ios/CherriTests/CherriPreviewNavigationTests.swift": "bc40128ec1aedac48bd253598ec13cf735f03c81d2229d905e994067cc70695a",
+    "ios/TestFixtures/PreviewNavigation/compiler-vectors.json": "85aa4fae2fb9bddaf884ef12dad73f72752f426e24938b31f7801d01666ee49b",
+    "ios/TestFixtures/PreviewNavigation/integrity-vectors.json": "637ba93ae2c0902a25688f996f4b52f46933bdd38ae3cc81fd70e562530809ae"
+  },
+  "core": {
+    "job": "job_7bc3f10b6902",
+    "start": "2026-12-14T19:48:59.281345+00:00",
+    "end": "2026-12-14T19:49:36.061808+00:00",
+    "passed": true,
+    "artifacts": [
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/Info.plist",
+        "bytes": 1268,
+        "sha256": "36cf2c7fa928aeaf9502aa9a75637e7ff0818695b3d38bd40c795169d1f86dd0"
+      },
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/ios-arm64/Headers/CherriCore.h",
+        "bytes": 3768,
+        "sha256": "a364049be8130d013a8c591ebda1abeea292e8db7e1174d6a54be97613a660f7"
+      },
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/ios-arm64/Headers/module.modulemap",
+        "bytes": 57,
+        "sha256": "89f71c963801a352e5aecc98f6501120e70fad263409f63b1ca559de950e0aa7"
+      },
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/ios-arm64/libCherriCore.a",
+        "bytes": 75576856,
+        "sha256": "87d81a05b1a5da50f8bcfb6092a6c283e43e95c9e8c07e3d84c48e7b386fecb1"
+      },
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/Headers/CherriCore.h",
+        "bytes": 3768,
+        "sha256": "a364049be8130d013a8c591ebda1abeea292e8db7e1174d6a54be97613a660f7"
+      },
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/Headers/module.modulemap",
+        "bytes": 57,
+        "sha256": "89f71c963801a352e5aecc98f6501120e70fad263409f63b1ca559de950e0aa7"
+      },
+      {
+        "path": "ios/Vendor/CherriCore.xcframework/ios-arm64_x86_64-simulator/libCherriCore.a",
+        "bytes": 148744552,
+        "sha256": "ddd0f5b6f66b7db64e7702065433f9c6ade24d8789c7bb7fb47eca03c7868a28"
+      },
+      {
+        "path": ".build/ios-cherri-core/compiler24.wasm",
+        "bytes": 15396896,
+        "sha256": "32ca93eeda5881600c552547b134a1ca4cebcf55c0b8e0957c52e64516ade71c"
+      }
+    ]
+  },
+  "unit": {
+    "job": "job_060e489dd0dc",
+    "start": "2026-12-14T19:53:09.767317+00:00",
+    "end": "2026-12-14T19:54:55.144404+00:00",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "suite": "CherriPreviewNavigationTests"
+  },
+  "ui": {
+    "job": "job_918cf6c0a88f",
+    "start": "2026-12-14T19:57:00.194945+00:00",
+    "end": "2026-12-14T19:58:18.764547+00:00",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "method": "NativeSourceParameterUITests/testFunctionBodyParameterCardPreservesDeclarationCallAndUndo",
+    "sourceSHA256": "c51c5fb28f1a88a3d86cda568da0434b2c28788cbe6a9063654651ce42deecd1",
+    "binariesMatchedBeforeAndAfter": true
+  },
+  "environment": {
+    "hardware": "Apple M4 32GiB",
+    "xcode": "27.2",
+    "go": "1.27.0",
+    "device": "iPhone 18 Pro simulator",
+    "iOS": "27.2 (24B8117)",
+    "diagnostics": false,
+    "signing": false
+  },
+  "custody": {
+    "bytes": 70964043,
+    "sha256": "66c93c7143e693748c23168abdcf9083f7988f5d0054568fc62fd65807d690fc",
+    "manifestSHA256": "58fbb394c5a6e00acabe11b6341ff5d44873dbf69dfd0ae1509e6c290b25187a",
+    "verified_members": 124,
+    "mismatches": []
+  },
+  "boundaries": {
+    "iOS17": "No automatic initial reveal; existing behavior preserved",
+    "livePreviewON": "Two broader recovery UI scenarios remain FAIL",
+    "release": "Not accepted by this scoped result"
+  }
+}
