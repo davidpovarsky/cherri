@@ -361,11 +361,15 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	var nestedPreviewOrigins *lower.NestedVisualSourceOrigins
 	var functionPreviewOrigins *lower.FunctionVisualSourceOrigins
 	var functionPreviewOwners *lower.FunctionVisualSourceOwners
+	var navigationOrigins *lower.FunctionNavigationOrigins
 	if options.previewSourceMap != nil && options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
 		nestedPreviewOrigins = lower.CaptureNestedVisualSourceOrigins(prog)
 	}
 	if options.previewSourceMap != nil && options.PreviewSourceMapVersion == functionPreviewSourceMapVersion {
 		functionPreviewOrigins = lower.CaptureFunctionVisualSourceOrigins(prog)
+		if options.previewNavigationMap != nil {
+			navigationOrigins = lower.CaptureFunctionNavigationOrigins(prog, functionPreviewOrigins)
+		}
 	}
 	reg := schema.DefaultRegistry()
 	graph, issue := modules.Resolve(prog, filePath, options.VirtualModules, reg, migrate.MigrateModuleSource)
@@ -423,6 +427,10 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 			lowerer.EnableVisualSourceOrigins(prog)
 		}
 	}
+	if options.previewNavigationMap != nil {
+		session.previewNavigationEnabled = true
+		lowerer.EnableFunctionNavigationOrigins(prog, navigationOrigins)
+	}
 	if err := lowerer.LowerProgramToSession(prog); err != nil {
 		return nil, fmt.Errorf("lowering error: %w", err)
 	}
@@ -443,6 +451,9 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 		} else if options.PreviewSourceMapVersion == functionPreviewSourceMapVersion {
 			*options.previewSourceMap = finalizeFunctionPreviewSourceMap(*options.previewSourceMap, session.previewSourceCandidates, functionPreviewOwners)
 		}
+	}
+	if options.previewNavigationMap != nil {
+		*options.previewNavigationMap = session.finalizePreviewNavigationMap(filePath, content, profile, plistBytes)
 	}
 	if options.mobileCallableNames != nil {
 		*options.mobileCallableNames = mobileCallables
