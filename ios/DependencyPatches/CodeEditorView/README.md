@@ -106,7 +106,7 @@ settings to UIKit. The original initialization assignments remain. Subsequent
 configuration cannot re-enable automatic capitalization, correction, spelling,
 smart quotes, smart dashes, or smart insertion/deletion on either source view.
 
-The patch does not intercept Find, replace, keyboard input, or Undo. It changes
+The trait policy does not intercept keyboard insertion or Undo. It changes
 no source characters, does not normalize authored quotes, and keeps the original
 views, TextKit storage, delegates, manager, native transactions and macOS code.
 It adds the original MinimapView.swift blob to the same strict pinned preparer;
@@ -122,3 +122,36 @@ Native Undo2 and affected keyboard/paste/generated-closer controls remain
 required on the exact candidate. The prior UIKit failure cause is not proven
 solely by this source invariant, and runtime acceptance remains open until the
 original methods pass.
+
+
+## Literal replacement authorization
+
+The original Native2 pair still failed on PR107 `22c06744` with both source
+views reporting disabled smart punctuation. A bounded call-stack observation
+identified UIKit's `checkSmartPunctuationForWordInRange:` during native
+Find/Replace. The requested source landed first and then punctuation outside the
+caller-provided replacement was changed.
+
+A literal range transaction records only the current caller's range and exact
+replacement string. The existing CodeView delegate admits that intended change
+and rejects additional substitutions during the same synchronous transaction.
+The scope ends when UIKit returns, and nested callers restore the prior scope.
+Authored curly punctuation remains valid input; no character normalization is
+performed. Outside a literal range transaction, the delegate retains its normal
+permissive behavior. The original UIKit storage, input, selection and Undo paths
+remain in use. Original Native2, Session9, Native Undo2 and input controls are
+required before this repair is accepted.
+
+
+## Shared minimap storage
+
+The original literal-input control also exposed an independent UIKit storage
+mismatch: the minimap's layout manager saw the shared source while its
+`UITextView.text` remained empty before and after a native replacement.
+The minimap now receives a text container already connected to the shared
+TextKit 2 content storage when its original `UITextView` is initialized.
+The main editor remains the primary layout manager; the minimap retains its
+separate layout, rendering, read-only policy and original class. No source
+copy, text getter override or synchronization of duplicate documents is added.
+The unchanged literal-input control requires the same authored punctuation,
+combining characters, emoji and CRLF bytes through both original views.
