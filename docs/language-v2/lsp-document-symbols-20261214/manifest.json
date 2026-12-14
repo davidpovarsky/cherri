@@ -1,0 +1,2721 @@
+{
+  "archive_sha256": "6f7288bdefc05690b251ee54171fb9fa8396878e58cdea7c7c4ec346f2f2b325",
+  "archive_bytes": 389312,
+  "members": [
+    {
+      "path": "lsp-document-symbols-red01/fixture.original.go",
+      "bytes": 8469,
+      "sha256": "ace8db320e7a5d3f43127afd48c5ccd29cb022369f447252f6b3fb57047a1afd"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/request.original.bin",
+      "bytes": 485,
+      "sha256": "ea5ce1fbf9fb8f0cda4708cc9c4f71efa78a9e8dde488bc7487c8f5ef438183d"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/response.original.bin",
+      "bytes": 907,
+      "sha256": "b936923c88d9099e30de06853672b5a653187f93f64bf20a9753d63912e6b971"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/response.original.json",
+      "bytes": 1443,
+      "sha256": "b50dceac218ab576a373393cecd16b9378102f5a48761d519778d25d5c7baf13"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/request.original.bin",
+      "bytes": 584,
+      "sha256": "016083a7158b20a20c9d26e6d3a8139eebe48838ed9eb37e90d418bdf0309306"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/response.original.bin",
+      "bytes": 905,
+      "sha256": "125b064321a18a8fa7cb1851acf1240f8da38a9a6e97761a4b718ea2a7830f81"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/response.original.json",
+      "bytes": 1441,
+      "sha256": "54612aba0ce60297e5192171d5402970e6e4bd0b8765984ba7cce1b38f2f62c1"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/request.original.bin",
+      "bytes": 498,
+      "sha256": "7db65ac743968434fe9e097121a01d0dc1a8e8a4775a36fa0bfe5393cb3eb19e"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/response.original.bin",
+      "bytes": 878,
+      "sha256": "5451b5ccf7b367c9e9b42f7de8edd2eb95c6cfa5cc51786784afa762bf388fb2"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/response.original.json",
+      "bytes": 1414,
+      "sha256": "9c2eb4e7912969e60a27167560bc70769e12ce4bd8e041048e7f7e62aad16348"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/request.original.bin",
+      "bytes": 518,
+      "sha256": "fe207abd2bad35b44c5b8f267ddd14130689314fe32224e4ce7ae6a89ddd6cf8"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/response.original.bin",
+      "bytes": 694,
+      "sha256": "49280cb7275ff1d944e8a2dedd05c8357191504747895adba0ddcf69ed84534a"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/response.original.json",
+      "bytes": 1028,
+      "sha256": "b7df5e2eabb3c26492fd9f9612204ada976b05259da28c3bd50e0999dcf31f65"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/request.original.bin",
+      "bytes": 512,
+      "sha256": "120ee67720cd0bdd000267b4cf407132aa78b68e25cc625b7cf4e359c48c9866"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/response.original.bin",
+      "bytes": 694,
+      "sha256": "49280cb7275ff1d944e8a2dedd05c8357191504747895adba0ddcf69ed84534a"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/response.original.json",
+      "bytes": 1028,
+      "sha256": "b7df5e2eabb3c26492fd9f9612204ada976b05259da28c3bd50e0999dcf31f65"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/request.original.bin",
+      "bytes": 556,
+      "sha256": "e44071235d21627c825a80858cb592a85a3bbf1d9349afe548c786801dd85c72"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/response.original.bin",
+      "bytes": 694,
+      "sha256": "49280cb7275ff1d944e8a2dedd05c8357191504747895adba0ddcf69ed84534a"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/response.original.json",
+      "bytes": 1028,
+      "sha256": "b7df5e2eabb3c26492fd9f9612204ada976b05259da28c3bd50e0999dcf31f65"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/request.original.bin",
+      "bytes": 605,
+      "sha256": "7537fc27eb66d2015514de091b2486565e246ae0059a0424a2248f5504a80213"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/response.original.bin",
+      "bytes": 873,
+      "sha256": "04136e618daaf9e448e13a90c509e95d3e1f9b5bb0e3b91002d839e4bf6cf033"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/response.original.json",
+      "bytes": 1409,
+      "sha256": "a976e54ed8176a14b90b12baff855fab806a5d7fc32b652827e4c43433ba4083"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/request.original.bin",
+      "bytes": 397,
+      "sha256": "209f78a39e54df2221899b9879722728d9d56a469d05141519bd8782c4b6dc99"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/response.original.bin",
+      "bytes": 683,
+      "sha256": "5d28808a43d8b656f4cac330c45b58e6b4ee9d9b1bda232e82f6cd1d50da48ca"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/response.original.json",
+      "bytes": 1017,
+      "sha256": "7db4c7ac907a9e5f5d5dc7ae5934bdd0e865fdbdce0c0d983603618659501448"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsInvalidParams/request.original.bin",
+      "bytes": 192,
+      "sha256": "426b3992006e71deffb64666f2b09c5e999880c9f07ea7355b8499b743a8482a"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsInvalidParams/response.original.bin",
+      "bytes": 537,
+      "sha256": "e083085144a3879c2658d23a92e855dc6a193071bcf1813bc6b53d4c754cba1f"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsInvalidParams/response.original.json",
+      "bytes": 840,
+      "sha256": "57727fcb7ffef0f53918606ff39306d74b4822e8a58907522e146f4a7e6acf82"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsLifecycle/request.original.bin",
+      "bytes": 1830,
+      "sha256": "aba0519cc5601eb582e0f9c24824198ec9f469deccd049010ac8ed764a98dd46"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsLifecycle/response.original.bin",
+      "bytes": 1592,
+      "sha256": "f3efe5444ec6d594f0daca4ea9ce75a7d11fac20492b8648ee9c429868cf4ec8"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsLifecycle/response.original.json",
+      "bytes": 2115,
+      "sha256": "d46017d5206cb7587f1836e013eea43eccdc6ea47384cca8f11e3e1fe2524417"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/request.original.bin",
+      "bytes": 1584,
+      "sha256": "38fcc7f4ac69c03c41b68895b98edb77f0d45d79a7fdd948576c290d57d363b0"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/response.original.bin",
+      "bytes": 3213,
+      "sha256": "6d712f309445279e760328e834197814bfebfe3060308fc3a9a0cbf9fd59abae"
+    },
+    {
+      "path": "lsp-document-symbols-red01/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/response.original.json",
+      "bytes": 4648,
+      "sha256": "bdecbe2c5b534f565a2e648e687e3fb0bb816589418d50c1963d4f12a04e4504"
+    },
+    {
+      "path": "lsp-document-symbols-red01/receipt.original.json",
+      "bytes": 10614,
+      "sha256": "891e0ddc5ec11a0fa64fa43c9ac35f11c46b96e17047c7b56dc93d4a77df87bc"
+    },
+    {
+      "path": "lsp-document-symbols-red01/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lsp-document-symbols-red01/tests.original.jsonl",
+      "bytes": 21348,
+      "sha256": "71dada1bc4fb795a1ee810ab91924e1dbc53b18f77523bb57384515761e462e3"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/request.original.bin",
+      "bytes": 485,
+      "sha256": "ea5ce1fbf9fb8f0cda4708cc9c4f71efa78a9e8dde488bc7487c8f5ef438183d"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/response.original.bin",
+      "bytes": 1345,
+      "sha256": "9162451e385b954cd33f04b02b5d605d1260fb11a0a4a941e807d5abeb214838"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/response.original.json",
+      "bytes": 2492,
+      "sha256": "098688359ec1cc5fa58643d8e25d6afb8e71c00d9d4a31ab7b1556c68b41cd69"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/request.original.bin",
+      "bytes": 584,
+      "sha256": "016083a7158b20a20c9d26e6d3a8139eebe48838ed9eb37e90d418bdf0309306"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/response.original.bin",
+      "bytes": 1787,
+      "sha256": "f350144e9267390b4db622aa57fee3ba88801d3699a349bf1301fd1b4d86243b"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/response.original.json",
+      "bytes": 3552,
+      "sha256": "cb10098fc6e69824e94ccf81723b1cc00684da7e3129df32633e6ad5c8691bc1"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/request.original.bin",
+      "bytes": 498,
+      "sha256": "7db65ac743968434fe9e097121a01d0dc1a8e8a4775a36fa0bfe5393cb3eb19e"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/response.original.bin",
+      "bytes": 1314,
+      "sha256": "ae7e5a8a3725536f32e8a0b1e7f66d887461f7b15b860db7fe29f3a6be605309"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/response.original.json",
+      "bytes": 2461,
+      "sha256": "1022ae3a65ed6f66f44cd8ecedfa094dd5bb3a4882e85828a5cd514aca2d5252"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/request.original.bin",
+      "bytes": 518,
+      "sha256": "fe207abd2bad35b44c5b8f267ddd14130689314fe32224e4ce7ae6a89ddd6cf8"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/response.original.bin",
+      "bytes": 831,
+      "sha256": "907d82a3a60bcda4b1d1c647db3b5b9efac05dddc40383bd25745c2c719d0c49"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/response.original.json",
+      "bytes": 1364,
+      "sha256": "b83ff14c129d109508a92640e85abe3eb2ed0c4ae14a6b07e80a495c94cf31d1"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/request.original.bin",
+      "bytes": 512,
+      "sha256": "120ee67720cd0bdd000267b4cf407132aa78b68e25cc625b7cf4e359c48c9866"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/response.original.bin",
+      "bytes": 1133,
+      "sha256": "aaf6f64a2f0f266feb98d1beaccd8b8eab348fa59f28439c05ec9597ba06bee3"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/response.original.json",
+      "bytes": 2078,
+      "sha256": "300863e53875089dd5be28947e8d744448165d76260b8a83f092e7752ce891e7"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/request.original.bin",
+      "bytes": 556,
+      "sha256": "e44071235d21627c825a80858cb592a85a3bbf1d9349afe548c786801dd85c72"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/response.original.bin",
+      "bytes": 1730,
+      "sha256": "f1c213560e515013f45ba1d7f06bc9b1b0eb9c8ab4bef83272b80a1055c83f2a"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/response.original.json",
+      "bytes": 3498,
+      "sha256": "c2d8352a7eed2544a26f5b24d1e016ae7af38f85cb783a71ab1e1842da15b60b"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/request.original.bin",
+      "bytes": 605,
+      "sha256": "7537fc27eb66d2015514de091b2486565e246ae0059a0424a2248f5504a80213"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/response.original.bin",
+      "bytes": 1907,
+      "sha256": "be0bf399456634f5d4ece6f3e39f863cb2e2162eb2a129de00a9d987bc7b9bec"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/response.original.json",
+      "bytes": 3877,
+      "sha256": "9c9ff204af086187d607a9be37130259f2f46f21ced6313b0a3f3cfd2a6166ed"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/request.original.bin",
+      "bytes": 417,
+      "sha256": "55676eb63cf47981898d02adf67074d9bf13fdbe1bbd89b528ceded28b2b71d1"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/response.original.bin",
+      "bytes": 1112,
+      "sha256": "e7674eb0c38d3b0538bf29c237562340ff1ce8d84510711b67a7abe8bd48f652"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/response.original.json",
+      "bytes": 2027,
+      "sha256": "38aa9fa1a382ef32317f11f454cbe3e0bdecb838c789ab16a4593d7974f7b0d7"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsInvalidParams/request.original.bin",
+      "bytes": 231,
+      "sha256": "8b538d6ab921918b765b634c82679c933f9e4eab3e6348af9fc5b6ef42678f86"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsInvalidParams/response.original.bin",
+      "bytes": 571,
+      "sha256": "cbfddafe67dab031d6dfcff7a24c47e47cf2ffc1c107b9bc5e5fd4dd887e5ce3"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsInvalidParams/response.original.json",
+      "bytes": 884,
+      "sha256": "098ee28848fc30b871bb39118b621d34d29c77fd49cd5272a9a8d6bcb923858b"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsLifecycle/request.original.bin",
+      "bytes": 1830,
+      "sha256": "aba0519cc5601eb582e0f9c24824198ec9f469deccd049010ac8ed764a98dd46"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsLifecycle/response.original.bin",
+      "bytes": 2070,
+      "sha256": "4167d786668dc324c9d41fefa04afca7ec404dff2af16d791d4f4152f0bbb814"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsLifecycle/response.original.json",
+      "bytes": 3359,
+      "sha256": "c42cbd91631d08e6a9848bae1a0fd3cff8bd3e3c50213ec909c83d2da966fea6"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/request.original.bin",
+      "bytes": 1580,
+      "sha256": "c31f39c13ce4b1e780be7a540c61ce5d2fb789daab394d8f6ac35ad548ef97b2"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/response.original.bin",
+      "bytes": 3704,
+      "sha256": "d23494c2d0e52a12b7a31f53f2681a54a2d33a2b38fea0ca07b3fe2db32f3665"
+    },
+    {
+      "path": "lsp-document-symbols-green01/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/response.original.json",
+      "bytes": 5544,
+      "sha256": "fa952376974dc0c995941a6e4e97f0f68e46a6b9cef0ff0fa9e4aa92a99d19d3"
+    },
+    {
+      "path": "lsp-document-symbols-green01/receipt.original.json",
+      "bytes": 1110,
+      "sha256": "0ae3c4db593c437557466004058f860e064b4c4ee66d2d9e3c8986161f0e7564"
+    },
+    {
+      "path": "lsp-document-symbols-green01/source/internal/language/lsp/document_symbols.go",
+      "bytes": 991,
+      "sha256": "a416485c6c06627b513de426e798152e6fdb1e9f9defef73c2f64e3cbb081b07"
+    },
+    {
+      "path": "lsp-document-symbols-green01/source/internal/language/lsp/document_symbols_test.go",
+      "bytes": 8469,
+      "sha256": "ace8db320e7a5d3f43127afd48c5ccd29cb022369f447252f6b3fb57047a1afd"
+    },
+    {
+      "path": "lsp-document-symbols-green01/source/internal/language/lsp/server.go",
+      "bytes": 13961,
+      "sha256": "15f9301fc38b736493da04c16ec1db2d2ae8f61183ae574f3ca9656971a5a3e7"
+    },
+    {
+      "path": "lsp-document-symbols-green01/source/internal/language/service/document_symbols.go",
+      "bytes": 6669,
+      "sha256": "d6bf71aa2a2a27c50f231b582bd18777518c809b211b3563952a0f2fd0a2ae3a"
+    },
+    {
+      "path": "lsp-document-symbols-green01/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lsp-document-symbols-green01/tests.original.jsonl",
+      "bytes": 12458,
+      "sha256": "b54cdcefd87e9d7150723058f22dc9f13d2a3e5e10877b81c91c71528b6ecf39"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/capability.original.go",
+      "bytes": 25353,
+      "sha256": "b3a11ae21b210c84e2f3e05e006d406047b2d169198a4c028ab15cb65a6195f2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPBasic/request.original.bin",
+      "bytes": 514,
+      "sha256": "4d53e6232faf21aeb8514c8e6e33ec28abe63b17acb46877bd7da5860bd89d96"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPBasic/response.original.bin",
+      "bytes": 1235,
+      "sha256": "a11954828990e051638c2882f5efa735e0c324d0b42821a09701de2e4d484d5b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPBasic/response.original.json",
+      "bytes": 2091,
+      "sha256": "3b1b31d32b58a0e4a7296c80d38b5f50dbf860ade05c0f56082e3f2665ba069e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPChangeAndClose/request.original.bin",
+      "bytes": 1612,
+      "sha256": "bdaa602fc08f5f434a151a6ba3dced6d82b2aef2e162c7d28d40acd9e1f164c6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPChangeAndClose/response.original.bin",
+      "bytes": 2080,
+      "sha256": "dd6a4333f44e2581af67913b73c0cbde2cf42525e4a0ecf6e8dd36df8f527bf6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPChangeAndClose/response.original.json",
+      "bytes": 3160,
+      "sha256": "e11613a9af2477edd0c82f0c5fcc5f035a85bc03dfb5e50246d7297462a9d9b5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPExactSnapshots/request.original.bin",
+      "bytes": 809,
+      "sha256": "354362543c89133284df78458dc45c917a04275a7bb8708a9613f850e49667a0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPExactSnapshots/response.original.bin",
+      "bytes": 2013,
+      "sha256": "02101d29dae0f6855dffa9b15c2189f4b752d5273562b0eb920514d19da43aac"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPExactSnapshots/response.original.json",
+      "bytes": 3405,
+      "sha256": "66c6089b5dbb34c7e8ca4b7d5fb957b4db5940c1f9211fb3a956627041743565"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__empty_uri/request.original.bin",
+      "bytes": 515,
+      "sha256": "84bc761d34b5add6033fde4d604c7d119aaa250ebd5ca1bc512d51f214f6df9e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__empty_uri/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__empty_uri/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__fraction_version/request.original.bin",
+      "bytes": 544,
+      "sha256": "32b6e336f534238da5118c7cd464cb0312f9715717f5040a6c37b851fc666a55"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__fraction_version/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__fraction_version/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__huge_column/request.original.bin",
+      "bytes": 543,
+      "sha256": "46cf5b07b14bf9a208e80c1efb56c001bd5139baa72ec302638582fb5b72682c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__huge_column/response.original.bin",
+      "bytes": 735,
+      "sha256": "6db34021731c884c1b6e53f0d116d72c26e2d312c43748cde1c83caea0235841"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__huge_column/response.original.json",
+      "bytes": 1079,
+      "sha256": "b82308e142dbfe9d76f83adb02728bc038f66d991b9058b394441114a71f402f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__huge_line/request.original.bin",
+      "bytes": 542,
+      "sha256": "88333241eedabf671a581341b9b8a3320942bd17f9bc2cb298d74cb0beae7e83"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__huge_line/response.original.bin",
+      "bytes": 735,
+      "sha256": "6db34021731c884c1b6e53f0d116d72c26e2d312c43748cde1c83caea0235841"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__huge_line/response.original.json",
+      "bytes": 1079,
+      "sha256": "b82308e142dbfe9d76f83adb02728bc038f66d991b9058b394441114a71f402f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_character/request.original.bin",
+      "bytes": 527,
+      "sha256": "85e00ced3f2a94354c560d28133ebeb1cf146e88887947ce25fac1a67d67d54e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_character/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_character/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_context/request.original.bin",
+      "bytes": 504,
+      "sha256": "35f2eca4effe6ad3f51bb00b27aa7f738366077f5f79c95e8ce644c1fefdd10f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_context/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_context/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_document/request.original.bin",
+      "bytes": 477,
+      "sha256": "ffa9006bc839073e8b7a59b122c1b2f2e3bce48775081cad955039e611c9a5ac"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_document/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_document/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_include/request.original.bin",
+      "bytes": 517,
+      "sha256": "734e8d55bb596eb238c6190c472c44e3c44da5e93180a6d48326247b9db0b1d9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_include/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_include/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_position/request.original.bin",
+      "bytes": 505,
+      "sha256": "89287047c0c4dc6c6236a0c59300b2a191f4a062a99e4e295e8d6e642c5128c4"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_position/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_position/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_version/request.original.bin",
+      "bytes": 530,
+      "sha256": "11505e65cb4856e60a30deff42d39e1904db01522af351edfbd5ef301db59511"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_version/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__missing_version/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__negative_line/request.original.bin",
+      "bytes": 542,
+      "sha256": "ccce17a9204deb30c8d6b36be5127de32d592e2581b429a3cac8feaacd5155ac"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__negative_line/response.original.bin",
+      "bytes": 735,
+      "sha256": "6db34021731c884c1b6e53f0d116d72c26e2d312c43748cde1c83caea0235841"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__negative_line/response.original.json",
+      "bytes": 1079,
+      "sha256": "b82308e142dbfe9d76f83adb02728bc038f66d991b9058b394441114a71f402f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__nonboolean_include/request.original.bin",
+      "bytes": 539,
+      "sha256": "c08b95a2992f375ea40d80e85cf94347c71df15c1018fb0fed81de16c397c701"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__nonboolean_include/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__nonboolean_include/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_context/request.original.bin",
+      "bytes": 519,
+      "sha256": "9f677e7df488e4f3043a49241dbf55254f6986d00d116569142d620ea9a7db1b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_context/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_context/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_include/request.original.bin",
+      "bytes": 542,
+      "sha256": "8b202ee3ec8e94711c4adba55fcf50b651432da07fcf0b3c77d870825712033e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_include/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_include/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_version/request.original.bin",
+      "bytes": 545,
+      "sha256": "3bd3d3aa25527be2d9a4951a23a9ec5de3dcc0f951af5ccaab42f9517da11dfc"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_version/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__null_version/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__overflow_version/request.original.bin",
+      "bytes": 552,
+      "sha256": "606e207e81fc5568abc9681aa8d4ffc5d03e73da422a742835b511d7d84515ce"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__overflow_version/response.original.bin",
+      "bytes": 721,
+      "sha256": "e430df42d0e067fde0b359cc26744d5ccc04c2d6eb2a45d19c27af6ea09b38cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__overflow_version/response.original.json",
+      "bytes": 1065,
+      "sha256": "23fff54e5164cdc60eb6de316e2363b31fc08140b4d568ace88599213a97aae9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__split_surrogate/request.original.bin",
+      "bytes": 541,
+      "sha256": "a374d2c9ca97188796f226cf80b4e8557abd556d1da0ac515a210a68ff166955"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__split_surrogate/response.original.bin",
+      "bytes": 735,
+      "sha256": "6db34021731c884c1b6e53f0d116d72c26e2d312c43748cde1c83caea0235841"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__split_surrogate/response.original.json",
+      "bytes": 1079,
+      "sha256": "b82308e142dbfe9d76f83adb02728bc038f66d991b9058b394441114a71f402f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__stale_version/request.original.bin",
+      "bytes": 542,
+      "sha256": "0e6cda21a40b4350e435d86fa6cfa63a7fbc21f2a83277f6ef4ca4e69d66d031"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__stale_version/response.original.bin",
+      "bytes": 760,
+      "sha256": "4f96b75ec5be5e4f473e23d9baed01a7014dbdfacc48f29f6b6bb0a0260c34c3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__stale_version/response.original.json",
+      "bytes": 1103,
+      "sha256": "92c6119a69d0895335461aa0f14c7ccc37f2e760807168816e0d08774a136479"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__unknown_document/request.original.bin",
+      "bytes": 531,
+      "sha256": "4e874762aa8a26cc05581c4ef7c3295e204133d3cc327067a86279722c48050b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__unknown_document/response.original.bin",
+      "bytes": 735,
+      "sha256": "6db34021731c884c1b6e53f0d116d72c26e2d312c43748cde1c83caea0235841"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFINALReferencesLSPMalformedAndStale__unknown_document/response.original.json",
+      "bytes": 1079,
+      "sha256": "b82308e142dbfe9d76f83adb02728bc038f66d991b9058b394441114a71f402f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameActualProtocol__explicit/request.original.bin",
+      "bytes": 767,
+      "sha256": "755c2ccc881fb27a5195b7201b682e25acfb4cf412811cddbeddaa9bbd84bce1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameActualProtocol__explicit/response.original.bin",
+      "bytes": 1308,
+      "sha256": "912b3402297a5d91ee19ff0a738291ef2620cf250dd65ec15da7e5be1ab1dee5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameActualProtocol__explicit/response.original.json",
+      "bytes": 2426,
+      "sha256": "82a31827ab9f806d6b4f2556910c7c3fcbcd7525a0b4565020786ee71a933113"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/request.original.bin",
+      "bytes": 790,
+      "sha256": "90aa2cd5111179c44e63b4d9a5a3c1ed49db96818d5236aebb92cb2110d9913b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/response.original.bin",
+      "bytes": 1328,
+      "sha256": "42cd1fddd68f25edb913bb60449f27c2dde791060a27e6bffedf6abe2df66784"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/response.original.json",
+      "bytes": 2446,
+      "sha256": "30274f41525b345afe906643164f2860684800095b0bc9250b802bd2f02b6de9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__closed/request.original.bin",
+      "bytes": 710,
+      "sha256": "db937a437ce270631aa64c2c2f3e2fc0deb96c87e1e3fd0b2aa98e4885c65012"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__closed/response.original.bin",
+      "bytes": 749,
+      "sha256": "a92f821c9a87c87d2cac1d097ea3ca33bff9cc436fbc7b9581bc3c58c1a29ab3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__closed/response.original.json",
+      "bytes": 1093,
+      "sha256": "d712a47732a2867a3cee5a197a0356657db1a9c739be5d11462be42e425e88af"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__collision/request.original.bin",
+      "bytes": 557,
+      "sha256": "65632fcb11819ea9bf2cb65f010e29aee1a7af4c091b6634b7aa1ff6a44171b4"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__collision/response.original.bin",
+      "bytes": 772,
+      "sha256": "c198e85a7343458c78a06dc4e29c61f461ced6ffec9c36d8482f4ee1ad8de3ea"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__collision/response.original.json",
+      "bytes": 1115,
+      "sha256": "1fd5b5813b371573100b5e65277dfa35a64f58a7bc348aff0e00eec8d5ed4174"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__missing_version/request.original.bin",
+      "bytes": 550,
+      "sha256": "6f183e31bdad8d25572f3903fcd2d41b74777c44240747212c163987af7003f0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__missing_version/response.original.bin",
+      "bytes": 735,
+      "sha256": "7fe854dbc333783bca79c0fd2d0e5d3abca25aa6d658691de0ab046fc02c976e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__missing_version/response.original.json",
+      "bytes": 1079,
+      "sha256": "aa111eeef2c784cd36f1db649fe334b14798ece0b40e5aa56e65f299616f4f85"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/request.original.bin",
+      "bytes": 561,
+      "sha256": "9d917aa6bb77f5ee0af3a9c0ed87b38c6194c0835dae745ebdddf2ef31a73dc2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/response.original.bin",
+      "bytes": 749,
+      "sha256": "a92f821c9a87c87d2cac1d097ea3ca33bff9cc436fbc7b9581bc3c58c1a29ab3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/response.original.json",
+      "bytes": 1093,
+      "sha256": "d712a47732a2867a3cee5a197a0356657db1a9c739be5d11462be42e425e88af"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__stale_version/request.original.bin",
+      "bytes": 562,
+      "sha256": "1e89072f6d89875929f0d7a54e58ea60a860ff68ab03d7260bf065561be69f8b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__stale_version/response.original.bin",
+      "bytes": 766,
+      "sha256": "dd36c3a5ee860054e2f045bdc71fc58281a80934beacb36efa28e3a0b46df321"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestFinalLSPEnumMemberRenameRefusals__stale_version/response.original.json",
+      "bytes": 1109,
+      "sha256": "b2807b92adae69138883a1600660b33074c336c00a8edeed045059fa38f4bd92"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__crlf/request.original.bin",
+      "bytes": 721,
+      "sha256": "c7bdc4c7d8babbbaf006709d413e775d720017fb5989c049ff13e695153eecb8"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__crlf/response.original.bin",
+      "bytes": 1064,
+      "sha256": "34e2993bab1406d97005d7dce8d96cd71f933a5bc2073f719648b100fb262601"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__crlf/response.original.json",
+      "bytes": 1938,
+      "sha256": "1d812877c5c07e544b27592fd4147fcab36f491b5457bc5f5ca8e55c72980f75"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__end_of_file/request.original.bin",
+      "bytes": 717,
+      "sha256": "020b3ba6dafc7a7e971b8b2fa736b3c9cb1dca28934f381e9fbe835bcf63fdee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__end_of_file/response.original.bin",
+      "bytes": 1064,
+      "sha256": "34e2993bab1406d97005d7dce8d96cd71f933a5bc2073f719648b100fb262601"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__end_of_file/response.original.json",
+      "bytes": 1938,
+      "sha256": "1d812877c5c07e544b27592fd4147fcab36f491b5457bc5f5ca8e55c72980f75"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__lf/request.original.bin",
+      "bytes": 719,
+      "sha256": "6012ed32876e9a2b4fa362215febb1a10998e06c260b244fbba1f8f34b0dbf23"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__lf/response.original.bin",
+      "bytes": 1064,
+      "sha256": "34e2993bab1406d97005d7dce8d96cd71f933a5bc2073f719648b100fb262601"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCharacterClamping__lf/response.original.json",
+      "bytes": 1938,
+      "sha256": "1d812877c5c07e544b27592fd4147fcab36f491b5457bc5f5ca8e55c72980f75"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCurrentDocumentOnly/request.original.bin",
+      "bytes": 1154,
+      "sha256": "92bda234bb43a93050cf4f06408517a2c5f6e8dc606eb8e159e27c2791250e8e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCurrentDocumentOnly/response.original.bin",
+      "bytes": 3268,
+      "sha256": "ff7c9e9b6150a2b3d34173d9e91f16ff7ce95dcd4486f817b4eea0b3d9710830"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsCurrentDocumentOnly/response.original.json",
+      "bytes": 4922,
+      "sha256": "8807cc00b44df76efe9849c0920ae3a3ad0bb41da61d310d3f73893adf516b16"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsDocumentChanges__new_version/request.original.bin",
+      "bytes": 1310,
+      "sha256": "e586174335a38816f37c3f03cc79e807a5c4237bb8a4a523c109d3023a82d901"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsDocumentChanges__new_version/response.original.bin",
+      "bytes": 1274,
+      "sha256": "260aabed29d59ed110fd100bf40b1121fe45c86be069370ed1788df88172e082"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsDocumentChanges__new_version/response.original.json",
+      "bytes": 1957,
+      "sha256": "9aa206ef4e94eab01d6951469e4377bb99c36cdeb2498937d5c20c37fb53554b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsDocumentChanges__same_version_new_bytes/request.original.bin",
+      "bytes": 1310,
+      "sha256": "c2cbd337bf5e51d0637ffceee6c5f239a8492bd2d869deb2e46f41d8e10bf242"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsDocumentChanges__same_version_new_bytes/response.original.bin",
+      "bytes": 1274,
+      "sha256": "51b88f818c81ef4d57c25cb8613c58db3b42f46fd1baa66aebbe9a736544bffe"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsDocumentChanges__same_version_new_bytes/response.original.json",
+      "bytes": 1957,
+      "sha256": "d176fc81d8413a96c5655bbb8b76cc822660c1b99aa0581e43bc252a3596c397"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__empty_uri/request.original.bin",
+      "bytes": 479,
+      "sha256": "7a246dd6a8afc2a79ac2f045453108c0828fc25c00606f6763cbd13c933aabe0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__empty_uri/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__empty_uri/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__fraction_character/request.original.bin",
+      "bytes": 505,
+      "sha256": "65ac0c21e8810aa90f4e2e377b9635cd337820bf6336c1fd5c8ec7e1753339c0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__fraction_character/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__fraction_character/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_document/request.original.bin",
+      "bytes": 453,
+      "sha256": "ba33f29a81c7cf775ec758737ad6bd387ce828a235a4bcc38e193d4ea9792ad7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_document/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_document/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_position/request.original.bin",
+      "bytes": 467,
+      "sha256": "e0243172557c8f58f2e6da659047851ac738757d7b3b5c34cd1ebfca7ec7d64d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_position/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_position/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_uri/request.original.bin",
+      "bytes": 471,
+      "sha256": "5f28f9bc81b5f3ebc9a62a80aba5fa1bb5d4ea653e2bfb7af4ebf486e80f226e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_uri/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__missing_uri/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__negative_character/request.original.bin",
+      "bytes": 504,
+      "sha256": "1301ddfa7e78acbae8670027b7a655d402f9af98d58c19bac8a232fc6d08f4fc"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__negative_character/response.original.bin",
+      "bytes": 740,
+      "sha256": "12819fa99b50e7b2bec1d0c38142ae797f2c2db6985efb2bb547d5a15143828b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__negative_character/response.original.json",
+      "bytes": 1083,
+      "sha256": "92569864b1b662d1e52353fc1f39223329c23b718972618480e8528d6202dae3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__negative_line/request.original.bin",
+      "bytes": 505,
+      "sha256": "cc48ec328c108b913cd8cadf12a1fd20259a0d994aedd576bf1f0a09c8e993e9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__negative_line/response.original.bin",
+      "bytes": 740,
+      "sha256": "12819fa99b50e7b2bec1d0c38142ae797f2c2db6985efb2bb547d5a15143828b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__negative_line/response.original.json",
+      "bytes": 1083,
+      "sha256": "92569864b1b662d1e52353fc1f39223329c23b718972618480e8528d6202dae3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__null_document/request.original.bin",
+      "bytes": 473,
+      "sha256": "8e14ef645597f81f1f81528b65dfc9926840c421522c6c25159d774691eba5d5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__null_document/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__null_document/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__null_line/request.original.bin",
+      "bytes": 507,
+      "sha256": "ffe78bb3fc9053bbbca8136f85e8d78cf393f5b0251bffb93780068dcf745295"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__null_line/response.original.bin",
+      "bytes": 725,
+      "sha256": "361de87aa5d59ded88ac4124184de5b5d61c6fb0c849b32bbb3ee596302e6ac3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__null_line/response.original.json",
+      "bytes": 1069,
+      "sha256": "32a87d375c951615acbf7557af62d279022304b0ef693840a8bb80f7823089a9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__outside_line/request.original.bin",
+      "bytes": 505,
+      "sha256": "dcab53c70a63cb79802dfa151a9d82704ce944ee6f7d6c9b447794951f29a3e3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__outside_line/response.original.bin",
+      "bytes": 740,
+      "sha256": "12819fa99b50e7b2bec1d0c38142ae797f2c2db6985efb2bb547d5a15143828b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__outside_line/response.original.json",
+      "bytes": 1083,
+      "sha256": "92569864b1b662d1e52353fc1f39223329c23b718972618480e8528d6202dae3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__split_surrogate/request.original.bin",
+      "bytes": 503,
+      "sha256": "ea09ce72fdbd3851f74e99dcaa9ded8be452e58cbb34afe6a88884f0e1ba09e8"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__split_surrogate/response.original.bin",
+      "bytes": 740,
+      "sha256": "12819fa99b50e7b2bec1d0c38142ae797f2c2db6985efb2bb547d5a15143828b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__split_surrogate/response.original.json",
+      "bytes": 1083,
+      "sha256": "92569864b1b662d1e52353fc1f39223329c23b718972618480e8528d6202dae3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__unknown_document/request.original.bin",
+      "bytes": 495,
+      "sha256": "6e7bbaa734a2720ef512b5cb567113b606721634c08a575ce3dcadd2c1bad279"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__unknown_document/response.original.bin",
+      "bytes": 740,
+      "sha256": "12819fa99b50e7b2bec1d0c38142ae797f2c2db6985efb2bb547d5a15143828b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsMalformedParams__unknown_document/response.original.json",
+      "bytes": 1083,
+      "sha256": "92569864b1b662d1e52353fc1f39223329c23b718972618480e8528d6202dae3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__builtin/request.original.bin",
+      "bytes": 478,
+      "sha256": "98e9c58dc6e7ee4cf952c0a37ab1562e9f7d7418baba037ce5bdec9d3925ae38"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__builtin/response.original.bin",
+      "bytes": 690,
+      "sha256": "303924bbfc1720bd77b22bb53ad68c61de132726d9c8c746f2969b991a7221ca"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__builtin/response.original.json",
+      "bytes": 1013,
+      "sha256": "1108e597d27dce46ad3f1fbf8233495d58120b58df4d9312830a5a13ced0f700"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__comment/request.original.bin",
+      "bytes": 488,
+      "sha256": "660755cdeca55f920c13d3ed910125c69b2a2e9e91e9830b35db66305f9a17e9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__comment/response.original.bin",
+      "bytes": 690,
+      "sha256": "303924bbfc1720bd77b22bb53ad68c61de132726d9c8c746f2969b991a7221ca"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__comment/response.original.json",
+      "bytes": 1013,
+      "sha256": "1108e597d27dce46ad3f1fbf8233495d58120b58df4d9312830a5a13ced0f700"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__incomplete/request.original.bin",
+      "bytes": 477,
+      "sha256": "3860fc08010a7a5dc6b5bd295a2d021250f3d03741240395d2453dffbee569df"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__incomplete/response.original.bin",
+      "bytes": 841,
+      "sha256": "3b42b801f1669fd95a474bf0839468836ba8bbedd4668c488c9d11fa81a46c4e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__incomplete/response.original.json",
+      "bytes": 1366,
+      "sha256": "b8c6d0c8d05b28cb438d679018195c98c04ff3ad297dc2b8d5f9c64bf4bd0a98"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__literal/request.original.bin",
+      "bytes": 487,
+      "sha256": "68d584a213c2133b9fb94f69f4e8159b82d4e4094e2c244c2796b6bc4d4c45ad"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__literal/response.original.bin",
+      "bytes": 690,
+      "sha256": "303924bbfc1720bd77b22bb53ad68c61de132726d9c8c746f2969b991a7221ca"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__literal/response.original.json",
+      "bytes": 1013,
+      "sha256": "1108e597d27dce46ad3f1fbf8233495d58120b58df4d9312830a5a13ced0f700"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__whitespace/request.original.bin",
+      "bytes": 480,
+      "sha256": "88e8afd352533d4c68b243dfaf2fec8128d6da12a936cfeeb6535a1ecab15dd9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__whitespace/response.original.bin",
+      "bytes": 690,
+      "sha256": "303924bbfc1720bd77b22bb53ad68c61de132726d9c8c746f2969b991a7221ca"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsNoAuthoredSymbol__whitespace/response.original.json",
+      "bytes": 1013,
+      "sha256": "1108e597d27dce46ad3f1fbf8233495d58120b58df4d9312830a5a13ced0f700"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__assignment/request.original.bin",
+      "bytes": 982,
+      "sha256": "f14dd7967358f63390838c3a02709a52dfae7b35bd8d523b3d6a43d6ef7c39b5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__assignment/response.original.bin",
+      "bytes": 2558,
+      "sha256": "ec153a3a53fa566753990d5ff253079675991148e5f82abc0f0cce3ae792fc1c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__assignment/response.original.json",
+      "bytes": 4752,
+      "sha256": "5a781627dcd43693284495abd486e5b1aeaba854a4e0fc97ab4cdaf84776591a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__enum_member/request.original.bin",
+      "bytes": 1096,
+      "sha256": "6b2fae5b3fa1195c4d6cdcbbdb8ba48fed0b5815217481fcdd76aa69364bab49"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__enum_member/response.original.bin",
+      "bytes": 2792,
+      "sha256": "fa8c92cf7e43557f1c620ee2aa3ae0aa841f2879e7737b94dfa330389379fd4b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__enum_member/response.original.json",
+      "bytes": 4986,
+      "sha256": "8e98978a42b16ec4840cf5d9b2b0630f527111f788e04c4a0c03fb907046fe3a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__outer_shadow/request.original.bin",
+      "bytes": 1058,
+      "sha256": "50e0301674cb0069568cf1efdf8cc1e93cc2232ea4bf2d8896187eacda04fe43"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__outer_shadow/response.original.bin",
+      "bytes": 2338,
+      "sha256": "2af7daf9047bc3bf5bab83e271f31d21c2739036ea0da31bcff2fd18639ec3c6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__outer_shadow/response.original.json",
+      "bytes": 4007,
+      "sha256": "4df5d707c5b34ad3836cfe50156e21492b2c06c262bbc481ebd7d194f982efc3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__parameter_labels/request.original.bin",
+      "bytes": 1033,
+      "sha256": "ae583a13e401763f427e48c7bd91d547ca09614c8cb3f5f65386886b1caa2966"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__parameter_labels/response.original.bin",
+      "bytes": 2670,
+      "sha256": "3e0a9e7089af136602be5bdc0e7ddbf9a435843b50af3c30e96be8bbaa7f5532"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__parameter_labels/response.original.json",
+      "bytes": 4864,
+      "sha256": "f278a5e1d21bf9f103417fa13a0ad08f60ec87c873159a89c561d36bac0a7dcc"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__type_value_namespace/request.original.bin",
+      "bytes": 1003,
+      "sha256": "7461f7e16b7e7b5dac075278a45f196788bb8ce56fe4e86e16daa78665515a7f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__type_value_namespace/response.original.bin",
+      "bytes": 2231,
+      "sha256": "bbb3f11513524a6b7c53170d59950592be9317f444745a3db972d01e8785487b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__type_value_namespace/response.original.json",
+      "bytes": 3900,
+      "sha256": "143dd1eabc13a4446367dd9be98ee279bf1d62ce4b48043fb43f18d3ce989569"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__unicode_crlf/request.original.bin",
+      "bytes": 1015,
+      "sha256": "d2e1b8a0fc2748055de8ded2805838ba6742b65765caa71daf387d78770046d8"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__unicode_crlf/response.original.bin",
+      "bytes": 2248,
+      "sha256": "58f4cddccf62374a8da1f95f5e16e824d285946fd77a4804e8e333b17bd5584a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentHighlightsSemanticReferences__unicode_crlf/response.original.json",
+      "bytes": 3917,
+      "sha256": "f0ecdb8d85695beca57ceb7cb19556ba4134b5c4e0a2e4a94448e5c0b20888c0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/request.original.bin",
+      "bytes": 485,
+      "sha256": "ea5ce1fbf9fb8f0cda4708cc9c4f71efa78a9e8dde488bc7487c8f5ef438183d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/response.original.bin",
+      "bytes": 1345,
+      "sha256": "9162451e385b954cd33f04b02b5d605d1260fb11a0a4a941e807d5abeb214838"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__authored_macro_block_parameters/response.original.json",
+      "bytes": 2492,
+      "sha256": "098688359ec1cc5fa58643d8e25d6afb8e71c00d9d4a31ab7b1556c68b41cd69"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/request.original.bin",
+      "bytes": 584,
+      "sha256": "016083a7158b20a20c9d26e6d3a8139eebe48838ed9eb37e90d418bdf0309306"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/response.original.bin",
+      "bytes": 1787,
+      "sha256": "f350144e9267390b4db622aa57fee3ba88801d3699a349bf1301fd1b4d86243b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__bindings_shadow_unicode/response.original.json",
+      "bytes": 3552,
+      "sha256": "cb10098fc6e69824e94ccf81723b1cc00684da7e3129df32633e6ad5c8691bc1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/request.original.bin",
+      "bytes": 498,
+      "sha256": "7db65ac743968434fe9e097121a01d0dc1a8e8a4775a36fa0bfe5393cb3eb19e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/response.original.bin",
+      "bytes": 1314,
+      "sha256": "ae7e5a8a3725536f32e8a0b1e7f66d887461f7b15b860db7fe29f3a6be605309"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__copy_source_not_expansion/response.original.json",
+      "bytes": 2461,
+      "sha256": "1022ae3a65ed6f66f44cd8ecedfa094dd5bb3a4882e85828a5cd514aca2d5252"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/request.original.bin",
+      "bytes": 518,
+      "sha256": "fe207abd2bad35b44c5b8f267ddd14130689314fe32224e4ce7ae6a89ddd6cf8"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/response.original.bin",
+      "bytes": 831,
+      "sha256": "907d82a3a60bcda4b1d1c647db3b5b9efac05dddc40383bd25745c2c719d0c49"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__literals_references_and_builtins_excluded/response.original.json",
+      "bytes": 1364,
+      "sha256": "b83ff14c129d109508a92640e85abe3eb2ed0c4ae14a6b07e80a495c94cf31d1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/request.original.bin",
+      "bytes": 512,
+      "sha256": "120ee67720cd0bdd000267b4cf407132aa78b68e25cc625b7cf4e359c48c9866"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/response.original.bin",
+      "bytes": 1133,
+      "sha256": "aaf6f64a2f0f266feb98d1beaccd8b8eab348fa59f28439c05ec9597ba06bee3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__nested_copy_source/response.original.json",
+      "bytes": 2078,
+      "sha256": "300863e53875089dd5be28947e8d744448165d76260b8a83f092e7752ce891e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/request.original.bin",
+      "bytes": 556,
+      "sha256": "e44071235d21627c825a80858cb592a85a3bbf1d9349afe548c786801dd85c72"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/response.original.bin",
+      "bytes": 1730,
+      "sha256": "f1c213560e515013f45ba1d7f06bc9b1b0eb9c8ab4bef83272b80a1055c83f2a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__repeat_and_for_indices/response.original.json",
+      "bytes": 3498,
+      "sha256": "c2d8352a7eed2544a26f5b24d1e016ae7af38f85cb783a71ab1e1842da15b60b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/request.original.bin",
+      "bytes": 605,
+      "sha256": "7537fc27eb66d2015514de091b2486565e246ae0059a0424a2248f5504a80213"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/response.original.bin",
+      "bytes": 1907,
+      "sha256": "be0bf399456634f5d4ece6f3e39f863cb2e2162eb2a129de00a9d987bc7b9bec"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsAuthoredDeclarations__type_enum_setup_action/response.original.json",
+      "bytes": 3877,
+      "sha256": "9c9ff204af086187d607a9be37130259f2f46f21ced6313b0a3f3cfd2a6166ed"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/request.original.bin",
+      "bytes": 417,
+      "sha256": "55676eb63cf47981898d02adf67074d9bf13fdbe1bbd89b528ceded28b2b71d1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/response.original.bin",
+      "bytes": 1112,
+      "sha256": "e7674eb0c38d3b0538bf29c237562340ff1ce8d84510711b67a7abe8bd48f652"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsEmptyAndIncomplete/response.original.json",
+      "bytes": 2027,
+      "sha256": "38aa9fa1a382ef32317f11f454cbe3e0bdecb838c789ab16a4593d7974f7b0d7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsInvalidParams/request.original.bin",
+      "bytes": 231,
+      "sha256": "8b538d6ab921918b765b634c82679c933f9e4eab3e6348af9fc5b6ef42678f86"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsInvalidParams/response.original.bin",
+      "bytes": 571,
+      "sha256": "cbfddafe67dab031d6dfcff7a24c47e47cf2ffc1c107b9bc5e5fd4dd887e5ce3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsInvalidParams/response.original.json",
+      "bytes": 884,
+      "sha256": "098ee28848fc30b871bb39118b621d34d29c77fd49cd5272a9a8d6bcb923858b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsLifecycle/request.original.bin",
+      "bytes": 1830,
+      "sha256": "aba0519cc5601eb582e0f9c24824198ec9f469deccd049010ac8ed764a98dd46"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsLifecycle/response.original.bin",
+      "bytes": 2070,
+      "sha256": "4167d786668dc324c9d41fefa04afca7ec404dff2af16d791d4f4152f0bbb814"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsLifecycle/response.original.json",
+      "bytes": 3359,
+      "sha256": "c42cbd91631d08e6a9848bae1a0fd3cff8bd3e3c50213ec909c83d2da966fea6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/request.original.bin",
+      "bytes": 1584,
+      "sha256": "ee8cc40e8c483f4746079277bbfcf2fd788bf8965b624ebd2ae56b4d477b4725"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/response.original.bin",
+      "bytes": 3715,
+      "sha256": "c568fbd8a45de1dae3b0dc9281f2cbd9b92b3b8f16a8e57a2ea0cd1d514d3a58"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPDocumentSymbolsLocalImportAndSnapshots/response.original.json",
+      "bytes": 5555,
+      "sha256": "cebe5f6513b6e88f64d868ad7099c70d31f1055765d8ea85f4b0b2f66dff2f60"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchEmptyFinalDocument/request.original.bin",
+      "bytes": 694,
+      "sha256": "e1a58f777b34850fb8d24076f9239f3feb54d6a4d5893a4d9e1000553c36321a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.bin",
+      "bytes": 838,
+      "sha256": "d8979af51a6ed0321afcfeed94353648e8000ca4e9fe2149cc8bc888c73fe756"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.json",
+      "bytes": 1192,
+      "sha256": "eff5c25bb7a94ec79c15d71f5f22088958bb15813589adaba27b18527f5f5623"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDiagnostics/request.original.bin",
+      "bytes": 515,
+      "sha256": "4d851de374b65e1e977f7c8282a51f6fe888f59e2caf276b0e675de4027a4c82"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.bin",
+      "bytes": 976,
+      "sha256": "3a07c2ae08539f3478f3da6dc63ac1fec2281075e321bf58c23a2f4dca75ef1a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.json",
+      "bytes": 1529,
+      "sha256": "552a4164a650423872fe02b3086abb9dab0c0d3104c5395e6e52d35f0136c2f2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/request.original.bin",
+      "bytes": 698,
+      "sha256": "cb251e091b597ad7c92ff16577735a1fe2c467e3d9544dbca2bb451fcee20108"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.bin",
+      "bytes": 1274,
+      "sha256": "ea067fe40f9edd0b22fc048031c5e021f2442048ff5629187dbf72879bed1554"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.json",
+      "bytes": 2130,
+      "sha256": "967ff0ac01c3e254d29cf4a6c3bf0c57567265fa97b70377d46318d82fc7753b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/request.original.bin",
+      "bytes": 780,
+      "sha256": "f5f3c3a7eea6e57de2ece5a96f9f55c2246211370387c0635be4031f596e6294"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.bin",
+      "bytes": 1456,
+      "sha256": "c70a6d40de0809637b07b1c7b2949c7faa40aa7b9584c798de9fb6053e03aaf9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.json",
+      "bytes": 2343,
+      "sha256": "7774e6ee3ca7ef7cb074a164ebc2b0bd59411d47e1be829c4c12cb3aa29b85bd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/request.original.bin",
+      "bytes": 804,
+      "sha256": "6e1291a32a5fff999cbb8d1bf5ad5d22ce0221edadb79f4e82b0933965c8c669"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.bin",
+      "bytes": 1430,
+      "sha256": "8c2cd5b7293bfbe24e295c28039820f7b82239e849b5c8caa55a95b7504e6be1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.json",
+      "bytes": 2317,
+      "sha256": "246d1005f947ab0bb112a7b4d698ff97bc817f6ae49f9c85bd619a647cb3b2b7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/request.original.bin",
+      "bytes": 831,
+      "sha256": "d4623c083b50f7b8933ae4e748a32274a6dec0c2a425eccc92c6b64a25d542aa"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.bin",
+      "bytes": 1456,
+      "sha256": "c70a6d40de0809637b07b1c7b2949c7faa40aa7b9584c798de9fb6053e03aaf9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.json",
+      "bytes": 2343,
+      "sha256": "7774e6ee3ca7ef7cb074a164ebc2b0bd59411d47e1be829c4c12cb3aa29b85bd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/request.original.bin",
+      "bytes": 810,
+      "sha256": "5eecb9ce54b9d7fcaf01334cc423b815ef477f04d3c1a99b1041be757965388b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.bin",
+      "bytes": 1456,
+      "sha256": "c70a6d40de0809637b07b1c7b2949c7faa40aa7b9584c798de9fb6053e03aaf9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.json",
+      "bytes": 2343,
+      "sha256": "7774e6ee3ca7ef7cb074a164ebc2b0bd59411d47e1be829c4c12cb3aa29b85bd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPRepeatIndexRenameUsesAuthoredDeclaration/request.original.bin",
+      "bytes": 957,
+      "sha256": "61a635436c3b9b4b551c956cfedeea3fca65f983aa87ab4f61b691a558a1f339"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPRepeatIndexRenameUsesAuthoredDeclaration/response.original.bin",
+      "bytes": 1367,
+      "sha256": "18ec4ae568911feefc604356c918cb3a06989fcc4fcc14e16d2719f6cf66bec9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestLSPRepeatIndexRenameUsesAuthoredDeclaration/response.original.json",
+      "bytes": 2676,
+      "sha256": "344b417eea183dabfd4df136eac81d39573133c8be63d4f99fa5a2df6ac4c56d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__current_overlay_and_access/request.original.bin",
+      "bytes": 3605,
+      "sha256": "cf433e6db3feb4b007ff349285e3043d4271eb4f7eb79062231549556ca983ad"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__current_overlay_and_access/response.original.bin",
+      "bytes": 3545,
+      "sha256": "932170e2da638f8037c67c9d7bb0b4e77563f797f50ad17580f49e6b1ecb8647"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__current_overlay_and_access/response.original.json",
+      "bytes": 5426,
+      "sha256": "e45c7f1254c2aafa2bd671cebd451e38b73bda14885fbf5aec57cde1f21e1059"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.La\u00a7bel=\"x\"/request.original.bin",
+      "bytes": 744,
+      "sha256": "00116f345f2249d6f08f5633b01a90a03528acccacb42bc5cee1966aa15ab2d8"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.La\u00a7bel=\"x\"/response.original.bin",
+      "bytes": 865,
+      "sha256": "496d4ca020ba49a55c09b8b331c1a7e7e18aed8317da4d7387ec4e4959c107c3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.La\u00a7bel=\"x\"/response.original.json",
+      "bytes": 1208,
+      "sha256": "a188757a143d140bc0dc80ec515862426676e9b8120be75ece85d5572cbfcce0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mode.Re\u00a7ady/request.original.bin",
+      "bytes": 752,
+      "sha256": "91b5da17e5de6fa187856ebdea91225620a63df7333d8e26a8c90e2c9757a655"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mode.Re\u00a7ady/response.original.bin",
+      "bytes": 865,
+      "sha256": "496d4ca020ba49a55c09b8b331c1a7e7e18aed8317da4d7387ec4e4959c107c3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mode.Re\u00a7ady/response.original.json",
+      "bytes": 1208,
+      "sha256": "a188757a143d140bc0dc80ec515862426676e9b8120be75ece85d5572cbfcce0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mo\u00a7de.Ready/request.original.bin",
+      "bytes": 752,
+      "sha256": "ee5ef03643049dde7399387858ee109a68c7dc00c932b2b6773fc05d673ed881"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mo\u00a7de.Ready/response.original.bin",
+      "bytes": 865,
+      "sha256": "496d4ca020ba49a55c09b8b331c1a7e7e18aed8317da4d7387ec4e4959c107c3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mo\u00a7de.Ready/response.original.json",
+      "bytes": 1208,
+      "sha256": "a188757a143d140bc0dc80ec515862426676e9b8120be75ece85d5572cbfcce0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mo\u00a7de=.Ready/request.original.bin",
+      "bytes": 744,
+      "sha256": "1195be13e577f9957e4e2e53bf9f1617b1d6ea065049d1dd5346dca56f171f74"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mo\u00a7de=.Ready/response.original.bin",
+      "bytes": 865,
+      "sha256": "496d4ca020ba49a55c09b8b331c1a7e7e18aed8317da4d7387ec4e4959c107c3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mo\u00a7de=.Ready/response.original.json",
+      "bytes": 1208,
+      "sha256": "a188757a143d140bc0dc80ec515862426676e9b8120be75ece85d5572cbfcce0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol/request.original.bin",
+      "bytes": 502,
+      "sha256": "031a6fb880927db1c3a11c102ecf3a898d9d1481625c379269f9ec4b6f29213e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol/response.original.bin",
+      "bytes": 738,
+      "sha256": "4ae750783588ee7056746fde8ad22551ea0e12bb38f223883ce9b3207d1cff67"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol/response.original.json",
+      "bytes": 1082,
+      "sha256": "e8e0658a393b20445e966acc1aa97edce21150e278db67c7503cbfd3036aae3f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameDocumentIsolation/request.original.bin",
+      "bytes": 1667,
+      "sha256": "8ba361d0753a7a87b6085fc8b98f10d88de1d863f0c1fb884cac5289db531ee6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameDocumentIsolation/response.original.bin",
+      "bytes": 1947,
+      "sha256": "ba410bbee7a6c7dae14aab5cb08e88a00bca998572ecf667a2261ee9cd12c032"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameDocumentIsolation/response.original.json",
+      "bytes": 3119,
+      "sha256": "7596e08aec5251ca96528146b3286f0f32fa71e3dc142190c1e10bec9434c6f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/request.original.bin",
+      "bytes": 770,
+      "sha256": "d3455b084700d0d8c0cb4ac6da6104c30ab7565460a1346e735ebd8d12dfd1bd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/response.original.bin",
+      "bytes": 1281,
+      "sha256": "b142ab83d5e97a1d128457ca0fccd52b0788f9eb0bb04ab5f4c53c1e7cfc18a8"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/response.original.json",
+      "bytes": 2399,
+      "sha256": "d38d18f9998658de8ce7f80d2376a12a4c2d3f4b8c0bf4b06b1c15f84936b9f1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/source-and-edits.json",
+      "bytes": 921,
+      "sha256": "c4773b24824f3da99634e9393319daf3ba386c07a522ac90f250c6513ed40f52"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/request.original.bin",
+      "bytes": 856,
+      "sha256": "264ce3f56af17b53cbf1381447f2a89539698fe77dc12895fceb213fbb2b69e2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/response.original.bin",
+      "bytes": 1857,
+      "sha256": "df47ae1e8fccc878ea2f70cda33925c2ef6a59de002fad3921b5fedc55fc0d8e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/response.original.json",
+      "bytes": 4001,
+      "sha256": "a360c911856875bd1fce5822cb4b331bd1411c75ba61581194e1baab1117f360"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/source-and-edits.json",
+      "bytes": 1897,
+      "sha256": "875d192cd408de96764ffa7ac19a7542be120115af1a053de8f9e30e68335d7e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/request.original.bin",
+      "bytes": 790,
+      "sha256": "bfb9c30769f0e49e62fbddcccd54bc491ea79de55249295a24372df84353c779"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/response.original.bin",
+      "bytes": 1279,
+      "sha256": "a740a63d5b55cec7aa623d93f2dc660396fbaf4351199b6c0e489d646a413483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/response.original.json",
+      "bytes": 2397,
+      "sha256": "cbdd56a86a9fe8b2d7851737da559d1a7f01539d5f5134bd6aed1ff12fe5bf54"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/source-and-edits.json",
+      "bytes": 957,
+      "sha256": "39c3b0091c4e0cb8bccac98e2876ddc9df995dace136a4d635aab0bad07bb103"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/request.original.bin",
+      "bytes": 833,
+      "sha256": "2a52c514e77390520d6b47117f20fb61a5de4f09af31aa8f245a8b3b12ef203c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/response.original.bin",
+      "bytes": 1477,
+      "sha256": "bebc51b77ea080d78e50d8b201388b494556d8de217db84b16f438249467cf2c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/response.original.json",
+      "bytes": 2937,
+      "sha256": "5e91a406da5c11f21d642de44d9eea9220b26d177e031160b1c1512a094dc59d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/source-and-edits.json",
+      "bytes": 1359,
+      "sha256": "dfa097bc7ddfff95ce47b046c5bf557b54d91d05590c808bca4866cedab1ea15"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/request.original.bin",
+      "bytes": 794,
+      "sha256": "338a7d331688711c696bd8733b26e98bf5adadf733c4fc365a952f93698536ab"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/response.original.bin",
+      "bytes": 1477,
+      "sha256": "2e38fb1353ae7e0b443ba37bf5a0dfce5569c44a839ffc7511745bae31c478e9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/response.original.json",
+      "bytes": 2937,
+      "sha256": "2ce9c8f547f592f20ff6be74e8edcbb293b92521375b880e1a46de32aa01bbe5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/source-and-edits.json",
+      "bytes": 1237,
+      "sha256": "6f32a1f43714f31420025cbe987a0f68fa6fa4e5c353dbca8c15a31f598017a2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/request.original.bin",
+      "bytes": 773,
+      "sha256": "c80ae181565f5dec12cc1b6ee91ca37603fa5c92d438ff8ed72725d8267cfb96"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/response.original.bin",
+      "bytes": 1477,
+      "sha256": "2e38fb1353ae7e0b443ba37bf5a0dfce5569c44a839ffc7511745bae31c478e9"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/response.original.json",
+      "bytes": 2937,
+      "sha256": "2ce9c8f547f592f20ff6be74e8edcbb293b92521375b880e1a46de32aa01bbe5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/source-and-edits.json",
+      "bytes": 1179,
+      "sha256": "88aecde3dacab7abf9ccd3b36430742aae133c402f220c6798e58084e862c0df"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/request.original.bin",
+      "bytes": 839,
+      "sha256": "b9c8b8869b25307a7f5c57d0621df175711e0e9c7e391fb1f6f546a9d2371b1f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/response.original.bin",
+      "bytes": 1477,
+      "sha256": "669c01e8e10ae44888d36cb511d1bf742f351fd18c8e6b5677e0990676493e8e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/response.original.json",
+      "bytes": 2937,
+      "sha256": "f39a6d4b0096c97cea024c426addd10d4e53416d2d69dc2728215c6eabddc241"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/source-and-edits.json",
+      "bytes": 1377,
+      "sha256": "d15e034b670dc441fe3984e08a44a3beafd23bd05feae3d900e41d37bf30965e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/request.original.bin",
+      "bytes": 834,
+      "sha256": "e3348fac0772364cf634bd665e447df256d36bf351708fb9f6f2b8394731996c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/response.original.bin",
+      "bytes": 1301,
+      "sha256": "de5017a98372a605772a4f307943d024d677ecb87770b9a6ef56bc247a2cb784"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/response.original.json",
+      "bytes": 2419,
+      "sha256": "a885052c71471f2db351421a0fde0e574994b6f314806b79600a0de83fd69010"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/source-and-edits.json",
+      "bytes": 1093,
+      "sha256": "ca57e4fa3013a4291822c3d8261ce2ee4ee30af4332eb025b0fbb889b1392195"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__above_lsp_integer/request.original.bin",
+      "bytes": 761,
+      "sha256": "58445149eccbf1405356a481ed815a435c5872fbc4fe7f6632ca7071192b8101"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__above_lsp_integer/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__above_lsp_integer/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__array_params/request.original.bin",
+      "bytes": 632,
+      "sha256": "44f534aa2c9dbff40fec927ea05fc9bef4e6d4b64f5c22b5546d83546bcdef11"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__array_params/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__array_params/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__below_lsp_integer/request.original.bin",
+      "bytes": 762,
+      "sha256": "323855cca09c09a18c3d34bad791e8b176c9092ddfe2b8c7299378f99a7b68bd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__below_lsp_integer/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__below_lsp_integer/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__boolean_version/request.original.bin",
+      "bytes": 755,
+      "sha256": "b1472a887d95aa4d178743fd9cbc354b8db5523a9f3a03731d3bdd595f2a369e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__boolean_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__boolean_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__decimal_version/request.original.bin",
+      "bytes": 754,
+      "sha256": "afa0278ab542195586195eb3b3edce90f48d75f72aad3548f473dbc94b07cc4f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__decimal_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__decimal_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__empty_uri/request.original.bin",
+      "bytes": 725,
+      "sha256": "44ed7f83da9be5c82c915d52534ab65cc8793b9b85f2446fecc4b7b55832b2cb"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__empty_uri/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__empty_uri/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_character/request.original.bin",
+      "bytes": 753,
+      "sha256": "b6829d8d75efabc6ab25463669ea1329004a30c4f3e67f0ee6a72fffbabcb1aa"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_character/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_character/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_line/request.original.bin",
+      "bytes": 754,
+      "sha256": "d31d431abfc5dc738947ce1814a1f80e64a6aca2de1cb51a04872221ba75d295"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_line/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_line/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_version/request.original.bin",
+      "bytes": 754,
+      "sha256": "bf20b71a12f517b6102eed574ebf0535b1877e43b55b29dfbaebb7ad4f0775b5"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_character/request.original.bin",
+      "bytes": 737,
+      "sha256": "a3a0ded34c480aa6eb70967be637574a2247eb4439d3a0bd6c28e5dfe4759dd3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_character/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_character/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_document/request.original.bin",
+      "bytes": 687,
+      "sha256": "1de94b55c7a9cf19dec22ae7127e7b3135acd395294d0586106dbf463885b04e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_document/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_document/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_line/request.original.bin",
+      "bytes": 743,
+      "sha256": "fdc5fd219db0bf50f3b7124931c43ec31de825e07af9c7dc3e9ff279cac25af7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_line/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_line/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_name/request.original.bin",
+      "bytes": 734,
+      "sha256": "2c691691986066d19420690d7ca30a6adb3028dc27950af0ce8fedede932f42f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_name/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_name/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_position/request.original.bin",
+      "bytes": 715,
+      "sha256": "18e43f09bfc645e9171a7d944c87fa49444ee5e1debd01679fee99a7c2f82427"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_position/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_position/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_uri/request.original.bin",
+      "bytes": 716,
+      "sha256": "4178bcd547f9cbb4461c21fcb064a523338591a4d8efa617d237aff982cfb8f2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_uri/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_uri/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_version/request.original.bin",
+      "bytes": 740,
+      "sha256": "e669ff804ff600a220b18dea7637106c696bd44aed50c41a67129db30aad0883"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_character/request.original.bin",
+      "bytes": 752,
+      "sha256": "f7684c51fd774cb5647ef5449303c2ca768c9b87e6acd62178420c5cfba98d20"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_character/response.original.bin",
+      "bytes": 1065,
+      "sha256": "c828edcb11e85194224bbc04aa0cc06abafc26f71c44c3629d92161af2922cee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_character/response.original.json",
+      "bytes": 1808,
+      "sha256": "6191f8d646510e7973ba0f28a6e42caa087d07fc7d5203c5b2e3fb72162095f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_line/request.original.bin",
+      "bytes": 753,
+      "sha256": "2a744f9f079af4ce3f03bee3a333d14c16be34cb3acff549f4b8a3c11928d3ab"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_line/response.original.bin",
+      "bytes": 1065,
+      "sha256": "c828edcb11e85194224bbc04aa0cc06abafc26f71c44c3629d92161af2922cee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_line/response.original.json",
+      "bytes": 1808,
+      "sha256": "6191f8d646510e7973ba0f28a6e42caa087d07fc7d5203c5b2e3fb72162095f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_character/request.original.bin",
+      "bytes": 754,
+      "sha256": "9aa26c7975338509c70abf0d24224492e5a3af62415372cd0cc62b71bd0265c6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_character/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_character/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_document/request.original.bin",
+      "bytes": 707,
+      "sha256": "32a060224e05741bd21bb3daff68bd0e1521033ff4806c6f8e5a83f707aa07da"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_document/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_document/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_line/request.original.bin",
+      "bytes": 755,
+      "sha256": "9b4660c6edad926f5680d1479676857acd2e78f4e7b70113e2c99f2a622e177c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_line/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_line/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_name/request.original.bin",
+      "bytes": 749,
+      "sha256": "3b820abba0a49bddfe7c2dbd3a838346f34bb779d7f9f1efc2a63fc572cb87b2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_name/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_name/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_params/request.original.bin",
+      "bytes": 634,
+      "sha256": "4647f28fff79f9311d59e8901f37b0485b81ff16654585e6c391362b073e10d6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_params/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_params/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_position/request.original.bin",
+      "bytes": 731,
+      "sha256": "65ed342efa8424fc40de8251f9677e31bc5358a9c1a206e2814cc071847c5405"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_position/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_position/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_uri/request.original.bin",
+      "bytes": 727,
+      "sha256": "e43a7f8c5c55e7b71d525ab6e62f12c438cf57f639dd8c6ead4eb9f23607907f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_uri/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_uri/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_version/request.original.bin",
+      "bytes": 755,
+      "sha256": "c337f46f3551a227029e49447eede448405153648f0db6e9a5c5365131b51f4c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__null_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_name/request.original.bin",
+      "bytes": 746,
+      "sha256": "7ea553f672a5c4dc198c3c98cca88bd39af436dfe3a8c3f5d67e1b49374c40b0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_name/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_name/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_uri/request.original.bin",
+      "bytes": 724,
+      "sha256": "d0589497f240f31b488e9821e3ad96786c59ff7eb8966adc040091c51f02b0dc"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_uri/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_uri/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_character/request.original.bin",
+      "bytes": 754,
+      "sha256": "9fcadf1e220b463174ef02586bfab8ac74642112aa715b8902847b6a29d08648"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_character/response.original.bin",
+      "bytes": 1065,
+      "sha256": "c828edcb11e85194224bbc04aa0cc06abafc26f71c44c3629d92161af2922cee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_character/response.original.json",
+      "bytes": 1808,
+      "sha256": "6191f8d646510e7973ba0f28a6e42caa087d07fc7d5203c5b2e3fb72162095f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_line/request.original.bin",
+      "bytes": 754,
+      "sha256": "bf3853ed280ad9a6c5660e1870e59890ba26fe84c2d677e38d8b257cc6d51b34"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_line/response.original.bin",
+      "bytes": 1065,
+      "sha256": "c828edcb11e85194224bbc04aa0cc06abafc26f71c44c3629d92161af2922cee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_line/response.original.json",
+      "bytes": 1808,
+      "sha256": "6191f8d646510e7973ba0f28a6e42caa087d07fc7d5203c5b2e3fb72162095f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__overflow_version/request.original.bin",
+      "bytes": 770,
+      "sha256": "44f175614d907715c6f6e65b7f5ecb01a02eb4e5a9efc03782a34c94b512e70c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__overflow_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__overflow_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__split_surrogate/request.original.bin",
+      "bytes": 751,
+      "sha256": "92a4eb1a0cb0c31ae1fae52cd7c115babcc828695036d5c481d194c24a8c7bb3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__split_surrogate/response.original.bin",
+      "bytes": 1065,
+      "sha256": "c828edcb11e85194224bbc04aa0cc06abafc26f71c44c3629d92161af2922cee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__split_surrogate/response.original.json",
+      "bytes": 1808,
+      "sha256": "6191f8d646510e7973ba0f28a6e42caa087d07fc7d5203c5b2e3fb72162095f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__string_version/request.original.bin",
+      "bytes": 754,
+      "sha256": "dec9609ed816f27e04c7ac4c4f8fc5491cfad22e422ec71e4700d0e16391fc73"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__string_version/response.original.bin",
+      "bytes": 1051,
+      "sha256": "ab433e6898f3d5c65099e5d8984314d9bf67f41daa59ae7d63ed1504b4e6860f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__string_version/response.original.json",
+      "bytes": 1794,
+      "sha256": "f80e6bb26026c96a640a6c20f25785fe67590fd86a60a04c7a1e325edeaf683d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__unknown_uri/request.original.bin",
+      "bytes": 748,
+      "sha256": "4c6f9bd5401a64b7c9b8c26002f0c6bb3de590a2e923a8a96e1f3de135778e76"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__unknown_uri/response.original.bin",
+      "bytes": 1065,
+      "sha256": "c828edcb11e85194224bbc04aa0cc06abafc26f71c44c3629d92161af2922cee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameMalformedRequests__unknown_uri/response.original.json",
+      "bytes": 1808,
+      "sha256": "6191f8d646510e7973ba0f28a6e42caa087d07fc7d5203c5b2e3fb72162095f3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameNotificationsAndShutdown/request.original.bin",
+      "bytes": 1325,
+      "sha256": "fc6aafa9c9471b3f7255801361d3acbef2f8e6112f753def73d54cd0330029af"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameNotificationsAndShutdown/response.original.bin",
+      "bytes": 1476,
+      "sha256": "4262912477f1c800ce694d9da29757b985c3c82a6986734059cab72bc641e822"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameNotificationsAndShutdown/response.original.json",
+      "bytes": 2621,
+      "sha256": "7c51ae0e1b2af3e9367f38bb1ba70ab0ea59de8ab32247475caa7c4ae1b019f7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__action/request.original.bin",
+      "bytes": 522,
+      "sha256": "4e2ce61f1a0fdb0c32baa23adcb52a5c2676c8d69bacd30b3061e38868dcd9c3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__action/response.original.bin",
+      "bytes": 753,
+      "sha256": "c268bbdf2302ebfab4f6b6bba97303342db9c40befa1d87ed5e9d33a9fb686d0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__action/response.original.json",
+      "bytes": 1096,
+      "sha256": "9c87d079c0f587a0e6f4b4ec31ff4aad0343464c1d210f8e199adc46f1eb533a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__alias_collision/request.original.bin",
+      "bytes": 540,
+      "sha256": "9c895b8a77c65408cd5584970c7b727c01db6b9711561dc697e4e2762bc9a44f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__alias_collision/response.original.bin",
+      "bytes": 745,
+      "sha256": "f355a89fbab7d3fd1d5058e19bd8c4c24bc8a9c66ed7009aa13e83098205bc44"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__alias_collision/response.original.json",
+      "bytes": 1088,
+      "sha256": "53dc1fb4cb7da9d844a1d021f133da28a054ea55739e778eeec13a05bafb2bb7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__ambiguous/request.original.bin",
+      "bytes": 548,
+      "sha256": "3d73661679a75ccc800704da9e1ce104d653276f8a45e7fa38d7953e49644e44"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__ambiguous/response.original.bin",
+      "bytes": 746,
+      "sha256": "57bf87ea320e8f2fae11b7be82166cef3e1587b99225a3fc8874b2cfc99eaf56"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__ambiguous/response.original.json",
+      "bytes": 1089,
+      "sha256": "42b79f77554e1e282d0d5a5992e20f0de1dbdc733aa9da397aedd4c007512bb4"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__comment/request.original.bin",
+      "bytes": 533,
+      "sha256": "211719f4c6c9186c9cec6e4030395c6792270d551c2a0bd5830a3dcc89697023"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__comment/response.original.bin",
+      "bytes": 765,
+      "sha256": "d832f5317fdd4f368fa66ef7afbc5c4380e38767a2cdd34fcd8fdaa30ac67483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__comment/response.original.json",
+      "bytes": 1108,
+      "sha256": "a0db3d9387020464529be7ff0ebee1f4c8d9e0aec07ebd478c4f2afb117011e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__empty_name/request.original.bin",
+      "bytes": 518,
+      "sha256": "f04da79c4b41ac1f415603b85f534938d7cfe1a3bd7834ac3c1a412e07111b4c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__empty_name/response.original.bin",
+      "bytes": 738,
+      "sha256": "f67ff0e0e6b5afa765d6f6481a7c75717955ed9cc7796466955bff6b90436311"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__empty_name/response.original.json",
+      "bytes": 1082,
+      "sha256": "ac545e4ccaaea7fa46a95e900eded1bd2a0520eab5289b0878b9a74b3229df11"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__enum_capture/request.original.bin",
+      "bytes": 576,
+      "sha256": "590777dd442eb881ab8c708104d8562b092a1c26a6466ea4b416edc4a7a7889b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__enum_capture/response.original.bin",
+      "bytes": 765,
+      "sha256": "8f33b1c6eea28086c9baa6bedc5dc961b6b92b4a5fa4fbc493d505da7d32b363"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__enum_capture/response.original.json",
+      "bytes": 1108,
+      "sha256": "f6c28fb41d269766a1e93d488454f67f3792c1ca5326887848223ac2e5521dcd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__incomplete/request.original.bin",
+      "bytes": 518,
+      "sha256": "ab163d5c85688c96b0628ab2d2af9daeb461b7aceaaa9bf51dec0438c53eba1c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__incomplete/response.original.bin",
+      "bytes": 911,
+      "sha256": "920839d1ea3247643389f3402cfcb164b3e7be25c8660f609eaeb5305aba8808"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__incomplete/response.original.json",
+      "bytes": 1456,
+      "sha256": "8b53d4c0bb34cdbe28b1ef90926e54ea80a4abc85990f7e7bcb7c92c36ac3f44"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__invalid_name/request.original.bin",
+      "bytes": 526,
+      "sha256": "00b410bc2f420ee11df0933af9ef862763de7565316736edbf96d7c8bc84c7fe"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__invalid_name/response.original.bin",
+      "bytes": 747,
+      "sha256": "e8d434eff805a0b83b3df13f1ed4b5ed8aecd870fdb58209e3b360c323f9f8d3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__invalid_name/response.original.json",
+      "bytes": 1090,
+      "sha256": "f2ef96003e8630e9bcdfebe12a850b242c82b217cbf43f1ed3a5687831ea7f94"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__literal/request.original.bin",
+      "bytes": 528,
+      "sha256": "4a24d3e6caadb944b1d9280bb6c1304579f63342cd8665d7170cda0c4133b9a2"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__literal/response.original.bin",
+      "bytes": 765,
+      "sha256": "d832f5317fdd4f368fa66ef7afbc5c4380e38767a2cdd34fcd8fdaa30ac67483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__literal/response.original.json",
+      "bytes": 1108,
+      "sha256": "a0db3d9387020464529be7ff0ebee1f4c8d9e0aec07ebd478c4f2afb117011e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__member/request.original.bin",
+      "bytes": 531,
+      "sha256": "4220dbd4e138b5037d92257cb8e65e2bce43114826d90410118fdf61ac89054b"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__member/response.original.bin",
+      "bytes": 765,
+      "sha256": "d832f5317fdd4f368fa66ef7afbc5c4380e38767a2cdd34fcd8fdaa30ac67483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__member/response.original.json",
+      "bytes": 1108,
+      "sha256": "a0db3d9387020464529be7ff0ebee1f4c8d9e0aec07ebd478c4f2afb117011e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__member_use/request.original.bin",
+      "bytes": 535,
+      "sha256": "6d90a48a2bf61227cf533110d67d2cf8e3ad926bf1a3f5109446a066df43633c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__member_use/response.original.bin",
+      "bytes": 765,
+      "sha256": "d832f5317fdd4f368fa66ef7afbc5c4380e38767a2cdd34fcd8fdaa30ac67483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__member_use/response.original.json",
+      "bytes": 1108,
+      "sha256": "a0db3d9387020464529be7ff0ebee1f4c8d9e0aec07ebd478c4f2afb117011e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__primitive/request.original.bin",
+      "bytes": 522,
+      "sha256": "6ce046b1531454365a8119281cd984a4bd8744ff67cadff746a7d473a37f8265"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__primitive/response.original.bin",
+      "bytes": 740,
+      "sha256": "79e5f679e90623bc593247dbff0d76d2ea0700730debf121f03c815ac0f04143"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__primitive/response.original.json",
+      "bytes": 1084,
+      "sha256": "0da6707088a9a60fefa3b125fd271e1591a488e2b484cca43d22564b8dcc187d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__raw_value/request.original.bin",
+      "bytes": 531,
+      "sha256": "099c9758d22f4df965c46810bd2b5f79f9bb557c6ae5d5a3be4f4fe400bd1829"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__raw_value/response.original.bin",
+      "bytes": 765,
+      "sha256": "d832f5317fdd4f368fa66ef7afbc5c4380e38767a2cdd34fcd8fdaa30ac67483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__raw_value/response.original.json",
+      "bytes": 1108,
+      "sha256": "a0db3d9387020464529be7ff0ebee1f4c8d9e0aec07ebd478c4f2afb117011e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__reserved/request.original.bin",
+      "bytes": 520,
+      "sha256": "2af7b9da16a0ea0ac7d72947df4e5a633ad3c0465798575b5250f89d8d2d6ba0"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__reserved/response.original.bin",
+      "bytes": 740,
+      "sha256": "1c58fd9bd37e4f1ec670ee64386437c3c7cf38e27341562537d48b5e60f1b424"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__reserved/response.original.json",
+      "bytes": 1084,
+      "sha256": "625181811372b2b9443cd96ed63e3366623226d23b633631e5a5e3f0ac221295"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__unresolved/request.original.bin",
+      "bytes": 526,
+      "sha256": "3828ce9efb04652e5630ae93d57eea892f77abd7d3b5672263635a607a3d9c83"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__unresolved/response.original.bin",
+      "bytes": 777,
+      "sha256": "a20bde91d739974c7ea0f594a6b6010c8017c62c58ad487f74729f97d7ee18ac"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__unresolved/response.original.json",
+      "bytes": 1120,
+      "sha256": "457f4806ff6130f3d2c91968ce7032c26d9c817400486d6af7c5c3c069efd39e"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__value_namespace/request.original.bin",
+      "bytes": 530,
+      "sha256": "b0319d75a94569e37ef9086493b786dda9861902b455ab042ff36129dc3e6b0d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__value_namespace/response.original.bin",
+      "bytes": 765,
+      "sha256": "d832f5317fdd4f368fa66ef7afbc5c4380e38767a2cdd34fcd8fdaa30ac67483"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameSemanticRefusals__value_namespace/response.original.json",
+      "bytes": 1108,
+      "sha256": "a0db3d9387020464529be7ff0ebee1f4c8d9e0aec07ebd478c4f2afb117011e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameStandardRouteUnchanged/request.original.bin",
+      "bytes": 1283,
+      "sha256": "f638f17e0d33c24272487c85437eccb97a615ea724e22c5ebb51133aecad7a9f"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameStandardRouteUnchanged/response.original.bin",
+      "bytes": 1518,
+      "sha256": "462360062d5cd525a07cc8fe67c56dacf310e98562884c116e4d902dc0a92037"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameStandardRouteUnchanged/response.original.json",
+      "bytes": 2702,
+      "sha256": "5079b6c2f210975beac18b0595750e39b9ceab99a85cf25218fb83a607839c39"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle/request.original.bin",
+      "bytes": 3329,
+      "sha256": "0d074ff8237d787e1d6dbba0125d08cfadfc026181ce24f04711fe4a3cd1dbec"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle/response.original.bin",
+      "bytes": 3224,
+      "sha256": "c62b7871909f16fb9611e8399fb6a290b4aef462f39573dacafe1b31ccd91ef6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle/response.original.json",
+      "bytes": 5399,
+      "sha256": "190121a05a8b5f188ad4653f4e8feeb556a5a6ebbf4ca0c5bdaccc8c1a9b12f4"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_-1/request.original.bin",
+      "bytes": 526,
+      "sha256": "48ab74ee635220c98176f8d63f8f114cb75db6883bfbff635e93e9bb3016a4a7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_-1/response.original.bin",
+      "bytes": 952,
+      "sha256": "335c354f45989ca52618777d9b7f54744ecd00ab01c8e61304102299856c3e85"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_-1/response.original.json",
+      "bytes": 1671,
+      "sha256": "4176cbf0476c83fe615bcd3f448cec4af4f345f4e03b0cc51bf52ca709b64872"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_0/request.original.bin",
+      "bytes": 524,
+      "sha256": "5abffaf9f342a61394df9700ffefbc505e1cea2d303cc52bb16763cf607123ee"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_0/response.original.bin",
+      "bytes": 950,
+      "sha256": "ec4251fce7efbbb72df0ad6ffd55e952b74b215e617fea02a613bcc5c8a1ef6c"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_0/response.original.json",
+      "bytes": 1669,
+      "sha256": "0c660528d6ea1d2dd39b27427120900ac36cdde312fd0c7eb6e935000f27d93d"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/receipt.original.json",
+      "bytes": 548,
+      "sha256": "e0675972acf148a7cd5b0924f947a0255d3934949e30f11fd428864df0146368"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/full-lsp/tests.original.jsonl",
+      "bytes": 3214005,
+      "sha256": "40253e2a3f647b9f55b957e3029454320b60c717e2d55014dd7b977088302b97"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/receipt.original.json",
+      "bytes": 3029,
+      "sha256": "80bf06ccedc6e172c2c893b843352044aeadd7668ad873b24d63f13522ebb7d3"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/scoped-service/receipt.original.json",
+      "bytes": 648,
+      "sha256": "3f8a5aa8ed8d538516420e769a5d6289562c84ee72a27440ca82d9bc76d45fc1"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/scoped-service/stderr.original.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/scoped-service/tests.original.jsonl",
+      "bytes": 107644,
+      "sha256": "c4f8c9bd4b9ca324d376b1e6cd1157d0e297be878e61413341422ffab5f8bff6"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/source/internal/language/lsp/document_symbols.go",
+      "bytes": 991,
+      "sha256": "a416485c6c06627b513de426e798152e6fdb1e9f9defef73c2f64e3cbb081b07"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/source/internal/language/lsp/document_symbols_test.go",
+      "bytes": 8469,
+      "sha256": "ace8db320e7a5d3f43127afd48c5ccd29cb022369f447252f6b3fb57047a1afd"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/source/internal/language/lsp/server.go",
+      "bytes": 13961,
+      "sha256": "15f9301fc38b736493da04c16ec1db2d2ae8f61183ae574f3ca9656971a5a3e7"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/source/internal/language/lsp/type_rename_test.go",
+      "bytes": 25396,
+      "sha256": "b7c6b33f26da731a0b28e9969ccdf6d71ded30ea81a9ad5817f49c95170f5065"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/source/internal/language/service/document_symbols.go",
+      "bytes": 6669,
+      "sha256": "d6bf71aa2a2a27c50f231b582bd18777518c809b211b3563952a0f2fd0a2ae3a"
+    },
+    {
+      "path": "lsp-document-symbols-qualified01/tracked.diff",
+      "bytes": 1735,
+      "sha256": "a5f3175e3a11ccb2d2acdfa40a4e611578d3e6d3b7477aa088a256fa3bda174e"
+    },
+    {
+      "path": "lsp-document-symbols-producers/candidate01.original.py",
+      "bytes": 11351,
+      "sha256": "4488cb1e99bb9a64d643621ac18992924d2b05b61048d87515e43510190cf6bd"
+    },
+    {
+      "path": "lsp-document-symbols-producers/qualified01.original.py",
+      "bytes": 3802,
+      "sha256": "359b4c04d452f9ba3262031334db8dc6870b086b40897f33f3e888c8f02c6509"
+    },
+    {
+      "path": "lsp-document-symbols-producers/red01.original.py",
+      "bytes": 11378,
+      "sha256": "111b28873dcc1b4542d4a3ca537baa4734ee8d9e1f9d4e29a6e51e53edc3bdb3"
+    }
+  ]
+}
