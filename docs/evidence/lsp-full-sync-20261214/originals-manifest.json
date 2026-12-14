@@ -1,0 +1,2102 @@
+{
+  "archive_sha256": "b9d8f74fca0843832bf0b5984557b11e184f0f6593c8314400b31a3a9d14a6eb",
+  "archive_bytes": 330862,
+  "member_count": 419,
+  "members": [
+    {
+      "path": "lsp-full-sync-red01/go-test.original.jsonl",
+      "bytes": 10395,
+      "sha256": "f2b86eb59eda93e9566e90ed8eea118ddfcedb017fa0dd1a5ff968234cf21c52"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchEmptyFinalDocument/request.original.bin",
+      "bytes": 694,
+      "sha256": "e1a58f777b34850fb8d24076f9239f3feb54d6a4d5893a4d9e1000553c36321a"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.bin",
+      "bytes": 921,
+      "sha256": "671abd695108a7ab4d4a547536f8871fba0603a50ffc5e3c88f645486dc81ccc"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.json",
+      "bytes": 1395,
+      "sha256": "621d02d5ab8cfc6b46b7a31343b832ae692f8ca9a895b7ca9561bd75b1c18d57"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDiagnostics/request.original.bin",
+      "bytes": 515,
+      "sha256": "4d851de374b65e1e977f7c8282a51f6fe888f59e2caf276b0e675de4027a4c82"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.bin",
+      "bytes": 721,
+      "sha256": "9d7cbb1df3d7c552ee4340e753eb26d570ec8ae9fb13e8e5fc4b509018f4f847"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.json",
+      "bytes": 1052,
+      "sha256": "a7f3b2191ec9066b171ba9ba31cd20425878c9cd6122ad598b4b20b6ba06f1ed"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/request.original.bin",
+      "bytes": 698,
+      "sha256": "cb251e091b597ad7c92ff16577735a1fe2c467e3d9544dbca2bb451fcee20108"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.bin",
+      "bytes": 1211,
+      "sha256": "74b50c5242616da00b4804ac33841ea446207be3b7eaa588acdadd83454e9132"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.json",
+      "bytes": 2047,
+      "sha256": "0fbb48a3eba8033e809ccf8f8bd94a82665307fc2119ebd678fe51670e08316a"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/request.original.bin",
+      "bytes": 780,
+      "sha256": "f5f3c3a7eea6e57de2ece5a96f9f55c2246211370387c0635be4031f596e6294"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/request.original.bin",
+      "bytes": 804,
+      "sha256": "6e1291a32a5fff999cbb8d1bf5ad5d22ce0221edadb79f4e82b0933965c8c669"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.bin",
+      "bytes": 1367,
+      "sha256": "4f559bdca0b02b4b5400b0d2c1c37bc23ad05f23995ae4731be58b3c8667c25b"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.json",
+      "bytes": 2234,
+      "sha256": "71239e8ccaf63e8589481f5ff8f446bd307fccfff542730d66c9eb17c5e4d23f"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/request.original.bin",
+      "bytes": 831,
+      "sha256": "d4623c083b50f7b8933ae4e748a32274a6dec0c2a425eccc92c6b64a25d542aa"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.bin",
+      "bytes": 825,
+      "sha256": "a374ad76267d29bb856176b02032bbbd7ea8dd36fc06e6fd12f9b324c2225845"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.json",
+      "bytes": 1180,
+      "sha256": "32107eae06df567f6d797aae06b1a1f2ef388e496d8a04339b07f38de6f8a791"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/request.original.bin",
+      "bytes": 810,
+      "sha256": "5eecb9ce54b9d7fcaf01334cc423b815ef477f04d3c1a99b1041be757965388b"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.bin",
+      "bytes": 976,
+      "sha256": "369f074a0f71929f32caec6fe03744fd8641678acb52528f52c6371400417ba5"
+    },
+    {
+      "path": "lsp-full-sync-red01/protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.json",
+      "bytes": 1533,
+      "sha256": "0e0aaa4cf4ed498dd1d8ceb13921ad4200d8b446b6156438d4596dbf41096e6c"
+    },
+    {
+      "path": "lsp-full-sync-red01/receipt.json",
+      "bytes": 1128,
+      "sha256": "eac624f7991ab148a689e8c535ad95728826cd545cd5f094a51666568f6877d2"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchEmptyFinalDocument/request.original.bin",
+      "bytes": 694,
+      "sha256": "e1a58f777b34850fb8d24076f9239f3feb54d6a4d5893a4d9e1000553c36321a"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.bin",
+      "bytes": 775,
+      "sha256": "f21f0d82f228a0e5c7c9ab0ee126242cee36768b26aaa8c1b8f2db0bd118167e"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.json",
+      "bytes": 1109,
+      "sha256": "c9d123f83aa96f7ae676aa7f1fb2467c8c65999a4de56235272809216453e0cc"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDiagnostics/request.original.bin",
+      "bytes": 515,
+      "sha256": "4d851de374b65e1e977f7c8282a51f6fe888f59e2caf276b0e675de4027a4c82"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.bin",
+      "bytes": 913,
+      "sha256": "997248c6c4f1fe9f92193a9837ef7676c484ee2c9411ed3b3a0975cefa173fe5"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.json",
+      "bytes": 1446,
+      "sha256": "9fc6b844ea8659639ec36b7948e75821a81ff1d8738856f3f7e22afdc6352cdc"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/request.original.bin",
+      "bytes": 698,
+      "sha256": "cb251e091b597ad7c92ff16577735a1fe2c467e3d9544dbca2bb451fcee20108"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.bin",
+      "bytes": 1211,
+      "sha256": "74b50c5242616da00b4804ac33841ea446207be3b7eaa588acdadd83454e9132"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.json",
+      "bytes": 2047,
+      "sha256": "0fbb48a3eba8033e809ccf8f8bd94a82665307fc2119ebd678fe51670e08316a"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/request.original.bin",
+      "bytes": 780,
+      "sha256": "f5f3c3a7eea6e57de2ece5a96f9f55c2246211370387c0635be4031f596e6294"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/request.original.bin",
+      "bytes": 804,
+      "sha256": "6e1291a32a5fff999cbb8d1bf5ad5d22ce0221edadb79f4e82b0933965c8c669"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.bin",
+      "bytes": 1367,
+      "sha256": "4f559bdca0b02b4b5400b0d2c1c37bc23ad05f23995ae4731be58b3c8667c25b"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.json",
+      "bytes": 2234,
+      "sha256": "71239e8ccaf63e8589481f5ff8f446bd307fccfff542730d66c9eb17c5e4d23f"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/request.original.bin",
+      "bytes": 831,
+      "sha256": "d4623c083b50f7b8933ae4e748a32274a6dec0c2a425eccc92c6b64a25d542aa"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/request.original.bin",
+      "bytes": 810,
+      "sha256": "5eecb9ce54b9d7fcaf01334cc423b815ef477f04d3c1a99b1041be757965388b"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-green01/focused.original.jsonl",
+      "bytes": 8489,
+      "sha256": "e272a704c8a5dadc23ee68c59e21f3d990d10aa23e28f01f678e085ff6b6f911"
+    },
+    {
+      "path": "lsp-full-sync-green01/receipt.json",
+      "bytes": 2119,
+      "sha256": "3bbca8a387f593a516c602edfa71f0cc7a1fdb8510d4d7cd31c86fccf5171b75"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchEmptyFinalDocument/request.original.bin",
+      "bytes": 694,
+      "sha256": "e1a58f777b34850fb8d24076f9239f3feb54d6a4d5893a4d9e1000553c36321a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.bin",
+      "bytes": 921,
+      "sha256": "671abd695108a7ab4d4a547536f8871fba0603a50ffc5e3c88f645486dc81ccc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.json",
+      "bytes": 1395,
+      "sha256": "621d02d5ab8cfc6b46b7a31343b832ae692f8ca9a895b7ca9561bd75b1c18d57"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDiagnostics/request.original.bin",
+      "bytes": 515,
+      "sha256": "4d851de374b65e1e977f7c8282a51f6fe888f59e2caf276b0e675de4027a4c82"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.bin",
+      "bytes": 721,
+      "sha256": "9d7cbb1df3d7c552ee4340e753eb26d570ec8ae9fb13e8e5fc4b509018f4f847"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.json",
+      "bytes": 1052,
+      "sha256": "a7f3b2191ec9066b171ba9ba31cd20425878c9cd6122ad598b4b20b6ba06f1ed"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/request.original.bin",
+      "bytes": 698,
+      "sha256": "cb251e091b597ad7c92ff16577735a1fe2c467e3d9544dbca2bb451fcee20108"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.bin",
+      "bytes": 1211,
+      "sha256": "74b50c5242616da00b4804ac33841ea446207be3b7eaa588acdadd83454e9132"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.json",
+      "bytes": 2047,
+      "sha256": "0fbb48a3eba8033e809ccf8f8bd94a82665307fc2119ebd678fe51670e08316a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/request.original.bin",
+      "bytes": 780,
+      "sha256": "f5f3c3a7eea6e57de2ece5a96f9f55c2246211370387c0635be4031f596e6294"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/request.original.bin",
+      "bytes": 804,
+      "sha256": "6e1291a32a5fff999cbb8d1bf5ad5d22ce0221edadb79f4e82b0933965c8c669"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.bin",
+      "bytes": 1367,
+      "sha256": "4f559bdca0b02b4b5400b0d2c1c37bc23ad05f23995ae4731be58b3c8667c25b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.json",
+      "bytes": 2234,
+      "sha256": "71239e8ccaf63e8589481f5ff8f446bd307fccfff542730d66c9eb17c5e4d23f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/request.original.bin",
+      "bytes": 831,
+      "sha256": "d4623c083b50f7b8933ae4e748a32274a6dec0c2a425eccc92c6b64a25d542aa"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.bin",
+      "bytes": 825,
+      "sha256": "a374ad76267d29bb856176b02032bbbd7ea8dd36fc06e6fd12f9b324c2225845"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.json",
+      "bytes": 1180,
+      "sha256": "32107eae06df567f6d797aae06b1a1f2ef388e496d8a04339b07f38de6f8a791"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/request.original.bin",
+      "bytes": 810,
+      "sha256": "5eecb9ce54b9d7fcaf01334cc423b815ef477f04d3c1a99b1041be757965388b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.bin",
+      "bytes": 976,
+      "sha256": "369f074a0f71929f32caec6fe03744fd8641678acb52528f52c6371400417ba5"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.json",
+      "bytes": 1533,
+      "sha256": "0e0aaa4cf4ed498dd1d8ceb13921ad4200d8b446b6156438d4596dbf41096e6c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/corrected-red.original.jsonl",
+      "bytes": 10397,
+      "sha256": "5aa9f322176c64c56ce6e8a2467a06149d58c09ec4fd04ba74bc17a6c9c625b9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchEmptyFinalDocument/request.original.bin",
+      "bytes": 694,
+      "sha256": "e1a58f777b34850fb8d24076f9239f3feb54d6a4d5893a4d9e1000553c36321a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.bin",
+      "bytes": 775,
+      "sha256": "f21f0d82f228a0e5c7c9ab0ee126242cee36768b26aaa8c1b8f2db0bd118167e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.json",
+      "bytes": 1109,
+      "sha256": "c9d123f83aa96f7ae676aa7f1fb2467c8c65999a4de56235272809216453e0cc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDiagnostics/request.original.bin",
+      "bytes": 515,
+      "sha256": "4d851de374b65e1e977f7c8282a51f6fe888f59e2caf276b0e675de4027a4c82"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.bin",
+      "bytes": 913,
+      "sha256": "997248c6c4f1fe9f92193a9837ef7676c484ee2c9411ed3b3a0975cefa173fe5"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.json",
+      "bytes": 1446,
+      "sha256": "9fc6b844ea8659639ec36b7948e75821a81ff1d8738856f3f7e22afdc6352cdc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/request.original.bin",
+      "bytes": 698,
+      "sha256": "cb251e091b597ad7c92ff16577735a1fe2c467e3d9544dbca2bb451fcee20108"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.bin",
+      "bytes": 1211,
+      "sha256": "74b50c5242616da00b4804ac33841ea446207be3b7eaa588acdadd83454e9132"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.json",
+      "bytes": 2047,
+      "sha256": "0fbb48a3eba8033e809ccf8f8bd94a82665307fc2119ebd678fe51670e08316a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/request.original.bin",
+      "bytes": 780,
+      "sha256": "f5f3c3a7eea6e57de2ece5a96f9f55c2246211370387c0635be4031f596e6294"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/request.original.bin",
+      "bytes": 804,
+      "sha256": "6e1291a32a5fff999cbb8d1bf5ad5d22ce0221edadb79f4e82b0933965c8c669"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.bin",
+      "bytes": 1367,
+      "sha256": "4f559bdca0b02b4b5400b0d2c1c37bc23ad05f23995ae4731be58b3c8667c25b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.json",
+      "bytes": 2234,
+      "sha256": "71239e8ccaf63e8589481f5ff8f446bd307fccfff542730d66c9eb17c5e4d23f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/request.original.bin",
+      "bytes": 831,
+      "sha256": "d4623c083b50f7b8933ae4e748a32274a6dec0c2a425eccc92c6b64a25d542aa"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/request.original.bin",
+      "bytes": 810,
+      "sha256": "5eecb9ce54b9d7fcaf01334cc423b815ef477f04d3c1a99b1041be757965388b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/focused-green.original.jsonl",
+      "bytes": 7913,
+      "sha256": "1f2137997e87afdc430e75a0b7478c5a9246fcd86633ccda31da9e9553298f5b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPBasic/request.original.bin",
+      "bytes": 514,
+      "sha256": "4d53e6232faf21aeb8514c8e6e33ec28abe63b17acb46877bd7da5860bd89d96"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPBasic/response.original.bin",
+      "bytes": 1172,
+      "sha256": "53a194d38fa0f10aa264eb88f7d923c94c7888ccca6ab8aab94e20b4b22c4ca9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPBasic/response.original.json",
+      "bytes": 2008,
+      "sha256": "9acdddec8352ec709b4e484191b5d2d5c49174d0997a51faedfeebc45357d544"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPChangeAndClose/request.original.bin",
+      "bytes": 1612,
+      "sha256": "bdaa602fc08f5f434a151a6ba3dced6d82b2aef2e162c7d28d40acd9e1f164c6"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPChangeAndClose/response.original.bin",
+      "bytes": 2017,
+      "sha256": "57c6ff696545797f1a41f7f6f530cb6b4b16ffda0604bb0019672095e22e34f5"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPChangeAndClose/response.original.json",
+      "bytes": 3077,
+      "sha256": "42966c6f4a70829d51f1872df66b437c80fedc9bb493cb565e4fe88c35ad47a8"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPExactSnapshots/request.original.bin",
+      "bytes": 809,
+      "sha256": "354362543c89133284df78458dc45c917a04275a7bb8708a9613f850e49667a0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPExactSnapshots/response.original.bin",
+      "bytes": 1950,
+      "sha256": "7df202de2355e48d306a383c09d9c8ee776d59607c6e15f5713acb7c1b53dccf"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPExactSnapshots/response.original.json",
+      "bytes": 3322,
+      "sha256": "a09535c427b6125f5868c5870b302b376590ca06e969b0ac9c64592dc7744ab5"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__empty_uri/request.original.bin",
+      "bytes": 515,
+      "sha256": "84bc761d34b5add6033fde4d604c7d119aaa250ebd5ca1bc512d51f214f6df9e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__empty_uri/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__empty_uri/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__fraction_version/request.original.bin",
+      "bytes": 544,
+      "sha256": "32b6e336f534238da5118c7cd464cb0312f9715717f5040a6c37b851fc666a55"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__fraction_version/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__fraction_version/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__huge_column/request.original.bin",
+      "bytes": 543,
+      "sha256": "46cf5b07b14bf9a208e80c1efb56c001bd5139baa72ec302638582fb5b72682c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__huge_column/response.original.bin",
+      "bytes": 672,
+      "sha256": "2aee8e72d3b8322bbece877f836fc8a146eaef261474a6fe1bd6354e51a2f970"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__huge_column/response.original.json",
+      "bytes": 996,
+      "sha256": "b240421a0fbbd838c63d12d1e8418dfc4ef168f9d9765f98fd3714513f642bb0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__huge_line/request.original.bin",
+      "bytes": 542,
+      "sha256": "88333241eedabf671a581341b9b8a3320942bd17f9bc2cb298d74cb0beae7e83"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__huge_line/response.original.bin",
+      "bytes": 672,
+      "sha256": "2aee8e72d3b8322bbece877f836fc8a146eaef261474a6fe1bd6354e51a2f970"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__huge_line/response.original.json",
+      "bytes": 996,
+      "sha256": "b240421a0fbbd838c63d12d1e8418dfc4ef168f9d9765f98fd3714513f642bb0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_character/request.original.bin",
+      "bytes": 527,
+      "sha256": "85e00ced3f2a94354c560d28133ebeb1cf146e88887947ce25fac1a67d67d54e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_character/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_character/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_context/request.original.bin",
+      "bytes": 504,
+      "sha256": "35f2eca4effe6ad3f51bb00b27aa7f738366077f5f79c95e8ce644c1fefdd10f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_context/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_context/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_document/request.original.bin",
+      "bytes": 477,
+      "sha256": "ffa9006bc839073e8b7a59b122c1b2f2e3bce48775081cad955039e611c9a5ac"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_document/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_document/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_include/request.original.bin",
+      "bytes": 517,
+      "sha256": "734e8d55bb596eb238c6190c472c44e3c44da5e93180a6d48326247b9db0b1d9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_include/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_include/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_position/request.original.bin",
+      "bytes": 505,
+      "sha256": "89287047c0c4dc6c6236a0c59300b2a191f4a062a99e4e295e8d6e642c5128c4"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_position/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_position/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_version/request.original.bin",
+      "bytes": 530,
+      "sha256": "11505e65cb4856e60a30deff42d39e1904db01522af351edfbd5ef301db59511"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_version/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__missing_version/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__negative_line/request.original.bin",
+      "bytes": 542,
+      "sha256": "ccce17a9204deb30c8d6b36be5127de32d592e2581b429a3cac8feaacd5155ac"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__negative_line/response.original.bin",
+      "bytes": 672,
+      "sha256": "2aee8e72d3b8322bbece877f836fc8a146eaef261474a6fe1bd6354e51a2f970"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__negative_line/response.original.json",
+      "bytes": 996,
+      "sha256": "b240421a0fbbd838c63d12d1e8418dfc4ef168f9d9765f98fd3714513f642bb0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__nonboolean_include/request.original.bin",
+      "bytes": 539,
+      "sha256": "c08b95a2992f375ea40d80e85cf94347c71df15c1018fb0fed81de16c397c701"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__nonboolean_include/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__nonboolean_include/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_context/request.original.bin",
+      "bytes": 519,
+      "sha256": "9f677e7df488e4f3043a49241dbf55254f6986d00d116569142d620ea9a7db1b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_context/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_context/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_include/request.original.bin",
+      "bytes": 542,
+      "sha256": "8b202ee3ec8e94711c4adba55fcf50b651432da07fcf0b3c77d870825712033e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_include/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_include/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_version/request.original.bin",
+      "bytes": 545,
+      "sha256": "3bd3d3aa25527be2d9a4951a23a9ec5de3dcc0f951af5ccaab42f9517da11dfc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_version/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__null_version/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__overflow_version/request.original.bin",
+      "bytes": 552,
+      "sha256": "606e207e81fc5568abc9681aa8d4ffc5d03e73da422a742835b511d7d84515ce"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__overflow_version/response.original.bin",
+      "bytes": 658,
+      "sha256": "dc0aee8427daed8682f6ef73b7ffa74c30c0287bc1c441fb8fecdcbb34fa1afb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__overflow_version/response.original.json",
+      "bytes": 982,
+      "sha256": "50ae52274ae5d6bc2bbf727e048ea64022ff516e33e095e337deea7b145cc2f9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__split_surrogate/request.original.bin",
+      "bytes": 541,
+      "sha256": "a374d2c9ca97188796f226cf80b4e8557abd556d1da0ac515a210a68ff166955"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__split_surrogate/response.original.bin",
+      "bytes": 672,
+      "sha256": "2aee8e72d3b8322bbece877f836fc8a146eaef261474a6fe1bd6354e51a2f970"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__split_surrogate/response.original.json",
+      "bytes": 996,
+      "sha256": "b240421a0fbbd838c63d12d1e8418dfc4ef168f9d9765f98fd3714513f642bb0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__stale_version/request.original.bin",
+      "bytes": 542,
+      "sha256": "0e6cda21a40b4350e435d86fa6cfa63a7fbc21f2a83277f6ef4ca4e69d66d031"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__stale_version/response.original.bin",
+      "bytes": 697,
+      "sha256": "83c5a8203384e8c87ab42f13f05da29d84c21ef44caf47f55eb9bfa82618e428"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__stale_version/response.original.json",
+      "bytes": 1020,
+      "sha256": "2e80e486f9a31d48daf2a8794892c312b53e34babe35e60e24bd606d799f097b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__unknown_document/request.original.bin",
+      "bytes": 531,
+      "sha256": "4e874762aa8a26cc05581c4ef7c3295e204133d3cc327067a86279722c48050b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__unknown_document/response.original.bin",
+      "bytes": 672,
+      "sha256": "2aee8e72d3b8322bbece877f836fc8a146eaef261474a6fe1bd6354e51a2f970"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFINALReferencesLSPMalformedAndStale__unknown_document/response.original.json",
+      "bytes": 996,
+      "sha256": "b240421a0fbbd838c63d12d1e8418dfc4ef168f9d9765f98fd3714513f642bb0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameActualProtocol__explicit/request.original.bin",
+      "bytes": 767,
+      "sha256": "755c2ccc881fb27a5195b7201b682e25acfb4cf412811cddbeddaa9bbd84bce1"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameActualProtocol__explicit/response.original.bin",
+      "bytes": 1245,
+      "sha256": "da88b1c99da13cff70c4a2473723d071365c4c5a1df0023f2ae47d2d88dc4ba9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameActualProtocol__explicit/response.original.json",
+      "bytes": 2343,
+      "sha256": "5f6fd903bf7fcab3c53e32eb63de6962456e2d3662c9f795f38f9f3fd738034a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/request.original.bin",
+      "bytes": 790,
+      "sha256": "90aa2cd5111179c44e63b4d9a5a3c1ed49db96818d5236aebb92cb2110d9913b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/response.original.bin",
+      "bytes": 1265,
+      "sha256": "5c1766cb01184430d075c5c4791d71312a40fc47eb33499def3f7ebbf5563cb8"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameActualProtocol__implicit_unicode/response.original.json",
+      "bytes": 2363,
+      "sha256": "388f1897309c46c0b8ff33ccef2c35e8ed65cb8055d9edb997169dbec3107c64"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__closed/request.original.bin",
+      "bytes": 710,
+      "sha256": "db937a437ce270631aa64c2c2f3e2fc0deb96c87e1e3fd0b2aa98e4885c65012"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__closed/response.original.bin",
+      "bytes": 686,
+      "sha256": "5e5f16195149a8d5c5270015901b88e2c87628cf23c9a3f1f9eef9596ebe27e1"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__closed/response.original.json",
+      "bytes": 1010,
+      "sha256": "6525ca396822c4cb48308df6a8d0192b74448624744ce6036c57ae7733652437"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__collision/request.original.bin",
+      "bytes": 557,
+      "sha256": "65632fcb11819ea9bf2cb65f010e29aee1a7af4c091b6634b7aa1ff6a44171b4"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__collision/response.original.bin",
+      "bytes": 709,
+      "sha256": "c94badba8ecf1efa8d5e5abaf0964414d6a18e080df23aa627caba0243820c8a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__collision/response.original.json",
+      "bytes": 1032,
+      "sha256": "9a971315c4e37f5786741205141c7c5b685959b27288d70227869faab99f03fc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__missing_version/request.original.bin",
+      "bytes": 550,
+      "sha256": "6f183e31bdad8d25572f3903fcd2d41b74777c44240747212c163987af7003f0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__missing_version/response.original.bin",
+      "bytes": 672,
+      "sha256": "d1115acd288f9ef005d57f256077c95ca1e70e3ae70288a118e9254d1d7340ae"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__missing_version/response.original.json",
+      "bytes": 996,
+      "sha256": "2613699c61145c405794dde8c7b3cee70ca0286afab3236ce43636bb4768df8e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/request.original.bin",
+      "bytes": 561,
+      "sha256": "9d917aa6bb77f5ee0af3a9c0ed87b38c6194c0835dae745ebdddf2ef31a73dc2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/response.original.bin",
+      "bytes": 686,
+      "sha256": "5e5f16195149a8d5c5270015901b88e2c87628cf23c9a3f1f9eef9596ebe27e1"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__split_surrogate/response.original.json",
+      "bytes": 1010,
+      "sha256": "6525ca396822c4cb48308df6a8d0192b74448624744ce6036c57ae7733652437"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__stale_version/request.original.bin",
+      "bytes": 562,
+      "sha256": "1e89072f6d89875929f0d7a54e58ea60a860ff68ab03d7260bf065561be69f8b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__stale_version/response.original.bin",
+      "bytes": 703,
+      "sha256": "4fab932d7062a54d7d9327207ea8dbdcfd003a5de0ec5a440815cecb0f795959"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestFinalLSPEnumMemberRenameRefusals__stale_version/response.original.json",
+      "bytes": 1026,
+      "sha256": "a37307c9a2b26af2ed298fb7a560485d8d2867b8e33d52073764591fa8e40938"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchEmptyFinalDocument/request.original.bin",
+      "bytes": 694,
+      "sha256": "e1a58f777b34850fb8d24076f9239f3feb54d6a4d5893a4d9e1000553c36321a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.bin",
+      "bytes": 775,
+      "sha256": "f21f0d82f228a0e5c7c9ab0ee126242cee36768b26aaa8c1b8f2db0bd118167e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchEmptyFinalDocument/response.original.json",
+      "bytes": 1109,
+      "sha256": "c9d123f83aa96f7ae676aa7f1fb2467c8c65999a4de56235272809216453e0cc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDiagnostics/request.original.bin",
+      "bytes": 515,
+      "sha256": "4d851de374b65e1e977f7c8282a51f6fe888f59e2caf276b0e675de4027a4c82"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.bin",
+      "bytes": 913,
+      "sha256": "997248c6c4f1fe9f92193a9837ef7676c484ee2c9411ed3b3a0975cefa173fe5"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDiagnostics/response.original.json",
+      "bytes": 1446,
+      "sha256": "9fc6b844ea8659639ec36b7948e75821a81ff1d8738856f3f7e22afdc6352cdc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/request.original.bin",
+      "bytes": 698,
+      "sha256": "cb251e091b597ad7c92ff16577735a1fe2c467e3d9544dbca2bb451fcee20108"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.bin",
+      "bytes": 1211,
+      "sha256": "74b50c5242616da00b4804ac33841ea446207be3b7eaa588acdadd83454e9132"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__empty_batch/response.original.json",
+      "bytes": 2047,
+      "sha256": "0fbb48a3eba8033e809ccf8f8bd94a82665307fc2119ebd678fe51670e08316a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/request.original.bin",
+      "bytes": 780,
+      "sha256": "f5f3c3a7eea6e57de2ece5a96f9f55c2246211370387c0635be4031f596e6294"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__single_replacement/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/request.original.bin",
+      "bytes": 804,
+      "sha256": "6e1291a32a5fff999cbb8d1bf5ad5d22ce0221edadb79f4e82b0933965c8c669"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.bin",
+      "bytes": 1367,
+      "sha256": "4f559bdca0b02b4b5400b0d2c1c37bc23ad05f23995ae4731be58b3c8667c25b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__stale_batch/response.original.json",
+      "bytes": 2234,
+      "sha256": "71239e8ccaf63e8589481f5ff8f446bd307fccfff542730d66c9eb17c5e4d23f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/request.original.bin",
+      "bytes": 831,
+      "sha256": "d4623c083b50f7b8933ae4e748a32274a6dec0c2a425eccc92c6b64a25d542aa"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__three_replacements/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/request.original.bin",
+      "bytes": 810,
+      "sha256": "5eecb9ce54b9d7fcaf01334cc423b815ef477f04d3c1a99b1041be757965388b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.bin",
+      "bytes": 1393,
+      "sha256": "445c2c321d47eb8f4a22b22c1db02ae04e8e317f283add1f6b6f3d3fda61017f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestLSPFullSyncBatchFinalDocument__two_replacements/response.original.json",
+      "bytes": 2260,
+      "sha256": "f0050fb2c6bacfbcf5fc11fcf9ec5811868dc6757f4a73282038c99bf8004457"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__current_overlay_and_access/request.original.bin",
+      "bytes": 3594,
+      "sha256": "20756f5957d881478d870bd22482719869b62d244c96ee599e2245f7dfc08063"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__current_overlay_and_access/response.original.bin",
+      "bytes": 3475,
+      "sha256": "2715f467953dbfa6007fd3198a3dabc6143bf45d859ffb6baa7d6f5871b51eeb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__current_overlay_and_access/response.original.json",
+      "bytes": 5336,
+      "sha256": "ca380d70f5430dc046757e64e6b21d93054c4d2cd2ff0619f3b14f409825e109"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.La\u00a7bel=\"x\"/request.original.bin",
+      "bytes": 742,
+      "sha256": "ec7b965e2386fb978a72d15692166ab0a5f1f4facfa245c746a08e3c13ec1bf1"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.La\u00a7bel=\"x\"/response.original.bin",
+      "bytes": 801,
+      "sha256": "109f24cceae3c1d6308619eaed9a44a3b8b4bf4353c1196ff1e0db8008f3ea6d"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.La\u00a7bel=\"x\"/response.original.json",
+      "bytes": 1124,
+      "sha256": "a79bcc2f243a72edff494636eebbc8d7ac5a1d402010608d91fdb0e2cb0dc4a7"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mode.Re\u00a7ady/request.original.bin",
+      "bytes": 750,
+      "sha256": "a30fe3116e0b71c5c22b590dccfcbacc49b1605c381573926d5af85664e40cc4"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mode.Re\u00a7ady/response.original.bin",
+      "bytes": 801,
+      "sha256": "109f24cceae3c1d6308619eaed9a44a3b8b4bf4353c1196ff1e0db8008f3ea6d"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mode.Re\u00a7ady/response.original.json",
+      "bytes": 1124,
+      "sha256": "a79bcc2f243a72edff494636eebbc8d7ac5a1d402010608d91fdb0e2cb0dc4a7"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mo\u00a7de.Ready/request.original.bin",
+      "bytes": 750,
+      "sha256": "526ea2a5473366507f3ecbf85b8184228dc6095001ef05544cb5cc2e9b97a20b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mo\u00a7de.Ready/response.original.bin",
+      "bytes": 801,
+      "sha256": "109f24cceae3c1d6308619eaed9a44a3b8b4bf4353c1196ff1e0db8008f3ea6d"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mode=kit.Mo\u00a7de.Ready/response.original.json",
+      "bytes": 1124,
+      "sha256": "a79bcc2f243a72edff494636eebbc8d7ac5a1d402010608d91fdb0e2cb0dc4a7"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mo\u00a7de=.Ready/request.original.bin",
+      "bytes": 742,
+      "sha256": "c5c5ea79100bb9a9fa41712f233f7f55335493e4fbee30ef514283a268b79cd6"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mo\u00a7de=.Ready/response.original.bin",
+      "bytes": 801,
+      "sha256": "109f24cceae3c1d6308619eaed9a44a3b8b4bf4353c1196ff1e0db8008f3ea6d"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameAuthorizedModules__let_value:kit.Mo\u00a7de=.Ready/response.original.json",
+      "bytes": 1124,
+      "sha256": "a79bcc2f243a72edff494636eebbc8d7ac5a1d402010608d91fdb0e2cb0dc4a7"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol/request.original.bin",
+      "bytes": 502,
+      "sha256": "031a6fb880927db1c3a11c102ecf3a898d9d1481625c379269f9ec4b6f29213e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol/response.original.bin",
+      "bytes": 675,
+      "sha256": "458ae20743a2e72439397d469288ad32906fa95feefe3282845e084858f2bd42"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameClampedPositionCannotSelectSymbol/response.original.json",
+      "bytes": 999,
+      "sha256": "c500e4c81e72af8e32dccb85e64f28d5262492622027714dec35c03d6846122c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameDocumentIsolation/request.original.bin",
+      "bytes": 1667,
+      "sha256": "f263927789a4eeaaaa630dc1c04c1ff34e6864b30c9d0d6c372531b00cc663c0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameDocumentIsolation/response.original.bin",
+      "bytes": 1884,
+      "sha256": "c86991f477eb7d5762d8feabe088cd3206a2968edbbfe821a6a91a87428fb559"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameDocumentIsolation/response.original.json",
+      "bytes": 3036,
+      "sha256": "1aecf1c4a9d2d838813b3874e4e0ff0dfd6bc5269c65ed470b2e38f5e01a0fd2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/request.original.bin",
+      "bytes": 770,
+      "sha256": "d3455b084700d0d8c0cb4ac6da6104c30ab7565460a1346e735ebd8d12dfd1bd"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/response.original.bin",
+      "bytes": 1218,
+      "sha256": "2f83908a84207617275fcb3301af26c3fb39fa5e811661a338186451868425b3"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/response.original.json",
+      "bytes": 2316,
+      "sha256": "0031a53f4c222198677ed7436c7cf101814776cdfc14a549c8cffa480138ee90"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_declaration/source-and-edits.json",
+      "bytes": 921,
+      "sha256": "c4773b24824f3da99634e9393319daf3ba386c07a522ac90f250c6513ed40f52"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/request.original.bin",
+      "bytes": 856,
+      "sha256": "264ce3f56af17b53cbf1381447f2a89539698fe77dc12895fceb213fbb2b69e2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/response.original.bin",
+      "bytes": 1794,
+      "sha256": "e1cb19220b858a6e265218fec520adf41da0d0ed6064f6992a558ce5a0d75f6f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/response.original.json",
+      "bytes": 3918,
+      "sha256": "b06830fd61dbc57ed5d03613ec88316f5eef6774a9643ff040941654032c0c19"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__alias_use_forward_chain/source-and-edits.json",
+      "bytes": 1897,
+      "sha256": "875d192cd408de96764ffa7ac19a7542be120115af1a053de8f9e30e68335d7e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/request.original.bin",
+      "bytes": 790,
+      "sha256": "bfb9c30769f0e49e62fbddcccd54bc491ea79de55249295a24372df84353c779"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/response.original.bin",
+      "bytes": 1216,
+      "sha256": "af3cb93b30e2fabb031accc313f3e883fb6c9282dec135eab564dab0bd4042c1"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/response.original.json",
+      "bytes": 2314,
+      "sha256": "c8b524b55cf778149479f98b24ad8d0d8ad9b9d41f2dd6684b6fb625d26ea328"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__emoji_combining_same_line/source-and-edits.json",
+      "bytes": 957,
+      "sha256": "39c3b0091c4e0cb8bccac98e2876ddc9df995dace136a4d635aab0bad07bb103"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/request.original.bin",
+      "bytes": 833,
+      "sha256": "2a52c514e77390520d6b47117f20fb61a5de4f09af31aa8f245a8b3b12ef203c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/response.original.bin",
+      "bytes": 1414,
+      "sha256": "28ee0d0349392389cca086d5848995d1ff69e1b863cbc62a8f88ff6e081d76e3"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/response.original.json",
+      "bytes": 2854,
+      "sha256": "28d275e00eb8297e54c94951e1fe542a4f8f7fe01fb2d965c97b668059d1898f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_contextual_member/source-and-edits.json",
+      "bytes": 1359,
+      "sha256": "dfa097bc7ddfff95ce47b046c5bf557b54d91d05590c808bca4866cedab1ea15"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/request.original.bin",
+      "bytes": 794,
+      "sha256": "338a7d331688711c696bd8733b26e98bf5adadf733c4fc365a952f93698536ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/response.original.bin",
+      "bytes": 1414,
+      "sha256": "6a50632b03547c22ef87a6beebbc7f30652e1ed368758d6a5b8b0f05f9a25f5e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/response.original.json",
+      "bytes": 2854,
+      "sha256": "2daa3490c1dca208179da53bc4dbfc8d28eab6d6174d587667aba114a497b1ae"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_qualifier/source-and-edits.json",
+      "bytes": 1237,
+      "sha256": "6f32a1f43714f31420025cbe987a0f68fa6fa4e5c353dbca8c15a31f598017a2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/request.original.bin",
+      "bytes": 773,
+      "sha256": "c80ae181565f5dec12cc1b6ee91ca37603fa5c92d438ff8ed72725d8267cfb96"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/response.original.bin",
+      "bytes": 1414,
+      "sha256": "6a50632b03547c22ef87a6beebbc7f30652e1ed368758d6a5b8b0f05f9a25f5e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/response.original.json",
+      "bytes": 2854,
+      "sha256": "2daa3490c1dca208179da53bc4dbfc8d28eab6d6174d587667aba114a497b1ae"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_spacing_no_eof_newline/source-and-edits.json",
+      "bytes": 1179,
+      "sha256": "88aecde3dacab7abf9ccd3b36430742aae133c402f220c6798e58084e862c0df"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/request.original.bin",
+      "bytes": 839,
+      "sha256": "b9c8b8869b25307a7f5c57d0621df175711e0e9c7e391fb1f6f546a9d2371b1f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/response.original.bin",
+      "bytes": 1414,
+      "sha256": "ff0802be82320670ed1688a51c75ad70adba763207aebbedebfc397444959b68"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/response.original.json",
+      "bytes": 2854,
+      "sha256": "8426237522a1d876711dc4952986bd0844769c6df188727f9f5511ff5ede4da2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__enum_value_shadow/source-and-edits.json",
+      "bytes": 1377,
+      "sha256": "d15e034b670dc441fe3984e08a44a3beafd23bd05feae3d900e41d37bf30965e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/request.original.bin",
+      "bytes": 834,
+      "sha256": "e3348fac0772364cf634bd665e447df256d36bf351708fb9f6f2b8394731996c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/response.original.bin",
+      "bytes": 1238,
+      "sha256": "8d1c3a3db827254497ed75658226f58a72f986cfea9f0599e42a77aa6c32ed79"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/response.original.json",
+      "bytes": 2336,
+      "sha256": "12fe398e58666c8b5b064fb42c056271f0baacd57bb20a5c0077693af7c9b44e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameExplicitProtocol__hebrew_crlf_value_shadow/source-and-edits.json",
+      "bytes": 1093,
+      "sha256": "ca57e4fa3013a4291822c3d8261ce2ee4ee30af4332eb025b0fbb889b1392195"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__above_lsp_integer/request.original.bin",
+      "bytes": 761,
+      "sha256": "58445149eccbf1405356a481ed815a435c5872fbc4fe7f6632ca7071192b8101"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__above_lsp_integer/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__above_lsp_integer/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__array_params/request.original.bin",
+      "bytes": 632,
+      "sha256": "44f534aa2c9dbff40fec927ea05fc9bef4e6d4b64f5c22b5546d83546bcdef11"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__array_params/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__array_params/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__below_lsp_integer/request.original.bin",
+      "bytes": 762,
+      "sha256": "323855cca09c09a18c3d34bad791e8b176c9092ddfe2b8c7299378f99a7b68bd"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__below_lsp_integer/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__below_lsp_integer/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__boolean_version/request.original.bin",
+      "bytes": 755,
+      "sha256": "b1472a887d95aa4d178743fd9cbc354b8db5523a9f3a03731d3bdd595f2a369e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__boolean_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__boolean_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__decimal_version/request.original.bin",
+      "bytes": 754,
+      "sha256": "afa0278ab542195586195eb3b3edce90f48d75f72aad3548f473dbc94b07cc4f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__decimal_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__decimal_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__empty_uri/request.original.bin",
+      "bytes": 725,
+      "sha256": "44ed7f83da9be5c82c915d52534ab65cc8793b9b85f2446fecc4b7b55832b2cb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__empty_uri/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__empty_uri/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_character/request.original.bin",
+      "bytes": 753,
+      "sha256": "b6829d8d75efabc6ab25463669ea1329004a30c4f3e67f0ee6a72fffbabcb1aa"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_character/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_character/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_line/request.original.bin",
+      "bytes": 754,
+      "sha256": "d31d431abfc5dc738947ce1814a1f80e64a6aca2de1cb51a04872221ba75d295"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_line/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_line/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_version/request.original.bin",
+      "bytes": 754,
+      "sha256": "bf20b71a12f517b6102eed574ebf0535b1877e43b55b29dfbaebb7ad4f0775b5"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__fractional_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_character/request.original.bin",
+      "bytes": 737,
+      "sha256": "a3a0ded34c480aa6eb70967be637574a2247eb4439d3a0bd6c28e5dfe4759dd3"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_character/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_character/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_document/request.original.bin",
+      "bytes": 687,
+      "sha256": "1de94b55c7a9cf19dec22ae7127e7b3135acd395294d0586106dbf463885b04e"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_document/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_document/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_line/request.original.bin",
+      "bytes": 743,
+      "sha256": "fdc5fd219db0bf50f3b7124931c43ec31de825e07af9c7dc3e9ff279cac25af7"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_line/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_line/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_name/request.original.bin",
+      "bytes": 734,
+      "sha256": "2c691691986066d19420690d7ca30a6adb3028dc27950af0ce8fedede932f42f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_name/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_name/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_position/request.original.bin",
+      "bytes": 715,
+      "sha256": "18e43f09bfc645e9171a7d944c87fa49444ee5e1debd01679fee99a7c2f82427"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_position/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_position/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_uri/request.original.bin",
+      "bytes": 716,
+      "sha256": "4178bcd547f9cbb4461c21fcb064a523338591a4d8efa617d237aff982cfb8f2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_uri/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_uri/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_version/request.original.bin",
+      "bytes": 740,
+      "sha256": "e669ff804ff600a220b18dea7637106c696bd44aed50c41a67129db30aad0883"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__missing_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_character/request.original.bin",
+      "bytes": 752,
+      "sha256": "f7684c51fd774cb5647ef5449303c2ca768c9b87e6acd62178420c5cfba98d20"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_character/response.original.bin",
+      "bytes": 1002,
+      "sha256": "2dfaa45d1a2a877e7c271e5f50e08996fa56233c94e37d4db61585aaf9504104"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_character/response.original.json",
+      "bytes": 1725,
+      "sha256": "65f3a27d4756fb47dd04b48d75ed95cc7f48970d194412b976020f1dec2752ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_line/request.original.bin",
+      "bytes": 753,
+      "sha256": "2a744f9f079af4ce3f03bee3a333d14c16be34cb3acff549f4b8a3c11928d3ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_line/response.original.bin",
+      "bytes": 1002,
+      "sha256": "2dfaa45d1a2a877e7c271e5f50e08996fa56233c94e37d4db61585aaf9504104"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__negative_line/response.original.json",
+      "bytes": 1725,
+      "sha256": "65f3a27d4756fb47dd04b48d75ed95cc7f48970d194412b976020f1dec2752ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_character/request.original.bin",
+      "bytes": 754,
+      "sha256": "9aa26c7975338509c70abf0d24224492e5a3af62415372cd0cc62b71bd0265c6"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_character/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_character/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_document/request.original.bin",
+      "bytes": 707,
+      "sha256": "32a060224e05741bd21bb3daff68bd0e1521033ff4806c6f8e5a83f707aa07da"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_document/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_document/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_line/request.original.bin",
+      "bytes": 755,
+      "sha256": "9b4660c6edad926f5680d1479676857acd2e78f4e7b70113e2c99f2a622e177c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_line/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_line/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_name/request.original.bin",
+      "bytes": 749,
+      "sha256": "3b820abba0a49bddfe7c2dbd3a838346f34bb779d7f9f1efc2a63fc572cb87b2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_name/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_name/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_params/request.original.bin",
+      "bytes": 634,
+      "sha256": "4647f28fff79f9311d59e8901f37b0485b81ff16654585e6c391362b073e10d6"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_params/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_params/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_position/request.original.bin",
+      "bytes": 731,
+      "sha256": "65ed342efa8424fc40de8251f9677e31bc5358a9c1a206e2814cc071847c5405"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_position/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_position/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_uri/request.original.bin",
+      "bytes": 727,
+      "sha256": "e43a7f8c5c55e7b71d525ab6e62f12c438cf57f639dd8c6ead4eb9f23607907f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_uri/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_uri/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_version/request.original.bin",
+      "bytes": 755,
+      "sha256": "c337f46f3551a227029e49447eede448405153648f0db6e9a5c5365131b51f4c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__null_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_name/request.original.bin",
+      "bytes": 746,
+      "sha256": "7ea553f672a5c4dc198c3c98cca88bd39af436dfe3a8c3f5d67e1b49374c40b0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_name/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_name/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_uri/request.original.bin",
+      "bytes": 724,
+      "sha256": "d0589497f240f31b488e9821e3ad96786c59ff7eb8966adc040091c51f02b0dc"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_uri/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__numeric_uri/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_character/request.original.bin",
+      "bytes": 754,
+      "sha256": "9fcadf1e220b463174ef02586bfab8ac74642112aa715b8902847b6a29d08648"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_character/response.original.bin",
+      "bytes": 1002,
+      "sha256": "2dfaa45d1a2a877e7c271e5f50e08996fa56233c94e37d4db61585aaf9504104"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_character/response.original.json",
+      "bytes": 1725,
+      "sha256": "65f3a27d4756fb47dd04b48d75ed95cc7f48970d194412b976020f1dec2752ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_line/request.original.bin",
+      "bytes": 754,
+      "sha256": "bf3853ed280ad9a6c5660e1870e59890ba26fe84c2d677e38d8b257cc6d51b34"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_line/response.original.bin",
+      "bytes": 1002,
+      "sha256": "2dfaa45d1a2a877e7c271e5f50e08996fa56233c94e37d4db61585aaf9504104"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__outside_line/response.original.json",
+      "bytes": 1725,
+      "sha256": "65f3a27d4756fb47dd04b48d75ed95cc7f48970d194412b976020f1dec2752ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__overflow_version/request.original.bin",
+      "bytes": 770,
+      "sha256": "44f175614d907715c6f6e65b7f5ecb01a02eb4e5a9efc03782a34c94b512e70c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__overflow_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__overflow_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__split_surrogate/request.original.bin",
+      "bytes": 751,
+      "sha256": "92a4eb1a0cb0c31ae1fae52cd7c115babcc828695036d5c481d194c24a8c7bb3"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__split_surrogate/response.original.bin",
+      "bytes": 1002,
+      "sha256": "2dfaa45d1a2a877e7c271e5f50e08996fa56233c94e37d4db61585aaf9504104"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__split_surrogate/response.original.json",
+      "bytes": 1725,
+      "sha256": "65f3a27d4756fb47dd04b48d75ed95cc7f48970d194412b976020f1dec2752ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__string_version/request.original.bin",
+      "bytes": 754,
+      "sha256": "dec9609ed816f27e04c7ac4c4f8fc5491cfad22e422ec71e4700d0e16391fc73"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__string_version/response.original.bin",
+      "bytes": 988,
+      "sha256": "eacb8a7dd0d57b51b4b36a8682959712bda428dfe4fbc05c0f6d53d36e84f050"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__string_version/response.original.json",
+      "bytes": 1711,
+      "sha256": "9e27a5e9fc5d2d0a19dee0833451294ef94bfafb34002d941daacb27ce11f6eb"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__unknown_uri/request.original.bin",
+      "bytes": 748,
+      "sha256": "4c6f9bd5401a64b7c9b8c26002f0c6bb3de590a2e923a8a96e1f3de135778e76"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__unknown_uri/response.original.bin",
+      "bytes": 1002,
+      "sha256": "2dfaa45d1a2a877e7c271e5f50e08996fa56233c94e37d4db61585aaf9504104"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameMalformedRequests__unknown_uri/response.original.json",
+      "bytes": 1725,
+      "sha256": "65f3a27d4756fb47dd04b48d75ed95cc7f48970d194412b976020f1dec2752ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameNotificationsAndShutdown/request.original.bin",
+      "bytes": 1325,
+      "sha256": "fc6aafa9c9471b3f7255801361d3acbef2f8e6112f753def73d54cd0330029af"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameNotificationsAndShutdown/response.original.bin",
+      "bytes": 1413,
+      "sha256": "14a48af838331eaf08844ef40cf662a9c49ed1c619bae4bea700331d137870d2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameNotificationsAndShutdown/response.original.json",
+      "bytes": 2538,
+      "sha256": "81094a370c79d617741307130557c143fcaebcd90c120e3ae4254b2c7c65a5f2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__action/request.original.bin",
+      "bytes": 522,
+      "sha256": "4e2ce61f1a0fdb0c32baa23adcb52a5c2676c8d69bacd30b3061e38868dcd9c3"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__action/response.original.bin",
+      "bytes": 690,
+      "sha256": "ff2868e58958e89a1fa93069e22a552f49f50ea7edf22f8a9daba7d1e1f5eb07"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__action/response.original.json",
+      "bytes": 1013,
+      "sha256": "56262b071b4fad892c53e1fc39f5acd9c15431c85c5a0f6a9ca5fa66aeea596a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__alias_collision/request.original.bin",
+      "bytes": 540,
+      "sha256": "9c895b8a77c65408cd5584970c7b727c01db6b9711561dc697e4e2762bc9a44f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__alias_collision/response.original.bin",
+      "bytes": 682,
+      "sha256": "bc7d3f4215044527ec8e2fa0812a6b7395be9d531f27df31f2bd303973fd16c3"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__alias_collision/response.original.json",
+      "bytes": 1005,
+      "sha256": "81e51dbbaf37d8e6c0aaae21328aa472e3aec5af16d36f694a6d571b763750ab"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__ambiguous/request.original.bin",
+      "bytes": 548,
+      "sha256": "3d73661679a75ccc800704da9e1ce104d653276f8a45e7fa38d7953e49644e44"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__ambiguous/response.original.bin",
+      "bytes": 683,
+      "sha256": "7aa306c58859362cf69070508fc83b76e579fe2f8e43e6112bf24002b8b82d51"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__ambiguous/response.original.json",
+      "bytes": 1006,
+      "sha256": "f0652940e94b11deb5b3475acd879a4f10ba624dab80c91b5098b15a9f2f49ba"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__comment/request.original.bin",
+      "bytes": 533,
+      "sha256": "211719f4c6c9186c9cec6e4030395c6792270d551c2a0bd5830a3dcc89697023"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__comment/response.original.bin",
+      "bytes": 702,
+      "sha256": "1c2338d1fe06345f646fd2db3eed985980e0110d39e01d446f83cbc32f29ea1a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__comment/response.original.json",
+      "bytes": 1025,
+      "sha256": "04218ea16d4efa070368eae8119d359f3c225863d8bb2652e0fb11ea3c3c8b10"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__empty_name/request.original.bin",
+      "bytes": 518,
+      "sha256": "f04da79c4b41ac1f415603b85f534938d7cfe1a3bd7834ac3c1a412e07111b4c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__empty_name/response.original.bin",
+      "bytes": 675,
+      "sha256": "1e0d3968c8b817ed32c5a897d6f8232e0411e29209d9bca1dd1e04ffb4db2b96"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__empty_name/response.original.json",
+      "bytes": 999,
+      "sha256": "a92cf34e9ab192190cce4cc657cdddfa94841452792829c85c3379da0b0d58b9"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__enum_capture/request.original.bin",
+      "bytes": 576,
+      "sha256": "590777dd442eb881ab8c708104d8562b092a1c26a6466ea4b416edc4a7a7889b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__enum_capture/response.original.bin",
+      "bytes": 702,
+      "sha256": "bf60a03b7113e49d03b0b86ecdd7334712b9806c6344155cfaafc927c5520e2b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__enum_capture/response.original.json",
+      "bytes": 1025,
+      "sha256": "0d41321fc0fb099f1d96602a97220c1f3b9ebc151ef1a7c5ba6699a3ef1a3a2d"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__incomplete/request.original.bin",
+      "bytes": 518,
+      "sha256": "ab163d5c85688c96b0628ab2d2af9daeb461b7aceaaa9bf51dec0438c53eba1c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__incomplete/response.original.bin",
+      "bytes": 848,
+      "sha256": "9886930368b03b66ae277e495287f82e0e5c8217156602420b56436ce6042319"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__incomplete/response.original.json",
+      "bytes": 1373,
+      "sha256": "36cd5517878097d69742e3bcd38654cfd233959c8a562c17e85cbbdb7e99f792"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__invalid_name/request.original.bin",
+      "bytes": 526,
+      "sha256": "00b410bc2f420ee11df0933af9ef862763de7565316736edbf96d7c8bc84c7fe"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__invalid_name/response.original.bin",
+      "bytes": 684,
+      "sha256": "8c2cb7a2fa2947279136d9ecbcb25df60bff0137ce64eda905ce35ac5ae76f9c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__invalid_name/response.original.json",
+      "bytes": 1007,
+      "sha256": "36571a53330e91ccbdf4e3f1aa50f828428a94aad2351e39164c848452b62334"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__literal/request.original.bin",
+      "bytes": 528,
+      "sha256": "4a24d3e6caadb944b1d9280bb6c1304579f63342cd8665d7170cda0c4133b9a2"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__literal/response.original.bin",
+      "bytes": 702,
+      "sha256": "1c2338d1fe06345f646fd2db3eed985980e0110d39e01d446f83cbc32f29ea1a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__literal/response.original.json",
+      "bytes": 1025,
+      "sha256": "04218ea16d4efa070368eae8119d359f3c225863d8bb2652e0fb11ea3c3c8b10"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__member/request.original.bin",
+      "bytes": 531,
+      "sha256": "4220dbd4e138b5037d92257cb8e65e2bce43114826d90410118fdf61ac89054b"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__member/response.original.bin",
+      "bytes": 702,
+      "sha256": "1c2338d1fe06345f646fd2db3eed985980e0110d39e01d446f83cbc32f29ea1a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__member/response.original.json",
+      "bytes": 1025,
+      "sha256": "04218ea16d4efa070368eae8119d359f3c225863d8bb2652e0fb11ea3c3c8b10"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__member_use/request.original.bin",
+      "bytes": 535,
+      "sha256": "6d90a48a2bf61227cf533110d67d2cf8e3ad926bf1a3f5109446a066df43633c"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__member_use/response.original.bin",
+      "bytes": 702,
+      "sha256": "1c2338d1fe06345f646fd2db3eed985980e0110d39e01d446f83cbc32f29ea1a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__member_use/response.original.json",
+      "bytes": 1025,
+      "sha256": "04218ea16d4efa070368eae8119d359f3c225863d8bb2652e0fb11ea3c3c8b10"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__primitive/request.original.bin",
+      "bytes": 522,
+      "sha256": "6ce046b1531454365a8119281cd984a4bd8744ff67cadff746a7d473a37f8265"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__primitive/response.original.bin",
+      "bytes": 677,
+      "sha256": "e0523b2098e6a285427c00863bc4559e48d2c5ae51809e9725a75367b59ce728"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__primitive/response.original.json",
+      "bytes": 1001,
+      "sha256": "9935fa05512734de5d9959d2a19f569d4c128cba36681b6373d9fd44dd423406"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__raw_value/request.original.bin",
+      "bytes": 531,
+      "sha256": "099c9758d22f4df965c46810bd2b5f79f9bb557c6ae5d5a3be4f4fe400bd1829"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__raw_value/response.original.bin",
+      "bytes": 702,
+      "sha256": "1c2338d1fe06345f646fd2db3eed985980e0110d39e01d446f83cbc32f29ea1a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__raw_value/response.original.json",
+      "bytes": 1025,
+      "sha256": "04218ea16d4efa070368eae8119d359f3c225863d8bb2652e0fb11ea3c3c8b10"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__reserved/request.original.bin",
+      "bytes": 520,
+      "sha256": "2af7b9da16a0ea0ac7d72947df4e5a633ad3c0465798575b5250f89d8d2d6ba0"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__reserved/response.original.bin",
+      "bytes": 677,
+      "sha256": "bce1a61c7e4594cd4b2fc478875e74f0e9c94559ab06f88375c397ac83c20364"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__reserved/response.original.json",
+      "bytes": 1001,
+      "sha256": "3da5d2a243c564e6d8b2ee2772bf437f4f59940c652348864e132ed3ef171511"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__unresolved/request.original.bin",
+      "bytes": 526,
+      "sha256": "3828ce9efb04652e5630ae93d57eea892f77abd7d3b5672263635a607a3d9c83"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__unresolved/response.original.bin",
+      "bytes": 714,
+      "sha256": "9e75f189bb8bc0ed076f807ea5e5866c3cd813e7533c2b50e7b09349b6e23592"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__unresolved/response.original.json",
+      "bytes": 1037,
+      "sha256": "567c28e6bd4049003947e92e6597585e6a6da845e5336661ea259aef339b66e6"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__value_namespace/request.original.bin",
+      "bytes": 530,
+      "sha256": "b0319d75a94569e37ef9086493b786dda9861902b455ab042ff36129dc3e6b0d"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__value_namespace/response.original.bin",
+      "bytes": 702,
+      "sha256": "1c2338d1fe06345f646fd2db3eed985980e0110d39e01d446f83cbc32f29ea1a"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameSemanticRefusals__value_namespace/response.original.json",
+      "bytes": 1025,
+      "sha256": "04218ea16d4efa070368eae8119d359f3c225863d8bb2652e0fb11ea3c3c8b10"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameStandardRouteUnchanged/request.original.bin",
+      "bytes": 1283,
+      "sha256": "f638f17e0d33c24272487c85437eccb97a615ea724e22c5ebb51133aecad7a9f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameStandardRouteUnchanged/response.original.bin",
+      "bytes": 1455,
+      "sha256": "81c5a81c181751710e8f99c2d7997fb35bf199fe48be7b2e0bc211eeb750bf17"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameStandardRouteUnchanged/response.original.json",
+      "bytes": 2619,
+      "sha256": "f4da94b96bb1ec07590fc4606c12875e983438cead3c034acf0396b5347aa331"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle/request.original.bin",
+      "bytes": 3329,
+      "sha256": "0d074ff8237d787e1d6dbba0125d08cfadfc026181ce24f04711fe4a3cd1dbec"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle/response.original.bin",
+      "bytes": 3161,
+      "sha256": "20cfb0392115817c839e0aa68aef29e555584288cfa818500ac3d16a1ea6be53"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle/response.original.json",
+      "bytes": 5316,
+      "sha256": "39e6d078c232f631407d40fb260ba1ad94af59472b449d9d324f6c9fe7b3ab4f"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_-1/request.original.bin",
+      "bytes": 526,
+      "sha256": "48ab74ee635220c98176f8d63f8f114cb75db6883bfbff635e93e9bb3016a4a7"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_-1/response.original.bin",
+      "bytes": 889,
+      "sha256": "91755cb5402be4de32473d7eb9fa81db18741db143da4e7a921c6072288fb482"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_-1/response.original.json",
+      "bytes": 1588,
+      "sha256": "a0b6586153141cc70da371636082949d0a25874b40f364f658c198801c9992db"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_0/request.original.bin",
+      "bytes": 524,
+      "sha256": "5abffaf9f342a61394df9700ffefbc505e1cea2d303cc52bb16763cf607123ee"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_0/response.original.bin",
+      "bytes": 887,
+      "sha256": "e1a150cefc319e59379168395cc4ec3f5c8b290c88c45bdc2f3ee0d7edbc8804"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package-protocol/TestNEXTLSPTypeRenameVersionLifecycle__explicit_signed_version_0/response.original.json",
+      "bytes": 1586,
+      "sha256": "c842e89b077f037a99f7ed35c7d3067170e0f2c5b2fd06a28f0a0479317ba0de"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/lsp-package.original.jsonl",
+      "bytes": 3167908,
+      "sha256": "40e83bce53a3a9fa83cc047b9aa5cb65757b4c70b7ab43ff8fac266931f3df28"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/receipt.json",
+      "bytes": 18944,
+      "sha256": "b8e07e054e7bb9cf94e988506a2dcb6ca15ecbd5d78345583c8323d93a72bc11"
+    },
+    {
+      "path": "lsp-full-sync-qualified01/test-before-span-correction.go.original",
+      "bytes": 6212,
+      "sha256": "b5ddfc2cecd039aecdcda8af4a522f7c296ecae8abdcb84b3b7cf2d7ab5d25e4"
+    }
+  ]
+}
