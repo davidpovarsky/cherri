@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "dateUTC": "2026-12-14",
+  "productionBase": "392458a1f69282b77697f31a6ad4fe680f170bf5",
+  "deliveryBase": "e2b68120db7b71107535c3c892b327f0ba3d7134",
+  "sourceSHA256": {
+    "compiler24.go": "70cca31baf0f393947725e676b0fa60e013d858f4edadb9997789bf85fecf8f7",
+    "compiler24_test.go": "5d5935774734ac49bb815c55300bce17fa55798fcc56ed2bab4d2ac2b4eeb1e7",
+    "compiler24_benchmark_test.go": "fc3762daf8a2d99de5f67585c8cc2eae68fc45422807b84ff959f23f76822862",
+    ".build/ios-cherri-core/compiler24.wasm": "46383c5ef93ccd3367ee4e304365a6fb3177e869f7b56eb96409e1864cb667e7"
+  },
+  "environment": {
+    "go": "go1.27.5",
+    "goos": "linux",
+    "goarch": "amd64",
+    "GOMAXPROCS": 2,
+    "GOMEMLIMIT": "2GiB",
+    "cpuScheduling": "shared host; not controlled paired timing acceptance"
+  },
+  "isolation": {
+    "parents": 6,
+    "subcases": 7,
+    "fail": 0,
+    "skip": 0,
+    "steps": [
+      {
+        "name": "build",
+        "started": "2026-12-14T17:42:30.529767+00:00",
+        "finished": "2026-12-14T17:43:39.174309+00:00",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-tags=cherri24",
+          "-c",
+          "-o",
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-eviction01/compiler.test",
+          "."
+        ],
+        "rc": 0,
+        "seconds": 68.645,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cumulative_child_maxrss_kib": 2012020
+      },
+      {
+        "name": "isolation",
+        "started": "2026-12-14T17:43:39.175108+00:00",
+        "finished": "2026-12-14T17:43:56.712899+00:00",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-eviction01/compiler.test",
+          "-test.run=^TestOfficial24(MobileIsolation|RequestStateIsolation|ConcurrentRequests|CacheLifecycle|IdleEvictionPreservesActiveGuest|IdleMemoryRelease)$",
+          "-test.v",
+          "-test.count=1"
+        ],
+        "rc": 0,
+        "seconds": 17.538,
+        "log_sha256": "1524378a9c8f2ff434f18e56626080f5f53eb9c2d2381d3112c5d478a5202e03",
+        "cumulative_child_maxrss_kib": 2012020
+      },
+      {
+        "name": "cold-concurrent",
+        "started": "2026-12-14T17:43:56.713880+00:00",
+        "finished": "2026-12-14T17:43:59.389554+00:00",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-eviction01/compiler.test",
+          "-test.run=^TestOfficial24ConcurrentRequests$",
+          "-test.v",
+          "-test.count=1"
+        ],
+        "rc": 0,
+        "seconds": 2.676,
+        "log_sha256": "55a3c007fadad71c06e815f090b643b482dba2e926d6b0538678529d7cb9748c",
+        "cumulative_child_maxrss_kib": 2012020
+      },
+      {
+        "name": "build-race",
+        "started": "2026-12-14T17:43:59.390396+00:00",
+        "finished": "2026-12-14T17:45:42.661481+00:00",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-race",
+          "-tags=cherri24",
+          "-c",
+          "-o",
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-eviction01/compiler-race.test",
+          "."
+        ],
+        "rc": 0,
+        "seconds": 103.271,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cumulative_child_maxrss_kib": 2012020
+      },
+      {
+        "name": "cache-race",
+        "started": "2026-12-14T17:45:42.662364+00:00",
+        "finished": "2026-12-14T17:45:43.884093+00:00",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-eviction01/compiler-race.test",
+          "-test.run=^TestOfficial24(CacheLifecycle|IdleEvictionPreservesActiveGuest)$",
+          "-test.v",
+          "-test.count=1"
+        ],
+        "rc": 0,
+        "seconds": 1.222,
+        "log_sha256": "b963ade42af295081b44f8f8a1c8f56b01803583db2af942dd738ca8b6363c03",
+        "cumulative_child_maxrss_kib": 2012020
+      }
+    ],
+    "coldConcurrentRequests": "separate fresh-process PASS; already counted among the six parents"
+  },
+  "additiveIdleCost": {
+    "parents": 1,
+    "scope": "Only additive lifecycle-cost observer added after accepted eviction01; production and original tests/WASM byte-identical",
+    "steps": [
+      {
+        "name": "build",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/go-mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/bin/go",
+          "test",
+          "-p=2",
+          "-tags=cherri24",
+          "-c",
+          "-o",
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-idle-cost01/compiler.test",
+          "."
+        ],
+        "rc": 0,
+        "seconds": 60.818,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "cost",
+        "argv": [
+          "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-idle-cost01/compiler.test",
+          "-test.run=^TestOfficial24IdleCallbackCost$",
+          "-test.v",
+          "-test.count=1"
+        ],
+        "rc": 0,
+        "seconds": 4.228,
+        "log_sha256": "5f98e465a092b4c523bb1897c653fd7ad5894cfb5e8a7c41b11d378a0993843d"
+      }
+    ],
+    "observation": {
+      "afterEvictionNanoseconds": 1678035437,
+      "coldNanoseconds": 1783969743,
+      "idleCallbackNanoseconds": 58823570,
+      "idleCallbackScope": "close compiled code and runtime, then process-wide FreeOSMemory",
+      "warmNanoseconds": 597186237
+    }
+  },
+  "memoryObservations": [
+    {
+      "heapAllocBytes": 1242352,
+      "heapInuseBytes": 2457600,
+      "phase": "before",
+      "rssBytes": 22335488
+    },
+    {
+      "heapAllocBytes": 342536232,
+      "heapInuseBytes": 349691904,
+      "phase": "warm",
+      "rssBytes": 422084608
+    },
+    {
+      "heapAllocBytes": 1236880,
+      "heapInuseBytes": 2482176,
+      "phase": "idle",
+      "rssBytes": 44818432
+    },
+    {
+      "heapAllocBytes": 1237584,
+      "heapInuseBytes": 2482176,
+      "phase": "second-idle",
+      "rssBytes": 45490176
+    }
+  ],
+  "baselineBenchmark": {
+    "raw": "goos: linux\ngoarch: amd64\npkg: github.com/electrikmilk/cherri\ncpu: Intel(R) Xeon(R) CPU @ 2.20GHz\nBenchmarkOfficial24MobileCompile-2   \t       3\t1821268494 ns/op\t401745917 B/op\t  445317 allocs/op\nBenchmarkOfficial24MobileCompile-2   \t       3\t2143783902 ns/op\t401746210 B/op\t  445328 allocs/op\nBenchmarkOfficial24MobileCompile-2   \t       3\t2298994926 ns/op\t401745792 B/op\t  445310 allocs/op\nPASS\n",
+    "receipt": {
+      "command": [
+        "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-perf-baseline01/compiler.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkOfficial24MobileCompile$",
+        "-test.benchtime=3x",
+        "-test.count=3"
+      ],
+      "rc": 0,
+      "elapsed_s": 25.36765694618225,
+      "binary_sha256": "4e3ce112c53309b22350c7cf31d6d7e8f67fadd31734aeca51073db861e3e467",
+      "log_sha256": "98b6a0d2b5e9a17cab7513dee849670ab272335a57f89d7c26d1340206ad8ced",
+      "child_max_rss_kib": 773888,
+      "child_user_s": 23.825173,
+      "child_system_s": 1.629852,
+      "prior_attempt": "job_6f46d71561ce compiled binary successfully but failed before benchmark because /usr/bin/time is absent; no baseline benchmark result from that attempt"
+    }
+  },
+  "candidateBenchmark": {
+    "raw": "goos: linux\ngoarch: amd64\npkg: github.com/electrikmilk/cherri\ncpu: Intel(R) Xeon(R) CPU @ 2.20GHz\nBenchmarkOfficial24MobileCompile-2   \t       3\t 680840971 ns/op\t35609221 B/op\t  149203 allocs/op\nBenchmarkOfficial24MobileCompile-2   \t       3\t 686680295 ns/op\t35608146 B/op\t  149160 allocs/op\nBenchmarkOfficial24MobileCompile-2   \t       3\t 627445954 ns/op\t35608760 B/op\t  149180 allocs/op\nPASS\n",
+    "receipt": {
+      "started": "2026-12-14T17:48:12.088383+00:00",
+      "finished": "2026-12-14T17:48:21.544757+00:00",
+      "argv": [
+        "/mnt/development/projects/cherri-nadav-v5-e7c1ae98/evidence/compiler24-eviction01/compiler.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkOfficial24MobileCompile$",
+        "-test.benchtime=3x",
+        "-test.count=3"
+      ],
+      "rc": 0,
+      "seconds": 9.456,
+      "binary_sha256": "7dbfff7c91acf711c79563022375c20885fe47876ba8ea105b1283303e58cb9b",
+      "log_sha256": "9356700658f19292d67dec4f0503b43e1dbaa50480beb3feef521010df8b9888",
+      "child_maxrss_kib": 489164,
+      "child_user_seconds": 9.176268,
+      "child_system_seconds": 0.637617,
+      "env": {
+        "GOMEMLIMIT": "2GiB",
+        "GOMAXPROCS": "2"
+      }
+    }
+  },
+  "retainedFailures": [
+    {
+      "scope": "full compiler under race, four concurrent cold requests",
+      "log": "=== RUN   TestOfficial24ConcurrentRequests\n    compiler24_test.go:128: request \"בקשה מקבילה 🚀\" failed: Cherri 2.4 compilation timed out\n    compiler24_test.go:128: request \"concurrent first\" failed: Cherri 2.4 compilation timed out\n    compiler24_test.go:128: request \"concurrent last\" failed: Cherri 2.4 compilation timed out\n    compiler24_test.go:123: a failed request escaped its own result: error=Cherri 2.4 compilation timed out, output=0 bytes\n--- FAIL: TestOfficial24ConcurrentRequests (15.04s)\nFAIL\n",
+      "sha256": "b9ae78c839b72ab8e33230e4eb76d49d1fbe4a01ef5ee61373d1d3ab1c2840da"
+    },
+    {
+      "scope": "full compiler under race, one original cold request",
+      "log": "=== RUN   TestOfficial24MobileIsolation\n=== RUN   TestOfficial24MobileIsolation/official\n    compiler24_test.go:43: Cherri 2.4 compilation timed out\n--- FAIL: TestOfficial24MobileIsolation (15.37s)\n    --- FAIL: TestOfficial24MobileIsolation/official (15.03s)\nFAIL\n",
+      "sha256": "5c981b462e0cd60ac9f0c9a06bebb26e2e6751afd6ccd49c4c71d7ee42c0ca33"
+    }
+  ],
+  "rejectedPrototype": {
+    "reason": "process-lifetime interpreter cache retained about 320MiB sampled heap after GC",
+    "baselineHeapProfile": "File: compiler.test\nBuild ID: 0b90719a5ea4dbd20ac5874ddaafe9788d56d3ea\nType: inuse_space\nTime: 2026-12-14 17:27:26 UTC\nShowing nodes accounting for 518.65kB, 100% of 518.65kB total\n      flat  flat%   sum%        cum   cum%\n  518.65kB   100%   100%   518.65kB   100%  github.com/electrikmilk/cherri.init\n         0     0%   100%   518.65kB   100%  runtime.doInit (inline)\n         0     0%   100%   518.65kB   100%  runtime.doInit1\n         0     0%   100%   518.65kB   100%  runtime.main\n",
+    "prototypeHeapProfile": "File: compiler.test\nBuild ID: 67a226a25dc78f1b95b045f7efde40a86adaaf9d\nType: inuse_space\nTime: 2026-12-14 17:27:32 UTC\nShowing nodes accounting for 318.28MB, 99.43% of 320.09MB total\nDropped 23 nodes (cum <= 1.60MB)\nShowing top 12 nodes out of 17\n      flat  flat%   sum%        cum   cum%\n  292.60MB 91.41% 91.41%   292.60MB 91.41%  slices.Clone[go.shape.[]github.com/tetratelabs/wazero/internal/engine/interpreter.unionOperation,go.shape.struct { Kind github.com/tetratelabs/wazero/internal/engine/interpreter.operationKind; B1 uint8; B2 uint8; B3 bool; U1 uint64; U2 uint64; U3 uint64; Us []uint64 }] (inline)\n    7.53MB  2.35% 93.76%     7.53MB  2.35%  github.com/tetratelabs/wazero/internal/wasm/binary.decodeCode\n    6.28MB  1.96% 95.73%     6.28MB  1.96%  github.com/tetratelabs/wazero/internal/wasm/binary.decodeDataSegment\n    6.11MB  1.91% 97.64%    12.39MB  3.87%  github.com/tetratelabs/wazero/internal/wasm/binary.decodeDataSection\n    4.01MB  1.25% 98.89%     4.01MB  1.25%  github.com/tetratelabs/wazero/internal/engine/interpreter.(*compiler).handleInstruction\n    0.94MB  0.29% 99.18%   297.54MB 92.96%  github.com/tetratelabs/wazero/internal/engine/interpreter.(*engine).CompileModule\n    0.81MB  0.25% 99.43%     8.34MB  2.61%  github.com/tetratelabs/wazero/internal/wasm/binary.decodeCodeSection\n         0     0% 99.43%   318.28MB 99.43%  github.com/electrikmilk/cherri.(*compiler24Cache).prepare\n         0     0% 99.43%   319.59MB 99.84%  github.com/electrikmilk/cherri.BenchmarkOfficial24MobileCompile\n         0     0% 99.43%   319.59MB 99.84%  github.com/electrikmilk/cherri.runCompiler24\n         0     0% 99.43%   318.28MB 99.43%  github.com/tetratelabs/wazero.(*runtime).CompileModule\n         0     0% 99.43%     4.01MB  1.25%  github.com/tetratelabs/wazero/internal/engine/interpreter.(*compiler).Next\n"
+  },
+  "limits": {
+    "requestSeconds": 15,
+    "guestMemoryPages": 2048,
+    "sourceBytes": 1048576,
+    "stdoutBytes": 16777216,
+    "diagnosticBytes": 16384,
+    "idleSeconds": 2
+  },
+  "acceptanceBoundary": "Linux component validation only; no full-compiler race, full56/179, QL22, Apple runtime or release acceptance."
+}
