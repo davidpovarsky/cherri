@@ -23,6 +23,25 @@ export function primitiveParameterPresentation(actionIdentifier, key, value) {
   return { raw, display: raw + suffix, suffix };
 }
 
+export function parseNumericParameterEdit(edited, valueType) {
+  const text = edited.trim();
+  if (!text) {
+    return null;
+  }
+
+  if (valueType === 'integer') {
+    // Check the spelling before conversion can round a fraction to an integer.
+    if (!/^[+-]?\d+(?:\.0+)?$/.test(text)) {
+      return null;
+    }
+    const integer = Number(text);
+    return Number.isSafeInteger(integer) ? integer : null;
+  }
+
+  const real = Number(text);
+  return Number.isFinite(real) ? real : null;
+}
+
 /** A repeated value is not enough to identify which parameter owns a DOM node. */
 export function uniquePrimitiveContainer(candidates, used, presentation) {
   const matches = candidates.filter((element) =>

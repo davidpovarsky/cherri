@@ -1,12 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  parseNumericParameterEdit,
   primitiveParameterPresentation,
   uniquePrimitiveContainer,
   prepareEditableScalar,
 } from '../src/primitive-parameter-editing.mjs';
 
 const wait = (value) => primitiveParameterPresentation('is.workflow.actions.delay', 'WFDelayTime', value);
+
+test('empty numeric edits remain invalid while explicit zero is preserved', () => {
+  for (const valueType of ['integer', 'real']) {
+    for (const edited of ['', '  ', '\n\t']) {
+      assert.equal(parseNumericParameterEdit(edited, valueType), null);
+    }
+    assert.equal(parseNumericParameterEdit(' 0 ', valueType), 0);
+  }
+});
+
+test('integer edits preserve exact signed decimal values across the WebView bridge', () => {
+  for (const [edited, value] of [[' -2 ', -2], ['+12.00', 12], ['9007199254740991', Number.MAX_SAFE_INTEGER],
+    ['-9007199254740991', Number.MIN_SAFE_INTEGER]]) {
+    assert.equal(parseNumericParameterEdit(edited, 'integer'), value);
+  }
+  for (const edited of ['1.2', '9007199254740991.4', '9007199254740992', '9007199254740993', '-9007199254740993']) {
+    assert.equal(parseNumericParameterEdit(edited, 'integer'), null);
+  }
+});
+
+test('real edits keep finite fractions and exponent notation', () => {
+  assert.equal(parseNumericParameterEdit('0.25', 'real'), 0.25);
+  assert.equal(parseNumericParameterEdit('1e-2', 'real'), 0.01);
+  for (const edited of ['Infinity', '1e309', 'oops']) {
+    assert.equal(parseNumericParameterEdit(edited, 'real'), null);
+  }
+});
 
 test('locked Wait display keeps its real scalar and singular/plural units separate', () => {
   for (const [value, suffix] of [[0, ' seconds'], [1, ' second'], [2, ' seconds'], [1.5, ' seconds'], [-2, ' seconds']]) {
