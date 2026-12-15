@@ -1,12 +1,59 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  parseNumericParameterEdit,
   primitiveParameterPresentation,
   uniquePrimitiveContainer,
   prepareEditableScalar,
 } from '../src/primitive-parameter-editing.mjs';
 
 const wait = (value) => primitiveParameterPresentation('is.workflow.actions.delay', 'WFDelayTime', value);
+
+test('empty numeric edits remain invalid while explicit zero is preserved', () => {
+  for (const valueType of ['integer', 'real']) {
+    for (const edited of ['', '  ', '\n\t']) {
+      assert.equal(parseNumericParameterEdit(edited, valueType), null);
+    }
+    assert.equal(parseNumericParameterEdit(' 0 ', valueType), 0);
+  }
+});
+
+test('integer edits preserve safe exact values in the previously supported number formats', () => {
+  const accepted = [
+    [' -2 ', -2],
+    ['+12.00', 12],
+    ['12.', 12],
+    ['.0', 0],
+    ['1e2', 100],
+    ['.125E+3', 125],
+    ['120e-1', 12],
+    ['0e-400', 0],
+    ['0b1010', 10],
+    ['0o17', 15],
+    ['0x10', 16],
+    ['9007199254740991', Number.MAX_SAFE_INTEGER],
+    ['-9007199254740991', Number.MIN_SAFE_INTEGER],
+  ];
+  for (const [edited, value] of accepted) {
+    assert.equal(parseNumericParameterEdit(edited, 'integer'), value);
+  }
+
+  const rejected = [
+    '1.2', '9e-1', '9007199254740991.4', '90071992547409914e-1', '1e-400',
+    '9007199254740992', '9007199254740993', '-9007199254740993', '0x20000000000001',
+  ];
+  for (const edited of rejected) {
+    assert.equal(parseNumericParameterEdit(edited, 'integer'), null, edited);
+  }
+});
+
+test('real edits keep finite fractions and exponent notation', () => {
+  assert.equal(parseNumericParameterEdit('0.25', 'real'), 0.25);
+  assert.equal(parseNumericParameterEdit('1e-2', 'real'), 0.01);
+  for (const edited of ['Infinity', '1e309', 'oops']) {
+    assert.equal(parseNumericParameterEdit(edited, 'real'), null);
+  }
+});
 
 test('locked Wait display keeps its real scalar and singular/plural units separate', () => {
   for (const [value, suffix] of [[0, ' seconds'], [1, ' second'], [2, ' seconds'], [1.5, ' seconds'], [-2, ' seconds']]) {

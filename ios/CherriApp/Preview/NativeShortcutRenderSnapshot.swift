@@ -12,6 +12,7 @@ struct NativePreviewActionMetadata: Decodable {
 @MainActor
 final class NativeShortcutRenderSnapshot {
     let actions: [NativeShortcutAction]
+    let initialNavigationActionIndex: Int?
     let workflow: [String: Any]
     let planner: NativeShortcutStructureEditor?
     let sourceRegions: [NativeSourceExpressionIndex.Region]
@@ -23,6 +24,8 @@ final class NativeShortcutRenderSnapshot {
     init(compiled: CompiledShortcut, catalog: [CherriActionInfo], metadataJSON: String?) throws {
         let decodedActions = try NativeShortcutAction.decode(compiled.plist)
         actions = decodedActions
+        initialNavigationActionIndex = compiled.previewNavigationMap?.validatedInitialAction(
+            in: compiled, actions: decodedActions)
         guard let root = try PropertyListSerialization.propertyList(
             from: compiled.plist, options: [], format: nil) as? [String: Any] else {
             throw CocoaError(.fileReadCorruptFile)

@@ -47,6 +47,7 @@ struct NativeSourceParameterBrowser: View {
                                 .environment(\.layoutDirection, .leftToRight)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("nativeSourceRegion_\(region.id)")

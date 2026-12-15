@@ -729,7 +729,13 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 			walkExpr(s.Count)
 			if s.BodyBlock != nil {
 				if s.IndexVar != "" {
-					idxSpan := findIdentSpanAfter(s.Span.Start.ByteOffset, s.IndexVar)
+					indexStart := s.Span.Start.ByteOffset
+					// In repeat count as index, the declaration follows the count.
+					// A same-spelled reference inside count belongs to its outer scope.
+					if !s.LegacyIndex && s.Count != nil {
+						indexStart = s.Count.NodeSpan().End.ByteOffset
+					}
+					idxSpan := findIdentSpanAfter(indexStart, s.IndexVar)
 					decls = append(decls, scopedDeclaration{
 						name:              s.IndexVar,
 						ownerSpan:         s.BodyBlock.Span,
