@@ -36,7 +36,7 @@
       "path": "Sources/CodeEditorView/CodeView.swift",
       "originalGitBlob": "9736d4eda78ff883e681892f664ce41d8b071e2c",
       "originalSha256": "19379fc7cdede4160b89496447952dce0784a49c0ed175b957cb400285833ca5",
-      "patchedSha256": "a31be8b75c7e1af42f43933f4df7a5f4c44ebcb86e3d2f346935aba0f92dda62",
+      "patchedSha256": "b066633b4510798c07f3019b8ce681af0932a50c211fb7f1ceb5447624f9ad7a",
       "replacements": [
         {
           "old": "  // NB: Trying to do tiling and minimap adjusting on specific events, instead of here, leads to lots of tricky corner\n",
@@ -65,6 +65,10 @@
         {
           "old": "    minimapView.textLayoutManager?.replace(textContentStorage)\n    textContentStorage.primaryTextLayoutManager = textLayoutManager\n    minimapView.textLayoutManager?.renderingAttributesValidator = { (minimapLayoutManager, layoutFragment) in",
           "new": "    textContentStorage.primaryTextLayoutManager = textLayoutManager\n    minimapView.textLayoutManager?.renderingAttributesValidator = { (minimapLayoutManager, layoutFragment) in"
+        },
+        {
+          "old": "    gutterView.autoresizingMask  = []\n",
+          "new": "    // The main gutter only draws line numbers; native editing owns its touch area.\n    gutterView.isUserInteractionEnabled = false\n    gutterView.autoresizingMask  = []\n"
         }
       ]
     },

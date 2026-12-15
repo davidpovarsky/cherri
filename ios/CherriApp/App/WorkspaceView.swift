@@ -343,13 +343,13 @@ struct WorkspaceView: View {
             }
             .accessibilityIdentifier("undoSourceButton")
             .keyboardShortcut("z", modifiers: .command)
-            .disabled(isBusy || !sourceEditor.canUndo)
+            .disabled(isSourceHistoryBlocked || !sourceEditor.canUndo)
             Button { sourceEditor.redo() } label: {
                 Label("Redo Source Edit", systemImage: "arrow.uturn.forward")
             }
             .accessibilityIdentifier("redoSourceButton")
             .keyboardShortcut("z", modifiers: [.command, .shift])
-            .disabled(isBusy || !sourceEditor.canRedo)
+            .disabled(isSourceHistoryBlocked || !sourceEditor.canRedo)
             Divider()
             Button { presentEditorFind(replacing: false) } label: {
                 Label { Text("Find", tableName: "EditorNavigation") } icon: {
@@ -459,8 +459,14 @@ struct WorkspaceView: View {
         }
     }
 
+    private var isSourceHistoryBlocked: Bool {
+        // Structural verification follows source and history publication. Undo
+        // can restore that source and invalidate verification while it is pending.
+        isSigning || isImporting || isActivatingActionsProvider
+    }
+
     private var isBusy: Bool {
-        isSigning || isImporting || isApplyingPreviewEdit || isActivatingActionsProvider
+        isSourceHistoryBlocked || isApplyingPreviewEdit
     }
 
     private var previewCanEdit: Bool {
