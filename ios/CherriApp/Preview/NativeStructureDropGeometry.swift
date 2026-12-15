@@ -1,5 +1,36 @@
 import Foundation
 
+enum NativeStructureDropKind: Equatable {
+    case move, catalog
+}
+
+enum NativeStructureDropSurface {
+    case card, viewport
+
+    var registeredKinds: [NativeStructureDropKind] {
+        switch self {
+        case .card: return [.catalog]
+        case .viewport: return [.move, .catalog]
+        }
+    }
+
+    func validatedKind(_ active: NativeStructureDropKind?,
+                       offers: (NativeStructureDropKind) -> Bool) -> NativeStructureDropKind? {
+        guard let active, registeredKinds.contains(active), offers(active) else { return nil }
+        return active
+    }
+}
+
+struct NativeStructureDropClaim {
+    private(set) var isPending = false
+
+    mutating func begin() -> Bool {
+        guard !isPending else { return false }
+        isPending = true
+        return true
+    }
+}
+
 struct NativeStructureDropMarker: Equatable {
     let index: Int
     let after: Bool
@@ -10,12 +41,30 @@ struct NativeStructureDropMarker: Equatable {
 enum NativeStructureDropGeometry {
     static let rowSpacing: CGFloat = 10
 
+    /// A local move has one drop surface. Both hover and release choose the
+    /// measured card half, or one of the same nearest measured gap edges.
+    static func moveMarkers(at point: CGPoint, frames: [Int: CGRect],
+                            viewportSize: CGSize) -> [NativeStructureDropMarker] {
+        guard viewportSize.width.isFinite, viewportSize.width > 0,
+              isWithinViewportHeight(point, height: viewportSize.height),
+              point.x >= 0, point.x <= viewportSize.width else { return [] }
+        let cards = frames.filter { index, frame in
+            index >= 0 && isMeasured(frame)
+                && point.x >= frame.minX && point.x <= frame.maxX
+                && point.y >= frame.minY && point.y <= frame.maxY
+        }
+        if let (index, frame) = cards.first {
+            guard cards.count == 1 else { return [] }
+            return [.init(index: index, after: point.y >= frame.midY)]
+        }
+        return gapMarkers(at: point, frames: frames, viewportHeight: viewportSize.height)
+    }
+
     static func gapMarkers(at point: CGPoint, frames: [Int: CGRect],
                            viewportHeight: CGFloat) -> [NativeStructureDropMarker] {
-        guard point.x.isFinite, point.y.isFinite, viewportHeight.isFinite,
-              viewportHeight > 0, point.y >= 0, point.y <= viewportHeight else { return [] }
+        guard isWithinViewportHeight(point, height: viewportHeight) else { return [] }
         let rows = frames.filter { $0.key >= 0 && isMeasured($0.value) }
-        // Existing card delegates own card interiors, including group markers.
+        // A gutter inside a card's vertical span is not a gap.
         guard !rows.values.contains(where: { point.y >= $0.minY && point.y <= $0.maxY }),
               let upperY = rows.values.filter({ $0.maxY < point.y }).map(\.maxY).max(),
               let lowerY = rows.values.filter({ $0.minY > point.y }).map(\.minY).min(),
@@ -52,6 +101,11 @@ enum NativeStructureDropGeometry {
             if let frame = frames[last], frame.maxY > viewportHeight { return last }
         }
         return nil
+    }
+
+    private static func isWithinViewportHeight(_ point: CGPoint, height: CGFloat) -> Bool {
+        point.x.isFinite && point.y.isFinite && height.isFinite
+            && height > 0 && point.y >= 0 && point.y <= height
     }
 
     /// Scrolling and drop targets must agree on whether layout measured a row.

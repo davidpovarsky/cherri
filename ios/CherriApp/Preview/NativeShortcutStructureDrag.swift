@@ -2,6 +2,15 @@ import SwiftUI
 import UniformTypeIdentifiers
 import CoreTransferable
 
+extension NativeStructureDropKind {
+    var contentType: UTType {
+        switch self {
+        case .move: return NativeStructureDragPayload.contentType
+        case .catalog: return NativeCatalogDragPayload.contentType
+        }
+    }
+}
+
 /// The payload authorizes only a source-mapped action from this compilation.
 struct NativeStructureDragPayload: Codable, Transferable, Sendable, Equatable {
     let compilationID: UUID
@@ -21,12 +30,18 @@ final class NativeStructureDragSession: ObservableObject {
     @Published private(set) var payload: NativeStructureDragPayload?
     @Published private(set) var catalogPayload: NativeCatalogDragPayload?
     var hasPayload: Bool { payload != nil || catalogPayload != nil }
+    var kind: NativeStructureDropKind? {
+        if payload != nil { return .move }
+        if catalogPayload != nil { return .catalog }
+        return nil
+    }
     @Published private(set) var hover: NativeStructureDropMarker?
     private var hoverFromViewport = false
     @Published private(set) var scrollDirection = 0
     private(set) var sessionID: UUID?
-    private var dropPending = false
+    private var dropClaim = NativeStructureDropClaim()
     var frames: [Int: CGRect] = [:]
+    var viewportWidth: CGFloat = 0
     var viewportHeight: CGFloat = 0
 
     func begin(_ value: NativeStructureDragPayload) -> NSItemProvider {
@@ -48,7 +63,7 @@ final class NativeStructureDragSession: ObservableObject {
     private func beginProvider(data: Data?, contentType: UTType) -> NSItemProvider {
         let id = UUID()
         sessionID = id
-        dropPending = false
+        dropClaim = .init()
         hover = nil
         hoverFromViewport = false
         scrollDirection = 0
@@ -64,9 +79,9 @@ final class NativeStructureDragSession: ObservableObject {
     }
 
     func finish(id: UUID? = nil) {
-        guard id == nil || (id == sessionID && !dropPending) else { return }
+        guard id == nil || (id == sessionID && !dropClaim.isPending) else { return }
         sessionID = nil
-        dropPending = false
+        dropClaim = .init()
         payload = nil
         catalogPayload = nil
         hover = nil
@@ -113,15 +128,11 @@ final class NativeStructureDragSession: ObservableObject {
     }
 
     func beginDrop(_ value: NativeStructureDragPayload, compilationID: UUID) -> Bool {
-        guard accepts(value, compilationID: compilationID) else { return false }
-        dropPending = true
-        return true
+        accepts(value, compilationID: compilationID) && dropClaim.begin()
     }
 
     func beginDrop(_ value: NativeCatalogDragPayload, compilationID: UUID) -> Bool {
-        guard accepts(value, compilationID: compilationID) else { return false }
-        dropPending = true
-        return true
+        accepts(value, compilationID: compilationID) && dropClaim.begin()
     }
 
     func accepts(_ value: NativeCatalogDragPayload, compilationID: UUID) -> Bool {
@@ -182,7 +193,6 @@ struct NativeStructureDropTarget: ViewModifier {
     let before: NativeStructureInsertionBoundary?
     let after: NativeStructureInsertionBoundary?
     @ObservedObject var session: NativeStructureDragSession
-    let receive: (NativeStructureOperation) -> Bool
     var receiveCatalog: (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool = { _, _ in false }
 
     func body(content: Content) -> some View {
@@ -207,9 +217,9 @@ struct NativeStructureDropTarget: ViewModifier {
             }
             .opacity(session.payload?.actionIndices.contains(index) == true ? 0.55 : 1)
             .animation(.easeInOut(duration: 0.15), value: session.hover)
-            .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType], delegate:
+            .onDrop(of: NativeStructureDropSurface.card.registeredKinds.map(\.contentType), delegate:
                 NativeStructureActionDropDelegate(compilationID: compilationID, index: index,
-                    before: before, after: after, session: session, receive: receive, receiveCatalog: receiveCatalog))
+                    before: before, after: after, session: session, receiveCatalog: receiveCatalog))
     }
 }
 
@@ -220,16 +230,14 @@ struct NativeStructureActionDropDelegate: DropDelegate {
     let before: NativeStructureInsertionBoundary?
     let after: NativeStructureInsertionBoundary?
     let session: NativeStructureDragSession
-    let receive: (NativeStructureOperation) -> Bool
     let receiveCatalog: (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool
 
     private var receiver: NativeStructureDropReceiver {
-        .init(compilationID: compilationID, session: session,
-              receive: receive, receiveCatalog: receiveCatalog)
+        .init(surface: .card, compilationID: compilationID, session: session)
     }
 
     func validateDrop(info: DropInfo) -> Bool {
-        (before != nil || after != nil) && receiver.validateDrop(info: info)
+        (before != nil || after != nil) && receiver.validatedKind(info: info) == .catalog
     }
 
     func dropEntered(info: DropInfo) {
@@ -241,12 +249,12 @@ struct NativeStructureActionDropDelegate: DropDelegate {
         guard updateHover(at: info.location, acceptsDrop: validateDrop(info: info)) else {
             return DropProposal(operation: .cancel)
         }
-        return DropProposal(operation: session.catalogPayload == nil ? .move : .copy)
+        return DropProposal(operation: .copy)
     }
 
     func performDrop(info: DropInfo) -> Bool {
         guard let boundary = boundary(at: info.location) else { return false }
-        return receiver.performDrop(info: info, boundary: boundary)
+        return receiver.performCatalogDrop(info: info, boundary: boundary, receive: receiveCatalog)
     }
 
     private func isAfter(_ location: CGPoint) -> Bool {
@@ -270,33 +278,22 @@ struct NativeStructureActionDropDelegate: DropDelegate {
     }
 }
 
-/// Card and measured-gap targets share the exact provider/session checks and
+/// Card and viewport targets share the exact provider/session checks and
 /// existing source publication closures. Geometry never authorizes an edit.
 @MainActor
 private struct NativeStructureDropReceiver {
+    let surface: NativeStructureDropSurface
     let compilationID: UUID
     let session: NativeStructureDragSession
-    let receive: (NativeStructureOperation) -> Bool
-    let receiveCatalog: (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool
 
-    func validateDrop(info: DropInfo) -> Bool {
-        if let payload = session.payload {
-            return payload.compilationID == compilationID
-                && info.hasItemsConforming(to: [NativeStructureDragPayload.contentType])
-        }
-        if let payload = session.catalogPayload {
-            return payload.compilationID == compilationID
-                && info.hasItemsConforming(to: [NativeCatalogDragPayload.contentType])
-        }
-        return false
+    func validatedKind(info: DropInfo) -> NativeStructureDropKind? {
+        guard (session.payload?.compilationID ?? session.catalogPayload?.compilationID) == compilationID else { return nil }
+        return surface.validatedKind(session.kind) { info.hasItemsConforming(to: [$0.contentType]) }
     }
 
-    func performDrop(info: DropInfo, boundary: NativeStructureInsertionBoundary) -> Bool {
-        guard validateDrop(info: info) else { return false }
-        if let expected = session.catalogPayload {
-            return performCatalogDrop(info: info, expected: expected, boundary: boundary)
-        }
-        guard let expected = session.payload else { return false }
+    func performMove(info: DropInfo, boundary: NativeStructureInsertionBoundary,
+                     receive: @escaping (NativeStructureOperation) -> Bool) -> Bool {
+        guard validatedKind(info: info) == .move, let expected = session.payload else { return false }
         let providers = info.itemProviders(for: [NativeStructureDragPayload.contentType])
         guard providers.count == 1, let provider = providers.first,
               session.beginDrop(expected, compilationID: compilationID), let dropID = session.sessionID else { return false }
@@ -314,8 +311,9 @@ private struct NativeStructureDropReceiver {
         return true
     }
 
-    private func performCatalogDrop(info: DropInfo, expected: NativeCatalogDragPayload,
-                                    boundary: NativeStructureInsertionBoundary) -> Bool {
+    func performCatalogDrop(info: DropInfo, boundary: NativeStructureInsertionBoundary,
+                            receive: @escaping (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool) -> Bool {
+        guard validatedKind(info: info) == .catalog, let expected = session.catalogPayload else { return false }
         let providers = info.itemProviders(for: [NativeCatalogDragPayload.contentType])
         guard providers.count == 1, let provider = providers.first,
               session.beginDrop(expected, compilationID: compilationID), let dropID = session.sessionID else { return false }
@@ -325,7 +323,7 @@ private struct NativeStructureDropReceiver {
                 guard session.sessionID == dropID,
                       let data, let payload = try? JSONDecoder().decode(NativeCatalogDragPayload.self, from: data),
                       payload == expected, session.accepts(payload, compilationID: compilationID) else { return }
-                _ = receiveCatalog(payload, boundary)
+                _ = receive(payload, boundary)
             }
         }
         return true
@@ -341,47 +339,65 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
     let receiveCatalog: (NativeCatalogDragPayload, NativeStructureInsertionBoundary) -> Bool
 
     private var receiver: NativeStructureDropReceiver {
-        .init(compilationID: compilationID, session: session,
-              receive: receive, receiveCatalog: receiveCatalog)
+        .init(surface: .viewport, compilationID: compilationID, session: session)
     }
 
-    func validateDrop(info: DropInfo) -> Bool { receiver.validateDrop(info: info) }
+    func validateDrop(info: DropInfo) -> Bool { receiver.validatedKind(info: info) != nil }
     func dropEntered(info: DropInfo) {
         updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
     }
     func dropUpdated(info: DropInfo) -> DropProposal? {
-        updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
-        guard validateDrop(info: info) else { return DropProposal(operation: .cancel) }
-        // Keep the parent's existing proposal while child card delegates own
-        // their interiors. Only performDrop resolves a viewport-only gap.
-        return DropProposal(operation: session.catalogPayload == nil ? .move : .copy)
+        let kind = receiver.validatedKind(info: info)
+        let hasTarget = updateHover(at: info.location, acceptsDrop: kind != nil)
+        if kind == .move && hasTarget { return DropProposal(operation: .move) }
+        // Catalog row delegates still own card interiors.
+        if kind == .catalog { return DropProposal(operation: .copy) }
+        return DropProposal(operation: .cancel)
     }
     func dropExited(info: DropInfo) { session.leaveViewport() }
     func performDrop(info: DropInfo) -> Bool {
-        guard let target = target(at: info.location) else { session.leaveViewport(); return false }
+        let kind = session.kind
+        let target = target(at: info.location, kind: kind)
         session.leaveViewport()
-        return receiver.performDrop(info: info, boundary: target.boundary)
+        guard let kind, let target else { return false }
+        switch kind {
+        case .move: return receiver.performMove(info: info, boundary: target.boundary, receive: receive)
+        case .catalog: return receiver.performCatalogDrop(info: info, boundary: target.boundary, receive: receiveCatalog)
+        }
     }
 
-    private func target(at location: CGPoint) -> (marker: NativeStructureDropMarker, boundary: NativeStructureInsertionBoundary)? {
-        for marker in NativeStructureDropGeometry.gapMarkers(at: location,
-                frames: session.frames, viewportHeight: session.viewportHeight) {
+    func target(at location: CGPoint, kind: NativeStructureDropKind?)
+        -> (marker: NativeStructureDropMarker, boundary: NativeStructureInsertionBoundary)? {
+        let markers: [NativeStructureDropMarker]
+        switch kind {
+        case .move:
+            markers = NativeStructureDropGeometry.moveMarkers(at: location, frames: session.frames,
+                viewportSize: CGSize(width: session.viewportWidth, height: session.viewportHeight))
+        case .catalog:
+            markers = NativeStructureDropGeometry.gapMarkers(at: location, frames: session.frames,
+                viewportHeight: session.viewportHeight)
+        case nil:
+            return nil
+        }
+        for marker in markers {
             if let resolved = boundary(marker.index, marker.after) { return (marker, resolved) }
         }
         return nil
     }
 
-    func updateHover(at location: CGPoint, acceptsDrop: Bool) {
+    @discardableResult
+    func updateHover(at location: CGPoint, acceptsDrop: Bool) -> Bool {
         session.updateViewportLocation(location.y)
-        guard acceptsDrop, let target = target(at: location),
+        guard acceptsDrop, let target = target(at: location, kind: session.kind),
               let frame = session.frames[target.marker.index] else {
             // Parent updates also occur over child cards. Retire only a marker
             // created by the viewport, leaving the card delegate's marker intact.
             session.clearViewportHover()
-            return
+            return false
         }
         session.setHover(index: target.marker.index, after: target.marker.after,
                          location: CGPoint(x: location.x - frame.minX, y: location.y - frame.minY),
                          fromViewport: true)
+        return true
     }
 }

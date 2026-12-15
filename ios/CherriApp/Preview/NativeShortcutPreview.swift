@@ -99,7 +99,6 @@ struct NativeShortcutPreview: View {
                                 before: planner?.insertionBoundary(at: action.id, after: false),
                                 after: planner?.insertionBoundary(at: action.id, after: true),
                                 session: dragSession,
-                                receive: { requestStructureEdit($0, planner: planner) },
                                 receiveCatalog: requestCatalogInsert
                             ))
                             .padding(.leading, CGFloat(min(action.depth, 5)) * 15)
@@ -111,8 +110,7 @@ struct NativeShortcutPreview: View {
                             .contentShape(Rectangle())
                             .modifier(NativeStructureDropTarget(
                                 compilationID: compiled.id, index: actions.count, before: .end, after: .end,
-                                session: dragSession, receive: { requestStructureEdit($0, planner: planner) },
-                                receiveCatalog: requestCatalogInsert))
+                                session: dragSession, receiveCatalog: requestCatalogInsert))
                             .id("nativeCatalogEndDrop")
                             .accessibilityIdentifier("nativeCatalogEndDrop")
                     }
@@ -122,12 +120,13 @@ struct NativeShortcutPreview: View {
             .coordinateSpace(name: "nativeShortcutViewport")
             .modifier(NativePreviewScrollInteractionObserver { initialNavigation.userDidScroll() })
             .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
-            .onGeometryChange(for: CGFloat.self) { geometry in
-                geometry.size.height
-            } action: { height in
-                dragSession.viewportHeight = height
+            .onGeometryChange(for: CGSize.self) { geometry in
+                geometry.size
+            } action: { size in
+                dragSession.viewportWidth = size.width
+                dragSession.viewportHeight = size.height
             }
-            .onDrop(of: [NativeStructureDragPayload.contentType, NativeCatalogDragPayload.contentType],
+            .onDrop(of: NativeStructureDropSurface.viewport.registeredKinds.map(\.contentType),
                     delegate: NativeStructureViewportDropDelegate(
                         compilationID: compiled.id, session: dragSession,
                         boundary: { index, after in

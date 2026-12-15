@@ -3,6 +3,63 @@ import XCTest
 @testable import Cherri
 
 final class NativeStructureDropGeometryTests: XCTestCase {
+    func testMoveHasOnlyOneRegisteredSurfaceAndCatalogKeepsBoth() {
+        XCTAssertEqual(NativeStructureDropSurface.card.registeredKinds, [.catalog])
+        XCTAssertEqual(NativeStructureDropSurface.viewport.registeredKinds, [.move, .catalog])
+        XCTAssertNil(NativeStructureDropSurface.card.validatedKind(.move) { _ in true })
+        XCTAssertNil(NativeStructureDropSurface.viewport.validatedKind(nil) { _ in true })
+        XCTAssertNil(NativeStructureDropSurface.viewport.validatedKind(.move) { $0 == .catalog })
+        XCTAssertNil(NativeStructureDropSurface.viewport.validatedKind(.catalog) { $0 == .move })
+        XCTAssertEqual(NativeStructureDropSurface.viewport.validatedKind(.move) { $0 == .move }, .move)
+        XCTAssertEqual(NativeStructureDropSurface.card.validatedKind(.catalog) { $0 == .catalog }, .catalog)
+    }
+
+    func testDropDeliveryCanBeClaimedOnlyOnce() {
+        var claim = NativeStructureDropClaim()
+        XCTAssertFalse(claim.isPending)
+        XCTAssertTrue(claim.begin())
+        XCTAssertTrue(claim.isPending)
+        XCTAssertFalse(claim.begin())
+        claim = NativeStructureDropClaim()
+        XCTAssertTrue(claim.begin(), "A new gesture receives its own claim")
+    }
+
+    func testViewportMoveFindsOriginalCardHalfAndKeepsNearestGapOrder() {
+        let frames = [0: CGRect(x: 16, y: 16.4, width: 370, height: 136),
+                      1: CGRect(x: 16, y: 162.4, width: 370, height: 136),
+                      2: CGRect(x: 16, y: 308.4, width: 370, height: 136)]
+        let size = CGSize(width: 402, height: 584.7)
+        let originalRelease = CGPoint(x: 201, y: 436.4)
+        XCTAssertEqual(NativeStructureDropGeometry.moveMarkers(at: originalRelease,
+            frames: frames, viewportSize: size), [.init(index: 2, after: true)])
+        XCTAssertEqual(NativeStructureDropGeometry.moveMarkers(at: CGPoint(x: 201, y: 316.4),
+            frames: frames, viewportSize: size), [.init(index: 2, after: false)])
+        XCTAssertEqual(NativeStructureDropGeometry.moveMarkers(at: CGPoint(x: 201, y: 305),
+            frames: frames, viewportSize: size), [.init(index: 2, after: false), .init(index: 1, after: true)])
+        XCTAssertTrue(NativeStructureDropGeometry.gapMarkers(at: originalRelease,
+            frames: frames, viewportHeight: size.height).isEmpty, "Catalog card interiors remain owned by the card")
+    }
+
+    func testViewportMoveRespectsGutterClippingAndMeasuredFooter() {
+        let card = CGRect(x: 30, y: 0, width: 230, height: 100)
+        let footer = CGRect(x: 16, y: 110, width: 244, height: 44)
+        let frames = [0: card, 1: footer]
+        let size = CGSize(width: 250, height: 145)
+        for point in [CGPoint(x: 10, y: 90), CGPoint(x: 255, y: 125),
+                      CGPoint(x: 120, y: 150), CGPoint(x: 120, y: -1)] {
+            XCTAssertTrue(NativeStructureDropGeometry.moveMarkers(at: point,
+                frames: frames, viewportSize: size).isEmpty)
+        }
+        XCTAssertEqual(NativeStructureDropGeometry.moveMarkers(at: CGPoint(x: 120, y: 141),
+            frames: frames, viewportSize: size), [.init(index: 1, after: true)])
+        XCTAssertEqual(NativeStructureDropGeometry.moveMarkers(at: CGPoint(x: 120, y: 100),
+            frames: frames, viewportSize: size), [.init(index: 0, after: true)])
+        XCTAssertTrue(NativeStructureDropGeometry.moveMarkers(at: CGPoint(x: 120, y: 125),
+            frames: [0: card], viewportSize: size).isEmpty, "Unmeasured end space is not a drop target")
+        XCTAssertTrue(NativeStructureDropGeometry.moveMarkers(at: CGPoint(x: 120, y: 85),
+            frames: [0: card, 1: card], viewportSize: size).isEmpty, "Overlapping frames are ambiguous")
+    }
+
     func testNestedGapKeepsIndentationAndChoosesNearestMeasuredEdge() {
         let parent = CGRect(x: 20, y: 100, width: 240, height: 40)
         let child = CGRect(x: 50, y: 150, width: 210, height: 60)
