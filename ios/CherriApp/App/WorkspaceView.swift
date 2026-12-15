@@ -45,6 +45,84 @@ private struct WorkspacePaneInputBoundary: UIViewRepresentable {
     }
 }
 
+private struct ShortcutImportFailure: Equatable {
+    let message: String
+    var details: String?
+}
+
+private struct ShortcutImportErrorBanner: View {
+    let failure: ShortcutImportFailure
+    let chooseAnotherFile: () -> Void
+    let dismiss: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "exclamationmark.circle.fill")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.red)
+                .accessibilityHidden(true)
+                .padding(.top, 2)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Couldn’t import shortcut", tableName: "PreviewControls")
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                Text(failure.message)
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button(action: chooseAnotherFile) {
+                    Text("Choose another file", tableName: "PreviewControls")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Color.accentColor)
+                .accessibilityIdentifier("chooseAnotherShortcutFile")
+
+                if let details = failure.details {
+                    DisclosureGroup {
+                        Text(details)
+                            .font(.footnote.monospaced())
+                            .textSelection(.enabled)
+                            .environment(\.layoutDirection, .leftToRight)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.top, 4)
+                    } label: {
+                        Text("Technical details", tableName: "PreviewControls")
+                            .font(.subheadline)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Button(action: dismiss) {
+                Image(systemName: "xmark")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Dismiss import error", tableName: "PreviewControls"))
+            .accessibilityIdentifier("dismissShortcutImportError")
+        }
+        .padding(12)
+        .background {
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color.red.opacity(0.08))
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 16)
+                .strokeBorder(Color.red.opacity(0.25))
+                .allowsHitTesting(false)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("shortcutImportErrorBanner")
+    }
+}
+
 struct WorkspaceView: View {
     @Binding var document: CherriDocument
     let fileURL: URL?
@@ -87,6 +165,7 @@ struct WorkspaceView: View {
     @State private var signedURL: URL?
     @State private var showSigningConfirmation = false
     @State private var showShortcutImporter = false
+    @State private var shortcutImportError: ShortcutImportFailure?
     @State private var showDocumentation = false
     @State private var actionsProviderCatalog: ActionsProviderCatalog?
     @State private var actionsProviderSession = ActionsProviderSession()
@@ -96,6 +175,16 @@ struct WorkspaceView: View {
     var body: some View {
         let _ = CherriStartupLifecycleObserver.shared?.record(.workspaceBody, documentID: document.startupObservationID)
         VStack(spacing: 0) {
+            if let shortcutImportError {
+                ShortcutImportErrorBanner(
+                    failure: shortcutImportError,
+                    chooseAnotherFile: { showShortcutImporter = true },
+                    dismiss: { self.shortcutImportError = nil }
+                )
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+            }
+
             if horizontalSizeClass != .regular && displayMode != .both {
                 Picker("Workspace", selection: compactPaneSelection) {
                     ForEach(WorkspacePane.allCases) { pane in
@@ -174,6 +263,7 @@ struct WorkspaceView: View {
             historyRestoredRequest = nil
             actionsProviderSession.resetForDocument()
             actionsProviderNotice = nil
+            shortcutImportError = nil
         }
         .onChange(of: languageMode) { _, _ in
             actionsProviderSession.disable()
@@ -213,6 +303,11 @@ struct WorkspaceView: View {
         } message: {
             Text("Signing sends the generated Shortcut plist to Cherri's existing HubSign service. Editing, Build, and live Preview stay on this device.")
         }
+        .onChange(of: shortcutImportError) { _, failure in
+            guard let failure, UIAccessibility.isVoiceOverRunning else { return }
+            let title = NativePreviewControlText.text("Couldn’t import shortcut")
+            UIAccessibility.post(notification: .announcement, argument: "\(title). \(failure.message)")
+        }
         .sheet(isPresented: $showDocumentation) {
             DocumentationSearchView()
         }
@@ -226,7 +321,7 @@ struct WorkspaceView: View {
                 guard let url = urls.first else { return }
                 Task { await importShortcutPlist(from: url) }
             case .failure(let error):
-                diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
+                showShortcutReadError(error)
             }
         }
         .onChange(of: currentBuildRequest) { _, request in
@@ -256,9 +351,7 @@ struct WorkspaceView: View {
             request: CherriLivePreviewRequest(request: currentBuildRequest, isApplyingPreviewEdit: isApplyingPreviewEdit),
             generation: actionsProviderSession.generation
         )) {
-            guard livePreview || (historyRestoredRequest != currentBuildRequest
-                    && (liveSourceEdits != nil || structuralValidation != nil)),
-                  !isImporting, !isApplyingPreviewEdit else { return }
+            guard shouldBuildLivePreview, !isImporting, !isApplyingPreviewEdit else { return }
             // An empty document has no preview to render. Keep editor metadata
             // available without starting the compiler or WebKit during opening.
             guard !document.text.isEmpty else {
@@ -381,6 +474,8 @@ struct WorkspaceView: View {
             } label: {
                 Label("Import Shortcut Plist", systemImage: "square.and.arrow.down")
             }
+            .accessibilityIdentifier("importShortcutButton")
+            .disabled(isImporting)
 
             if sourceBeforePreviewEdits != nil {
                 Button {
@@ -589,11 +684,9 @@ struct WorkspaceView: View {
                 // Keep the status row mounted at one height. Finishing a
                 // compilation must not move the focused field or its scroll view.
                 let pending = compiled.sourceRequest != currentBuildRequest
-                Label(NativePreviewControlText.text(pending
-                    ? (diagnostic == nil ? "Updating preview…" : "Preview is from the last valid source")
-                    : "Source synchronized"),
+                Label(pending ? pendingPreviewText : NativePreviewControlText.text("Preview matches code"),
                       systemImage: pending
-                        ? (diagnostic == nil ? "arrow.triangle.2.circlepath" : "exclamationmark.triangle")
+                        ? pendingPreviewIcon
                         : "checkmark.circle")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -672,6 +765,24 @@ struct WorkspaceView: View {
         }
     }
 
+    private var shouldBuildLivePreview: Bool {
+        livePreview || (historyRestoredRequest != currentBuildRequest
+                        && (liveSourceEdits != nil || structuralValidation != nil))
+    }
+
+    private var pendingPreviewText: String {
+        if diagnostic != nil {
+            return NativePreviewControlText.text("Preview is from the last valid source")
+        }
+        return NativePreviewControlText.text(shouldBuildLivePreview || isCompiling
+            ? "Updating preview…" : "Build to update preview")
+    }
+
+    private var pendingPreviewIcon: String {
+        if diagnostic != nil { return "exclamationmark.triangle" }
+        return shouldBuildLivePreview || isCompiling ? "arrow.triangle.2.circlepath" : "hammer"
+    }
+
     @ViewBuilder
     private var statusBar: some View {
         HStack(spacing: 8) {
@@ -699,8 +810,8 @@ struct WorkspaceView: View {
                     .accessibilityValue(lastBuildOutcome)
                     .lineLimit(2)
             } else if let compiled, compiled.sourceRequest != currentBuildRequest {
-                Image(systemName: "arrow.triangle.2.circlepath")
-                Text(NativePreviewControlText.text("Preview is updating…"))
+                Image(systemName: pendingPreviewIcon)
+                Text(pendingPreviewText)
                     .accessibilityIdentifier("pendingPreviewStatusText")
             } else if let compiled {
                 Image(systemName: "checkmark.circle.fill")
@@ -1397,7 +1508,9 @@ struct WorkspaceView: View {
 
     @MainActor
     private func importShortcutPlist(from url: URL) async {
+        guard !isImporting else { return }
         let request = document.beginEditorAction()
+        shortcutImportError = nil
         isImporting = true
         defer { isImporting = false }
 
@@ -1408,12 +1521,36 @@ struct WorkspaceView: View {
             }
         }
 
+        let data: Data
         do {
-            let data = try Data(contentsOf: url)
-            let name = url.deletingPathExtension().lastPathComponent
-            let source = try await CherriCompiler.decompile(plist: data, name: name)
-            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+            data = try Data(contentsOf: url)
+        } catch {
+            showShortcutReadError(error)
+            return
+        }
 
+        if data.starts(with: "AEA1".utf8) {
+            shortcutImportError = ShortcutImportFailure(message: NativePreviewControlText.text(
+                "This Apple Shortcut is signed. Choose an unsigned Shortcut plist or JSON file."))
+            return
+        }
+
+        let source: String
+        do {
+            let name = url.deletingPathExtension().lastPathComponent
+            source = try await CherriCompiler.decompile(plist: data, name: name)
+        } catch {
+            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+            let detail = (error as? CompilationDiagnostic)?.message ?? error.localizedDescription
+            let help = detail == "This property list does not contain an Apple Shortcuts workflow."
+                ? "This plist has no Shortcut actions list. Choose an unsigned Shortcut plist or JSON file."
+                : "Choose an unsigned Shortcut plist or JSON file."
+            shortcutImportError = ShortcutImportFailure(message: NativePreviewControlText.text(help), details: detail)
+            return
+        }
+
+        guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+        do {
             try sourceEditor.publish(source, actionName: "Import Shortcut")
             compiled = nil
             diagnostic = nil
@@ -1421,13 +1558,17 @@ struct WorkspaceView: View {
             sourceBeforePreviewEdits = nil
             selectDisplayMode(.code)
             await refreshActionCatalog()
-        } catch let compilerError as CompilationDiagnostic {
-            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
-            diagnostic = compilerError
         } catch {
-            guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
-            diagnostic = CompilationDiagnostic(message: error.localizedDescription, line: 1, column: 1)
+            let help = NativePreviewControlText.text("Couldn’t add the imported shortcut to this document.")
+            shortcutImportError = ShortcutImportFailure(message: help, details: error.localizedDescription)
         }
+    }
+
+    private func showShortcutReadError(_ error: Error) {
+        let cocoaError = error as NSError
+        guard !(cocoaError.domain == NSCocoaErrorDomain && cocoaError.code == NSUserCancelledError) else { return }
+        let help = NativePreviewControlText.text("Choose a readable Shortcut file in Files and try again.")
+        shortcutImportError = ShortcutImportFailure(message: help, details: error.localizedDescription)
     }
 
     private func writeSignedShortcut(_ data: Data, name: String) throws -> URL {
