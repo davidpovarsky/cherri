@@ -18,13 +18,32 @@ test('empty numeric edits remain invalid while explicit zero is preserved', () =
   }
 });
 
-test('integer edits preserve exact signed decimal values across the WebView bridge', () => {
-  for (const [edited, value] of [[' -2 ', -2], ['+12.00', 12], ['9007199254740991', Number.MAX_SAFE_INTEGER],
-    ['-9007199254740991', Number.MIN_SAFE_INTEGER]]) {
+test('integer edits preserve safe exact values in the previously supported number formats', () => {
+  const accepted = [
+    [' -2 ', -2],
+    ['+12.00', 12],
+    ['12.', 12],
+    ['.0', 0],
+    ['1e2', 100],
+    ['.125E+3', 125],
+    ['120e-1', 12],
+    ['0e-400', 0],
+    ['0b1010', 10],
+    ['0o17', 15],
+    ['0x10', 16],
+    ['9007199254740991', Number.MAX_SAFE_INTEGER],
+    ['-9007199254740991', Number.MIN_SAFE_INTEGER],
+  ];
+  for (const [edited, value] of accepted) {
     assert.equal(parseNumericParameterEdit(edited, 'integer'), value);
   }
-  for (const edited of ['1.2', '9007199254740991.4', '9007199254740992', '9007199254740993', '-9007199254740993']) {
-    assert.equal(parseNumericParameterEdit(edited, 'integer'), null);
+
+  const rejected = [
+    '1.2', '9e-1', '9007199254740991.4', '90071992547409914e-1', '1e-400',
+    '9007199254740992', '9007199254740993', '-9007199254740993', '0x20000000000001',
+  ];
+  for (const edited of rejected) {
+    assert.equal(parseNumericParameterEdit(edited, 'integer'), null, edited);
   }
 });
 
