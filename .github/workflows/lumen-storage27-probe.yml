@@ -82,15 +82,44 @@ jobs:
           xcrun simctl io "$SIM" screenshot artifacts/storage27/run.png || true
           xcodebuild test -project tests/runtime_poc/ImportHelper/ImportHelper.xcodeproj -scheme ImportHelper -destination "platform=iOS Simulator,id=$SIM" -only-testing:ImportHelperUITests/ImportHelperUITests/testStorageProbeNoRuntimeError CODE_SIGNING_ALLOWED=NO > artifacts/storage27/runtime-test.log 2>&1 || { tail -n 80 artifacts/storage27/runtime-test.log; exit 1; }
           echo "STORAGE_SIMULATOR_NO_VISIBLE_ERROR; PERSISTENCE_NOT_PROVEN"
-      - name: Sign separate storage writer and reader
+      - name: Validate and sign separate synthetic storage probes
         run: |
           set -euo pipefail
           for part in Writer Reader; do
             /tmp/cherri-pure "tests/storage27/Lumen_Storage_V27_${part}.cherri" --skip-sign
             unsigned=$(find tests/storage27 -maxdepth 1 -name "*${part}*_unsigned.shortcut" -print -quit)
             test -s "$unsigned"
-            shortcuts sign --input "$unsigned" --output "tests/storage27/persistence-$(printf %s "$part" | tr "[:upper:]" "[:lower:]").shortcut" --mode anyone
-            test "$(head -c 4 "tests/storage27/persistence-$(printf %s "$part" | tr "[:upper:]" "[:lower:]").shortcut")" = AEA1
+            python3 - "$part" "$unsigned" <<'PY'
+          import plistlib
+          import sys
+
+          part, source = sys.argv[1:]
+          with open(source, "rb") as workflow:
+              actions = plistlib.load(workflow)["WFWorkflowActions"]
+          prefix = "is.workflow.actions."
+          first = {"Writer": "setstoredcontent", "Reader": "getstoredcontent"}[part]
+          assert [a["WFWorkflowActionIdentifier"] for a in actions] == [
+              prefix + first, prefix + "showresult"
+          ]
+          storage = actions[0]["WFWorkflowActionParameters"]
+          assert storage["WFStoredContentKey"] == "lumen.persistence.probe.v27"
+          assert storage["WFStoredContentGlobalValue"] is True
+          if part == "Writer":
+              assert storage["WFInput"] == "LUMEN_PERSISTENCE_20261025"
+              assert "WRITER_DONE" in actions[1]["WFWorkflowActionParameters"].values()
+          else:
+              result = actions[1]["WFWorkflowActionParameters"]["Text"]["Value"]
+              assert result["string"] == "\ufffc"
+              assert result["attachmentsByRange"] == {
+                  "{0, 1}": {"OutputName": "stored", "OutputUUID": storage["UUID"], "Type": "ActionOutput"}
+              }
+          PY
+            name="persistence-$(printf %s "$part" | tr "[:upper:]" "[:lower:]").shortcut"
+            curl --fail --show-error --silent --max-time 60 \
+              --form "file=@$unsigned;filename=$name" \
+              --output "tests/storage27/$name" https://sign.shortcuty.app/api/v1/sign
+            test "$(head -c 4 "tests/storage27/$name")" = AEA1
+            shasum -a 256 "$unsigned" "tests/storage27/$name"
           done
       - name: Prove persistent value across independent shortcut runs
         run: |

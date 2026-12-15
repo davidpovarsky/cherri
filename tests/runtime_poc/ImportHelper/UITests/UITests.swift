@@ -289,15 +289,39 @@ class ImportHelperUITests: XCTestCase {
         print("STORAGE_PROBE_IMPORT_PASS")
     }
     func testStorageWriterValue() {
-        let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        app.activate()
-        XCTAssertTrue(app.staticTexts["WRITER_DONE"].waitForExistence(timeout: 30), "WRITER_CONFIRMATION_MISSING")
+        _ = assertStorageResult("WRITER_DONE", message: "WRITER_CONFIRMATION_MISSING")
     }
     func testStorageReaderValue() {
-        let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
-        app.activate()
-        XCTAssertTrue(app.staticTexts["LUMEN_PERSISTENCE_20261025"].waitForExistence(timeout: 30), "PERSISTENCE_READBACK_MISMATCH")
-        print("STORAGE_PERSISTENCE_PASS")
+        if assertStorageResult("LUMEN_PERSISTENCE_20261025", message: "PERSISTENCE_READBACK_MISMATCH") {
+            print("STORAGE_PERSISTENCE_PASS")
+        }
+    }
+    private func assertStorageResult(
+        _ expected: String,
+        message: String,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) -> Bool {
+        let applications = [
+            XCUIApplication(bundleIdentifier: "com.apple.shortcuts"),
+            XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        ]
+        let exactResult = NSPredicate(format: "label == %@ OR value == %@", expected, expected)
+        let resultElements = applications.map {
+            $0.descendants(matching: .any).matching(exactResult).firstMatch
+        }
+        // Shortcuts may present Show Result outside the main app's accessibility tree.
+        let visible = NSPredicate { _, _ in resultElements.contains { $0.exists } }
+        let result = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: visible, object: nil)], timeout: 30)
+        XCTAssertEqual(result, .completed, message, file: file, line: line)
+        guard result == .completed else { return false }
+        if let index = resultElements.firstIndex(where: { $0.exists }) {
+            let done = applications[index].buttons["Done"].firstMatch
+            if done.exists && done.isHittable {
+                done.tap()
+            }
+        }
+        return true
     }
     func testStorageProbeNoRuntimeError() {
         let app = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
