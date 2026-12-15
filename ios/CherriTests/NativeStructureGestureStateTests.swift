@@ -217,6 +217,77 @@ final class NativeStructureGestureStateTests: XCTestCase {
     }
 
     @MainActor
+    func testDirectMoveUsesScrolledDestinationAfterSourceRowRecycles() throws {
+        let session = NativeStructureDragSession()
+        let compilationID = UUID()
+        let payload = NativeStructureDragPayload(compilationID: compilationID, index: 0, indices: [0, 1])
+        session.viewportWidth = 402
+        session.viewportHeight = 300
+        session.frames = [0: CGRect(x: 16, y: 60, width: 370, height: 125),
+                          1: CGRect(x: 16, y: 195, width: 370, height: 125)]
+        var published: [NativeStructureOperation] = []
+        let viewport = NativeStructureViewportDropDelegate(compilationID: compilationID, session: session,
+            boundary: { index, after in after ? .after(index) : .before(index) },
+            receive: {
+                published.append($0)
+                return true
+            }, receiveCatalog: { _, _ in false })
+        let start = CGPoint(x: 135, y: 80)
+        let id = try XCTUnwrap(session.beginMove(payload, at: start, compilationID: compilationID))
+        XCTAssertNil(session.beginMove(payload, at: start, compilationID: compilationID))
+        let end = CGPoint(x: 200, y: 280)
+        session.updateMove(at: end, id: id)
+        viewport.refreshMoveHover()
+        XCTAssertEqual(session.hover, .init(index: 1, after: true))
+        XCTAssertEqual(session.scrollDirection, 1)
+        XCTAssertEqual(session.nextScrollTarget(actionCount: 8), 2)
+        session.frames = [5: CGRect(x: 16, y: 50, width: 370, height: 125),
+                          6: CGRect(x: 16, y: 185, width: 370, height: 125)]
+        viewport.refreshMoveHover()
+        XCTAssertEqual(session.hover, .init(index: 6, after: true))
+        XCTAssertEqual(session.nextScrollTarget(actionCount: 8), 7)
+        XCTAssertTrue(viewport.finishMove(id: id, at: end, acceptsSource: true))
+        XCTAssertFalse(viewport.finishMove(id: id, at: end, acceptsSource: true))
+        XCTAssertEqual(published, [.moveSelection([0, 1], boundary: .after(6))])
+        XCTAssertNil(session.hover)
+        XCTAssertNil(session.payload)
+        XCTAssertEqual(session.scrollDirection, 0)
+    }
+
+    @MainActor
+    func testDirectMoveRejectsStationaryCancelledStaleAndOutOfViewportRelease() throws {
+        let session = NativeStructureDragSession()
+        let compilationID = UUID()
+        let payload = NativeStructureDragPayload(compilationID: compilationID, index: 0)
+        session.viewportWidth = 402
+        session.viewportHeight = 300
+        session.frames = [0: CGRect(x: 16, y: 60, width: 370, height: 125),
+                          1: CGRect(x: 16, y: 195, width: 370, height: 125)]
+        let viewport = NativeStructureViewportDropDelegate(compilationID: compilationID, session: session,
+            boundary: { index, after in after ? .after(index) : .before(index) },
+            receive: { _ in
+                XCTFail("A rejected hold must never publish")
+                return false
+            },
+            receiveCatalog: { _, _ in false })
+        let start = CGPoint(x: 135, y: 80)
+        let target = CGPoint(x: 200, y: 280)
+        let first = try XCTUnwrap(session.beginMove(payload, at: start, compilationID: compilationID))
+        XCTAssertFalse(viewport.finishMove(id: first, at: start, acceptsSource: true))
+        let second = try XCTUnwrap(session.beginMove(payload, at: start, compilationID: compilationID))
+        session.finish(id: second)
+        let third = try XCTUnwrap(session.beginMove(payload, at: start, compilationID: compilationID))
+        XCTAssertFalse(viewport.finishMove(id: second, at: target, acceptsSource: true))
+        XCTAssertEqual(session.sessionID, third)
+        XCTAssertFalse(viewport.finishMove(id: third, at: target, acceptsSource: false))
+        let fourth = try XCTUnwrap(session.beginMove(payload, at: start, compilationID: compilationID))
+        XCTAssertFalse(viewport.finishMove(id: fourth, at: CGPoint(x: 200, y: 305), acceptsSource: true))
+        XCTAssertNil(session.movePosition)
+        XCTAssertNil(session.payload)
+        XCTAssertNil(session.beginMove(payload, at: start, compilationID: UUID()))
+    }
+
+    @MainActor
     private func drainMainQueue() async {
         await withCheckedContinuation { continuation in
             DispatchQueue.main.async { continuation.resume() }

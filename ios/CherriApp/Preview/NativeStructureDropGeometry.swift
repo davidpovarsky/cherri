@@ -36,18 +36,44 @@ struct NativeStructureDropMarker: Equatable {
     let after: Bool
 }
 
+struct NativeStructureMovePosition {
+    private let origin: CGPoint
+    private(set) var location: CGPoint
+    private(set) var hasMoved = false
+
+    init(_ point: CGPoint) {
+        origin = point
+        location = point
+    }
+
+    mutating func update(_ point: CGPoint) {
+        location = point
+        if hypot(point.x - origin.x, point.y - origin.y) >= 8 { hasMoved = true }
+    }
+}
+
 /// Only a measured gap between consecutive rendered rows can extend a row's
 /// drop target. Never bridge lazy/unmeasured rows, controls, or indentation.
 enum NativeStructureDropGeometry {
     static let rowSpacing: CGFloat = 10
 
+    static func contains(_ point: CGPoint, in viewport: CGSize) -> Bool {
+        viewport.width.isFinite && viewport.width > 0
+            && isWithinViewportHeight(point, height: viewport.height)
+            && point.x >= 0 && point.x <= viewport.width
+    }
+
+    static func header(at point: CGPoint, frames: [Int: CGRect], viewportSize: CGSize) -> Int? {
+        guard contains(point, in: viewportSize) else { return nil }
+        let matches = frames.filter { $0.key >= 0 && isMeasured($0.value) && $0.value.contains(point) }
+        return matches.count == 1 ? matches.first?.key : nil
+    }
+
     /// A local move has one drop surface. Both hover and release choose the
     /// measured card half, or one of the same nearest measured gap edges.
     static func moveMarkers(at point: CGPoint, frames: [Int: CGRect],
                             viewportSize: CGSize) -> [NativeStructureDropMarker] {
-        guard viewportSize.width.isFinite, viewportSize.width > 0,
-              isWithinViewportHeight(point, height: viewportSize.height),
-              point.x >= 0, point.x <= viewportSize.width else { return [] }
+        guard contains(point, in: viewportSize) else { return [] }
         let cards = frames.filter { index, frame in
             index >= 0 && isMeasured(frame)
                 && point.x >= frame.minX && point.x <= frame.maxX

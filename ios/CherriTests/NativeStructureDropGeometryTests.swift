@@ -24,6 +24,31 @@ final class NativeStructureDropGeometryTests: XCTestCase {
         XCTAssertTrue(claim.begin(), "A new gesture receives its own claim")
     }
 
+    func testHeaderHitExcludesAccessoryGutterOffscreenAndOverlappingFrames() {
+        let header = CGRect(x: 16, y: 10, width: 300, height: 44)
+        let viewport = CGSize(width: 402, height: 50)
+        let headers = [0: header]
+        XCTAssertEqual(NativeStructureDropGeometry.header(at: CGPoint(x: 132, y: 28),
+            frames: headers, viewportSize: viewport), 0)
+        for point in [CGPoint(x: 352, y: 28), CGPoint(x: 1, y: 28), CGPoint(x: 132, y: 52)] {
+            XCTAssertNil(NativeStructureDropGeometry.header(at: point, frames: headers, viewportSize: viewport))
+        }
+        XCTAssertNil(NativeStructureDropGeometry.header(at: CGPoint(x: 132, y: 28),
+            frames: [0: header, 1: header], viewportSize: viewport))
+    }
+
+    func testMovePositionIgnoresStationaryHoldAndKeepsLatestViewportPoint() {
+        let start = CGPoint(x: 100, y: 100)
+        var position = NativeStructureMovePosition(start)
+        position.update(CGPoint(x: 103, y: 104))
+        XCTAssertFalse(position.hasMoved)
+        position.update(CGPoint(x: 109, y: 100))
+        XCTAssertTrue(position.hasMoved)
+        position.update(start)
+        XCTAssertEqual(position.location, start)
+        XCTAssertTrue(position.hasMoved)
+    }
+
     func testViewportMoveFindsOriginalCardHalfAndKeepsNearestGapOrder() {
         let frames = [0: CGRect(x: 16, y: 16.4, width: 370, height: 136),
                       1: CGRect(x: 16, y: 162.4, width: 370, height: 136),

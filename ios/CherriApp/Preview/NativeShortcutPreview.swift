@@ -67,6 +67,13 @@ struct NativeShortcutPreview: View {
             let mapped = snapshot.mapped
             let referenceContext = snapshot.referenceContext
             let selected = actions.filter { selectedActionIDs.contains(actionIdentity($0.id)) }.map(\.id)
+            let viewportDrop = NativeStructureViewportDropDelegate(
+                compilationID: compiled.id, session: dragSession,
+                boundary: { index, after in
+                    if index == actions.count, planner != nil { return .end }
+                    return planner?.insertionBoundary(at: index, after: after)
+                }, receive: { requestStructureEdit($0, planner: planner) },
+                receiveCatalog: requestCatalogInsert)
             ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: NativeStructureDropGeometry.rowSpacing) {
@@ -117,23 +124,23 @@ struct NativeShortcutPreview: View {
                 }
                 .padding(16)
             }
+            .modifier(NativeStructureViewportGestures(drop: viewportDrop, moveSource: { index in
+                guard canEdit, isCurrentSource else { return nil }
+                return movePayload(for: index, planner: planner, selected: selected)
+            }))
             .coordinateSpace(name: "nativeShortcutViewport")
             .modifier(NativePreviewScrollInteractionObserver { initialNavigation.userDidScroll() })
-            .onPreferenceChange(NativeStructureRowFrames.self) { dragSession.frames = $0 }
+            .onPreferenceChange(NativeStructureHeaderFrames.self) { dragSession.headerFrames = $0 }
+            .onPreferenceChange(NativeStructureRowFrames.self) {
+                dragSession.frames = $0
+                viewportDrop.refreshMoveHover()
+            }
             .onGeometryChange(for: CGSize.self) { geometry in
                 geometry.size
             } action: { size in
                 dragSession.viewportWidth = size.width
                 dragSession.viewportHeight = size.height
             }
-            .onDrop(of: NativeStructureDropSurface.viewport.registeredKinds.map(\.contentType),
-                    delegate: NativeStructureViewportDropDelegate(
-                        compilationID: compiled.id, session: dragSession,
-                        boundary: { index, after in
-                            if index == actions.count, planner != nil { return .end }
-                            return planner?.insertionBoundary(at: index, after: after)
-                        }, receive: { requestStructureEdit($0, planner: planner) },
-                        receiveCatalog: requestCatalogInsert))
             .task(id: dragSession.scrollDirection) {
                 while !Task.isCancelled, dragSession.hasPayload, dragSession.scrollDirection != 0 {
                     let scrollableCount = actions.count + (planner == nil ? 0 : 1)
@@ -145,6 +152,9 @@ struct NativeShortcutPreview: View {
                 }
             }
             .onAppear { revealInitialAction(snapshot, proxy: proxy) }
+            .onChange(of: canEdit && isCurrentSource && catalogSelection == nil) { _, enabled in
+                if !enabled, dragSession.movePosition != nil { dragSession.finish() }
+            }
             .onChange(of: isCurrentSource) { _, _ in revealInitialAction(snapshot, proxy: proxy) }
             .onChange(of: dragSession.viewportHeight) { _, _ in revealInitialAction(snapshot, proxy: proxy) }
             .onChange(of: compiled.id) { _, _ in
@@ -309,7 +319,6 @@ struct NativeShortcutPreview: View {
             ?? model.displayName
         let hidden = Set(presentation?.structuralParameterKeys ?? ["UUID", "GroupingIdentifier", "WFControlFlowMode", "CustomOutputName"])
         let keys = action.parameters.keys.filter { !hidden.contains($0) }.sorted()
-        let dragged = selected.contains(action.id) ? selected : [action.id]
         return ActionBlockView(
             action: model,
             title: title,
@@ -324,10 +333,11 @@ struct NativeShortcutPreview: View {
                     .disabled(catalogSelection != nil)
             ),
             transformHeader: { header in
-                AnyView(header.modifier(NativeStructureDragSource(
-                    payload: NativeStructureDragPayload(compilationID: compiled.id, index: action.id,
-                                                        indices: dragged.count > 1 ? dragged : nil),
-                    enabled: catalogSelection == nil && planner?.canEditSelection(dragged) == true, session: dragSession)))
+                if let payload = movePayload(for: action.id, planner: planner, selected: selected) {
+                    AnyView(header.modifier(NativeStructureDragSource(payload: payload, session: dragSession)))
+                } else {
+                    header
+                }
             }
         )
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -340,6 +350,13 @@ struct NativeShortcutPreview: View {
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(selectedActionIDs.contains(actionIdentity(action.id)) ? .isSelected : [])
         .accessibilityIdentifier("nativeAction_\(action.id)")
+    }
+
+    private func movePayload(for index: Int, planner: NativeShortcutStructureEditor?,
+                             selected: [Int]) -> NativeStructureDragPayload? {
+        let indices = selected.contains(index) ? selected : [index]
+        guard catalogSelection == nil, planner?.canEditSelection(indices) == true else { return nil }
+        return .init(compilationID: compiled.id, index: index, indices: indices.count > 1 ? indices : nil)
     }
 
     private func actionControls(_ action: NativeShortcutAction,

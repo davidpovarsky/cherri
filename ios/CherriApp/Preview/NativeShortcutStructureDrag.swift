@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 import CoreTransferable
 
@@ -40,9 +41,12 @@ final class NativeStructureDragSession: ObservableObject {
     @Published private(set) var scrollDirection = 0
     private(set) var sessionID: UUID?
     private var dropClaim = NativeStructureDropClaim()
+    private(set) var movePosition: NativeStructureMovePosition?
     var frames: [Int: CGRect] = [:]
+    var headerFrames: [Int: NativeStructureMeasuredHeader] = [:]
     var viewportWidth: CGFloat = 0
     var viewportHeight: CGFloat = 0
+    var viewportSize: CGSize { .init(width: viewportWidth, height: viewportHeight) }
 
     func begin(_ value: NativeStructureDragPayload) -> NSItemProvider {
         let provider = beginProvider(data: try? JSONEncoder().encode(value),
@@ -61,12 +65,7 @@ final class NativeStructureDragSession: ObservableObject {
     }
 
     private func beginProvider(data: Data?, contentType: UTType) -> NSItemProvider {
-        let id = UUID()
-        sessionID = id
-        dropClaim = .init()
-        hover = nil
-        hoverFromViewport = false
-        scrollDirection = 0
+        let id = start()
         let provider = NativeStructureItemProvider()
         provider.registerDataRepresentation(forTypeIdentifier: contentType.identifier, visibility: .ownProcess) { completion in
             completion(data, nil)
@@ -78,10 +77,41 @@ final class NativeStructureDragSession: ObservableObject {
         return provider
     }
 
+    private func start() -> UUID {
+        let id = UUID()
+        sessionID = id
+        dropClaim = .init()
+        movePosition = nil
+        leaveViewport()
+        return id
+    }
+
+    func beginMove(_ value: NativeStructureDragPayload, at point: CGPoint, compilationID: UUID) -> UUID? {
+        guard !hasPayload, value.compilationID == compilationID else { return nil }
+        let id = start()
+        movePosition = .init(point)
+        payload = value
+        return id
+    }
+
+    func updateMove(at point: CGPoint, id: UUID) {
+        guard id == sessionID else { return }
+        movePosition?.update(point)
+    }
+
+    func releaseMove(id: UUID, compilationID: UUID, boundary: NativeStructureInsertionBoundary,
+                     receive: (NativeStructureOperation) -> Bool) -> Bool {
+        guard id == sessionID, movePosition?.hasMoved == true, let payload,
+              beginDrop(payload, compilationID: compilationID) else { return false }
+        defer { finishDrop(id: id) }
+        return receive(payload.operation(at: boundary))
+    }
+
     func finish(id: UUID? = nil) {
         guard id == nil || (id == sessionID && !dropClaim.isPending) else { return }
         sessionID = nil
         dropClaim = .init()
+        movePosition = nil
         payload = nil
         catalogPayload = nil
         hover = nil
@@ -158,18 +188,49 @@ struct NativeStructureRowFrames: PreferenceKey {
     }
 }
 
+struct NativeStructureMeasuredHeader: Equatable {
+    let compilationID: UUID
+    let frame: CGRect
+}
+
+struct NativeStructureHeaderFrames: PreferenceKey {
+    static var defaultValue: [Int: NativeStructureMeasuredHeader] = [:]
+    static func reduce(value: inout [Int: NativeStructureMeasuredHeader],
+                       nextValue: () -> [Int: NativeStructureMeasuredHeader]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, latest in latest })
+    }
+}
+
 struct NativeStructureDragSource: ViewModifier {
     let payload: NativeStructureDragPayload
-    let enabled: Bool
     @ObservedObject var session: NativeStructureDragSession
 
-    @ViewBuilder
     func body(content: Content) -> some View {
-        if enabled {
-            content
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-                .onDrag { session.begin(payload) } preview: {
+        content
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+            .modifier(SourceInteraction(payload: payload, session: session))
+            .accessibilityElement(children: .contain)
+            .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
+            .accessibilityIdentifier("nativeActionDrag_\(payload.index)")
+    }
+
+    private struct SourceInteraction: ViewModifier {
+        let payload: NativeStructureDragPayload
+        let session: NativeStructureDragSession
+
+        func body(content: Content) -> some View {
+            if #available(iOS 18.0, *) {
+                content.background {
+                    GeometryReader { geometry in
+                        Color.clear.preference(key: NativeStructureHeaderFrames.self,
+                            value: [payload.index: .init(compilationID: payload.compilationID,
+                                frame: geometry.frame(in: .named("nativeShortcutViewport")))])
+                    }
+                    .accessibilityHidden(true)
+                }
+            } else {
+                content.onDrag { session.begin(payload) } preview: {
                     VStack(alignment: .leading, spacing: 6) {
                         content
                         if payload.actionIndices.count > 1 {
@@ -178,11 +239,7 @@ struct NativeStructureDragSource: ViewModifier {
                     }
                     .padding(10).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                 }
-                .accessibilityElement(children: .contain)
-                .accessibilityHint(NativePreviewControlText.text("Drag to another action, or use Action options to move it."))
-                .accessibilityIdentifier("nativeActionDrag_\(payload.index)")
-        } else {
-            content
+            }
         }
     }
 }
@@ -287,6 +344,7 @@ private struct NativeStructureDropReceiver {
     let session: NativeStructureDragSession
 
     func validatedKind(info: DropInfo) -> NativeStructureDropKind? {
+        guard session.movePosition == nil else { return nil }
         guard (session.payload?.compilationID ?? session.catalogPayload?.compilationID) == compilationID else { return nil }
         return surface.validatedKind(session.kind) { info.hasItemsConforming(to: [$0.contentType]) }
     }
@@ -303,9 +361,7 @@ private struct NativeStructureDropReceiver {
                 guard session.sessionID == dropID,
                       let data, let payload = try? JSONDecoder().decode(NativeStructureDragPayload.self, from: data),
                       payload == expected, session.accepts(payload, compilationID: compilationID) else { return }
-                _ = receive(payload.actionIndices.count == 1
-                    ? .moveTo(payload.index, boundary: boundary)
-                    : .moveSelection(payload.actionIndices, boundary: boundary))
+                _ = receive(payload.operation(at: boundary))
             }
         }
         return true
@@ -344,9 +400,11 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
 
     func validateDrop(info: DropInfo) -> Bool { receiver.validatedKind(info: info) != nil }
     func dropEntered(info: DropInfo) {
+        guard session.movePosition == nil else { return }
         updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
     }
     func dropUpdated(info: DropInfo) -> DropProposal? {
+        guard session.movePosition == nil else { return DropProposal(operation: .cancel) }
         let kind = receiver.validatedKind(info: info)
         let hasTarget = updateHover(at: info.location, acceptsDrop: kind != nil)
         if kind == .move && hasTarget { return DropProposal(operation: .move) }
@@ -354,12 +412,14 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
         if kind == .catalog { return DropProposal(operation: .copy) }
         return DropProposal(operation: .cancel)
     }
-    func dropExited(info: DropInfo) { session.leaveViewport() }
+    func dropExited(info: DropInfo) {
+        if session.movePosition == nil { session.leaveViewport() }
+    }
     func performDrop(info: DropInfo) -> Bool {
-        let kind = session.kind
+        guard let kind = receiver.validatedKind(info: info) else { return false }
         let target = target(at: info.location, kind: kind)
         session.leaveViewport()
-        guard let kind, let target else { return false }
+        guard let target else { return false }
         switch kind {
         case .move: return receiver.performMove(info: info, boundary: target.boundary, receive: receive)
         case .catalog: return receiver.performCatalogDrop(info: info, boundary: target.boundary, receive: receiveCatalog)
@@ -372,7 +432,7 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
         switch kind {
         case .move:
             markers = NativeStructureDropGeometry.moveMarkers(at: location, frames: session.frames,
-                viewportSize: CGSize(width: session.viewportWidth, height: session.viewportHeight))
+                viewportSize: session.viewportSize)
         case .catalog:
             markers = NativeStructureDropGeometry.gapMarkers(at: location, frames: session.frames,
                 viewportHeight: session.viewportHeight)
@@ -399,5 +459,118 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
                          location: CGPoint(x: location.x - frame.minX, y: location.y - frame.minY),
                          fromViewport: true)
         return true
+    }
+
+    func refreshMoveHover() {
+        guard let position = session.movePosition, position.hasMoved else { return }
+        guard NativeStructureDropGeometry.contains(position.location, in: session.viewportSize) else {
+            session.leaveViewport()
+            return
+        }
+        updateHover(at: position.location, acceptsDrop: true)
+    }
+
+    @discardableResult
+    func finishMove(id: UUID, at point: CGPoint, acceptsSource: Bool) -> Bool {
+        guard id == session.sessionID else { return false }
+        defer { session.finish(id: id) }
+        session.updateMove(at: point, id: id)
+        guard acceptsSource, let target = target(at: point, kind: .move) else { return false }
+        return session.releaseMove(id: id, compilationID: compilationID, boundary: target.boundary,
+                                   receive: receive)
+    }
+}
+
+private extension NativeStructureDragPayload {
+    func operation(at boundary: NativeStructureInsertionBoundary) -> NativeStructureOperation {
+        actionIndices.count == 1 ? .moveTo(index, boundary: boundary) : .moveSelection(actionIndices, boundary: boundary)
+    }
+}
+
+@MainActor
+struct NativeStructureViewportGestures: ViewModifier {
+    let drop: NativeStructureViewportDropDelegate
+    let moveSource: (Int) -> NativeStructureDragPayload?
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onDrop(of: [NativeCatalogDragPayload.contentType], delegate: drop)
+                .gesture(NativeStructureMoveGesture(drop: drop, moveSource: moveSource))
+        } else {
+            content.onDrop(of: NativeStructureDropSurface.viewport.registeredKinds.map(\.contentType), delegate: drop)
+        }
+    }
+}
+
+/// Attach to the viewport, so scrolling can recycle the source row while the
+/// same hold gesture still owns its exact source and release.
+@available(iOS 18.0, *)
+@MainActor
+private struct NativeStructureMoveGesture: UIGestureRecognizerRepresentable {
+    let drop: NativeStructureViewportDropDelegate
+    let moveSource: (Int) -> NativeStructureDragPayload?
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator {
+        Coordinator(source: self, converter: converter)
+    }
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let recognizer = UILongPressGestureRecognizer()
+        recognizer.minimumPressDuration = 0.5
+        recognizer.delegate = context.coordinator
+        return recognizer
+    }
+
+    func updateUIGestureRecognizer(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        context.coordinator.source = self
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        let coordinator = context.coordinator
+        let point = context.converter.location(in: .named("nativeShortcutViewport"))
+        let session = drop.session
+        switch recognizer.state {
+        case .began:
+            guard let payload = payload(at: point) else { return }
+            coordinator.id = session.beginMove(payload, at: point, compilationID: drop.compilationID)
+        case .changed:
+            guard let id = coordinator.id, id == session.sessionID else { return }
+            session.updateMove(at: point, id: id)
+            drop.refreshMoveHover()
+        case .ended:
+            guard let id = coordinator.id else { return }
+            coordinator.id = nil
+            let acceptsSource = session.payload.flatMap { moveSource($0.index) } != nil
+            drop.finishMove(id: id, at: point, acceptsSource: acceptsSource)
+        case .cancelled, .failed:
+            if let id = coordinator.id { session.finish(id: id) }
+            coordinator.id = nil
+        default:
+            break
+        }
+    }
+
+    private func payload(at point: CGPoint) -> NativeStructureDragPayload? {
+        let session = drop.session
+        guard !session.hasPayload else { return nil }
+        let frames = session.headerFrames.filter { $0.value.compilationID == drop.compilationID }.mapValues(\.frame)
+        guard let index = NativeStructureDropGeometry.header(at: point, frames: frames,
+                                                             viewportSize: session.viewportSize) else { return nil }
+        return moveSource(index)
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var source: NativeStructureMoveGesture
+        var id: UUID?
+        let converter: CoordinateSpaceConverter
+
+        init(source: NativeStructureMoveGesture, converter: CoordinateSpaceConverter) {
+            self.source = source
+            self.converter = converter
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            source.payload(at: converter.location(in: .named("nativeShortcutViewport"))) != nil
+        }
     }
 }
