@@ -2,10 +2,11 @@ package main
 
 import (
 	"encoding/json"
-	"howett.net/plist"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"howett.net/plist"
 )
 
 func TestP15R06ProductionImportFormats(t *testing.T) {
@@ -50,5 +51,34 @@ func TestP15R06ProductionImportFormats(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestP15R06MobileImportRequiresWorkflowActionArray(t *testing.T) {
+	var unrelated = map[string]any{"CFBundleIdentifier": "com.example.app"}
+	var emptyWorkflow = baseTestHeader()
+	emptyWorkflow["WFWorkflowActions"] = []any{}
+
+	for _, fixture := range []struct {
+		name      string
+		root      map[string]any
+		format    int
+		wantError string
+	}{
+		{"unrelated XML plist", unrelated, plist.XMLFormat, "This property list does not contain an Apple Shortcuts workflow."},
+		{"unrelated binary plist", unrelated, plist.BinaryFormat, "This property list does not contain an Apple Shortcuts workflow."},
+		{"header without action array", baseTestHeader(), plist.XMLFormat, "This property list does not contain an Apple Shortcuts workflow."},
+		{"empty Shortcut", emptyWorkflow, plist.XMLFormat, ""},
+	} {
+		t.Run(fixture.name, func(t *testing.T) {
+			var data = buildNativePlistBytes(t, fixture.root, fixture.format)
+			var response = decompileForMobilePreservingWorkflow(data, fixture.name)
+			if response.OK != (fixture.wantError == "") || response.Error != fixture.wantError {
+				t.Fatalf("mobile import result: ok=%v error=%q, want error=%q", response.OK, response.Error, fixture.wantError)
+			}
+			if fixture.wantError != "" && response.Source != "" {
+				t.Fatal("rejected file produced Cherri source")
+			}
+		})
 	}
 }

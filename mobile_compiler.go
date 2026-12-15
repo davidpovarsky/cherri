@@ -415,6 +415,15 @@ func decompileForMobilePreservingWorkflow(plistBytes []byte, requestedName strin
 	if err != nil {
 		return mobileCompileResponse{OK: false, Name: normalizedMobileName(requestedName), Error: err.Error()}
 	}
+	// Empty Shortcuts still have an action array. Without that key, the
+	// hybrid round trip would invent one and report an unrelated parity error.
+	if !original.HasActionsKey {
+		return mobileCompileResponse{
+			OK:    false,
+			Name:  normalizedMobileName(requestedName),
+			Error: "This property list does not contain an Apple Shortcuts workflow.",
+		}
+	}
 	var semantic = decompileForMobile(plistBytes, requestedName)
 	if semantic.OK {
 		var rebuilt = compileForMobileMode(semantic.Source, requestedName, string(MobileCompileModeLegacy), false)
