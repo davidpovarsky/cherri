@@ -1,5 +1,5 @@
 import 'preview-shortcut/css';
-import { primitiveParameterPresentation, uniquePrimitiveContainer, prepareEditableScalar } from './primitive-parameter-editing.mjs';
+import { parseNumericParameterEdit, primitiveParameterPresentation, uniquePrimitiveContainer, prepareEditableScalar } from './primitive-parameter-editing.mjs';
 import { ShortcutPreview, registerActionMetadata } from 'preview-shortcut';
 
 type CherriPreviewWindow = Window & {
@@ -208,8 +208,9 @@ function bindPrimitiveActionParameters(card: HTMLElement, action: any, actionInd
       }
 
       if (typeof value === 'number') {
-        const number = Number(edited);
-        if (!Number.isFinite(number) || (Number.isInteger(value) && !Number.isInteger(number))) {
+        const valueType = Number.isInteger(value) ? 'integer' : 'real';
+        const number = parseNumericParameterEdit(edited, valueType);
+        if (number === null) {
           element.textContent = rendered;
           return;
         }
@@ -217,7 +218,7 @@ function bindPrimitiveActionParameters(card: HTMLElement, action: any, actionInd
           kind: 'actionParameter',
           actionIndex,
           key,
-          valueType: Number.isInteger(value) ? 'integer' : 'real',
+          valueType,
           value: number,
         });
         return;
