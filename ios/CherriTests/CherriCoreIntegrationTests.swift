@@ -62,6 +62,27 @@ final class CherriCoreIntegrationTests: XCTestCase {
         XCTAssertFalse(rebuiltActions.isEmpty)
     }
 
+    func testWorkspaceShortcutImportRebuildsInDefaultV2() async throws {
+        let workflow: [String: Any] = [
+            "WFWorkflowActions": [[
+                "WFWorkflowActionIdentifier": "is.workflow.actions.wait",
+                "WFWorkflowActionParameters": ["WFDelayTime": 7]
+            ]],
+            "WFWorkflowClientVersion": "4000",
+            "WFWorkflowTypes": [] as [String]
+        ]
+        let data = try PropertyListSerialization.data(fromPropertyList: workflow, format: .xml, options: 0)
+        let source = try await CherriCompiler.decompile(plist: data, name: "Imported Wait", forWorkspaceV2: true)
+        let rebuilt = try await CherriCompiler.compile(source: source, name: "Imported Wait")
+        let actions = try XCTUnwrap(try propertyList(rebuilt.plist)["WFWorkflowActions"] as? [[String: Any]])
+        let action = try XCTUnwrap(actions.first)
+        let parameters = try XCTUnwrap(action["WFWorkflowActionParameters"] as? [String: Any])
+        XCTAssertEqual(rebuilt.actualMode, "v2")
+        XCTAssertEqual(actions.count, 1)
+        XCTAssertEqual(action["WFWorkflowActionIdentifier"] as? String, "is.workflow.actions.wait")
+        XCTAssertEqual(parameters["WFDelayTime"] as? Int, 7)
+    }
+
     func testActionCatalogUsesCompilerDefinitions() async throws {
         _ = try await CherriCompiler.compile(
             source: "show(\"Catalog\")\n",

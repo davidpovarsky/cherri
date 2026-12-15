@@ -1510,6 +1510,8 @@ struct WorkspaceView: View {
     private func importShortcutPlist(from url: URL) async {
         guard !isImporting else { return }
         let request = document.beginEditorAction()
+        let previousMode = languageMode
+        let importedMode: CherriLanguageMode = previousMode == .upstream24 ? .v2 : previousMode
         shortcutImportError = nil
         isImporting = true
         defer { isImporting = false }
@@ -1538,7 +1540,8 @@ struct WorkspaceView: View {
         let source: String
         do {
             let name = url.deletingPathExtension().lastPathComponent
-            source = try await CherriCompiler.decompile(plist: data, name: name)
+            source = try await CherriCompiler.decompile(
+                plist: data, name: name, forWorkspaceV2: importedMode != .legacy)
         } catch {
             guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
             let detail = (error as? CompilationDiagnostic)?.message ?? error.localizedDescription
@@ -1549,9 +1552,14 @@ struct WorkspaceView: View {
             return
         }
 
-        guard !Task.isCancelled, document.acceptsEditorAction(request) else { return }
+        guard !Task.isCancelled, document.acceptsEditorAction(request), languageMode == previousMode else { return }
         do {
-            try sourceEditor.publish(source, actionName: "Import Shortcut")
+            let before = document.sourceUndoSnapshot
+            try sourceEditor.publish(source, actionName: "Import Shortcut", historyRestored: { restored in
+                guard previousMode != importedMode else { return }
+                languageMode = restored.matches(before) ? previousMode : importedMode
+            })
+            languageMode = importedMode
             compiled = nil
             diagnostic = nil
             signedURL = nil
