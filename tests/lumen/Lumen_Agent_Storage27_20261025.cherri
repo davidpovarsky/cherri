@@ -685,7 +685,12 @@ if @lumenUseRegistryCache == false {
     @lumenToolsCache = setValue(@lumenToolsCache,"tools","{@lumenTools}")
     storeValue("lumen.tools.v27","{@lumenToolsCache}",true)
     storeValue("lumen.functionmap.v27","{@lumenFunctionToServer}",true)
-    storeValue("lumen.servers.v27",lumenServerNamesText,true)
+    if lumenServerNamesText {
+        storeValue("lumen.servers.v27",lumenServerNamesText,true)
+    } else {
+        const lumenPreviousServers = getStoredValue("lumen.servers.v27",true)
+        if lumenPreviousServers { deleteStoredValue("lumen.servers.v27",true) }
+    }
     @lumenJsonEmptySeed38 = '{}'
     @lumenRegistryMetaPayload = getDictionary(@lumenJsonEmptySeed38)
     @lumenRegistrySchemaNumber = 3
