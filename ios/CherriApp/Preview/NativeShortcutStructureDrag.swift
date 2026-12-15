@@ -250,7 +250,7 @@ struct NativeStructureActionDropDelegate: DropDelegate {
     }
 
     private func isAfter(_ location: CGPoint) -> Bool {
-        location.y >= (session.frames[index]?.height ?? 44) / 2
+        NativeStructureDropGeometry.isAfterCardMidpoint(location.y, height: session.frames[index]?.height ?? 44)
     }
 
     private func boundary(at location: CGPoint) -> NativeStructureInsertionBoundary? {
@@ -352,20 +352,26 @@ struct NativeStructureViewportDropDelegate: DropDelegate {
     func dropUpdated(info: DropInfo) -> DropProposal? {
         updateHover(at: info.location, acceptsDrop: validateDrop(info: info))
         guard validateDrop(info: info) else { return DropProposal(operation: .cancel) }
-        // Keep the parent's existing proposal while child card delegates own
-        // their interiors. Only performDrop resolves a viewport-only gap.
+        // Card delegates still own interior hover. Resolve the measured card
+        // half only when the viewport itself receives a move release.
         return DropProposal(operation: session.catalogPayload == nil ? .move : .copy)
     }
     func dropExited(info: DropInfo) { session.leaveViewport() }
     func performDrop(info: DropInfo) -> Bool {
-        guard let target = target(at: info.location) else { session.leaveViewport(); return false }
+        let target = target(at: info.location, includeMoveCard: session.payload != nil)
         session.leaveViewport()
+        guard let target else { return false }
         return receiver.performDrop(info: info, boundary: target.boundary)
     }
 
-    private func target(at location: CGPoint) -> (marker: NativeStructureDropMarker, boundary: NativeStructureInsertionBoundary)? {
-        for marker in NativeStructureDropGeometry.gapMarkers(at: location,
-                frames: session.frames, viewportHeight: session.viewportHeight) {
+    private func target(at location: CGPoint, includeMoveCard: Bool = false)
+        -> (marker: NativeStructureDropMarker, boundary: NativeStructureInsertionBoundary)? {
+        let markers = includeMoveCard
+            ? NativeStructureDropGeometry.moveReleaseMarkers(at: location, frames: session.frames,
+                                                             viewportHeight: session.viewportHeight)
+            : NativeStructureDropGeometry.gapMarkers(at: location, frames: session.frames,
+                                                     viewportHeight: session.viewportHeight)
+        for marker in markers {
             if let resolved = boundary(marker.index, marker.after) { return (marker, resolved) }
         }
         return nil

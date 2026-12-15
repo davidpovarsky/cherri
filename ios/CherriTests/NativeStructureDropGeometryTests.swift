@@ -3,6 +3,33 @@ import XCTest
 @testable import Cherri
 
 final class NativeStructureDropGeometryTests: XCTestCase {
+    func testMoveReleaseUsesMeasuredCardHalfAndPreservesMeasuredGaps() {
+        // Viewport-local measurements from the original three-action drag.
+        let frames = [0: CGRect(x: 16, y: 16.4, width: 370, height: 136),
+                      1: CGRect(x: 16, y: 162.4, width: 370, height: 136),
+                      2: CGRect(x: 16, y: 308.4, width: 370, height: 136)]
+        let originalRelease = CGPoint(x: 201, y: 436.4)
+        XCTAssertEqual(NativeStructureDropGeometry.moveReleaseMarkers(at: originalRelease,
+            frames: frames, viewportHeight: 584.7), [.init(index: 2, after: true)])
+        XCTAssertTrue(NativeStructureDropGeometry.gapMarkers(at: originalRelease,
+            frames: frames, viewportHeight: 584.7).isEmpty, "Viewport hover and catalog drops remain gap-only")
+        XCTAssertEqual(NativeStructureDropGeometry.moveReleaseMarkers(at: CGPoint(x: 201, y: 316.4),
+            frames: frames, viewportHeight: 584.7), [.init(index: 2, after: false)])
+        XCTAssertEqual(NativeStructureDropGeometry.moveReleaseMarkers(at: CGPoint(x: 201, y: 301),
+            frames: frames, viewportHeight: 584.7), [.init(index: 1, after: true), .init(index: 2, after: false)])
+    }
+
+    func testMoveReleaseRejectsClippedIndentationAndOverlappingCards() {
+        let child = CGRect(x: 50, y: 70, width: 210, height: 60)
+        let point = CGPoint(x: 100, y: 110)
+        XCTAssertTrue(NativeStructureDropGeometry.moveReleaseMarkers(at: point,
+            frames: [1: child], viewportHeight: 100).isEmpty, "A clipped card cannot receive a release outside the viewport")
+        XCTAssertTrue(NativeStructureDropGeometry.moveReleaseMarkers(at: CGPoint(x: 30, y: 110),
+            frames: [1: child], viewportHeight: 200).isEmpty, "A nested card cannot claim its indentation")
+        XCTAssertTrue(NativeStructureDropGeometry.moveReleaseMarkers(at: point,
+            frames: [1: child, 2: child], viewportHeight: 200).isEmpty, "Ambiguous overlap cannot select an action")
+    }
+
     func testNestedGapKeepsIndentationAndChoosesNearestMeasuredEdge() {
         let parent = CGRect(x: 20, y: 100, width: 240, height: 40)
         let child = CGRect(x: 50, y: 150, width: 210, height: 60)
