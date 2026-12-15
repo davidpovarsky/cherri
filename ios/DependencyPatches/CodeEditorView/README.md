@@ -155,3 +155,28 @@ separate layout, rendering, read-only policy and original class. No source
 copy, text getter override or synchronization of duplicate documents is added.
 The unchanged literal-input control requires the same authored punctuation,
 combining characters, emoji and CRLF bytes through both original views.
+
+
+## Main gutter touch routing
+
+The original Code-pane tap after native Redo still failed its five-second
+keyboard assertion on the accepted editor source. A bounded observation of
+that exact synthetic UI sequence found the real hit at local `(5, 0)`
+(window `(5, 116)`) was the main `GutterView`, and its actual touches retained
+that target while the editor stayed unfocused. The pinned gutter only draws
+line numbers and selection highlights; it has no touch, drag or folding
+handlers. All gutter uses and the background-view insertion helpers were read.
+
+The main UIKit gutter is now noninteractive, allowing UIKit to route hits
+through the decorative overlay. The existing drawing, geometry, input
+gestures, minimap and AppKit paths remain in place. The product adds no
+observation code or explicit first-responder request. The original UI tap,
+keyboard deadline and complete edit/Undo/persistence assertions are the
+acceptance gate on the exact candidate with diagnostics disabled.
+
+An additional isolated hit-target experiment expected the deepest returned
+view to equal the editor. Its text-area positive control instead hit a UIView,
+so that expectation was invalid as an acceptance contract. Its original 0/3
+result, unchanged source and Git commit are retained as diagnostic evidence;
+the three tests are outside this product candidate. No assertion was changed
+to manufacture a passing result. Original UI acceptance is pending.
