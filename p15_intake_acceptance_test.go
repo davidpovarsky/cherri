@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -80,5 +81,68 @@ func TestP15R06MobileImportRequiresWorkflowActionArray(t *testing.T) {
 				t.Fatal("rejected file produced Cherri source")
 			}
 		})
+	}
+}
+
+func TestP15R06MobileWorkspaceImportBuildsV2(t *testing.T) {
+	var wait = map[string]any{
+		"WFWorkflowClientVersion":              "3036.0.4",
+		"WFWorkflowMinimumClientVersion":       uint64(900),
+		"WFWorkflowMinimumClientVersionString": "900",
+		"WFWorkflowTypes":                      []any{},
+		"WFWorkflowActions": []any{map[string]any{
+			"WFWorkflowActionIdentifier": "is.workflow.actions.wait",
+			"WFWorkflowActionParameters": map[string]any{"WFDelayTime": uint64(7)},
+		}},
+	}
+	var empty = deepClonePlistMap(wait)
+	empty["WFWorkflowActions"] = []any{}
+	const mode = string(MobileCompileModeV2)
+	for _, fixture := range []struct {
+		name string
+		root map[string]any
+	}{
+		{"Wait 7", wait},
+		{"Empty Shortcut", empty},
+	} {
+		t.Run(fixture.name, func(t *testing.T) {
+			var raw = buildNativePlistBytes(t, fixture.root, plist.XMLFormat)
+			var imported = decompileForMobileWorkspace(raw, fixture.name)
+			if !imported.OK || imported.Mode != mode || imported.Source == "" {
+				t.Fatalf("workspace import did not produce V2 source: %+v", imported)
+			}
+
+			var request, err = json.Marshal(mobileDocumentCompileRequest{
+				Source:       imported.Source,
+				Name:         fixture.name,
+				Mode:         mode,
+				BuildProfile: BuildProfileDebug,
+				Document:     &mobileDocumentContext{DocumentID: "6717e199-6f91-45c4-8ed7-9a12cb4b1770", Revision: 1},
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			var compiled = compileDocumentForMobile(string(request))
+			if !compiled.OK || compiled.Mode != mode || compiled.PlistBase64 == "" {
+				t.Fatalf("building imported V2 workspace source failed: %+v", compiled)
+			}
+			var data, decodeErr = base64.StdEncoding.DecodeString(compiled.PlistBase64)
+			if decodeErr != nil {
+				t.Fatal(decodeErr)
+			}
+			var actual, parseErr = decodeShortcutRawMap(data)
+			if parseErr != nil {
+				t.Fatal(parseErr)
+			}
+			if !plistValuesStrictlyEqual(fixture.root, actual) {
+				t.Fatalf("workspace Build changed the Shortcut at %s", firstPlistDiffPath(fixture.root, actual, ""))
+			}
+		})
+	}
+
+	var unrelated = buildNativePlistBytes(t, map[string]any{"CFBundleIdentifier": "com.example.app"}, plist.XMLFormat)
+	var rejected = decompileForMobileWorkspace(unrelated, "Info")
+	if rejected.OK || rejected.Mode != mode || rejected.Source != "" || rejected.Error != "This property list does not contain an Apple Shortcuts workflow." {
+		t.Fatalf("workspace import accepted or misclassified an unrelated plist: %+v", rejected)
 	}
 }
