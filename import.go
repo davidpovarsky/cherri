@@ -85,6 +85,9 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	if err != nil {
 		return nil, fmt.Errorf("decode shortcut %s: %w", opts.InputPath, err)
 	}
+	if !doc.HasActionsKey {
+		return nil, errMissingShortcutActions
+	}
 
 	if opts.OutputPath != "" {
 		outputPath = opts.OutputPath

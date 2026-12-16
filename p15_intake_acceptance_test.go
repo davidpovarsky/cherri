@@ -55,7 +55,7 @@ func TestP15R06ProductionImportFormats(t *testing.T) {
 	}
 }
 
-func TestP15R06MobileImportRequiresWorkflowActionArray(t *testing.T) {
+func TestP15R06ImportRequiresWorkflowActionArray(t *testing.T) {
 	var unrelated = map[string]any{"CFBundleIdentifier": "com.example.app"}
 	var emptyWorkflow = baseTestHeader()
 	emptyWorkflow["WFWorkflowActions"] = []any{}
@@ -79,6 +79,32 @@ func TestP15R06MobileImportRequiresWorkflowActionArray(t *testing.T) {
 			}
 			if fixture.wantError != "" && response.Source != "" {
 				t.Fatal("rejected file produced Cherri source")
+			}
+
+			var dir = t.TempDir()
+			var input = filepath.Join(dir, "input.plist")
+			if err := os.WriteFile(input, data, 0644); err != nil {
+				t.Fatal(err)
+			}
+			for _, fidelity := range []string{"lossless", "hybrid", "semantic"} {
+				t.Run(fidelity, func(t *testing.T) {
+					var output = filepath.Join(dir, fidelity+".cherri")
+					var result, err = ExecuteImportPipeline(ImportOptions{
+						InputPath: input, OutputPath: output, Mode: "v2", Fidelity: fidelity,
+					})
+					if fixture.wantError == "" {
+						if err != nil || result.FinalSource == "" {
+							t.Fatalf("could not import an empty Shortcut: %v", err)
+						}
+						return
+					}
+					if err == nil || err.Error() != fixture.wantError || result != nil {
+						t.Fatalf("CLI import got error %v, want %q", err, fixture.wantError)
+					}
+					if _, err = os.Stat(output); !os.IsNotExist(err) {
+						t.Fatalf("rejected file must leave no Cherri output: %v", err)
+					}
+				})
 			}
 		})
 	}

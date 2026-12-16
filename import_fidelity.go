@@ -10,6 +10,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -22,6 +23,8 @@ import (
 	"github.com/electrikmilk/args-parser"
 	"howett.net/plist"
 )
+
+var errMissingShortcutActions = errors.New("This property list does not contain an Apple Shortcuts workflow.")
 
 // Lossless import/compile transient compiler state (reset by resetCompilerState).
 var importedWorkflowHeader map[string]any

@@ -415,7 +415,7 @@ func decodeMobileImportWorkflow(plistBytes []byte) (*NativeShortcutDocument, err
 	// Empty Shortcuts still have an action array. Without that key, the
 	// hybrid round trip would invent one and report an unrelated parity error.
 	if !doc.HasActionsKey {
-		return nil, fmt.Errorf("This property list does not contain an Apple Shortcuts workflow.")
+		return nil, errMissingShortcutActions
 	}
 	return doc, nil
 }
