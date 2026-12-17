@@ -18,6 +18,20 @@ With V2 installed and CHERRI_UPSTREAM_BIN set to the absolute path of
 the resulting cherri-2.4 executable, run
 sh skills/cherri-shortcuts/scripts/test-compiler-pair.sh to exercise both
 compilers and the shared V2 document verification gate.
+
+## Get Shortcuts
+
+This fork extends the 2.4 Shortcuts include with the same optional text
+argument as V2. `getShortcuts()` omits `Folder`. A literal such as
+`getShortcuts("קיצורים שלי")` writes the exact string, including an
+explicitly empty string. A structured picker reference imported as
+`rawAction` stays a native payload instead of becoming a text name or a
+Shortcuts dictionary action. The 2.4 fallback is limited to JSON-compatible
+values. Use V2's lossless import for other plist types.
+
+This describes compiler output only. Whether a device resolves a text
+name, renamed folder, or variable requires separate Apple runtime evidence.
+
 ## iOS editor
 
 Use ios/scripts/build_cherri_core.sh with the Go 1.27 guest toolchain available.

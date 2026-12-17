@@ -2,6 +2,8 @@ package main
 
 import "strings"
 
+const getShortcutsIdentifier = "is.workflow.actions.getmyworkflows"
+
 func defineRawAction() {
 	actions["rawAction"] = &actionDefinition{
 		parameters: []parameterDefinition{
@@ -43,7 +45,17 @@ func defineRawAction() {
 			}
 
 			var params = value.(map[string]interface{})
-			handleRawParams(params)
+			if args[0].value == getShortcutsIdentifier {
+				// A Folder picker reference must not be wrapped as WFDictionaryFieldValue.
+				var folder, present = params["Folder"]
+				delete(params, "Folder")
+				handleRawParams(params)
+				if present {
+					params["Folder"] = folder
+				}
+			} else {
+				handleRawParams(params)
+			}
 
 			return params
 		},

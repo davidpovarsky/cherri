@@ -1281,6 +1281,20 @@ func writeActionOutput(action *ShortcutAction) {
 }
 
 func makeActionCallCode(action *ShortcutAction) string {
+	// An opaque picker reference isn't a text name or a Shortcuts dictionary.
+	// Keep the native payload intact and leave output bookkeeping to the caller.
+	if action.WFWorkflowActionIdentifier == getShortcutsIdentifier {
+		if folder, present := action.WFWorkflowActionParameters["Folder"]; present {
+			if _, text := folder.(string); !text {
+				var params = maps.Clone(action.WFWorkflowActionParameters)
+				delete(params, UUID)
+				delete(params, "CustomOutputName")
+				var raw, err = json.MarshalIndent(params, strings.Repeat("\t", tabLevel), "\t")
+				handle(err)
+				return fmt.Sprintf("rawAction(%q, %s)", getShortcutsIdentifier, raw)
+			}
+		}
+	}
 	var actionCallCode strings.Builder
 	var matchedIdentifier, matchedAction = matchAction(action)
 	if matchedIdentifier == "" {

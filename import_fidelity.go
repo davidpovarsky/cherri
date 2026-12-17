@@ -616,15 +616,13 @@ func mergeWorkflowHeaderMapWithDialect(
 		delete(actMap, "WFWorkflowActionParameters")
 		if len(act.WFWorkflowActionParameters) > 0 {
 			actMap["WFWorkflowActionParameters"] = act.WFWorkflowActionParameters
-		} else if exactParamsPresence != nil {
-			if hasParams, exists := exactParamsPresence[i]; exists {
-				if hasParams {
-					actMap["WFWorkflowActionParameters"] = map[string]any{}
-				}
-			} else if !fillMissingDefaults {
+		} else if hasParams, exists := exactParamsPresence[i]; exists {
+			if hasParams {
 				actMap["WFWorkflowActionParameters"] = map[string]any{}
 			}
-		} else if !fillMissingDefaults {
+		} else if !fillMissingDefaults && act.WFWorkflowActionIdentifier != "is.workflow.actions.getmyworkflows" {
+			// Named getShortcuts() omits the container, just like normal compilation.
+			// An explicit raw empty dictionary still takes precedence above.
 			actMap["WFWorkflowActionParameters"] = map[string]any{}
 		}
 		compiledActions = append(compiledActions, actMap)

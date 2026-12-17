@@ -1158,7 +1158,10 @@ func (ctx *semanticImportContext) synthesizeCanonicalOrSplitAction(idx int, rec 
 }
 
 func (ctx *semanticImportContext) selectOrderedCandidates(idx int, rec NativeActionRecord, cands []ReverseActionCandidate) []ReverseActionCandidate {
-	if !rec.HadParametersKey && !(trelloAbsentParametersCandidate(ctx.Doc.Actions, idx) || instapaperAbsentParametersCandidate(ctx.Doc.Actions, idx)) {
+	// getShortcuts() emits no parameter dictionary when Folder is omitted.
+	// Both dialects still have to reproduce the original wire representation.
+	emptyShortcuts := rec.Identifier == "is.workflow.actions.getmyworkflows" && len(rec.Parameters) == 0
+	if !rec.HadParametersKey && !emptyShortcuts && !(trelloAbsentParametersCandidate(ctx.Doc.Actions, idx) || instapaperAbsentParametersCandidate(ctx.Doc.Actions, idx)) {
 		return nil
 	}
 	if len(cands) == 1 {
