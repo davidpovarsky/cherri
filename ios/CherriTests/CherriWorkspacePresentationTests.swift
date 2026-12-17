@@ -243,6 +243,18 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         }
     }
 
+    /// Only the final poll is retained. A nil count or match was not reached
+    /// because an earlier requirement failed. Never log titles or field values.
+    private struct CompactReadiness {
+        var selectorCount: Int?
+        var segmentCount: Int?
+        var codeTitleMatches: Bool?
+        var previewTitleMatches: Bool?
+        var textViewCount: Int?
+        var scalarMatchCount: Int?
+        var webViewCount: Int?
+    }
+
     func testCompactPaneTransitionsKeepNativeViewsAndDocumentState() async throws {
         // A literal Text action produces the real scalar input used by the
         // native preview. The original selection offset remains six UTF-16 units.
@@ -251,14 +263,29 @@ final class CherriWorkspacePresentationTests: XCTestCase {
         let model = PresentationDocument(source: source)
         let mounted = try mount(CompactPresentationFixture(model: model))
         defer { mounted.close() }
+        var last = CompactReadiness()
         let ready = try await wait(10) {
+            last = CompactReadiness()
             let selectors = self.descendants(UISegmentedControl.self, in: mounted.controller.view)
-            return selectors.count == 1 && selectors[0].numberOfSegments == 2
-                && selectors[0].titleForSegment(at: 0) == "Code"
-                && selectors[0].titleForSegment(at: 1) == "Preview"
-                && !self.descendants(UITextView.self, in: mounted.controller.view).isEmpty
-                && self.nativeScalarFields(fixtureValue, in: mounted.controller.view).count == 1
-                && self.descendants(WKWebView.self, in: mounted.controller.view).isEmpty
+            last.selectorCount = selectors.count
+            guard last.selectorCount == 1 else { return false }
+            last.segmentCount = selectors[0].numberOfSegments
+            guard last.segmentCount == 2 else { return false }
+            last.codeTitleMatches = selectors[0].titleForSegment(at: 0) == "Code"
+            guard last.codeTitleMatches == true else { return false }
+            last.previewTitleMatches = selectors[0].titleForSegment(at: 1) == "Preview"
+            guard last.previewTitleMatches == true else { return false }
+            let textViews = self.descendants(UITextView.self, in: mounted.controller.view)
+            last.textViewCount = textViews.count
+            guard !textViews.isEmpty else { return false }
+            last.scalarMatchCount = self.nativeScalarFields(fixtureValue, in: mounted.controller.view).count
+            guard last.scalarMatchCount == 1 else { return false }
+            let webViews = self.descendants(WKWebView.self, in: mounted.controller.view)
+            last.webViewCount = webViews.count
+            return webViews.isEmpty
+        }
+        if !ready {
+            print("[CHERRI_COMPACT_READINESS] \(last)")
         }
         XCTAssertTrue(ready, "A successful live compilation must prepare one real compact preview without replacing the editor")
         guard ready else { return }
