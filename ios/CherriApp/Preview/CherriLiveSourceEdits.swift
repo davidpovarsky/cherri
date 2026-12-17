@@ -91,6 +91,14 @@ struct CherriLiveSourceEdits {
             throw CompilationDiagnostic(message: response.error ?? Failure.unsupported.localizedDescription,
                                         line: 1, column: 1)
         }
+        if let folder = try NativeFolderSourceEdit(original, index: index, key: key, value: value) {
+            let identifier = try validate(original, index, NativeShortcutFolder.identifierKey, folder.identifierExpression)
+            let edit = try folder.combined(expression: expression, nameSource: authorizedSource, identifier: identifier)
+            let patch = Patch(range: edit.range, replacement: edit.replacement,
+                              scalarKey: Key(actionIndex: index, parameterKey: key), value: value,
+                              isCompleteExpression: true)
+            return try applying(patch, authorizedSource: edit.source, current: current)
+        }
         let entries = original.previewSourceMap?.entries.filter { $0.actionIndex == index } ?? []
         guard entries.count == 1,
               let parameters = entries.first?.parameters.filter({ $0.wireKey == key }),
