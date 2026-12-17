@@ -12,6 +12,7 @@ struct NativeScalarField: View {
     @State private var text: String
     @State private var boolean: Bool
     @FocusState private var focused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(label: String, identifier: String, value: ShortcutPreviewValue,
          isPresented: Bool, options: [String] = [],
@@ -54,14 +55,24 @@ struct NativeScalarField: View {
                 .accessibilityIdentifier(identifier)
             } else {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(label).foregroundStyle(.secondary)
-                    TextField(label, text: immediateText, axis: .vertical)
-                        .textFieldStyle(.roundedBorder)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                        .focused($focused)
-                        .accessibilityLabel(label)
-                        .accessibilityIdentifier(identifier)
+                    let fieldLayout = dynamicTypeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                        : AnyLayout(HStackLayout(spacing: 12))
+                    fieldLayout {
+                        Text(label)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        TextField(label, text: immediateText, axis: .vertical)
+                            .textFieldStyle(.plain)
+                            .padding(.horizontal, 8)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .focused($focused)
+                            .accessibilityLabel(label)
+                            .accessibilityIdentifier(identifier)
+                    }
                     if NativePreviewScalar.parse(text, as: value) == nil {
                         Text(NativePreviewControlText.text("Enter a valid number. Your draft is preserved."))
                             .font(.caption).foregroundStyle(.secondary)

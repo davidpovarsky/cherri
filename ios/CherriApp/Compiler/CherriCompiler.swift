@@ -514,9 +514,9 @@ enum CherriCompiler {
         }.value
     }
 
-    static func decompile(plist: Data, name: String) async throws -> String {
+    static func decompile(plist: Data, name: String, forWorkspaceV2: Bool = false) async throws -> String {
         try await Task.detached(priority: .userInitiated) {
-            try callDecompileBridge(plist: plist, name: name)
+            try callDecompileBridge(plist: plist, name: name, forWorkspaceV2: forWorkspaceV2)
         }.value
     }
 
@@ -745,11 +745,12 @@ enum CherriCompiler {
         )
     }
 
-    private static func callDecompileBridge(plist: Data, name: String) throws -> String {
+    private static func callDecompileBridge(plist: Data, name: String, forWorkspaceV2: Bool) throws -> String {
         let base64 = plist.base64EncodedString()
+        let decompile = forWorkspaceV2 ? CherriDecompilePlistForWorkspace : CherriDecompilePlist
         let resultPointer: UnsafeMutablePointer<CChar>? = base64.withCString { dataPointer in
             name.withCString { namePointer in
-                CherriDecompilePlist(
+                decompile(
                     UnsafeMutablePointer(mutating: dataPointer),
                     UnsafeMutablePointer(mutating: namePointer)
                 )

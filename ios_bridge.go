@@ -89,12 +89,23 @@ func CherriInvalidateAssetCache() *C.char {
 //
 //export CherriDecompilePlist
 func CherriDecompilePlist(plistBase64 *C.char, requestedName *C.char) *C.char {
+	return decompilePlistBridge(plistBase64, requestedName, decompileForMobilePreservingWorkflow)
+}
+
+// CherriDecompilePlistForWorkspace returns verified V2 source for a workspace document.
+//
+//export CherriDecompilePlistForWorkspace
+func CherriDecompilePlistForWorkspace(plistBase64 *C.char, requestedName *C.char) *C.char {
+	return decompilePlistBridge(plistBase64, requestedName, decompileForMobileWorkspace)
+}
+
+func decompilePlistBridge(plistBase64 *C.char, requestedName *C.char, decompile func([]byte, string) mobileCompileResponse) *C.char {
 	encoded := C.GoString(plistBase64)
 	plistBytes, err := base64.StdEncoding.DecodeString(encoded)
 	if err != nil {
 		return encodeMobileResponse(mobileCompileResponse{OK: false, Error: "Invalid base64 Shortcut data."})
 	}
-	return encodeMobileResponse(decompileForMobilePreservingWorkflow(plistBytes, C.GoString(requestedName)))
+	return encodeMobileResponse(decompile(plistBytes, C.GoString(requestedName)))
 }
 
 // CherriActionCatalog returns the action definitions currently available to the compiler.

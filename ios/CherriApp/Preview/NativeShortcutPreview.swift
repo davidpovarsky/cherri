@@ -1,6 +1,60 @@
 import SwiftUI
 import SwiftShortcuts
 import Foundation
+import UIKit
+
+/// The retained SwiftUI pane can be hidden while its UIKit text inputs remain
+/// exposed. Hide their own scroll container without replacing the live fields.
+private struct PreviewScrollAccessibility: UIViewRepresentable {
+    let isPresented: Bool
+
+    final class Anchor: UIView {
+        private weak var hiddenByPreview: UIScrollView?
+        var isPresented = true
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            synchronize()
+        }
+
+        func synchronize() {
+            guard window != nil, !isPresented else {
+                restore()
+                return
+            }
+            var ancestor = superview
+            while let view = ancestor, !(view is UIScrollView) {
+                ancestor = view.superview
+            }
+            let scroll = ancestor as? UIScrollView
+            if scroll !== hiddenByPreview { restore() }
+            guard let scroll, !scroll.accessibilityElementsHidden else { return }
+            scroll.accessibilityElementsHidden = true
+            hiddenByPreview = scroll
+        }
+
+        func restore() {
+            hiddenByPreview?.accessibilityElementsHidden = false
+            hiddenByPreview = nil
+        }
+    }
+
+    func makeUIView(context: Context) -> Anchor {
+        let anchor = Anchor()
+        anchor.isUserInteractionEnabled = false
+        anchor.isPresented = isPresented
+        return anchor
+    }
+
+    func updateUIView(_ view: Anchor, context: Context) {
+        view.isPresented = isPresented
+        view.synchronize()
+    }
+
+    static func dismantleUIView(_ view: Anchor, coordinator: ()) {
+        view.restore()
+    }
+}
 
 /// Every original wire action, including generated Nothing and group markers,
 /// remains visible. Native fields submit only the existing checked edit events.
@@ -54,6 +108,7 @@ struct NativeShortcutPreview: View {
     @StateObject private var dragSession = NativeStructureDragSession()
     @StateObject private var renderCache = NativeShortcutRenderCache()
     @State private var initialNavigation = NativePreviewInitialNavigation()
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let presentation = NativeShortcutPresentation.bundled
 
@@ -77,21 +132,9 @@ struct NativeShortcutPreview: View {
             ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: NativeStructureDropGeometry.rowSpacing) {
-                    selectionToolbar(planner: planner, selected: selected)
+                    selectionToolbar(planner: planner, selected: selected, sourceRegions: sourceRegions)
                     NativeWorkflowSettings(workflow: workflow, onEdit: onEdit)
                         .disabled(catalogSelection != nil)
-                    if !sourceRegions.isEmpty {
-                        Button {
-                            sourceSelection = .init(compiled: compiled, regions: sourceRegions)
-                        } label: {
-                            Label(NativePreviewControlText.text("Script Parameters"), systemImage: "slider.horizontal.3")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .modifier(CherriEditorControlStyle())
-                        .accessibilityHint(NativePreviewControlText.text("Open the parameters found in the original script."))
-                        .accessibilityIdentifier("nativeSourceParameters")
-                        .disabled(catalogSelection != nil)
-                    }
                     ForEach(actions.map { IdentifiedAction(id: actionIdentity($0.id), action: $0) }) { item in
                         let action = item.action
                         card(action, planner: planner, selected: selected, mapped: mapped[action.id] ?? [],
@@ -123,6 +166,10 @@ struct NativeShortcutPreview: View {
                     }
                 }
                 .padding(16)
+                .background {
+                    PreviewScrollAccessibility(isPresented: isPresented)
+                        .allowsHitTesting(false)
+                }
             }
             .modifier(NativeStructureViewportGestures(drop: viewportDrop, moveSource: { index in
                 guard canEdit, isCurrentSource else { return nil }
@@ -323,7 +370,7 @@ struct NativeShortcutPreview: View {
             action: model,
             title: title,
             headerMinimumHeight: 44,
-            icon: AnyView(NativeActionIcon(identifier: action.identifier)),
+            icon: AnyView(NativeActionIcon(identifier: action.identifier, size: 28)),
             accessory: AnyView(actionControls(action, planner: planner, selected: selected, mapped: mapped)
                 .disabled(catalogSelection != nil)),
             content: keys.isEmpty && mapped.isEmpty ? nil : AnyView(
@@ -363,39 +410,44 @@ struct NativeShortcutPreview: View {
                                 planner: NativeShortcutStructureEditor?, selected: [Int],
                                 mapped: [NativeSourceExpressionIndex.Region]) -> some View {
         HStack(spacing: 0) {
-                if isSelectingActions, planner?.canEdit(action.id) == true {
-                    selectionButton(index: action.id)
+            if isSelectingActions, planner?.canEdit(action.id) == true {
+                selectionButton(index: action.id)
+            }
+            if !mapped.isEmpty {
+                Button {
+                    sourceSelection = .init(compiled: compiled, regions: mapped, direct: true)
+                } label: {
+                    actionControlIcon("curlybraces")
                 }
-                if !mapped.isEmpty {
-                    Button {
-                        sourceSelection = .init(compiled: compiled, regions: mapped, direct: true)
-                    } label: {
-                        Image(systemName: "curlybraces").frame(minWidth: 44, minHeight: 44)
+                .buttonStyle(.plain)
+                .accessibilityLabel(NativePreviewControlText.text("Edit script parameters"))
+                .accessibilityHint(NativePreviewControlText.text("Open the original source parameters for this action."))
+                .accessibilityIdentifier("nativeSourceAction_\(action.id)")
+            }
+            if let planner, planner.canEdit(action.id) {
+                Menu {
+                    structureMenu(indices: selected.contains(action.id) ? selected : [action.id],
+                                  planner: planner, actionIndex: action.id)
+                    Button(NativeInteractionText.text("Select Actions"), systemImage: "checkmark.circle") {
+                        isSelectingActions = true
+                        selectedActionIDs.insert(actionIdentity(action.id))
                     }
-                    .modifier(CherriEditorControlStyle())
-                    .accessibilityLabel(NativePreviewControlText.text("Edit script parameters"))
-                    .accessibilityHint(NativePreviewControlText.text("Open the original source parameters for this action."))
-                    .accessibilityIdentifier("nativeSourceAction_\(action.id)")
+                } label: {
+                    actionControlIcon("ellipsis")
                 }
-                if let planner, planner.canEdit(action.id) {
-                    Menu {
-                        structureMenu(indices: selected.contains(action.id) ? selected : [action.id],
-                                      planner: planner, actionIndex: action.id)
-                        Button(NativeInteractionText.text("Select Actions"), systemImage: "checkmark.circle") {
-                            isSelectingActions = true
-                            selectedActionIDs.insert(actionIdentity(action.id))
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis")
-                            .font(.body.weight(.semibold))
-                            .frame(minWidth: 44, minHeight: 44)
-                    }
-                    .modifier(CherriEditorControlStyle())
-                    .accessibilityLabel(NativePreviewControlText.text("Action options"))
-                    .accessibilityHint(NativePreviewControlText.text("Move, duplicate, or delete this action when its source allows editing."))
-                    .accessibilityIdentifier("nativeActionOptions_\(action.id)")
-                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(NativePreviewControlText.text("Action options"))
+                .accessibilityHint(NativePreviewControlText.text("Move, duplicate, or delete this action when its source allows editing."))
+                .accessibilityIdentifier("nativeActionOptions_\(action.id)")
+            }
         }
+    }
+
+    private func actionControlIcon(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.subheadline.weight(.semibold))
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
     }
 
     private func selectionButton(index: Int) -> some View {
@@ -404,35 +456,62 @@ struct NativeShortcutPreview: View {
             let id = actionIdentity(index)
             if !selectedActionIDs.insert(id).inserted { selectedActionIDs.remove(id) }
         } label: {
-            Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                .frame(minWidth: 44, minHeight: 44)
+            actionControlIcon(selected ? "checkmark.circle.fill" : "circle")
+                .foregroundStyle(.tint)
         }
-        .modifier(CherriEditorControlStyle())
+        .buttonStyle(.plain)
         .accessibilityLabel(NativeInteractionText.text(selected ? "Deselect action" : "Select action"))
         .accessibilityValue(NativeInteractionText.text(selected ? "Selected" : "Not selected"))
         .accessibilityIdentifier("nativeActionSelect_\(index)")
     }
 
-    private func selectionToolbar(planner: NativeShortcutStructureEditor?, selected: [Int]) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Button(NativeInteractionText.text("Add Action"), systemImage: "plus") {
+    private func selectionToolbar(planner: NativeShortcutStructureEditor?, selected: [Int],
+                                  sourceRegions: [NativeSourceExpressionIndex.Region]) -> some View {
+        let controlsLayout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 12))
+        return VStack(alignment: .leading, spacing: 6) {
+            controlsLayout {
+                Button {
                     catalogDetent = .medium
                     catalogSelection = .init(compilationID: compiled.id)
+                } label: {
+                    Label(NativeInteractionText.text("Add Action"), systemImage: "plus")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .modifier(CherriEditorControlStyle())
                 .disabled(planner == nil || catalog.isEmpty || catalogSelection != nil)
                 .accessibilityIdentifier("nativeCatalogOpen")
-                Spacer()
-                Button(NativeInteractionText.text(isSelectingActions ? "Done Selecting" : "Select Actions")) {
+                if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                if !sourceRegions.isEmpty {
+                    Button {
+                        sourceSelection = .init(compiled: compiled, regions: sourceRegions)
+                    } label: {
+                        Label(NativePreviewControlText.text("Script Parameters"), systemImage: "slider.horizontal.3")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(NativePreviewControlText.text("Script Parameters"))
+                    .accessibilityHint(NativePreviewControlText.text("Open the parameters found in the original script."))
+                    .accessibilityIdentifier("nativeSourceParameters")
+                    .disabled(catalogSelection != nil)
+                }
+                Button {
                     isSelectingActions.toggle()
                     if !isSelectingActions { selectedActionIDs.removeAll() }
+                } label: {
+                    Text(NativeInteractionText.text(isSelectingActions ? "Done Selecting" : "Select Actions"))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .modifier(CherriEditorControlStyle())
                 .accessibilityIdentifier("nativeSelectionToggle")
                 .disabled(catalogSelection != nil)
             }
-            .frame(minHeight: 44)
+            .font(.subheadline.weight(.semibold))
+            .buttonStyle(.borderless)
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
             if isSelectingActions {
                 HStack {
                     Text(NativeInteractionText.selected(selected.count)).font(.subheadline)
@@ -650,7 +729,7 @@ private struct NativeWorkflowSettings: View {
     ]
 
     var body: some View {
-        DisclosureGroup(NativePreviewControlText.text("Workflow Settings")) {
+        DisclosureGroup {
             ForEach(options) { option in
                 let values = workflow[option.surface ? "WFQuickActionSurfaces" : "WFWorkflowTypes"] as? [String] ?? []
                 Toggle(NativePreviewControlText.text(option.title), isOn: Binding(get: { values.contains(option.value) }, set: { enabled in
@@ -661,9 +740,12 @@ private struct NativeWorkflowSettings: View {
                 }))
                 .accessibilityIdentifier("nativeWorkflow_\(option.id)")
             }
+        } label: {
+            Text(NativePreviewControlText.text("Workflow Settings"))
+                .frame(minHeight: 44)
         }
-        .padding(14)
-        .background(.background, in: RoundedRectangle(cornerRadius: 15))
+        .font(.subheadline)
+        .padding(.horizontal, 6)
         .accessibilityIdentifier("nativeWorkflowSettings")
     }
 }

@@ -407,11 +407,24 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	return response
 }
 
+func decodeMobileImportWorkflow(plistBytes []byte) (*NativeShortcutDocument, error) {
+	var doc, err = DecodeNativeShortcutDocument(plistBytes)
+	if err != nil {
+		return nil, err
+	}
+	// Empty Shortcuts still have an action array. Without that key, the
+	// hybrid round trip would invent one and report an unrelated parity error.
+	if !doc.HasActionsKey {
+		return nil, fmt.Errorf("This property list does not contain an Apple Shortcuts workflow.")
+	}
+	return doc, nil
+}
+
 // Native editing keeps the familiar semantic source when it reproduces the
 // complete workflow. Otherwise the original verified hybrid importer preserves
 // native identities and metadata while retaining qualified natural calls.
 func decompileForMobilePreservingWorkflow(plistBytes []byte, requestedName string) mobileCompileResponse {
-	var original, err = DecodeNativeShortcutDocument(plistBytes)
+	var original, err = decodeMobileImportWorkflow(plistBytes)
 	if err != nil {
 		return mobileCompileResponse{OK: false, Name: normalizedMobileName(requestedName), Error: err.Error()}
 	}
@@ -429,6 +442,33 @@ func decompileForMobilePreservingWorkflow(plistBytes []byte, requestedName strin
 		}
 	}
 	return decompileForMobileWithOptions(plistBytes, requestedName, string(MobileCompileModeLegacy), "hybrid")
+}
+
+func decompileForMobileWorkspace(plistBytes []byte, requestedName string) mobileCompileResponse {
+	var name = normalizedMobileName(requestedName)
+	const mode = string(MobileCompileModeV2)
+	var doc, err = decodeMobileImportWorkflow(plistBytes)
+	if err != nil {
+		return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: mode}
+	}
+	return renderMobileHybridImport(doc, name, mode)
+}
+
+func renderMobileHybridImport(doc *NativeShortcutDocument, name string, mode string) mobileCompileResponse {
+	var plan, err = PlanHybridImportForMode(doc, mode)
+	if err != nil {
+		return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: mode}
+	}
+	var src string
+	if mode == string(MobileCompileModeLegacy) {
+		src, err = RenderHybridLegacySource(doc, plan)
+	} else {
+		src, err = RenderHybridV2Source(doc, plan)
+	}
+	if err != nil {
+		return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: mode}
+	}
+	return mobileCompileResponse{OK: true, Name: name, Source: src, Mode: mode}
 }
 
 func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode string, fidelity string) mobileCompileResponse {
@@ -469,20 +509,7 @@ func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode
 	}
 
 	if f == "hybrid" {
-		plan, err := PlanHybridImportForMode(doc, m)
-		if err != nil {
-			return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: m}
-		}
-		var src string
-		if m == "legacy" {
-			src, err = RenderHybridLegacySource(doc, plan)
-		} else {
-			src, err = RenderHybridV2Source(doc, plan)
-		}
-		if err != nil {
-			return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: m}
-		}
-		return mobileCompileResponse{OK: true, Name: name, Source: src, Mode: m}
+		return renderMobileHybridImport(doc, name, m)
 	}
 
 	// semantic + v2
