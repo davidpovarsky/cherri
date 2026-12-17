@@ -23,14 +23,15 @@ compilers and the shared V2 document verification gate.
 
 This fork extends the 2.4 Shortcuts include with the same optional text
 argument as V2. `getShortcuts()` omits `Folder`. A literal such as
-`getShortcuts("קיצורים שלי")` writes the exact string, including an
-explicitly empty string. A structured picker reference imported as
-`rawAction` stays a native payload instead of becoming a text name or a
-Shortcuts dictionary action. The 2.4 fallback is limited to JSON-compatible
-values. Use V2's lossless import for other plist types.
+`getShortcuts("קיצורים שלי")` writes a folder object with a `DisplayString`.
+For a known ID, use `getShortcuts("lumen", identifier: "…")` in V2 or
+`getShortcuts("lumen", "…")` in Legacy and 2.4. An empty identifier removes
+the optional `Identifier` when renaming. Do not supply an identifier alone.
 
-This describes compiler output only. Whether a device resolves a text
-name, renamed folder, or variable requires separate Apple runtime evidence.
+The macOS 27 picker accepts both named object shapes. Actual resolution of
+renamed, deleted or duplicate folders still requires device testing. Historical
+scalar folders and unknown object shapes use raw import. The 2.4 fallback is
+limited to JSON-compatible values. Use V2's lossless import for other plist types.
 
 ## iOS editor
 

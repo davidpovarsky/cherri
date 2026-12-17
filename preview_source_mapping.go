@@ -138,7 +138,7 @@ func previewCandidateFromWritesWithLiteralPolicy(parameters map[string]any, iden
 			span.End.ByteOffset > callSpan.End.ByteOffset || span.Start.ByteOffset >= span.End.ByteOffset {
 			continue
 		}
-		value, exists := parameters[key]
+		value, exists := previewWireValue(identifier, parameters, key)
 		// Retain only a private candidate until the original parser can
 		// compare this precise authored literal with the actual scalar wire.
 		_, plainString := value.(string)
@@ -192,7 +192,7 @@ func finalizePreviewSourceMap(filePath, content string, profile BuildProfile, pl
 			entry := previewSourceEntry{ActionIndex: index, ActionIdentifier: candidate.identifier,
 				CallStart: span.Start.ByteOffset, CallEnd: span.End.ByteOffset, Parameters: []previewSourceParameter{}}
 			for key, argument := range candidate.arguments {
-				if value, exists := action.WFWorkflowActionParameters[key]; exists &&
+				if value, exists := previewWireValue(candidate.identifier, action.WFWorkflowActionParameters, key); exists &&
 					(previewEditableScalar(value) || (candidate.allowLiteralText && previewAuthoredLiteralText(content, argument.Start.ByteOffset, argument.End.ByteOffset, value))) {
 					entry.Parameters = append(entry.Parameters, previewSourceParameter{
 						WireKey: key, ArgumentStart: argument.Start.ByteOffset, ArgumentEnd: argument.End.ByteOffset,
@@ -234,6 +234,25 @@ func previewMapIntegrity(mapping previewSourceMap) string {
 	mapping.IntegritySHA256 = ""
 	data, _ := json.Marshal(mapping) // Only strings, integers and slices of those fields.
 	return previewBytesSHA(data)
+}
+
+// Only project the two scalar fields of an exact named Shortcuts folder.
+// Unknown picker states and historical scalar folders stay read-only.
+func previewWireValue(identifier string, parameters map[string]any, key string) (any, bool) {
+	if identifier == "is.workflow.actions.getmyworkflows" && (key == "Folder" || key == "Folder.Identifier") {
+		folder, ok := shortcutsFolderFields(parameters["Folder"])
+		if _, conflict := parameters["Folder.Identifier"]; !ok || conflict {
+			return nil, false
+		}
+		field := "DisplayString"
+		if key == "Folder.Identifier" {
+			field = "Identifier"
+		}
+		value, exists := folder[field]
+		return value, exists
+	}
+	value, exists := parameters[key]
+	return value, exists
 }
 
 func previewEditableWireKey(key string) bool {
@@ -398,7 +417,7 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 				return request.Source, fmt.Errorf("native preview source map contains an invalid or ambiguous argument origin")
 			}
 			previousKey = parameter.WireKey
-			value, exists := parameters[parameter.WireKey]
+			value, exists := previewWireValue(entry.ActionIdentifier, parameters, parameter.WireKey)
 			if !exists || !(previewEditableScalar(value) || (version == functionPreviewSourceMapVersion &&
 				previewAuthoredLiteralText(request.Source, parameter.ArgumentStart, parameter.ArgumentEnd, value))) {
 				return request.Source, fmt.Errorf("native preview mapped parameter is missing or read-only")

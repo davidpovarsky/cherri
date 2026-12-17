@@ -13,14 +13,14 @@ func TestCompatGetShortcutsFolderRoundTrip(t *testing.T) {
 	defer resetParser()
 	loadStandardActions()
 	var calls []string
-	var folders = []any{nil, "My Shortcuts", "קיצורים שלי", "", map[string]any{"unknownRef": "fixture", "nested": map[string]any{"label": "תיקייה"}}}
+	var folders = []any{nil, map[string]any{"DisplayString": "lumen"}, map[string]any{"DisplayString": "קיצורים שלי"}, map[string]any{"DisplayString": ""}, map[string]any{"DisplayString": "lumen", "Identifier": "00000000-0000-4000-8000-000000000001"}, "lumen", map[string]any{"unknownRef": "fixture", "nested": map[string]any{"label": "תיקייה"}}}
 	for _, folder := range folders {
 		var params = map[string]any{}
 		if folder != nil {
 			params["Folder"] = folder
 		}
 		var call = makeActionCallCode(&ShortcutAction{WFWorkflowActionIdentifier: getShortcutsIdentifier, WFWorkflowActionParameters: params})
-		if _, opaque := folder.(map[string]any); opaque {
+		if len(calls) >= 5 {
 			if !strings.HasPrefix(call, "rawAction(") {
 				t.Fatalf("expected opaque fallback: %s", call)
 			}

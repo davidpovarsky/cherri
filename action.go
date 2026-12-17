@@ -481,6 +481,9 @@ func getActionParametersWithOrigins(arguments []actionArgument, observe func(int
 			return params
 		}
 		makeActionParamsWithOrigins(arguments, params, observe)
+		if currentAction.definition.identifier == "getmyworkflows" {
+			encodeShortcutsFolder(params)
+		}
 	}
 
 	return params

@@ -1285,7 +1285,13 @@ func makeActionCallCode(action *ShortcutAction) string {
 	// Keep the native payload intact and leave output bookkeeping to the caller.
 	if action.WFWorkflowActionIdentifier == getShortcutsIdentifier {
 		if folder, present := action.WFWorkflowActionParameters["Folder"]; present {
-			if _, text := folder.(string); !text {
+			if fields, ok := shortcutsFolderFields(folder); ok {
+				var args = decompValue(fields["DisplayString"])
+				if id, hasID := fields["Identifier"]; hasID {
+					args += ", " + decompValue(id)
+				}
+				return "getShortcuts(" + args + ")"
+			} else {
 				var params = maps.Clone(action.WFWorkflowActionParameters)
 				delete(params, UUID)
 				delete(params, "CustomOutputName")

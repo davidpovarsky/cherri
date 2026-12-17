@@ -76,6 +76,13 @@ type ActionFacet struct {
 }
 
 var facets = map[string]ActionFacet{
+	"getShortcuts": {
+		// The native picker consumes an object with literal display name and optional ID.
+		ParamAcceptedFormsOverrides: map[string][]string{
+			"folder":     {"literal"},
+			"identifier": {"literal"},
+		},
+	},
 	"sendMailDraft": {
 		// Native Date field references use the original text-token carrier.
 		// Literal dates and direct attachments retain exact native fallback.

@@ -2416,6 +2416,19 @@ func makeActionCallCode(action *ShortcutAction) string {
 		matchedIdentifier, matchedAction = matchAction(action)
 	}
 
+	if matchedIdentifier == "getShortcuts" {
+		if raw, present := action.WFWorkflowActionParameters["Folder"]; present {
+			fields, ok := shortcutsFolderFields(raw)
+			if !ok {
+				return makeRawAction(action)
+			}
+			args := decompValue(fields["DisplayString"])
+			if id, hasID := fields["Identifier"]; hasID {
+				args += ", " + decompValue(id)
+			}
+			return "getShortcuts(" + args + ")"
+		}
+	}
 	if !isActionRepresentable(action, &matchedAction) {
 		actionCallCode.WriteString(makeRawAction(action))
 		return actionCallCode.String()

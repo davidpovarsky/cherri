@@ -34,6 +34,19 @@ var fileLabelsMap = map[string]int{
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"getShortcuts": {
+		makeParams: func(args []actionArgument) map[string]any {
+			var params = map[string]any{}
+			if len(args) > 0 && args[0].valueType != Nil {
+				params["Folder"] = argumentValue(args, 0)
+			}
+			if len(args) > 1 && args[1].valueType != Nil {
+				params["Folder.Identifier"] = argumentValue(args, 1)
+			}
+			encodeShortcutsFolder(params)
+			return params
+		},
+	},
 	"createAlarm": {
 		check: func(args []actionArgument, _ *actionDefinition) {
 			if len(args) < 4 || args[3].valueType == Nil {

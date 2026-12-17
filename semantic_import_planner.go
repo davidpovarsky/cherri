@@ -1225,6 +1225,22 @@ func requiredParamsPresent(wire map[string]any, reqKeys []string) bool {
 }
 
 func (ctx *semanticImportContext) synthesizeCallFromCandidate(rec NativeActionRecord, cand ReverseActionCandidate) (string, string, bool) {
+	if cand.CallableName == "getShortcuts" {
+		if _, present := rec.Parameters["Folder.Identifier"]; present {
+			return "", "", false
+		}
+		if raw, present := rec.Parameters["Folder"]; present {
+			folder, ok := shortcutsFolderFields(raw)
+			if !ok {
+				return "", "", false
+			}
+			rec.Parameters = deepClonePlistMap(rec.Parameters)
+			rec.Parameters["Folder"] = folder["DisplayString"]
+			if identifier, hasID := folder["Identifier"]; hasID {
+				rec.Parameters["Folder.Identifier"] = identifier
+			}
+		}
+	}
 	if isCompilerConstructOnlyIdentifier(cand.CallableName) {
 		return "", "", false
 	}

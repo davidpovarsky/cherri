@@ -20,8 +20,8 @@ enum shortcutDetail {
 	'Name',
 }
 
-// [Doc]: Get Shortcuts: Get all of the Shortcuts on the device.
-action 'getmyworkflows' getShortcuts(text ?folder: 'Folder'): array
+// [Doc]: Get Shortcuts: Get all shortcuts or select a folder by display name and optional identifier.
+action internal 'getmyworkflows' getShortcuts(text ?folder: 'Folder', text ?identifier): array
 
 // [Doc]: Get Shortcut Detail: Get a detail about a Shortcut.
 action 'properties.workflow' getShortcutDetail(variable shortcut: 'WFInput', shortcutDetail detail: 'WFContentItemPropertyName')
