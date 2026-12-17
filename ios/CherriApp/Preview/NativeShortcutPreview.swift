@@ -1,6 +1,60 @@
 import SwiftUI
 import SwiftShortcuts
 import Foundation
+import UIKit
+
+/// The retained SwiftUI pane can be hidden while its UIKit text inputs remain
+/// exposed. Hide their own scroll container without replacing the live fields.
+private struct PreviewScrollAccessibility: UIViewRepresentable {
+    let isPresented: Bool
+
+    final class Anchor: UIView {
+        private weak var hiddenByPreview: UIScrollView?
+        var isPresented = true
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            synchronize()
+        }
+
+        func synchronize() {
+            guard window != nil, !isPresented else {
+                restore()
+                return
+            }
+            var ancestor = superview
+            while let view = ancestor, !(view is UIScrollView) {
+                ancestor = view.superview
+            }
+            let scroll = ancestor as? UIScrollView
+            if scroll !== hiddenByPreview { restore() }
+            guard let scroll, !scroll.accessibilityElementsHidden else { return }
+            scroll.accessibilityElementsHidden = true
+            hiddenByPreview = scroll
+        }
+
+        func restore() {
+            hiddenByPreview?.accessibilityElementsHidden = false
+            hiddenByPreview = nil
+        }
+    }
+
+    func makeUIView(context: Context) -> Anchor {
+        let anchor = Anchor()
+        anchor.isUserInteractionEnabled = false
+        anchor.isPresented = isPresented
+        return anchor
+    }
+
+    func updateUIView(_ view: Anchor, context: Context) {
+        view.isPresented = isPresented
+        view.synchronize()
+    }
+
+    static func dismantleUIView(_ view: Anchor, coordinator: ()) {
+        view.restore()
+    }
+}
 
 /// Every original wire action, including generated Nothing and group markers,
 /// remains visible. Native fields submit only the existing checked edit events.
@@ -112,6 +166,10 @@ struct NativeShortcutPreview: View {
                     }
                 }
                 .padding(16)
+                .background {
+                    PreviewScrollAccessibility(isPresented: isPresented)
+                        .allowsHitTesting(false)
+                }
             }
             .modifier(NativeStructureViewportGestures(drop: viewportDrop, moveSource: { index in
                 guard canEdit, isCurrentSource else { return nil }
