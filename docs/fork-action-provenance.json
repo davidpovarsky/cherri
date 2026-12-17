@@ -51,20 +51,28 @@
       "upstreamLocation": "actions/shortcuts.cherri",
       "forkLocations": [
         "actions/shortcuts.cherri",
+        "action.go",
+        "shortcuts_folder.go",
+        "decompile.go",
+        "preview_source_mapping.go",
+        "tools/language-schema/main.go",
         "semantic_import_planner.go",
         "import_fidelity.go",
         "compat/cherri-2.4/actions/shortcuts.cherri",
+        "compat/cherri-2.4/actions_std.go",
+        "compat/cherri-2.4/shortcuts_folder.go",
         "compat/cherri-2.4/decompile.go",
         "compat/cherri-2.4/raw_actions.go"
       ],
       "firstForkCommit": "3079a9590d5771e01feaa79014076e7813bae9a0",
-      "change": "Added optional folder text keyed by Folder. Omitting the argument keeps the original unfiltered action.",
-      "reason": "Keep the fork's two compiler profiles consistent for literal folder names and preserve opaque folder references on import.",
-      "evidence": "shortcuts_folder_test.go and compat/cherri-2.4/shortcuts_folder_test.go cover synthetic round trips. They do not establish Apple picker behavior.",
-      "notes": ["The 2.4 raw fallback targets JSON-compatible references. Native runtime resolution of text and variable values remains unverified."],
+      "change": "Encode Folder as a named object with DisplayString and optional Identifier. Omitting the argument keeps the original unfiltered action.",
+      "reason": "The native picker rejects a bare scalar. Preserve historical and unrecognized Folder values as raw input.",
+      "evidence": "macOS 27 WFWorkflowFolderPickerParameter state probe (account-folder-2201) accepted named objects with or without Identifier. shortcuts_folder_test.go and compat/cherri-2.4/shortcuts_folder_test.go verify synthetic round trips.",
+      "notes": ["The 2.4 raw fallback targets JSON-compatible references. Acceptance by the picker does not establish on-device folder resolution."],
       "supersededByUpstream": null,
       "history": [
-        "eb4570581fd6514c1e20b4b914deb06c226c51df preserved omitted parameters on named import, extended the bundled 2.4 profile and retained structured Folder payloads through rawAction."
+        "eb4570581fd6514c1e20b4b914deb06c226c51df preserved omitted parameters on named import, extended the bundled 2.4 profile and retained structured Folder payloads through rawAction.",
+        "8b60229691476161df7379606dad85333281cbf3 added named object encoding, exact import and source-map support for folder literals."
       ]
     },
     {
