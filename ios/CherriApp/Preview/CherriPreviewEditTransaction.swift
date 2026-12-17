@@ -48,13 +48,20 @@ struct CherriPreviewEditTransaction {
         }
         // Both dialects edit the original source through the compiler's
         // same-build spans. Reconstructing it from a plist loses authored text.
-        let response = try await operations.editSource(original, index, key, Self.expression(for: value))
+        let expression = Self.expression(for: value)
+        let response = try await operations.editSource(original, index, key, expression)
         guard !Task.isCancelled, isCurrent() else { return false }
-        guard response.ok, let source = response.source else {
+        guard response.ok, var source = response.source else {
             throw CompilationDiagnostic(
                 message: "Visual edit cannot safely update this source (\(response.error ?? "unsupported parameter")). Source preserved.",
                 line: 1, column: 1
             )
+        }
+        if let folder = try NativeFolderSourceEdit(original, index: index, key: key, value: value) {
+            let identifier = try await operations.editSource(original, index, NativeShortcutFolder.identifierKey,
+                                                              folder.identifierExpression)
+            guard !Task.isCancelled, isCurrent() else { return false }
+            source = try folder.combined(expression: expression, nameSource: source, identifier: identifier).source
         }
         guard !Task.isCancelled, isCurrent() else { return false }
         let request = original.sourceRequest.replacingSource(source)
@@ -92,5 +99,66 @@ struct CherriPreviewEditTransaction {
         case .bool(let b):
             return b ? "true" : "false"
         }
+    }
+}
+
+/// Both arguments must be authorized against the same original compilation.
+/// Keep the exact bytes between them, including dialect-specific labels and comments.
+struct NativeFolderSourceEdit {
+    let bytes: Data
+    let nameRange: Range<Int>
+    let identifierRange: Range<Int>
+    let identifierExpression: String
+
+    init?(_ original: CompiledShortcut, index: Int, key: String, value: ShortcutPreviewValue) throws {
+        guard key == NativeShortcutFolder.key,
+              let entries = original.previewSourceMap?.entries.filter({ $0.actionIndex == index }),
+              entries.count == 1, let entry = entries.first,
+              entry.actionIdentifier == NativeShortcutFolder.action else { return nil }
+        guard let root = try PropertyListSerialization.propertyList(from: original.plist, format: nil) as? [String: Any],
+              let actions = root["WFWorkflowActions"] as? [[String: Any]], actions.indices.contains(index),
+              actions[index]["WFWorkflowActionIdentifier"] as? String == entry.actionIdentifier,
+              let parameters = actions[index]["WFWorkflowActionParameters"] as? [String: Any],
+              let folder = NativeShortcutFolder(parameters[key]),
+              case .string(let name) = value else { throw ShortcutPlistEditor.EditError.invalidShortcut }
+        guard folder.identifier != nil else { return nil }
+        let source = Data(original.sourceRequest.source.utf8)
+        func range(for wireKey: String) throws -> Range<Int> {
+            let matches = entry.parameters.filter { $0.wireKey == wireKey }
+            guard matches.count == 1, let argument = matches.first,
+                  0 <= entry.callStart, entry.callStart <= argument.argumentStart,
+                  argument.argumentStart < argument.argumentEnd, argument.argumentEnd <= entry.callEnd,
+                  entry.callEnd <= source.count else { throw ShortcutPlistEditor.EditError.invalidShortcut }
+            return argument.argumentStart..<argument.argumentEnd
+        }
+        bytes = source
+        nameRange = try range(for: key)
+        identifierRange = try range(for: NativeShortcutFolder.identifierKey)
+        guard !nameRange.overlaps(identifierRange) else { throw ShortcutPlistEditor.EditError.invalidShortcut }
+        // An empty identifier literal explicitly omits the ID in both dialects.
+        identifierExpression = folder.name.utf8.elementsEqual(name.utf8)
+            ? String(decoding: source[identifierRange], as: UTF8.self) : "\"\""
+    }
+
+    func combined(expression: String, nameSource: String, identifier: CherriSourceEditResponse) throws
+        -> (range: Range<Int>, replacement: Data, source: String) {
+        var named = bytes
+        named.replaceSubrange(nameRange, with: expression.utf8)
+        var identified = bytes
+        identified.replaceSubrange(identifierRange, with: identifierExpression.utf8)
+        guard named.elementsEqual(nameSource.utf8), identifier.ok,
+              let idSource = identifier.source, identified.elementsEqual(idSource.utf8) else {
+            throw ShortcutPlistEditor.EditError.invalidShortcut
+        }
+        let start = min(nameRange.lowerBound, identifierRange.lowerBound)
+        let end = max(nameRange.upperBound, identifierRange.upperBound)
+        if nameRange.lowerBound < identifierRange.lowerBound {
+            identified.replaceSubrange(nameRange, with: expression.utf8)
+            named = identified
+        } else {
+            named.replaceSubrange(identifierRange, with: identifierExpression.utf8)
+        }
+        let replacement = named.subdata(in: start..<(named.count - (bytes.count - end)))
+        return (start..<end, replacement, String(decoding: named, as: UTF8.self))
     }
 }

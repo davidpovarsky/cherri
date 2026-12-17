@@ -547,7 +547,10 @@ struct NativeShortcutPreview: View {
             }, id: \.self) { key in
                 let label = parameterTitle(key, descriptor: definition, metadata: actionMetadata, entries: entries)
                 if let value = action.parameters[key] {
-                    if let scalar = NativePreviewScalar.decode(value) {
+                    let isFolder = action.identifier == NativeShortcutFolder.action && key == NativeShortcutFolder.key
+                    let scalar = isFolder ? NativeShortcutFolder(value).map { ShortcutPreviewValue.string($0.name) }
+                                          : NativePreviewScalar.decode(value)
+                    if let scalar {
                         NativeScalarField(label: label,
                                           identifier: "nativeParameter_\(action.id)_\(key)",
                                           value: scalarValues[.init(actionIndex: action.id, parameterKey: key)] ?? scalar,
@@ -558,7 +561,7 @@ struct NativeShortcutPreview: View {
                                             entries: entries, mapped: mapped, sourceMap: compiled.previewSourceMap)) { edited in
                             onEdit(.actionParameter(actionIndex: action.id, key: key, value: edited))
                         }
-                    } else if key != "WFItems", let rich = NativeRichValue.decode(value, context: referenceContext) {
+                    } else if !isFolder, key != "WFItems", let rich = NativeRichValue.decode(value, context: referenceContext) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(label).foregroundStyle(.secondary)
                             NativeRichValueView(value: rich, onJump: onJump,
@@ -570,9 +573,11 @@ struct NativeShortcutPreview: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(label).foregroundStyle(.secondary)
                             NativeReadOnlyValue(value: value)
-                            Text(NativePreviewControlText.text("Edit this structured value in Code; its source is preserved."))
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
+                            if !isFolder {
+                                Text(NativePreviewControlText.text("Edit this structured value in Code; its source is preserved."))
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                         .accessibilityIdentifier("nativeStructuredParameter_\(action.id)_\(key)")
                     }

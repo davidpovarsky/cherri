@@ -22,6 +22,32 @@ enum ShortcutPreviewEdit: Equatable {
     case actionParameter(actionIndex: Int, key: String, value: ShortcutPreviewValue)
 }
 
+/// Get My Shortcuts stores its folder as an INObject, even without an ID.
+/// Unrecognized object payloads must survive as opaque values.
+struct NativeShortcutFolder {
+    static let action = "is.workflow.actions.getmyworkflows"
+    static let key = "Folder"
+    static let identifierKey = "Folder.Identifier"
+
+    let name: String
+    let identifier: String?
+
+    init?(_ value: Any?) {
+        guard let object = value as? [String: String],
+              let name = object["DisplayString"],
+              object.keys.allSatisfy({ $0 == "DisplayString" || $0 == "Identifier" }) else { return nil }
+        if let id = object["Identifier"], UUID(uuidString: id) == nil { return nil }
+        self.name = name
+        identifier = object["Identifier"]
+    }
+
+    func renamed(to newName: String) -> [String: String] {
+        var object = ["DisplayString": newName]
+        if name.utf8.elementsEqual(newName.utf8) { object["Identifier"] = identifier }
+        return object
+    }
+}
+
 enum ShortcutPlistEditor {
     enum EditError: LocalizedError {
         case invalidShortcut
@@ -71,7 +97,14 @@ enum ShortcutPlistEditor {
 
             var action = actions[actionIndex]
             var parameters = action["WFWorkflowActionParameters"] as? [String: Any] ?? [:]
-            parameters[key] = value.propertyListValue
+            if action["WFWorkflowActionIdentifier"] as? String == NativeShortcutFolder.action,
+               key == NativeShortcutFolder.key {
+                guard let folder = NativeShortcutFolder(parameters[key]),
+                      case .string(let name) = value else { throw EditError.invalidShortcut }
+                parameters[key] = folder.renamed(to: name)
+            } else {
+                parameters[key] = value.propertyListValue
+            }
             action["WFWorkflowActionParameters"] = parameters
             actions[actionIndex] = action
             shortcut["WFWorkflowActions"] = actions
