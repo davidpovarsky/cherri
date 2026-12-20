@@ -26,6 +26,7 @@ var (
 
 func captureCompilerBaselines() {
 	captureBaselineOnce.Do(func() {
+		registerITorahActions()
 		baselineActions = maps.Clone(actions)
 		baselineEnumerations = maps.Clone(enumerations)
 		baselineCategoriesLen = len(actionCategories)

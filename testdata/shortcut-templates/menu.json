@@ -1,0 +1,30 @@
+{
+  "kind": "native-menu",
+  "title": "Lorvex",
+  "options": [
+    {
+      "label": "Browse",
+      "options": [
+        {
+          "label": "Tasks",
+          "actions": [
+            {
+              "id": "lorvex.SearchLorvexTasksIntent",
+              "args": [
+                "Today"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tags",
+          "actions": [
+            {
+              "id": "lorvex.ListLorvexTagsIntent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

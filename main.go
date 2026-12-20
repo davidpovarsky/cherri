@@ -57,6 +57,13 @@ func compileLegacyCLIFile(path string) {
 }
 
 func main() {
+	if args.Using("shortcut-template") {
+		if err := writeShortcutTemplate(args.Value("shortcut-template"), os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "Shortcut template:", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if HandleLanguageV2CLI() {
 		os.Exit(0)
 	}
