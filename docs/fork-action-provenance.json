@@ -10441,6 +10441,358 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "maayanotGetAppWindowLocation",
+      "identifier": "com.davidpovarsky.chavrusatext.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Maayanot in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/9342fcee1301369cb9d4d055d5a4286b1f91c853/Maktabah.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maayanotGetAppWindowDetails",
+      "identifier": "com.davidpovarsky.chavrusatext.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Maayanot in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/9342fcee1301369cb9d4d055d5a4286b1f91c853/Maktabah.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "asufaGetAppWindowLocation",
+      "identifier": "com.itorah.vreader.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Asufa (TestFlight) in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/Configuration/TestFlight.xcconfig",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "asufaGetAppWindowDetails",
+      "identifier": "com.itorah.vreader.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Asufa (TestFlight) in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/Configuration/TestFlight.xcconfig",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "asufaStandardGetAppWindowLocation",
+      "identifier": "com.vreader.app.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Asufa (standard build) in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/vreader.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "asufaStandardGetAppWindowDetails",
+      "identifier": "com.vreader.app.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Asufa (standard build) in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/vreader.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "navonGetAppWindowLocation",
+      "identifier": "com.itorah.chavrusachat.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Navon in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/45ee59822901ac1ebd700ff31231f0f4534a6441/AI_HLY.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "navonGetAppWindowDetails",
+      "identifier": "com.itorah.chavrusachat.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Navon in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/45ee59822901ac1ebd700ff31231f0f4534a6441/AI_HLY.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "notebookGetAppWindowLocation",
+      "identifier": "com.davidpovarsky.NotebookHebrew.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Notebook in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/0ff48ddf7c83babdbd22fb603bb7898c3505891d/Config/Shared.xcconfig",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "notebookGetAppWindowDetails",
+      "identifier": "com.davidpovarsky.NotebookHebrew.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Notebook in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/0ff48ddf7c83babdbd22fb603bb7898c3505891d/Config/Shared.xcconfig",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "pinkhaGetAppWindowLocation",
+      "identifier": "io.anytype.app.NA6HPWARQ2.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Pinkha in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/anytype-swift/blob/4c689c4b5795c6ca79f746184110a8796839af5e/Config/Signing/MiniAppsOwner.xcconfig",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "pinkhaGetAppWindowDetails",
+      "identifier": "io.anytype.app.NA6HPWARQ2.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Pinkha in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/anytype-swift/blob/4c689c4b5795c6ca79f746184110a8796839af5e/Config/Signing/MiniAppsOwner.xcconfig",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "tosafimGetAppWindowLocation",
+      "identifier": "com.itorah.hanlinminiapps.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Tosafim in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/c92b6e1db1b83ba8d24fea275635b3a3c93732ec/AI_HLY.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "tosafimGetAppWindowDetails",
+      "identifier": "com.itorah.hanlinminiapps.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Tosafim in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/c92b6e1db1b83ba8d24fea275635b3a3c93732ec/AI_HLY.xcodeproj/project.pbxproj",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "nivGetAppWindowLocation",
+      "identifier": "com.shahidy.iikb.GetAppWindowLocation",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowLocation for Niv in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/iikb/blob/4c0a73fe157f1cc06db180ecab84c7cbee503a20/xtool.yml",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "nivGetAppWindowDetails",
+      "identifier": "com.shahidy.iikb.GetAppWindowDetails",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "2daf41bca04d64d7c794a738381486f3f4e068c3",
+      "change": "Register GetAppWindowDetails for Niv in the shared compiler and template catalog.",
+      "reason": "Author shortcuts with typed window geometry from the host app.",
+      "evidence": "https://github.com/davidpovarsky/iikb/blob/4c0a73fe157f1cc06db180ecab84c7cbee503a20/xtool.yml",
+      "notes": [
+        "Host bundle is source-backed. Shared action and property IDs come from Apple-extracted SDK probe metadata.",
+        "Authored workflow was compiled and its descriptors and typed property references were decoded. Live replay remains unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
