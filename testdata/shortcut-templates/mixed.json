@@ -1,0 +1,28 @@
+{
+  "kind": "mixed-menu",
+  "title": "Lorvex",
+  "picker": "kit.iTorahShowMixedMenuIntent",
+  "options": [
+    {
+      "label": "Tasks",
+      "actions": [
+        {
+          "id": "lorvex.SearchLorvexTasksIntent",
+          "args": [
+            "Today"
+          ]
+        }
+      ],
+      "type": "rich"
+    },
+    {
+      "label": "Tags",
+      "actions": [
+        {
+          "id": "lorvex.ListLorvexTagsIntent"
+        }
+      ],
+      "type": "vcard"
+    }
+  ]
+}

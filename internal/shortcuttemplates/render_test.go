@@ -88,3 +88,30 @@ func TestTemplateErrorsDoNotLeakPartialSource(t *testing.T) {
 		}
 	}
 }
+
+func TestNativeBindings(t *testing.T) {
+	entity := Param{Type: "variable", SwiftType: "Task"}
+	producer := Action{Output: "variable", SwiftType: "Task"}
+	if v, e := renderValue(map[string]any{"shortcutInput": true}, entity, "", Action{}, nil); e != nil || v != "ShortcutInput" {
+		t.Fatalf("%s: %v", v, e)
+	}
+	if v, e := renderValue(map[string]any{"previous": true}, entity, "step1", producer, &arguments{}); e != nil || v != "step1" {
+		t.Fatalf("%s: %v", v, e)
+	}
+	for _, value := range []any{"text", false, json.Number("0"), map[string]any{"argument": "task"}, map[string]any{"shortcutInput": true}} {
+		if _, e := renderValue(value, entity, "", Action{}, &arguments{}); e == nil {
+			t.Fatalf("accepted %v as task", value)
+		}
+	}
+	if _, e := renderValue(map[string]any{"previous": true}, entity, "step1", Action{Output: "variable", SwiftType: "[Task]"}, nil); e == nil {
+		t.Fatal("accepted list as task")
+	}
+	for _, tc := range []struct {
+		v         any
+		typ, want string
+	}{{false, "bool", "false"}, {json.Number("0"), "number", "0"}, {"", "text", `""`}} {
+		if v, e := renderValue(tc.v, Param{Type: tc.typ}, "", Action{}, nil); e != nil || v != tc.want {
+			t.Fatalf("%s: %v", v, e)
+		}
+	}
+}

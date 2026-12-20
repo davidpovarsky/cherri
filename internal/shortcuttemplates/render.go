@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+
+	"github.com/electrikmilk/cherri/internal/language/syntax"
 )
 
 type Plan struct {
@@ -38,11 +40,7 @@ func (r *renderer) variable() string {
 	return fmt.Sprintf("step%d", r.serial)
 }
 
-// Cherri v2 ordinary strings do not interpolate. JSON quoting also escapes controls.
-func quote(s string) string {
-	var b, _ = json.Marshal(s)
-	return string(b)
-}
+func quote(s string) string { return syntax.QuoteStringLiteral(s) }
 
 func Render(plan Plan, resolve func(string) (Action, error)) (string, error) {
 	var title = strings.TrimSpace(plan.Title)
@@ -69,7 +67,11 @@ func Render(plan Plan, resolve func(string) (Action, error)) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return "shortcut " + quote(title) + " {}\n" + body, nil
+	metadata := "{}"
+	if plan.Kind == "smcp-server" {
+		metadata = `{ noInput: "WFWorkflowNoInputBehaviorContinue" }`
+	}
+	return "shortcut " + quote(title) + " " + metadata + "\n" + body, nil
 }
 
 func (r *renderer) steps(steps []Step, args *arguments) (string, error) {
@@ -78,6 +80,7 @@ func (r *renderer) steps(steps []Step, args *arguments) (string, error) {
 	}
 	var b strings.Builder
 	var previous string
+	var producer Action
 	for i, step := range steps {
 		var a, err = r.resolve(step.ID)
 		if err != nil {
@@ -94,7 +97,7 @@ func (r *renderer) steps(steps []Step, args *arguments) (string, error) {
 				}
 				continue
 			}
-			var v, e = renderValue(step.Args[j], p, previous, args)
+			var v, e = renderValue(step.Args[j], p, previous, producer, args)
 			if e != nil {
 				return "", fmt.Errorf("%s.%s: %w", step.ID, p.Name, e)
 			}
@@ -103,6 +106,7 @@ func (r *renderer) steps(steps []Step, args *arguments) (string, error) {
 		previous = ""
 		if a.Output != "" && (args != nil && i == len(steps)-1 || i+1 < len(steps) && usesPrevious(steps[i+1])) {
 			previous = r.variable()
+			producer = a
 			fmt.Fprintf(&b, "let %s = ", previous)
 		}
 		fmt.Fprintf(&b, "%s(%s)\n", a.Name, strings.Join(params, ", "))
@@ -125,24 +129,47 @@ func usesPrevious(step Step) bool {
 	return false
 }
 
-func renderValue(value any, p Param, previous string, args *arguments) (string, error) {
+func renderValue(value any, p Param, previous string, producer Action, args *arguments) (string, error) {
 	switch v := value.(type) {
 	case map[string]any:
 		if len(v) == 1 {
 			if previous != "" && v["previous"] == true {
+				if producer.Output != p.Type || (p.Type == "variable" && strings.TrimSuffix(producer.SwiftType, "?") != strings.TrimSuffix(p.SwiftType, "?")) {
+					return "", fmt.Errorf("previous result %s cannot supply %s", producer.SwiftType, p.SwiftType)
+				}
 				return previous, nil
 			}
-			if name, ok := v["argument"].(string); ok && args != nil {
+			if args == nil && v["shortcutInput"] == true {
+				return "ShortcutInput", nil
+			}
+			if name, ok := v["argument"].(string); ok && args != nil && p.Type != "variable" {
 				return args.bind(name, p.Type)
 			}
 		}
 	case string:
-		return quote(v), nil
+		if p.Type == "text" {
+			return quote(v), nil
+		}
 	case bool:
-		return strconv.FormatBool(v), nil
+		if p.Type == "bool" {
+			return strconv.FormatBool(v), nil
+		}
 	case json.Number, float64, int:
-		var encoded, err = json.Marshal(v)
-		return string(encoded), err
+		encoded, err := json.Marshal(v)
+		if err != nil {
+			return "", err
+		}
+		if p.Type == "float" {
+			return string(encoded), nil
+		}
+		if p.Type == "number" {
+			if _, err := strconv.ParseInt(string(encoded), 10, 64); err == nil {
+				return string(encoded), nil
+			}
+		}
 	}
-	return "", fmt.Errorf("expected a literal, an available previous result or an SMCP argument")
+	if p.Type == "variable" {
+		return "", fmt.Errorf("native %s needs a matching previous result or menu shortcutInput", p.SwiftType)
+	}
+	return "", fmt.Errorf("expected %s literal or compatible binding", p.Type)
 }
