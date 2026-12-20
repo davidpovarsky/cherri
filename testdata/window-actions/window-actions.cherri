@@ -1,0 +1,24 @@
+shortcut "iTorah iPad Window Actions" {
+    version: "27"
+}
+
+let asufaLocation = asufaGetAppWindowLocation()
+let asufaDetails = asufaGetAppWindowDetails()
+asufaStandardGetAppWindowLocation()
+asufaStandardGetAppWindowDetails()
+maayanotGetAppWindowLocation()
+maayanotGetAppWindowDetails()
+navonGetAppWindowLocation()
+navonGetAppWindowDetails()
+nivGetAppWindowLocation()
+nivGetAppWindowDetails()
+notebookGetAppWindowLocation()
+notebookGetAppWindowDetails()
+pinkhaGetAppWindowLocation()
+pinkhaGetAppWindowDetails()
+tosafimGetAppWindowLocation()
+tosafimGetAppWindowDetails()
+
+openApp("com.itorah.vreader", windowingFormat: native.ref(asufaLocation, property: "openAppWindowingFormat"))
+show(native.ref(asufaLocation, property: "position"))
+show(native.ref(asufaDetails, property: "width"))

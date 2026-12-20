@@ -5423,5 +5423,325 @@
     "identifier": "com.itorah.zmanim.OpenZmanimIntent",
     "source": "https://github.com/davidpovarsky/Zmanim-iOS/blob/ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7/Sources/Shared/AppIntents.swift",
     "params": []
+  },
+  {
+    "id": "maayanot.GetAppWindowLocation",
+    "name": "maayanotGetAppWindowLocation",
+    "host": "Maayanot",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.davidpovarsky.chavrusatext.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/9342fcee1301369cb9d4d055d5a4286b1f91c853/Maktabah.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "maayanot.GetAppWindowDetails",
+    "name": "maayanotGetAppWindowDetails",
+    "host": "Maayanot",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.davidpovarsky.chavrusatext.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/9342fcee1301369cb9d4d055d5a4286b1f91c853/Maktabah.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "asufa.GetAppWindowLocation",
+    "name": "asufaGetAppWindowLocation",
+    "host": "Asufa (TestFlight)",
+    "bundle": "com.itorah.vreader",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.itorah.vreader.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/Configuration/TestFlight.xcconfig",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "asufa.GetAppWindowDetails",
+    "name": "asufaGetAppWindowDetails",
+    "host": "Asufa (TestFlight)",
+    "bundle": "com.itorah.vreader",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.itorah.vreader.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/Configuration/TestFlight.xcconfig",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "asufaStandard.GetAppWindowLocation",
+    "name": "asufaStandardGetAppWindowLocation",
+    "host": "Asufa (standard build)",
+    "bundle": "com.vreader.app",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.vreader.app.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/vreader.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "asufaStandard.GetAppWindowDetails",
+    "name": "asufaStandardGetAppWindowDetails",
+    "host": "Asufa (standard build)",
+    "bundle": "com.vreader.app",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.vreader.app.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/vreader/blob/fedd39376ac128451ca47748546f3e2d864d3ebe/vreader.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "navon.GetAppWindowLocation",
+    "name": "navonGetAppWindowLocation",
+    "host": "Navon",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.itorah.chavrusachat.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/45ee59822901ac1ebd700ff31231f0f4534a6441/AI_HLY.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "navon.GetAppWindowDetails",
+    "name": "navonGetAppWindowDetails",
+    "host": "Navon",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.itorah.chavrusachat.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/45ee59822901ac1ebd700ff31231f0f4534a6441/AI_HLY.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "notebook.GetAppWindowLocation",
+    "name": "notebookGetAppWindowLocation",
+    "host": "Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.davidpovarsky.NotebookHebrew.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/notebook-hebrew/blob/0ff48ddf7c83babdbd22fb603bb7898c3505891d/Config/Shared.xcconfig",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "notebook.GetAppWindowDetails",
+    "name": "notebookGetAppWindowDetails",
+    "host": "Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.davidpovarsky.NotebookHebrew.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/notebook-hebrew/blob/0ff48ddf7c83babdbd22fb603bb7898c3505891d/Config/Shared.xcconfig",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "pinkha.GetAppWindowLocation",
+    "name": "pinkhaGetAppWindowLocation",
+    "host": "Pinkha",
+    "bundle": "io.anytype.app.NA6HPWARQ2",
+    "intent": "GetAppWindowLocation",
+    "identifier": "io.anytype.app.NA6HPWARQ2.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/anytype-swift/blob/4c689c4b5795c6ca79f746184110a8796839af5e/Config/Signing/MiniAppsOwner.xcconfig",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "pinkha.GetAppWindowDetails",
+    "name": "pinkhaGetAppWindowDetails",
+    "host": "Pinkha",
+    "bundle": "io.anytype.app.NA6HPWARQ2",
+    "intent": "GetAppWindowDetails",
+    "identifier": "io.anytype.app.NA6HPWARQ2.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/anytype-swift/blob/4c689c4b5795c6ca79f746184110a8796839af5e/Config/Signing/MiniAppsOwner.xcconfig",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "tosafim.GetAppWindowLocation",
+    "name": "tosafimGetAppWindowLocation",
+    "host": "Tosafim",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.itorah.hanlinminiapps.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/c92b6e1db1b83ba8d24fea275635b3a3c93732ec/AI_HLY.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "tosafim.GetAppWindowDetails",
+    "name": "tosafimGetAppWindowDetails",
+    "host": "Tosafim",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.itorah.hanlinminiapps.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/c92b6e1db1b83ba8d24fea275635b3a3c93732ec/AI_HLY.xcodeproj/project.pbxproj",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "niv.GetAppWindowLocation",
+    "name": "nivGetAppWindowLocation",
+    "host": "Niv",
+    "bundle": "com.shahidy.iikb",
+    "intent": "GetAppWindowLocation",
+    "identifier": "com.shahidy.iikb.GetAppWindowLocation",
+    "source": "https://github.com/davidpovarsky/iikb/blob/4c0a73fe157f1cc06db180ecab84c7cbee503a20/xtool.yml",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowLocationResult"
+  },
+  {
+    "id": "niv.GetAppWindowDetails",
+    "name": "nivGetAppWindowDetails",
+    "host": "Niv",
+    "bundle": "com.shahidy.iikb",
+    "intent": "GetAppWindowDetails",
+    "identifier": "com.shahidy.iikb.GetAppWindowDetails",
+    "source": "https://github.com/davidpovarsky/iikb/blob/4c0a73fe157f1cc06db180ecab84c7cbee503a20/xtool.yml",
+    "params": [
+      {
+        "name": "windowID",
+        "key": "windowID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "AppWindowDetailsResult"
   }
 ]
