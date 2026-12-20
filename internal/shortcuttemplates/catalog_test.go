@@ -25,7 +25,12 @@ func TestCatalogBindings(t *testing.T) {
 			}
 		}
 	}
-	want := map[string]int{"Maktabah": 36, "Hanlin AI": 13, "Hanlin MiniApps": 9, "Notebook": 4, "GSD Tasks": 4, "Zmanim": 2, "iTorah Settings": 6, "Lorvex": 84, "Niv": 1, "iTorahShortcutsKit (ActionsLab only)": 22}
+	want := map[string]int{
+		"Asufa (TestFlight)": 2, "Asufa (standard build)": 2, "GSD Tasks": 4, "Hanlin AI": 13,
+		"Hanlin MiniApps": 9, "Lorvex": 84, "Maayanot": 2, "Maktabah": 36, "Navon": 2,
+		"Niv": 3, "Notebook": 6, "Pinkha": 2, "Tosafim": 2, "Zmanim": 2,
+		"iTorah Settings": 6, "iTorahShortcutsKit (ActionsLab only)": 22,
+	}
 	if !reflect.DeepEqual(counts, want) {
 		t.Fatalf("unexpected coverage %v", counts)
 	}
