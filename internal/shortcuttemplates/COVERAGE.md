@@ -10,15 +10,15 @@ These are authoring candidates from multiple revisions. A source pin does not es
 | Hanlin AI | 13 | hanlin-ai `356866ad5cb9dbd8dd923cbee553f4ce44c07d7e` for Ask, plus the application and shared registrations below. Ask was also identified by the source audit in build 149220. |
 | Notebook | 6 | Window pair at `0ff48ddf`. notebook-hebrew `260cf0273b7fe12a08efc7a8687a0a3a11eecdb4`. NotebookCapture, Apple Notes and generated Bridge. New Note opens the foreground app. |
 | Pinkha / Anytype | 2 | Window pair at `4c689c4b`. Earlier audit of anytype-swift `5a8f3f95f6152c4ec7034e89c98244c6c25cd430`. Checked the tree and PinkhaAnyHost. The document store and structural intent journal do not establish a registered Shortcut. |
-| Readr | 0 | Shared VReader source at the pin below. ReadrNoteDraftSession is a host API. No independent target verified, so no duplicate bindings. |
+| Readr | 0 | Upstream readr-ai/readr `fdf46a239948a410c6f4552fcdbdf3e53b7fabe6` defines its own `com.readrai.app` target. The separate Readr interface in vreader `9e7a1d487653d56fd4623bcf77e8587d5f890be5` builds into VReader. Neither source exposes an independent Readr App Intent. |
 | Lorvex | 84 | lorvex-private `11d12402a60c9cd0a1d9302309afb0314c4796a4`. MobileAppIntentsPackage includes MobileShortcutsPackage. Includes the draft intent and secured system intents. Authentication rules still apply. |
 | Zmanim | 2 | Zmanim-iOS `ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7`. AppStore bundle, Get and Open. Hidden and widget-specific controls excluded. |
 | Niv | 3 | Window pair at `4c0a73fe`. iikb `bfa3d1134dd2d0773a9381fe4149f71858eca4b5`. OpenNivTemplateLibraryIntent in the app, with a native target value. |
 | iTorah Settings / Account | 6 | Settings-iOS `d70bc50df7e600141dd5b65e0a25cb2463989c6b`. PublicSettings/Integrations contains the generated Bridge and five SMCP intents. Target membership and team are in iTorahSettings.xcodeproj, display name in PublicSettings/Info.plist. |
-| VReader | 0 | vreader `ab7011f2bf32cfd7930421e29340258aea7e65ae`. Checked project and tree for Swift intent and Shortcut entries. ReadiumSelectionHighlightBuilder is a host API. |
+| VReader | 0 | vreader `f4879419473971fbc5e21717e852d4177868533b`. The app target uses `com.vreader.app` or the TestFlight configuration `com.itorah.vreader`. ReadrNoteDraftSession is a host API. No Shortcut provider found in the app or vendored sources. |
 | GSD Tasks | 4 | gsd-iosapp `438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc`. App/Intents/GSDAppIntents.swift. Watch-only Capture excluded. |
-| Nim | 0 | hanlin-ai-private `239a17de2a4a1a18b221dca5c2da865a15633a90` in the source audit and extension paths at `9026630f5c2f1e3e6d1cca95d5ba946e70206b70`. HanlinMessagesController is a Messages pilot. No distinct Shortcut host verified. |
-| iTorah Meetings | 0 | Maktabah `e288d65c6898ee435f0faa5ecda078333bd37859` in the source audit and Meetings paths at the Maktabah pin above. CommunicationSession.join is a service. No invitation intent registration verified. |
+| Nim | 0 | hanlin-ai-private `d6c8c664490afbf1dc27c7d4a9a6c8507fe82d87`. HanlinMessagesController handles Messages events in the embedded `com.itorah.chavrusachat.messages` extension. Neither this extension nor HanlinMessagesAgent declares a Nim App Intent. |
+| iTorah Meetings | 0 | Maktabah `f27e0a7131ffe65de0374b0c706db5417b804f6c`. The iOS reader links iTorahCommunicationKit. CommunicationSession.join is a service method. No meeting invitation App Intent found in the reader, kit or Meetings sources. |
 | Hanlin MiniApps | 9 | hanlin-ai-private `9026630f5c2f1e3e6d1cca95d5ba946e70206b70` for Run MiniApp and Scripts/ProductSplit/register_miniapps_bundle.py, plus the shared registrations below. |
 
 ## Window actions
