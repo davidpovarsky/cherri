@@ -1,0 +1,2904 @@
+{
+  "schemaVersion": 1,
+  "observationKind": "native-descriptor-and-helper-metadata-with-original-string-enum-states",
+  "originalProbeSHA256": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21",
+  "derivativeProbeSHA256": "decd1ccb8de68ab9dd79cef0518fd7de0d6121bdaeee6564a91dd9f12707db04",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "source": {
+    "app": "Mail.app",
+    "bundleIdentifier": "com.apple.mail",
+    "appVersion": "16.0",
+    "metadataPath": "/System/Applications/Mail.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "38a9499eeed2e58679ad0a7704202d4f59cede34044cb46347d2e5f9c3c63357",
+    "infoPlistSHA256": "1ea36a2371a9c28d2aeaf5ed5f4047cfa8f8dbeadf7e07580ad0f6243b3875d0",
+    "actions": [
+      {
+        "outerIdentifier": "com.apple.mail.ArchiveMessageIntent",
+        "appIntentIdentifier": "ArchiveMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "entities",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter entities requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.ComposeMessageIntent",
+        "appIntentIdentifier": "ComposeMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          },
+          {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          },
+          {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "AccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          },
+          {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.DeleteDraftIntent",
+        "appIntentIdentifier": "DeleteDraftIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "entities",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "DraftMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter entities requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.DeleteMessageIntent",
+        "appIntentIdentifier": "DeleteMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "entities",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter entities requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.ForwardMessageIntent",
+        "appIntentIdentifier": "ForwardMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          },
+          {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          },
+          {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "AccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          },
+          {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.ReplyMessageIntent",
+        "appIntentIdentifier": "ReplyMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 3
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          },
+          {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          },
+          {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "AccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          },
+          {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder",
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            }
+          },
+          {
+            "key": "isReplyAll",
+            "optional": false,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isReplyAll requires a separately verified native encoder",
+            "declaredDefault": {
+              "int": {
+                "wrapper": 0
+              }
+            }
+          },
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SaveDraftIntent",
+        "appIntentIdentifier": "SaveDraftIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "DraftMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SendDraftIntent",
+        "appIntentIdentifier": "SendDraftIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "sendLaterDate",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 8
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter sendLaterDate requires a separately verified native encoder"
+          },
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "DraftMessageEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SendMail",
+        "appIntentIdentifier": "SendMail",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "to",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailAddresseeEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter to requires a separately verified native encoder"
+          },
+          {
+            "key": "cc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailAddresseeEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter cc requires a separately verified native encoder"
+          },
+          {
+            "key": "bcc",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailAddresseeEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter bcc requires a separately verified native encoder"
+          },
+          {
+            "key": "subject",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            },
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          },
+          {
+            "key": "body",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 12
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter body requires a separately verified native encoder"
+          },
+          {
+            "key": "account",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailAccountEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter account requires a separately verified native encoder"
+          },
+          {
+            "key": "attachments",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "intents": {
+                      "wrapper": {
+                        "typeIdentifier": 12
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter attachments requires a separately verified native encoder"
+          },
+          {
+            "key": "inReplyTo",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessage"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter inReplyTo requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SetMailMessageIsRead",
+        "appIntentIdentifier": "SetMailMessageIsRead",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "message",
+            "optional": false,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailMessage"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter message requires a separately verified native encoder"
+          },
+          {
+            "key": "read",
+            "optional": false,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter read requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.UnsubscribeMessageIntent",
+        "appIntentIdentifier": "UnsubscribeMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "messages",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter messages requires a separately verified native encoder"
+          }
+        ]
+      },
+      {
+        "outerIdentifier": "com.apple.mail.UpdateMessageIntent",
+        "appIntentIdentifier": "UpdateMessageIntent",
+        "discoverable": true,
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        },
+        "requiredCapabilities": [],
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "parameters": [
+          {
+            "key": "target",
+            "optional": false,
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "entity": {
+                      "wrapper": {
+                        "typeName": "MailMessageEntity"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter target requires a separately verified native encoder"
+          },
+          {
+            "key": "isRead",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isRead requires a separately verified native encoder"
+          },
+          {
+            "key": "isFlagged",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isFlagged requires a separately verified native encoder"
+          },
+          {
+            "key": "isJunk",
+            "optional": true,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 1
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter isJunk requires a separately verified native encoder"
+          },
+          {
+            "key": "flagColor",
+            "optional": true,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "FlagColor"
+                }
+              }
+            },
+            "enumIdentifier": "FlagColor",
+            "enumCases": [
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "blue",
+              "purple",
+              "gray",
+              "defaultColor"
+            ],
+            "stateQualification": "ORIGINAL_STRING_OR_ENUM_ENCODER"
+          },
+          {
+            "key": "mailbox",
+            "optional": true,
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "MailboxEntity"
+                }
+              }
+            },
+            "stateQualification": "NOT_QUALIFIED",
+            "originalEncoderRefusal": "Parameter mailbox requires a separately verified native encoder"
+          }
+        ]
+      }
+    ],
+    "toolkitSHA256": "f2f5765641e6700c29f481fa6d589ccd8a378adb8b231ddfab2fcbbef95a34b0",
+    "toolkitBindings": [
+      {
+        "outerIdentifier": "com.apple.mail.ArchiveMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "ArchiveMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Archives one or more email messages.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 64,
+          "hidden": false,
+          "identifier": "com.apple.mail.ArchiveMessageIntent",
+          "key": "mail_archive_message",
+          "keywords": [],
+          "name": "Archive Message",
+          "outputName": "Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.MailMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Email messages to archive",
+              "flags": 0,
+              "key": "entities",
+              "kind": "any",
+              "name": "Messages",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessageEntity"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 2,
+              "key": "ShowWhenRun",
+              "kind": "bool",
+              "name": "Show When Run",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.ArchiveMailIntent",
+            "assistantInvocable",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "entities"
+        ],
+        "toolkitOnlyFields": [
+          {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 1,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        ],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.ComposeMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "ComposeMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Opens an email composer to draft an email. Does not send the email draft.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 1,
+          "hidden": false,
+          "identifier": "com.apple.mail.ComposeMessageIntent",
+          "key": "mail_compose_message",
+          "keywords": [],
+          "name": "Compose Message",
+          "outputName": "Draft Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Draft Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.DraftMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Recipients of the email message",
+              "flags": 0,
+              "key": "to",
+              "kind": "any",
+              "name": "Recipient",
+              "order": 0,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Cc recipients of the email message",
+              "flags": 0,
+              "key": "cc",
+              "kind": "any",
+              "name": "Cc",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Bcc recipients of the email message",
+              "flags": 0,
+              "key": "bcc",
+              "kind": "any",
+              "name": "Bcc",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Subject of the email message",
+              "flags": 0,
+              "key": "subject",
+              "kind": "text",
+              "name": "Subject",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": "Body text of the email message",
+              "flags": 4,
+              "key": "body",
+              "kind": "text",
+              "name": "Body",
+              "order": 4,
+              "type": {
+                "kind": "primitive",
+                "primitive": "richText"
+              }
+            },
+            {
+              "description": "Account to send the email message with",
+              "flags": 0,
+              "key": "account",
+              "kind": "any",
+              "name": "From",
+              "order": 5,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "AccountEntity"
+              }
+            },
+            {
+              "description": "Attachments of the email message",
+              "flags": 0,
+              "key": "attachments",
+              "kind": "any",
+              "name": "Attachments",
+              "order": 6,
+              "type": {
+                "kind": "primitive",
+                "primitive": "file"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.CreateDraftIntent",
+            "assistantInvocable",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "account",
+          "attachments"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.DeleteDraftIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "DeleteDraftIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Deletes one or more email drafts.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 0,
+          "hidden": false,
+          "identifier": "com.apple.mail.DeleteDraftIntent",
+          "key": "mail_delete_draft",
+          "keywords": [],
+          "name": "Delete Draft",
+          "outputName": null,
+          "outputNameSource": null,
+          "outputTypeNames": [],
+          "outputTypes": [
+            "none"
+          ],
+          "parameters": [
+            {
+              "description": "Email drafts to delete",
+              "flags": 0,
+              "key": "entities",
+              "kind": "any",
+              "name": "Draft",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "DraftMessageEntity"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.DeleteDraftIntent",
+            "assistantInvocable",
+            "deleteEntity",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "entities"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.DeleteMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "DeleteMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Deletes one or more email messages.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 0,
+          "hidden": false,
+          "identifier": "com.apple.mail.DeleteMessageIntent",
+          "key": "mail_delete_message",
+          "keywords": [],
+          "name": "Delete Message",
+          "outputName": "Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.MailMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Email messages to delete",
+              "flags": 0,
+              "key": "entities",
+              "kind": "any",
+              "name": "Messages",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessageEntity"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.DeleteMailIntent",
+            "assistantInvocable",
+            "deleteEntity",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "entities"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.ForwardMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "ForwardMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Opens an email composer to forward an email. Does not send the email draft.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 1,
+          "hidden": false,
+          "identifier": "com.apple.mail.ForwardMessageIntent",
+          "key": "mail_forward_message",
+          "keywords": [],
+          "name": "Forward Message",
+          "outputName": "Draft Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Draft Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.DraftMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Recipients of the email message",
+              "flags": 0,
+              "key": "to",
+              "kind": "any",
+              "name": "Recipient",
+              "order": 0,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Cc recipients of the email message",
+              "flags": 0,
+              "key": "cc",
+              "kind": "any",
+              "name": "Cc",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Bcc recipients of the email message",
+              "flags": 0,
+              "key": "bcc",
+              "kind": "any",
+              "name": "Bcc",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Subject of the email message",
+              "flags": 0,
+              "key": "subject",
+              "kind": "text",
+              "name": "Subject",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": "Body text of the email message",
+              "flags": 4,
+              "key": "body",
+              "kind": "text",
+              "name": "Body",
+              "order": 4,
+              "type": {
+                "kind": "primitive",
+                "primitive": "richText"
+              }
+            },
+            {
+              "description": "Account to send the email message with",
+              "flags": 0,
+              "key": "account",
+              "kind": "any",
+              "name": "From",
+              "order": 5,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "AccountEntity"
+              }
+            },
+            {
+              "description": "Attachments of the email message",
+              "flags": 0,
+              "key": "attachments",
+              "kind": "any",
+              "name": "Attachments",
+              "order": 6,
+              "type": {
+                "kind": "primitive",
+                "primitive": "file"
+              }
+            },
+            {
+              "description": "Mail thread to forward",
+              "flags": 0,
+              "key": "target",
+              "kind": "any",
+              "name": "Message",
+              "order": 7,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessageEntity"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.ForwardMailIntent",
+            "assistantInvocable",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "account",
+          "attachments",
+          "target"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.ReplyMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "ReplyMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Opens an email composer to reply to an email. Does not send the email draft.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 1,
+          "hidden": false,
+          "identifier": "com.apple.mail.ReplyMessageIntent",
+          "key": "mail_reply_message",
+          "keywords": [],
+          "name": "Reply Message",
+          "outputName": "Draft Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Draft Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.DraftMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Recipients of the email message",
+              "flags": 0,
+              "key": "to",
+              "kind": "any",
+              "name": "Recipient",
+              "order": 0,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Cc recipients of the email message",
+              "flags": 0,
+              "key": "cc",
+              "kind": "any",
+              "name": "Cc",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Bcc recipients of the email message",
+              "flags": 0,
+              "key": "bcc",
+              "kind": "any",
+              "name": "Bcc",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "person"
+              }
+            },
+            {
+              "description": "Subject of the email message",
+              "flags": 0,
+              "key": "subject",
+              "kind": "text",
+              "name": "Subject",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": "Body text of the email message",
+              "flags": 4,
+              "key": "body",
+              "kind": "text",
+              "name": "Body",
+              "order": 4,
+              "type": {
+                "kind": "primitive",
+                "primitive": "richText"
+              }
+            },
+            {
+              "description": "Account to send the email message with",
+              "flags": 0,
+              "key": "account",
+              "kind": "any",
+              "name": "From",
+              "order": 5,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "AccountEntity"
+              }
+            },
+            {
+              "description": "Attachments of the email message",
+              "flags": 0,
+              "key": "attachments",
+              "kind": "any",
+              "name": "Attachments",
+              "order": 6,
+              "type": {
+                "kind": "primitive",
+                "primitive": "file"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": "Reply to all recipients",
+              "flags": 0,
+              "key": "isReplyAll",
+              "kind": "bool",
+              "name": "Reply All",
+              "order": 7,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "description": "Mail thread to reply to",
+              "flags": 0,
+              "key": "target",
+              "kind": "any",
+              "name": "Message",
+              "order": 8,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessageEntity"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.ReplyMailIntent",
+            "assistantInvocable",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "account",
+          "attachments",
+          "isReplyAll",
+          "target"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SaveDraftIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "SaveDraftIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Saves an email draft.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 65,
+          "hidden": false,
+          "identifier": "com.apple.mail.SaveDraftIntent",
+          "key": "mail_save_draft",
+          "keywords": [],
+          "name": "Save Draft",
+          "outputName": "Draft Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Draft Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.DraftMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Email draft to save",
+              "flags": 0,
+              "key": "target",
+              "kind": "any",
+              "name": "Draft",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "DraftMessageEntity"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 2,
+              "key": "ShowWhenRun",
+              "kind": "bool",
+              "name": "Show When Run",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.SaveDraftIntent",
+            "assistantInvocable"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "target"
+        ],
+        "toolkitOnlyFields": [
+          {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 1,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        ],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SendDraftIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "SendDraftIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Sends an email draft or schedules it to be sent later.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 65,
+          "hidden": false,
+          "identifier": "com.apple.mail.SendDraftIntent",
+          "key": "mail_send_draft",
+          "keywords": [],
+          "name": "Send Draft",
+          "outputName": null,
+          "outputNameSource": null,
+          "outputTypeNames": [],
+          "outputTypes": [
+            "none"
+          ],
+          "parameters": [
+            {
+              "description": "Date to send the email message",
+              "flags": 0,
+              "key": "sendLaterDate",
+              "kind": "any",
+              "name": "Schedule for Date",
+              "order": 0,
+              "type": {
+                "kind": "primitive",
+                "primitive": "date"
+              }
+            },
+            {
+              "description": "Email draft to send",
+              "flags": 0,
+              "key": "target",
+              "kind": "any",
+              "name": "Draft",
+              "order": 1,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "DraftMessageEntity"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 2,
+              "key": "ShowWhenRun",
+              "kind": "bool",
+              "name": "Show When Run",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.SendDraftIntent",
+            "assistantInvocable",
+            "sideEffect"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "sendLaterDate",
+          "target"
+        ],
+        "toolkitOnlyFields": [
+          {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 2,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        ],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SendMail",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "SendMail",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": null,
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 0,
+          "hidden": false,
+          "identifier": "com.apple.mail.SendMail",
+          "key": "mail_send_an_email",
+          "keywords": [],
+          "name": "Send an Email",
+          "outputName": null,
+          "outputNameSource": null,
+          "outputTypeNames": [],
+          "outputTypes": [
+            "none"
+          ],
+          "parameters": [
+            {
+              "description": null,
+              "flags": 0,
+              "key": "to",
+              "kind": "any",
+              "name": "To",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailAddresseeEntity"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "cc",
+              "kind": "any",
+              "name": "Cc",
+              "order": 1,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailAddresseeEntity"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "bcc",
+              "kind": "any",
+              "name": "Bcc",
+              "order": 2,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailAddresseeEntity"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "subject",
+              "kind": "text",
+              "name": "Subject",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "string"
+              }
+            },
+            {
+              "description": null,
+              "flags": 4,
+              "key": "body",
+              "kind": "text",
+              "name": "Body",
+              "order": 4,
+              "type": {
+                "kind": "primitive",
+                "primitive": "richText"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "account",
+              "kind": "any",
+              "name": "Account",
+              "order": 5,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailAccountEntity"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "attachments",
+              "kind": "any",
+              "name": "Attachments",
+              "order": 6,
+              "type": {
+                "kind": "primitive",
+                "primitive": "file"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "inReplyTo",
+              "kind": "any",
+              "name": "Reply Message",
+              "order": 7,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessage"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "batchable",
+            "sendMail"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "account",
+          "attachments",
+          "inReplyTo"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.SetMailMessageIsRead",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "SetMailMessageIsRead",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": null,
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 0,
+          "hidden": false,
+          "identifier": "com.apple.mail.SetMailMessageIsRead",
+          "key": "mail_mark_email_read",
+          "keywords": [],
+          "name": "Mark Email Read",
+          "outputName": null,
+          "outputNameSource": null,
+          "outputTypeNames": [],
+          "outputTypes": [
+            "none"
+          ],
+          "parameters": [
+            {
+              "description": null,
+              "flags": 0,
+              "key": "message",
+              "kind": "any",
+              "name": "Message",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessage"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 0,
+              "key": "read",
+              "kind": "bool",
+              "name": "Read",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "batchable",
+            "setMailMessageIsRead"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "message",
+          "read"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.UnsubscribeMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "UnsubscribeMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Unsubscribe from one or more email messages",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 65,
+          "hidden": false,
+          "identifier": "com.apple.mail.UnsubscribeMessageIntent",
+          "key": "mail_unsubscribe_message",
+          "keywords": [],
+          "name": "Unsubscribe Message",
+          "outputName": null,
+          "outputNameSource": null,
+          "outputTypeNames": [],
+          "outputTypes": [
+            "none"
+          ],
+          "parameters": [
+            {
+              "description": null,
+              "flags": 0,
+              "key": "messages",
+              "kind": "any",
+              "name": "Messages",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessageEntity"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": null,
+              "flags": 2,
+              "key": "ShowWhenRun",
+              "kind": "bool",
+              "name": "Show When Run",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "messages"
+        ],
+        "toolkitOnlyFields": [
+          {
+            "booleanLabels": {
+              "false": "Off",
+              "true": "On"
+            },
+            "description": null,
+            "flags": 2,
+            "key": "ShowWhenRun",
+            "kind": "bool",
+            "name": "Show When Run",
+            "order": 1,
+            "type": {
+              "kind": "primitive",
+              "primitive": "bool"
+            }
+          }
+        ],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      },
+      {
+        "outerIdentifier": "com.apple.mail.UpdateMessageIntent",
+        "toolkitEntry": {
+          "app": {
+            "bundleIdentifier": "com.apple.mail",
+            "containerType": 1,
+            "isApple": true,
+            "name": "Mail",
+            "origin": -1,
+            "teamId": null
+          },
+          "appIntentIdentifier": "UpdateMessageIntent",
+          "attribution": null,
+          "classification": "apple_link_runnable",
+          "configuration": false,
+          "description": "Makes updates to one or more existing email messages by modifying the status, flags, and location.",
+          "descriptionNote": null,
+          "descriptionResult": null,
+          "flags": 1,
+          "hidden": false,
+          "identifier": "com.apple.mail.UpdateMessageIntent",
+          "key": "mail_update_message",
+          "keywords": [],
+          "name": "Update Message",
+          "outputName": "Message",
+          "outputNameSource": "outputType",
+          "outputTypeNames": [
+            "Message"
+          ],
+          "outputTypes": [
+            "com.apple.mail.MailMessageEntity"
+          ],
+          "parameters": [
+            {
+              "description": "Email messages to update",
+              "flags": 0,
+              "key": "target",
+              "kind": "any",
+              "name": "Message",
+              "order": 0,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailMessageEntity"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": "Whether to mark the emails as read",
+              "flags": 0,
+              "key": "isRead",
+              "kind": "bool",
+              "name": "Read",
+              "order": 1,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": "Whether to flag the emails",
+              "flags": 0,
+              "key": "isFlagged",
+              "kind": "bool",
+              "name": "Flagged",
+              "order": 2,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "booleanLabels": {
+                "false": "Off",
+                "true": "On"
+              },
+              "description": "Whether to junk the emails",
+              "flags": 0,
+              "key": "isJunk",
+              "kind": "bool",
+              "name": "Junk",
+              "order": 3,
+              "type": {
+                "kind": "primitive",
+                "primitive": "bool"
+              }
+            },
+            {
+              "description": null,
+              "flags": 0,
+              "key": "flagColor",
+              "kind": "string",
+              "name": "",
+              "order": 4,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "cases": [
+                  {
+                    "id": "blue",
+                    "title": "Blue"
+                  },
+                  {
+                    "id": "defaultColor",
+                    "title": "Default"
+                  },
+                  {
+                    "id": "gray",
+                    "title": "Gray"
+                  },
+                  {
+                    "id": "green",
+                    "title": "Green"
+                  },
+                  {
+                    "id": "orange",
+                    "title": "Orange"
+                  },
+                  {
+                    "id": "purple",
+                    "title": "Purple"
+                  },
+                  {
+                    "id": "red",
+                    "title": "Red"
+                  },
+                  {
+                    "id": "yellow",
+                    "title": "Yellow"
+                  }
+                ],
+                "kind": "enum",
+                "name": "FlagColor"
+              }
+            },
+            {
+              "description": "Destination mailbox to move email messages to",
+              "flags": 0,
+              "key": "mailbox",
+              "kind": "any",
+              "name": "Mailbox",
+              "order": 5,
+              "type": {
+                "bundleIdentifier": "com.apple.mail",
+                "kind": "entity",
+                "name": "MailboxEntity"
+              }
+            }
+          ],
+          "protocols": [
+            "appIntent",
+            "appIntentSchema.mail.UpdateMailIntent",
+            "assistantInvocable",
+            "entityUpdating"
+          ],
+          "provider": "WFLinkActionProvider",
+          "synthesized": false,
+          "toolType": "appIntent",
+          "visibilityFlags": 3
+        },
+        "metadataKeys": [
+          "target",
+          "isRead",
+          "isFlagged",
+          "isJunk",
+          "flagColor",
+          "mailbox"
+        ],
+        "toolkitOnlyFields": [],
+        "toolkitOnlyStateQualification": "NOT_QUALIFIED"
+      }
+    ]
+  },
+  "native": [
+    {
+      "outerIdentifier": "com.apple.mail.ArchiveMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ArchiveMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "entities",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.ComposeMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ComposeMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "to",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "cc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "bcc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "subject",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "helperClass": "WFLinkActionAttributedStringParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "account",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "attachments",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.DeleteDraftIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "DeleteDraftIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "entities",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.DeleteMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "DeleteMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "entities",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.ForwardMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ForwardMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "to",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "cc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "bcc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "subject",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "helperClass": "WFLinkActionAttributedStringParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "account",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "attachments",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.ReplyMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "ReplyMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "to",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "cc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "bcc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "subject",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "helperClass": "WFLinkActionAttributedStringParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "account",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "attachments",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "isReplyAll",
+          "helperClass": "WFLinkActionBoolParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.SaveDraftIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SaveDraftIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.SendDraftIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SendDraftIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "sendLaterDate",
+          "helperClass": "WFLinkActionDateParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.SendMail",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SendMail"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "to",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "cc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "bcc",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "subject",
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        },
+        {
+          "key": "body",
+          "helperClass": "WFLinkActionAttributedStringParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "account",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "attachments",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "inReplyTo",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.SetMailMessageIsRead",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "SetMailMessageIsRead"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "message",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "read",
+          "helperClass": "WFLinkActionBoolParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.UnsubscribeMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "UnsubscribeMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "messages",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        }
+      ]
+    },
+    {
+      "outerIdentifier": "com.apple.mail.UpdateMessageIntent",
+      "descriptor": {
+        "TeamIdentifier": "0000000000",
+        "BundleIdentifier": "com.apple.mail",
+        "Name": "Mail",
+        "AppIntentIdentifier": "UpdateMessageIntent"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "parameters": [
+        {
+          "key": "target",
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "isRead",
+          "helperClass": "WFLinkActionBoolParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "isFlagged",
+          "helperClass": "WFLinkActionBoolParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "isJunk",
+          "helperClass": "WFLinkActionBoolParameterDefinition",
+          "states": []
+        },
+        {
+          "key": "flagColor",
+          "helperClass": "WFLinkActionEnumParameterDefinition",
+          "states": [
+            {
+              "input": "red",
+              "serialized": "red",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "orange",
+              "serialized": "orange",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "yellow",
+              "serialized": "yellow",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "green",
+              "serialized": "green",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "blue",
+              "serialized": "blue",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "purple",
+              "serialized": "purple",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "gray",
+              "serialized": "gray",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            },
+            {
+              "input": "defaultColor",
+              "serialized": "defaultColor",
+              "stateClass": "WFLinkEnumerationSubstitutableState"
+            }
+          ]
+        },
+        {
+          "key": "mailbox",
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "states": []
+        }
+      ]
+    }
+  ]
+}

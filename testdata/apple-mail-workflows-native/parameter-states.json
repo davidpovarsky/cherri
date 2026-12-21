@@ -1,0 +1,4805 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "entityQuery" : "NOT_RUN",
+  "MailLaunch" : "NOT_REQUESTED",
+  "observedStates" : 183,
+  "parameters" : [
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ArchiveMessageIntent",
+      "key" : "entities",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailMessageEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "to",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "cc",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "bcc",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionStringParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "subject",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 0
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "body",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : "",
+          "name" : "literal-empty",
+          "route" : "original-link-value"
+        },
+        {
+          "accepted" : false,
+          "input" : "Mail <&> שלום 🙂\nline",
+          "name" : "literal-Unicode",
+          "route" : "original-link-value"
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 12
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "account",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "AccountEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ComposeMessageIntent",
+      "key" : "attachments",
+      "parameterClass" : "WFFilePickerParameter",
+      "stateClass" : "WFFileParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.DeleteDraftIntent",
+      "key" : "entities",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "DraftMessageEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.DeleteMessageIntent",
+      "key" : "entities",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailMessageEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "to",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "cc",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "bcc",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionStringParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "subject",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 0
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "body",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : "",
+          "name" : "literal-empty",
+          "route" : "original-link-value"
+        },
+        {
+          "accepted" : false,
+          "input" : "Mail <&> שלום 🙂\nline",
+          "name" : "literal-Unicode",
+          "route" : "original-link-value"
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 12
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "account",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "AccountEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "attachments",
+      "parameterClass" : "WFFilePickerParameter",
+      "stateClass" : "WFFileParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.ForwardMessageIntent",
+      "key" : "target",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "MailMessageEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "to",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "cc",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "bcc",
+      "parameterClass" : "WFEmailAddressFieldParameter",
+      "stateClass" : "WFContactFieldEntry",
+      "states" : [
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionStringParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "subject",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 0
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "body",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : "",
+          "name" : "literal-empty",
+          "route" : "original-link-value"
+        },
+        {
+          "accepted" : false,
+          "input" : "Mail <&> שלום 🙂\nline",
+          "name" : "literal-Unicode",
+          "route" : "original-link-value"
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 12
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "account",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "AccountEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "attachments",
+      "parameterClass" : "WFFilePickerParameter",
+      "stateClass" : "WFFileParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionBoolParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "isReplyAll",
+      "parameterClass" : "WFSwitchParameter",
+      "stateClass" : "WFBooleanSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : false,
+          "name" : "literal-false",
+          "route" : "original-link-value",
+          "serialized" : false,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : true,
+          "name" : "literal-true",
+          "route" : "original-link-value",
+          "serialized" : true,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 1
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.ReplyMessageIntent",
+      "key" : "target",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "MailMessageEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.SaveDraftIntent",
+      "key" : "target",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "DraftMessageEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDateParameterDefinition",
+      "identifier" : "com.apple.mail.SendDraftIntent",
+      "key" : "sendLaterDate",
+      "parameterClass" : "WFDateFieldParameter",
+      "stateClass" : "WFDateFieldParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFDateFieldParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput-alternate-attachment",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFDateFieldParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput-alternate-attachment",
+          "route" : "serialized-state"
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFDateFieldParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable-alternate-attachment",
+          "route" : "serialized-state"
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 8
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.SendDraftIntent",
+      "key" : "target",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "DraftMessageEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "to",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailAddresseeEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "cc",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailAddresseeEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "bcc",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailAddresseeEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionStringParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "subject",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 0
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "body",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "Stored Content",
+                  "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MailFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : "",
+          "name" : "literal-empty",
+          "route" : "original-link-value"
+        },
+        {
+          "accepted" : false,
+          "input" : "Mail <&> שלום 🙂\nline",
+          "name" : "literal-Unicode",
+          "route" : "original-link-value"
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "CurrentApp",
+        "Clipboard",
+        "Ask",
+        "Variable",
+        "DeviceDetails",
+        "TriggerOutput",
+        "ExtensionInput",
+        "ActionOutput",
+        "CurrentDate"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 12
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "account",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "MailAccountEntity"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "attachments",
+      "parameterClass" : "WFFilePickerParameter",
+      "stateClass" : "WFFileParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFFileParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "intents" : {
+                "wrapper" : {
+                  "typeIdentifier" : 12
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.SendMail",
+      "key" : "inReplyTo",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "MailMessage"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.SetMailMessageIsRead",
+      "key" : "message",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "MailMessage"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionBoolParameterDefinition",
+      "identifier" : "com.apple.mail.SetMailMessageIsRead",
+      "key" : "read",
+      "parameterClass" : "WFSwitchParameter",
+      "stateClass" : "WFBooleanSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : false,
+          "name" : "literal-false",
+          "route" : "original-link-value",
+          "serialized" : false,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : true,
+          "name" : "literal-true",
+          "route" : "original-link-value",
+          "serialized" : true,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 1
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.UnsubscribeMessageIntent",
+      "key" : "messages",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailMessageEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.mail.UpdateMessageIntent",
+      "key" : "target",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "array" : {
+          "wrapper" : {
+            "capabilities" : 3,
+            "memberValueType" : {
+              "entity" : {
+                "wrapper" : {
+                  "typeName" : "MailMessageEntity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionBoolParameterDefinition",
+      "identifier" : "com.apple.mail.UpdateMessageIntent",
+      "key" : "isRead",
+      "parameterClass" : "WFSwitchParameter",
+      "stateClass" : "WFBooleanSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : false,
+          "name" : "literal-false",
+          "route" : "original-link-value",
+          "serialized" : false,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : true,
+          "name" : "literal-true",
+          "route" : "original-link-value",
+          "serialized" : true,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 1
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionBoolParameterDefinition",
+      "identifier" : "com.apple.mail.UpdateMessageIntent",
+      "key" : "isFlagged",
+      "parameterClass" : "WFSwitchParameter",
+      "stateClass" : "WFBooleanSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : false,
+          "name" : "literal-false",
+          "route" : "original-link-value",
+          "serialized" : false,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : true,
+          "name" : "literal-true",
+          "route" : "original-link-value",
+          "serialized" : true,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 1
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionBoolParameterDefinition",
+      "identifier" : "com.apple.mail.UpdateMessageIntent",
+      "key" : "isJunk",
+      "parameterClass" : "WFSwitchParameter",
+      "stateClass" : "WFBooleanSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : false,
+          "name" : "literal-false",
+          "route" : "original-link-value",
+          "serialized" : false,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : true,
+          "name" : "literal-true",
+          "route" : "original-link-value",
+          "serialized" : true,
+          "stateClass" : "WFBooleanSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "primitive" : {
+          "wrapper" : {
+            "typeIdentifier" : 1
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionEnumParameterDefinition",
+      "identifier" : "com.apple.mail.UpdateMessageIntent",
+      "key" : "flagColor",
+      "parameterClass" : "WFLinkEnumerationParameter",
+      "stateClass" : "WFLinkEnumerationSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "linkEnumeration" : {
+          "wrapper" : {
+            "identifier" : "FlagColor"
+          }
+        }
+      }
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.mail.UpdateMessageIntent",
+      "key" : "mailbox",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "Stored Content",
+              "OutputUUID" : "11111111-2222-3333-4444-555555555555",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "serialized-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MailFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ],
+      "status" : "OBSERVED",
+      "supportedVariableTypes" : [
+        "Ask",
+        "ActionOutput",
+        "Variable",
+        "TriggerOutput",
+        "ExtensionInput"
+      ],
+      "valueType" : {
+        "entity" : {
+          "wrapper" : {
+            "typeName" : "MailboxEntity"
+          }
+        }
+      }
+    }
+  ],
+  "plannedStates" : 183,
+  "schemaVersion" : 1,
+  "scope" : "original Mail metadata parameter-state construction only",
+  "status" : "OBSERVED"
+}

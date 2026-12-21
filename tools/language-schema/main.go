@@ -75,6 +75,13 @@ type ActionFacet struct {
 }
 
 var facets = map[string]ActionFacet{
+	"sendMailDraft": {
+		// Native Date field references use the original text-token carrier.
+		// Literal dates and direct attachments retain exact native fallback.
+		ParamAcceptedFormsOverrides: map[string][]string{
+			"scheduledAt": {"tokenString"},
+		},
+	},
 	"shareWithApps": {
 		// Named Share authoring accepts only an opaque literal bundle ID.
 		// Native rich and reference-valued descriptors retain exact fallback.

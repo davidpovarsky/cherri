@@ -1,0 +1,75 @@
+{
+  "conversation": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "reviewer": "agent-4d23f274d98447498018dd5e4b04da69",
+  "decision": "ACCEPT_SCOPED_MAIL_AUTHORING_IMPORT_AND_CATALOG",
+  "blockingFindings": [],
+  "base": "420208e32272028d94b07d41dde49301710f20e5",
+  "compilerConsumerHead": "2450c8ec605525077f18fc05a09d895b065716e0",
+  "sourceManifestSHA256": "95c00d8dd56b61b469f987d37864b2847868d9a2ed410a4f09da1eda155b35e5",
+  "sourceArchiveSHA256": "32f425eaf968bf1dda63bbc6d254ed97b0c789d1abd5ec2dfbe3f5ed57cba5de",
+  "privateOriginalArchiveSHA256": "cfe62694dca70f9032ea01a4f2c97b67989434068714eb08b0a18ced3e927b0e",
+  "intakeSHA256": "a178a520f80ce565c08139701190ab6b4d62433d15c04406564863e3e51c7696",
+  "accountingSHA256": "d35a5e54b9cbdd720406c2d46cc86389f8cf6f1ba76507c1d48978df33465b58",
+  "sourceReview": [
+    "Full factory16d9674d, compiler helpercf6da68c, both entire test files3a28b6c1/8f27dc9a, documentationaad85428 and all non-generated shared patches read.22 final source files and242 originals restored, each hash/size verified.7 shared base preimages match original Git420208.",
+    "Independent inverse recovers every original shared file exactly, including analyzer, planner, codecs, action definitions and generator. All595 original complete schema blocks byte-exact; removal of only12 added blocks and one observed8-member enum recovers original generated registry.",
+    "47 named parameters preserve native metadata/descriptors/optionality/default omission.12 array fields allow actual empty arrays;9 composer recipient fields require native references, including original emailAddress output. No invented entity/account/Apple identifiers.",
+    "Reference kinds are bounded to ActionOutput/Variable/ExtensionInput. Legacy interpolation uses original regex/resolver; V2 original typed carrier and literal braces preserved. FlagColor is a separate original attachment profile.",
+    "Mail SendDraftIntent/sendLaterDate singleton token conversion admits only exact complete token/value/range/reference keys; unknown/malformed/non-singleton/foreign data retains strict original fallback. No generic Date or serializer rewrite.",
+    "ShowWhenRun remains unsupported named authoring in4 actions; existing original source-bound metadata provenance is unchanged and its raw values remain strictly preserved. The incorrect new-test fallback expectation was corrected without weakening complete-tree verification.",
+    "Independent raw JSONL recount:2060 accepted latest named identities/22methods/1352 strict cells, zero unresolved latest identities. Parents included; incremental union, not one final full run. Historical failures and initial3unterminated cases retained. Only two new missing Legacy calendar includes fixed and affected cases rerun.",
+    "1335 final CLI source input hashes unchanged; original p15NativeImportRoundTrip verifier and import provenance byte-identical to base. Original CLI binary5dd20675 live hash matches; all7 commands actualexit0.",
+    "4 actual CLI graphs independently decoded:12/13/5/6 actions; each full workflow contains47 exact original field carriers; two chains contain8 actual earlier-producer UUID edges; omitted fields remain absent. Native observation fixtures match original raw artifact bytes."
+  ],
+  "qualification": {
+    "catalog": 607,
+    "priorCatalogRecords": 595,
+    "newActions": 12,
+    "namedFields": 47,
+    "observedFields": 51,
+    "acceptedNamedIdentities": 2060,
+    "strictImportCells": 1352,
+    "methods": 22,
+    "cliActionCounts": [
+      12,
+      13,
+      5,
+      6
+    ],
+    "actualProducerEdges": 8,
+    "nativePhase02": {
+      "observed": 183,
+      "acceptedTypedExact": 145,
+      "refused": 38
+    },
+    "nativePhase03Bodies": 8,
+    "nativePhase04Recipients": {
+      "observed": 45,
+      "acceptedTypedExact": 36,
+      "refused": 9,
+      "overallStatus": "IN_PROGRESS"
+    }
+  },
+  "limitations": [
+    "No Mail launch/account/entity or mailbox query/action execution/send/delete/archive/unsubscribe. Metadata and state construction do not establish provider runtime or device semantics.",
+    "Original metadata attempts04/06/07/09 failures remain failures; their zero new Show/date states cannot qualify all51. CurrentDate and4 ShowWhenRun named arguments remain unqualified.",
+    "No reviewer test/compiler/native rerun; no full56/179/native330, main integration, signing, release or TestFlight credit.",
+    "Original parent595 catalog was found at actual catalog.stdout, not the initial catalog*.json locator. Preserve the failed reviewer lookup; no product change or compiler rerun resulted. Its earlier binary is not represented as rebuilt for the later schema-only Share facet.",
+    "Accepted for isolated ordinary publication of source22 plus explicitly classified evidence. Private original process/admission/ownership records remain private; derived public projections identify their originals and transformation. Final Git source/evidence readback still required."
+  ],
+  "reviewerCompilerTestNativeExecutions": 0,
+  "createdUTC": "2026-12-06T05:24:40.290877+00:00",
+  "parentCatalog": {
+    "path": "/Users/m1/builds/cherri-next-content-delivery-4343abda/evidence/final-cli-05/catalog.stdout",
+    "sha256": "c5de081378389a5836ff679601f0bdb81d5052674f14beb8bc54f35e928a36af",
+    "bytes": 307237,
+    "producerReceiptSHA256": "c79e12efcfe1b9e925fa8028f6760813b1b99fec2fff7e5f0ac5e48abb471148",
+    "all595CanonicalTypedRowsEqual": true
+  },
+  "reviewerTechnicalFailure": {
+    "kind": "locator-only-before-final-receipt",
+    "artifact": "reviewer-locator01.stderr.original.txt",
+    "sha256": "5f3a7a5f3903ae9ea711c32e66cf32b20548383d9439a579ff6e35a0e834a1be",
+    "resolution": "Read actual retained .stdout; no execution or source change"
+  }
+}

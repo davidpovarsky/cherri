@@ -1,0 +1,135 @@
+[
+  {
+    "isOriginalReceipt": false,
+    "omissionReason": "Operational process admission is private; producer and result fields below are an explicitly derived projection, not rewritten original evidence.",
+    "omittedPrivateJSONPointers": [
+      "/admission"
+    ],
+    "originalBytesRetainedPrivately": true,
+    "originalReceipt": {
+      "bytes": 4493,
+      "relativePath": "native-metadata-01/receipt.json",
+      "sha256": "276d4c44280ce91d2d0a39a4dc9da98cdd074ee2b9fdb8d3a20f6f7f9b0f3435"
+    },
+    "retainedOriginalFields": {
+      "MailLaunch": "NOT_REQUESTED",
+      "actionExecution": "NOT_RUN",
+      "actions": 12,
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/native-metadata-01/native-probe.original.js",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/native-metadata-01/payload.original.json"
+      ],
+      "ended": "2026-12-06T03:42:11.222073+00:00",
+      "entityQuery": "NOT_RUN",
+      "fullWorkflowSerialization": "NOT_OBSERVED",
+      "helpers": 47,
+      "invocationStarted": "2026-12-06T03:42:10.257512+00:00",
+      "native_exit": 0,
+      "native_js_equals_original_constant": true,
+      "native_js_sha256": "9ca5d6e90373115d6773fdd1ff32b212005779dffe5e68eb848640ca5d484a6e",
+      "not_qualified_parameters": 42,
+      "outputs": {
+        "admission.original.json": {
+          "bytes": 164,
+          "sha256": "66f22c6bacbb5edfc759114a13311ab52ba31bbef4e67ba902d57cb0fa2265df"
+        },
+        "native-probe.original.js": {
+          "bytes": 2912,
+          "sha256": "9ca5d6e90373115d6773fdd1ff32b212005779dffe5e68eb848640ca5d484a6e"
+        },
+        "observed-outer-identifiers.json": {
+          "bytes": 470,
+          "sha256": "f4a5095a1f6dce9b050818a230cc4172d9a9ab18a0e18ac0690fc99f16440227"
+        },
+        "payload.original.json": {
+          "bytes": 120939,
+          "sha256": "6b8e697f264346fd1ca75f281323a36ceb970cbf4d3a232f0ee51576da3c33ed"
+        },
+        "probe-mail-metadata.py": {
+          "bytes": 7627,
+          "sha256": "decd1ccb8de68ab9dd79cef0518fd7de0d6121bdaeee6564a91dd9f12707db04"
+        },
+        "result.original.json": {
+          "bytes": 86486,
+          "sha256": "23f8e694b57f36e7913a9d9a639863d2d8b7b7b05f8eac391f1454aff39c470b"
+        },
+        "source.original.json": {
+          "bytes": 68301,
+          "sha256": "845e4be4b15198d7060f6bc8a4a05e5c94a505f2ff1dbda6e4fbd300020884e5"
+        },
+        "stderr.original": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.original": {
+          "bytes": 8157,
+          "sha256": "97213773a8d8de09bc047a78ea63f40b6e68681877416e7acdfe62c6fd1311d1"
+        }
+      },
+      "source_after": {
+        "/System/Applications/Mail.app/Contents/Info.plist": "1ea36a2371a9c28d2aeaf5ed5f4047cfa8f8dbeadf7e07580ad0f6243b3875d0",
+        "/System/Applications/Mail.app/Contents/Resources/Metadata.appintents/extract.actionsdata": "38a9499eeed2e58679ad0a7704202d4f59cede34044cb46347d2e5f9c3c63357",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/native-metadata-01/observed-outer-identifiers.json": "f4a5095a1f6dce9b050818a230cc4172d9a9ab18a0e18ac0690fc99f16440227",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/native-metadata-01/probe-mail-metadata.py": "decd1ccb8de68ab9dd79cef0518fd7de0d6121bdaeee6564a91dd9f12707db04",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/docs/apple-runtime/macos-27/toolkit-apple-actions.json": "f2f5765641e6700c29f481fa6d589ccd8a378adb8b231ddfab2fcbbef95a34b0",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/tools/shortcut-runtime/probe_app_intent_metadata.py": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21"
+      },
+      "source_before": {
+        "/System/Applications/Mail.app/Contents/Info.plist": "1ea36a2371a9c28d2aeaf5ed5f4047cfa8f8dbeadf7e07580ad0f6243b3875d0",
+        "/System/Applications/Mail.app/Contents/Resources/Metadata.appintents/extract.actionsdata": "38a9499eeed2e58679ad0a7704202d4f59cede34044cb46347d2e5f9c3c63357",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/native-metadata-01/observed-outer-identifiers.json": "f4a5095a1f6dce9b050818a230cc4172d9a9ab18a0e18ac0690fc99f16440227",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/native-metadata-01/probe-mail-metadata.py": "decd1ccb8de68ab9dd79cef0518fd7de0d6121bdaeee6564a91dd9f12707db04",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/docs/apple-runtime/macos-27/toolkit-apple-actions.json": "f2f5765641e6700c29f481fa6d589ccd8a378adb8b231ddfab2fcbbef95a34b0",
+        "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/tools/shortcut-runtime/probe_app_intent_metadata.py": "5df21eb5f5681ecc6c2fb21bcd76fb2ae3a0acb2726c24f7cc8c785f08b38b21"
+      },
+      "source_unchanged": true,
+      "started": "2026-12-06T03:42:10.202048+00:00",
+      "states": 12,
+      "status": "PASS_METADATA_SCOPE",
+      "toolkit_only_fields": 4
+    },
+    "schema": "cherri-public-provenance-projection/1"
+  },
+  {
+    "isOriginalReceipt": false,
+    "omissionReason": "Operational process admission is private; producer and result fields below are an explicitly derived projection, not rewritten original evidence.",
+    "omittedPrivateJSONPointers": [
+      "/unknownPIDs"
+    ],
+    "originalBytesRetainedPrivately": true,
+    "originalReceipt": {
+      "bytes": 917,
+      "relativePath": "native-types-05/receipt.json",
+      "sha256": "ed9fd9e3bec186366c1ae83a6b42297505578170efe62664884825bbb5cf9a1b"
+    },
+    "retainedOriginalFields": {
+      "actionExecution": "NOT_RUN",
+      "ended": "2026-12-06T04:15:39.198970+00:00",
+      "entityQuery": "NOT_RUN",
+      "exit": 0,
+      "files": {
+        "native.original.json": {
+          "sha256": "a71f9e4ca5091ad7eda7a51b90ed0a8c4c1a8fe76058e45122ad7801abb08064",
+          "size": 2383
+        },
+        "stderr.original": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        "stdout.original": {
+          "sha256": "59b662d28c06cf36388536cc602c1e5528222aa9dda4cc3521404cdb10f49be2",
+          "size": 46
+        }
+      },
+      "manifestSHA256": "75ba1f19c8da1a9169be391d1c2ee1095051ab8e08bc43b977ed79eb36aa825b",
+      "probeUnchanged": true,
+      "providerCalls": 0,
+      "scope": "read-only runtime class method names/type encodings; no constructed requests and no provider/action/entity invocation",
+      "started": "2026-12-06T04:15:38.192864+00:00"
+    },
+    "schema": "cherri-public-provenance-projection/1"
+  }
+]

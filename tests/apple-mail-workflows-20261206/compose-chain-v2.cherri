@@ -1,0 +1,6 @@
+// Synthetic graph; compile only. Native runtime/provider behavior is not asserted.
+let recipients = emailAddress("mail-one@example.invalid", "mail-two@example.invalid")
+let schedule = date("2026-12-07T10:00:00Z")
+let draft = composeMailDraft(recipients, cc: nil, bcc: nil, subject: "Synthetic draft — שלום", body: "Original recipient/date graph\nNo provider execution.", account: nil, attachments: [])
+let saved = saveMailDraft(draft)
+sendMailDraft(saved, scheduledAt: schedule)

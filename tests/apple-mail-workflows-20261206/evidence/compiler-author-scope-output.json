@@ -1,0 +1,253 @@
+{
+  "agentId": "agent-6844e00fc75b47da96c72b778bd890cb",
+  "boundedScope": "Read-only original delta receipt/raw output, actual two-line Legacy fixture correction, and all four current compiler consumer file hashes. No new compiler/native/provider/test execution.",
+  "conclusions": [
+    "Independently parsed 19 unique RUN and19 unique PASS events, identical sets,0fail/skip/unterminated.16 strict import leaves plus two fixture parents and one top-level parent.",
+    "All four current shared compiler files equal their frozen author handoff hashes. Planner c927416b is exact commit2450; analyzer/reference helper/reference-boundary test unchanged.",
+    "Actual 924-byte test-only patch f1485865 preserves every original test assertion and changes only two Legacy prelude includes.",
+    "Original failures and the earlier faulty locator are preserved. No final all-family single-run claim."
+  ],
+  "conversationId": "conv-4343abda95674a4aa2f067e7634dc8af",
+  "correction": {
+    "bytes": 1025,
+    "keys": [
+      "actualFailureReceipt",
+      "reason",
+      "beforeTestSHA256",
+      "afterTestSHA256",
+      "testPatchSHA256",
+      "inverseRestoresEntireOldTest",
+      "cliFixtureBefore",
+      "cliFixtureAfter",
+      "originalCLIWasNotExecuted",
+      "productionUnchanged"
+    ],
+    "sha256": "fecb07b80f71898b22c0c0c93e73439d6322c5d0d9e4d837c23ca7bed93bde1c",
+    "value": {
+      "actualFailureReceipt": "e039f5b7221f573cb8745679801627169b01e2e4dc6063471c2bcbf18ed65d8d",
+      "afterTestSHA256": "3a28b6c16562ff6851eddff1c9f4bfe05561a64833b281d05f3f78f58e3c1710",
+      "beforeTestSHA256": "41ef4e5d4a5ec7c558d871ad420d11261901a5fcaf93af2a19be005d86b8b1f2",
+      "cliFixtureAfter": "1c3460221a71fa34848f6c06687d689931dd257e641a8dcf1cb7fcb2ac9e4c38",
+      "cliFixtureBefore": "385083498fee7705ea0b49dd2bddb355d707b3465bd83273bb9b71357d236e7e",
+      "inverseRestoresEntireOldTest": true,
+      "originalCLIWasNotExecuted": true,
+      "productionUnchanged": {
+        "factory": "16d9674d4426d500a123ca0d618f816059740bddc106fbcaa3fe4bc6bf949a63",
+        "planner": "c927416b4818accdb4387d388cd8448c7f742ca501d43cedc1a00082cd68738f"
+      },
+      "reason": "Both new Legacy source fixtures omitted the existing required actions/calendar include. Preserve original mobile compiler no-output failure; only add that original include. No product change.",
+      "testPatchSHA256": "f148586579ae8ef2a6bce3c4e0042723e363892ad61eb8e0c3b785d777f2e359"
+    }
+  },
+  "decision": "AUTHOR_SCOPE_OUTPUT_CUSTODY_CONFIRMED",
+  "familyReportedSummary": {
+    "acceptedNamedIdentities": 2060,
+    "acceptedStrictImportCells": 1352,
+    "acceptedTopLevelMethods": 22,
+    "createdUTC": "2026-12-06T05:00:02.666667+00:00",
+    "full56or179AcceptanceCredit": false,
+    "manifestSHA256": "524679b2f5a83222450970291dffed31bd640e25ad069c98381b106092766bc8",
+    "nativeExecutionCredit": false,
+    "qualificationKind": "Incremental union of actual original named Go events; includes parent events, not a single final full run.",
+    "reviewScope": "Read producer's manifest summary only; full2060 identity audit belongs to ROOT, not repeated here."
+  },
+  "finalCLIReceiptRead": {
+    "independentRawCLIReverification": false,
+    "sevenCommandExits": [
+      {
+        "exit": 0,
+        "label": "build"
+      },
+      {
+        "exit": 0,
+        "label": "build-info"
+      },
+      {
+        "exit": 0,
+        "label": "catalog"
+      },
+      {
+        "exit": 0,
+        "label": "full-fields-legacy.cherri"
+      },
+      {
+        "exit": 0,
+        "label": "full-fields-v2.cherri"
+      },
+      {
+        "exit": 0,
+        "label": "compose-chain-legacy.cherri"
+      },
+      {
+        "exit": 0,
+        "label": "compose-chain-v2.cherri"
+      }
+    ],
+    "sha256": "11b6555f77809afd95130a4d375a959337f32afd54d0a397e3d62d08d13620c7"
+  },
+  "independence": "This agent authored the four compiler consumer files and the three-line date delegation. This is not independent acceptance of those production changes. ROOT owns the independent whole-family review.",
+  "nativeFunctionCheckpointUntouched": true,
+  "observed": {
+    "log": {
+      "bytes": 34545,
+      "counts": {
+        "output": 54,
+        "pass": 19,
+        "run": 19
+      },
+      "passedNames": [
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/1/hybrid/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/1/hybrid/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/1/lossless/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/1/lossless/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/2/hybrid/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/2/hybrid/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/2/lossless/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true/mail-date-reference-ActionOutput/2/lossless/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/ActionOutput/legacy_true",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/1/hybrid/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/1/hybrid/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/1/lossless/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/1/lossless/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/2/hybrid/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/2/hybrid/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/2/lossless/legacy",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true/mail-date-reference-Variable/2/lossless/v2",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport/Variable/legacy_true",
+        "TestAppleMailWorkflowsDateReferenceNaturalImport"
+      ],
+      "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/candidate-date-fixture-04/date-fixture-affected.jsonl",
+      "runPassSetsEqual": true,
+      "sha256": "1fc91f8fb6d8454ef2a08932ef2c913f632ba07de8f0849c0a6d75982ed1cc26",
+      "uniquePasses": 19,
+      "uniqueRuns": 19,
+      "unterminated": []
+    },
+    "patches": [
+      {
+        "bytes": 924,
+        "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/date-fixture-correction-04/test.patch",
+        "sha256": "f148586579ae8ef2a6bce3c4e0042723e363892ad61eb8e0c3b785d777f2e359",
+        "text": "--- apple_mail_workflows_native_test.go.before\n+++ apple_mail_workflows_native_test.go.after\n@@ -718,12 +718,12 @@\n \t\t\t\tcase \"ActionOutput\":\n \t\t\t\t\tprelude, expression = \"let scheduled = date(\\\"2026-12-07T10:00:00Z\\\")\\n\", \"scheduled\"\n \t\t\t\t\tif legacy {\n-\t\t\t\t\t\tprelude = \"const scheduled = date(\\\"2026-12-07T10:00:00Z\\\")\\n\"\n+\t\t\t\t\t\tprelude = \"#include 'actions/calendar'\\nconst scheduled = date(\\\"2026-12-07T10:00:00Z\\\")\\n\"\n \t\t\t\t\t}\n \t\t\t\tcase \"Variable\":\n \t\t\t\t\tprelude, expression = \"var scheduled = date(\\\"2026-12-07T10:00:00Z\\\")\\n\", \"scheduled\"\n \t\t\t\t\tif legacy {\n-\t\t\t\t\t\tprelude, expression = \"@scheduled = date(\\\"2026-12-07T10:00:00Z\\\")\\n\", \"@scheduled\"\n+\t\t\t\t\t\tprelude, expression = \"#include 'actions/calendar'\\n@scheduled = date(\\\"2026-12-07T10:00:00Z\\\")\\n\", \"@scheduled\"\n \t\t\t\t\t}\n \t\t\t\t}\n \t\t\t\troot := appleMailBoundaryCompile(t, prelude+appleMailTestCall(d, legacy, map[string]string{\"scheduledAt\": expression})+\"\\n\", legacy)\n"
+      }
+    ],
+    "sharedSource": {
+      "apple_mail_workflow_reference_boundary_test.go": {
+        "bytes": 15667,
+        "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/apple_mail_workflow_reference_boundary_test.go",
+        "sha256": "8f27dc9a616877426e30df401eb7dee405fad2956961d50d04f1416a6026377c"
+      },
+      "internal/language/analysis/analyzer.go": {
+        "bytes": 80110,
+        "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/internal/language/analysis/analyzer.go",
+        "sha256": "7feb73df900882299fd3973db1a0412da424a488169ea089cd86176bad64d30f"
+      },
+      "internal/language/analysis/apple_mail_reference_args.go": {
+        "bytes": 2490,
+        "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/internal/language/analysis/apple_mail_reference_args.go",
+        "sha256": "cf6da68c0d7ac7538c9000da7d02954ec864ba049db5811116cad20e96622118"
+      },
+      "semantic_import_planner.go": {
+        "bytes": 131524,
+        "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/source/semantic_import_planner.go",
+        "sha256": "c927416b4818accdb4387d388cd8448c7f742ca501d43cedc1a00082cd68738f"
+      }
+    }
+  },
+  "originalCause": "Focused03 original Legacy ActionOutput/Variable fixtures omitted the original calendar include and returned no output. Source guard and allocated date delegation were unchanged. Exact correction adds only #include 'actions/calendar' to those two Legacy fixture preludes.",
+  "receipt": {
+    "bytes": 2264,
+    "keys": [
+      "cohorts",
+      "commands",
+      "endedUTC",
+      "files",
+      "head",
+      "inputsUnchanged",
+      "nativeExecutions",
+      "providerExecutions",
+      "startedUTC",
+      "testScope"
+    ],
+    "sha256": "842bd363376454c812fe3708c5000d0263d19c3aed919d4de143ad8467fa4b5a",
+    "value": {
+      "cohorts": {
+        "date-fixture-affected": {
+          "fail": 0,
+          "failureNames": [],
+          "pass": 19,
+          "run": 19,
+          "skip": 0,
+          "unterminated": 0
+        }
+      },
+      "commands": [
+        {
+          "argv": [
+            "/Users/m1/toolchains/go1.26.5/bin/go",
+            "test",
+            "-json",
+            "-count=1",
+            "-run",
+            "^TestAppleMailWorkflowsDateReferenceNaturalImport$/^(ActionOutput|Variable)$/^legacy_true$",
+            "."
+          ],
+          "ended": "2026-12-06T04:57:48.030391+00:00",
+          "exit": 0,
+          "label": "date-fixture-affected",
+          "started": "2026-12-06T04:57:33.487223+00:00"
+        }
+      ],
+      "endedUTC": "2026-12-06T04:57:48.031910+00:00",
+      "files": {
+        "actions_apple_mail_workflows.go": {
+          "bytes": 14683,
+          "sha256": "16d9674d4426d500a123ca0d618f816059740bddc106fbcaa3fe4bc6bf949a63"
+        },
+        "apple_mail_workflows_native_test.go": {
+          "bytes": 37466,
+          "sha256": "3a28b6c16562ff6851eddff1c9f4bfe05561a64833b281d05f3f78f58e3c1710"
+        },
+        "date-fixture-affected.jsonl": {
+          "bytes": 34545,
+          "sha256": "1fc91f8fb6d8454ef2a08932ef2c913f632ba07de8f0849c0a6d75982ed1cc26"
+        },
+        "date-fixture-affected.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "input-manifest.json": {
+          "bytes": 152403,
+          "sha256": "df04085bbad46e088636cb34ffee4a680bb85084094d97bd8a53478db4d210d0"
+        },
+        "internal__language__schema__generated_registry.go": {
+          "bytes": 914425,
+          "sha256": "35a1e64f968074c5532713765314e30b4d5dc2d3689c44ef6a57e15b06c26f62"
+        },
+        "producer.submitted.py": {
+          "bytes": 5276,
+          "sha256": "4587f7a02ce6458c6451811a8b02e01a47edf5b25cf8912c9a1d83d0e0a5bc43"
+        },
+        "semantic_import_planner.go": {
+          "bytes": 131524,
+          "sha256": "c927416b4818accdb4387d388cd8448c7f742ca501d43cedc1a00082cd68738f"
+        }
+      },
+      "head": "2450c8ec605525077f18fc05a09d895b065716e0",
+      "inputsUnchanged": true,
+      "nativeExecutions": 0,
+      "providerExecutions": 0,
+      "startedUTC": "2026-12-06T04:57:33.486876+00:00",
+      "testScope": "Only two still-failing NEW Legacy date producer fixtures after adding the original required calendar include. No production change or accepted-case replay."
+    }
+  },
+  "reviewOnlyReadFailure": {
+    "kind": "FileNotFoundError",
+    "path": "/Users/m1/builds/cherri-next-apple-mail-4343abda/evidence/candidate-date-fixture-04/stdout.jsonl",
+    "reason": "Initial caller locator was incorrect. Original receipt identified date-fixture-affected.jsonl; catalog confirmed. No source/test execution or replacement evidence."
+  },
+  "schema": "cherri-author-scope-mail-output-custody-v1",
+  "sourceCommit": "2450c8ec605525077f18fc05a09d895b065716e0",
+  "taskId": "1221197849554472",
+  "writtenUTC": "2026-12-06T05:11:18.141514+00:00"
+}

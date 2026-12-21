@@ -1,0 +1,7 @@
+#include 'actions/calendar'
+// Synthetic graph; compile only. Native runtime/provider behavior is not asserted.
+const recipients = emailAddress("mail-one@example.invalid", "mail-two@example.invalid")
+const schedule = date("2026-12-07T10:00:00Z")
+const draft = composeMailDraft(recipients, nil, nil, "Synthetic draft — שלום", "Original recipient/date graph\nNo provider execution.", nil, [])
+const saved = saveMailDraft(draft)
+sendMailDraft(saved, schedule)

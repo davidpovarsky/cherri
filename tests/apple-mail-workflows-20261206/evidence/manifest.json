@@ -1,0 +1,43 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2869,
+      "sha256": "a576f933fd41633498163112c349cc6aeb1f2afa167273790028a6f85b0ceb65"
+    },
+    "compiler-author-scope-output.json": {
+      "bytes": 13197,
+      "sha256": "56b66c4dd846d26c93157d51cce680f1153798ed0f74dfda6c5aebbea0a84774"
+    },
+    "independent-review.json": {
+      "bytes": 5775,
+      "sha256": "5c35592f4f4a6ddb5678604e7e02745685b37467e732ea2e54cec8d4c0ae2ba2"
+    },
+    "native-provenance-projections.json": {
+      "bytes": 6762,
+      "sha256": "cb262cc6daf09a1f4be07ae409630eb7830993719324c6f3ac23ee699435a820"
+    },
+    "original-file-map.json": {
+      "bytes": 38073,
+      "sha256": "379ec0d497c9690287831002a2d5310f33ecb9939565c6e66a907eb151ed912b"
+    },
+    "originals.tar.gz": {
+      "bytes": 2087455,
+      "sha256": "64e5e0034764364dabe3a58314ca6311bdd8ef2d3c3f5611c9b79bdf446b7c4f"
+    },
+    "qualification.json": {
+      "bytes": 6344,
+      "sha256": "bd59cc5c3b43f07c33e8eed6ca414cee4bdada36cc7afa2ff17c081da77f9ab2"
+    },
+    "source-manifest.json": {
+      "bytes": 3825,
+      "sha256": "95c00d8dd56b61b469f987d37864b2847868d9a2ed410a4f09da1eda155b35e5"
+    },
+    "source-publication-readback.json": {
+      "bytes": 5658,
+      "sha256": "09e6251c0fa025fef8d3f8925b1233741d3a97c36be6b84ad9203f1b1fce2db6"
+    }
+  },
+  "schema": "cherri-public-evidence-manifest/1",
+  "scope": "Listed public evidence files; this manifest excludes itself to avoid circular hashes",
+  "sourceCommit": "029a93c0ce1c3518e295963008b426323a9eaca9"
+}
