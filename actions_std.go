@@ -75,6 +75,23 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"addFreeformItem":             newAppleFreeformWorkflowAction("CRLAddItemToBoardIntent"),
+	"addFreeformStickyNote":       newAppleFreeformWorkflowAction("CRLAddStickyNoteToBoardIntent"),
+	"addFreeformText":             newAppleFreeformWorkflowAction("CRLAddTextToBoardIntent"),
+	"setFreeformDotGrid":          newAppleFreeformWorkflowAction("CRLChangeBoardCanvasGridIntent"),
+	"setFreeformObjectConnectors": newAppleFreeformWorkflowAction("CRLChangeBoardObjectConnectorsIntent"),
+	"makeFreeformBoard":           newAppleFreeformWorkflowAction("CRLCreateBoardIntent"),
+	"deleteFreeformBoards":        newAppleFreeformWorkflowAction("CRLDeleteBoardIntent"),
+	"setFreeformFavorite":         newAppleFreeformWorkflowAction("CRLFavoriteBoardIntent_v2"),
+	"addFreeformFiles":            newAppleFreeformWorkflowAction("CRLInsertFilesToBoardIntent"),
+	"addFreeformPhotos":           newAppleFreeformWorkflowAction("CRLInsertPhotosToBoardIntent"),
+	"addFreeformShape":            newAppleFreeformWorkflowAction("CRLInsertShapeToBoardIntent"),
+	"addFreeformURL":              newAppleFreeformWorkflowAction("CRLInsertURLToBoardIntent"),
+	"openFreeformBoard":           newAppleFreeformWorkflowAction("CRLOpenBoardIntent"),
+	"updateFreeformBoard":         newAppleFreeformWorkflowAction("CRLUpdateBoardIntent"),
+	"makeFreeformBoardIOS":        newAppleFreeformWorkflowAction("CRLiOSCreateBoardIntent"),
+	"openFreeformBoardIOS":        newAppleFreeformWorkflowAction("CRLiOSOpenBoardIntent"),
+
 	"autoEnhancePreviewDocuments": newApplePreviewWorkflowAction("AutoEnhanceIntent"),
 	"bookmarkPreviewPages":        newApplePreviewWorkflowAction("BookmarkIntent"),
 	"closePreviewDocuments":       newApplePreviewWorkflowAction("CloseIntent"),

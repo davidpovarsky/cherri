@@ -2589,7 +2589,8 @@ func isActionRepresentable(action *ShortcutAction, def *actionDefinition) bool {
 					!isAppleBooksDynamicTargetState(action.WFWorkflowActionIdentifier, param.key, m) {
 					_, exactView := appleSafariViewSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
 					_, exactTransport := appleMapsTransportationSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
-					if !exactView && !exactTransport {
+					_, exactFreeformShape := appleFreeformShapeSourceValue(action.WFWorkflowActionIdentifier, param.key, m)
+					if !exactView && !exactTransport && !exactFreeformShape {
 						return false
 					}
 				}
@@ -2829,6 +2830,9 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 				if source, exactTransport := appleMapsTransportationSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactTransport {
 					value = source
 				}
+				if source, exactFreeformShape := appleFreeformShapeSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactFreeformShape {
+					value = source
+				}
 				if source, singletonPageList := applePreviewTextArraySourceValue(action.WFWorkflowActionIdentifier, param.key, value); singletonPageList {
 					value = source
 				}
@@ -2903,7 +2907,10 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 					}
 				}
 				if hasLaterProvided {
-					if param.defaultValue != nil || param.enum != "" {
+					if param.optional && param.defaultValue == nil && isAppleFreeformEnumParameter(action.WFWorkflowActionIdentifier, param.key) {
+						// A missing Freeform option stays absent even before a later required field.
+						argValue = "nil"
+					} else if param.defaultValue != nil || param.enum != "" {
 						argValue = makeDefaultValue(param)
 					} else {
 						argValue = "nil"

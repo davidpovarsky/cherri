@@ -1,0 +1,19 @@
+// Synthetic source-authoring/import fixture; no runtime availability claim.
+// Modern actions require Apple's Freeform/AppIntents feature capability.
+// The final two deprecated intents require iOS17 and are unavailable on macOS.
+const board=makeFreeformBoard("Cherri — לוח בדיקה")
+const updated=updateFreeformBoard(board,"Cherri — כותרת מעודכנת")
+const annotated=addFreeformText(updated,"טקסט <&> 🙂")
+const sticky=addFreeformStickyNote(annotated,"פתק")
+const item=addFreeformItem(sticky,"textBox","פריט",[],"https://example.invalid/item")
+const shape=addFreeformShape(item,"triangle","צורה")
+const linked=addFreeformURL(shape,"https://example.invalid/board?q=%D7%90")
+const files=addFreeformFiles(linked,ShortcutInput)
+const photos=addFreeformPhotos(files,ShortcutInput)
+const grid=setFreeformDotGrid(photos,"show")
+const connectors=setFreeformObjectConnectors(grid,"hide")
+setFreeformFavorite(connectors,"favorite")
+openFreeformBoard(connectors)
+deleteFreeformBoards(ShortcutInput)
+makeFreeformBoardIOS()
+openFreeformBoardIOS(ShortcutInput)

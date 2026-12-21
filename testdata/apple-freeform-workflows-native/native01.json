@@ -1,0 +1,4142 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "actions" : [
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLAddItemToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLAddItemToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "itemType",
+          "optional" : true,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "circle",
+              "input" : "circle",
+              "name" : "original-enum-circle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "circle"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "line",
+              "input" : "line",
+              "name" : "original-enum-line",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "line"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "roundedRectangle",
+              "input" : "roundedRectangle",
+              "name" : "original-enum-roundedRectangle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "roundedRectangle"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "square",
+              "input" : "square",
+              "name" : "original-enum-square",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "square"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "stickyNote",
+              "input" : "stickyNote",
+              "name" : "original-enum-stickyNote",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "stickyNote"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "star",
+              "input" : "star",
+              "name" : "original-enum-star",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "star"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "textBox",
+              "input" : "textBox",
+              "name" : "original-enum-textBox",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "textBox"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "triangle",
+              "input" : "triangle",
+              "name" : "original-enum-triangle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "triangle"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "url",
+              "input" : "url",
+              "name" : "original-enum-url",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "url"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "media",
+              "input" : "media",
+              "name" : "original-enum-media",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "media"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+          "key" : "text",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "rich-text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "mediaItems",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "array-intents",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionURLParameterDefinition",
+          "key" : "url",
+          "optional" : true,
+          "parameterClass" : "WFURLParameter",
+          "profile" : "url",
+          "stateClass" : "WFURLStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "https:\/\/example.invalid\/board?q=%D7%90",
+              "input" : "https:\/\/example.invalid\/board?q=%D7%90",
+              "name" : "literal-url",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "https:\/\/example.invalid\/board?q=%D7%90"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLAddStickyNoteToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLAddStickyNoteToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+          "key" : "string",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "rich-text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLAddTextToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLAddTextToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+          "key" : "string",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "rich-text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLChangeBoardCanvasGridIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLChangeBoardCanvasGridIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "entity",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "operation",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "show",
+              "input" : "show",
+              "name" : "original-enum-show",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "show"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "hide",
+              "input" : "hide",
+              "name" : "original-enum-hide",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "hide"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "toggle",
+              "input" : "toggle",
+              "name" : "original-enum-toggle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "toggle"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLChangeBoardObjectConnectorsIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLChangeBoardObjectConnectorsIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "entity",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "operation",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "show",
+              "input" : "show",
+              "name" : "original-enum-show",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "show"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "hide",
+              "input" : "hide",
+              "name" : "original-enum-hide",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "hide"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "toggle",
+              "input" : "toggle",
+              "name" : "original-enum-toggle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "toggle"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLCreateBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLCreateBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "title",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLDeleteBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLDeleteBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "entities",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "array-entity",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLFavoriteBoardIntent_v2",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLFavoriteBoardIntent_v2",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "entity",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionEnumParameterDefinition",
+          "key" : "operation",
+          "optional" : false,
+          "parameterClass" : "WFLinkEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkEnumerationSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "favorite",
+              "input" : "favorite",
+              "name" : "original-enum-favorite",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "favorite"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "unfavorite",
+              "input" : "unfavorite",
+              "name" : "original-enum-unfavorite",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "unfavorite"
+            },
+            {
+              "actualStateClass" : "WFLinkEnumerationSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "toggle",
+              "input" : "toggle",
+              "name" : "original-enum-toggle",
+              "nativeValid" : false,
+              "route" : "original-link-value",
+              "serialized" : "toggle"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLInsertFilesToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLInsertFilesToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "files",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "array-intents",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLInsertPhotosToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLInsertPhotosToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionArrayParameterDefinition",
+          "key" : "images",
+          "optional" : false,
+          "parameterClass" : "WFFilePickerParameter",
+          "profile" : "array-intents",
+          "stateClass" : "WFMultipleValueParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFMultipleValueParameterState",
+              "constructed" : true,
+              "expectedSerialized" : [
+
+              ],
+              "input" : [
+
+              ],
+              "name" : "empty-array",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : [
+
+              ]
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLInsertShapeToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLInsertShapeToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "shapes",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "enum",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "circle",
+              "input" : "circle",
+              "name" : "original-enum-circle",
+              "nativeValid" : true,
+              "route" : "original-link-value",
+              "serialized" : {
+                "identifier" : "circle",
+                "value" : "circle"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "line",
+              "input" : "line",
+              "name" : "original-enum-line",
+              "nativeValid" : true,
+              "route" : "original-link-value",
+              "serialized" : {
+                "identifier" : "line",
+                "value" : "line"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "roundedRectangle",
+              "input" : "roundedRectangle",
+              "name" : "original-enum-roundedRectangle",
+              "nativeValid" : true,
+              "route" : "original-link-value",
+              "serialized" : {
+                "identifier" : "roundedRectangle",
+                "value" : "roundedRectangle"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "square",
+              "input" : "square",
+              "name" : "original-enum-square",
+              "nativeValid" : true,
+              "route" : "original-link-value",
+              "serialized" : {
+                "identifier" : "square",
+                "value" : "square"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "star",
+              "input" : "star",
+              "name" : "original-enum-star",
+              "nativeValid" : true,
+              "route" : "original-link-value",
+              "serialized" : {
+                "identifier" : "star",
+                "value" : "star"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedOriginalEnumCase" : "triangle",
+              "input" : "triangle",
+              "name" : "original-enum-triangle",
+              "nativeValid" : true,
+              "route" : "original-link-value",
+              "serialized" : {
+                "identifier" : "triangle",
+                "value" : "triangle"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionAttributedStringParameterDefinition",
+          "key" : "string",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "rich-text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLInsertURLToBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLInsertURLToBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionURLParameterDefinition",
+          "key" : "url",
+          "optional" : false,
+          "parameterClass" : "WFURLParameter",
+          "profile" : "url",
+          "stateClass" : "WFURLStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFURLStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "https:\/\/example.invalid\/board?q=%D7%90",
+              "input" : "https:\/\/example.invalid\/board?q=%D7%90",
+              "name" : "literal-url",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "https:\/\/example.invalid\/board?q=%D7%90"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLOpenBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLOpenBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLUpdateBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLUpdateBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "target",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        },
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionStringParameterDefinition",
+          "key" : "title",
+          "optional" : true,
+          "parameterClass" : "WFTextInputParameter",
+          "profile" : "text",
+          "stateClass" : "WFVariableStringParameterState",
+          "states" : [
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ActionOutput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "OutputName" : "FreeformFixtureOutput",
+                      "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                      "Type" : "ActionOutput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "ExtensionInput-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "ExtensionInput"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "input" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              },
+              "name" : "Variable-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "attachmentsByRange" : {
+                    "{0, 1}" : {
+                      "Type" : "Variable",
+                      "VariableName" : "FreeformFixtureValue"
+                    }
+                  },
+                  "string" : "￼"
+                },
+                "WFSerializationType" : "WFTextTokenString"
+              }
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "",
+              "input" : "",
+              "name" : "literal-empty",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : ""
+            },
+            {
+              "actualStateClass" : "WFVariableStringParameterState",
+              "constructed" : true,
+              "expectedSerialized" : "Cherri — דוגמה <&> 🙂",
+              "input" : "Cherri — דוגמה <&> 🙂",
+              "name" : "literal-text",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : "Cherri — דוגמה <&> 🙂"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+        {
+          "domain" : "FeatureFlag",
+          "key" : "Freeform\/AppIntents",
+          "value" : true
+        }
+      ],
+      "scope" : "FEATURE_FLAG_REQUIRED_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameIOS" : {
+          "introducedVersion" : "17.0"
+        },
+        "LNPlatformNameMACOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLiOSCreateBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLiOSCreateBoardIntent",
+      "parameters" : [
+
+      ],
+      "requiredCapabilities" : [
+
+      ],
+      "scope" : "IOS17_DEPRECATED_MACOS_OBSOLETE_NOT_EXECUTED"
+    },
+    {
+      "availabilityAnnotations" : {
+        "LNPlatformNameIOS" : {
+          "introducedVersion" : "17.0"
+        },
+        "LNPlatformNameMACOS" : {
+          "obsoletedVersion" : "*"
+        },
+        "LNPlatformNameWildcard" : {
+          "introducedVersion" : "*"
+        }
+      },
+      "descriptor" : {
+        "AppIntentIdentifier" : "CRLiOSOpenBoardIntent",
+        "BundleIdentifier" : "com.apple.freeform",
+        "Name" : "Freeform",
+        "TeamIdentifier" : "0000000000"
+      },
+      "descriptorAvailable" : true,
+      "descriptorClass" : "INAppIntentDescriptor",
+      "identifier" : "com.apple.freeform.CRLiOSOpenBoardIntent",
+      "parameters" : [
+        {
+          "definition" : "<WFParameterDefinition>",
+          "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+          "key" : "board",
+          "optional" : false,
+          "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+          "profile" : "entity",
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "states" : [
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ActionOutput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "OutputName" : "FreeformFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "ExtensionInput-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "ExtensionInput"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            },
+            {
+              "actualStateClass" : "WFLinkDynamicOptionSubstitutableState",
+              "constructed" : true,
+              "expectedSerialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "input" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              },
+              "name" : "Variable-attachment",
+              "nativeValid" : true,
+              "route" : "whole-parameter-state",
+              "serialized" : {
+                "Value" : {
+                  "Type" : "Variable",
+                  "VariableName" : "FreeformFixtureValue"
+                },
+                "WFSerializationType" : "WFTextTokenAttachment"
+              }
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities" : [
+
+      ],
+      "scope" : "IOS17_DEPRECATED_MACOS_OBSOLETE_NOT_EXECUTED"
+    }
+  ],
+  "boardRead" : "NOT_RUN",
+  "descriptorRequests" : 16,
+  "entityOptionsQuery" : "NOT_RUN",
+  "featureFlagMutation" : "NOT_REQUESTED",
+  "FreeformLaunch" : "NOT_REQUESTED",
+  "helperRequests" : 30,
+  "plannedActions" : 16,
+  "plannedParameters" : 30,
+  "plannedStates" : 135,
+  "providerExecution" : "NOT_RUN",
+  "schemaVersion" : 1,
+  "scope" : "Original local metadata descriptors and finite synthetic parameter states only. Required feature flags and iOS\/macOS exclusions are preserved; no flag change, Freeform launch, user board\/content query, provider\/action execution or simulator.",
+  "stateAttempts" : 135,
+  "status" : "OBSERVED"
+}

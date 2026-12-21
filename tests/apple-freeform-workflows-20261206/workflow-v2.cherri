@@ -1,0 +1,18 @@
+// Synthetic source-authoring/import fixture; no provider or user-board execution.
+// Feature capability and deprecated iOS/macOS boundaries remain explicit in canonical metadata.
+let board=makeFreeformBoard("Cherri — לוח בדיקה")
+let updated=updateFreeformBoard(board,title:"Cherri — כותרת מעודכנת")
+let annotated=addFreeformText(updated,string:"טקסט <&> 🙂")
+let sticky=addFreeformStickyNote(annotated,string:"פתק")
+let item=addFreeformItem(sticky,itemType:"textBox",text:"פריט",mediaItems:[],url:"https://example.invalid/item")
+let shape=addFreeformShape(item,shapes:"triangle",string:"צורה")
+let linked=addFreeformURL(shape,url:"https://example.invalid/board?q=%D7%90")
+let files=addFreeformFiles(linked,files:ShortcutInput)
+let photos=addFreeformPhotos(files,images:ShortcutInput)
+let grid=setFreeformDotGrid(photos,operation:"show")
+let connectors=setFreeformObjectConnectors(grid,operation:"hide")
+setFreeformFavorite(connectors,operation:"favorite")
+openFreeformBoard(connectors)
+deleteFreeformBoards(ShortcutInput)
+makeFreeformBoardIOS()
+openFreeformBoardIOS(ShortcutInput)
