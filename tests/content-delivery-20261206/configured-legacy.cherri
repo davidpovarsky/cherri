@@ -1,0 +1,4 @@
+shareWithApps(ShortcutInput,"com.apple.TextEdit")
+importToLightroom(ShortcutInput,true,"Color",Ask)
+openInGoodReader(ShortcutInput)
+convertImageInFinder(ShortcutInput,"PNG","Original",false)

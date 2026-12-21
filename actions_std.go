@@ -75,6 +75,10 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	"shareWithApps":        newShareWithAppsAction(),
+	"importToLightroom":    newImportToLightroomAction(),
+	"openInGoodReader":     newOpenInGoodReaderAction(),
+	"convertImageInFinder": newConvertImageInFinderAction(),
 	"setMacAccessibilityKeyboard": newMacOSAccessibilitySiriKitAction(
 		"UAToggleAccessibilityKeyboardIntent", "Set Accessibility Keyboard"),
 	"setMacAlternatePointerActions": newMacOSAccessibilitySiriKitAction(

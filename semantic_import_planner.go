@@ -1511,6 +1511,9 @@ func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition
 			return ctx.renderStringPair(option)
 		}
 	}
+	if value, ok := contentDeliveryAppBundleSourceValue(ctx.currentSynthActionIdent, p.key, rawVal); ok {
+		return ctx.renderStringPair(value)
+	}
 	// Check attachment / token structures first across all types (Variable, Text, Integer, etc.)
 	if m, ok := rawVal.(map[string]any); ok {
 		ser, _ := m["WFSerializationType"].(string)
@@ -1518,7 +1521,7 @@ func (ctx *semanticImportContext) renderParameterValuePair(p parameterDefinition
 		case "WFTextTokenAttachment":
 			// These native string-state pickers preserve the attachment carrier.
 			// Render ordinary references so Legacy does not need a rawRef text adapter.
-			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) || isEvernoteEnumParameter(ctx.currentSynthActionIdent, p.key) || isWordPressStringStateParameter(ctx.currentSynthActionIdent, p.key) || isReadingPublishingStringStateParameter(ctx.currentSynthActionIdent, p.key) {
+			if isImgurEnumParameter(ctx.currentSynthActionIdent, p.key) || isTrelloEnumParameter(ctx.currentSynthActionIdent, p.key) || isEvernoteEnumParameter(ctx.currentSynthActionIdent, p.key) || isWordPressStringStateParameter(ctx.currentSynthActionIdent, p.key) || isReadingPublishingStringStateParameter(ctx.currentSynthActionIdent, p.key) || isContentDeliveryStringStateParameter(ctx.currentSynthActionIdent, p.key) {
 				return ctx.renderSerializedAttachmentPair(m, false)
 			}
 			if p.validType == String || p.validType == RawString {

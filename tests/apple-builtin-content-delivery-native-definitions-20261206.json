@@ -1,0 +1,252 @@
+{
+  "is.workflow.actions.runextension": {
+    "ActionClass": "WFShareAction",
+    "ActionKeywords": "action|extension|sharing|share|app|inter",
+    "Description": {
+      "DescriptionSummary": "Prompts to share the specified content using action extensions and sharing extensions provided by other apps."
+    },
+    "DisabledOnPlatforms": [
+      "Watch"
+    ],
+    "FillingProvider": "WFBundledActionProvider",
+    "IconColor": "Tint",
+    "IconSymbol": "square.and.arrow.up",
+    "IconSymbolColor": "Blue",
+    "Input": {
+      "Multiple": true,
+      "ParameterKey": "WFInput",
+      "Required": true,
+      "Types": [
+        "WFContentItem"
+      ]
+    },
+    "InputPassthrough": true,
+    "Name": "Share with Apps",
+    "Parameters": [
+      {
+        "Class": "WFVariablePickerParameter",
+        "Key": "WFInput",
+        "Label": "Content",
+        "Placeholder": "Content",
+        "PreferredTypes": [
+          "public.item"
+        ]
+      },
+      {
+        "Class": "WFAppPickerParameter",
+        "DisallowedVariableTypes": [
+          "Ask",
+          "Variable"
+        ],
+        "Key": "WFApp",
+        "Label": "App",
+        "LegacyKey": "WFAppIdentifier",
+        "Prompt": "Which app?"
+      }
+    ],
+    "ParameterSummary": {
+      "format": "Share ${WFInput} with ${WFApp}"
+    },
+    "RequiredResources": [
+      "WFUserInteractionResource"
+    ],
+    "UserInterfaceClasses": {
+      "AppKit": "WFShareActionAppKitUserInterface",
+      "UIKit": "WFRunExtensionActionUIKitUserInterface"
+    },
+    "UserInterfaces": [
+      "UIKit"
+    ]
+  },
+  "is.workflow.actions.lightroom.import": {
+    "ActionClass": "WFImportToLightroomAction",
+    "AppDefinition": {
+      "BundleIdentifier": "com.adobe.lrmobile",
+      "Name": "Lightroom",
+      "TeamIdentifier": "JQ525L2MZD"
+    },
+    "Description": {
+      "DescriptionSummary": "Imports the photos passed as input into Lightroom."
+    },
+    "FillingProvider": "WFBundledActionProvider",
+    "Input": {
+      "Multiple": true,
+      "ParameterKey": "WFInput",
+      "Required": true,
+      "Types": [
+        "WFPhotoMediaContentItem"
+      ]
+    },
+    "InputPassthrough": true,
+    "IntentName": "THImportIntent",
+    "Name": "Import to Lightroom",
+    "Parameters": [
+      {
+        "Class": "WFSwitchParameter",
+        "DefaultValue": false,
+        "Key": "applyPreset",
+        "Label": "Apply Preset"
+      },
+      {
+        "AlwaysShowsButton": true,
+        "Class": "WFEnumerationParameter",
+        "DefaultValue": "Color",
+        "DisallowedVariableTypes": [
+          "Variable"
+        ],
+        "DoNotLocalizeValues": true,
+        "Items": [
+          "B&W",
+          "Color",
+          "Creative",
+          "Curve",
+          "Grain",
+          "Sharpening",
+          "Vignetting"
+        ],
+        "Key": "presetGroup",
+        "Label": "Preset Group",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "applyPreset",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "AlwaysShowsButton": true,
+        "Class": "WFLightroomPresetPickerParameter",
+        "DoNotLocalizeValues": true,
+        "Key": "preset",
+        "Label": "Preset",
+        "PresetGroupKey": "presetGroup",
+        "RequiredResources": [
+          {
+            "WFParameterKey": "applyPreset",
+            "WFParameterValue": true,
+            "WFResourceClass": "WFParameterRelationResource"
+          },
+          {
+            "WFParameterKey": "presetGroup",
+            "WFParameterRelation": "??",
+            "WFResourceClass": "WFParameterRelationResource"
+          }
+        ]
+      },
+      {
+        "Class": "WFVariablePickerParameter",
+        "Key": "WFInput",
+        "Label": "Photos",
+        "Placeholder": "Photos"
+      }
+    ],
+    "ParameterSummary": {
+      "format": "Import ${WFInput} to Lightroom"
+    }
+  },
+  "is.workflow.actions.goodreader.open": {
+    "ActionClass": "WFSendToGoodReaderAction",
+    "ActionKeywords": "save|file|document",
+    "AppDefinition": {
+      "ActionRequiresAppInstallation": true,
+      "BundleIdentifier": "com.goodiware.goodreader4",
+      "Name": "GoodReader",
+      "TeamIdentifier": "JFJWWP64QD"
+    },
+    "Description": {
+      "DescriptionSummary": "Opens a file in GoodReader."
+    },
+    "FillingProvider": "WFBundledActionProvider",
+    "Input": {
+      "Multiple": false,
+      "ParameterKey": "WFInput",
+      "Required": true,
+      "Types": [
+        "public.data"
+      ]
+    },
+    "InputPassthrough": true,
+    "Name": "Open in GoodReader",
+    "Output": {
+      "DisclosureLevel": "Public"
+    },
+    "Parameters": [
+      {
+        "Class": "WFVariablePickerParameter",
+        "Key": "WFInput",
+        "Label": "File",
+        "Placeholder": "File"
+      }
+    ],
+    "ParameterSummary": {
+      "format": "Open ${WFInput}"
+    },
+    "RequiredResources": [
+      "WFURLOpenResource",
+      {
+        "resource": "WFDeviceIdiomResource"
+      }
+    ]
+  },
+  "is.workflow.actions.image.convert.finder": {
+    "ActionClass": "WFFinderImageConvertAction",
+    "Discoverable": false,
+    "FillingProvider": "WFBundledActionProvider",
+    "IconName": "Image",
+    "Input": {
+      "Multiple": true,
+      "ParameterKey": "WFImage",
+      "Required": true,
+      "Types": [
+        "WFImage"
+      ]
+    },
+    "InputPassthrough": false,
+    "Name": "Convert Image",
+    "Output": {
+      "DisclosureLevel": "Public",
+      "Multiple": true,
+      "OutputName": "Converted Image",
+      "Types": [
+        "WFImage"
+      ]
+    },
+    "Parameters": [
+      {
+        "Class": "WFSwitchParameter",
+        "Key": "WFPreserveMetadata",
+        "Label": "Preserve Metadata"
+      },
+      {
+        "Class": "WFVariablePickerParameter",
+        "Key": "WFImage",
+        "Label": "Image",
+        "Placeholder": "Image"
+      },
+      {
+        "Class": "WFEnumerationParameter",
+        "DefaultValue": "JPEG",
+        "Items": [
+          "JPEG",
+          "PNG",
+          "HEIF"
+        ],
+        "Key": "WFFileFormat",
+        "Label": "File Format"
+      },
+      {
+        "Class": "WFEnumerationParameter",
+        "DefaultValue": "Small",
+        "Items": [
+          "Small",
+          "Medium",
+          "Large",
+          "Original"
+        ],
+        "Key": "WFSize",
+        "Label": "Image Size"
+      }
+    ]
+  }
+}

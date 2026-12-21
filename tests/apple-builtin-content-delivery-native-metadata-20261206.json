@@ -1,0 +1,211 @@
+{
+  "actions" : {
+    "is.workflow.actions.goodreader.open" : {
+      "class" : "WFSendToGoodReaderAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.goodreader.open",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "key" : "WFInput",
+          "stateClass" : "WFVariableParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.image.convert.finder" : {
+      "class" : "WFFinderImageConvertAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.image.convert.finder",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFSwitchParameter",
+          "default" : null,
+          "key" : "WFPreserveMetadata",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "key" : "WFImage",
+          "stateClass" : "WFVariableParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "choices" : [
+            "JPEG",
+            "PNG",
+            "HEIF"
+          ],
+          "class" : "WFEnumerationParameter",
+          "default" : "JPEG",
+          "key" : "WFFileFormat",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "choices" : [
+            "Small",
+            "Medium",
+            "Large",
+            "Original"
+          ],
+          "class" : "WFEnumerationParameter",
+          "default" : "Small",
+          "key" : "WFSize",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.lightroom.import" : {
+      "class" : "WFImportToLightroomAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.lightroom.import",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFSwitchParameter",
+          "default" : false,
+          "key" : "applyPreset",
+          "stateClass" : "WFBooleanSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "choices" : [
+            "B&W",
+            "Color",
+            "Creative",
+            "Curve",
+            "Grain",
+            "Sharpening",
+            "Vignetting"
+          ],
+          "class" : "WFEnumerationParameter",
+          "default" : "Color",
+          "key" : "presetGroup",
+          "stateClass" : "WFStringSubstitutableState",
+          "variableTypes" : [
+            "Ask"
+          ]
+        },
+        {
+          "class" : "WFLightroomPresetPickerParameter",
+          "default" : null,
+          "key" : "preset",
+          "stateClass" : "WFINObjectSubstitutableState",
+          "variableTypes" : [
+            "Ask",
+            "ActionOutput",
+            "Variable",
+            "TriggerOutput",
+            "ExtensionInput"
+          ]
+        },
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "key" : "WFInput",
+          "stateClass" : "WFVariableParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        }
+      ]
+    },
+    "is.workflow.actions.runextension" : {
+      "class" : "WFShareAction",
+      "definition" : "<WFActionDefinition>",
+      "identifier" : "is.workflow.actions.runextension",
+      "isMissing" : false,
+      "parameters" : [
+        {
+          "class" : "WFVariablePickerParameter",
+          "default" : null,
+          "key" : "WFInput",
+          "stateClass" : "WFVariableParameterState",
+          "variableTypes" : [
+            "CurrentApp",
+            "Clipboard",
+            "Variable",
+            "DeviceDetails",
+            "TriggerOutput",
+            "ExtensionInput",
+            "ActionOutput",
+            "CurrentDate"
+          ]
+        },
+        {
+          "class" : "WFAppPickerParameter",
+          "default" : null,
+          "key" : "WFApp",
+          "stateClass" : "WFAppDescriptorParameterState",
+          "variableTypes" : [
+
+          ]
+        }
+      ]
+    }
+  },
+  "provider" : "WFBundledActionProvider",
+  "requested" : [
+    "is.workflow.actions.runextension",
+    "is.workflow.actions.lightroom.import",
+    "is.workflow.actions.goodreader.open",
+    "is.workflow.actions.image.convert.finder"
+  ],
+  "runtimeExecuted" : false
+}
