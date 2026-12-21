@@ -10793,6 +10793,27 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "vreaderCountLibraryBooks",
+      "identifier": "com.vreader.app.CountLibraryBooksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "3440b29d12b6839d2f3be3ac19fa143b6a71e988",
+      "change": "Register CountLibraryBooksIntent for the standard VReader application.",
+      "reason": "Read the authenticated library count using the existing persistence actor.",
+      "evidence": "https://github.com/davidpovarsky/vreader/blob/e79bcf65e753644b95727dab9eda4bba95540b87/vreader/Services/LibraryStatsReading.swift",
+      "notes": [
+        "This binding targets com.vreader.app. TestFlight uses a distinct bundle identifier."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [

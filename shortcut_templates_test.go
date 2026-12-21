@@ -170,3 +170,27 @@ func TestShortcutTemplateNumericRange(t *testing.T) {
 		})
 	}
 }
+
+func TestShortcutTemplateVReaderCount(t *testing.T) {
+	resetCompilerStateFully()
+	t.Cleanup(resetCompilerStateFully)
+	input := `{"kind":"smcp-server","title":"Library","options":[{"name":"count","actions":[{"id":"vreader.CountLibraryBooksIntent"}]}]}`
+	var out bytes.Buffer
+	if err := renderShortcutTemplate(strings.NewReader(input), &out); err != nil {
+		t.Fatal(err)
+	}
+	data, err := CompileSourceToPlist("library.cherri", out.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wf Shortcut
+	if _, err := plist.Unmarshal(data, &wf); err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range wf.WFWorkflowActions {
+		if a.WFWorkflowActionIdentifier == "com.vreader.app.CountLibraryBooksIntent" {
+			return
+		}
+	}
+	t.Fatal("missing standard VReader count action")
+}

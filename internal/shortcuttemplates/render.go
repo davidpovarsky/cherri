@@ -114,6 +114,9 @@ func (r *renderer) steps(steps []Step, args *arguments) (string, error) {
 	if args != nil {
 		if previous == "" {
 			previous = quote("OK")
+		} else if producer.Output == "number" || producer.Output == "float" {
+			// The SMCP output action requires Text. Keep intermediate values numeric.
+			previous += ".text"
 		}
 		fmt.Fprintf(&b, "output(%s)\n", previous)
 	}
