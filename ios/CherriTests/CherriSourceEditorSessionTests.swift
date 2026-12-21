@@ -15,6 +15,7 @@ final class CherriSourceEditorSessionTests: XCTestCase {
         let session = CherriSourceEditorSession()
         weak var nativeView: UITextView?
         var restores = 0
+        var nativeDiagnosticWillWrite: (@MainActor (String) -> Void)?
         init(_ source: String) { document = CherriDocument(text: source) }
     }
 
@@ -29,7 +30,10 @@ final class CherriSourceEditorSessionTests: XCTestCase {
                     else if box.nativeView === view { box.nativeView = nil }
                     box.session.bind(view, attached: attached,
                         current: { [weak box] in box?.document.sourceUndoSnapshot },
-                        write: { [weak box] in box?.document.text = $0 },
+                        write: { [weak box] in
+                            box?.nativeDiagnosticWillWrite?($0)
+                            box?.document.text = $0
+                        },
                         restored: { [weak box] in box?.restores += 1 })
                 })
         }
@@ -47,6 +51,163 @@ final class CherriSourceEditorSessionTests: XCTestCase {
             window.isHidden = true
             window.rootViewController = nil
             priorWindow?.makeKey()
+        }
+    }
+
+    /// Fixture-only observations for the two failed native Session cases.
+    /// This helper reads the real views/storage and retains bounded records;
+    /// it does not change traits, delegates, input, history, or assertions.
+    @MainActor
+    private final class NativeFailureObservation {
+        private static let recordLimit = 64
+        private static let sourceUTF8Limit = 1024
+        private static let viewLimit = 64
+        private let selector: String
+        private weak var box: DocumentBox?
+        private weak var window: UIWindow?
+        private let editor: UITextView
+        private let documentID: UUID
+        private weak var storage: NSTextStorage?
+        private var observer: NSObjectProtocol?
+        private var records: [[String: Any]] = []
+        private var eventCount = 0
+        private var recordOverflow = 0
+        private var sourceOverflow = 0
+        private var viewOverflow = 0
+        private var suppressedFixtureContexts = 0
+        private var finished = false
+
+        init(selector: String, host: Host) {
+            self.selector = selector
+            box = host.box
+            window = host.window
+            editor = host.editor
+            documentID = host.box.document.sourceUndoSnapshot.documentID
+            storage = (host.editor.textLayoutManager?.textContentManager as? NSTextContentStorage)?.textStorage
+            host.box.nativeDiagnosticWillWrite = { [weak self] requested in
+                // The original writer calls this before its assignment, including
+                // the rollback write while the rejected native text still exists.
+                self?.record("binding-will-write", requestedSource: requested)
+            }
+            if let storage {
+                observer = NotificationCenter.default.addObserver(
+                    forName: NSTextStorage.didProcessEditingNotification, object: storage, queue: nil
+                ) { [weak self] notification in
+                    MainActor.assumeIsolated {
+                        guard let self, let edited = notification.object as? NSTextStorage,
+                              edited === self.storage, edited.editedMask.contains(.editedCharacters) else { return }
+                        self.record("storage-did-process-editing", editedStorage: edited)
+                    }
+                }
+            }
+            record("observation-attached")
+        }
+
+        func record(_ event: String, requestedSource: String? = nil, editedStorage: NSTextStorage? = nil) {
+            guard !finished else { return }
+            eventCount += 1
+            guard records.count < Self.recordLimit else { recordOverflow += 1; return }
+            var row: [String: Any] = ["selector": selector, "event": event, "ordinal": eventCount]
+            guard let box, let window, box.nativeView === editor, editor.window === window,
+                  box.document.sourceUndoSnapshot.documentID == documentID else {
+                suppressedFixtureContexts += 1
+                row["fixtureContext"] = false
+                row["literalCaptureSuppressed"] = true
+                records.append(row)
+                return
+            }
+            row["fixtureContext"] = true
+            row["documentID"] = documentID.uuidString
+            row["native"] = literal(editor.text)
+            row["document"] = literal(box.document.text)
+            row["storage"] = literal(storage?.string)
+            if let requestedSource { row["requestedWrite"] = literal(requestedSource) }
+            row["editorTraits"] = [
+                "smartQuotes": editor.smartQuotesType.rawValue,
+                "smartDashes": editor.smartDashesType.rawValue,
+                "smartInsertDelete": editor.smartInsertDeleteType.rawValue,
+                "autocorrection": editor.autocorrectionType.rawValue
+            ]
+            row["editorFirstResponder"] = editor.isFirstResponder
+            row["findNavigatorVisible"] = editor.findInteraction?.isFindNavigatorVisible ?? false
+            if let session = editor.findInteraction?.activeFindSession {
+                row["activeFindSessionType"] = String(reflecting: type(of: session))
+            } else { row["activeFindSessionType"] = "unavailable" }
+            row["selection"] = ["location": editor.selectedRange.location, "length": editor.selectedRange.length]
+            if let editedStorage {
+                row["editedRange"] = ["location": editedStorage.editedRange.location, "length": editedStorage.editedRange.length]
+                row["changeInLength"] = editedStorage.changeInLength
+            }
+            // Public properties of actual inputs in this synthetic host window.
+            // A bounded traversal does not expose UIKit's private internal state.
+            var pending: [UIView] = [window]
+            var inspected = 0
+            var inputs: [[String: Any]] = []
+            while inspected < Self.viewLimit, let view = pending.popLast() {
+                inspected += 1
+                pending.append(contentsOf: view.subviews)
+                var input: [String: Any] = ["type": String(reflecting: type(of: view)),
+                    "identity": String(describing: ObjectIdentifier(view)), "firstResponder": view.isFirstResponder]
+                if let text = view as? UITextView {
+                    input["sameEditor"] = text === editor
+                    input["sameStorage"] = storage != nil && (text.textLayoutManager?.textContentManager as? NSTextContentStorage)?.textStorage === storage
+                    input["smartQuotes"] = text.smartQuotesType.rawValue
+                    input["smartDashes"] = text.smartDashesType.rawValue
+                    input["smartInsertDelete"] = text.smartInsertDeleteType.rawValue
+                    input["autocorrection"] = text.autocorrectionType.rawValue
+                } else if let text = view as? UITextField {
+                    input["smartQuotes"] = text.smartQuotesType.rawValue
+                    input["smartDashes"] = text.smartDashesType.rawValue
+                    input["smartInsertDelete"] = text.smartInsertDeleteType.rawValue
+                    input["autocorrection"] = text.autocorrectionType.rawValue
+                } else { continue }
+                inputs.append(input)
+            }
+            row["publicTextInputs"] = inputs
+            row["inspectedViews"] = inspected
+            row["remainingViews"] = pending.count
+            if !pending.isEmpty { viewOverflow += 1 }
+            records.append(row)
+        }
+
+        private func literal(_ value: String?) -> [String: Any] {
+            guard let value else { return ["available": false] }
+            let utf8Count = value.utf8.count
+            guard utf8Count <= Self.sourceUTF8Limit else {
+                sourceOverflow += 1
+                return ["available": true, "captured": false, "overflow": true,
+                        "utf8Count": utf8Count, "utf16Count": value.utf16.count]
+            }
+            return ["available": true, "captured": true, "utf8Base64": Data(value.utf8).base64EncodedString(),
+                    "utf8Count": utf8Count, "utf16Count": value.utf16.count]
+        }
+
+        func finish() {
+            guard !finished else { return }
+            finished = true
+            let storageObserverInstalled = observer != nil
+            if let observer { NotificationCenter.default.removeObserver(observer) }
+            observer = nil
+            box?.nativeDiagnosticWillWrite = nil
+            for record in records { emit(record) }
+            emit(["selector": selector, "event": "observation-summary", "diagnosticOnly": true,
+                  "nativeAcceptance": false, "recordLimit": Self.recordLimit,
+                  "sourceUTF8Limit": Self.sourceUTF8Limit, "viewLimit": Self.viewLimit,
+                  "observedEvents": eventCount, "retainedRecords": records.count,
+                  "recordOverflow": recordOverflow, "sourceOverflow": sourceOverflow,
+                  "viewTraversalOverflowRecords": viewOverflow,
+                  "suppressedFixtureContexts": suppressedFixtureContexts,
+                  "storageObserverInstalled": storageObserverInstalled,
+                  "productDiagnosticFlagPresent": ProcessInfo.processInfo.environment["CHERRI_SOURCE_REPLACEMENT_DIAGNOSTICS"] != nil])
+        }
+
+        private func emit(_ record: [String: Any]) {
+            do {
+                let data = try JSONSerialization.data(withJSONObject: record, options: [.sortedKeys])
+                print("[CHERRI_QA_NATIVE_FAILURE_TRACE] \(String(decoding: data, as: UTF8.self))")
+            } catch {
+                print("[CHERRI_QA_NATIVE_FAILURE_TRACE] selector=\(selector) encodingError=true")
+            }
         }
     }
 
@@ -126,6 +287,8 @@ final class CherriSourceEditorSessionTests: XCTestCase {
             before.replacingOccurrences(of: "\"first\"", with: "[\"ש"),
             before.replacingOccurrences(of: "\"first\"", with: "[\"שלום e\u{301}\", \"👩‍💻\"]")
         ]
+        let nativeObservation = NativeFailureObservation(selector: #function, host: h)
+        defer { nativeObservation.finish() }
         for source in sources {
             XCTAssertTrue(try h.box.session.publish(source, actionName: "Edit Parameter", coalescingID: owner))
             exact(h, source)
@@ -286,6 +449,9 @@ final class CherriSourceEditorSessionTests: XCTestCase {
         let found = await wait { search.resultCount == 2 }
         XCTAssertTrue(found, "The actual native search must locate both original matches")
         exact(h, before)
+        let nativeObservation = NativeFailureObservation(selector: #function, host: h)
+        defer { nativeObservation.finish() }
+        nativeObservation.record("find-before-replace-all")
         search.replaceAll(searchQuery: "before", replacementString: "after", options: nil)
         let replaced = await wait { h.box.document.text.utf8.elementsEqual(after.utf8) }
         XCTAssertTrue(replaced, "Native replacement must publish through the real CodeEditor binding")
