@@ -1,0 +1,116 @@
+# cherri · מפת קוד וקטלוג מאגר
+
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`supplementary/pure-pack-consumer-67096aab`)
+
+- **מאגר:** `davidpovarsky/cherri` · **ענף:** `supplementary/pure-pack-consumer-67096aab` · **בסיס מסונכרן:** `3fb4a4bf3f43` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `3,026` · **תיקיות קוד:** `89`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (supplementary/pure-pack-consumer-67096aab)
+
+```text
+  .agents/  (16)
+  .codex/  (7)
+  .gitattributes
+  .github/  (23)
+  .gitignore
+  AGENTS.md
+  CLAUDE.md
+  CODE_OF_CONDUCT.md
+  CONTRIBUTING.md
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  LICENSE
+  PROJECT_BOARD.md
+  ReadMe.md
+  action.go
+  action_parity_test.go
+  actions/  (25)
+  actions_catalog.go
+  actions_catalog_test.go
+  actions_std.go
+  app_intent_test.go
+  architecture_cutover_test.go
+  archive_format_codec.go
+  archive_format_codec_test.go
+  args.go
+  assets/  (1)
+  automations.go
+  backend_recovery_red_test.go
+  build_profile.go
+  build_profile_test.go
+  cache_blocks_legacy.go
+  cache_values_legacy.go
+  cache_values_legacy_test.go
+  cherri_test.go
+  cmd/  (3)
+  codec_matrix_test.go
+  compiler_isolation_test.go
+  compiler_state.go
+  control_flow_matrix_test.go
+  copy_paste.go
+  core_variant_test.go
+  date_field_codec.go
+  debug_export.go
+  debug_export_metadata.go
+  debug_export_payload.go
+  debug_export_source_events.go
+  debug_labels.go
+  debug_labels_test.go
+  debug_source_events.go
+  debug_source_provenance.go
+  debug_stdlib.go
+  debug_stdlib_test.go
+  debug_timer_native_test.go
+  decomp_includes_test.go
+  decompile.go
+  defects_repro_test.go
+  derived_uuid_test.go
+  docs/  (368)
+  docs.go
+  docs_examples_test.go
+  edit_cli_adapter.go
+  embedded.go
+  embedded_assets.go
+  enum_action_test.go
+  exact_text_snapshot_binding.go
+  flake.lock
+  flake.nix
+  fork_negative_test.go
+  fork_provenance_test.go
+  fork_roundtrip_test.go
+  function_usage_scan_test.go
+  functions.go
+  generated_action_identity.go
+  generated_uuid.go
+  glyphs.go
+  go.mod
+  go.sum
+  hybrid_import.go
+  import.go
+  import_fidelity.go
+  ... (+511 more)
+```
+
+### התפלגות נתיבים (supplementary/pure-pack-consumer-67096aab)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 1028 | `action_parity_test.go` · `actions_catalog_test.go` |
+| מימוש | 813 | `action.go` · `actions_catalog.go` |
+| משאבים ונכסים | 517 | `.gitattributes` · `.gitignore` |
+| שירותים וליבה | 222 | `docs/ai-team/evidence/20261121-ai-provider-controls/bindings.json` · `docs/ai-team/evidence/20261121-ai-provider-controls/originals.zip` |
+| תיעוד | 205 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| מודלים וחוזים | 109 | `cmd/cherri-migrate/install_identity.go` · `docs/apple-runtime/p10/coverage-evidence.schema.json` |
+| מסכים וממשק | 73 | `docs/ai-team/evidence/20261121-ai-provider-root-review/original-review.zip` · `docs/ai-team/evidence/20261121-ai-provider-root-review/receipt.json` |
+| בנייה וכלים | 59 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
+## לפני כתיבה ובדיקות
+
+1. בדקו את הענף ואת השינויים המקומיים (`git status --short --branch` ו־`git rev-parse HEAD`).
+2. קראו את `AGENTS.md` / `CLAUDE.md` ואת `EVIDENCE_ARCHIVE.md` לפני הוספת קבצים.
+3. שמרו על הפרדת Upstream/Downstream; אל תשמרו ראיות, לוגים או `.xcresult` בתוך המאגר (שמרו תחת `/mnt/development/projects/agent-evidence/cherri/` או `.reports/`).
+4. ודאו שכל קובץ קוד חדש רשום ב־`Package.swift` / `.xcodeproj` / מניפסט הבנייה המתאים.

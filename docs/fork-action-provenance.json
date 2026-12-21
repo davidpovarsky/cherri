@@ -5045,6 +5045,22 @@
       "change": "Assemble pinned original modules and generated16-profile metadata into a deterministic30-module package. Dispatch to the existing value guards by native identifier/property while retaining the full action and UUID graph, including omitted parameters on original Nothing.",
       "evidence": "Three original Pure compiler calls exited0. The first22-method artifact run recorded8PASS/9FAIL/5ERROR;15 failure events include subtests. A separate unchanged-artifact continuation passed all22 methods with zero additional compiler calls. Result a7cfd4125d04e8334347745a3167d3067abdebf7a9cba96241f14e76750cf9a0; independent complete-output peer1f7ce45dc7c98c2e4bbd5fcddad2e1f9b512725c2f63883eff76653b4dbe11e8. All26 mixed actions/25UUIDs/18setters/28backward links and original headers matched; the two new archives are byte-identical.",
       "note": "This is infrastructure composition of existing bounded modules, not new native action coverage or a parallel compiler. All original failures, source/compiler binary/component bytes and standalone guards are preserved. No install, signing, native runtime, physical iPadOS, minimum-OS, TestFlight or complete505/15-action acceptance credit."
+    },
+    {
+      "name": "Checked unsigned consumer for the composed Pure Apple Actions Pack",
+      "firstForkCommit": "374c24ddd9ee4960215777349449e52708b703f2",
+      "locations": [
+        "tools/pure-pack-consumer/compile_pack.py",
+        "tools/pure-pack-consumer/consumer.lock.json",
+        "tools/pure-pack-consumer/test_compile_pack.py",
+        "tools/pure-pack-consumer/fixtures",
+        "tools/pure-pack-consumer/qualification.json",
+        "tools/pure-pack-consumer/README.md"
+      ],
+      "reason": "The composed30-module Pack had a verified assembler and full-document gate but no checked authored-project consumer; the installed original wrapper still assumes20 modules.",
+      "change": "Stage unchanged source/index/modules beside the entry, invoke the pinned original compiler through the existing sealed executable/process helper, apply unchanged filter and composed gates to the whole output, and atomically publish only the validated bytes. Preserve old output on precommit failure and distinguish committed or unknown postcommit outcomes.",
+      "evidence": "One initial interpreter capability refusal made0compiler calls/0test runs and preserved its28-byte destination. A separate system-Python continuation made exactly3compiler calls(0/0/1), with consumer exits0/1/1;24unique focused methods passed once. The successful7-action/6UUID/4setter/5back-reference typed graph and whole baseline header matched. Original result2ac7ad75f26d8c9fde1fc0296e042389575be6d0ab7653da79d1a2994b148b29. Independent original-output peer8e81e48540f7d1536763b56da66048aeba0996c9671378345dc395aea02afa3e verified1182conditions/676files without replay.",
+      "note": "Infrastructure only. Original Pure/service/components/installed wrapper remain unchanged; no signing, deployment, native runtime, TestFlight or complete15-action coverage credit. Failure receipts remain failures and originals stay separate from public summaries."
     }
   ]
 }
