@@ -72,7 +72,8 @@ final class NativeWorkspaceLayoutUITests: XCTestCase {
         menu.tap()
     }
 
-    private func launch(_ language: String) {
+    private func launch(_ language: String) throws {
+        try CherriNativeUICell.applyAppearance()
         app.launchArguments = ["--uitesting", "-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "he" ? "he_IL" : "en_US",
                                "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')", "-Cherri.livePreview", "NO"]
@@ -82,7 +83,7 @@ final class NativeWorkspaceLayoutUITests: XCTestCase {
     private func openPreparedDocument(language: String = "en") throws -> XCUIElement {
         continueAfterFailure = false
         app = XCUIApplication()
-        launch("en")
+        try launch("en")
         let entered = try enterFixture()
         XCTAssertTrue(wait(12) { (entered.value as? String)?.utf16.elementsEqual(self.fixture.utf16) == true },
                       "The real keyboard must publish the exact synthetic fixture before layout checks")
@@ -90,7 +91,7 @@ final class NativeWorkspaceLayoutUITests: XCTestCase {
             // Use normal document scene restoration, never guessed Hebrew
             // browser labels or an injected file. Failure retains AX and pixels.
             app.terminate()
-            launch("he")
+            try launch("he")
             let deadline = ProcessInfo.processInfo.systemUptime + 28
             let menus = app.descendants(matching: .any).matching(identifier: "workspaceDisplayModeMenu")
             guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
@@ -232,9 +233,13 @@ final class NativeWorkspaceLayoutUITests: XCTestCase {
     }
 
     func testPreparedDocumentModesResizeAndPreserveSource() throws {
-        let editor = try openPreparedDocument()
+        let requestedLanguage = try CherriNativeUICell.language()
+        let editor = try openPreparedDocument(language: requestedLanguage)
         let rightToLeft = workspaceMenuLabel == "תצוגת העורך"
         XCTAssertTrue(["Workspace View", "תצוגת העורך"].contains(workspaceMenuLabel))
+        if CherriNativeUICell.hasLanguageOverride {
+            XCTAssertEqual(workspaceMenuLabel, requestedLanguage == "he" ? "תצוגת העורך" : "Workspace View")
+        }
         let build = try element("buildButton")
         XCTAssertTrue(wait { build.isEnabled })
         build.tap()
@@ -294,15 +299,17 @@ final class NativeWorkspaceLayoutUITests: XCTestCase {
         inactiveDividerPoint.press(forDuration: 0.15, thenDragTo: inactiveDividerPoint.withOffset(
             CGVector(dx: horizontal ? -60 : 0, dy: horizontal ? 0 : 60)))
         XCTAssertFalse(app.keyboards.firstMatch.exists)
+        let workflowTitle = rightToLeft ? "הגדרות הקיצור" : "Workflow Settings"
+        let shareSheetTitle = rightToLeft ? "הצגה בגיליון השיתוף" : "Show in Share Sheet"
         let workflow = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@",
-            "nativeWorkflowSettings", "Workflow Settings")).firstMatch
+            "nativeWorkflowSettings", workflowTitle)).firstMatch
         XCTAssertTrue(workflow.waitForExistence(timeout: 5) && workflow.isHittable)
         // The existing DisclosureGroup propagates its identifier to child
         // toggles. Identify the real control by type and visible label, and
         // tap only the header when closing so no setting can be changed.
-        let workflowHeader = workflow.staticTexts["Workflow Settings"].firstMatch
+        let workflowHeader = workflow.staticTexts[workflowTitle].firstMatch
         workflowHeader.tap()
-        let shareSheet = app.switches["Show in Share Sheet"].firstMatch
+        let shareSheet = app.switches[shareSheetTitle].firstMatch
         XCTAssertTrue(shareSheet.waitForExistence(timeout: 5) && shareSheet.isHittable,
                       "The visible native preview must respond to its disclosure header")
         workflowHeader.tap()

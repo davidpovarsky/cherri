@@ -1,11 +1,68 @@
 import XCTest
 
+/// Explicit configuration for the existing UI cases, supplied to the test runner.
+/// No override preserves each case's original language and device appearance.
+enum CherriNativeUICell {
+    static var hasLanguageOverride: Bool {
+        ProcessInfo.processInfo.environment["CHERRI_UI_LANGUAGE"] != nil
+    }
+
+    static func language() throws -> String {
+        guard let language = ProcessInfo.processInfo.environment["CHERRI_UI_LANGUAGE"] else { return "en" }
+        guard language == "en" || language == "he" else {
+            XCTFail("CHERRI_UI_LANGUAGE must be en or he")
+            throw CocoaError(.coderInvalidValue)
+        }
+        return language
+    }
+
+    static func applyAppearance() throws {
+        guard let appearance = ProcessInfo.processInfo.environment["CHERRI_UI_APPEARANCE"] else { return }
+        let expected: XCUIDevice.Appearance
+        switch appearance {
+        case "light": expected = .light
+        case "dark": expected = .dark
+        default:
+            XCTFail("CHERRI_UI_APPEARANCE must be light or dark")
+            throw CocoaError(.coderInvalidValue)
+        }
+        XCUIDevice.shared.appearance = expected
+        XCTAssertEqual(XCUIDevice.shared.appearance, expected,
+                       "The actual test destination must have the requested appearance")
+        guard XCUIDevice.shared.appearance == expected else { throw CocoaError(.coderInvalidValue) }
+        print("[CHERRI_UI_CELL] requestedAppearance=\(appearance) deviceAppearanceVerified=true")
+    }
+}
+
 /// Creates or opens a real local document, then enters this test's synthetic
 /// source through the production editor and keyboard. No preinstalled fixture,
 /// app-state injection, test-only edit hooks, or compiler calls are required.
 final class NativeSourceParameterUITests: XCTestCase {
     private let fixture = "let settings = {\"age\": 25, \"values\": [\"first\", \"second\"]}\nshow(settings[\"age\"])\n"
     private var app: XCUIApplication!
+    private var language = "en"
+    private var requestedLanguage = "en"
+
+    private func launchFixtureApp() throws {
+        requestedLanguage = try CherriNativeUICell.language()
+        try CherriNativeUICell.applyAppearance()
+        language = "en"
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
+                               "-Cherri.livePreview", "NO"]
+        app.launch()
+    }
+
+    private func label(_ value: String) -> String {
+        guard language == "he" else { return value }
+        // Translate chrome only, preserving every authored byte after the prefix.
+        if value.hasPrefix("Value: ") { return "ערך: " + String(value.dropFirst("Value: ".count)) }
+        if value.hasPrefix("Key: ") { return "מפתח: " + String(value.dropFirst("Key: ".count)) }
+        return ["Dictionary": "מילון", "Expression": "ביטוי", "Close": "סגירה",
+                "Source Expression": "ביטוי בקוד המקור", "Remove item": "הסרת פריט",
+                "Code": "קוד", "Preview": "תצוגה מקדימה",
+                "Enter a single valid Cherri expression.": "יש להזין ביטוי תקין אחד בשפת Cherri."][value] ?? value
+    }
 
     private func wait(_ seconds: TimeInterval = 8, _ predicate: @escaping () -> Bool) -> Bool {
         let deadline = ProcessInfo.processInfo.systemUptime + seconds
@@ -29,9 +86,9 @@ final class NativeSourceParameterUITests: XCTestCase {
     private func button(_ identifier: String, deadline: TimeInterval? = nil) throws -> XCUIElement {
         let end = min(deadline ?? .infinity, ProcessInfo.processInfo.systemUptime + 8)
         let toolbarTitles = ["buildButton": "Build", "workspaceOptionsButton": "Options",
-                             "workspaceDisplayModeMenu": "Workspace View"]
+                             "workspaceDisplayModeMenu": language == "he" ? "תצוגת העורך" : "Workspace View"]
         func current() -> XCUIElement? {
-            if let value = visible(app.buttons.matching(identifier: identifier)) { return value }
+            if let value = visible(app.buttons.matching(identifier: label(identifier))) { return value }
             // UIKit's real overflow keeps the action label but can omit the
             // SwiftUI toolbar identifier. Limit this fallback to these actions.
             guard let title = toolbarTitles[identifier] else { return nil }
@@ -93,10 +150,10 @@ final class NativeSourceParameterUITests: XCTestCase {
         }
     }
 
-    private func paneButton(_ mode: String) throws -> XCUIElement {
+    private func paneButton(_ mode: String, deadline outerDeadline: TimeInterval? = nil) throws -> XCUIElement {
         guard mode == "code" || mode == "preview" else { throw CocoaError(.userCancelled) }
-        let deadline = ProcessInfo.processInfo.systemUptime + 8
-        let title = mode == "code" ? "Code" : "Preview"
+        let deadline = min(outerDeadline ?? .infinity, ProcessInfo.processInfo.systemUptime + 8)
+        let title = label(mode == "code" ? "Code" : "Preview")
         if let segment = visible(app.segmentedControls.buttons.matching(identifier: title)) {
             return segment
         }
@@ -108,6 +165,7 @@ final class NativeSourceParameterUITests: XCTestCase {
     }
 
     private func named(_ labels: [String]) -> XCUIElement? {
+        let labels = labels.map { label($0) }
         let predicate = NSPredicate(format: "label IN %@ OR identifier IN %@", labels, labels)
         // Prefer actionable elements, not a nested text label for the same row.
         return visible(app.buttons.matching(predicate))
@@ -230,7 +288,49 @@ final class NativeSourceParameterUITests: XCTestCase {
             throw CocoaError(.userCancelled)
         }
         editor.typeText(source)
-        return editor
+        return try restoreFixtureLanguage(editor, source: source)
+    }
+
+    private func restoreFixtureLanguage(_ editor: XCUIElement, source: String) throws -> XCUIElement {
+        guard requestedLanguage == "he" else {
+            if CherriNativeUICell.hasLanguageOverride {
+                XCTAssertEqual(try button("workspaceDisplayModeMenu").label, "Workspace View")
+            }
+            return editor
+        }
+        XCTAssertTrue(wait(12) {
+            guard let value = editor.value as? String else { return false }
+            return value.utf8.elementsEqual(source.utf8) && value.utf16.elementsEqual(source.utf16)
+        }, "The real keyboard must publish the exact fixture before language restoration")
+        // Reuse the existing Hebrew UI case's ordinary scene-restoration route.
+        // No fixture, document file, or application state is injected.
+        app.terminate()
+        language = "he"
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
+                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')", "-Cherri.livePreview", "NO"]
+        app.launch()
+        let deadline = ProcessInfo.processInfo.systemUptime + 28
+        let editors = app.textViews.matching(identifier: "cherriCodeEditor")
+        guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
+            ProcessInfo.processInfo.systemUptime < deadline && self.app.state == .runningForeground
+                && self.visible(editors) != nil
+        }), ProcessInfo.processInfo.systemUptime < deadline else {
+            attachFullSourceObservation("Hebrew collection document did not restore")
+            XCTFail("The same real document must restore within the original 28-second language-relaunch budget")
+            throw CocoaError(.userCancelled)
+        }
+        XCTAssertEqual(try button("workspaceDisplayModeMenu", deadline: deadline).label, "תצוגת העורך")
+        try paneButton("code", deadline: deadline).tap()
+        guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
+            guard ProcessInfo.processInfo.systemUptime < deadline,
+                  let current = self.visible(editors), let value = current.value as? String else { return false }
+            return value.utf8.elementsEqual(source.utf8) && value.utf16.elementsEqual(source.utf16)
+        }), ProcessInfo.processInfo.systemUptime < deadline else {
+            attachFullSourceObservation("Hebrew collection restored source mismatch")
+            XCTFail("Hebrew scene restoration must preserve every original source byte and UTF-16 unit")
+            throw CocoaError(.userCancelled)
+        }
+        return try XCTUnwrap(visible(editors))
     }
 
     private func expectSource(_ editor: XCUIElement, _ expected: String) {
@@ -327,10 +427,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         let edited = "function helper() -> Void { wait(23) }\nhelper()\nwait(9)\n"
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
-                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
-                               "-Cherri.livePreview", "NO"]
-        app.launch()
+        try launchFixtureApp()
         let editor = try openFixture(source: source)
         expectSource(editor, source)
         let build = try button("buildButton")
@@ -404,10 +501,7 @@ final class NativeSourceParameterUITests: XCTestCase {
     func testEditNestedListFromDictionaryCardPublishesExactSource() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
-                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
-                               "-Cherri.livePreview", "NO"]
-        app.launch()
+        try launchFixtureApp()
         let editor = try openFixture()
         expectSource(editor, fixture)
         let build = try button("buildButton")
@@ -483,10 +577,7 @@ final class NativeSourceParameterUITests: XCTestCase {
     func testNativeUndoRedoRestoresVisualEditAndClearSourceUI() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
-                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
-                               "-Cherri.livePreview", "NO"]
-        app.launch()
+        try launchFixtureApp()
         let editor = try openFixture()
         expectSource(editor, fixture)
         let build = try button("buildButton")
@@ -549,10 +640,7 @@ final class NativeSourceParameterUITests: XCTestCase {
     private func openCollectionControlFixture(showBoth: Bool = false) throws -> (XCUIElement, XCUIElementQuery) {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting", "-AppleLanguages", "(en)",
-                               "-AppleKeyboards", "('en_US@hw=US;sw=QWERTY')",
-                               "-Cherri.livePreview", "NO"]
-        app.launch()
+        try launchFixtureApp()
         let editor = try openFixture()
         expectCollectionDocument(editor, fixture)
         let build = try button("buildButton")
@@ -606,7 +694,7 @@ final class NativeSourceParameterUITests: XCTestCase {
 
     private func removeCollectionItem(_ sourceValue: String) throws {
         let controls = app.buttons.matching(NSPredicate(
-            format: "label == %@ AND value == %@", "Remove item", sourceValue
+            format: "label == %@ AND value == %@", label("Remove item"), sourceValue
         ))
         XCTAssertTrue(wait { self.visible(controls) != nil },
                       "Exactly the requested original row must expose a Remove item control")
@@ -783,7 +871,7 @@ final class NativeSourceParameterUITests: XCTestCase {
         })
         let incomplete = fixture.replacingOccurrences(of: "\"first\"", with: "\"latest")
         expectCollectionDocument(editor, incomplete)
-        XCTAssertTrue(app.staticTexts["Enter a single valid Cherri expression."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts[label("Enter a single valid Cherri expression.")].waitForExistence(timeout: 5))
         XCTAssertTrue(expression.exists && expression.isHittable && app.keyboards.firstMatch.exists,
                       "An unfinished raw source expression must publish without losing keyboard focus")
         attachFullSourceObservation("Exact incomplete raw expression before Done")
@@ -795,7 +883,7 @@ final class NativeSourceParameterUITests: XCTestCase {
             (expression.value as? String)?.utf8.elementsEqual("\"latest\"".utf8) == true
         })
         expectCollectionDocument(editor, final)
-        XCTAssertTrue(wait { !self.app.staticTexts["Enter a single valid Cherri expression."].exists })
+        XCTAssertTrue(wait { !self.app.staticTexts[self.label("Enter a single valid Cherri expression.")].exists })
         XCTAssertTrue(expression.exists && expression.isHittable && app.keyboards.firstMatch.exists)
         attachFullSourceObservation("Exact repaired raw expression without focus transfer")
         attachCollectionState("Repaired raw expression publishes before Done")

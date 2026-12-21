@@ -51,7 +51,8 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         }
     }
 
-    private func launch(_ language: String, livePreview: Bool = false) {
+    private func launch(_ language: String, livePreview: Bool = false) throws {
+        try CherriNativeUICell.applyAppearance()
         self.language = language
         app.launchArguments = ["--uitesting", "-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "he" ? "he_IL" : "en_US",
@@ -211,7 +212,7 @@ final class NativeSelectionCatalogUITests: XCTestCase {
     private func prepareDocument(hebrew: Bool, livePreview: Bool = false) throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        launch("en", livePreview: livePreview)
+        try launch("en", livePreview: livePreview)
         let deadline = ProcessInfo.processInfo.systemUptime + 28
         let editor = app.textViews["cherriCodeEditor"]
         // UI02 spent its startup budget repeatedly resolving the same two
@@ -294,7 +295,7 @@ final class NativeSelectionCatalogUITests: XCTestCase {
                 .first(where: { $0.exists && $0.isHittable })).identifier
             XCTAssertFalse(documentName.isEmpty)
             app.terminate()
-            launch("he", livePreview: livePreview)
+            try launch("he", livePreview: livePreview)
             let reopenDeadline = ProcessInfo.processInfo.systemUptime + 28
             let fileView = app.collectionViews["File View"]
             let savedDocument = fileView.cells.matching(identifier: "\(documentName), cherri")
@@ -331,6 +332,10 @@ final class NativeSelectionCatalogUITests: XCTestCase {
                 editorVisible()
             }, "Opening the exact saved document must restore its source")
             try expectSource(original)
+        }
+        if CherriNativeUICell.hasLanguageOverride {
+            XCTAssertEqual(try button("workspaceDisplayModeMenu").label,
+                           language == "he" ? "תצוגת העורך" : "Workspace View")
         }
     }
 
@@ -464,13 +469,15 @@ final class NativeSelectionCatalogUITests: XCTestCase {
         let parameter = try recoveryField("nativeParameter_\(index)_WFDelayTime")
         XCTAssertEqual(parameter.value as? String, value)
         let control = try recoveryField("nativeActionSelect_\(index)")
-        XCTAssertEqual(control.value as? String, selected ? "Selected" : "Not selected",
+        let selectedTitle = language == "he" ? "נבחרה" : "Selected"
+        let unselectedTitle = language == "he" ? "לא נבחרה" : "Not selected"
+        XCTAssertEqual(control.value as? String, selected ? selectedTitle : unselectedTitle,
                        "The original payload, not a same-kind positional neighbor, must remain selected")
     }
 
     func testSelectedHeadersMoveAtomicallyWithSharedUndoRedo() throws {
         original = "wait(1)\nwait(2)\nwait(3)\n"
-        try prepareDocument(hebrew: false, livePreview: true)
+        try prepareDocument(hebrew: CherriNativeUICell.language() == "he", livePreview: true)
         try recoveryCompiled()
         try recoveryBoth()
         try button("nativeSelectionToggle").tap()
@@ -532,7 +539,7 @@ final class NativeSelectionCatalogUITests: XCTestCase {
 
     func testActualCatalogRowDragInsertsExactSharedSnippetAtFirstBoundary() throws {
         original = "wait(9)\nwait(7)\n"
-        try prepareDocument(hebrew: false, livePreview: true)
+        try prepareDocument(hebrew: CherriNativeUICell.language() == "he", livePreview: true)
         try recoveryCompiled()
         // End the setup code-keyboard session by an actual pane transition,
         // then establish Both before opening the catalog. There are no pane,
@@ -614,7 +621,7 @@ final class NativeSelectionCatalogUITests: XCTestCase {
     func testStationaryEdgeDragReachesEndAndPreservesEveryOtherAction() throws {
         let lines = (1...18).map { "wait(\($0))" }
         original = lines.joined(separator: "\n") + "\n"
-        try prepareDocument(hebrew: false, livePreview: true)
+        try prepareDocument(hebrew: CherriNativeUICell.language() == "he", livePreview: true)
         try recoveryCompiled()
         try selectPane("preview")
         let preview = app.scrollViews["nativeShortcutPreview"]
@@ -683,7 +690,7 @@ final class NativeSelectionCatalogUITests: XCTestCase {
 
     func testActualGapDropsMoveAndInsertBeforeFocusWithExactUndoRedo() throws {
         original = "wait(1)\nwait(2)\nwait(3)\n"
-        try prepareDocument(hebrew: false, livePreview: true)
+        try prepareDocument(hebrew: CherriNativeUICell.language() == "he", livePreview: true)
         try recoveryCompiled()
         try selectPane("preview")
         try recoveryBoth()
