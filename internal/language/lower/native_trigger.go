@@ -25,9 +25,7 @@ func nativeTriggerLiteral(value any) (any, error) {
 			if n, err := strconv.ParseInt(x.Value, 10, 64); err == nil {
 				return n, nil
 			}
-			if f, err := strconv.ParseFloat(x.Value, 64); err == nil {
-				return f, nil
-			}
+			return syntax.ParseDecimalLiteral(x.Value)
 		}
 	case *syntax.EnumMemberExpr:
 		if x.TypeName == "" {

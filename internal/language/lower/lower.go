@@ -3872,12 +3872,7 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 					return u, nil
 				}
 			}
-			if f, err := strconv.ParseFloat(e.Value, 64); err == nil {
-				return f, nil
-			}
-			var n float64
-			fmt.Sscanf(e.Value, "%f", &n)
-			return n, nil
+			return syntax.ParseDecimalLiteral(e.Value)
 		case syntax.TokenTrue:
 			return true, nil
 		case syntax.TokenFalse:

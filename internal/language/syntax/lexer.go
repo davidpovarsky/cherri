@@ -2,6 +2,7 @@ package syntax
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -585,3 +586,22 @@ func IsIdentifierContinue(r rune) bool {
 
 func isIdentStart(r rune) bool    { return IsIdentifierStart(r) }
 func isIdentContinue(r rune) bool { return IsIdentifierContinue(r) }
+
+// ParseDecimalLiteral rejects overflow and nonzero literals that round to zero.
+// ParseFloat reports overflow but silently accepts underflow. Only inspect
+// significand digits so an explicit zero such as 0e99 remains valid.
+func ParseDecimalLiteral(raw string) (float64, error) {
+	f, err := strconv.ParseFloat(raw, 64)
+	if err != nil {
+		return 0, err
+	}
+	if f == 0 {
+		if i := strings.IndexAny(raw, "eE"); i >= 0 {
+			raw = raw[:i]
+		}
+		if strings.ContainsAny(raw, "123456789") {
+			return 0, fmt.Errorf("nonzero numeric literal rounds to zero")
+		}
+	}
+	return f, nil
+}

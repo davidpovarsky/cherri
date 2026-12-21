@@ -127,3 +127,46 @@ func TestShortcutTemplateSettingsDescriptor(t *testing.T) {
 	}
 	t.Fatal("no Settings action")
 }
+
+func TestShortcutTemplateNumericRange(t *testing.T) {
+	resetCompilerStateFully()
+	t.Cleanup(resetCompilerStateFully)
+	for _, literal := range []string{"1e999", "1e-999", "0e999", "1e-5", "5e-324"} {
+		t.Run(literal, func(t *testing.T) {
+			plan := `{"kind":"native-menu","title":"T","options":[{"label":"Ask","actions":[{"id":"hanlin.AskHanlinIntent","args":[null,null,null,null,null,null,null,null,null,null,null,null,null,` + literal + `]}]}]}`
+			var out bytes.Buffer
+			err := renderShortcutTemplate(strings.NewReader(plan), &out)
+			if literal == "1e999" || literal == "1e-999" {
+				if err == nil || out.Len() != 0 {
+					t.Errorf("expected template rejection, got %q", out.String())
+				}
+				src := "shortcut \"T\" {}\nhanlinAskHanlin(temperature: " + literal + ")\n"
+				if _, err := CompileSourceToPlist("range.cherri", src); err == nil {
+					t.Error("compiler accepted out-of-range literal")
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			data, err := CompileSourceToPlist("range.cherri", out.String())
+			if err != nil {
+				t.Fatal(err)
+			}
+			var wf Shortcut
+			if _, err := plist.Unmarshal(data, &wf); err != nil {
+				t.Fatal(err)
+			}
+			want, _ := json.Number(literal).Float64()
+			for _, a := range wf.WFWorkflowActions {
+				if got, ok := a.WFWorkflowActionParameters["temperature"]; ok {
+					if got != want {
+						t.Fatalf("got %v, want %v", got, want)
+					}
+					return
+				}
+			}
+			t.Fatal("missing temperature")
+		})
+	}
+}

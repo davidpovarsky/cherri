@@ -160,6 +160,9 @@ func renderValue(value any, p Param, previous string, producer Action, args *arg
 			return "", err
 		}
 		if p.Type == "float" {
+			if _, err := syntax.ParseDecimalLiteral(string(encoded)); err != nil {
+				return "", err
+			}
 			return string(encoded), nil
 		}
 		if p.Type == "number" {

@@ -347,6 +347,16 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 		Family:     familyTok.Text,
 		Parameters: make(map[string]any),
 	}
+	setLevel := func(tok Token) {
+		level, err := ParseDecimalLiteral(tok.Text)
+		if err != nil {
+			p.errorAt(tok.Span, "invalid trigger level: "+err.Error())
+			return
+		}
+		trig.Level = level
+		trig.HasLevel = true
+		trig.Parameters["level"] = level
+	}
 	if p.match(TokenLParen) {
 		for p.curr.Type != TokenRParen && p.curr.Type != TokenEOF {
 			// contains is a contextual trigger argument label, not a comparison here.
@@ -373,11 +383,7 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 				case "level":
 					if p.curr.Type == TokenNumber {
 						numTok := p.advance()
-						var lvl float64
-						fmt.Sscanf(numTok.Text, "%f", &lvl)
-						trig.Level = lvl
-						trig.HasLevel = true
-						trig.Parameters["level"] = lvl
+						setLevel(numTok)
 					} else {
 						p.errorAt(p.curr.Span, "expected trigger parameter value for level")
 					}
@@ -415,11 +421,7 @@ func (p *Parser) parseTriggerDecl() *TriggerDecl {
 				if _, exists := trig.Parameters["level"]; exists {
 					p.errorAt(numTok.Span, "duplicate trigger parameter level")
 				}
-				var lvl float64
-				fmt.Sscanf(numTok.Text, "%f", &lvl)
-				trig.Level = lvl
-				trig.HasLevel = true
-				trig.Parameters["level"] = lvl
+				setLevel(numTok)
 			} else if p.curr.Type == TokenLBracket {
 				p.advance()
 				for p.curr.Type != TokenRBracket && p.curr.Type != TokenEOF {

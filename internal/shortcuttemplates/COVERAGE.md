@@ -1,6 +1,6 @@
 # iTorah action coverage
 
-Snapshot of 20 December 2026 for the [14-host source audit](https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221637608665593). The snapshot contains 159 product bindings and 22 shared Kit bindings in ActionsLab. Each catalog entry links to a pinned declaration or built metadata. A binding identifies an intent in a specific host. Several hosts can register one shared implementation.
+Snapshot of 21 December 2026 for the [14-host source audit](https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221637608665593). The snapshot contains 175 product bindings and 22 shared Kit bindings in ActionsLab. The 14 products below account for 165 bindings. Another 10 come from five additional host labels, including two Asufa builds. Each catalog entry links to a pinned declaration or built metadata. A binding identifies an intent in a specific host. Several hosts can register one shared implementation.
 
 These are authoring candidates from multiple revisions. A source pin does not establish that every binding is installed, enabled or available together in one release. Check the installed host, its permissions, and the user’s account before running a workflow. The catalog records exact Swift types. Native values such as entities, files and dates require a compatible previous result or Shortcut Input. A successful compile does not prove on-device execution.
 
@@ -8,18 +8,22 @@ These are authoring candidates from multiple revisions. A source pin does not es
 |---|---:|---|
 | Maktabah / Otzaria | 36 | Maktabah `4003f1d98d018d33122ab774496b1231e8aba254`. Native iOS target `com.davidpovarsky.chavrusatext`, SystemIntegration and ChavrusaUIRoutingHost. |
 | Hanlin AI | 13 | hanlin-ai `356866ad5cb9dbd8dd923cbee553f4ce44c07d7e` for Ask, plus the application and shared registrations below. Ask was also identified by the source audit in build 149220. |
-| Notebook | 4 | notebook-hebrew `260cf0273b7fe12a08efc7a8687a0a3a11eecdb4`. NotebookCapture, Apple Notes and generated Bridge. New Note opens the foreground app. |
-| Pinkha / Anytype | 0 | anytype-swift `5a8f3f95f6152c4ec7034e89c98244c6c25cd430`. Checked the tree and PinkhaAnyHost. The document store and structural intent journal do not establish a registered Shortcut. |
+| Notebook | 6 | Window pair at `0ff48ddf`. notebook-hebrew `260cf0273b7fe12a08efc7a8687a0a3a11eecdb4`. NotebookCapture, Apple Notes and generated Bridge. New Note opens the foreground app. |
+| Pinkha / Anytype | 2 | Window pair at `4c689c4b`. Earlier audit of anytype-swift `5a8f3f95f6152c4ec7034e89c98244c6c25cd430`. Checked the tree and PinkhaAnyHost. The document store and structural intent journal do not establish a registered Shortcut. |
 | Readr | 0 | Shared VReader source at the pin below. ReadrNoteDraftSession is a host API. No independent target verified, so no duplicate bindings. |
 | Lorvex | 84 | lorvex-private `11d12402a60c9cd0a1d9302309afb0314c4796a4`. MobileAppIntentsPackage includes MobileShortcutsPackage. Includes the draft intent and secured system intents. Authentication rules still apply. |
 | Zmanim | 2 | Zmanim-iOS `ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7`. AppStore bundle, Get and Open. Hidden and widget-specific controls excluded. |
-| Niv | 1 | iikb `bfa3d1134dd2d0773a9381fe4149f71858eca4b5`. OpenNivTemplateLibraryIntent in the app, with a native target value. |
+| Niv | 3 | Window pair at `4c0a73fe`. iikb `bfa3d1134dd2d0773a9381fe4149f71858eca4b5`. OpenNivTemplateLibraryIntent in the app, with a native target value. |
 | iTorah Settings / Account | 6 | Settings-iOS `d70bc50df7e600141dd5b65e0a25cb2463989c6b`. PublicSettings/Integrations contains the generated Bridge and five SMCP intents. Target membership and team are in iTorahSettings.xcodeproj, display name in PublicSettings/Info.plist. |
 | VReader | 0 | vreader `ab7011f2bf32cfd7930421e29340258aea7e65ae`. Checked project and tree for Swift intent and Shortcut entries. ReadiumSelectionHighlightBuilder is a host API. |
 | GSD Tasks | 4 | gsd-iosapp `438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc`. App/Intents/GSDAppIntents.swift. Watch-only Capture excluded. |
 | Nim | 0 | hanlin-ai-private `239a17de2a4a1a18b221dca5c2da865a15633a90` in the source audit and extension paths at `9026630f5c2f1e3e6d1cca95d5ba946e70206b70`. HanlinMessagesController is a Messages pilot. No distinct Shortcut host verified. |
 | iTorah Meetings | 0 | Maktabah `e288d65c6898ee435f0faa5ecda078333bd37859` in the source audit and Meetings paths at the Maktabah pin above. CommunicationSession.join is a service. No invitation intent registration verified. |
 | Hanlin MiniApps | 9 | hanlin-ai-private `9026630f5c2f1e3e6d1cca95d5ba946e70206b70` for Run MiniApp and Scripts/ProductSplit/register_miniapps_bundle.py, plus the shared registrations below. |
+
+## Window actions
+
+Each window pair exports `GetAppWindowLocation` and `GetAppWindowDetails` with an optional `windowID`. The additional host labels are Maayanot (`9342fcee`), Asufa TestFlight and standard builds (`fedd3937`), Navon (`45ee5982`) and Tosafim (`c92b6e1d`). See [catalog.json](catalog.json) for the exact host bundle identifiers and pinned source paths.
 
 ## Shared sources
 
