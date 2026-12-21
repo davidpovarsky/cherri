@@ -194,3 +194,32 @@ func TestShortcutTemplateVReaderCount(t *testing.T) {
 	}
 	t.Fatal("missing standard VReader count action")
 }
+
+func TestShortcutTemplateMeetingCode(t *testing.T) {
+	resetCompilerStateFully()
+	t.Cleanup(resetCompilerStateFully)
+	input := `{"kind":"native-menu","title":"Meeting","options":[{"label":"Check","actions":[{"id":"meetings.CheckMeetingCodeFormatIntent","args":["ExampleCode"]}]}]}`
+	var out bytes.Buffer
+	if err := renderShortcutTemplate(strings.NewReader(input), &out); err != nil {
+		t.Fatal(err)
+	}
+	data, err := CompileSourceToPlist("meeting.cherri", out.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wf Shortcut
+	if _, err := plist.Unmarshal(data, &wf); err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range wf.WFWorkflowActions {
+		if a.WFWorkflowActionIdentifier == "com.davidpovarsky.chavrusatext.CheckMeetingCodeFormatIntent" && a.WFWorkflowActionParameters["code"] == "ExampleCode" {
+			decompileSelfContainedRoundTrip(t, `meetingsCheckCodeFormat("ExampleCode")`, func(t *testing.T, imported string) {
+				if !strings.Contains(imported, "meetingsCheckCodeFormat(") || !strings.Contains(imported, "ExampleCode") {
+					t.Fatal(imported)
+				}
+			})
+			return
+		}
+	}
+	t.Fatal("missing meeting code action or code")
+}

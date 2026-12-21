@@ -5756,5 +5756,26 @@
     "params": [],
     "output": "number",
     "swiftType": "Int"
+  },
+  {
+    "id": "meetings.CheckMeetingCodeFormatIntent",
+    "name": "meetingsCheckCodeFormat",
+    "host": "iTorah Meetings",
+    "appName": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "CheckMeetingCodeFormatIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.CheckMeetingCodeFormatIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/0acbe819b781058a1d3835c815c0661d6804336c/Source/iOS/AppIntents/CheckMeetingCodeFormatIntent.swift",
+    "params": [
+      {
+        "name": "code",
+        "key": "code",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "bool",
+    "swiftType": "Bool"
   }
 ]

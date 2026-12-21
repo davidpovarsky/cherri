@@ -1,6 +1,6 @@
 # iTorah action coverage
 
-Snapshot of 21 December 2026 for the [14-host source audit](https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221637608665593). The snapshot contains 176 product bindings and 22 shared Kit bindings in ActionsLab. The 14 products below account for 166 bindings. Another 10 come from five additional host labels, including two Asufa builds. Each catalog entry links to a pinned declaration or built metadata. A binding identifies an intent in a specific host. Several hosts can register one shared implementation.
+Snapshot of 21 December 2026 for the [14-host source audit](https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221637608665593). The snapshot contains 177 product bindings and 22 shared Kit bindings in ActionsLab. The 14 products below account for 167 bindings. Another 10 come from five additional host labels, including two Asufa builds. Each catalog entry links to a pinned declaration or built metadata. A binding identifies an intent in a specific host. Several hosts can register one shared implementation.
 
 These are authoring candidates from multiple revisions. A source pin does not establish that every binding is installed, enabled or available together in one release. Check the installed host, its permissions, and the user’s account before running a workflow. The catalog records exact Swift types. Native values such as entities, files and dates require a compatible previous result or Shortcut Input. A successful compile does not prove on-device execution.
 
@@ -18,7 +18,7 @@ These are authoring candidates from multiple revisions. A source pin does not es
 | VReader | 1 | vreader `e79bcf65e753644b95727dab9eda4bba95540b87`. Count Library Books requires authentication and the live library. Only the standard `com.vreader.app` target is mapped. The TestFlight override is a separate identity. |
 | GSD Tasks | 4 | gsd-iosapp `438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc`. App/Intents/GSDAppIntents.swift. Watch-only Capture excluded. |
 | Nim | 0 | hanlin-ai-private `d6c8c664490afbf1dc27c7d4a9a6c8507fe82d87`. HanlinMessagesController handles Messages events in the embedded `com.itorah.chavrusachat.messages` extension. Neither this extension nor HanlinMessagesAgent declares a Nim App Intent. |
-| iTorah Meetings | 0 | Maktabah `f27e0a7131ffe65de0374b0c706db5417b804f6c`. The iOS reader links iTorahCommunicationKit. CommunicationSession.join is a service method. No meeting invitation App Intent found in the reader, kit or Meetings sources. |
+| iTorah Meetings | 1 | Maktabah `0acbe819b781058a1d3835c815c0661d6804336c`. The authenticated reader action checks the invitation code format locally. It does not redeem the code, verify expiry or join a meeting. |
 | Hanlin MiniApps | 9 | hanlin-ai-private `9026630f5c2f1e3e6d1cca95d5ba946e70206b70` for Run MiniApp and Scripts/ProductSplit/register_miniapps_bundle.py, plus the shared registrations below. |
 
 ## Window actions

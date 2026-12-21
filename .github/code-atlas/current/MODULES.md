@@ -1,6 +1,6 @@
-# cherri · מפת תיקיות מימוש חיה (codex/itorah-template-numbers-20261221)
+# cherri · מפת תיקיות מימוש חיה (codex/meeting-code-format-1221)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/itorah-template-numbers-20261221` · גרסה `4ac1521494` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/meeting-code-format-1221` · גרסה `90a97e46d1` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
