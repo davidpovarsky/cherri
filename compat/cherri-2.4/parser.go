@@ -2828,7 +2828,8 @@ func parserWarning(message string) {
 		warning += fmt.Sprintf(" (%d:%d)", errorLine, errorCol)
 	}
 
-	fmt.Println(warning + "\n")
+	// Embedded compilation reserves stdout for the serialized Shortcut.
+	fmt.Fprintln(os.Stderr, warning+"\n")
 }
 
 // valueList represents a list of values to parse, with built-in validation.

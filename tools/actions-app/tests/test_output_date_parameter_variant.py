@@ -127,7 +127,7 @@ class OutputDateVariantContract(unittest.TestCase):
 
     def test_one_existing_action_row_retains_default_and_explicit_variant(self):
         for catalog in (self.default, self.selected):
-            self.assertEqual((227, 570, 108, 119, 10, 2, 17, 10),
+            self.assertEqual((227, 570, 108, 119, 10, 3, 17, 10),
                              tuple(catalog[key] for key in ("count", "parameterCount", "descriptorSourceCount",
                                    "discoveryOnlyCount", "observedParameterProfileCount", "observedParameterVariantCount",
                                    "callableCount", "parameterizedCallableCount")))

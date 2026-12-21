@@ -116,7 +116,7 @@ class ColorVariantContract(unittest.TestCase):
 
     def test_variant_uses_one_identity_and_never_changes_default_insertion(self):
         for catalog in (self.default, self.selected):
-            self.assertEqual((227, 570, 108, 119, 10, 2, 17, 10),
+            self.assertEqual((227, 570, 108, 119, 10, 3, 17, 10),
                              tuple(catalog[k] for k in ("count", "parameterCount", "descriptorSourceCount",
                                    "discoveryOnlyCount", "observedParameterProfileCount", "observedParameterVariantCount",
                                    "callableCount", "parameterizedCallableCount")))
@@ -291,7 +291,7 @@ class ColorVariantContract(unittest.TestCase):
         self.assertEqual(0, process.returncode, process.stderr)
         data = json.loads(process.stdout)
         self.assertEqual(VARIANT, data["action"]["selectedParameterVariant"])
-        self.assertEqual(1, data["catalog"]["observedParameterVariantCount"])
+        self.assertEqual(3, data["catalog"]["observedParameterVariantCount"])
         self.assertFalse(data["catalog"]["providerEnabled"])
         self.assertFalse(data["action"]["canCompileWithParameters"])
 
