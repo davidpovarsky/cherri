@@ -1,0 +1,415 @@
+{
+  "actionExecution": "NOT_RUN",
+  "fullWorkflowSerialization": "NOT_OBSERVED",
+  "native": [
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "MapsShowPlacesInAppIntent",
+        "BundleIdentifier": "com.apple.Maps",
+        "Name": "Maps",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Maps.MapsShowPlacesInAppIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "places",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "attributes",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionStringParameterDefinition",
+          "key": "languageId",
+          "states": [
+            {
+              "input": "Cherri coverage",
+              "serialized": "Cherri coverage",
+              "stateClass": "WFVariableStringParameterState"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "StartNavigationIntent",
+        "BundleIdentifier": "com.apple.Maps",
+        "Name": "Maps",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Maps.StartNavigationIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionUnionParameterDefinition",
+          "key": "origin",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "destinations",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "transportationType",
+          "states": [
+            {
+              "input": "driving",
+              "serialized": {
+                "identifier": "driving",
+                "value": "driving"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "walking",
+              "serialized": {
+                "identifier": "walking",
+                "value": "walking"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "transit",
+              "serialized": {
+                "identifier": "transit",
+                "value": "transit"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "cycling",
+              "serialized": {
+                "identifier": "cycling",
+                "value": "cycling"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            },
+            {
+              "input": "any",
+              "serialized": {
+                "identifier": "any",
+                "value": "any"
+              },
+              "stateClass": "WFLinkDynamicOptionSubstitutableState"
+            }
+          ]
+        },
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "preferences",
+          "states": []
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "AppIntentIdentifier": "UpdateNavigationIntent",
+        "BundleIdentifier": "com.apple.Maps",
+        "Name": "Maps",
+        "TeamIdentifier": "0000000000"
+      },
+      "descriptorClass": "INAppIntentDescriptor",
+      "outerIdentifier": "com.apple.Maps.UpdateNavigationIntent",
+      "parameters": [
+        {
+          "helperClass": "WFLinkActionDynamicOptionsParameterDefinition",
+          "key": "navigation",
+          "states": []
+        },
+        {
+          "helperClass": "WFLinkActionArrayParameterDefinition",
+          "key": "waypoints",
+          "states": []
+        }
+      ]
+    }
+  ],
+  "observationKind": "native-descriptor-and-parameter-state-serialization",
+  "schemaVersion": 1,
+  "source": {
+    "actions": [
+      {
+        "appIntentIdentifier": "MapsShowPlacesInAppIntent",
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "discoverable": true,
+        "outerIdentifier": "com.apple.Maps.MapsShowPlacesInAppIntent",
+        "parameters": [
+          {
+            "key": "places",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "alternative": {
+                      "wrapper": {
+                        "appEnumIdentifier": "PlaceUnionValueCases",
+                        "memberValueTypes": [
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "PlaceEntity"
+                              }
+                            }
+                          },
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "CurrentLocationEntity"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "key": "attributes",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "linkEnumeration": {
+                      "wrapper": {
+                        "identifier": "PlaceAttributeEnum"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "key": "languageId",
+            "optional": false,
+            "valueType": {
+              "primitive": {
+                "wrapper": {
+                  "typeIdentifier": 0
+                }
+              }
+            }
+          }
+        ],
+        "requiredCapabilities": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      },
+      {
+        "appIntentIdentifier": "StartNavigationIntent",
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "discoverable": true,
+        "outerIdentifier": "com.apple.Maps.StartNavigationIntent",
+        "parameters": [
+          {
+            "key": "origin",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "alternative": {
+                "wrapper": {
+                  "appEnumIdentifier": "PlaceUnionValueCases",
+                  "memberValueTypes": [
+                    {
+                      "entity": {
+                        "wrapper": {
+                          "typeName": "PlaceEntity"
+                        }
+                      }
+                    },
+                    {
+                      "entity": {
+                        "wrapper": {
+                          "typeName": "CurrentLocationEntity"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "key": "destinations",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "alternative": {
+                      "wrapper": {
+                        "appEnumIdentifier": "PlaceUnionValueCases",
+                        "memberValueTypes": [
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "PlaceEntity"
+                              }
+                            }
+                          },
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "CurrentLocationEntity"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "enumCases": [
+              "driving",
+              "walking",
+              "transit",
+              "cycling",
+              "any"
+            ],
+            "enumIdentifier": "TransportationTypeEnum",
+            "key": "transportationType",
+            "optional": false,
+            "valueType": {
+              "linkEnumeration": {
+                "wrapper": {
+                  "identifier": "TransportationTypeEnum"
+                }
+              }
+            }
+          },
+          {
+            "declaredDefault": {
+              "array": {
+                "elements": []
+              }
+            },
+            "key": "preferences",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 0,
+                  "memberValueType": {
+                    "linkEnumeration": {
+                      "wrapper": {
+                        "identifier": "NavigationPreferencesEnum"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "requiredCapabilities": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      },
+      {
+        "appIntentIdentifier": "UpdateNavigationIntent",
+        "availability": {
+          "LNPlatformNameWildcard": {
+            "introducedVersion": "*"
+          }
+        },
+        "discoverable": true,
+        "outerIdentifier": "com.apple.Maps.UpdateNavigationIntent",
+        "parameters": [
+          {
+            "key": "navigation",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "entity": {
+                "wrapper": {
+                  "typeName": "NavigationSessionEntity"
+                }
+              }
+            }
+          },
+          {
+            "key": "waypoints",
+            "optional": false,
+            "stateQualification": "NOT_RUN_METADATA_ONLY",
+            "valueType": {
+              "array": {
+                "wrapper": {
+                  "capabilities": 3,
+                  "memberValueType": {
+                    "alternative": {
+                      "wrapper": {
+                        "appEnumIdentifier": "PlaceUnionValueCases",
+                        "memberValueTypes": [
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "PlaceEntity"
+                              }
+                            }
+                          },
+                          {
+                            "entity": {
+                              "wrapper": {
+                                "typeName": "CurrentLocationEntity"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "requiredCapabilities": [],
+        "visibilityMetadata": {
+          "assistantOnly": false,
+          "isDiscoverable": true
+        }
+      }
+    ],
+    "app": "Maps.app",
+    "appVersion": "3.0",
+    "bundleIdentifier": "com.apple.Maps",
+    "infoPlistSHA256": "560e42a49d05ccda3eaaa8f448ef99ea9232884f92fef406a9e67de3a69faa2e",
+    "metadataPath": "/System/Applications/Maps.app/Contents/Resources/Metadata.appintents/extract.actionsdata",
+    "metadataSHA256": "5c489d0d5ff1a40acbd252d849d5cd60766b22ba4ae01254759a77d2f0f16eab"
+  }
+}

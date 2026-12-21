@@ -1830,6 +1830,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 			a.checkReadingPublishingReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkContentDeliveryReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			a.checkAppleMailWorkflowReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
+			a.checkAppleMapsNavigationReferenceArgument(actionSchema.AppleIdentifier, primParam.WireKey, call.PrimaryArg)
 			argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, primParam, call.PrimaryArg, scope, callName))
 			a.loopResultCountBody = previousLoopResultBody
 			if isVoidValue(argType) {
@@ -1912,6 +1913,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		a.checkReadingPublishingReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkContentDeliveryReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		a.checkAppleMailWorkflowReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
+		a.checkAppleMapsNavigationReferenceArgument(actionSchema.AppleIdentifier, param.WireKey, nArg.Value)
 		argType := unwrapDynamicOptional(a.analyzeSetupArgument(actionSchema, param, nArg.Value, scope, callName))
 		if isVoidValue(argType) {
 			a.error(CodeArgumentType, nArg.Value.NodeSpan(), "Void cannot be passed as an argument value")
@@ -2190,6 +2192,8 @@ func isAttachmentCapableTextParamSchema(appleIdentifier, wireKey string, expr sy
 		if wireKey == "URL" {
 			return isReferenceLikeExpr(expr)
 		}
+	case "com.apple.Maps.StartNavigationIntent":
+		return wireKey == "transportationType" && isReferenceLikeExpr(expr)
 	case "is.workflow.actions.lightroom.import":
 		return wireKey == "presetGroup" && isReferenceLikeExpr(expr)
 	case "is.workflow.actions.image.convert.finder":

@@ -1,0 +1,981 @@
+{
+  "actionExecution" : "NOT_RUN",
+  "descriptorProviderCalls" : 0,
+  "entityConstruction" : "NOT_RUN",
+  "locationEntityOptionsQuery" : "NOT_RUN",
+  "MapsLaunch" : "NOT_REQUESTED",
+  "observedStates" : 55,
+  "parameters" : [
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.Maps.MapsShowPlacesInAppIntent",
+      "key" : "places",
+      "parameterClass" : "WFUnionParameter",
+      "stateClass" : "WFMultipleValueParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.Maps.MapsShowPlacesInAppIntent",
+      "key" : "attributes",
+      "parameterClass" : "WFLinkEnumerationParameter",
+      "stateClass" : "WFMultipleValueParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c635c00",
+          "input" : [
+            "phoneNumber"
+          ],
+          "name" : "literal-single-phoneNumber",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[NSTaggedPointerString valueType]: unrecognized selector sent to instance 0x9173f3b2db264233",
+          "input" : [
+            "address"
+          ],
+          "name" : "literal-single-address",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[NSTaggedPointerString valueType]: unrecognized selector sent to instance 0xa85bf183ffd2d2db",
+          "input" : [
+            "postalCode"
+          ],
+          "name" : "literal-single-postalCode",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[NSTaggedPointerString valueType]: unrecognized selector sent to instance 0xa858c4cb2b03d2db",
+          "input" : [
+            "priceRange"
+          ],
+          "name" : "literal-single-priceRange",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[NSTaggedPointerString valueType]: unrecognized selector sent to instance 0xa8f9f63f5324cbbb",
+          "input" : [
+            "rating"
+          ],
+          "name" : "literal-single-rating",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c637160",
+          "input" : [
+            "businessHours"
+          ],
+          "name" : "literal-single-businessHours",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c6dcbd0",
+          "input" : [
+            "structuredAttribute"
+          ],
+          "name" : "literal-single-structuredAttribute",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c637a40",
+          "input" : [
+            "phoneNumber",
+            "address",
+            "postalCode",
+            "priceRange",
+            "rating",
+            "businessHours",
+            "structuredAttribute"
+          ],
+          "name" : "literal-all-original-order",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c6de9a0",
+          "input" : [
+            "structuredAttribute",
+            "businessHours",
+            "rating",
+            "priceRange",
+            "postalCode",
+            "address",
+            "phoneNumber"
+          ],
+          "name" : "literal-all-reverse-order",
+          "route" : "original-link-value"
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionStringParameterDefinition",
+      "identifier" : "com.apple.Maps.MapsShowPlacesInAppIntent",
+      "key" : "languageId",
+      "parameterClass" : "WFTextInputParameter",
+      "stateClass" : "WFVariableStringParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "MapsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "OutputName" : "MapsFixtureOutput",
+                  "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+                  "Type" : "ActionOutput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "ExtensionInput"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MapsFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "attachmentsByRange" : {
+                "{0, 1}" : {
+                  "Type" : "Variable",
+                  "VariableName" : "MapsFixtureValue"
+                }
+              },
+              "string" : "￼"
+            },
+            "WFSerializationType" : "WFTextTokenString"
+          },
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : "",
+          "name" : "literal-empty",
+          "route" : "original-link-value",
+          "serialized" : "",
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : "מפות <&> 🙂\nline",
+          "name" : "literal-Unicode",
+          "route" : "original-link-value",
+          "serialized" : "מפות <&> 🙂\nline",
+          "stateClass" : "WFVariableStringParameterState",
+          "valid" : true
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionUnionParameterDefinition",
+      "identifier" : "com.apple.Maps.StartNavigationIntent",
+      "key" : "origin",
+      "parameterClass" : "WFUnionParameter",
+      "stateClass" : "WFUnionParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFUnionParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFUnionParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFUnionParameterState",
+          "valid" : true
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.Maps.StartNavigationIntent",
+      "key" : "destinations",
+      "parameterClass" : "WFUnionParameter",
+      "stateClass" : "WFMultipleValueParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.Maps.StartNavigationIntent",
+      "key" : "transportationType",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : false,
+          "input" : {
+            "identifier" : "driving",
+            "value" : "driving"
+          },
+          "name" : "phase01-observed-driving-wrapper",
+          "route" : "whole-parameter-state"
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.Maps.StartNavigationIntent",
+      "key" : "preferences",
+      "parameterClass" : "WFLinkEnumerationParameter",
+      "stateClass" : "WFMultipleValueParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c020980",
+          "input" : [
+            "avoidHighways"
+          ],
+          "name" : "literal-single-avoidHighways",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c0216e0",
+          "input" : [
+            "avoidTolls"
+          ],
+          "name" : "literal-single-avoidTolls",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c022460",
+          "input" : [
+            "avoidBusyRoads"
+          ],
+          "name" : "literal-single-avoidBusyRoads",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c023200",
+          "input" : [
+            "avoidHills"
+          ],
+          "name" : "literal-single-avoidHills",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c023fc0",
+          "input" : [
+            "avoidStairs"
+          ],
+          "name" : "literal-single-avoidStairs",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c044dc0",
+          "input" : [
+            "disableBus"
+          ],
+          "name" : "literal-single-disableBus",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c045bc0",
+          "input" : [
+            "disableSubway"
+          ],
+          "name" : "literal-single-disableSubway",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c0469e0",
+          "input" : [
+            "disableTrain"
+          ],
+          "name" : "literal-single-disableTrain",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c047820",
+          "input" : [
+            "disableFerry"
+          ],
+          "name" : "literal-single-disableFerry",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c064660",
+          "input" : [
+            "avoidHighways",
+            "avoidTolls",
+            "avoidBusyRoads",
+            "avoidHills",
+            "avoidStairs",
+            "disableBus",
+            "disableSubway",
+            "disableTrain",
+            "disableFerry"
+          ],
+          "name" : "literal-all-original-order",
+          "route" : "original-link-value"
+        },
+        {
+          "error" : "exception raised by object: -[__NSCFString valueType]: unrecognized selector sent to instance 0x7c4c065660",
+          "input" : [
+            "disableFerry",
+            "disableTrain",
+            "disableSubway",
+            "disableBus",
+            "avoidStairs",
+            "avoidHills",
+            "avoidBusyRoads",
+            "avoidTolls",
+            "avoidHighways"
+          ],
+          "name" : "literal-all-reverse-order",
+          "route" : "original-link-value"
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionDynamicOptionsParameterDefinition",
+      "identifier" : "com.apple.Maps.UpdateNavigationIntent",
+      "key" : "navigation",
+      "parameterClass" : "WFLinkDynamicOptionsEnumerationParameter",
+      "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFLinkDynamicOptionSubstitutableState",
+          "valid" : true
+        }
+      ]
+    },
+    {
+      "definition" : "<WFParameterDefinition>",
+      "helperClass" : "WFLinkActionArrayParameterDefinition",
+      "identifier" : "com.apple.Maps.UpdateNavigationIntent",
+      "key" : "waypoints",
+      "parameterClass" : "WFUnionParameter",
+      "stateClass" : "WFMultipleValueParameterState",
+      "states" : [
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ActionOutput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "OutputName" : "MapsFixtureOutput",
+              "OutputUUID" : "77777777-8888-4999-AAAA-BBBBBBBBBBBB",
+              "Type" : "ActionOutput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "ExtensionInput",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "ExtensionInput"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "name" : "Variable",
+          "route" : "whole-parameter-state",
+          "serialized" : {
+            "Value" : {
+              "Type" : "Variable",
+              "VariableName" : "MapsFixtureValue"
+            },
+            "WFSerializationType" : "WFTextTokenAttachment"
+          },
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        },
+        {
+          "accepted" : true,
+          "input" : [
+
+          ],
+          "name" : "literal-empty-array",
+          "route" : "original-link-value",
+          "serialized" : [
+
+          ],
+          "stateClass" : "WFMultipleValueParameterState",
+          "valid" : true
+        }
+      ]
+    }
+  ],
+  "plannedStates" : 55,
+  "schemaVersion" : 1,
+  "scope" : "Maps native parameter-state construction only",
+  "status" : "OBSERVED"
+}

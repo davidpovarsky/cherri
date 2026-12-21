@@ -1,0 +1,4 @@
+const supplied=getVariable(ShortcutInput)
+const route=startMapsNavigation(supplied, supplied, "walking", [])
+const updated=updateMapsNavigation(route, supplied)
+showPlacesInMaps(supplied, [], "he")

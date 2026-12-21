@@ -1,0 +1,4 @@
+let supplied=getVariable(ShortcutInput)
+let route=startMapsNavigation(supplied, destinations: supplied, transportationType: "walking", preferences: [])
+let updated=updateMapsNavigation(route, waypoints: supplied)
+showPlacesInMaps(supplied, attributes: [], languageId: "he")
