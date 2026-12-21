@@ -1,5 +1,0 @@
-shortcut "Synthetic macOS accessibility native qualification" {
-target: "macos"
-minVersion: "27.0"
-}
-setMacHeadPointer("turn", state: Ask, showWhenRun: Ask)
