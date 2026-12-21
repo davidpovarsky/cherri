@@ -14,6 +14,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import plistlib
 
+from editor_native_structure import expected_native_structure
+
 
 VERSION = "1.6"
 STRUCTURAL_KEYS = {"UUID", "OutputUUID", "GroupingIdentifier", "WFControlFlowMode",
@@ -484,11 +486,14 @@ def capture_coverage_issues(nodes, coverage):
 
 def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=None):
     native = document.get("WFWorkflowActions", [])
+    native_structure = expected_native_structure(native)
     identifier_counts = Counter(action.get("WFWorkflowActionIdentifier") for action in native)
     capture_issues = capture_coverage_issues(nodes, coverage)
     # Invalid page types cannot establish a page identity or be safely sorted.
     cards, issues = ([], []) if "AX_CAPTURE_PAGE_INDEX_INVALID" in capture_issues else extract_cards(nodes, coverage)
     issues.extend(capture_issues)
+    issues.extend(f"{issue['code']}_AT_ACTION_{issue['sourceIndex']}"
+                  for issue in native_structure["issues"])
     expected_uuids = [a.get("WFWorkflowActionParameters", {}).get("UUID") for a in native]
     expected_uuids = [str(value).lower() for value in expected_uuids if value]
     if len(set(expected_uuids)) != len(expected_uuids):
@@ -597,7 +602,8 @@ def inspect(document, nodes, coverage, fixture, run_id, source_sha, node_error=N
                     "REUSED_AX_IDENTIFIER_WITH_DIFFERENT_IDENTITY", "NONUNIQUE_AX_IDENTIFIER")) else "AX_CONTAINERS",
               "status": "PASS" if complete else "NEEDS_REVIEW", "issues": issues,
               "proofTier": "AX_NATIVE_COMPARISON", "ocrUsed": False}
-    comparison = {**common, "actions": rows, "summary": {"matched": counts["MATCH"],
+    comparison = {**common, "actions": rows, "expectedNativeStructure": native_structure,
+        "summary": {"matched": counts["MATCH"],
         "unmatchedExpected": len(native) - counts["MATCH"], "statusCounts": dict(counts),
         "ambiguousObserved": len(cards) if issues else counts["AMBIGUOUS"],
         "falsePassCount": None, "falsePassNote": "Measured only by separate negative-control test execution"}}
