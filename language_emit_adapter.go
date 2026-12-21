@@ -358,6 +358,10 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 		return nil, fmt.Errorf("syntax error: [%s] %s", parser.Errors()[0].DiagnosticCode(), parser.Errors()[0])
 	}
 
+	var nestedPreviewOrigins *lower.NestedVisualSourceOrigins
+	if options.previewSourceMap != nil && options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
+		nestedPreviewOrigins = lower.CaptureNestedVisualSourceOrigins(prog)
+	}
 	reg := schema.DefaultRegistry()
 	graph, issue := modules.Resolve(prog, filePath, options.VirtualModules, reg, migrate.MigrateModuleSource)
 	if issue != nil {
@@ -406,7 +410,11 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	lowerer.SetKnownPresentDictionaryIndexes(analyzer.KnownPresentDictionaryIndexes())
 	lowerer.SetEnumValues(analyzer.EnumValues())
 	if options.previewSourceMap != nil {
-		lowerer.EnableVisualSourceOrigins(prog)
+		if options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
+			lowerer.EnableNestedVisualSourceOrigins(nestedPreviewOrigins)
+		} else {
+			lowerer.EnableVisualSourceOrigins(prog)
+		}
 	}
 	if err := lowerer.LowerProgramToSession(prog); err != nil {
 		return nil, fmt.Errorf("lowering error: %w", err)
@@ -422,6 +430,10 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	}
 	if options.previewSourceMap != nil {
 		*options.previewSourceMap = session.finalizePreviewSourceMap(filePath, content, profile, plistBytes)
+		if options.PreviewSourceMapVersion == nestedPreviewSourceMapVersion {
+			options.previewSourceMap.Version = nestedPreviewSourceMapVersion
+			options.previewSourceMap.IntegritySHA256 = previewMapIntegrity(*options.previewSourceMap)
+		}
 	}
 	if options.mobileCallableNames != nil {
 		*options.mobileCallableNames = mobileCallables

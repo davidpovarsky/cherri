@@ -25,6 +25,17 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+### 2026-12-05 — Original nested-call provenance before copy expansion
+
+Opt-in preview source-map version 2 captures original same-document call-node
+membership before analysis mutates the AST for copy/paste. The lowerer receives
+a private pointer/span snapshot; equal offsets and expanded copies do not gain
+edit authority. Direct calls inside authored If/Menu/Repeat/For bodies can use
+the existing exact argument validator, while default version 1 stays unchanged.
+The [contract and bounded evidence](docs/language-v2/NESTED-PREVIEW-SOURCE-MAP-V2.md)
+preserve the failing copy candidate and the final 34-name focused pass.
+Swift adoption and full native/release acceptance remain separate.
+
 ### 2026-11-29 — Source-proven pure nested-List cache extension
 
 Implementation `d15225652032d2f2ac6ff66ca9e7957c1ac603d5`

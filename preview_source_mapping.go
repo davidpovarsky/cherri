@@ -226,16 +226,17 @@ func previewEditableScalar(value any) bool {
 }
 
 type previewSourceEditRequest struct {
-	Source           string                 `json:"source"`
-	Name             string                 `json:"name"`
-	Mode             string                 `json:"mode"`
-	BuildProfile     string                 `json:"buildProfile"`
-	PlistBase64      string                 `json:"plistBase64"`
-	PreviewSourceMap *previewSourceMap      `json:"previewSourceMap"`
-	ActionIndex      int                    `json:"actionIndex"`
-	ParameterKey     string                 `json:"parameterKey"`
-	NewExpression    string                 `json:"newExpression"`
-	Document         *mobileDocumentContext `json:"document,omitempty"`
+	Source                  string                 `json:"source"`
+	Name                    string                 `json:"name"`
+	Mode                    string                 `json:"mode"`
+	BuildProfile            string                 `json:"buildProfile"`
+	PlistBase64             string                 `json:"plistBase64"`
+	PreviewSourceMap        *previewSourceMap      `json:"previewSourceMap"`
+	ActionIndex             int                    `json:"actionIndex"`
+	ParameterKey            string                 `json:"parameterKey"`
+	NewExpression           string                 `json:"newExpression"`
+	PreviewSourceMapVersion int                    `json:"previewSourceMapVersion,omitempty"`
+	Document                *mobileDocumentContext `json:"document,omitempty"`
 }
 
 // editPreviewSourceForMobile is also the exact implementation behind the new
@@ -260,8 +261,15 @@ func editPreviewSourceForMobile(requestJSON string) protocol.SourceEditResponse 
 }
 
 func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
+	version, versionErr := normalizePreviewSourceMapVersion(request.PreviewSourceMapVersion)
+	if versionErr != nil {
+		return request.Source, versionErr
+	}
+	if err := validatePreviewSourceMapMode(version, request.Mode); err != nil {
+		return request.Source, err
+	}
 	mapping := request.PreviewSourceMap
-	if mapping == nil || mapping.Version != 1 || (mapping.Mode != "v2" && mapping.Mode != "legacy") || request.Mode != mapping.Mode ||
+	if mapping == nil || mapping.Version != version || (mapping.Mode != "v2" && mapping.Mode != "legacy") || request.Mode != mapping.Mode ||
 		request.Name != mapping.Name || request.BuildProfile != mapping.BuildProfile ||
 		(mapping.BuildProfile != string(BuildProfileDebug) && mapping.BuildProfile != string(BuildProfileRelease)) {
 		return request.Source, fmt.Errorf("native preview source map is missing or does not match name, mode and profile; source preserved")
@@ -332,6 +340,9 @@ func applyPreviewSourceEdit(request previewSourceEditRequest) (string, error) {
 				return applyLegacyPreviewSourceArgument(request.Source, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
 			}
 			svc := service.NewService(schema.DefaultRegistry())
+			if version == nestedPreviewSourceMapVersion {
+				return svc.ApplyNestedVisualSourceArgument(request.Source, selected.CallStart, selected.CallEnd, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
+			}
 			return svc.ApplyVisualSourceArgument(request.Source, selected.CallStart, selected.CallEnd, parameter.ArgumentStart, parameter.ArgumentEnd, request.NewExpression)
 		}
 	}
