@@ -206,7 +206,8 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         return (editorReady, creation)
     }
 
-    private func prepareDocument(hebrew: Bool, livePreview: Bool = false) throws {
+    private func prepareDocument(hebrew: Bool, livePreview: Bool = false,
+                                 requireNewDocument: Bool = false) throws {
         continueAfterFailure = false
         app = XCUIApplication()
         launch("en", livePreview: livePreview)
@@ -223,7 +224,16 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             browseControl = self.visible(browse)
             return browseControl != nil
         })
-        if !restoredEditor {
+        if requireNewDocument, restoredEditor {
+            // This scenario must exercise document creation even when the
+            // system restores the last editor. Use the ordinary browser route
+            // and retain the same absolute startup deadline.
+            try button("BackButton", deadline: deadline).tap()
+            let fileView = app.collectionViews["File View"]
+            XCTAssertTrue(waitForStartup(deadline: deadline) {
+                (!editor.exists || !editor.isHittable) && fileView.exists && fileView.isHittable
+            }, "The restored document must close before creating the new Show document")
+        } else if !restoredEditor {
             let observedBrowse = try XCTUnwrap(browseControl)
             if !observedBrowse.isSelected {
                 observedBrowse.tap()
@@ -253,6 +263,16 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                 return creationControl != nil
             })
         }
+        if requireNewDocument {
+            guard !editorReady else {
+                XCTFail("New Show document coverage requires the actual Create Document route")
+                throw CocoaError(.userCancelled)
+            }
+            let creation = try XCTUnwrap(creationControl)
+            XCTAssertEqual(creation.identifier, "Create Document")
+            XCTAssertTrue(creation.isEnabled && creation.isHittable)
+            attach("Actual Create Document route before new Show fixture")
+        }
         if !editorReady {
             let creation = try XCTUnwrap(creationControl)
             XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
@@ -261,7 +281,15 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         XCTAssertTrue(editor.waitForExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
         XCTAssertTrue(editor.isHittable)
         let prior = try XCTUnwrap(editor.value as? String)
-        if !prior.isEmpty {
+        if requireNewDocument {
+            // CherriDocument's real --uitesting initializer starts empty.
+            // Observe that initial state before any clear or source entry so a
+            // reused document cannot satisfy this scenario by being erased.
+            let documentName = try XCTUnwrap(visible(app.navigationBars)).identifier
+            XCTAssertFalse(documentName.isEmpty)
+            XCTAssertEqual(prior, "", "The actual newly created document must start empty")
+            attach("Actual new Show document before fixture entry")
+        } else if !prior.isEmpty {
             try button("clearEditorButton").tap()
             let confirmation = app.alerts["Clear Document?"].buttons["Clear Document"]
             XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
@@ -900,7 +928,7 @@ extension NativeCrossScopeSourceEditingUITests {
     private func recoveryShowWrap(hebrew: Bool) throws {
         let text = hebrew ? "שלום דוד" : "Hello David"
         original = "show(\"\(text)\")"
-        try prepareDocument(hebrew: hebrew, livePreview: true)
+        try prepareDocument(hebrew: hebrew, livePreview: true, requireNewDocument: true)
         try recoveryCompiled()
         try recoveryBoth()
         try recoveryObserve("One authored show with no trailing newline", expected: original)
