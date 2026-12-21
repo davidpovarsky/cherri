@@ -1,0 +1,66 @@
+# cherri · fix/lumen-empty-registry-itorah07 · 97b806254d · 165 tracked paths (synced 2026-12-21)
+
+.agents/  (16)
+  .agents/agents/  (7)
+  .agents/roles/  (7)
+  .agents/rules/  (1)
+  .agents/skills/  (1)
+    .agents/skills/asana-team-coordination/  (1)
+.codex/  (7)
+  .codex/agents/  (7)
+.github/  (11)
+  .github/ISSUE_TEMPLATE/  (1)
+  .github/workflows/  (9)
+.gitignore
+AGENTS.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+LICENSE
+PROJECT_BOARD.md
+ReadMe.md
+action.go
+actions/  (24)
+actions_std.go
+args.go
+assets/  (1)
+cherri_test.go
+copy_paste.go
+decompile.go
+docs.go
+docs/  (7)
+  docs/ai-team/  (7)
+flake.lock
+flake.nix
+functions.go
+glyphs.go
+go.mod
+go.sum
+import.go
+includes.go
+main.go
+output.go
+packages.go
+parser.go
+raw_actions.go
+references.go
+scripts/  (1)
+search.go
+shortcut.go
+shortcutgen.go
+shortcuts/  (1)
+signing.go
+stdlib.cherri
+tests/  (56)
+  tests/lumen/  (6)
+  tests/runtime_poc/  (3)
+    tests/runtime_poc/ImportHelper/  (3)
+  tests/storage27/  (4)
+token.go
+toolkit.go
+tools/  (1)
+  tools/ai-team/  (1)
+variables.go
+version.go
