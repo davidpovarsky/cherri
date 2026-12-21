@@ -25,9 +25,12 @@ type Issue struct {
 func (e *Issue) Error() string { return "[" + e.Code + "] " + e.Message }
 
 type Module struct {
-	Key        string
-	Path       string
-	Program    *syntax.Program
+	Key     string
+	Path    string
+	Program *syntax.Program
+	// File is the actual parsed dependency source, including migration when needed.
+	File       *source.File
+	Migrated   bool
 	Builtin    string
 	SourceHash string
 	Imports    map[*syntax.ImportDecl]*Module
@@ -275,7 +278,7 @@ func (r *resolver) parse(key, path, text string, info os.FileInfo, span source.S
 	}
 	module := &Module{
 		Key: key, Path: path, Program: program, SourceHash: fmt.Sprintf("%x", sha256.Sum256([]byte(text))),
-		Imports: map[*syntax.ImportDecl]*Module{}, info: info,
+		Imports: map[*syntax.ImportDecl]*Module{}, info: info, File: file, Migrated: file.Content != text,
 	}
 	r.cache[key] = module
 	return module, nil

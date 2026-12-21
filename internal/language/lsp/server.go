@@ -349,12 +349,13 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 			if !ok {
 				return
 			}
-			span := s.svc.Definition(p.TextDocument.URI, position.Line, position.Column)
-			if span == nil {
+			location := s.svc.DefinitionLocation(p.TextDocument.URI, position.Line, position.Column)
+			if location == nil {
 				s.sendResponse(msg.ID, nil)
 			} else {
+				span := location.Span
 				s.sendResponse(msg.ID, map[string]interface{}{
-					"uri": p.TextDocument.URI,
+					"uri": location.URI,
 					"range": map[string]interface{}{
 						"start": map[string]int{
 							"line":      span.Start.LSPLine(),

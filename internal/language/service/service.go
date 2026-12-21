@@ -67,14 +67,17 @@ type DocumentState struct {
 	ParseErrors       []syntax.ParseError
 	Analyzer          *analysis.Analyzer
 	ModuleDiagnostics []analysis.Diagnostic
+	ModuleGraph       *modules.Graph
+	moduleIdentity    moduleAnalysisIdentity
 }
 
 // Service is the shared language service implementation for CLI, LSP, and iOS bridge.
 type Service struct {
-	assetCache *assets.Cache
-	mu         sync.RWMutex
-	registry   *schema.Registry
-	documents  map[string]*DocumentState
+	assetCache            *assets.Cache
+	mu                    sync.RWMutex
+	registry              *schema.Registry
+	documents             map[string]*DocumentState
+	moduleEditorSnapshots map[string]moduleEditorSnapshot
 }
 
 // NewService creates a new language service instance.
@@ -112,6 +115,7 @@ func (s *Service) openDocumentLocked(uri string, version int, text string) {
 	}
 
 	s.documents[uri] = s.analyzeDocumentLocked(uri, version, text)
+	delete(s.moduleEditorSnapshots, uri)
 	s.refreshAssetDiagnosticsLocked(s.documents[uri])
 }
 
@@ -135,6 +139,7 @@ func (s *Service) CloseDocument(uri string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	delete(s.documents, uri)
+	delete(s.moduleEditorSnapshots, uri)
 }
 
 // Analyze returns all parse and semantic diagnostics for a document.
@@ -160,6 +165,7 @@ func (s *Service) analyzeDocumentSnapshotLocked(uri string) ([]analysis.Diagnost
 	if ok && modules.HasImports(doc.Program) {
 		doc = s.analyzeDocumentLocked(uri, doc.Version, doc.File.Content)
 		s.documents[uri] = doc
+		delete(s.moduleEditorSnapshots, uri)
 	}
 	if ok {
 		s.refreshAssetDiagnosticsLocked(doc)
@@ -228,13 +234,15 @@ func sliceLineRunesUpToCol(lineText string, col int) string {
 
 // Complete returns contextual completions at the given 1-based line and column.
 func (s *Service) Complete(uri string, line, col int) []CompletionItem {
-	s.mu.RLock()
-	doc, ok := s.documents[uri]
-	s.mu.RUnlock()
+	doc := s.editorDocument(uri)
 
 	var items []CompletionItem
-	if !ok {
+	if doc == nil {
 		return items
+	}
+
+	if members, qualified := s.moduleCompletions(doc, line, col); qualified {
+		return members
 	}
 
 	var offset = byteOffsetAtLineCol(doc.File, line, col)
@@ -371,11 +379,12 @@ func extractWordAtRuneCol(lineText string, col int) (word string, startRune int,
 
 // Hover returns hover information at 1-based line and column.
 func (s *Service) Hover(uri string, line, col int) *HoverResult {
-	s.mu.RLock()
-	doc, ok := s.documents[uri]
-	s.mu.RUnlock()
-	if !ok {
+	doc := s.editorDocument(uri)
+	if doc == nil {
 		return nil
+	}
+	if hover := moduleHover(doc, line, col); hover != nil {
+		return hover
 	}
 	ref, declarations, _, found := semanticIdentifierAt(doc, line, col)
 	if !found {
@@ -429,13 +438,15 @@ func (s *Service) Hover(uri string, line, col int) *HoverResult {
 
 // SignatureHelp returns active signature and parameter information at 1-based line and column.
 func (s *Service) SignatureHelp(uri string, line, col int) *SignatureHelpResult {
-	s.mu.RLock()
-	doc, ok := s.documents[uri]
-	s.mu.RUnlock()
-	if !ok || !validDocumentPosition(doc, line, col) {
+	doc := s.editorDocument(uri)
+	if doc == nil || !validDocumentPosition(doc, line, col) {
 		return nil
 	}
-	_, context := enumCompletionTokens(doc.File, byteOffsetAtLineCol(doc.File, line, col))
+	tokens, context := enumCompletionTokens(doc.File, byteOffsetAtLineCol(doc.File, line, col))
+	signature, context, qualified := s.moduleSignatureHelp(doc, tokens, context)
+	if qualified {
+		return signature
+	}
 	callIdent := context.name
 	if callIdent == "" {
 		return nil
