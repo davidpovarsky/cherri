@@ -36,7 +36,7 @@
       "path": "Sources/CodeEditorView/CodeView.swift",
       "originalGitBlob": "9736d4eda78ff883e681892f664ce41d8b071e2c",
       "originalSha256": "19379fc7cdede4160b89496447952dce0784a49c0ed175b957cb400285833ca5",
-      "patchedSha256": "7145f8da4611fdc97720a73497a05a4c8dbcfdcc4e2ace7d640363d9d2835d3c",
+      "patchedSha256": "4a879873d882919f66f2c578a654940e136b62c104725754b6508ff5a3d3140e",
       "replacements": [
         {
           "old": "  // NB: Trying to do tiling and minimap adjusting on specific events, instead of here, leads to lots of tricky corner\n",
@@ -45,6 +45,10 @@
         {
           "old": "  func textViewDidChangeSelection(_ textView: UITextView) {\n    guard let codeView = textView as? CodeView else { return }\n\n    selectionDidChange?(textView)",
           "new": "  func textViewDidChangeSelection(_ textView: UITextView) {\n    guard let codeView = textView as? CodeView else { return }\n\n    if !codeView.processingDirectInsertion, codeView.directInsertionSelection != codeView.selectedRange {\n      codeView.optCodeStorage?.forgetGeneratedClosingBrackets()\n      codeView.directInsertionSelection = nil\n    }\n    selectionDidChange?(textView)"
+        },
+        {
+          "old": "        minimapDividerView = UIView()\n    minimapView.codeView = self\n",
+          "new": "        minimapDividerView = UIView()\n    minimapView.codeView = self\n    // The minimap observes the same source storage, including native Find edits.\n    // Match the main editor's code traits before attaching its layout manager.\n    minimapView.autocapitalizationType = .none\n    minimapView.autocorrectionType     = .no\n    minimapView.spellCheckingType      = .no\n    minimapView.smartQuotesType        = .no\n    minimapView.smartDashesType        = .no\n    minimapView.smartInsertDeleteType  = .no\n"
         }
       ]
     },
