@@ -1,0 +1,1322 @@
+{
+  "status": "PLANNING_ONLY_NOT_ADMITTED_NOT_RUN",
+  "schema": "cherri-ui-cell-preparation-plan/1",
+  "applicationSource": "2eac59ff74d219ea8521c38f40ecbb01aa278bff",
+  "evidenceBranchIsApplicationCandidate": false,
+  "executionOwner": "Hadas",
+  "rootReviewerReleaseOwner": "Tamar",
+  "preparationOwner": "Efrat",
+  "releaseContractSHA256": "59ffafa126b4af99de46753ad29f044296c0dce5d0624ba263702dcf6cecd53d",
+  "globalRequiredOriginalSelectors23": [
+    "CherriTests/CherriReleaseCoreIntegrationTests/testLinkedCoreMatchesCanonicalReleaseCatalog",
+    "CherriTests/CherriReleaseCoreIntegrationTests/testLegacyAndV2CompileEditExportAndLosslessImportUseLiveBridge",
+    "CherriTests/CherriReleaseCoreIntegrationTests/testRejectedCompileDoesNotPoisonTheNextRealCompile",
+    "CherriTests/CherriReleaseCoreIntegrationTests/testNewJournalActionsCompileAndRoundTripThroughLinkedCore",
+    "CherriTests/CherriCoreIntegrationTests/testRP52DefaultRejectsLegacyAndKeepsExplicitReference",
+    "CherriTests/CherriCoreIntegrationTests/testRepeatedCompileResetsIncludedActions",
+    "CherriTests/CherriCoreIntegrationTests/testPaletteSnippetSuppliesRequiredArguments",
+    "CherriTests/CherriCoreIntegrationTests/testBuildProfilesPreserveSourceThroughCABI",
+    "CherriTests/CherriReleaseCoreIntegrationTests/testBooksNativeCarriersAndLosslessWorkflowUseLiveBridge",
+    "CherriTests/CherriReleaseCoreIntegrationTests/testBooksInvalidDurationAndRequiredReferencesAreRejectedByLiveBridge",
+    "CherriTests/CherriActionMetadataTests/testCanonicalMetadataBooleansAndOmittedFlagDecodeStrictly",
+    "CherriTests/CherriActionMetadataTests/testPresentMetadataFlagRejectsNullAndNonBooleanValues",
+    "CherriTests/CherriReleaseCoreIntegrationTests/testCompileTimeMetadataSurvivesLiveCatalogBridge",
+    "CherriTests/DocumentationIndexTests/testD03BundledCurrentDocumentationSearch",
+    "CherriTests/DocumentationIndexTests/testD03RejectsHistoricalAndDamagedBundleRows",
+    "CherriUITests/CherriEditorUITests/testD03CurrentDocumentationSearchUI",
+    "CherriUITests/NativeSourceParameterUITests/testFunctionBodyParameterCardPreservesDeclarationCallAndUndo",
+    "CherriUITests/NativeCrossScopeSourceEditingUITests/testActualRepeatWrapReadsNativeCountAndHistory",
+    "CherriUITests/NativeCrossScopeSourceEditingUITests/testActualMenuWrapMovesWholeGroupIntoChosenBranch",
+    "CherriUITests/NativeCrossScopeSourceEditingUITests/testActualHebrewMenuWrapPreservesDocumentAndHistory",
+    "CherriUITests/NativeCrossScopeSourceEditingUITests/testActualWholeRepeatDragIntoIfPreservesSourceAndHistory",
+    "CherriTests/CherriNativeSourceUndoTests/testOriginalAdapterRestoresTwoEditsAndRedoesAfterNativeBindingUpdates",
+    "CherriTests/CherriNativeSourceUndoTests/testCanonicalUnicodeChangesPreserveExactDocumentAndNativeEditorBytesAcrossUndoRedo"
+  ],
+  "globalGateSatisfied": null,
+  "originalRecoveryFamilies": [
+    "testRecoveryShowWrapWithoutFinalNewline",
+    "testRecoveryThreeActionHeaderDrag",
+    "testRecoveryHeaderDragIntoAndOutOfIf",
+    "testRecoveryBothImmediateScalarDeleteAndPersistence",
+    "testRecoverySolePayloadDragOutOfAndBackIntoIf",
+    "testRecoveryAngleLiteralRemainsEditableAfterCompilation",
+    "testRecoveryShowRepeatEachWrap"
+  ],
+  "configurableOriginalSelectors11": [
+    "CherriUITests/NativeSourceParameterUITests/testFunctionBodyParameterCardPreservesDeclarationCallAndUndo",
+    "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+    "CherriUITests/NativeSourceParameterUITests/testNativeUndoRedoRestoresVisualEditAndClearSourceUI",
+    "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+    "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+    "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused",
+    "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+    "CherriUITests/NativeSelectionCatalogUITests/testSelectedHeadersMoveAtomicallyWithSharedUndoRedo",
+    "CherriUITests/NativeSelectionCatalogUITests/testActualCatalogRowDragInsertsExactSharedSnippetAtFirstBoundary",
+    "CherriUITests/NativeSelectionCatalogUITests/testStationaryEdgeDragReachesEndAndPreservesEveryOtherAction",
+    "CherriUITests/NativeSelectionCatalogUITests/testActualGapDropsMoveAndInsertBeforeFocusWithExactUndoRedo"
+  ],
+  "fixedHebrewExcludedFromOverride": [
+    "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedHebrewWorkspaceLocalizesModeAndResizeControls",
+    "CherriUITests/NativeSelectionCatalogUITests/testHebrewSourceSelectionDeleteIsOneUndoableSourceTransaction",
+    "CherriUITests/NativeSelectionCatalogUITests/testHebrewShowWrapPublishesVisibleBothSourceBeforeCompilationWait"
+  ],
+  "originalBounds": {
+    "testCaseSeconds": 180,
+    "testAggregateSeconds": 600,
+    "phaseWholeSeconds": 1200,
+    "wholeFinalReserveSeconds": 110,
+    "cleanupSeconds": 8,
+    "physicalRAMGiB": 4,
+    "clientRSSGiB": 2,
+    "incrementalDiskGiB": 2
+  },
+  "dispatchPolicy": "One independently admitted bounded shard at a time; no automatic matrix loop. Exact selectedTests/pending24Selectors/testCount must agree. Multiple shards may be required per cell without widening bounds.",
+  "devicePinStatus": {
+    "iPad": "HELD: original89E reported missing; new device creation/readiness owned by Hadas",
+    "iPhone": "HELD: actual deviceType/runtime tuple not verified"
+  },
+  "configurationPin": "REVIEW_REQUIRED_CELL_CONFIGURATION_SHA256",
+  "actualPASS": null,
+  "cells": [
+    {
+      "plannedCellID": "ipad-he-light",
+      "requested": {
+        "deviceFamily": "iPad",
+        "language": "he",
+        "appearance": "light"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapHebrew"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "ipad-he-dark",
+      "requested": {
+        "deviceFamily": "iPad",
+        "language": "he",
+        "appearance": "dark"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapHebrew"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "ipad-en-light",
+      "requested": {
+        "deviceFamily": "iPad",
+        "language": "en",
+        "appearance": "light"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapEnglish"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "ipad-en-dark",
+      "requested": {
+        "deviceFamily": "iPad",
+        "language": "en",
+        "appearance": "dark"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapEnglish"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "iphone-he-light",
+      "requested": {
+        "deviceFamily": "iPhone",
+        "language": "he",
+        "appearance": "light"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapHebrew"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "iphone-he-dark",
+      "requested": {
+        "deviceFamily": "iPhone",
+        "language": "he",
+        "appearance": "dark"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationHebrew",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapHebrew"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfHebrew",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceHebrew"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineHebrew"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "iphone-en-light",
+      "requested": {
+        "deviceFamily": "iPhone",
+        "language": "en",
+        "appearance": "light"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapEnglish"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    },
+    {
+      "plannedCellID": "iphone-en-dark",
+      "requested": {
+        "deviceFamily": "iPhone",
+        "language": "en",
+        "appearance": "dark"
+      },
+      "deviceID": null,
+      "deviceTypeIdentifier": null,
+      "runtime": null,
+      "requiredOriginalRecoverySelectors": [
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryAngleLiteralRemainsEditableAfterCompilationEnglish",
+        "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowRepeatEachWrapEnglish"
+      ],
+      "scenarioCandidates": {
+        "new-show-document": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "wrap-if": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-source-and-compile": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "three-actions": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "first-last-and-back-drag": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "tile-source-order": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryThreeActionHeaderDragEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "enter-leave-control": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryHeaderDragIntoAndOutOfIfEnglish",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoverySolePayloadDragOutOfAndBackIntoIfEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "both-inline-edit": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "source-before-focus": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "rapid-clear-unicode": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "delete-immediate": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "shared-undo-redo": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "save-close-reopen": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "exact-reopened-source": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryBothImmediateScalarDeleteAndPersistenceEnglish"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "complex-nested-parameters": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeSourceParameterUITests/testEditNestedListFromDictionaryCardPublishesExactSource",
+            "CherriUITests/NativeSourceParameterUITests/testCollectionDraftAddRemoveRetainsUnicodeAndCancelLeavesSourceExact",
+            "CherriUITests/NativeSourceParameterUITests/testNestedDictionaryAndListAddRemovePublishAtomicallyWithUndoRedo",
+            "CherriUITests/NativeSourceParameterUITests/testNestedParameterPublishesExactCodeWhileKeyboardRemainsFocused"
+          ],
+          "actualPassedTestRefs": null
+        },
+        "language-device-appearance": {
+          "status": "CANDIDATE_MAPPING_REQUIRES_ACTUAL_ASSERTIONS_AND_ROOT_REVIEW",
+          "candidateSelectors": [
+            "CherriUITests/NativeWorkspaceLayoutUITests/testPreparedDocumentModesResizeAndPreserveSource",
+            "CherriUITests/NativeCrossScopeSourceEditingUITests/testRecoveryShowWrapWithoutFinalNewlineEnglish"
+          ],
+          "actualPassedTestRefs": null
+        }
+      },
+      "visualChecks": {
+        "layout": null,
+        "hitTargets": null,
+        "keyboard": null,
+        "focus": null,
+        "scroll": null,
+        "noUnexpectedJump": null,
+        "dragFeedback": null
+      },
+      "reviewedShards": [],
+      "admission": null,
+      "actualPASS": null,
+      "testRunSHA256s": null,
+      "environmentReceipt": null,
+      "caseBoundEditorScreenshots": null,
+      "rootReview": null
+    }
+  ]
+}

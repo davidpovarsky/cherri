@@ -1,0 +1,41 @@
+{
+  "status": "PRIMARY_DOCUMENTATION_READ_NOT_RUNTIME_VERIFICATION",
+  "readDateUTC": "2026-12-12",
+  "installedManual": {
+    "host": "Mac2",
+    "path": "/Applications/Xcode.app/Contents/Developer/usr/share/man/man1/xcodebuild.1",
+    "sizeBytes": 36923,
+    "sha256": "0c3bbc6c997ffd6130ebeb4278e90eeae8987bc6811a3295aa3229693db0bd2d",
+    "modifiedAt": "2026-09-02T02:50:44+0000",
+    "encoding": "utf-8",
+    "totalLines": 1107,
+    "truncated": false,
+    "section": "Environment Variables / TEST_RUNNER_<VAR>",
+    "observedSourceLines": [
+      923,
+      938
+    ]
+  },
+  "documentedBehavior": "Variables using the TEST_RUNNER_ prefix are forwarded to all test runners with that prefix removed.",
+  "officialURLs": [
+    "https://developer.apple.com/documentation/xcode/environment-variable-reference",
+    "https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-13-release-notes?changes=_3_3&language=objc"
+  ],
+  "candidateRoute": {
+    "rawBFTPlist": "unmodified, original path and hash required",
+    "addedEnvironmentNames": [
+      "TEST_RUNNER_CHERRI_UI_LANGUAGE",
+      "TEST_RUNNER_CHERRI_UI_APPEARANCE"
+    ],
+    "expectedRunnerNames": [
+      "CHERRI_UI_LANGUAGE",
+      "CHERRI_UI_APPEARANCE"
+    ],
+    "actualDeliveryObserved": false
+  },
+  "limitations": [
+    "Documentation establishes supported routing, not actual delivery in this unexecuted candidate.",
+    "No installed Apple manual content is republished beyond the interface names and this paraphrase.",
+    "Actual UI environment, device plist schema, screenshots and acceptance remain unverified."
+  ]
+}
