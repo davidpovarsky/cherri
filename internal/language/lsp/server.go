@@ -407,6 +407,8 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 			}
 		}
 
+	case "cherri/findReferences":
+		s.handleSymbolReferences(msg)
 	case "cherri/renameTypeSymbol":
 		s.handleTypeSymbolRename(msg)
 	case "textDocument/rename":
