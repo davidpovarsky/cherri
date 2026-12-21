@@ -742,3 +742,13 @@ are retained and17 bounded combined-source identities passed. See
 [function-map V3 integration](docs/language-v2/function-map-v3-integration-20261206/README.md).
 The original component archive cannot replace the combined References/634
 core; final product and consumer bindings remain separate.
+
+### 2026-12-06 — Preserve explicit native preview identity policy
+
+The existing Go derived-UUID option must cross the original document JSON
+bridge for both the first V2 mapped preview and its edited-source rebuild.
+The new optional boolean preserves omitted/false defaults; all 12 focused
+JSON identities passed, including complete unnormalized graph comparisons
+and random-default isolation. See
+[mobile derived identity](docs/language-v2/mobile-derived-identity-20261206/README.md).
+Original source-edit validation does not recompile or rewrite UUIDs.
