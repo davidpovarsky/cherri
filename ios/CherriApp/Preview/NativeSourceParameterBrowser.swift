@@ -10,6 +10,7 @@ struct NativeSourceParameterBrowser: View {
     @State private var query = ""
     @State private var undoGroupID = UUID()
     @State private var active: NativeSourceExpressionIndex.Region?
+    @State private var publishedExpressions: [String: String] = [:]
 
     private var filtered: [NativeSourceExpressionIndex.Region] {
         regions.filter {
@@ -66,19 +67,28 @@ struct NativeSourceParameterBrowser: View {
     }
 
     private func expressionEditor(_ region: NativeSourceExpressionIndex.Region) -> some View {
-        let original = expression(region)
+        let original = originalExpression(region)
         return NativeSourceExpressionView(title: region.label, original: original,
+                                           initialDraft: expression(region),
                                            context: compiled.sourceRequest.source, offset: region.range.lowerBound,
                                            onChange: { updated, sourceDraft in
-            _ = try onSave(NativeSourceParameterEdit(
+            if try onSave(NativeSourceParameterEdit(
                 compilationID: compiled.id, region: region, expectedExpression: original, replacement: updated,
                 origin: direct ? .nativeCard : .sourceBrowser, sourceDraft: sourceDraft,
                 undoGroupID: undoGroupID
-            ))
+            )) {
+                publishedExpressions[region.id] = updated
+            }
         }, onFinish: { dismiss() })
     }
 
     private func expression(_ region: NativeSourceExpressionIndex.Region) -> String {
+        publishedExpressions[region.id] ?? originalExpression(region)
+    }
+
+    private func originalExpression(_ region: NativeSourceExpressionIndex.Region) -> String {
+        // Presentation follows acknowledged publications; edit authorization
+        // stays anchored to this sheet's immutable compilation and byte range.
         String(decoding: Array(compiled.sourceRequest.source.utf8)[region.range], as: UTF8.self)
     }
 
@@ -117,7 +127,7 @@ struct NativeSourceExpressionView: View {
         var publishedParent: String?
     }
 
-    init(title: String, original: String, context: String, offset: Int,
+    init(title: String, original: String, initialDraft: String? = nil, context: String, offset: Int,
          onChange: @escaping (String, Bool) throws -> Void, onFinish: @escaping () -> Void) {
         self.title = title
         self.original = original
@@ -125,7 +135,7 @@ struct NativeSourceExpressionView: View {
         self.offset = offset
         self.onChange = onChange
         self.onFinish = onFinish
-        _draft = State(initialValue: original)
+        _draft = State(initialValue: initialDraft ?? original)
     }
 
     private var collection: NativeSourceCollection? { NativeSourceCollection(draft) }
