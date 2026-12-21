@@ -41,6 +41,7 @@ type semanticImportContext struct {
 	Doc                     *NativeShortcutDocument
 	Registry                *ReverseActionRegistry
 	UseCache                bool
+	v2NestedContainers      bool
 	Actions                 []ShortcutAction
 	UsedProducerUUIDs       map[string]bool
 	UUIDToSymbol            map[string]string
@@ -855,7 +856,7 @@ func (ctx *semanticImportContext) trySynthesizeSingleAction(idx int, rec NativeA
 	legCall = ctx.flushPendingLegacyDecls(legCall)
 
 	// When safe/context-free and not already verified in workflow, use cached single-action verifier!
-	if !hasPendingDecls && ctx.isContextFreeRecord(rec) && rec.Identifier != "is.workflow.actions.setvariable" && rec.Identifier != "is.workflow.actions.appendvariable" {
+	if !ctx.v2NestedContainers && !hasPendingDecls && ctx.isContextFreeRecord(rec) && rec.Identifier != "is.workflow.actions.setvariable" && rec.Identifier != "is.workflow.actions.appendvariable" {
 		if cands := ctx.Registry.ByAppleIdentifier[rec.Identifier]; len(cands) > 0 {
 			for _, cand := range cands {
 				if cand.CallableName == chosenID {
@@ -2699,7 +2700,7 @@ func (ctx *semanticImportContext) unwrapWFDictionaryTypedValue(itemType int, raw
 						return semanticExprPair{}, false
 					}
 					et, okET := provInt(em["WFItemType"])
-					if !okET || et == 1 {
+					if !okET || (et == 1 && !ctx.v2NestedContainers) {
 						return semanticExprPair{}, false
 					}
 					ep, okEV := ctx.unwrapWFDictionaryTypedValue(et, em["WFValue"])
@@ -2716,8 +2717,12 @@ func (ctx *semanticImportContext) unwrapWFDictionaryTypedValue(itemType int, raw
 			}
 		}
 		return semanticExprPair{}, false
+	case 1: // Dictionary: available only to the separately verified V2 extension.
+		if isMap && ctx.v2NestedContainers {
+			return ctx.renderV2NestedDictionaryPair(m)
+		}
+		return semanticExprPair{}, false
 	default:
-		// Skip itemType 1 (nested dict) where Legacy double-wraps WFItems differently than V2.
 		return semanticExprPair{}, false
 	}
 }
@@ -3707,7 +3712,7 @@ func (ctx *semanticImportContext) promoteVerifiedCandidatesAndBuildLifecycle(pla
 		memberIdxs := append([]int{reg.Start}, reg.Mids...)
 		memberIdxs = append(memberIdxs, reg.End)
 		finalState := "VERIFIED"
-		finalStage := "FINAL_DUAL_VERIFY"
+		finalStage := hybridFinalVerificationStage(plan)
 		reason := ""
 		if !verifiedRegions[gid] {
 			finalState = "DEMOTED"
@@ -3736,7 +3741,7 @@ func (ctx *semanticImportContext) promoteVerifiedCandidatesAndBuildLifecycle(pla
 	for i, dec := range plan.Decisions {
 		if initGID, wasCand := ctx.candidateActionMarks[i]; wasCand && initGID == "" {
 			finalState := "VERIFIED"
-			finalStage := "FINAL_DUAL_VERIFY"
+			finalStage := hybridFinalVerificationStage(plan)
 			reason := ""
 			if dec.Classification != "NATURAL_VERIFIED" {
 				finalState = "DEMOTED"

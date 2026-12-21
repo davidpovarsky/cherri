@@ -72,6 +72,7 @@ func isHybridNaturalClassification(c string) bool {
 type HybridImportPlan struct {
 	SourceHash           string                      `json:"sourceHash"`
 	SourceFormat         string                      `json:"sourceFormat"`
+	VerificationMode     string                      `json:"verificationMode,omitempty"`
 	TotalActions         int                         `json:"totalActions"`
 	NaturalVerifiedCount int                         `json:"naturalVerifiedCount"`
 	ExactNativeCount     int                         `json:"exactNativeCount"`
@@ -631,6 +632,9 @@ func VerifyWholeWorkflowAgainstOriginal(doc *NativeShortcutDocument, rendered st
 func RenderAndVerifyHybrid(doc *NativeShortcutDocument, plan *HybridImportPlan, legacy bool) (string, error) {
 	if doc == nil || plan == nil {
 		return "", fmt.Errorf("nil document or plan")
+	}
+	if err := validateHybridPlanVerificationMode(plan, legacy); err != nil {
+		return "", err
 	}
 	if len(plan.Decisions) != len(doc.Actions) {
 		return "", fmt.Errorf("hybrid verification failed: plan has %d decisions for %d actions", len(plan.Decisions), len(doc.Actions))

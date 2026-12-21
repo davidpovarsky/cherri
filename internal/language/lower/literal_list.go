@@ -11,7 +11,7 @@ import (
 // lowerListDictionary retains the AST's explicit Dictionary identity. Native
 // field names in user data cannot turn an authored MapExpr into a serialized
 // List row or text token. Nested values use the existing semantic backend codec.
-func (l *Lowerer) lowerListDictionary(expr *syntax.MapExpr) (*ir.AttachmentToken, error) {
+func (l *Lowerer) lowerListDictionary(expr *syntax.MapExpr, outputName string) (*ir.AttachmentToken, error) {
 	if types.TaggedMapValues(l.transportType(expr)) {
 		return l.lowerTaggedMap(expr)
 	}
@@ -24,10 +24,10 @@ func (l *Lowerer) lowerListDictionary(expr *syntax.MapExpr) (*ir.AttachmentToken
 		NodeID:          uuid,
 		AppleIdentifier: "is.workflow.actions.dictionary",
 		OutputUUID:      uuid,
-		OutputName:      "Dictionary",
+		OutputName:      outputName,
 		Parameters:      map[string]interface{}{"WFItems": value},
 	})
-	return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: uuid, OutputName: "Dictionary"}, nil
+	return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: uuid, OutputName: outputName}, nil
 }
 
 // Dictionary array fields remain inline data. Only elements of a native List
@@ -51,7 +51,7 @@ func (l *Lowerer) lowerListExpression(expr *syntax.ListExpr, nativeItems bool) (
 		var value interface{}
 		var err error
 		if dictionary, ok := element.(*syntax.MapExpr); ok && nativeItems {
-			value, err = l.lowerListDictionary(dictionary)
+			value, err = l.lowerListDictionary(dictionary, "Dictionary")
 		} else if nested, ok := element.(*syntax.ListExpr); ok && !nativeItems {
 			value, err = l.lowerListExpression(nested, false)
 		} else {
@@ -88,7 +88,15 @@ func (l *Lowerer) lowerInlineNativeData(expr syntax.Expression) (interface{}, er
 // lowerExpression, so reserved native fields remain exact source data there.
 func (l *Lowerer) lowerRuntimeLiteral(expr syntax.Expression) (interface{}, error) {
 	if dictionary, ok := expr.(*syntax.MapExpr); ok {
-		return l.lowerListDictionary(dictionary)
+		var outputName = "Dictionary"
+		// A pending imported binding owns both this producer UUID and its name.
+		// Anonymous native List elements keep the separate default-name route.
+		if l.currentBindingName != "" && l.provenanceUUIDs[l.currentBindingName] != "" {
+			if _, boundName := l.provenanceOutputNames[l.currentBindingName]; boundName {
+				outputName = l.effectiveOutputName(l.currentBindingName)
+			}
+		}
+		return l.lowerListDictionary(dictionary, outputName)
 	}
 	return l.lowerExpression(expr)
 }
