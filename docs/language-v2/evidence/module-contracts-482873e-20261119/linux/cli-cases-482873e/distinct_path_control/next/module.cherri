@@ -1,2 +1,0 @@
-import "./leaf.cherri" as leaf
-function outer() -> Text { return leaf.value() }
