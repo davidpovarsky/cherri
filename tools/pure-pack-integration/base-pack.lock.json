@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "davidpovarsky/cherri",
+  "sourceCommit": "141b9cc96cf1df3f9d1593548dc49ae8a46a256a",
+  "sourcePath": "extensions/cherri-apple-actions-pack",
+  "files": [
+    {
+      "path": "manifest.json",
+      "bytes": 164828,
+      "sha256": "5263262e4a8b1bad69939f793154a342ece52292e5d00a08c68307a0243af431",
+      "gitBlob": "0e48531d6950a3caf977114127fb4418cbeadb64"
+    },
+    {
+      "path": "bin/cherri-with-actions.sh",
+      "bytes": 4720,
+      "sha256": "bf0b491a012b46140af31203aaaede4dc4bf0ff3fd4ad88318a512030f4a5e8e",
+      "gitBlob": "171c46cd8630f0eb0cf4d7b2a0014e27f6cdfe91"
+    },
+    {
+      "path": "tools/generate_pack.py",
+      "bytes": 5618,
+      "sha256": "0b3bc18e7378825c1fcc24ea16d46f1f96fdec306288c7387dc63ffa7d0fba51",
+      "gitBlob": "4e729a9c0eecd65e305b88675709160b3a35a140"
+    },
+    {
+      "path": "modules/basic.cherri",
+      "bytes": 1656,
+      "sha256": "c935331e3304d467d258cf139d8e779344db54d8be717964f89683848896d6e8",
+      "gitBlob": "3839884ce738313de3a4a50ef10e9521756295cf"
+    },
+    {
+      "path": "modules/calendar.cherri",
+      "bytes": 5986,
+      "sha256": "698f4f676fb213288719a3a03a0edf0fab35951615f85e8ba86a553a248cf97c",
+      "gitBlob": "56fe12db23221f88d9c16bb3b18029d6b4184983"
+    },
+    {
+      "path": "modules/contacts.cherri",
+      "bytes": 1480,
+      "sha256": "00ddcfb5070c90852555c7e562a895bfd29c513c80a80bd2e42fc3636c6fc43d",
+      "gitBlob": "b4b30f7fe088696d3979c03106e5a7d9e12ab033"
+    },
+    {
+      "path": "modules/crypto.cherri",
+      "bytes": 796,
+      "sha256": "3751b4d4e6a06ce246470db230863c6247e83177a26503ba206ca68cd3612085",
+      "gitBlob": "4f6d6a20c1e95bc2445cd146d762e1d99c2c66fd"
+    },
+    {
+      "path": "modules/device.cherri",
+      "bytes": 815,
+      "sha256": "f0fa46bb46142b40635f42a8ee587d09b0ff2a5cf9be5a6fe203352308e1cdb5",
+      "gitBlob": "db5b9774df27ce29b2c8165a6f9e353ad7021df1"
+    },
+    {
+      "path": "modules/documents.cherri",
+      "bytes": 2921,
+      "sha256": "f0532b930c7e553b5b3c828dc713d80a91d9b35ee8d2362034a93aa42240b571",
+      "gitBlob": "e2cecb3b08b9cb7908a58b7c29730e697d853743"
+    },
+    {
+      "path": "modules/images.cherri",
+      "bytes": 2175,
+      "sha256": "127b21b9e26d3498aa812646cca1d64bb2d896cddb47d321088b1510ae83ebd4",
+      "gitBlob": "d05111caa650917ffd1489d51859fe7893656511"
+    },
+    {
+      "path": "modules/location.cherri",
+      "bytes": 3278,
+      "sha256": "873b4ac57983c8c855dbc1f7181f956882f7faac360620b6d9cf357a4d787c51",
+      "gitBlob": "ffe216ae0e46e41ffbe04323c85df4c477cfe098"
+    },
+    {
+      "path": "modules/mac.cherri",
+      "bytes": 2954,
+      "sha256": "7b884f39b4caa005f9a4acf142aa5314b9681254254d780326676ee57b61f95e",
+      "gitBlob": "22c15ff9cf9f7c9ac44740fb96adf854f180d71d"
+    },
+    {
+      "path": "modules/math.cherri",
+      "bytes": 1162,
+      "sha256": "d6c777f354f357401abea1a587ae568ef44ca8c8c86341880ea25dd694a0c035",
+      "gitBlob": "22c06157ef7d3e7c02769fce46b9043b43a1ae20"
+    },
+    {
+      "path": "modules/media.cherri",
+      "bytes": 3243,
+      "sha256": "fc28dcfc2c14aad24599c4c9d280c528c1b1e05fc4b845298f14ef795e29d664",
+      "gitBlob": "dc91da40b8bd10fcb6093d1a16cd714d35bc7706"
+    },
+    {
+      "path": "modules/music.cherri",
+      "bytes": 2631,
+      "sha256": "6757da8066753e23f89e4817d94e6829fa04291eab00c3ddb7eadc251e63df29",
+      "gitBlob": "078e410ca47c7476ae9052bfcdedfbf1c3484cb4"
+    },
+    {
+      "path": "modules/network.cherri",
+      "bytes": 1923,
+      "sha256": "7fe03ef6a3092b3c0fa17c2461a1997e346479233a588bb0e7060979f274380d",
+      "gitBlob": "9b428bedf362aed7abe2197483bcc98ee8ae8b35"
+    },
+    {
+      "path": "modules/pdf.cherri",
+      "bytes": 1147,
+      "sha256": "ed4ec12722141019210716c3f7f2afa2b1a42661e784a6469f97ddc088420d00",
+      "gitBlob": "f3e4cc9057cfbe665cc0b242a029f364db806365"
+    },
+    {
+      "path": "modules/photos.cherri",
+      "bytes": 853,
+      "sha256": "b0938c40cafb7ddd5e1fc23436d77613a5fb4d6702a5e975740e561b42dc461d",
+      "gitBlob": "73113eb0e7daf13c86aa64ba19830a8527d9de67"
+    },
+    {
+      "path": "modules/settings.cherri",
+      "bytes": 779,
+      "sha256": "d2ea31465a10335264d7790af7d08fa8359039d0adc09e58ed65e29993d0eb82",
+      "gitBlob": "2471191e4784f725cb6d3a35825b33f8a0cb4223"
+    },
+    {
+      "path": "modules/sharing.cherri",
+      "bytes": 1278,
+      "sha256": "ca9c98aebe373e66e44cb6ea1131d6cea9cc22a5b42bdde7ae524856689f5cec",
+      "gitBlob": "93253b7bbc231a14cd0c13277ccaaefca93c2b1a"
+    },
+    {
+      "path": "modules/shortcuts.cherri",
+      "bytes": 636,
+      "sha256": "d6b37d7cb8a6f2944923015e184298ef586259fb049a6acb2f335915db6a1ae7",
+      "gitBlob": "79b63c06a3035c774ebaade6707483f880d72f24"
+    },
+    {
+      "path": "modules/text.cherri",
+      "bytes": 1039,
+      "sha256": "5f7feef9c5ba146dd2abcca6943f77829f2d861452985fd449eab0fcdf1d0131",
+      "gitBlob": "6dc2009c06d2ead676b4198f53d849220d4663c2"
+    },
+    {
+      "path": "modules/web.cherri",
+      "bytes": 1352,
+      "sha256": "63af70a85de2bef5def6adde72fce95e93eb21801f2ad55503b4fabeda545138",
+      "gitBlob": "ec71f811af8dd1631deaed85f0877b7fde2cd830"
+    }
+  ]
+}
