@@ -159,6 +159,7 @@ private struct CherriPreviewSourceEditRequest: Encodable {
     let buildProfile: String
     let plistBase64: String
     let previewSourceMap: CherriPreviewSourceMap
+    let previewSourceMapVersion: Int?
     let document: CherriDocumentCompileContext?
     let actionIndex: Int
     let parameterKey: String
@@ -427,7 +428,7 @@ enum CherriCompiler {
         let accessed = fileURL?.startAccessingSecurityScopedResource() ?? false
         defer { if accessed { fileURL?.stopAccessingSecurityScopedResource() } }
         let result = try await Task.detached(priority: .userInitiated) {
-            if request.document != nil {
+            if request.document != nil || CherriPreviewSourceMap.requestedVersion(for: request.mode) != nil {
                 return try callDocumentCompileBridge(request: request, signed: signed)
             }
             return try callCompileBridge(source: request.source, name: request.name,
@@ -535,7 +536,8 @@ enum CherriCompiler {
     /// existing editSourceNode API for callers that actually own AST indices.
     static func editPreviewSource(compiled: CompiledShortcut, actionIndex: Int, parameterKey: String, newExpression: String) async throws -> CherriSourceEditResponse {
         guard compiled.actualMode == "v2" || compiled.actualMode == "legacy",
-              let map = compiled.previewSourceMap else {
+              let map = compiled.previewSourceMap, map.supportsNativeSourceEditing,
+              map.mode == compiled.actualMode else {
             throw CompilationDiagnostic(message: "This compiled preview has no editable source map.", line: 1, column: 1)
         }
         let request = CherriPreviewSourceEditRequest(
@@ -545,6 +547,7 @@ enum CherriCompiler {
             buildProfile: compiled.sourceRequest.buildProfile.rawValue,
             plistBase64: compiled.plist.base64EncodedString(),
             previewSourceMap: map,
+            previewSourceMapVersion: map.explicitRequestVersion,
             document: compiled.sourceRequest.document,
             actionIndex: actionIndex,
             parameterKey: parameterKey,
@@ -595,16 +598,17 @@ enum CherriCompiler {
         let mode: String
         let buildProfile: String
         let signed: Bool
-        let document: CherriDocumentCompileContext
+        let document: CherriDocumentCompileContext?
+        let previewSourceMapVersion: Int?
     }
 
     private static func callDocumentCompileBridge(request: CherriEditorBuildRequest, signed: Bool) throws -> CompiledShortcut {
-        guard let document = request.document else {
-            throw CompilationDiagnostic(message: "Document compilation requires a document context.", line: 1, column: 1)
-        }
+        // The original JSON bridge accepts nil context for source-only drafts.
+        // This enables its versioned map option without inventing file authority.
         let payload = DocumentCompileRequest(source: request.source, name: request.name,
                                              mode: request.mode, buildProfile: request.buildProfile.rawValue,
-                                             signed: signed, document: document)
+                                             signed: signed, document: request.document,
+                                             previewSourceMapVersion: CherriPreviewSourceMap.requestedVersion(for: request.mode))
         let json = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
         return try compiledShortcut(decodeBridgeResponse(pointer), request: request)
@@ -630,6 +634,12 @@ enum CherriCompiler {
 
         guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
+        }
+        if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode),
+           let map = response.previewSourceMap {
+            guard map.version == requestedVersion, map.mode == actualMode else {
+                throw CompilationDiagnostic(message: "Compiler source-map version does not match this native editing request.", line: 1, column: 1)
+            }
         }
         if let sourceSymbols = response.sourceSymbols {
             _ = try sourceSymbols.validatedNames(for: request, actualMode: actualMode)
