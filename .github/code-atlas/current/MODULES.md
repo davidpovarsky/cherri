@@ -1,0 +1,84 @@
+# cherri · מפת תיקיות מימוש חיה (coverage/actions-occurrences-ca9ecd5f)
+
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `coverage/actions-occurrences-ca9ecd5f` · גרסה `278b8eb472` · סונכרן `2026-12-21`
+
+| תיקייה | קובצי קוד | תחומים | דוגמה |
+|---|---:|---|---|
+| `.` | 566 | בדיקות · מודלים וחוזים · מימוש | `action.go` |
+| `tools/language-acceptance` | 272 | בדיקות · מודלים וחוזים · מימוש | `tools/language-acceptance/aggregate_contracts.go` |
+| `tools/shortcuts-simulator-qa` | 210 | מודלים וחוזים · מימוש · מסכים וממשק | `tools/shortcuts-simulator-qa/binding_defaults_probe.py` |
+| `tools/p10r15` | 80 | מודלים וחוזים · מימוש | `tools/p10r15/audit_native_continuation.py` |
+| `internal/language/lower` | 69 | בדיקות · מימוש | `internal/language/lower/argument_type.go` |
+| `internal/language/schema` | 59 | בדיקות · מודלים וחוזים | `internal/language/schema/block_signature.go` |
+| `internal/language/analysis` | 52 | בדיקות · מודלים וחוזים · מימוש | `internal/language/analysis/action_declarations.go` |
+| `ios/scripts` | 39 | מודלים וחוזים · מימוש · מסכים וממשק | `ios/scripts/bootstrap.sh` |
+| `third_party/go-plist` | 36 | בדיקות · מודלים וחוזים · מימוש | `third_party/go-plist/bplist.go` |
+| `internal/language/syntax` | 27 | בדיקות · מימוש | `internal/language/syntax/ast.go` |
+| `internal/language/backend` | 26 | בדיקות · מודלים וחוזים · מימוש | `internal/language/backend/cache_value_contract.go` |
+| `internal/language/service` | 26 | בדיקות · שירותים וליבה | `internal/language/service/asset_analysis.go` |
+| `tools/shortcut-runtime` | 26 | מודלים וחוזים · שירותים וליבה | `tools/shortcut-runtime/action_dispositions.py` |
+| `internal/shortcutcompare` | 19 | בדיקות · מימוש | `internal/shortcutcompare/compare.go` |
+| `ios/CherriTests` | 18 | בדיקות | `ios/CherriTests/ActionsProviderCatalogTests.swift` |
+| `ios/CherriApp/Preview` | 17 | מסכים וממשק | `ios/CherriApp/Preview/CherriPreviewEditTransaction.swift` |
+| `tools/shortcut-corpus` | 17 | בדיקות · מימוש | `tools/shortcut-corpus/acquire.go` |
+| `skills/cherri-shortcuts/scripts` | 15 | מימוש | `skills/cherri-shortcuts/scripts/action.sh` |
+| `tools/p10r3` | 14 | מודלים וחוזים · מימוש | `tools/p10r3/generate_action_contract_coverage.py` |
+| `tools/language-ai-eval` | 13 | מימוש | `tools/language-ai-eval/anthropic_adapter.py` |
+| `internal/language/migrate` | 12 | בדיקות · מימוש | `internal/language/migrate/comparison_modes.go` |
+| `tools/actions-app/tests` | 12 | בדיקות | `tools/actions-app/tests/test_actions_app.py` |
+| `tools/shortcuts-simulator-qa/XcodeProject/UITests` | 12 | בדיקות | `tools/shortcuts-simulator-qa/XcodeProject/UITests/CherriDifferentialBatchUITests.swift` |
+| `ios/CherriUITests` | 10 | בדיקות | `ios/CherriUITests/CherriEditorUITests.swift` |
+| `tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp` | 9 | מימוש · שירותים וליבה | `tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/NativeEngineBridge.h` |
+| `tools/shortcuts-simulator-qa/XcodeProject/Shared` | 9 | מודלים וחוזים · מימוש · מסכים וממשק | `tools/shortcuts-simulator-qa/XcodeProject/Shared/CallbackPayloadDiagnostics.swift` |
+| `internal/language/types` | 8 | בדיקות · מודלים וחוזים | `internal/language/types/optional_layout_test.go` |
+| `ios/CherriApp/Editor` | 8 | מימוש · מסכים וממשק · שירותים וליבה | `ios/CherriApp/Editor/ActionPaletteView.swift` |
+| `internal/language/lsp` | 7 | בדיקות · מימוש | `internal/language/lsp/asset_watcher_test.go` |
+| `tools/shortcut-runtime/jxa` | 7 | שירותים וליבה | `tools/shortcut-runtime/jxa/extract_encoding_table.js` |
+| `tools/legacy-parity` | 6 | בדיקות · מימוש | `tools/legacy-parity/asset_workspace_test.go` |
+| `scripts` | 5 | מימוש · שירותים וליבה | `scripts/generate-action-docs.sh` |
+| `tools/language-docs` | 5 | בדיקות · מימוש | `tools/language-docs/macro_metadata_test.go` |
+| `tools/p10r7` | 5 | מימוש | `tools/p10r7/audit_integrity.py` |
+| `tools/pure_remote` | 5 | מימוש · שירותים וליבה | `tools/pure_remote/assemble.py` |
+| `internal/language/modules` | 4 | בדיקות · מימוש | `internal/language/modules/graph.go` |
+| `internal/language/protocol` | 4 | בדיקות · מימוש | `internal/language/protocol/macro_metadata_test.go` |
+| `tests/differential_30` | 4 | בדיקות | `tests/differential_30/native_bindings.py` |
+| `tools/ci/native_complete` | 4 | מימוש | `tools/ci/native_complete/live_signing_driver.py` |
+| `tools/shortcut-runtime/tests` | 4 | בדיקות | `tools/shortcut-runtime/tests/encoding_engine_fixture.js` |
+| `cmd/cherri-migrate` | 3 | מודלים וחוזים · מימוש | `cmd/cherri-migrate/install_identity.go` |
+| `internal/language/ir` | 3 | בדיקות · מימוש | `internal/language/ir/ir.go` |
+| `internal/language/workspace` | 3 | בדיקות · מימוש | `internal/language/workspace/resource.go` |
+| `ios/CherriApp/App` | 3 | מימוש · מסכים וממשק | `ios/CherriApp/App/CherriApp.swift` |
+| `ios/CherriApp/Diagnostics` | 3 | מימוש | `ios/CherriApp/Diagnostics/EditorDeliveryObservation.swift` |
+| `tools/actions-app` | 3 | מימוש | `tools/actions-app/actions_app.py` |
+| `tools/ios-runtime-verifier` | 3 | בדיקות · שירותים וליבה | `tools/ios-runtime-verifier/diagnostic_manifest_test.go` |
+| `tools/language-schema` | 3 | בדיקות · מודלים וחוזים | `tools/language-schema/main.go` |
+| `docs/apple-runtime/triggers-27/candidate-component-20261130/nix-vendorhash-evidence` | 2 | מסכים וממשק | `docs/apple-runtime/triggers-27/candidate-component-20261130/nix-vendorhash-evidence/baseline-computation.py` |
+| `internal/icloudshortcut` | 2 | בדיקות · מימוש | `internal/icloudshortcut/resolve.go` |
+| `internal/language/assets` | 2 | בדיקות · מימוש | `internal/language/assets/cache.go` |
+| `internal/language/source` | 2 | בדיקות · מימוש | `internal/language/source/span.go` |
+| `ios/CherriApp/Compiler` | 2 | מימוש | `ios/CherriApp/Compiler/CherriCompiler.swift` |
+| `ios/CherriApp/Documentation` | 2 | מימוש · מסכים וממשק | `ios/CherriApp/Documentation/DocumentationIndex.swift` |
+| `ios/CherriApp/Documents` | 2 | מימוש | `ios/CherriApp/Documents/CherriDocument.swift` |
+| `ios/WebPreview/src` | 2 | מסכים וממשק | `ios/WebPreview/src/main.ts` |
+| `tests/lumen` | 2 | בדיקות | `tests/lumen/kilo_compare.py` |
+| `third_party/go-plist/cmd/experimental/plait/web` | 2 | מימוש | `third_party/go-plist/cmd/experimental/plait/web/ply.js` |
+| `third_party/go-plist/cmd/ply` | 2 | מימוש | `third_party/go-plist/cmd/ply/ply.go` |
+| `tools/ci-test-discovery` | 2 | בדיקות · מימוש | `tools/ci-test-discovery/main.go` |
+| `tools/inventory` | 2 | מימוש | `tools/inventory/generate_inventory.go` |
+| `tools/language-migrate` | 2 | בדיקות · מימוש | `tools/language-migrate/main.go` |
+| `tools/p10r15/fixtures/remote-immutable-k18-20261125` | 2 | מימוש | `tools/p10r15/fixtures/remote-immutable-k18-20261125/legacy.sh` |
+| `internal/language/enums` | 1 | מימוש | `internal/language/enums/catalog.go` |
+| `ios/TestSupport` | 1 | מודלים וחוזים | `ios/TestSupport/CherriJoinedContract.swift` |
+| `ios/WebPreview` | 1 | מסכים וממשק | `ios/WebPreview/postprocess.mjs` |
+| `ios/WebPreview/tests` | 1 | בדיקות | `ios/WebPreview/tests/primitive-parameter-editing.test.mjs` |
+| `tests/differential_30/text_runtime` | 1 | בדיקות | `tests/differential_30/text_runtime/verify_contract.py` |
+| `tests/runtime_poc/ImportHelper/Sources` | 1 | בדיקות | `tests/runtime_poc/ImportHelper/Sources/App.swift` |
+| `tests/runtime_poc/ImportHelper/UITests` | 1 | בדיקות | `tests/runtime_poc/ImportHelper/UITests/UITests.swift` |
+| `third_party/go-plist/cmd/experimental/plait` | 1 | מימוש | `third_party/go-plist/cmd/experimental/plait/plait.go` |
+| `third_party/go-plist/internal/cmd/tabler` | 1 | מימוש | `third_party/go-plist/internal/cmd/tabler/tabler.go` |
+| `tools/ci/distinct_functions` | 1 | מימוש | `tools/ci/distinct_functions/owned_source_process.py` |
+| `tools/language-stdlib` | 1 | מימוש | `tools/language-stdlib/main.go` |
+| `tools/p10r6` | 1 | מימוש | `tools/p10r6/corpus_audit.py` |
+| `tools/pure_remote/fixtures` | 1 | מימוש | `tools/pure_remote/fixtures/cherri-with-actions-0.1.1.sh` |
+| `tools/shortcut-corpus/scripts` | 1 | מימוש | `tools/shortcut-corpus/scripts/roundtrip.sh` |
+| `tools/shortcuts-simulator-qa/tests` | 1 | בדיקות | `tools/shortcuts-simulator-qa/tests/test_xcresult_retention.py` |
