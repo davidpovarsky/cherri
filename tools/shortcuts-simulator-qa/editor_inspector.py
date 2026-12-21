@@ -133,6 +133,12 @@ def extract_cards(nodes, coverage):
         if any(type(parent) is not int or parent < 0 for parent in parents if parent is not None):
             issues.append(f"AX_PARENT_INDEX_INVALID_PAGE_{page}")
             continue
+        # The collector enumerates siblings with Int indices. Validate explicit
+        # values before both sorts; legacy missing fields keep their fallback.
+        orders = [node["siblingOrder"] for node in page_nodes if "siblingOrder" in node]
+        if any(type(order) is not int or order < 0 for order in orders):
+            issues.append(f"AX_SIBLING_ORDER_INVALID_PAGE_{page}")
+            continue
         indexed = {n["nodeIndex"]: n for n in page_nodes}
         children = defaultdict(list)
         for node in page_nodes:
