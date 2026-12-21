@@ -1,6 +1,6 @@
 # cherri · מפת תיקיות מימוש חיה (dev/nadav-v5-successor-e7c1ae98)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `dev/nadav-v5-successor-e7c1ae98` · גרסה `5f66bc32d1` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `dev/nadav-v5-successor-e7c1ae98` · גרסה `998bd7bff4` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
