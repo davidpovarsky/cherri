@@ -5777,5 +5777,26 @@
     ],
     "output": "bool",
     "swiftType": "Bool"
+  },
+  {
+    "id": "nim.PrepareNimQuestionIntent",
+    "name": "nimPrepareQuestion",
+    "host": "Nim",
+    "appName": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "PrepareNimQuestionIntent",
+    "identifier": "com.itorah.chavrusachat.PrepareNimQuestionIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai-private/blob/67ec2d1e2652be17b080d0a4321affa51a05c2bd/AI_HLY/Downstream/SystemIntegrations/PrepareNimQuestionIntent.swift",
+    "params": [
+      {
+        "name": "question",
+        "key": "question",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
   }
 ]

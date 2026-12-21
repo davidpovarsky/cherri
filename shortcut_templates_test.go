@@ -223,3 +223,36 @@ func TestShortcutTemplateMeetingCode(t *testing.T) {
 	}
 	t.Fatal("missing meeting code action or code")
 }
+
+func TestShortcutTemplateNimQuestion(t *testing.T) {
+	resetCompilerStateFully()
+	t.Cleanup(resetCompilerStateFully)
+	input := `{"kind":"native-menu","title":"Nim","options":[{"label":"Prepare","actions":[{"id":"nim.PrepareNimQuestionIntent","args":["Hello Nim"]}]}]}`
+	var out bytes.Buffer
+	if err := renderShortcutTemplate(strings.NewReader(input), &out); err != nil {
+		t.Fatal(err)
+	}
+	data, err := CompileSourceToPlist("nim.cherri", out.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wf Shortcut
+	if _, err := plist.Unmarshal(data, &wf); err != nil {
+		t.Fatal(err)
+	}
+	for _, a := range wf.WFWorkflowActions {
+		if a.WFWorkflowActionIdentifier != "com.itorah.chavrusachat.PrepareNimQuestionIntent" {
+			continue
+		}
+		if a.WFWorkflowActionParameters["question"] != "Hello Nim" {
+			t.Fatal("missing Nim question")
+		}
+		decompileSelfContainedRoundTrip(t, `nimPrepareQuestion("Hello Nim")`, func(t *testing.T, imported string) {
+			if !strings.Contains(imported, "nimPrepareQuestion(") || !strings.Contains(imported, "Hello Nim") {
+				t.Fatal(imported)
+			}
+		})
+		return
+	}
+	t.Fatal("missing Hanlin-hosted Nim action")
+}

@@ -53,7 +53,7 @@ path	size	category
 .gitignore	2568	משאבים ונכסים
 AGENTS.md	23291	תיעוד
 CLAUDE.md	29892	תיעוד
-CODE_ATLAS.md	10870	תיעוד
+CODE_ATLAS.md	10838	תיעוד
 CODE_OF_CONDUCT.md	1466	תיעוד
 CONTRIBUTING.md	8669	תיעוד
 EVIDENCE_ARCHIVE.md	1843	תיעוד
@@ -1051,7 +1051,7 @@ internal/language/schema/cache_test.go	5764	בדיקות
 internal/language/schema/cache_values.go	2237	מודלים וחוזים
 internal/language/schema/cache_values_test.go	2033	בדיקות
 internal/language/schema/debug_export.go	3679	מודלים וחוזים
-internal/language/schema/generated_registry.go	1490184	מודלים וחוזים
+internal/language/schema/generated_registry.go	1491318	מודלים וחוזים
 internal/language/schema/identity_encoding_test.go	8351	בדיקות
 internal/language/schema/loop_result_context.go	6221	מודלים וחוזים
 internal/language/schema/loop_result_context_test.go	11110	בדיקות
@@ -1245,10 +1245,10 @@ internal/shortcutcompare/testdata/numeric-lists/provenance.json	2609	משאבי�
 internal/shortcutcompare/testdata/numeric-lists/types-legacy.shortcut	6780	מודלים וחוזים
 internal/shortcutcompare/testdata/numeric-lists/types-provenance.json	3636	מודלים וחוזים
 internal/shortcutcompare/testdata/numeric-lists/types-v2.shortcut	7686	מודלים וחוזים
-internal/shortcuttemplates/COVERAGE.md	5989	תיעוד
+internal/shortcuttemplates/COVERAGE.md	5897	תיעוד
 internal/shortcuttemplates/catalog.go	2413	מימוש
-internal/shortcuttemplates/catalog.json	182125	משאבים ונכסים
-internal/shortcuttemplates/catalog_test.go	2037	בדיקות
+internal/shortcuttemplates/catalog.json	182815	משאבים ונכסים
+internal/shortcuttemplates/catalog_test.go	2047	בדיקות
 internal/shortcuttemplates/menu.go	2844	מימוש
 internal/shortcuttemplates/render.go	5119	מימוש
 internal/shortcuttemplates/render_test.go	4701	בדיקות
@@ -2200,7 +2200,7 @@ shared_codec.go	5819	מימוש
 shared_control.go	4199	מימוש
 shortcut.go	10384	מימוש
 shortcut_templates.go	2148	מימוש
-shortcut_templates_test.go	7896	בדיקות
+shortcut_templates_test.go	9027	בדיקות
 shortcutgen.go	56381	מימוש
 shortcuts/mot_getroutes_raw.cherri	1169	משאבים ונכסים
 shortcuts/mot_getroutes_raw.plist	34076	בנייה וכלים

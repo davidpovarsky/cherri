@@ -28,7 +28,7 @@ func TestCatalogBindings(t *testing.T) {
 	want := map[string]int{
 		"Asufa (TestFlight)": 2, "Asufa (standard build)": 2, "GSD Tasks": 4, "Hanlin AI": 13,
 		"Hanlin MiniApps": 9, "Lorvex": 84, "Maayanot": 2, "Maktabah": 36, "Navon": 2,
-		"Niv": 3, "Notebook": 6, "Pinkha": 2, "Tosafim": 2, "VReader": 1, "Zmanim": 2,
+		"Nim": 1, "Niv": 3, "Notebook": 6, "Pinkha": 2, "Tosafim": 2, "VReader": 1, "Zmanim": 2,
 		"iTorah Meetings": 1, "iTorah Settings": 6, "iTorahShortcutsKit (ActionsLab only)": 22,
 	}
 	if !reflect.DeepEqual(counts, want) {

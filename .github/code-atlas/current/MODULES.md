@@ -1,6 +1,6 @@
-# cherri · מפת תיקיות מימוש חיה (codex/meeting-code-format-1221)
+# cherri · מפת תיקיות מימוש חיה (codex/nim-prompt-1221)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/meeting-code-format-1221` · גרסה `90a97e46d1` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/nim-prompt-1221` · גרסה `29f027fbcb` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
