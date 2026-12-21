@@ -241,6 +241,10 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 		return items
 	}
 
+	importedEnums := s.moduleEnumCompletions(doc, line, col)
+	if importedEnums.namespace {
+		return importedEnums.items
+	}
 	if members, qualified := s.moduleCompletions(doc, line, col); qualified {
 		return members
 	}
@@ -251,7 +255,11 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 	items = append(items, s.contextualParameterCompletions(doc, context)...)
 
 	// 2. Members of only the active enum domain.
-	items = append(items, s.enumCompletions(doc, line, col)...)
+	if importedEnums.context {
+		items = append(items, importedEnums.items...)
+	} else {
+		items = append(items, s.enumCompletions(doc, line, col)...)
+	}
 
 	compatible, typedContext := s.compatibleCompletionVariables(doc, context)
 
@@ -382,6 +390,9 @@ func (s *Service) Hover(uri string, line, col int) *HoverResult {
 	doc := s.editorDocument(uri)
 	if doc == nil {
 		return nil
+	}
+	if hover := moduleEnumHover(doc, line, col); hover != nil {
+		return hover
 	}
 	if hover := moduleHover(doc, line, col); hover != nil {
 		return hover

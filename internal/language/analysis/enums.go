@@ -18,6 +18,7 @@ func (a *Analyzer) EnumContexts() map[syntax.Expression]string { return a.enumCo
 
 func (a *Analyzer) prepareEnums(program *syntax.Program) {
 	a.enumCatalog = enums.New(a.registry, program)
+	a.prepareModuleEnums(program)
 	a.enumValues = make(map[syntax.Expression]string)
 	a.enumContexts = make(map[syntax.Expression]string)
 	a.enumErrors = make(map[syntax.Expression]bool)
@@ -67,6 +68,9 @@ func (a *Analyzer) enumDiagnostic(expression syntax.Expression, message string) 
 // resolveEnumExpression also recognizes lowercase-qualified native/source enums.
 // A lexical value binding takes precedence over a same-named enum qualifier.
 func (a *Analyzer) resolveEnumExpression(expression syntax.Expression, scope *Scope) bool {
+	if a.resolveModuleEnumExpression(expression, scope) {
+		return true
+	}
 	var name, member string
 	switch expression := expression.(type) {
 	case *syntax.EnumMemberExpr:
@@ -94,16 +98,16 @@ func (a *Analyzer) resolveEnumExpression(expression syntax.Expression, scope *Sc
 		return true
 	}
 	if !a.enumCatalog.Has(name) {
-		a.enumDiagnostic(expression, fmt.Sprintf("unknown enum %q", name))
+		a.enumDiagnostic(expression, fmt.Sprintf("unknown enum %q", a.enumDisplayName(name)))
 		return true
 	}
-	if expected != "" && name != expected {
-		a.enumDiagnostic(expression, fmt.Sprintf("enum %q is not the expected enum %q", name, expected))
+	if expected != "" && !a.sameEnumDomain(name, expected) {
+		a.enumDiagnostic(expression, fmt.Sprintf("enum %q is not the expected enum %q", a.enumDisplayName(name), a.enumDisplayName(expected)))
 		return true
 	}
 	value, ok := a.enumCatalog.Resolve(name, member)
 	if !ok {
-		a.enumDiagnostic(expression, fmt.Sprintf("enum %q has no member %q", name, member))
+		a.enumDiagnostic(expression, fmt.Sprintf("enum %q has no member %q", a.enumDisplayName(name), member))
 		return true
 	}
 	a.enumValues[expression] = value
@@ -130,7 +134,7 @@ func (a *Analyzer) validateEnumValue(expression syntax.Expression, name string, 
 			return
 		}
 	}
-	a.enumDiagnostic(expression, fmt.Sprintf("invalid enum value %q for %q", value, name))
+	a.enumDiagnostic(expression, fmt.Sprintf("invalid enum value %q for %q", value, a.enumDisplayName(name)))
 }
 
 func (a *Analyzer) analyzeEnumArgument(param *schema.ParameterSchema, expression syntax.Expression, scope *Scope, callName string) types.Type {

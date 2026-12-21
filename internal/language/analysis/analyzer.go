@@ -120,6 +120,7 @@ type Analyzer struct {
 	userFunctions          map[string]bool
 	enumNames              map[string]bool
 	enumCatalog            enums.Catalog
+	moduleEnums            *moduleEnumState
 	enumValues             map[syntax.Expression]string
 	enumContexts           map[syntax.Expression]string
 	enumErrors             map[syntax.Expression]bool
@@ -467,7 +468,7 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 				if p.TypeExpr != nil {
 					pType = a.resolveType(p.TypeExpr)
 				}
-				enumName := a.enumCatalog.TypeName(p.TypeExpr)
+				enumName := a.enumTypeName(p.TypeExpr)
 				binding := d.Bindings[p.Name]
 				actParams = append(actParams, schema.ParameterSchema{
 					ID: p.Name, Label: p.Name, Type: pType, TypeName: pType.Name(),
@@ -532,7 +533,7 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 		case *syntax.ActionDecl:
 			for _, parameter := range declaration.Parameters {
 				if parameter.DefaultExpr != nil {
-					actual := a.analyzeEnumContext(parameter.DefaultExpr, scope, a.enumCatalog.TypeName(parameter.TypeExpr))
+					actual := a.analyzeEnumContext(parameter.DefaultExpr, scope, a.enumTypeName(parameter.TypeExpr))
 					expected := a.resolveType(parameter.TypeExpr)
 					if actual != nil && !a.optionalAssignmentHasEvidence(actual, expected, parameter.DefaultExpr) {
 						a.error(CodeArgumentType, parameter.DefaultExpr.NodeSpan(), fmt.Sprintf("default value of type %s is not assignable to parameter type %s", actual, expected))
@@ -759,7 +760,7 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 	for _, p := range fn.Parameters {
 		pType := a.resolveType(p.TypeExpr)
 		if p.DefaultExpr != nil {
-			defType := a.analyzeEnumContext(p.DefaultExpr, fnScope, a.enumCatalog.TypeName(p.TypeExpr))
+			defType := a.analyzeEnumContext(p.DefaultExpr, fnScope, a.enumTypeName(p.TypeExpr))
 			if defType != nil && !a.optionalAssignmentHasEvidence(defType, pType, p.DefaultExpr) {
 				a.error(CodeArgumentType, p.DefaultExpr.NodeSpan(), fmt.Sprintf("default value of type %s is not assignable to parameter type %s", defType, pType))
 			} else if types.MayBeAbsent(pType) {
@@ -770,7 +771,7 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 			nativeReferenceTarget: true,
 			optionalPresence:      types.MayBeAbsent(pType) || types.DefinitelyPresent(pType),
 			Name:                  p.Name,
-			EnumType:              a.enumCatalog.TypeName(p.TypeExpr),
+			EnumType:              a.enumTypeName(p.TypeExpr),
 			Type:                  pType,
 			Mutable:               false,
 			Initialized:           true,
@@ -810,7 +811,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		var valType types.Type
 		if s.Value != nil {
 			restoreLocalCells := a.beginLocalLoopResultBinding(s)
-			valType = a.analyzeEnumContext(s.Value, scope, a.enumCatalog.TypeName(s.TypeExpr))
+			valType = a.analyzeEnumContext(s.Value, scope, a.enumTypeName(s.TypeExpr))
 			restoreLocalCells()
 		}
 		if isVoidValue(valType) {
@@ -861,7 +862,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 			knownAbsent:           a.exprAbsent[s.Value],
 			invalidValue:          a.hasErrorsSince(diagnosticStart) || invalidTaggedBindingSource(s.Value, scope),
 			Name:                  s.Name,
-			EnumType:              a.enumCatalog.TypeName(s.TypeExpr),
+			EnumType:              a.enumTypeName(s.TypeExpr),
 			Type:                  declType,
 			Mutable:               s.Mutable,
 			Initialized:           s.Value != nil,
@@ -970,7 +971,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		if s.Value != nil {
 			enumName := ""
 			if a.currentFn != nil {
-				enumName = a.enumCatalog.TypeName(a.currentFn.ReturnType)
+				enumName = a.enumTypeName(a.currentFn.ReturnType)
 			}
 			retType = a.analyzeEnumContext(s.Value, scope, enumName)
 		}
@@ -2073,11 +2074,11 @@ func (a *Analyzer) resolveType(t syntax.TypeAnnotation) (resolved types.Type) {
 				return primitive
 			}
 		}
+		if a.enumTypeName(ta) != "" {
+			return types.Text
+		}
 		if ta.Namespace != "" {
 			return types.NewEntity(ta.Namespace, ta.Name)
-		}
-		if a.enumCatalog.Has(ta.Name) {
-			return types.Text
 		}
 		return types.Unknown
 
