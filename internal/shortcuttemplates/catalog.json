@@ -5743,5 +5743,18 @@
     ],
     "output": "variable",
     "swiftType": "AppWindowDetailsResult"
+  },
+  {
+    "id": "vreader.CountLibraryBooksIntent",
+    "name": "vreaderCountLibraryBooks",
+    "host": "VReader",
+    "appName": "vreader",
+    "bundle": "com.vreader.app",
+    "intent": "CountLibraryBooksIntent",
+    "identifier": "com.vreader.app.CountLibraryBooksIntent",
+    "source": "https://github.com/davidpovarsky/vreader/blob/e79bcf65e753644b95727dab9eda4bba95540b87/vreader/Services/LibraryStatsReading.swift",
+    "params": [],
+    "output": "number",
+    "swiftType": "Int"
   }
 ]

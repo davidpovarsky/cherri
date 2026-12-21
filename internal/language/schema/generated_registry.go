@@ -50399,6 +50399,33 @@ func initDefaultRegistry() *Registry {
 			},
 		},
 		{
+			ID: "vreaderCountLibraryBooks",
+			CallableName: "vreaderCountLibraryBooks",
+			Module: "itorah",
+			AppleIdentifier: "com.vreader.app.CountLibraryBooksIntent",
+			OutputType: types.Number,
+			OutputTypeName: "Number",
+			RawOutputType: "number",
+			Builtin: true,
+			CompilerConstruct: false,
+			EvidenceStatus: EvidenceInferred,
+			Docs: ActionDocs{
+				Title: "CountLibraryBooksIntent",
+				Description: "",
+				Category: "itorah",
+				Subcategory: "VReader",
+				InsertionSnippet: "vreaderCountLibraryBooks()",
+			},
+			AppIntent: &AppIntentDescriptor{
+				Name: "vreader",
+				BundleIdentifier: "com.vreader.app",
+				AppIntentIdentifier: "CountLibraryBooksIntent",
+				TeamIdentifier: "",
+			},
+			Parameters: []ParameterSchema{
+			},
+		},
+		{
 			ID: "wait",
 			CallableName: "wait",
 			Module: "",
