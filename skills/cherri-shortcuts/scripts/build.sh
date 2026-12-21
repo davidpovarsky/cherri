@@ -4,13 +4,14 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$SCRIPT_DIR/common.sh"
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: build.sh SOURCE.cherri [OUTPUT.shortcut] [--signed|--unsigned] [--contacts|--anyone] [--original=ORIGINAL.plist --allowed-delta=POLICY.json]" >&2
+  echo "Usage: build.sh SOURCE.cherri [OUTPUT.shortcut] [--signed|--unsigned] [--compiler=v2|--compiler=upstream-2.4] [--contacts|--anyone] [--original=ORIGINAL.plist --allowed-delta=POLICY.json]" >&2
   exit 2
 fi
 SOURCE=$1
 shift
 OUTPUT=""
 MODE=signed
+COMPILER=v2
 SHARE=anyone
 ORIGINAL=""
 POLICY=""
@@ -23,6 +24,7 @@ if [ "$#" -gt 0 ]; then
 fi
 for arg in "$@"; do
   case "$arg" in
+    --compiler=v2|--compiler=upstream-2.4) COMPILER=${arg#--compiler=} ;;
     --signed) MODE=signed ;;
     --unsigned) MODE=unsigned ;;
     --contacts) SHARE=contacts ;;
@@ -69,6 +71,16 @@ if [ -n "$ORIGINAL" ] || [ -n "$POLICY" ]; then
   fi
 fi
 
+if [ "$COMPILER" = upstream-2.4 ]; then
+  if [ "$MODE" != unsigned ] || [ -n "$ORIGINAL" ]; then
+    echo "[CHERRI_UPSTREAM_UNSIGNED_ONLY] Signing and native edits require V2." >&2
+    exit 2
+  fi
+  if [ -z "${CHERRI_UPSTREAM_BIN:-}" ]; then
+    echo "Set CHERRI_UPSTREAM_BIN to the paired cherri-2.4 binary." >&2
+    exit 2
+  fi
+fi
 ensure_cherri
 STAGE=$(mktemp -d "$OUTPUT_DIR/.cherri-build.XXXXXXXX")
 trap 'rm -rf "$STAGE"' EXIT
@@ -76,16 +88,27 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 UNSIGNED="$STAGE/verified-unsigned.shortcut"
 
-# The explicit V2 compile command writes exactly this file. No sibling-file
-# discovery, preexisting output deletion, or second compilation is needed.
-# With no immutable original, the canonical session must prove this compilation
-# did not load native workflow provenance (including through local modules).
-# The decision comes from actual lowering, independent of source formatting.
-set -- compile "$SOURCE_ABS" --skip-sign "--output=$UNSIGNED" --no-ansi
-if [ "$MODE" = signed ] && [ -z "$ORIGINAL" ]; then
-  set -- "$@" --require-authored-workflow
+if [ "$COMPILER" = upstream-2.4 ]; then
+  # The original 2.4 CLI ignores --output when
+  # unsigned. Check that the safe staging option exists before parsing.
+  if [ "$("$CHERRI_UPSTREAM_BIN" --version --no-ansi)" != "Cherri Compiler v2.4.0" ] ||
+     ! "$CHERRI_UPSTREAM_BIN" --help | grep -q -e '--unsigned-output='; then
+    echo "Rebuild the paired Cherri compiler with unsigned staging support." >&2
+    exit 2
+  fi
+  "$CHERRI_UPSTREAM_BIN" "$SOURCE_ABS" --skip-sign "--unsigned-output=$UNSIGNED" --no-ansi
+else
+  # The explicit V2 compile command writes exactly this file. No sibling-file
+  # discovery, preexisting output deletion, or second compilation is needed.
+  # With no immutable original, the canonical session must prove this compilation
+  # did not load native workflow provenance (including through local modules).
+  # The decision comes from actual lowering, independent of source formatting.
+  set -- compile "$SOURCE_ABS" --skip-sign "--output=$UNSIGNED" --no-ansi
+  if [ "$MODE" = signed ] && [ -z "$ORIGINAL" ]; then
+    set -- "$@" --require-authored-workflow
+  fi
+  "$CHERRI_BIN_RESOLVED" "$@"
 fi
-"$CHERRI_BIN_RESOLVED" "$@"
 [ -s "$UNSIGNED" ] || { echo "Unsigned compilation produced no Shortcut." >&2; exit 1; }
 GATE="$STAGE/edit-verification.json"
 if [ -n "$ORIGINAL" ]; then

@@ -1,0 +1,146 @@
+/* Control flow output */
+
+@x = 5
+const bigger = if @x > 3 {
+    text("yes")
+} else {
+    text("no")
+}
+@biggerStr = "{bigger}"
+if @biggerStr != "yes" {
+    mustOutput("❌ FAIL: if output (true branch) — got {@biggerStr}, expected 'yes'", "❌ FAIL: if output (true branch) — got {@biggerStr}, expected 'yes'")
+}
+
+const smaller = if @x > 100 {
+    text("yes")
+} else {
+    text("no")
+}
+@smallerStr = "{smaller}"
+if @smallerStr != "no" {
+    mustOutput("❌ FAIL: if output (false branch) — got {@smallerStr}, expected 'no'", "❌ FAIL: if output (false branch) — got {@smallerStr}, expected 'no'")
+}
+
+// compile-only: device-dependent and interactive values
+@deviceModel = "{Device['Device Model']}"
+const connectionName = if @deviceModel == "iPhone" {
+    getCellularDetail("Carrier Name")
+} else {
+    getWifiDetail("Network Name")
+}
+show("{connectionName}")
+
+// repeat output: compile-only (output format varies)
+const repeated = repeat i for 6 {
+    number(i)
+}
+show("{repeated}")
+
+// for/in output: compile-only (output is a list)
+@items = ["1", "2", "3"]
+const mapped = for item in @items {
+    number(item)
+}
+show("{mapped}")
+
+// else if output
+@n = 2
+const grade = if @n == 1 {
+    text("a")
+} else if @n == 2 {
+    text("b")
+} else {
+    text("c")
+}
+@gradeStr = "{grade}"
+if @gradeStr != "b" {
+    mustOutput("❌ FAIL: else if output - got {@gradeStr}, expected 'b'", "❌ FAIL: else if output - got {@gradeStr}, expected 'b'")
+}
+
+const ifReady = text("ready")
+@fromIf = ifReady
+@fromIfStr = "{@fromIf}"
+if @fromIfStr != "ready" {
+    mustOutput("❌ FAIL: if-prefixed reference - got {@fromIfStr}, expected 'ready'", "❌ FAIL: if-prefixed reference - got {@fromIfStr}, expected 'ready'")
+}
+
+const menuLabel = text("label")
+@fromMenu = menuLabel
+@fromMenuStr = "{@fromMenu}"
+if @fromMenuStr != "label" {
+    mustOutput("❌ FAIL: menu-prefixed reference - got {@fromMenuStr}, expected 'label'", "❌ FAIL: menu-prefixed reference - got {@fromMenuStr}, expected 'label'")
+}
+
+@chosen = if @x > 3 {
+    text("big")
+} else {
+    text("small")
+}
+@chosenStr = "{@chosen}"
+if @chosenStr != "big" {
+    mustOutput("❌ FAIL: if output to variable - got {@chosenStr}, expected 'big'", "❌ FAIL: if output to variable - got {@chosenStr}, expected 'big'")
+}
+
+@label = "none"
+@label = if @x > 100 {
+    text("big")
+} else {
+    text("small")
+}
+@labelStr = "{@label}"
+if @labelStr != "small" {
+    mustOutput("❌ FAIL: if output reassigns variable - got {@labelStr}, expected 'small'", "❌ FAIL: if output reassigns variable - got {@labelStr}, expected 'small'")
+}
+
+@outer = if @x > 3 {
+    @inner = if @x > 4 {
+        text("inner yes")
+    } else {
+        text("inner no")
+    }
+    text("outer yes")
+} else {
+    text("outer no")
+}
+@outerStr = "{@outer}"
+@innerStr = "{@inner}"
+if @outerStr != "outer yes" {
+    mustOutput("❌ FAIL: nested output to variable (outer) - got {@outerStr}, expected 'outer yes'", "❌ FAIL: nested output to variable (outer) - got {@outerStr}, expected 'outer yes'")
+}
+if @innerStr != "inner yes" {
+    mustOutput("❌ FAIL: nested output to variable (inner) - got {@innerStr}, expected 'inner yes'", "❌ FAIL: nested output to variable (inner) - got {@innerStr}, expected 'inner yes'")
+}
+
+// repeat output to variable: compile-only (output format varies)
+@repeatedVar = repeat i for 2 {
+    text("r")
+}
+show("{@repeatedVar}")
+
+@two = 2
+@three = 3
+const bonus = if @x > 3 {
+    number(@two)
+} else {
+    number(@three)
+}
+@withBonus = 1
+@withBonus += bonus.number
+@withBonusStr = "{@withBonus}"
+if @withBonusStr != "3" {
+    mustOutput("❌ FAIL: add if output constant - got {@withBonusStr}, expected '3'", "❌ FAIL: add if output constant - got {@withBonusStr}, expected '3'")
+}
+
+const oneLine = if @x > 3 { text("yes") } else { text("no") }
+@oneLineStr = "{oneLine}"
+if @oneLineStr != "yes" {
+    mustOutput("❌ FAIL: single-line if output - got {@oneLineStr}, expected 'yes'", "❌ FAIL: single-line if output - got {@oneLineStr}, expected 'yes'")
+}
+
+@oneLineVar = if @x > 100 { text("yes") } else { text("no") }
+@oneLineVarStr = "{@oneLineVar}"
+if @oneLineVarStr != "no" {
+    mustOutput("❌ FAIL: single-line if output to variable - got {@oneLineVarStr}, expected 'no'", "❌ FAIL: single-line if output to variable - got {@oneLineVarStr}, expected 'no'")
+}
+
+show("✅ All tests passed")

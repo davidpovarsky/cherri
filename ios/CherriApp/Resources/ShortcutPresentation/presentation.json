@@ -22,6 +22,11 @@
     "WFControlFlowMode"
   ],
   "actions": {
+    "adjustdate": {
+      "icon": "calendar",
+      "color": "white",
+      "background": "darkgray"
+    },
     "airplanemode.set": {
       "icon": "airplane",
       "color": "white",
@@ -51,7 +56,7 @@
       "background": "#55bef0"
     },
     "askllm": {
-      "title": "Ask",
+      "title": "Use",
       "icon": "",
       "color": "white",
       "background": "darkgray"
@@ -127,6 +132,18 @@
       "icon": "hourglass",
       "color": "white",
       "background": "#8e8e93"
+    },
+    "deletephotos": {
+      "title": "Delete",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "deletestoredcontent": {
+      "title": "Delete",
+      "icon": "floppy_disk",
+      "color": "white",
+      "background": "#55bef0"
     },
     "detect.dictionary": {
       "title": "Get dictionary from",
@@ -222,6 +239,18 @@
       "color": "white",
       "background": "#27cd41"
     },
+    "getclipboard": {
+      "title": "Get clipboard",
+      "icon": "doc_on_clipboard",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "getcurrentlocation": {
+      "title": "Get Current Location",
+      "icon": "location_fill",
+      "color": "white",
+      "background": "#007aff"
+    },
     "getdevicedetails": {
       "title": "Get the",
       "icon": "desktopcomputer",
@@ -252,6 +281,12 @@
       "color": "white",
       "background": "darkgray"
     },
+    "getstoredcontent": {
+      "title": "Get",
+      "icon": "floppy_disk",
+      "color": "white",
+      "background": "#55bef0"
+    },
     "gettext": {
       "title": "Text",
       "icon": "icon-text_alignleft",
@@ -275,6 +310,18 @@
       "icon": "",
       "color": "white",
       "background": "darkgray"
+    },
+    "getwifi": {
+      "title": "Get",
+      "icon": "globe",
+      "color": "white",
+      "background": "#007aff"
+    },
+    "hash": {
+      "title": "Generate",
+      "icon": "hexagon_fill",
+      "color": "white",
+      "background": "#8e8e93"
     },
     "list": {
       "title": "List",
@@ -344,6 +391,12 @@
       "color": "white",
       "background": "#ffc200"
     },
+    "properties.weather.conditions": {
+      "title": "Get",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
     "repeat.count": {
       "icon": "arrow_2_squarepath",
       "color": "white",
@@ -399,6 +452,12 @@
       "icon": "text_cursor",
       "color": "white",
       "background": "#8e8e93"
+    },
+    "setstoredcontent": {
+      "title": "Store",
+      "icon": "floppy_disk",
+      "color": "white",
+      "background": "#55bef0"
     },
     "setvalueforkey": {
       "title": "Set",
@@ -462,6 +521,18 @@
     "urlencode": {
       "title": "URL",
       "icon": "link",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "weather.currentconditions": {
+      "title": "Get Weather at",
+      "icon": "",
+      "color": "white",
+      "background": "darkgray"
+    },
+    "weather.forecast": {
+      "title": "Get",
+      "icon": "",
       "color": "white",
       "background": "darkgray"
     },

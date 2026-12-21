@@ -1,0 +1,23 @@
+// compile-only: nil/empty value syntax
+
+@media = getFile(nil)
+setMetadata(@media, nil, "Title")
+@media = nil
+
+repeat n for nil {
+
+}
+
+for null in nil {
+    nothing()
+}
+
+menu nil {
+    item nil:
+        nothing()
+}
+
+@int = 5
+if @int == nil {
+
+}

@@ -37,10 +37,11 @@ final class NativeRichValueTests: XCTestCase {
     func testMetadataUsesSharedPreviewSource() throws {
         let metadata = try XCTUnwrap(NativeVariablePresentationMetadata.bundled)
         XCTAssertEqual(metadata.version, 1)
-        XCTAssertEqual(metadata.coercions.count, 20)
+        XCTAssertEqual(metadata.coercions.count, 21)
+        XCTAssertEqual(metadata.coercions["WFAppContentItem"], "Installed app")
         XCTAssertEqual(metadata.globalIcons["Clipboard"], "doc_on_clipboard")
         XCTAssertEqual(metadata.globalLabels["ExtensionInput"], "Shortcut Input")
-        XCTAssertEqual(metadata.source, "davidpovarsky/preview-shortcut@3c8e19cb2c331d0572394fcbd3a1b385dfaaf3a3")
+        XCTAssertEqual(metadata.source, "davidpovarsky/preview-shortcut@692c5938261b72a18617f02165b6d878407a8cba")
     }
 
     func testUTF16RangesPreserveUnicodeAndNativeReferenceOrder() throws {

@@ -4,7 +4,9 @@ import XCTest
 final class NativeShortcutPresentationTests: XCTestCase {
     func testSharedPresentationContainsOriginalDescriptorsAndGroups() throws {
         let presentation = try XCTUnwrap(NativeShortcutPresentation.bundled)
-        XCTAssertEqual(presentation.actions.count, 74)
+        XCTAssertEqual(presentation.actions.count, 86)
+        XCTAssertEqual(presentation.descriptor(for: "is.workflow.actions.getclipboard").icon, "doc_on_clipboard")
+        XCTAssertEqual(presentation.descriptor(for: "is.workflow.actions.getcurrentlocation").icon, "location_fill")
         XCTAssertEqual(presentation.descriptor(for: "is.workflow.actions.conditional").layout?.end, "End If")
         XCTAssertEqual(presentation.descriptor(for: "unknown.test.action").icon, presentation.defaultHeader.icon)
     }

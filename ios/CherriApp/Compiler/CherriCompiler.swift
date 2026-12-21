@@ -481,7 +481,7 @@ enum CherriCompiler {
         try Task.checkCancellation()
         // The selected file's existing security scope lives across the native
         // call. This neither grants sibling access nor changes the resolver root.
-        let fileURL = request.document?.fileURL
+        let fileURL = request.mode == "upstream-2.4" ? nil : request.document?.fileURL
         let accessed = fileURL?.startAccessingSecurityScopedResource() ?? false
         defer { if accessed { fileURL?.stopAccessingSecurityScopedResource() } }
         let result = try await Task.detached(priority: .userInitiated) {
@@ -711,7 +711,10 @@ enum CherriCompiler {
             throw CompilationDiagnostic(message: "Compiler response did not contain plist data.", line: 1, column: 1)
         }
 
-        guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
+        guard let actualMode = response.mode,
+              request.mode == "upstream-2.4"
+                ? actualMode == "upstream-2.4"
+                : (actualMode == "v2" || actualMode == "legacy") else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
         }
         if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode),

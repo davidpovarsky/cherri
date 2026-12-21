@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 enum CherriLanguageMode: String, CaseIterable, Identifiable {
     case v2 = "v2"
     case legacy = "legacy"
+    case upstream24 = "upstream-2.4"
     case auto = "auto"
 
     var id: Self { self }
@@ -294,7 +295,7 @@ struct WorkspaceView: View {
             Label("Sign", systemImage: "checkmark.seal.fill")
         }
         .accessibilityIdentifier("signButton")
-        .disabled(isBusy || currentProviderBuildIssue != nil || structuralValidation != nil)
+        .disabled(isBusy || languageMode == .upstream24 || currentProviderBuildIssue != nil || structuralValidation != nil)
     }
 
     private var workspaceDisplayModeMenu: some View {
@@ -387,6 +388,7 @@ struct WorkspaceView: View {
             Picker("Language", selection: $languageMode) {
                 Text("V2").tag(CherriLanguageMode.v2)
                 Text("Legacy").tag(CherriLanguageMode.legacy)
+                Text("Cherri 2.4 (unsigned)").tag(CherriLanguageMode.upstream24)
                 Text("Automatic").tag(CherriLanguageMode.auto)
             }
             .accessibilityIdentifier("languageModePicker")
@@ -398,7 +400,7 @@ struct WorkspaceView: View {
                 Label("Format Source", systemImage: "text.alignleft")
             }
             .accessibilityIdentifier("formatSourceButton")
-            .disabled(isBusy)
+            .disabled(isBusy || languageMode == .upstream24)
 
             Divider()
             Toggle("Live Preview", isOn: $livePreview)

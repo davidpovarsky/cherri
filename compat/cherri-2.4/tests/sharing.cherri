@@ -1,0 +1,9 @@
+// compile-only: Messages is searched on the device and scanning needs a camera
+
+findConversation("Cherri")
+findMessage("Cherri")
+
+scanCode()
+scanCodeInImage(ShortcutInput)
+
+show("✅ All tests passed")
