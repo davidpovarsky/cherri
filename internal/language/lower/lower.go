@@ -129,6 +129,7 @@ type Lowerer struct {
 	visualSourceStatements         map[*syntax.CallExpr]source.Span
 	visualSourceControls           map[syntax.Expression]capturedVisualControl
 	visualSourceControlGroups      map[string]backend.VisualControlSourceOrigin
+	functionNavigation             *FunctionNavigationOrigins
 }
 
 // NewLowerer creates a new AST lowerer.
@@ -1120,6 +1121,11 @@ func (l *Lowerer) lowerShortcutHeader(d *syntax.ShortcutDecl) error {
 }
 
 func (l *Lowerer) lowerProgramWithFunctions(prog *syntax.Program) (*ir.NativeWorkflow, error) {
+	if l.functionNavigation != nil {
+		if observer, okay := l.session.(backend.FunctionNavigationSession); okay {
+			observer.BeginFunctionNavigationPrefix()
+		}
+	}
 	l.workflow.HasShortcutInputVariables = true
 	if l.session != nil {
 		l.session.SetMetadata("hasShortcutInputVariables", true)
@@ -1430,7 +1436,12 @@ func (l *Lowerer) lowerProgramWithFunctions(prog *syntax.Program) (*ir.NativeWor
 			if _, ok := stmt.(*syntax.ReturnStmt); ok {
 				hasReturn = true
 			}
-			if err := l.lowerStatement(stmt); err != nil {
+			navigation := l.beginFunctionNavigationBody(fn, stmt)
+			err := l.lowerStatement(stmt)
+			if navigation != nil {
+				navigation.EndFunctionNavigationBody()
+			}
+			if err != nil {
 				l.optionalFunctionReturn = priorOptionalReturn
 				l.functionValueReturnType = priorValueReturn
 				return nil, fmt.Errorf("function %s: %w", fn.Name, err)

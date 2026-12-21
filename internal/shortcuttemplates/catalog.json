@@ -1,0 +1,5427 @@
+[
+  {
+    "id": "gsd.CompleteTaskIntent",
+    "name": "gsdCompleteTask",
+    "host": "GSD Tasks",
+    "bundle": "com.itorah.gsd",
+    "intent": "CompleteTaskIntent",
+    "identifier": "com.itorah.gsd.CompleteTaskIntent",
+    "source": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "GSDTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "gsd.CreateTaskIntent",
+    "name": "gsdCreateTask",
+    "host": "GSD Tasks",
+    "bundle": "com.itorah.gsd",
+    "intent": "CreateTaskIntent",
+    "identifier": "com.itorah.gsd.CreateTaskIntent",
+    "source": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+    "params": [
+      {
+        "name": "taskTitle",
+        "key": "taskTitle",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "quadrant",
+        "key": "quadrant",
+        "type": "variable",
+        "swiftType": "IntentQuadrant?",
+        "optional": true
+      },
+      {
+        "name": "dueDate",
+        "key": "dueDate",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "gsd.DraftTaskIntent",
+    "name": "gsdDraftTask",
+    "host": "GSD Tasks",
+    "bundle": "com.itorah.gsd",
+    "intent": "DraftTaskIntent",
+    "identifier": "com.itorah.gsd.DraftTaskIntent",
+    "source": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+    "params": [
+      {
+        "name": "taskTitle",
+        "key": "taskTitle",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "sourceURL",
+        "key": "sourceURL",
+        "type": "text",
+        "swiftType": "URL?",
+        "optional": true
+      },
+      {
+        "name": "dueDate",
+        "key": "dueDate",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "gsd.OpenGSDIntent",
+    "name": "gsdOpenGSD",
+    "host": "GSD Tasks",
+    "bundle": "com.itorah.gsd",
+    "intent": "OpenGSDIntent",
+    "identifier": "com.itorah.gsd.OpenGSDIntent",
+    "source": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+    "params": [
+      {
+        "name": "destination",
+        "key": "destination",
+        "type": "variable",
+        "swiftType": "GSDDestination",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "hanlin.AskHanlinIntent",
+    "name": "hanlinAskHanlin",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "AskHanlinIntent",
+    "identifier": "com.itorah.chavrusachat.AskHanlinIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/356866ad5cb9dbd8dd923cbee553f4ce44c07d7e/AI_HLY/Downstream/SystemIntegrations/AskHanlinIntent.swift",
+    "params": [
+      {
+        "name": "prompt",
+        "key": "prompt",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "files",
+        "key": "files",
+        "type": "variable",
+        "swiftType": "[IntentFile]?",
+        "optional": true
+      },
+      {
+        "name": "urls",
+        "key": "urls",
+        "type": "variable",
+        "swiftType": "[URL]?",
+        "optional": true
+      },
+      {
+        "name": "model",
+        "key": "model",
+        "type": "variable",
+        "swiftType": "HanlinAskModelEntity?",
+        "optional": true
+      },
+      {
+        "name": "conversationID",
+        "key": "conversationID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "conversationStorage",
+        "key": "conversationStorage",
+        "type": "variable",
+        "swiftType": "HanlinAskConversationStorage",
+        "optional": true
+      },
+      {
+        "name": "responseMode",
+        "key": "responseMode",
+        "type": "variable",
+        "swiftType": "HanlinAskResponseMode",
+        "optional": true
+      },
+      {
+        "name": "toolMode",
+        "key": "toolMode",
+        "type": "variable",
+        "swiftType": "HanlinAskToolMode",
+        "optional": true
+      },
+      {
+        "name": "capabilities",
+        "key": "capabilities",
+        "type": "variable",
+        "swiftType": "[HanlinAskCapabilityEntity]?",
+        "optional": true
+      },
+      {
+        "name": "search",
+        "key": "search",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "knowledge",
+        "key": "knowledge",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "reasoning",
+        "key": "reasoning",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "thinkingLength",
+        "key": "thinkingLength",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      },
+      {
+        "name": "temperature",
+        "key": "temperature",
+        "type": "float",
+        "swiftType": "Double?",
+        "optional": true
+      },
+      {
+        "name": "topP",
+        "key": "topP",
+        "type": "float",
+        "swiftType": "Double?",
+        "optional": true
+      },
+      {
+        "name": "maxTokens",
+        "key": "maxTokens",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "systemMessage",
+        "key": "systemMessage",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "HanlinAskResponseEntity"
+  },
+  {
+    "id": "hanlin.EnableChavrusaNotificationsIntent",
+    "name": "hanlinEnableChavrusaNotifications",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "EnableChavrusaNotificationsIntent",
+    "identifier": "com.itorah.chavrusachat.EnableChavrusaNotificationsIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+    "params": []
+  },
+  {
+    "id": "hanlin.HanlinAwaitInvocationResultIntent",
+    "name": "hanlinHanlinAwaitInvocationResult",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinAwaitInvocationResultIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinAwaitInvocationResultIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "hanlin.HanlinCancelInvocationIntent",
+    "name": "hanlinHanlinCancelInvocation",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinCancelInvocationIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinCancelInvocationIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "hanlin.HanlinGetInvocationResultIntent",
+    "name": "hanlinHanlinGetInvocationResult",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinGetInvocationResultIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinGetInvocationResultIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "hanlin.HanlinInvokeScriptActionIntent",
+    "name": "hanlinHanlinInvokeScriptAction",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinInvokeScriptActionIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinInvokeScriptActionIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+    "params": [
+      {
+        "name": "installedPackageID",
+        "key": "installedPackageID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "packageID",
+        "key": "packageID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "generation",
+        "key": "generation",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": false
+      },
+      {
+        "name": "entrypointID",
+        "key": "entrypointID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "actionName",
+        "key": "actionName",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "parametersJSON",
+        "key": "parametersJSON",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "hanlin.HanlinOpenInstalledMiniAppIntent",
+    "name": "hanlinHanlinOpenInstalledMiniApp",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinOpenInstalledMiniAppIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinOpenInstalledMiniAppIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
+    "params": [
+      {
+        "name": "target",
+        "key": "target",
+        "type": "variable",
+        "swiftType": "HanlinInstalledMiniAppEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "hanlin.HanlinPrepareMiniAppShareIntent",
+    "name": "hanlinHanlinPrepareMiniAppShare",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinPrepareMiniAppShareIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinPrepareMiniAppShareIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+    "params": [
+      {
+        "name": "miniApp",
+        "key": "miniApp",
+        "type": "variable",
+        "swiftType": "HanlinNativeSnippetEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "parametersJSON",
+        "key": "parametersJSON",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "hanlin.HanlinRefreshInvocationSnippetIntent",
+    "name": "hanlinHanlinRefreshInvocationSnippet",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinRefreshInvocationSnippetIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinRefreshInvocationSnippetIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "hanlin.HanlinRunScriptActionIntent",
+    "name": "hanlinHanlinRunScriptAction",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinRunScriptActionIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinRunScriptActionIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+    "params": [
+      {
+        "name": "action",
+        "key": "action",
+        "type": "variable",
+        "swiftType": "HanlinScriptActionEntity",
+        "optional": false
+      },
+      {
+        "name": "input",
+        "key": "input",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "hanlin.HanlinShowMiniAppSnippetIntent",
+    "name": "hanlinHanlinShowMiniAppSnippet",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "HanlinShowMiniAppSnippetIntent",
+    "identifier": "com.itorah.chavrusachat.HanlinShowMiniAppSnippetIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "params": [
+      {
+        "name": "miniApp",
+        "key": "miniApp",
+        "type": "variable",
+        "swiftType": "HanlinNativeSnippetEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "parametersJSON",
+        "key": "parametersJSON",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "hanlin.OpenVisionIntent",
+    "name": "hanlinOpenVision",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "OpenVisionIntent",
+    "identifier": "com.itorah.chavrusachat.OpenVisionIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/VisionIntent.swift",
+    "params": []
+  },
+  {
+    "id": "hanlin.ScheduleChavrusaAlarmIntent",
+    "name": "hanlinScheduleChavrusaAlarm",
+    "host": "Hanlin AI",
+    "bundle": "com.itorah.chavrusachat",
+    "intent": "ScheduleChavrusaAlarmIntent",
+    "identifier": "com.itorah.chavrusachat.ScheduleChavrusaAlarmIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+    "params": [
+      {
+        "name": "hour",
+        "key": "hour",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": false
+      },
+      {
+        "name": "minute",
+        "key": "minute",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": false
+      },
+      {
+        "name": "alarmTitle",
+        "key": "alarmTitle",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "kit.GetConnectedDevicesIntent",
+    "name": "kitGetConnectedDevices",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "GetConnectedDevicesIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.GetConnectedDevicesIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [],
+    "output": "variable",
+    "swiftType": "[ConnectedDeviceEntity]",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahAskDurationIntent",
+    "name": "kitITorahAskDuration",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahAskDurationIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahAskDurationIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "duration",
+        "key": "duration",
+        "type": "variable",
+        "swiftType": "Duration",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "Duration",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahAskTextIntent",
+    "name": "kitITorahAskText",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahAskTextIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahAskTextIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "prompt",
+        "key": "prompt",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahBridgeIntent",
+    "name": "kitITorahBridge",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahBridgeIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahBridgeIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "operation",
+        "key": "operation",
+        "type": "variable",
+        "swiftType": "BridgeOperation",
+        "optional": true
+      },
+      {
+        "name": "request",
+        "key": "request",
+        "type": "variable",
+        "swiftType": "TriggerRequestEntity",
+        "optional": false
+      },
+      {
+        "name": "reference",
+        "key": "reference",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "removeNotification",
+        "key": "removeNotification",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "action",
+        "key": "action",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "notificationTitle",
+        "key": "notificationTitle",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "notificationSubtitle",
+        "key": "notificationSubtitle",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "notificationBody",
+        "key": "notificationBody",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "delivery",
+        "key": "delivery",
+        "type": "variable",
+        "swiftType": "BridgeDelivery",
+        "optional": true
+      },
+      {
+        "name": "sound",
+        "key": "sound",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "delay",
+        "key": "delay",
+        "type": "float",
+        "swiftType": "Double",
+        "optional": true
+      },
+      {
+        "name": "agent",
+        "key": "agent",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "avatarImage",
+        "key": "avatarImage",
+        "type": "variable",
+        "swiftType": "IntentFile?",
+        "optional": true
+      },
+      {
+        "name": "preview",
+        "key": "preview",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "shortcutName",
+        "key": "shortcutName",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "shortcutInputKind",
+        "key": "shortcutInputKind",
+        "type": "variable",
+        "swiftType": "BridgeShortcutInputKind?",
+        "optional": true
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "richText",
+        "key": "richText",
+        "type": "variable",
+        "swiftType": "AttributedString?",
+        "optional": true
+      },
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "integer",
+        "key": "integer",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "decimal",
+        "key": "decimal",
+        "type": "float",
+        "swiftType": "Double?",
+        "optional": true
+      },
+      {
+        "name": "boolean",
+        "key": "boolean",
+        "type": "bool",
+        "swiftType": "Bool?",
+        "optional": true
+      },
+      {
+        "name": "dateValue",
+        "key": "dateValue",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "duration",
+        "key": "duration",
+        "type": "variable",
+        "swiftType": "Duration?",
+        "optional": true
+      },
+      {
+        "name": "urls",
+        "key": "urls",
+        "type": "variable",
+        "swiftType": "[URL]?",
+        "optional": true
+      },
+      {
+        "name": "contacts",
+        "key": "contacts",
+        "type": "variable",
+        "swiftType": "[IntentPerson]?",
+        "optional": true
+      },
+      {
+        "name": "locations",
+        "key": "locations",
+        "type": "variable",
+        "swiftType": "[PlaceDescriptor]?",
+        "optional": true
+      },
+      {
+        "name": "objects",
+        "key": "objects",
+        "type": "variable",
+        "swiftType": "[iTorahObjectEntity]?",
+        "optional": true
+      },
+      {
+        "name": "files",
+        "key": "files",
+        "type": "variable",
+        "swiftType": "[IntentFile]?",
+        "optional": true
+      },
+      {
+        "name": "reason",
+        "key": "reason",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "TriggerRequestEntity",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahChooseContactIntent",
+    "name": "kitITorahChooseContact",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahChooseContactIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahChooseContactIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "contact",
+        "key": "contact",
+        "type": "variable",
+        "swiftType": "IntentPerson",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentPerson",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahCreateLinkMetadataIntent",
+    "name": "kitITorahCreateLinkMetadata",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahCreateLinkMetadataIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateLinkMetadataIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "url",
+        "key": "url",
+        "type": "text",
+        "swiftType": "URL",
+        "optional": false
+      },
+      {
+        "name": "linkTitle",
+        "key": "linkTitle",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "cover",
+        "key": "cover",
+        "type": "variable",
+        "swiftType": "IntentFile?",
+        "optional": true
+      },
+      {
+        "name": "icon",
+        "key": "icon",
+        "type": "variable",
+        "swiftType": "IntentFile?",
+        "optional": true
+      },
+      {
+        "name": "legacy",
+        "key": "legacy",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "LinkMetadata",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahCreateMixedMenuIntent",
+    "name": "kitITorahCreateMixedMenu",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahCreateMixedMenuIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateMixedMenuIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[iTorahMixedMenuValue]",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahCreateNativeValuesIntent",
+    "name": "kitITorahCreateNativeValues",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahCreateNativeValuesIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateNativeValuesIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[iTorahNativeValue]",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahCreateUnifiedItemsIntent",
+    "name": "kitITorahCreateUnifiedItems",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahCreateUnifiedItemsIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateUnifiedItemsIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[iTorahUnifiedPickerValue]",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahIndexSearchItemsIntent",
+    "name": "kitITorahIndexSearchItems",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahIndexSearchItemsIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahIndexSearchItemsIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "number",
+    "swiftType": "Int",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahListSharedDraftsIntent",
+    "name": "kitITorahListSharedDrafts",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahListSharedDraftsIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahListSharedDraftsIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [],
+    "output": "variable",
+    "swiftType": "[String]",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahPruneSessionsIntent",
+    "name": "kitITorahPruneSessions",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahPruneSessionsIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahPruneSessionsIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [],
+    "output": "number",
+    "swiftType": "Int",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahReadDiagnosticsIntent",
+    "name": "kitITorahReadDiagnostics",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahReadDiagnosticsIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadDiagnosticsIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [],
+    "output": "text",
+    "swiftType": "String",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahReadSharedDraftIntent",
+    "name": "kitITorahReadSharedDraft",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahReadSharedDraftIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadSharedDraftIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "draftID",
+        "key": "draftID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahReadSnippetChoiceIntent",
+    "name": "kitITorahReadSnippetChoice",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahReadSnippetChoiceIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadSnippetChoiceIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "session",
+        "key": "session",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahRemoveSearchIndexIntent",
+    "name": "kitITorahRemoveSearchIndex",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahRemoveSearchIndexIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahRemoveSearchIndexIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [],
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahSelectRichItemIntent",
+    "name": "kitITorahSelectRichItem",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahSelectRichItemIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahSelectRichItemIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "item",
+        "key": "item",
+        "type": "variable",
+        "swiftType": "iTorahRichItem",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "iTorahRichItem",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahSharedDraftFilesIntent",
+    "name": "kitITorahSharedDraftFiles",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahSharedDraftFilesIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahSharedDraftFilesIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "draftID",
+        "key": "draftID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[IntentFile]",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahShowMixedMenuIntent",
+    "name": "kitITorahShowMixedMenu",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahShowMixedMenuIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahShowMixedMenuIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "selectedItem",
+        "key": "selectedItem",
+        "type": "variable",
+        "swiftType": "iTorahMenuItem?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahShowSnippetIntent",
+    "name": "kitITorahShowSnippet",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahShowSnippetIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahShowSnippetIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahUnifiedPickerIntent",
+    "name": "kitITorahUnifiedPicker",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahUnifiedPickerIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahUnifiedPickerIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "selectedItem",
+        "key": "selectedItem",
+        "type": "variable",
+        "swiftType": "iTorahUnifiedPickerValue?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "iTorahUnifiedPickerValue",
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "kit.iTorahUpdateSnippetIntent",
+    "name": "kitITorahUpdateSnippet",
+    "host": "iTorahShortcutsKit (ActionsLab only)",
+    "bundle": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate",
+    "intent": "iTorahUpdateSnippetIntent",
+    "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahUpdateSnippetIntent",
+    "source": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+    "params": [
+      {
+        "name": "session",
+        "key": "session",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "labOnly": true,
+    "appName": "ActionsLab"
+  },
+  {
+    "id": "lorvex.AddLorvexChecklistItemIntent",
+    "name": "lorvexAddLorvexChecklistItem",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "AddLorvexChecklistItemIntent",
+    "identifier": "com.itorah.lorvex.AddLorvexChecklistItemIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexChecklistItemIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.AddLorvexHabitReminderIntent",
+    "name": "lorvexAddLorvexHabitReminder",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "AddLorvexHabitReminderIntent",
+    "identifier": "com.itorah.lorvex.AddLorvexHabitReminderIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexHabitReminderIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "reminderTime",
+        "key": "reminderTime",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.AddLorvexTaskRecurrenceExceptionIntent",
+    "name": "lorvexAddLorvexTaskRecurrenceException",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "AddLorvexTaskRecurrenceExceptionIntent",
+    "identifier": "com.itorah.lorvex.AddLorvexTaskRecurrenceExceptionIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexTaskRecurrenceExceptionIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "exceptionDate",
+        "key": "exceptionDate",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.AddLorvexTaskReminderIntent",
+    "name": "lorvexAddLorvexTaskReminder",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "AddLorvexTaskReminderIntent",
+    "identifier": "com.itorah.lorvex.AddLorvexTaskReminderIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexTaskReminderIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "reminderAt",
+        "key": "reminderAt",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.AmendLorvexDailyReviewIntent",
+    "name": "lorvexAmendLorvexDailyReview",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "AmendLorvexDailyReviewIntent",
+    "identifier": "com.itorah.lorvex.AmendLorvexDailyReviewIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AmendLorvexDailyReviewIntent.swift",
+    "params": [
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      },
+      {
+        "name": "summary",
+        "key": "summary",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "mood",
+        "key": "mood",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "energy",
+        "key": "energy",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "wins",
+        "key": "wins",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "blockers",
+        "key": "blockers",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "learnings",
+        "key": "learnings",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.AppendLorvexTaskBodyIntent",
+    "name": "lorvexAppendLorvexTaskBody",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "AppendLorvexTaskBodyIntent",
+    "identifier": "com.itorah.lorvex.AppendLorvexTaskBodyIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AppendLorvexTaskBodyIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.BatchCompleteLorvexHabitsIntent",
+    "name": "lorvexBatchCompleteLorvexHabits",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "BatchCompleteLorvexHabitsIntent",
+    "identifier": "com.itorah.lorvex.BatchCompleteLorvexHabitsIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchCompleteLorvexHabitsIntent.swift",
+    "params": [
+      {
+        "name": "habits",
+        "key": "habits",
+        "type": "variable",
+        "swiftType": "[LorvexHabitEntity]",
+        "optional": false
+      },
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.BatchCompleteLorvexTasksIntent",
+    "name": "lorvexBatchCompleteLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "BatchCompleteLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.BatchCompleteLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchCompleteLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "tasks",
+        "key": "tasks",
+        "type": "variable",
+        "swiftType": "[LorvexTaskEntity]",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.BatchCreateLorvexTasksIntent",
+    "name": "lorvexBatchCreateLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "BatchCreateLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.BatchCreateLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchCreateLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "titles",
+        "key": "titles",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "notes",
+        "key": "notes",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity?",
+        "optional": true
+      },
+      {
+        "name": "priority",
+        "key": "priority",
+        "type": "variable",
+        "swiftType": "LorvexPriorityOption?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.BatchDeferLorvexTasksIntent",
+    "name": "lorvexBatchDeferLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "BatchDeferLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.BatchDeferLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchDeferLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "tasks",
+        "key": "tasks",
+        "type": "variable",
+        "swiftType": "[LorvexTaskEntity]",
+        "optional": false
+      },
+      {
+        "name": "until",
+        "key": "until",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.BatchMoveLorvexTasksIntent",
+    "name": "lorvexBatchMoveLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "BatchMoveLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.BatchMoveLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchMoveLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "tasks",
+        "key": "tasks",
+        "type": "variable",
+        "swiftType": "[LorvexTaskEntity]",
+        "optional": false
+      },
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.BatchReopenLorvexTasksIntent",
+    "name": "lorvexBatchReopenLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "BatchReopenLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.BatchReopenLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchReopenLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "tasks",
+        "key": "tasks",
+        "type": "variable",
+        "swiftType": "[LorvexTaskEntity]",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CancelLorvexTaskIntent",
+    "name": "lorvexCancelLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CancelLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.CancelLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CancelLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CaptureLorvexTaskIntent",
+    "name": "lorvexCaptureLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CaptureLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.CaptureLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CaptureLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "title",
+        "key": "title",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "notes",
+        "key": "notes",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "LorvexTaskEntity"
+  },
+  {
+    "id": "lorvex.CompleteLorvexHabitIntent",
+    "name": "lorvexCompleteLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CompleteLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.CompleteLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CompleteLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CompleteLorvexSetupIntent",
+    "name": "lorvexCompleteLorvexSetup",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CompleteLorvexSetupIntent",
+    "identifier": "com.itorah.lorvex.CompleteLorvexSetupIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CompleteLorvexSetupIntent.swift",
+    "params": [
+      {
+        "name": "dayStart",
+        "key": "dayStart",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "dayEnd",
+        "key": "dayEnd",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "defaultList",
+        "key": "defaultList",
+        "type": "variable",
+        "swiftType": "LorvexListEntity?",
+        "optional": true
+      },
+      {
+        "name": "timezone",
+        "key": "timezone",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CompleteLorvexTaskIntent",
+    "name": "lorvexCompleteLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CompleteLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.CompleteLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CompleteLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CreateLorvexCalendarEventIntent",
+    "name": "lorvexCreateLorvexCalendarEvent",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CreateLorvexCalendarEventIntent",
+    "identifier": "com.itorah.lorvex.CreateLorvexCalendarEventIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexCalendarEventIntent.swift",
+    "params": [
+      {
+        "name": "title",
+        "key": "title",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "startDate",
+        "key": "startDate",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "startTime",
+        "key": "startTime",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "endTime",
+        "key": "endTime",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "allDay",
+        "key": "allDay",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": false
+      },
+      {
+        "name": "location",
+        "key": "location",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "notes",
+        "key": "notes",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CreateLorvexHabitIntent",
+    "name": "lorvexCreateLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CreateLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.CreateLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "name",
+        "key": "name",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "cue",
+        "key": "cue",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "targetCount",
+        "key": "targetCount",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CreateLorvexListIntent",
+    "name": "lorvexCreateLorvexList",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CreateLorvexListIntent",
+    "identifier": "com.itorah.lorvex.CreateLorvexListIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexListIntent.swift",
+    "params": [
+      {
+        "name": "name",
+        "key": "name",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "listDescription",
+        "key": "listDescription",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.CreateLorvexSiriListIntent",
+    "name": "lorvexCreateLorvexSiriList",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CreateLorvexSiriListIntent",
+    "identifier": "com.itorah.lorvex.CreateLorvexSiriListIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexSiriListIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "LorvexSiriListEntity"
+  },
+  {
+    "id": "lorvex.CreateLorvexSiriTaskIntent",
+    "name": "lorvexCreateLorvexSiriTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "CreateLorvexSiriTaskIntent",
+    "identifier": "com.itorah.lorvex.CreateLorvexSiriTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexSiriTaskIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "LorvexSiriTaskEntity"
+  },
+  {
+    "id": "lorvex.DeferLorvexTaskIntent",
+    "name": "lorvexDeferLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeferLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.DeferLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeferLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.DeleteLorvexCalendarEventIntent",
+    "name": "lorvexDeleteLorvexCalendarEvent",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeleteLorvexCalendarEventIntent",
+    "identifier": "com.itorah.lorvex.DeleteLorvexCalendarEventIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexCalendarEventIntent.swift",
+    "params": [
+      {
+        "name": "event",
+        "key": "event",
+        "type": "variable",
+        "swiftType": "LorvexCalendarEventEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.DeleteLorvexHabitIntent",
+    "name": "lorvexDeleteLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeleteLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.DeleteLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.DeleteLorvexHabitReminderIntent",
+    "name": "lorvexDeleteLorvexHabitReminder",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeleteLorvexHabitReminderIntent",
+    "identifier": "com.itorah.lorvex.DeleteLorvexHabitReminderIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexHabitReminderIntent.swift",
+    "params": [
+      {
+        "name": "reminder",
+        "key": "reminder",
+        "type": "variable",
+        "swiftType": "LorvexHabitReminderEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.DeleteLorvexListIntent",
+    "name": "lorvexDeleteLorvexList",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeleteLorvexListIntent",
+    "identifier": "com.itorah.lorvex.DeleteLorvexListIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexListIntent.swift",
+    "params": [
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.DeleteLorvexMemoryIntent",
+    "name": "lorvexDeleteLorvexMemory",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeleteLorvexMemoryIntent",
+    "identifier": "com.itorah.lorvex.DeleteLorvexMemoryIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexMemoryIntent.swift",
+    "params": [
+      {
+        "name": "memory",
+        "key": "memory",
+        "type": "variable",
+        "swiftType": "LorvexAIMemoryEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.DeleteLorvexSiriTasksIntent",
+    "name": "lorvexDeleteLorvexSiriTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "DeleteLorvexSiriTasksIntent",
+    "identifier": "com.itorah.lorvex.DeleteLorvexSiriTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexSiriTasksIntent.swift",
+    "params": []
+  },
+  {
+    "id": "lorvex.ExportLorvexCalendarICSIntent",
+    "name": "lorvexExportLorvexCalendarICS",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ExportLorvexCalendarICSIntent",
+    "identifier": "com.itorah.lorvex.ExportLorvexCalendarICSIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ExportLorvexCalendarICSIntent.swift",
+    "params": [
+      {
+        "name": "from",
+        "key": "from",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "to",
+        "key": "to",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "lorvex.ExportLorvexDataIntent",
+    "name": "lorvexExportLorvexData",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ExportLorvexDataIntent",
+    "identifier": "com.itorah.lorvex.ExportLorvexDataIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ExportLorvexDataIntent.swift",
+    "params": [
+      {
+        "name": "format",
+        "key": "format",
+        "type": "variable",
+        "swiftType": "LorvexDataExportFormatOption",
+        "optional": false
+      },
+      {
+        "name": "entities",
+        "key": "entities",
+        "type": "variable",
+        "swiftType": "[LorvexDataExportEntityOption]",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "lorvex.FindLorvexTasksByTagIntent",
+    "name": "lorvexFindLorvexTasksByTag",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "FindLorvexTasksByTagIntent",
+    "identifier": "com.itorah.lorvex.FindLorvexTasksByTagIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/FindLorvexTasksByTagIntent.swift",
+    "params": [
+      {
+        "name": "tag",
+        "key": "tag",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ListLorvexTagsIntent",
+    "name": "lorvexListLorvexTags",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ListLorvexTagsIntent",
+    "identifier": "com.itorah.lorvex.ListLorvexTagsIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ListLorvexTagsIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "[String]"
+  },
+  {
+    "id": "lorvex.ListLorvexTasksIntent",
+    "name": "lorvexListLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ListLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.ListLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ListLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "status",
+        "key": "status",
+        "type": "variable",
+        "swiftType": "LorvexTaskStatusOption?",
+        "optional": true
+      },
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity?",
+        "optional": true
+      },
+      {
+        "name": "priority",
+        "key": "priority",
+        "type": "variable",
+        "swiftType": "LorvexPriorityOption?",
+        "optional": true
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.OpenLorvexIntent",
+    "name": "lorvexOpenLorvex",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "OpenLorvexIntent",
+    "identifier": "com.itorah.lorvex.OpenLorvexIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/OpenLorvexIntent.swift",
+    "params": [
+      {
+        "name": "destination",
+        "key": "destination",
+        "type": "variable",
+        "swiftType": "LorvexIntentDestination",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.OpenLorvexTaskIntent",
+    "name": "lorvexOpenLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "OpenLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.OpenLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/OpenLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.PauseLorvexTaskIntent",
+    "name": "lorvexPauseLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "PauseLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.PauseLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/PauseLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.PlanLorvexTaskForTodayIntent",
+    "name": "lorvexPlanLorvexTaskForToday",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "PlanLorvexTaskForTodayIntent",
+    "identifier": "com.itorah.lorvex.PlanLorvexTaskForTodayIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/PlanLorvexTaskForTodayIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.PrepareLorvexTaskDraftIntent",
+    "name": "lorvexPrepareLorvexTaskDraft",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "PrepareLorvexTaskDraftIntent",
+    "identifier": "com.itorah.lorvex.PrepareLorvexTaskDraftIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexMobileApp/PrepareLorvexTaskDraftIntent.swift",
+    "params": [
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "source",
+        "key": "source",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.ProposeLorvexDayTimesIntent",
+    "name": "lorvexProposeLorvexDayTimes",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ProposeLorvexDayTimesIntent",
+    "identifier": "com.itorah.lorvex.ProposeLorvexDayTimesIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ProposeLorvexDayTimesIntent.swift",
+    "params": [
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.ReadLorvexCalendarTimelineIntent",
+    "name": "lorvexReadLorvexCalendarTimeline",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexCalendarTimelineIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexCalendarTimelineIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexCalendarTimelineIntent.swift",
+    "params": [
+      {
+        "name": "from",
+        "key": "from",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      },
+      {
+        "name": "to",
+        "key": "to",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexCalendarEventEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexDayTimesIntent",
+    "name": "lorvexReadLorvexDayTimes",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexDayTimesIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexDayTimesIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDayTimesIntent.swift",
+    "params": [
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexDeferredTasksIntent",
+    "name": "lorvexReadLorvexDeferredTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexDeferredTasksIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexDeferredTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDeferredTasksIntent.swift",
+    "params": [
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexDependencyGraphIntent",
+    "name": "lorvexReadLorvexDependencyGraph",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexDependencyGraphIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexDependencyGraphIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDependencyGraphIntent.swift",
+    "params": [
+      {
+        "name": "rootTask",
+        "key": "rootTask",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity?",
+        "optional": true
+      },
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexDueTaskRemindersIntent",
+    "name": "lorvexReadLorvexDueTaskReminders",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexDueTaskRemindersIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexDueTaskRemindersIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDueTaskRemindersIntent.swift",
+    "params": [
+      {
+        "name": "asOf",
+        "key": "asOf",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskReminderEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexHabitCompletionsIntent",
+    "name": "lorvexReadLorvexHabitCompletions",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexHabitCompletionsIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexHabitCompletionsIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexHabitCompletionsIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "from",
+        "key": "from",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "to",
+        "key": "to",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[Date]"
+  },
+  {
+    "id": "lorvex.ReadLorvexHabitRemindersIntent",
+    "name": "lorvexReadLorvexHabitReminders",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexHabitRemindersIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexHabitRemindersIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexHabitRemindersIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexHabitReminderEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexHabitStatsIntent",
+    "name": "lorvexReadLorvexHabitStats",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexHabitStatsIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexHabitStatsIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexHabitStatsIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      }
+    ],
+    "output": "number",
+    "swiftType": "Int"
+  },
+  {
+    "id": "lorvex.ReadLorvexLinkedEventsForTaskIntent",
+    "name": "lorvexReadLorvexLinkedEventsForTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexLinkedEventsForTaskIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexLinkedEventsForTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexLinkedEventsForTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexCalendarEventEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexLinkedTasksForEventIntent",
+    "name": "lorvexReadLorvexLinkedTasksForEvent",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexLinkedTasksForEventIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexLinkedTasksForEventIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexLinkedTasksForEventIntent.swift",
+    "params": [
+      {
+        "name": "event",
+        "key": "event",
+        "type": "variable",
+        "swiftType": "LorvexCalendarEventEntity",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexListHealthIntent",
+    "name": "lorvexReadLorvexListHealth",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexListHealthIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexListHealthIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexListHealthIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "[LorvexListEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexListsIntent",
+    "name": "lorvexReadLorvexLists",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexListsIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexListsIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexListsIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "[LorvexListEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexMemoryIntent",
+    "name": "lorvexReadLorvexMemory",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexMemoryIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexMemoryIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexMemoryIntent.swift",
+    "params": [
+      {
+        "name": "memory",
+        "key": "memory",
+        "type": "variable",
+        "swiftType": "LorvexMemoryEntity",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "lorvex.ReadLorvexOverviewIntent",
+    "name": "lorvexReadLorvexOverview",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexOverviewIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexOverviewIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexOverviewIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexReviewHistoryIntent",
+    "name": "lorvexReadLorvexReviewHistory",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexReviewHistoryIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexReviewHistoryIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexReviewHistoryIntent.swift",
+    "params": [
+      {
+        "name": "from",
+        "key": "from",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "to",
+        "key": "to",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[String]"
+  },
+  {
+    "id": "lorvex.ReadLorvexTaskIntent",
+    "name": "lorvexReadLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "LorvexTaskEntity"
+  },
+  {
+    "id": "lorvex.ReadLorvexUpcomingTaskRemindersIntent",
+    "name": "lorvexReadLorvexUpcomingTaskReminders",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexUpcomingTaskRemindersIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexUpcomingTaskRemindersIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexUpcomingTaskRemindersIntent.swift",
+    "params": [
+      {
+        "name": "hoursAhead",
+        "key": "hoursAhead",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskReminderEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexUpcomingTasksIntent",
+    "name": "lorvexReadLorvexUpcomingTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexUpcomingTasksIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexUpcomingTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexUpcomingTasksIntent.swift",
+    "params": [
+      {
+        "name": "daysAhead",
+        "key": "daysAhead",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.ReadLorvexWeeklyReviewIntent",
+    "name": "lorvexReadLorvexWeeklyReview",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReadLorvexWeeklyReviewIntent",
+    "identifier": "com.itorah.lorvex.ReadLorvexWeeklyReviewIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexWeeklyReviewIntent.swift",
+    "params": [
+      {
+        "name": "weekOf",
+        "key": "weekOf",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.RemoveLorvexChecklistItemIntent",
+    "name": "lorvexRemoveLorvexChecklistItem",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "RemoveLorvexChecklistItemIntent",
+    "identifier": "com.itorah.lorvex.RemoveLorvexChecklistItemIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexChecklistItemIntent.swift",
+    "params": [
+      {
+        "name": "item",
+        "key": "item",
+        "type": "variable",
+        "swiftType": "LorvexChecklistItemEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.RemoveLorvexTaskRecurrenceExceptionIntent",
+    "name": "lorvexRemoveLorvexTaskRecurrenceException",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "RemoveLorvexTaskRecurrenceExceptionIntent",
+    "identifier": "com.itorah.lorvex.RemoveLorvexTaskRecurrenceExceptionIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexTaskRecurrenceExceptionIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "exceptionDate",
+        "key": "exceptionDate",
+        "type": "variable",
+        "swiftType": "Date",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.RemoveLorvexTaskRecurrenceIntent",
+    "name": "lorvexRemoveLorvexTaskRecurrence",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "RemoveLorvexTaskRecurrenceIntent",
+    "identifier": "com.itorah.lorvex.RemoveLorvexTaskRecurrenceIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexTaskRecurrenceIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.RemoveLorvexTaskReminderIntent",
+    "name": "lorvexRemoveLorvexTaskReminder",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "RemoveLorvexTaskReminderIntent",
+    "identifier": "com.itorah.lorvex.RemoveLorvexTaskReminderIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexTaskReminderIntent.swift",
+    "params": [
+      {
+        "name": "reminder",
+        "key": "reminder",
+        "type": "variable",
+        "swiftType": "LorvexTaskReminderEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.RenameLorvexTagIntent",
+    "name": "lorvexRenameLorvexTag",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "RenameLorvexTagIntent",
+    "identifier": "com.itorah.lorvex.RenameLorvexTagIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RenameLorvexTagIntent.swift",
+    "params": [
+      {
+        "name": "oldTag",
+        "key": "oldTag",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "newTag",
+        "key": "newTag",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.ReopenLorvexTaskIntent",
+    "name": "lorvexReopenLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ReopenLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.ReopenLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReopenLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexReopenableTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.ResetLorvexHabitIntent",
+    "name": "lorvexResetLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ResetLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.ResetLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ResetLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.SaveLorvexDailyReviewIntent",
+    "name": "lorvexSaveLorvexDailyReview",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SaveLorvexDailyReviewIntent",
+    "identifier": "com.itorah.lorvex.SaveLorvexDailyReviewIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SaveLorvexDailyReviewIntent.swift",
+    "params": [
+      {
+        "name": "summary",
+        "key": "summary",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "mood",
+        "key": "mood",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "energy",
+        "key": "energy",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "wins",
+        "key": "wins",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "blockers",
+        "key": "blockers",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "learnings",
+        "key": "learnings",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.SaveLorvexDayTimesIntent",
+    "name": "lorvexSaveLorvexDayTimes",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SaveLorvexDayTimesIntent",
+    "identifier": "com.itorah.lorvex.SaveLorvexDayTimesIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SaveLorvexDayTimesIntent.swift",
+    "params": [
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.SaveLorvexMemoryIntent",
+    "name": "lorvexSaveLorvexMemory",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SaveLorvexMemoryIntent",
+    "identifier": "com.itorah.lorvex.SaveLorvexMemoryIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SaveLorvexMemoryIntent.swift",
+    "params": [
+      {
+        "name": "key",
+        "key": "key",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "content",
+        "key": "content",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.SearchLorvexCalendarEventsIntent",
+    "name": "lorvexSearchLorvexCalendarEvents",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SearchLorvexCalendarEventsIntent",
+    "identifier": "com.itorah.lorvex.SearchLorvexCalendarEventsIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SearchLorvexCalendarEventsIntent.swift",
+    "params": [
+      {
+        "name": "query",
+        "key": "query",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "from",
+        "key": "from",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "to",
+        "key": "to",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexCalendarEventEntity]"
+  },
+  {
+    "id": "lorvex.SearchLorvexTasksIntent",
+    "name": "lorvexSearchLorvexTasks",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SearchLorvexTasksIntent",
+    "identifier": "com.itorah.lorvex.SearchLorvexTasksIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SearchLorvexTasksIntent.swift",
+    "params": [
+      {
+        "name": "query",
+        "key": "query",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "status",
+        "key": "status",
+        "type": "variable",
+        "swiftType": "LorvexTaskStatusOption?",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[LorvexTaskEntity]"
+  },
+  {
+    "id": "lorvex.SetLorvexTaskRecurrenceIntent",
+    "name": "lorvexSetLorvexTaskRecurrence",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SetLorvexTaskRecurrenceIntent",
+    "identifier": "com.itorah.lorvex.SetLorvexTaskRecurrenceIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SetLorvexTaskRecurrenceIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "frequency",
+        "key": "frequency",
+        "type": "variable",
+        "swiftType": "LorvexRecurrenceFrequencyOption",
+        "optional": false
+      },
+      {
+        "name": "interval",
+        "key": "interval",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "weekdays",
+        "key": "weekdays",
+        "type": "variable",
+        "swiftType": "[LorvexWeekdayOption]?",
+        "optional": true
+      },
+      {
+        "name": "until",
+        "key": "until",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "count",
+        "key": "count",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.SetLorvexTaskRemindersIntent",
+    "name": "lorvexSetLorvexTaskReminders",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SetLorvexTaskRemindersIntent",
+    "identifier": "com.itorah.lorvex.SetLorvexTaskRemindersIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SetLorvexTaskRemindersIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "reminders",
+        "key": "reminders",
+        "type": "variable",
+        "swiftType": "[Date]",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.SkipLorvexHabitIntent",
+    "name": "lorvexSkipLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "SkipLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.SkipLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SkipLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.StartLorvexTaskIntent",
+    "name": "lorvexStartLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "StartLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.StartLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/StartLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.ToggleLorvexChecklistItemIntent",
+    "name": "lorvexToggleLorvexChecklistItem",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "ToggleLorvexChecklistItemIntent",
+    "identifier": "com.itorah.lorvex.ToggleLorvexChecklistItemIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ToggleLorvexChecklistItemIntent.swift",
+    "params": [
+      {
+        "name": "item",
+        "key": "item",
+        "type": "variable",
+        "swiftType": "LorvexChecklistItemEntity",
+        "optional": false
+      },
+      {
+        "name": "completed",
+        "key": "completed",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UnskipLorvexHabitIntent",
+    "name": "lorvexUnskipLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UnskipLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.UnskipLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UnskipLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "date",
+        "key": "date",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UpdateLorvexCalendarEventIntent",
+    "name": "lorvexUpdateLorvexCalendarEvent",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexCalendarEventIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexCalendarEventIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexCalendarEventIntent.swift",
+    "params": [
+      {
+        "name": "event",
+        "key": "event",
+        "type": "variable",
+        "swiftType": "LorvexCalendarEventEntity",
+        "optional": false
+      },
+      {
+        "name": "title",
+        "key": "title",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "startDate",
+        "key": "startDate",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "startTime",
+        "key": "startTime",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "endTime",
+        "key": "endTime",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "allDay",
+        "key": "allDay",
+        "type": "bool",
+        "swiftType": "Bool?",
+        "optional": true
+      },
+      {
+        "name": "location",
+        "key": "location",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "notes",
+        "key": "notes",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UpdateLorvexChecklistItemIntent",
+    "name": "lorvexUpdateLorvexChecklistItem",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexChecklistItemIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexChecklistItemIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexChecklistItemIntent.swift",
+    "params": [
+      {
+        "name": "item",
+        "key": "item",
+        "type": "variable",
+        "swiftType": "LorvexChecklistItemEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UpdateLorvexHabitIntent",
+    "name": "lorvexUpdateLorvexHabit",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexHabitIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexHabitIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexHabitIntent.swift",
+    "params": [
+      {
+        "name": "habit",
+        "key": "habit",
+        "type": "variable",
+        "swiftType": "LorvexHabitEntity",
+        "optional": false
+      },
+      {
+        "name": "name",
+        "key": "name",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "cue",
+        "key": "cue",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "targetCount",
+        "key": "targetCount",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UpdateLorvexHabitReminderIntent",
+    "name": "lorvexUpdateLorvexHabitReminder",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexHabitReminderIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexHabitReminderIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexHabitReminderIntent.swift",
+    "params": [
+      {
+        "name": "reminder",
+        "key": "reminder",
+        "type": "variable",
+        "swiftType": "LorvexHabitReminderEntity",
+        "optional": false
+      },
+      {
+        "name": "reminderTime",
+        "key": "reminderTime",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "enabled",
+        "key": "enabled",
+        "type": "bool",
+        "swiftType": "Bool?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UpdateLorvexListIntent",
+    "name": "lorvexUpdateLorvexList",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexListIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexListIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexListIntent.swift",
+    "params": [
+      {
+        "name": "list",
+        "key": "list",
+        "type": "variable",
+        "swiftType": "LorvexListEntity",
+        "optional": false
+      },
+      {
+        "name": "name",
+        "key": "name",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "listDescription",
+        "key": "listDescription",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "lorvex.UpdateLorvexSiriTaskIntent",
+    "name": "lorvexUpdateLorvexSiriTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexSiriTaskIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexSiriTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexSiriTaskIntent.swift",
+    "params": [],
+    "output": "variable",
+    "swiftType": "LorvexSiriTaskEntity"
+  },
+  {
+    "id": "lorvex.UpdateLorvexTaskIntent",
+    "name": "lorvexUpdateLorvexTask",
+    "host": "Lorvex",
+    "bundle": "com.itorah.lorvex",
+    "intent": "UpdateLorvexTaskIntent",
+    "identifier": "com.itorah.lorvex.UpdateLorvexTaskIntent",
+    "source": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexTaskIntent.swift",
+    "params": [
+      {
+        "name": "task",
+        "key": "task",
+        "type": "variable",
+        "swiftType": "LorvexTaskEntity",
+        "optional": false
+      },
+      {
+        "name": "title",
+        "key": "title",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "notes",
+        "key": "notes",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "priority",
+        "key": "priority",
+        "type": "variable",
+        "swiftType": "LorvexPriorityOption?",
+        "optional": true
+      },
+      {
+        "name": "estimatedMinutes",
+        "key": "estimatedMinutes",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "plannedDate",
+        "key": "plannedDate",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "removesPlannedDate",
+        "key": "removesPlannedDate",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "tags",
+        "key": "tags",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "dependsOn",
+        "key": "dependsOn",
+        "type": "variable",
+        "swiftType": "[LorvexTaskEntity]?",
+        "optional": true
+      },
+      {
+        "name": "removesDependencies",
+        "key": "removesDependencies",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "maktabah.AddMaktabahNoteIntent",
+    "name": "maktabahAddMaktabahNote",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "AddMaktabahNoteIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.AddMaktabahNoteIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+    "params": [
+      {
+        "name": "passage",
+        "key": "passage",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "note",
+        "key": "note",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "selectedText",
+        "key": "selectedText",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "maktabah.AskMaktabahPassageIntent",
+    "name": "maktabahAskMaktabahPassage",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "AskMaktabahPassageIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.AskMaktabahPassageIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+    "params": [
+      {
+        "name": "question",
+        "key": "question",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "passage",
+        "key": "passage",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "connection",
+        "key": "connection",
+        "type": "variable",
+        "swiftType": "MaktabahHanlinConnectionEntity",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "maktabah.FilterLibraryIntent",
+    "name": "maktabahFilterLibrary",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "FilterLibraryIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.FilterLibraryIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+    "params": [
+      {
+        "name": "query",
+        "key": "query",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "category",
+        "key": "category",
+        "type": "variable",
+        "swiftType": "NativeLibraryCategoryEntity?",
+        "optional": true
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.FindMaktabahBooksIntent",
+    "name": "maktabahFindMaktabahBooks",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "FindMaktabahBooksIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.FindMaktabahBooksIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "library",
+        "key": "library",
+        "type": "variable",
+        "swiftType": "MaktabahLibrarySource",
+        "optional": true
+      },
+      {
+        "name": "query",
+        "key": "query",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[MaktabahBackgroundBookEntity]"
+  },
+  {
+    "id": "maktabah.GetMaktabahContentsIntent",
+    "name": "maktabahGetMaktabahContents",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "GetMaktabahContentsIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.GetMaktabahContentsIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundBookEntity",
+        "optional": false
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[MaktabahBackgroundLocationEntity]"
+  },
+  {
+    "id": "maktabah.GetMaktabahPassageTextIntent",
+    "name": "maktabahGetMaktabahPassageText",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "GetMaktabahPassageTextIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.GetMaktabahPassageTextIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "passage",
+        "key": "passage",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "maximumSegments",
+        "key": "maximumSegments",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "maktabah.GetMaktabahRelatedSourcesIntent",
+    "name": "maktabahGetMaktabahRelatedSources",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "GetMaktabahRelatedSourcesIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.GetMaktabahRelatedSourcesIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "passage",
+        "key": "passage",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[MaktabahBackgroundLocationEntity]"
+  },
+  {
+    "id": "maktabah.GetOriginalSearchLinkIntent",
+    "name": "maktabahGetOriginalSearchLink",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "GetOriginalSearchLinkIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.GetOriginalSearchLinkIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+    "params": [
+      {
+        "name": "target",
+        "key": "target",
+        "type": "variable",
+        "swiftType": "NativeSearchContinuationEntity",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "URL"
+  },
+  {
+    "id": "maktabah.ListMaktabahBooksIntent",
+    "name": "maktabahListMaktabahBooks",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "ListMaktabahBooksIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.ListMaktabahBooksIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "library",
+        "key": "library",
+        "type": "variable",
+        "swiftType": "MaktabahLibrarySource",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      },
+      {
+        "name": "offset",
+        "key": "offset",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[MaktabahBackgroundBookEntity]"
+  },
+  {
+    "id": "maktabah.LoadNextOriginalSearchPageIntent",
+    "name": "maktabahLoadNextOriginalSearchPage",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "LoadNextOriginalSearchPageIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.LoadNextOriginalSearchPageIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+    "params": [
+      {
+        "name": "page",
+        "key": "page",
+        "type": "variable",
+        "swiftType": "NativeSearchContinuationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenAnnotationEditorIntent",
+    "name": "maktabahOpenAnnotationEditor",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenAnnotationEditorIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenAnnotationEditorIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntents.swift",
+    "params": [
+      {
+        "name": "annotation",
+        "key": "annotation",
+        "type": "variable",
+        "swiftType": "NativeAnnotationRecordEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenBookAtLocationIntent",
+    "name": "maktabahOpenBookAtLocation",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenBookAtLocationIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenBookAtLocationIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntents.swift",
+    "params": [
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "NativeBookEntity",
+        "optional": false
+      },
+      {
+        "name": "location",
+        "key": "location",
+        "type": "variable",
+        "swiftType": "NativeBookLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      },
+      {
+        "name": "newTab",
+        "key": "newTab",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "commentaryBook",
+        "key": "commentaryBook",
+        "type": "variable",
+        "swiftType": "NativeBookEntity?",
+        "optional": true
+      },
+      {
+        "name": "proposedNote",
+        "key": "proposedNote",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenCommentaryAtLocationIntent",
+    "name": "maktabahOpenCommentaryAtLocation",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenCommentaryAtLocationIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenCommentaryAtLocationIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntents.swift",
+    "params": [
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "NativeBookEntity",
+        "optional": false
+      },
+      {
+        "name": "location",
+        "key": "location",
+        "type": "variable",
+        "swiftType": "NativeBookLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "commentaryBook",
+        "key": "commentaryBook",
+        "type": "variable",
+        "swiftType": "NativeBookEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenLibraryBookInformationIntent",
+    "name": "maktabahOpenLibraryBookInformation",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenLibraryBookInformationIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenLibraryBookInformationIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+    "params": [
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "NativeLibraryItemEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenNativeDestinationIntent",
+    "name": "maktabahOpenNativeDestination",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenNativeDestinationIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenNativeDestinationIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeDestinationIntents.swift",
+    "params": [
+      {
+        "name": "destination",
+        "key": "destination",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenReaderContentsIntent",
+    "name": "maktabahOpenReaderContents",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenReaderContentsIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenReaderContentsIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+    "params": [
+      {
+        "name": "contents",
+        "key": "contents",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenReaderTabIntent",
+    "name": "maktabahOpenReaderTab",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenReaderTabIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenReaderTabIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntents.swift",
+    "params": [
+      {
+        "name": "tab",
+        "key": "tab",
+        "type": "variable",
+        "swiftType": "NativeReaderTabEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenReadingHistoryIntent",
+    "name": "maktabahOpenReadingHistory",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenReadingHistoryIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenReadingHistoryIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+    "params": [
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenSettingsSectionIntent",
+    "name": "maktabahOpenSettingsSection",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenSettingsSectionIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenSettingsSectionIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+    "params": [
+      {
+        "name": "section",
+        "key": "section",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenStudyProfileIntent",
+    "name": "maktabahOpenStudyProfile",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenStudyProfileIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenStudyProfileIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntents.swift",
+    "params": [
+      {
+        "name": "selection",
+        "key": "selection",
+        "type": "variable",
+        "swiftType": "NativeStudyProfileEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.OpenStudyTabGroupIntent",
+    "name": "maktabahOpenStudyTabGroup",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "OpenStudyTabGroupIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.OpenStudyTabGroupIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntents.swift",
+    "params": [
+      {
+        "name": "selection",
+        "key": "selection",
+        "type": "variable",
+        "swiftType": "NativeStudyTabGroupEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.PrepareReaderNoteDraftIntent",
+    "name": "maktabahPrepareReaderNoteDraft",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "PrepareReaderNoteDraftIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.PrepareReaderNoteDraftIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntents.swift",
+    "params": [
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "NativeBookEntity",
+        "optional": false
+      },
+      {
+        "name": "location",
+        "key": "location",
+        "type": "variable",
+        "swiftType": "NativeBookLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      },
+      {
+        "name": "proposedNote",
+        "key": "proposedNote",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "maktabah.ResolveMaktabahReferenceIntent",
+    "name": "maktabahResolveMaktabahReference",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "ResolveMaktabahReferenceIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.ResolveMaktabahReferenceIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "library",
+        "key": "library",
+        "type": "variable",
+        "swiftType": "MaktabahLibrarySource",
+        "optional": true
+      },
+      {
+        "name": "reference",
+        "key": "reference",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[MaktabahBackgroundLocationEntity]"
+  },
+  {
+    "id": "maktabah.ResumeHistoryReadingIntent",
+    "name": "maktabahResumeHistoryReading",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "ResumeHistoryReadingIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.ResumeHistoryReadingIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryReaderIntents.swift",
+    "params": [
+      {
+        "name": "entry",
+        "key": "entry",
+        "type": "variable",
+        "swiftType": "NativeHistoryReadingEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      },
+      {
+        "name": "newTab",
+        "key": "newTab",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealAnnotationIntent",
+    "name": "maktabahRevealAnnotation",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealAnnotationIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealAnnotationIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationSelectionIntents.swift",
+    "params": [
+      {
+        "name": "annotation",
+        "key": "annotation",
+        "type": "variable",
+        "swiftType": "NativeAnnotationRecordEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealFavoriteRecordIntent",
+    "name": "maktabahRevealFavoriteRecord",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealFavoriteRecordIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealFavoriteRecordIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntents.swift",
+    "params": [
+      {
+        "name": "favorite",
+        "key": "favorite",
+        "type": "variable",
+        "swiftType": "NativeFavoriteRecordEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealHistoryEntryIntent",
+    "name": "maktabahRevealHistoryEntry",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealHistoryEntryIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealHistoryEntryIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntents.swift",
+    "params": [
+      {
+        "name": "entry",
+        "key": "entry",
+        "type": "variable",
+        "swiftType": "NativeHistoryRecordEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealInspectorSelectionIntent",
+    "name": "maktabahRevealInspectorSelection",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealInspectorSelectionIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealInspectorSelectionIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+    "params": [
+      {
+        "name": "selection",
+        "key": "selection",
+        "type": "variable",
+        "swiftType": "NativeInspectorSelectionEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealLibraryItemIntent",
+    "name": "maktabahRevealLibraryItem",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealLibraryItemIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealLibraryItemIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+    "params": [
+      {
+        "name": "item",
+        "key": "item",
+        "type": "variable",
+        "swiftType": "NativeLibraryItemEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealLoadedSearchResultIntent",
+    "name": "maktabahRevealLoadedSearchResult",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealLoadedSearchResultIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealLoadedSearchResultIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+    "params": [
+      {
+        "name": "result",
+        "key": "result",
+        "type": "variable",
+        "swiftType": "NativeSearchContinuationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealSavedResultIntent",
+    "name": "maktabahRevealSavedResult",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealSavedResultIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealSavedResultIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntents.swift",
+    "params": [
+      {
+        "name": "result",
+        "key": "result",
+        "type": "variable",
+        "swiftType": "NativeSavedResultEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.RevealSavedResultsFolderIntent",
+    "name": "maktabahRevealSavedResultsFolder",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "RevealSavedResultsFolderIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.RevealSavedResultsFolderIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntents.swift",
+    "params": [
+      {
+        "name": "folder",
+        "key": "folder",
+        "type": "variable",
+        "swiftType": "NativeSavedResultFolderEntity",
+        "optional": false
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "maktabah.SearchMaktabahLibraryIntent",
+    "name": "maktabahSearchMaktabahLibrary",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "SearchMaktabahLibraryIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.SearchMaktabahLibraryIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+    "params": [
+      {
+        "name": "library",
+        "key": "library",
+        "type": "variable",
+        "swiftType": "MaktabahLibrarySource",
+        "optional": true
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "mode",
+        "key": "mode",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundSearchMode",
+        "optional": true
+      },
+      {
+        "name": "limit",
+        "key": "limit",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      },
+      {
+        "name": "wordDistance",
+        "key": "wordDistance",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": true
+      },
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundBookEntity?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "[MaktabahBackgroundLocationEntity]"
+  },
+  {
+    "id": "maktabah.SetMaktabahBookFavoriteIntent",
+    "name": "maktabahSetMaktabahBookFavorite",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "SetMaktabahBookFavoriteIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.SetMaktabahBookFavoriteIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+    "params": [
+      {
+        "name": "book",
+        "key": "book",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundBookEntity",
+        "optional": false
+      },
+      {
+        "name": "favorite",
+        "key": "favorite",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      }
+    ],
+    "output": "bool",
+    "swiftType": "Bool"
+  },
+  {
+    "id": "maktabah.SetMaktabahPassageFavoriteIntent",
+    "name": "maktabahSetMaktabahPassageFavorite",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "SetMaktabahPassageFavoriteIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.SetMaktabahPassageFavoriteIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+    "params": [
+      {
+        "name": "passage",
+        "key": "passage",
+        "type": "variable",
+        "swiftType": "MaktabahBackgroundLocationEntity",
+        "optional": false
+      },
+      {
+        "name": "favorite",
+        "key": "favorite",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      }
+    ],
+    "output": "bool",
+    "swiftType": "Bool"
+  },
+  {
+    "id": "maktabah.ShowSearchResultsIntent",
+    "name": "maktabahShowSearchResults",
+    "host": "Maktabah",
+    "bundle": "com.davidpovarsky.chavrusatext",
+    "intent": "ShowSearchResultsIntent",
+    "identifier": "com.davidpovarsky.chavrusatext.ShowSearchResultsIntent",
+    "source": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchIntents.swift",
+    "params": [
+      {
+        "name": "query",
+        "key": "query",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "books",
+        "key": "books",
+        "type": "variable",
+        "swiftType": "[NativeSearchScopeEntity]?",
+        "optional": true
+      },
+      {
+        "name": "mode",
+        "key": "mode",
+        "type": "variable",
+        "swiftType": "NativeSearchIntentMode",
+        "optional": true
+      },
+      {
+        "name": "sort",
+        "key": "sort",
+        "type": "variable",
+        "swiftType": "NativeSearchIntentSort",
+        "optional": true
+      },
+      {
+        "name": "window",
+        "key": "window",
+        "type": "variable",
+        "swiftType": "NativeDestinationEntity",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "miniapps.HanlinAwaitInvocationResultIntent",
+    "name": "miniappsHanlinAwaitInvocationResult",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinAwaitInvocationResultIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinAwaitInvocationResultIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "miniapps.HanlinCancelInvocationIntent",
+    "name": "miniappsHanlinCancelInvocation",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinCancelInvocationIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinCancelInvocationIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "miniapps.HanlinGetInvocationResultIntent",
+    "name": "miniappsHanlinGetInvocationResult",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinGetInvocationResultIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinGetInvocationResultIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "miniapps.HanlinInvokeScriptActionIntent",
+    "name": "miniappsHanlinInvokeScriptAction",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinInvokeScriptActionIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinInvokeScriptActionIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+    "params": [
+      {
+        "name": "installedPackageID",
+        "key": "installedPackageID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "packageID",
+        "key": "packageID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "generation",
+        "key": "generation",
+        "type": "number",
+        "swiftType": "Int",
+        "optional": false
+      },
+      {
+        "name": "entrypointID",
+        "key": "entrypointID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "actionName",
+        "key": "actionName",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "parametersJSON",
+        "key": "parametersJSON",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "miniapps.HanlinPrepareMiniAppShareIntent",
+    "name": "miniappsHanlinPrepareMiniAppShare",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinPrepareMiniAppShareIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinPrepareMiniAppShareIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+    "params": [
+      {
+        "name": "miniApp",
+        "key": "miniApp",
+        "type": "variable",
+        "swiftType": "HanlinNativeSnippetEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "parametersJSON",
+        "key": "parametersJSON",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "miniapps.HanlinRefreshInvocationSnippetIntent",
+    "name": "miniappsHanlinRefreshInvocationSnippet",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinRefreshInvocationSnippetIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinRefreshInvocationSnippetIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "params": [
+      {
+        "name": "invocationID",
+        "key": "invocationID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "miniapps.HanlinRunMiniAppShortcutIntent",
+    "name": "miniappsHanlinRunMiniAppShortcut",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinRunMiniAppShortcutIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinRunMiniAppShortcutIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai-private/blob/9026630f5c2f1e3e6d1cca95d5ba946e70206b70/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+    "params": [
+      {
+        "name": "action",
+        "key": "action",
+        "type": "variable",
+        "swiftType": "HanlinScriptActionEntity",
+        "optional": false
+      },
+      {
+        "name": "inputType",
+        "key": "inputType",
+        "type": "variable",
+        "swiftType": "MiniAppsShortcutInputType",
+        "optional": true
+      },
+      {
+        "name": "input",
+        "key": "input",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "jsonFile",
+        "key": "jsonFile",
+        "type": "variable",
+        "swiftType": "IntentFile?",
+        "optional": true
+      },
+      {
+        "name": "allowLongRunning",
+        "key": "allowLongRunning",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "textItems",
+        "key": "textItems",
+        "type": "variable",
+        "swiftType": "[String]?",
+        "optional": true
+      },
+      {
+        "name": "integerItems",
+        "key": "integerItems",
+        "type": "variable",
+        "swiftType": "[Int]?",
+        "optional": true
+      },
+      {
+        "name": "numberItems",
+        "key": "numberItems",
+        "type": "variable",
+        "swiftType": "[Double]?",
+        "optional": true
+      },
+      {
+        "name": "booleanItems",
+        "key": "booleanItems",
+        "type": "variable",
+        "swiftType": "[Bool]?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "IntentFile"
+  },
+  {
+    "id": "miniapps.HanlinRunScriptActionIntent",
+    "name": "miniappsHanlinRunScriptAction",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinRunScriptActionIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinRunScriptActionIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+    "params": [
+      {
+        "name": "action",
+        "key": "action",
+        "type": "variable",
+        "swiftType": "HanlinScriptActionEntity",
+        "optional": false
+      },
+      {
+        "name": "input",
+        "key": "input",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "miniapps.HanlinShowMiniAppSnippetIntent",
+    "name": "miniappsHanlinShowMiniAppSnippet",
+    "host": "Hanlin MiniApps",
+    "bundle": "com.itorah.hanlinminiapps",
+    "intent": "HanlinShowMiniAppSnippetIntent",
+    "identifier": "com.itorah.hanlinminiapps.HanlinShowMiniAppSnippetIntent",
+    "source": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+    "params": [
+      {
+        "name": "miniApp",
+        "key": "miniApp",
+        "type": "variable",
+        "swiftType": "HanlinNativeSnippetEntity",
+        "optional": false
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "parametersJSON",
+        "key": "parametersJSON",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "niv.OpenNivTemplateLibraryIntent",
+    "name": "nivOpenNivTemplateLibrary",
+    "host": "Niv",
+    "bundle": "com.itorah.niv",
+    "intent": "OpenNivTemplateLibraryIntent",
+    "identifier": "com.itorah.niv.OpenNivTemplateLibraryIntent",
+    "source": "https://github.com/davidpovarsky/iikb/blob/bfa3d1134dd2d0773a9381fe4149f71858eca4b5/App/Settings/OpenNivTemplateLibraryIntent.swift",
+    "params": [
+      {
+        "name": "target",
+        "key": "target",
+        "type": "variable",
+        "swiftType": "NivTemplateLibrary",
+        "optional": false
+      }
+    ]
+  },
+  {
+    "id": "notebook.AppleNotesNotificationIntent",
+    "name": "notebookAppleNotesNotification",
+    "host": "Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew",
+    "intent": "AppleNotesNotificationIntent",
+    "identifier": "com.davidpovarsky.NotebookHebrew.AppleNotesNotificationIntent",
+    "source": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Notebook/AppleNotesSyncIntent.swift",
+    "params": [
+      {
+        "name": "request",
+        "key": "request",
+        "type": "variable",
+        "swiftType": "TriggerRequestEntity",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "notebook.AppleNotesSyncIntent",
+    "name": "notebookAppleNotesSync",
+    "host": "Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew",
+    "intent": "AppleNotesSyncIntent",
+    "identifier": "com.davidpovarsky.NotebookHebrew.AppleNotesSyncIntent",
+    "source": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Notebook/AppleNotesSyncIntent.swift",
+    "params": [
+      {
+        "name": "action",
+        "key": "action",
+        "type": "variable",
+        "swiftType": "AppleNotesSyncAction",
+        "optional": true
+      },
+      {
+        "name": "files",
+        "key": "files",
+        "type": "variable",
+        "swiftType": "[IntentFile]?",
+        "optional": true
+      },
+      {
+        "name": "payload",
+        "key": "payload",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "notebook.NewNoteIntent",
+    "name": "notebookNewNote",
+    "host": "Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew",
+    "intent": "NewNoteIntent",
+    "identifier": "com.davidpovarsky.NotebookHebrew.NewNoteIntent",
+    "source": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Packages/NotebookKit/Sources/NotebookCapture/NewNoteIntent.swift",
+    "params": [
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "notebook.iTorahBridgeIntent",
+    "name": "notebookITorahBridge",
+    "host": "Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew",
+    "intent": "iTorahBridgeIntent",
+    "identifier": "com.davidpovarsky.NotebookHebrew.iTorahBridgeIntent",
+    "source": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Notebook/HostBindings.swift",
+    "params": [
+      {
+        "name": "operation",
+        "key": "operation",
+        "type": "variable",
+        "swiftType": "BridgeOperation",
+        "optional": true
+      },
+      {
+        "name": "request",
+        "key": "request",
+        "type": "variable",
+        "swiftType": "TriggerRequestEntity",
+        "optional": false
+      },
+      {
+        "name": "reference",
+        "key": "reference",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "removeNotification",
+        "key": "removeNotification",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "action",
+        "key": "action",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "notificationTitle",
+        "key": "notificationTitle",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "notificationSubtitle",
+        "key": "notificationSubtitle",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "notificationBody",
+        "key": "notificationBody",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "delivery",
+        "key": "delivery",
+        "type": "variable",
+        "swiftType": "BridgeDelivery",
+        "optional": true
+      },
+      {
+        "name": "sound",
+        "key": "sound",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "delay",
+        "key": "delay",
+        "type": "float",
+        "swiftType": "Double",
+        "optional": true
+      },
+      {
+        "name": "agent",
+        "key": "agent",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "avatarImage",
+        "key": "avatarImage",
+        "type": "variable",
+        "swiftType": "IntentFile?",
+        "optional": true
+      },
+      {
+        "name": "preview",
+        "key": "preview",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "shortcutName",
+        "key": "shortcutName",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "shortcutInputKind",
+        "key": "shortcutInputKind",
+        "type": "variable",
+        "swiftType": "BridgeShortcutInputKind?",
+        "optional": true
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "richText",
+        "key": "richText",
+        "type": "variable",
+        "swiftType": "AttributedString?",
+        "optional": true
+      },
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "integer",
+        "key": "integer",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "decimal",
+        "key": "decimal",
+        "type": "float",
+        "swiftType": "Double?",
+        "optional": true
+      },
+      {
+        "name": "boolean",
+        "key": "boolean",
+        "type": "bool",
+        "swiftType": "Bool?",
+        "optional": true
+      },
+      {
+        "name": "dateValue",
+        "key": "dateValue",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "duration",
+        "key": "duration",
+        "type": "variable",
+        "swiftType": "Duration?",
+        "optional": true
+      },
+      {
+        "name": "urls",
+        "key": "urls",
+        "type": "variable",
+        "swiftType": "[URL]?",
+        "optional": true
+      },
+      {
+        "name": "contacts",
+        "key": "contacts",
+        "type": "variable",
+        "swiftType": "[IntentPerson]?",
+        "optional": true
+      },
+      {
+        "name": "locations",
+        "key": "locations",
+        "type": "variable",
+        "swiftType": "[PlaceDescriptor]?",
+        "optional": true
+      },
+      {
+        "name": "objects",
+        "key": "objects",
+        "type": "variable",
+        "swiftType": "[iTorahObjectEntity]?",
+        "optional": true
+      },
+      {
+        "name": "files",
+        "key": "files",
+        "type": "variable",
+        "swiftType": "[IntentFile]?",
+        "optional": true
+      },
+      {
+        "name": "reason",
+        "key": "reason",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "TriggerRequestEntity"
+  },
+  {
+    "id": "settings.GetPendingSMCPRequestIntent",
+    "name": "settingsGetPendingSMCPRequest",
+    "host": "iTorah Settings",
+    "bundle": "com.itorah.settings",
+    "intent": "GetPendingSMCPRequestIntent",
+    "identifier": "com.itorah.settings.GetPendingSMCPRequestIntent",
+    "source": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+    "params": [
+      {
+        "name": "jobID",
+        "key": "jobID",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "appName": "iTorah Account",
+    "teamIdentifier": "NA6HPWARQ2",
+    "requiresAppInstallation": true
+  },
+  {
+    "id": "settings.RegisterSMCPShortcutIntent",
+    "name": "settingsRegisterSMCPShortcut",
+    "host": "iTorah Settings",
+    "bundle": "com.itorah.settings",
+    "intent": "RegisterSMCPShortcutIntent",
+    "identifier": "com.itorah.settings.RegisterSMCPShortcutIntent",
+    "source": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+    "params": [
+      {
+        "name": "shortcutName",
+        "key": "shortcutName",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "shortcutVersion",
+        "key": "shortcutVersion",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "appName": "iTorah Account",
+    "teamIdentifier": "NA6HPWARQ2",
+    "requiresAppInstallation": true
+  },
+  {
+    "id": "settings.SubmitSMCPResultIntent",
+    "name": "settingsSubmitSMCPResult",
+    "host": "iTorah Settings",
+    "bundle": "com.itorah.settings",
+    "intent": "SubmitSMCPResultIntent",
+    "identifier": "com.itorah.settings.SubmitSMCPResultIntent",
+    "source": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+    "params": [
+      {
+        "name": "jobID",
+        "key": "jobID",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "response",
+        "key": "response",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "success",
+        "key": "success",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "errorCode",
+        "key": "errorCode",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "appName": "iTorah Account",
+    "teamIdentifier": "NA6HPWARQ2",
+    "requiresAppInstallation": true
+  },
+  {
+    "id": "settings.SyncSMCPManifestIntent",
+    "name": "settingsSyncSMCPManifest",
+    "host": "iTorah Settings",
+    "bundle": "com.itorah.settings",
+    "intent": "SyncSMCPManifestIntent",
+    "identifier": "com.itorah.settings.SyncSMCPManifestIntent",
+    "source": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+    "params": [
+      {
+        "name": "servers",
+        "key": "servers",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "appName": "iTorah Account",
+    "teamIdentifier": "NA6HPWARQ2",
+    "requiresAppInstallation": true
+  },
+  {
+    "id": "settings.SyncSMCPServerIntent",
+    "name": "settingsSyncSMCPServer",
+    "host": "iTorah Settings",
+    "bundle": "com.itorah.settings",
+    "intent": "SyncSMCPServerIntent",
+    "identifier": "com.itorah.settings.SyncSMCPServerIntent",
+    "source": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+    "params": [
+      {
+        "name": "serverName",
+        "key": "serverName",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "definitions",
+        "key": "definitions",
+        "type": "text",
+        "swiftType": "String",
+        "optional": false
+      },
+      {
+        "name": "modified",
+        "key": "modified",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "text",
+    "swiftType": "String",
+    "appName": "iTorah Account",
+    "teamIdentifier": "NA6HPWARQ2",
+    "requiresAppInstallation": true
+  },
+  {
+    "id": "settings.iTorahBridgeIntent",
+    "name": "settingsITorahBridge",
+    "host": "iTorah Settings",
+    "bundle": "com.itorah.settings",
+    "intent": "iTorahBridgeIntent",
+    "identifier": "com.itorah.settings.iTorahBridgeIntent",
+    "source": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/HostBindings.swift",
+    "params": [
+      {
+        "name": "operation",
+        "key": "operation",
+        "type": "variable",
+        "swiftType": "BridgeOperation",
+        "optional": true
+      },
+      {
+        "name": "request",
+        "key": "request",
+        "type": "variable",
+        "swiftType": "TriggerRequestEntity",
+        "optional": false
+      },
+      {
+        "name": "reference",
+        "key": "reference",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "removeNotification",
+        "key": "removeNotification",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "action",
+        "key": "action",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "notificationTitle",
+        "key": "notificationTitle",
+        "type": "text",
+        "swiftType": "String",
+        "optional": true
+      },
+      {
+        "name": "notificationSubtitle",
+        "key": "notificationSubtitle",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "notificationBody",
+        "key": "notificationBody",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "delivery",
+        "key": "delivery",
+        "type": "variable",
+        "swiftType": "BridgeDelivery",
+        "optional": true
+      },
+      {
+        "name": "sound",
+        "key": "sound",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "delay",
+        "key": "delay",
+        "type": "float",
+        "swiftType": "Double",
+        "optional": true
+      },
+      {
+        "name": "agent",
+        "key": "agent",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "avatarImage",
+        "key": "avatarImage",
+        "type": "variable",
+        "swiftType": "IntentFile?",
+        "optional": true
+      },
+      {
+        "name": "preview",
+        "key": "preview",
+        "type": "bool",
+        "swiftType": "Bool",
+        "optional": true
+      },
+      {
+        "name": "shortcutName",
+        "key": "shortcutName",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "shortcutInputKind",
+        "key": "shortcutInputKind",
+        "type": "variable",
+        "swiftType": "BridgeShortcutInputKind?",
+        "optional": true
+      },
+      {
+        "name": "text",
+        "key": "text",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "richText",
+        "key": "richText",
+        "type": "variable",
+        "swiftType": "AttributedString?",
+        "optional": true
+      },
+      {
+        "name": "json",
+        "key": "json",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      },
+      {
+        "name": "integer",
+        "key": "integer",
+        "type": "number",
+        "swiftType": "Int?",
+        "optional": true
+      },
+      {
+        "name": "decimal",
+        "key": "decimal",
+        "type": "float",
+        "swiftType": "Double?",
+        "optional": true
+      },
+      {
+        "name": "boolean",
+        "key": "boolean",
+        "type": "bool",
+        "swiftType": "Bool?",
+        "optional": true
+      },
+      {
+        "name": "dateValue",
+        "key": "dateValue",
+        "type": "variable",
+        "swiftType": "Date?",
+        "optional": true
+      },
+      {
+        "name": "duration",
+        "key": "duration",
+        "type": "variable",
+        "swiftType": "Duration?",
+        "optional": true
+      },
+      {
+        "name": "urls",
+        "key": "urls",
+        "type": "variable",
+        "swiftType": "[URL]?",
+        "optional": true
+      },
+      {
+        "name": "contacts",
+        "key": "contacts",
+        "type": "variable",
+        "swiftType": "[IntentPerson]?",
+        "optional": true
+      },
+      {
+        "name": "locations",
+        "key": "locations",
+        "type": "variable",
+        "swiftType": "[PlaceDescriptor]?",
+        "optional": true
+      },
+      {
+        "name": "objects",
+        "key": "objects",
+        "type": "variable",
+        "swiftType": "[iTorahObjectEntity]?",
+        "optional": true
+      },
+      {
+        "name": "files",
+        "key": "files",
+        "type": "variable",
+        "swiftType": "[IntentFile]?",
+        "optional": true
+      },
+      {
+        "name": "reason",
+        "key": "reason",
+        "type": "text",
+        "swiftType": "String?",
+        "optional": true
+      }
+    ],
+    "output": "variable",
+    "swiftType": "TriggerRequestEntity",
+    "appName": "iTorah Account",
+    "teamIdentifier": "NA6HPWARQ2",
+    "requiresAppInstallation": true
+  },
+  {
+    "id": "zmanim.GetZmanimIntent",
+    "name": "zmanimGetZmanim",
+    "host": "Zmanim",
+    "bundle": "com.itorah.zmanim",
+    "intent": "GetZmanimIntent",
+    "identifier": "com.itorah.zmanim.GetZmanimIntent",
+    "source": "https://github.com/davidpovarsky/Zmanim-iOS/blob/ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7/Sources/App/GetZmanimIntent.swift",
+    "params": [],
+    "output": "text",
+    "swiftType": "String"
+  },
+  {
+    "id": "zmanim.OpenZmanimIntent",
+    "name": "zmanimOpenZmanim",
+    "host": "Zmanim",
+    "bundle": "com.itorah.zmanim",
+    "intent": "OpenZmanimIntent",
+    "identifier": "com.itorah.zmanim.OpenZmanimIntent",
+    "source": "https://github.com/davidpovarsky/Zmanim-iOS/blob/ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7/Sources/Shared/AppIntents.swift",
+    "params": []
+  }
+]

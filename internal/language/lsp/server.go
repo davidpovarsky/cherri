@@ -208,6 +208,9 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 					"triggerCharacters": []string{".", ":", "\""},
 				},
 				"hoverProvider":              true,
+				"documentHighlightProvider":  true,
+				"documentSymbolProvider":     true,
+				"referencesProvider":         true,
 				"definitionProvider":         true,
 				"renameProvider":             true,
 				"documentFormattingProvider": true,
@@ -245,7 +248,9 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 			} `json:"contentChanges"`
 		}
 		if s.decodeParams(msg, &p) && len(p.ContentChanges) > 0 {
-			s.svc.ChangeDocument(p.TextDocument.URI, p.TextDocument.Version, p.ContentChanges[0].Text)
+			// Full-sync changes replace all text in order. Only the last replacement
+			// belongs to the notification's final document version.
+			s.svc.ChangeDocument(p.TextDocument.URI, p.TextDocument.Version, p.ContentChanges[len(p.ContentChanges)-1].Text)
 			s.publishDiagnostics(p.TextDocument.URI)
 		}
 
@@ -406,6 +411,15 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 				})
 			}
 		}
+
+	case "textDocument/documentSymbol":
+		s.handleDocumentSymbols(msg)
+
+	case "textDocument/documentHighlight":
+		s.handleDocumentHighlights(msg)
+
+	case "textDocument/references":
+		s.handleStandardReferences(msg)
 
 	case "cherri/findReferences":
 		s.handleSymbolReferences(msg)

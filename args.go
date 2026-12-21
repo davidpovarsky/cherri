@@ -16,6 +16,11 @@ func init() {
 	preserveCLIOptionValues(os.Args[1:], args.Args)
 	args.CustomUsage = "[FILE]"
 	args.Register(args.Argument{
+		Name:         "shortcut-template",
+		Description:  "Print the iTorah action catalog (list) or render a JSON plan (path or - for stdin) to Cherri source.",
+		ExpectsValue: true,
+	})
+	args.Register(args.Argument{
 		Name:        "version",
 		Short:       "v",
 		Description: "Print version information.",

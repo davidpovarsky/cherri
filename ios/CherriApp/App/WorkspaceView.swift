@@ -66,6 +66,9 @@ struct WorkspaceView: View {
     @State private var selectedActionIDs = Set<String>()
     @State private var liveSourceEdits: CherriLiveSourceEdits?
     @State private var sourceEditAuthorizations: [CherriLiveSourceEdits] = []
+    // Restored edit authority is reusable, but it is not a new visual edit
+    // requesting an automatic compilation while Live Preview is disabled.
+    @State private var historyRestoredRequest: CherriEditorBuildRequest?
     @State private var structuralValidation: CherriActionIdentityRevision?
     @State private var restoredActionIdentityRevision: CherriActionIdentityRevision?
     @State private var diagnostic: CompilationDiagnostic?
@@ -168,6 +171,7 @@ struct WorkspaceView: View {
             expireActionsProviderIfNeeded()
         }
         .onChange(of: currentBuildRequest.document?.documentID) { _, _ in
+            historyRestoredRequest = nil
             actionsProviderSession.resetForDocument()
             actionsProviderNotice = nil
         }
@@ -252,7 +256,8 @@ struct WorkspaceView: View {
             request: CherriLivePreviewRequest(request: currentBuildRequest, isApplyingPreviewEdit: isApplyingPreviewEdit),
             generation: actionsProviderSession.generation
         )) {
-            guard livePreview || liveSourceEdits != nil || structuralValidation != nil,
+            guard livePreview || (historyRestoredRequest != currentBuildRequest
+                    && (liveSourceEdits != nil || structuralValidation != nil)),
                   !isImporting, !isApplyingPreviewEdit else { return }
             // An empty document has no preview to render. Keep editor metadata
             // available without starting the compiler or WebKit during opening.
@@ -600,6 +605,7 @@ struct WorkspaceView: View {
                     },
                     selectedActionIDs: $selectedActionIDs,
                     canEdit: previewCanEdit,
+                    isCurrentSource: !pending && !isCompiling,
                     actionIdentities: actionIdentities,
                     scalarValues: liveSourceEdits?.scalarValues ?? [:],
                     onStructureEdit: { operation in
@@ -886,6 +892,7 @@ struct WorkspaceView: View {
             diagnostic = CompilationDiagnostic(message: issue, line: 1, column: 1)
             return
         }
+        historyRestoredRequest = nil
         let providerGeneration = actionsProviderSession.generation
         buildRequestGeneration += 1
         let generation = buildRequestGeneration
@@ -1130,6 +1137,7 @@ struct WorkspaceView: View {
             previewEditGeneration += 1
             buildRequestGeneration += 1
             isCompiling = false
+            historyRestoredRequest = nil
             liveSourceEdits = updated
             if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = original.sourceRequest.source }
             signedURL = nil
@@ -1172,6 +1180,7 @@ struct WorkspaceView: View {
         previewEditGeneration += 1
         buildRequestGeneration += 1
         isCompiling = false
+        historyRestoredRequest = nil
         liveSourceEdits = updated
         if sourceBeforePreviewEdits == nil { sourceBeforePreviewEdits = edits.original.sourceRequest.source }
         signedURL = nil
@@ -1229,6 +1238,7 @@ struct WorkspaceView: View {
         guard let revision = try publishSourceWithIdentityHistory(source, rendered: rendered,
             actionName: actionName, prepareVerification: prepareVerification,
             identityOrder: identityOrder, verify: verify) else { return false }
+        historyRestoredRequest = nil
         let request = currentBuildRequest
         structuralValidation = revision
         previewEditGeneration += 1
@@ -1337,6 +1347,7 @@ struct WorkspaceView: View {
 
     @MainActor
     private func invalidateRestoredSource() {
+        historyRestoredRequest = currentBuildRequest
         previewEditGeneration += 1
         buildRequestGeneration += 1
         isApplyingPreviewEdit = false

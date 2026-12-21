@@ -133,6 +133,20 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                               dy: (imageFrame.midY - frame.minY) / frame.height))
     }
 
+    private func observedCreationControl() -> XCUIElement? {
+        // iOS 27.2's original DocumentGroup landing presents the same native
+        // action as a Button above its local browser, rather than a File View
+        // cell. Accept only those observed roles and the exact creation name.
+        let cells = app.cells.matching(identifier: "Create Document")
+            .allElementsBoundByAccessibilityElement
+        let buttons = app.buttons.matching(NSPredicate(format: "label == %@", "Create Document"))
+            .allElementsBoundByAccessibilityElement
+        let matches = (cells + buttons).filter { $0.exists && $0.isEnabled && $0.isHittable }
+        guard let first = matches.first,
+              matches.allSatisfy({ $0.frame == first.frame && $0.label == first.label }) else { return nil }
+        return matches.last
+    }
+
     private func observedLocalCreation() -> XCUIElement? {
         // The native browser can label its local root "On My iPhone" or
         // "On My iPad" while its current folder menu is Cherri. Keep all three
@@ -143,7 +157,7 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         )).firstMatch
         let menu = app.buttons.matching(NSPredicate(format: "label == %@", "Cherri, Actions Menu"))
         guard local.exists, local.isHittable, visible(menu) != nil else { return nil }
-        return visible(app.collectionViews["File View"].cells.matching(identifier: "Create Document"))
+        return observedCreationControl()
     }
 
     private func openActualLocalFolder(deadline: TimeInterval) throws
@@ -251,15 +265,14 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             XCTAssertTrue(CherriLocalDocumentBrowserStartup.prepare(app, deadline: deadline))
         }
         // The local-provider/menu/creation proof above already resolved the
-        // exact native cell. Observe again only when it was not yet available.
+        // exact native control. Observe again only when it was not yet available.
         if !editorReady, creationControl == nil {
-            let creation = app.cells.matching(identifier: "Create Document")
             XCTAssertTrue(waitForStartup(
                 deadline: min(deadline, ProcessInfo.processInfo.systemUptime + 16)
             ) {
                 editorReady = editor.exists && editor.isHittable
                 if editorReady { return true }
-                creationControl = self.visible(creation)
+                creationControl = self.observedCreationControl()
                 return creationControl != nil
             })
         }
@@ -269,7 +282,12 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
                 throw CocoaError(.userCancelled)
             }
             let creation = try XCTUnwrap(creationControl)
-            XCTAssertEqual(creation.identifier, "Create Document")
+            if creation.elementType == .button {
+                XCTAssertEqual(creation.label, "Create Document")
+            } else {
+                XCTAssertEqual(creation.elementType, .cell)
+                XCTAssertEqual(creation.identifier, "Create Document")
+            }
             XCTAssertTrue(creation.isEnabled && creation.isHittable)
             attach("Actual Create Document route before new Show fixture")
         }
@@ -370,13 +388,40 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
         XCTAssertFalse(app.webViews.firstMatch.exists)
     }
 
+    /// A full swipe can move an observed row past a short Both-mode viewport.
+    /// Scroll toward that exact control using a bounded gesture inside the real
+    /// container; the original lookup attempts and interaction checks still apply.
+    private func scrollTowardObservedControl(_ query: XCUIElementQuery,
+                                             in preview: XCUIElement) -> Bool {
+        let candidates = query.allElementsBoundByAccessibilityElement.filter { $0.exists }
+        guard candidates.count == 1 else { return false }
+        let target = candidates[0].frame
+        let viewport = app.frame.intersection(preview.frame).insetBy(dx: 6, dy: 6)
+        guard !viewport.isNull, viewport.width > 20, viewport.height > 20,
+              target.minY.isFinite, target.maxY.isFinite,
+              target.width > 0, target.height > 0 else { return false }
+        let distance = target.midY - viewport.midY
+        guard abs(distance) > 8 else { return false }
+        let step = min(abs(distance), viewport.height * 0.6)
+        let direction: CGFloat = distance > 0 ? 1 : -1
+        let start = CGPoint(x: viewport.maxX, y: viewport.midY + direction * step / 2)
+        let end = CGPoint(x: viewport.maxX, y: viewport.midY - direction * step / 2)
+        print("[CHERRI_MEASURED_REVEAL] target=\(target) viewport=\(viewport) start=\(start) end=\(end)")
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        origin.withOffset(CGVector(dx: start.x - app.frame.minX, dy: start.y - app.frame.minY))
+            .press(forDuration: 0.05,
+                   thenDragTo: origin.withOffset(CGVector(dx: end.x - app.frame.minX, dy: end.y - app.frame.minY)),
+                   withVelocity: .slow, thenHoldForDuration: 0)
+        return true
+    }
+
     private func reveal(_ identifier: String) throws -> XCUIElement {
         let query = app.buttons.matching(identifier: identifier)
         let preview = app.scrollViews["nativeShortcutPreview"]
         for _ in 0..<6 {
             if let found = visible(query) { return found }
             XCTAssertTrue(preview.exists)
-            preview.swipeUp()
+            if !scrollTowardObservedControl(query, in: preview) { preview.swipeUp() }
         }
         attach("Missing expected source-bound native control")
         XCTFail("Missing source-bound native control: \(identifier)")
@@ -416,7 +461,14 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             }
         }
         attach("Actual source-history menu for \(identifier)")
-        let ready = wait(8) { currentHistoryButton() != nil }
+        let historyDeadline = ProcessInfo.processInfo.systemUptime + 8
+        var observedHistory: XCUIElement?
+        var observedAt: TimeInterval?
+        let ready = wait(8) {
+            observedHistory = currentHistoryButton()
+            if observedHistory != nil { observedAt = ProcessInfo.processInfo.systemUptime }
+            return observedHistory != nil
+        }
         if !ready {
             let details = "Any type query:\n" + app.descendants(matching: .any).matching(identifier: identifier).debugDescription
                 + "\nButton query:\n" + app.buttons.matching(identifier: identifier).debugDescription
@@ -427,10 +479,14 @@ final class NativeCrossScopeSourceEditingUITests: XCTestCase {
             add(diagnostic)
         }
         XCTAssertTrue(ready)
-        let control = try XCTUnwrap(currentHistoryButton())
+        // Act on the exact successful observation. A second full descendant
+        // query can lose the transient system-menu element it just resolved.
+        let control = try XCTUnwrap(observedHistory)
         XCTAssertEqual(control.label, title)
         XCTAssertTrue(control.isEnabled)
         XCTAssertTrue(control.isHittable)
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, historyDeadline)
+        print("[CHERRI_NATIVE_HISTORY_TARGET] identifier=\(identifier) observedAt=\(observedAt ?? -1) invokedAt=\(ProcessInfo.processInfo.systemUptime)")
         control.tap()
         try expectSource(expected)
         XCTAssertTrue(wait { !self.app.staticTexts["compiledStatusText"].exists },
@@ -575,7 +631,25 @@ extension NativeCrossScopeSourceEditingUITests {
         // localized native menu row after opening the source-bound action.
         let titles = ["Wrap in If": "עטיפה בתנאי", "Wrap in Repeat": "עטיפה בחזרה",
                       "Wrap in Menu": "עטיפה בתפריט"]
-        try button(language == "he" ? try XCTUnwrap(titles[kind]) : kind).tap()
+        let title = language == "he" ? try XCTUnwrap(titles[kind]) : kind
+        let deadline = ProcessInfo.processInfo.systemUptime + 8
+        let query = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title))
+        var observed: XCUIElement?
+        // LiveControls2 records the real UIKit menu row but XCTest cannot rebind
+        // its Button-only query after the successful observation. Keep that same
+        // exact visible row, independent of its legacy/modern automation type.
+        guard wait(max(0, deadline - ProcessInfo.processInfo.systemUptime), {
+            observed = self.visible(query)
+            return observed != nil
+        }), ProcessInfo.processInfo.systemUptime < deadline else {
+            XCTFail("Missing unique visible Wrap menu row: \(title)")
+            throw CocoaError(.userCancelled)
+        }
+        let control = try XCTUnwrap(observed)
+        XCTAssertEqual(control.label, title)
+        XCTAssertTrue(control.isEnabled && control.isHittable)
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime, deadline)
+        control.tap()
         XCTAssertTrue(app.buttons["nativeWrapApply"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.webViews.firstMatch.exists)
     }
@@ -833,7 +907,7 @@ extension NativeCrossScopeSourceEditingUITests {
         for attempt in 0..<6 {
             if let field = visible(query) { return field }
             guard scroll, attempt < 5, preview.exists && preview.isHittable else { break }
-            preview.swipeUp()
+            if !scrollTowardObservedControl(query, in: preview) { preview.swipeUp() }
         }
         attach("Recovery missing actual field " + identifier)
         XCTFail("The actual native field must be visible: \(identifier)")

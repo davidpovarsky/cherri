@@ -122,10 +122,10 @@ type Trivia struct {
 
 // LineInfo tracks index mapping for a line in a SourceFile.
 type LineInfo struct {
-	LineNumber  int // 1-based
-	ByteStart   int // 0-based UTF-8 byte index
-	ByteEnd     int // 0-based UTF-8 byte index (before newline)
-	UTF16Start  int // 0-based UTF-16 code unit index
+	LineNumber int // 1-based
+	ByteStart  int // 0-based UTF-8 byte index
+	ByteEnd    int // 0-based UTF-8 byte index (before newline)
+	UTF16Start int // 0-based UTF-16 code unit index
 }
 
 // File represents a source file in memory with full bidirectional offset mappings.
@@ -264,7 +264,7 @@ func (f *File) PositionFromLSP(line int, character int) Position {
 
 	for len(lineContent) > 0 && currUTF16 < character {
 		r, size := utf8.DecodeRuneInString(lineContent)
-		if r == '\n' {
+		if r == '\n' || (r == '\r' && len(lineContent) > 1 && lineContent[1] == '\n') {
 			break
 		}
 		lineContent = lineContent[size:]

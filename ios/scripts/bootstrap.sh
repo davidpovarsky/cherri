@@ -36,8 +36,8 @@ python3 "$IOS_DIR/scripts/build_documentation_index.py" \
   xcodegen generate
   xcodebuild -project Cherri.xcodeproj -scheme Cherri -resolvePackageDependencies \
     -clonedSourcePackagesDirPath .build/SourcePackages
-  python3 scripts/prepare_editor_dependency.py --receipt .build/editor-dependency-receipt.json
-  python3 scripts/prepare_shortcuts_dependency.py --receipt .build/shortcuts-dependency-receipt.json
+  "$CHERRI_NATIVE_PRESENTATION_PYTHON" scripts/prepare_editor_dependency.py --receipt .build/editor-dependency-receipt.json
+  "$CHERRI_NATIVE_PRESENTATION_PYTHON" scripts/prepare_shortcuts_dependency.py --receipt .build/shortcuts-dependency-receipt.json
 )
 
 echo "Generated $IOS_DIR/Cherri.xcodeproj"

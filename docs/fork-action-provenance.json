@@ -6640,6 +6640,3807 @@
       "supersededByUpstream": null,
       "history": [],
       "originalFirstForkCommit": "f18e73e83f200578cf821b1ce5ec39b05f71d2c6"
+    },
+    {
+      "name": "gsdCompleteTask",
+      "identifier": "com.itorah.gsd.CompleteTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CompleteTaskIntent for GSD Tasks in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "gsdCreateTask",
+      "identifier": "com.itorah.gsd.CreateTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CreateTaskIntent for GSD Tasks in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "gsdDraftTask",
+      "identifier": "com.itorah.gsd.DraftTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DraftTaskIntent for GSD Tasks in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "gsdOpenGSD",
+      "identifier": "com.itorah.gsd.OpenGSDIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenGSDIntent for GSD Tasks in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/gsd-iosapp/blob/438fcd47a2c2d3b9a645021a96bb8ca2b81a24dc/App/Intents/GSDAppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinAskHanlin",
+      "identifier": "com.itorah.chavrusachat.AskHanlinIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AskHanlinIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/356866ad5cb9dbd8dd923cbee553f4ce44c07d7e/AI_HLY/Downstream/SystemIntegrations/AskHanlinIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinEnableChavrusaNotifications",
+      "identifier": "com.itorah.chavrusachat.EnableChavrusaNotificationsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register EnableChavrusaNotificationsIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinAwaitInvocationResult",
+      "identifier": "com.itorah.chavrusachat.HanlinAwaitInvocationResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinAwaitInvocationResultIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinCancelInvocation",
+      "identifier": "com.itorah.chavrusachat.HanlinCancelInvocationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinCancelInvocationIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinGetInvocationResult",
+      "identifier": "com.itorah.chavrusachat.HanlinGetInvocationResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinGetInvocationResultIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinInvokeScriptAction",
+      "identifier": "com.itorah.chavrusachat.HanlinInvokeScriptActionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinInvokeScriptActionIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinOpenInstalledMiniApp",
+      "identifier": "com.itorah.chavrusachat.HanlinOpenInstalledMiniAppIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinOpenInstalledMiniAppIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinPrepareMiniAppShare",
+      "identifier": "com.itorah.chavrusachat.HanlinPrepareMiniAppShareIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinPrepareMiniAppShareIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinRefreshInvocationSnippet",
+      "identifier": "com.itorah.chavrusachat.HanlinRefreshInvocationSnippetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinRefreshInvocationSnippetIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinRunScriptAction",
+      "identifier": "com.itorah.chavrusachat.HanlinRunScriptActionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinRunScriptActionIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinHanlinShowMiniAppSnippet",
+      "identifier": "com.itorah.chavrusachat.HanlinShowMiniAppSnippetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinShowMiniAppSnippetIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinOpenVision",
+      "identifier": "com.itorah.chavrusachat.OpenVisionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenVisionIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/VisionIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "hanlinScheduleChavrusaAlarm",
+      "identifier": "com.itorah.chavrusachat.ScheduleChavrusaAlarmIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ScheduleChavrusaAlarmIntent for Hanlin AI in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitGetConnectedDevices",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.GetConnectedDevicesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetConnectedDevicesIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahAskDuration",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahAskDurationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahAskDurationIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahAskText",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahAskTextIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahAskTextIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahBridge",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahBridgeIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahBridgeIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahChooseContact",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahChooseContactIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahChooseContactIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahCreateLinkMetadata",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateLinkMetadataIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahCreateLinkMetadataIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahCreateMixedMenu",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateMixedMenuIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahCreateMixedMenuIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahCreateNativeValues",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateNativeValuesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahCreateNativeValuesIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahCreateUnifiedItems",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateUnifiedItemsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahCreateUnifiedItemsIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahIndexSearchItems",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahIndexSearchItemsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahIndexSearchItemsIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahListSharedDrafts",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahListSharedDraftsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahListSharedDraftsIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahPruneSessions",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahPruneSessionsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahPruneSessionsIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahReadDiagnostics",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadDiagnosticsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahReadDiagnosticsIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahReadSharedDraft",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadSharedDraftIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahReadSharedDraftIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahReadSnippetChoice",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadSnippetChoiceIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahReadSnippetChoiceIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahRemoveSearchIndex",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahRemoveSearchIndexIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahRemoveSearchIndexIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahSelectRichItem",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahSelectRichItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahSelectRichItemIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahSharedDraftFiles",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahSharedDraftFilesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahSharedDraftFilesIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahShowMixedMenu",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahShowMixedMenuIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahShowMixedMenuIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahShowSnippet",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahShowSnippetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahShowSnippetIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahUnifiedPicker",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahUnifiedPickerIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahUnifiedPickerIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "kitITorahUpdateSnippet",
+      "identifier": "il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahUpdateSnippetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahUpdateSnippetIntent for iTorahShortcutsKit (ActionsLab only) in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iTorahShortcutsKit/blob/d33a17b089bc1813bdd3d491d1306903789e220a/Evidence/ActionsLabCI-20261212/simulator-entitlements/actual/selected/logs/products/ActionsLab.app/Metadata.appintents/extract.actionsdata",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexAddLorvexChecklistItem",
+      "identifier": "com.itorah.lorvex.AddLorvexChecklistItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AddLorvexChecklistItemIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexChecklistItemIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexAddLorvexHabitReminder",
+      "identifier": "com.itorah.lorvex.AddLorvexHabitReminderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AddLorvexHabitReminderIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexHabitReminderIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexAddLorvexTaskRecurrenceException",
+      "identifier": "com.itorah.lorvex.AddLorvexTaskRecurrenceExceptionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AddLorvexTaskRecurrenceExceptionIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexTaskRecurrenceExceptionIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexAddLorvexTaskReminder",
+      "identifier": "com.itorah.lorvex.AddLorvexTaskReminderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AddLorvexTaskReminderIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AddLorvexTaskReminderIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexAmendLorvexDailyReview",
+      "identifier": "com.itorah.lorvex.AmendLorvexDailyReviewIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AmendLorvexDailyReviewIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AmendLorvexDailyReviewIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexAppendLorvexTaskBody",
+      "identifier": "com.itorah.lorvex.AppendLorvexTaskBodyIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AppendLorvexTaskBodyIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/AppendLorvexTaskBodyIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexBatchCompleteLorvexHabits",
+      "identifier": "com.itorah.lorvex.BatchCompleteLorvexHabitsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register BatchCompleteLorvexHabitsIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchCompleteLorvexHabitsIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexBatchCompleteLorvexTasks",
+      "identifier": "com.itorah.lorvex.BatchCompleteLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register BatchCompleteLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchCompleteLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexBatchCreateLorvexTasks",
+      "identifier": "com.itorah.lorvex.BatchCreateLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register BatchCreateLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchCreateLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexBatchDeferLorvexTasks",
+      "identifier": "com.itorah.lorvex.BatchDeferLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register BatchDeferLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchDeferLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexBatchMoveLorvexTasks",
+      "identifier": "com.itorah.lorvex.BatchMoveLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register BatchMoveLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchMoveLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexBatchReopenLorvexTasks",
+      "identifier": "com.itorah.lorvex.BatchReopenLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register BatchReopenLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/BatchReopenLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCancelLorvexTask",
+      "identifier": "com.itorah.lorvex.CancelLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CancelLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CancelLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCaptureLorvexTask",
+      "identifier": "com.itorah.lorvex.CaptureLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CaptureLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CaptureLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCompleteLorvexHabit",
+      "identifier": "com.itorah.lorvex.CompleteLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CompleteLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CompleteLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCompleteLorvexSetup",
+      "identifier": "com.itorah.lorvex.CompleteLorvexSetupIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CompleteLorvexSetupIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CompleteLorvexSetupIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCompleteLorvexTask",
+      "identifier": "com.itorah.lorvex.CompleteLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CompleteLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CompleteLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCreateLorvexCalendarEvent",
+      "identifier": "com.itorah.lorvex.CreateLorvexCalendarEventIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CreateLorvexCalendarEventIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexCalendarEventIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCreateLorvexHabit",
+      "identifier": "com.itorah.lorvex.CreateLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CreateLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCreateLorvexList",
+      "identifier": "com.itorah.lorvex.CreateLorvexListIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CreateLorvexListIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexListIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCreateLorvexSiriList",
+      "identifier": "com.itorah.lorvex.CreateLorvexSiriListIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CreateLorvexSiriListIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexSiriListIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexCreateLorvexSiriTask",
+      "identifier": "com.itorah.lorvex.CreateLorvexSiriTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register CreateLorvexSiriTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/CreateLorvexSiriTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeferLorvexTask",
+      "identifier": "com.itorah.lorvex.DeferLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeferLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeferLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeleteLorvexCalendarEvent",
+      "identifier": "com.itorah.lorvex.DeleteLorvexCalendarEventIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeleteLorvexCalendarEventIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexCalendarEventIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeleteLorvexHabit",
+      "identifier": "com.itorah.lorvex.DeleteLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeleteLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeleteLorvexHabitReminder",
+      "identifier": "com.itorah.lorvex.DeleteLorvexHabitReminderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeleteLorvexHabitReminderIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexHabitReminderIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeleteLorvexList",
+      "identifier": "com.itorah.lorvex.DeleteLorvexListIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeleteLorvexListIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexListIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeleteLorvexMemory",
+      "identifier": "com.itorah.lorvex.DeleteLorvexMemoryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeleteLorvexMemoryIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexMemoryIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexDeleteLorvexSiriTasks",
+      "identifier": "com.itorah.lorvex.DeleteLorvexSiriTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register DeleteLorvexSiriTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/DeleteLorvexSiriTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexExportLorvexCalendarICS",
+      "identifier": "com.itorah.lorvex.ExportLorvexCalendarICSIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ExportLorvexCalendarICSIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ExportLorvexCalendarICSIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexExportLorvexData",
+      "identifier": "com.itorah.lorvex.ExportLorvexDataIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ExportLorvexDataIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ExportLorvexDataIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexFindLorvexTasksByTag",
+      "identifier": "com.itorah.lorvex.FindLorvexTasksByTagIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register FindLorvexTasksByTagIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/FindLorvexTasksByTagIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexListLorvexTags",
+      "identifier": "com.itorah.lorvex.ListLorvexTagsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ListLorvexTagsIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ListLorvexTagsIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexListLorvexTasks",
+      "identifier": "com.itorah.lorvex.ListLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ListLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ListLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexOpenLorvex",
+      "identifier": "com.itorah.lorvex.OpenLorvexIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenLorvexIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/OpenLorvexIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexOpenLorvexTask",
+      "identifier": "com.itorah.lorvex.OpenLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/OpenLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexPauseLorvexTask",
+      "identifier": "com.itorah.lorvex.PauseLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register PauseLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/PauseLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexPlanLorvexTaskForToday",
+      "identifier": "com.itorah.lorvex.PlanLorvexTaskForTodayIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register PlanLorvexTaskForTodayIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/PlanLorvexTaskForTodayIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexPrepareLorvexTaskDraft",
+      "identifier": "com.itorah.lorvex.PrepareLorvexTaskDraftIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register PrepareLorvexTaskDraftIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexMobileApp/PrepareLorvexTaskDraftIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexProposeLorvexDayTimes",
+      "identifier": "com.itorah.lorvex.ProposeLorvexDayTimesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ProposeLorvexDayTimesIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ProposeLorvexDayTimesIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexCalendarTimeline",
+      "identifier": "com.itorah.lorvex.ReadLorvexCalendarTimelineIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexCalendarTimelineIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexCalendarTimelineIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexDayTimes",
+      "identifier": "com.itorah.lorvex.ReadLorvexDayTimesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexDayTimesIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDayTimesIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexDeferredTasks",
+      "identifier": "com.itorah.lorvex.ReadLorvexDeferredTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexDeferredTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDeferredTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexDependencyGraph",
+      "identifier": "com.itorah.lorvex.ReadLorvexDependencyGraphIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexDependencyGraphIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDependencyGraphIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexDueTaskReminders",
+      "identifier": "com.itorah.lorvex.ReadLorvexDueTaskRemindersIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexDueTaskRemindersIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexDueTaskRemindersIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexHabitCompletions",
+      "identifier": "com.itorah.lorvex.ReadLorvexHabitCompletionsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexHabitCompletionsIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexHabitCompletionsIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexHabitReminders",
+      "identifier": "com.itorah.lorvex.ReadLorvexHabitRemindersIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexHabitRemindersIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexHabitRemindersIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexHabitStats",
+      "identifier": "com.itorah.lorvex.ReadLorvexHabitStatsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexHabitStatsIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexHabitStatsIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexLinkedEventsForTask",
+      "identifier": "com.itorah.lorvex.ReadLorvexLinkedEventsForTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexLinkedEventsForTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexLinkedEventsForTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexLinkedTasksForEvent",
+      "identifier": "com.itorah.lorvex.ReadLorvexLinkedTasksForEventIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexLinkedTasksForEventIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexLinkedTasksForEventIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexListHealth",
+      "identifier": "com.itorah.lorvex.ReadLorvexListHealthIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexListHealthIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexListHealthIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexLists",
+      "identifier": "com.itorah.lorvex.ReadLorvexListsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexListsIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexListsIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexMemory",
+      "identifier": "com.itorah.lorvex.ReadLorvexMemoryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexMemoryIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexMemoryIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexOverview",
+      "identifier": "com.itorah.lorvex.ReadLorvexOverviewIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexOverviewIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexOverviewIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexReviewHistory",
+      "identifier": "com.itorah.lorvex.ReadLorvexReviewHistoryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexReviewHistoryIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexReviewHistoryIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexTask",
+      "identifier": "com.itorah.lorvex.ReadLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexUpcomingTaskReminders",
+      "identifier": "com.itorah.lorvex.ReadLorvexUpcomingTaskRemindersIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexUpcomingTaskRemindersIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexUpcomingTaskRemindersIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexUpcomingTasks",
+      "identifier": "com.itorah.lorvex.ReadLorvexUpcomingTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexUpcomingTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexUpcomingTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReadLorvexWeeklyReview",
+      "identifier": "com.itorah.lorvex.ReadLorvexWeeklyReviewIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReadLorvexWeeklyReviewIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReadLorvexWeeklyReviewIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexRemoveLorvexChecklistItem",
+      "identifier": "com.itorah.lorvex.RemoveLorvexChecklistItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RemoveLorvexChecklistItemIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexChecklistItemIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexRemoveLorvexTaskRecurrenceException",
+      "identifier": "com.itorah.lorvex.RemoveLorvexTaskRecurrenceExceptionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RemoveLorvexTaskRecurrenceExceptionIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexTaskRecurrenceExceptionIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexRemoveLorvexTaskRecurrence",
+      "identifier": "com.itorah.lorvex.RemoveLorvexTaskRecurrenceIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RemoveLorvexTaskRecurrenceIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexTaskRecurrenceIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexRemoveLorvexTaskReminder",
+      "identifier": "com.itorah.lorvex.RemoveLorvexTaskReminderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RemoveLorvexTaskReminderIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RemoveLorvexTaskReminderIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexRenameLorvexTag",
+      "identifier": "com.itorah.lorvex.RenameLorvexTagIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RenameLorvexTagIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/RenameLorvexTagIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexReopenLorvexTask",
+      "identifier": "com.itorah.lorvex.ReopenLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ReopenLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ReopenLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexResetLorvexHabit",
+      "identifier": "com.itorah.lorvex.ResetLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ResetLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ResetLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSaveLorvexDailyReview",
+      "identifier": "com.itorah.lorvex.SaveLorvexDailyReviewIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SaveLorvexDailyReviewIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SaveLorvexDailyReviewIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSaveLorvexDayTimes",
+      "identifier": "com.itorah.lorvex.SaveLorvexDayTimesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SaveLorvexDayTimesIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SaveLorvexDayTimesIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSaveLorvexMemory",
+      "identifier": "com.itorah.lorvex.SaveLorvexMemoryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SaveLorvexMemoryIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SaveLorvexMemoryIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSearchLorvexCalendarEvents",
+      "identifier": "com.itorah.lorvex.SearchLorvexCalendarEventsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SearchLorvexCalendarEventsIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SearchLorvexCalendarEventsIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSearchLorvexTasks",
+      "identifier": "com.itorah.lorvex.SearchLorvexTasksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SearchLorvexTasksIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SearchLorvexTasksIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSetLorvexTaskRecurrence",
+      "identifier": "com.itorah.lorvex.SetLorvexTaskRecurrenceIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SetLorvexTaskRecurrenceIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SetLorvexTaskRecurrenceIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSetLorvexTaskReminders",
+      "identifier": "com.itorah.lorvex.SetLorvexTaskRemindersIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SetLorvexTaskRemindersIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SetLorvexTaskRemindersIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexSkipLorvexHabit",
+      "identifier": "com.itorah.lorvex.SkipLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SkipLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/SkipLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexStartLorvexTask",
+      "identifier": "com.itorah.lorvex.StartLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register StartLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/StartLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexToggleLorvexChecklistItem",
+      "identifier": "com.itorah.lorvex.ToggleLorvexChecklistItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ToggleLorvexChecklistItemIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/ToggleLorvexChecklistItemIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUnskipLorvexHabit",
+      "identifier": "com.itorah.lorvex.UnskipLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UnskipLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UnskipLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexCalendarEvent",
+      "identifier": "com.itorah.lorvex.UpdateLorvexCalendarEventIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexCalendarEventIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexCalendarEventIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexChecklistItem",
+      "identifier": "com.itorah.lorvex.UpdateLorvexChecklistItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexChecklistItemIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexChecklistItemIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexHabit",
+      "identifier": "com.itorah.lorvex.UpdateLorvexHabitIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexHabitIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexHabitIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexHabitReminder",
+      "identifier": "com.itorah.lorvex.UpdateLorvexHabitReminderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexHabitReminderIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexHabitReminderIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexList",
+      "identifier": "com.itorah.lorvex.UpdateLorvexListIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexListIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexListIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexSiriTask",
+      "identifier": "com.itorah.lorvex.UpdateLorvexSiriTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexSiriTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexSiriTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "lorvexUpdateLorvexTask",
+      "identifier": "com.itorah.lorvex.UpdateLorvexTaskIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register UpdateLorvexTaskIntent for Lorvex in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/lorvex-private/blob/11d12402a60c9cd0a1d9302309afb0314c4796a4/apps/apple/Sources/LorvexSystemIntents/UpdateLorvexTaskIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahAddMaktabahNote",
+      "identifier": "com.davidpovarsky.chavrusatext.AddMaktabahNoteIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AddMaktabahNoteIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahAskMaktabahPassage",
+      "identifier": "com.davidpovarsky.chavrusatext.AskMaktabahPassageIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AskMaktabahPassageIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Hanlin/Intents/AskMaktabahPassageIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahFilterLibrary",
+      "identifier": "com.davidpovarsky.chavrusatext.FilterLibraryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register FilterLibraryIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibraryQueryIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahFindMaktabahBooks",
+      "identifier": "com.davidpovarsky.chavrusatext.FindMaktabahBooksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register FindMaktabahBooksIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahGetMaktabahContents",
+      "identifier": "com.davidpovarsky.chavrusatext.GetMaktabahContentsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetMaktabahContentsIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahGetMaktabahPassageText",
+      "identifier": "com.davidpovarsky.chavrusatext.GetMaktabahPassageTextIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetMaktabahPassageTextIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahGetMaktabahRelatedSources",
+      "identifier": "com.davidpovarsky.chavrusatext.GetMaktabahRelatedSourcesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetMaktabahRelatedSourcesIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahGetOriginalSearchLink",
+      "identifier": "com.davidpovarsky.chavrusatext.GetOriginalSearchLinkIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetOriginalSearchLinkIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahListMaktabahBooks",
+      "identifier": "com.davidpovarsky.chavrusatext.ListMaktabahBooksIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ListMaktabahBooksIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahLoadNextOriginalSearchPage",
+      "identifier": "com.davidpovarsky.chavrusatext.LoadNextOriginalSearchPageIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register LoadNextOriginalSearchPageIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenAnnotationEditor",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenAnnotationEditorIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenAnnotationEditorIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationEditorIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenBookAtLocation",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenBookAtLocationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenBookAtLocationIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenCommentaryAtLocation",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenCommentaryAtLocationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenCommentaryAtLocationIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenLibraryBookInformation",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenLibraryBookInformationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenLibraryBookInformationIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeBookInfoIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenNativeDestination",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenNativeDestinationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenNativeDestinationIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeDestinationIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenReaderContents",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenReaderContentsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenReaderContentsIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenReaderTab",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenReaderTabIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenReaderTabIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderTabIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenReadingHistory",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenReadingHistoryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenReadingHistoryIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenSettingsSection",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenSettingsSectionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenSettingsSectionIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeFeatureIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenStudyProfile",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenStudyProfileIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenStudyProfileIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahOpenStudyTabGroup",
+      "identifier": "com.davidpovarsky.chavrusatext.OpenStudyTabGroupIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenStudyTabGroupIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeWorkspaceSelectionIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahPrepareReaderNoteDraft",
+      "identifier": "com.davidpovarsky.chavrusatext.PrepareReaderNoteDraftIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register PrepareReaderNoteDraftIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeReaderToolIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahResolveMaktabahReference",
+      "identifier": "com.davidpovarsky.chavrusatext.ResolveMaktabahReferenceIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ResolveMaktabahReferenceIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahResumeHistoryReading",
+      "identifier": "com.davidpovarsky.chavrusatext.ResumeHistoryReadingIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ResumeHistoryReadingIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryReaderIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealAnnotation",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealAnnotationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealAnnotationIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeAnnotationSelectionIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealFavoriteRecord",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealFavoriteRecordIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealFavoriteRecordIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealHistoryEntry",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealHistoryEntryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealHistoryEntryIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeHistoryRecordIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealInspectorSelection",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealInspectorSelectionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealInspectorSelectionIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeInspectorSelectionIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealLibraryItem",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealLibraryItemIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealLibraryItemIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeLibrarySelectionIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealLoadedSearchResult",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealLoadedSearchResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealLoadedSearchResultIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchContinuationIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealSavedResult",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealSavedResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealSavedResultIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahRevealSavedResultsFolder",
+      "identifier": "com.davidpovarsky.chavrusatext.RevealSavedResultsFolderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RevealSavedResultsFolderIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSavedResultIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahSearchMaktabahLibrary",
+      "identifier": "com.davidpovarsky.chavrusatext.SearchMaktabahLibraryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SearchMaktabahLibraryIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahSetMaktabahBookFavorite",
+      "identifier": "com.davidpovarsky.chavrusatext.SetMaktabahBookFavoriteIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SetMaktabahBookFavoriteIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahSetMaktabahPassageFavorite",
+      "identifier": "com.davidpovarsky.chavrusatext.SetMaktabahPassageFavoriteIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SetMaktabahPassageFavoriteIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "maktabahShowSearchResults",
+      "identifier": "com.davidpovarsky.chavrusatext.ShowSearchResultsIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register ShowSearchResultsIntent for Maktabah in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Maktabah/blob/4003f1d98d018d33122ab774496b1231e8aba254/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeSearchIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinAwaitInvocationResult",
+      "identifier": "com.itorah.hanlinminiapps.HanlinAwaitInvocationResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinAwaitInvocationResultIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinCancelInvocation",
+      "identifier": "com.itorah.hanlinminiapps.HanlinCancelInvocationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinCancelInvocationIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinGetInvocationResult",
+      "identifier": "com.itorah.hanlinminiapps.HanlinGetInvocationResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinGetInvocationResultIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinInvokeScriptAction",
+      "identifier": "com.itorah.hanlinminiapps.HanlinInvokeScriptActionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinInvokeScriptActionIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinPrepareMiniAppShare",
+      "identifier": "com.itorah.hanlinminiapps.HanlinPrepareMiniAppShareIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinPrepareMiniAppShareIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/28d2dc4ba4ebbb91f540b7cf12a424bf7803253f/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinRefreshInvocationSnippet",
+      "identifier": "com.itorah.hanlinminiapps.HanlinRefreshInvocationSnippetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinRefreshInvocationSnippetIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinRunMiniAppShortcut",
+      "identifier": "com.itorah.hanlinminiapps.HanlinRunMiniAppShortcutIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinRunMiniAppShortcutIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai-private/blob/9026630f5c2f1e3e6d1cca95d5ba946e70206b70/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinRunScriptAction",
+      "identifier": "com.itorah.hanlinminiapps.HanlinRunScriptActionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinRunScriptActionIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "miniappsHanlinShowMiniAppSnippet",
+      "identifier": "com.itorah.hanlinminiapps.HanlinShowMiniAppSnippetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register HanlinShowMiniAppSnippetIntent for Hanlin MiniApps in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/hanlin-ai/blob/ca71b8d8111f62ad79ae8ed393f040897166ad1a/Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "nivOpenNivTemplateLibrary",
+      "identifier": "com.itorah.niv.OpenNivTemplateLibraryIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenNivTemplateLibraryIntent for Niv in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/iikb/blob/bfa3d1134dd2d0773a9381fe4149f71858eca4b5/App/Settings/OpenNivTemplateLibraryIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "notebookAppleNotesNotification",
+      "identifier": "com.davidpovarsky.NotebookHebrew.AppleNotesNotificationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AppleNotesNotificationIntent for Notebook in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Notebook/AppleNotesSyncIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "notebookAppleNotesSync",
+      "identifier": "com.davidpovarsky.NotebookHebrew.AppleNotesSyncIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register AppleNotesSyncIntent for Notebook in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Notebook/AppleNotesSyncIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "notebookNewNote",
+      "identifier": "com.davidpovarsky.NotebookHebrew.NewNoteIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register NewNoteIntent for Notebook in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Packages/NotebookKit/Sources/NotebookCapture/NewNoteIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "notebookITorahBridge",
+      "identifier": "com.davidpovarsky.NotebookHebrew.iTorahBridgeIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahBridgeIntent for Notebook in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/notebook-hebrew/blob/260cf0273b7fe12a08efc7a8687a0a3a11eecdb4/Notebook/HostBindings.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "settingsGetPendingSMCPRequest",
+      "identifier": "com.itorah.settings.GetPendingSMCPRequestIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetPendingSMCPRequestIntent for iTorah Settings in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "settingsRegisterSMCPShortcut",
+      "identifier": "com.itorah.settings.RegisterSMCPShortcutIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register RegisterSMCPShortcutIntent for iTorah Settings in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "settingsSubmitSMCPResult",
+      "identifier": "com.itorah.settings.SubmitSMCPResultIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SubmitSMCPResultIntent for iTorah Settings in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "settingsSyncSMCPManifest",
+      "identifier": "com.itorah.settings.SyncSMCPManifestIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SyncSMCPManifestIntent for iTorah Settings in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "settingsSyncSMCPServer",
+      "identifier": "com.itorah.settings.SyncSMCPServerIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register SyncSMCPServerIntent for iTorah Settings in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/ITorahSMCPIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "settingsITorahBridge",
+      "identifier": "com.itorah.settings.iTorahBridgeIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register iTorahBridgeIntent for iTorah Settings in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Settings-iOS/blob/d70bc50df7e600141dd5b65e0a25cb2463989c6b/PublicSettings/Integrations/HostBindings.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "zmanimGetZmanim",
+      "identifier": "com.itorah.zmanim.GetZmanimIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register GetZmanimIntent for Zmanim in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Zmanim-iOS/blob/ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7/Sources/App/GetZmanimIntent.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "zmanimOpenZmanim",
+      "identifier": "com.itorah.zmanim.OpenZmanimIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "internal/shortcuttemplates/catalog.json",
+        "shortcut_templates.go"
+      ],
+      "firstForkCommit": "19ad14ac00e4189e70f84543131988e09fe5f1c9",
+      "change": "Register OpenZmanimIntent for Zmanim in the shared compiler and template catalog.",
+      "reason": "Typed App Intent binding for authoring Shortcuts.",
+      "evidence": "https://github.com/davidpovarsky/Zmanim-iOS/blob/ab57f0e3a55083aba97e3f55f8e2c7fafe139eb7/Sources/Shared/AppIntents.swift",
+      "notes": [
+        "Host binding derived from app sources. Device execution unverified."
+      ],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [

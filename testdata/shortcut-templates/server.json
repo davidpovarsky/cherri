@@ -1,0 +1,29 @@
+{
+  "kind": "smcp-server",
+  "title": "Lorvex",
+  "options": [
+    {
+      "name": "find_tasks",
+      "description": "Search tasks",
+      "actions": [
+        {
+          "id": "lorvex.SearchLorvexTasksIntent",
+          "args": [
+            {
+              "argument": "query"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list_tags",
+      "description": "List tags",
+      "actions": [
+        {
+          "id": "lorvex.ListLorvexTagsIntent"
+        }
+      ]
+    }
+  ]
+}

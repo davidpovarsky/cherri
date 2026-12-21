@@ -25,14 +25,15 @@ type mobileDocumentContext struct {
 }
 
 type mobileDocumentCompileRequest struct {
-	Source                  string                 `json:"source"`
-	Name                    string                 `json:"name"`
-	Mode                    string                 `json:"mode"`
-	BuildProfile            BuildProfile           `json:"buildProfile"`
-	Signed                  bool                   `json:"signed"`
-	Document                *mobileDocumentContext `json:"document,omitempty"`
-	PreviewSourceMapVersion int                    `json:"previewSourceMapVersion,omitempty"`
-	DeriveUUIDs             bool                   `json:"deriveUUIDs,omitempty"`
+	Source                      string                 `json:"source"`
+	Name                        string                 `json:"name"`
+	Mode                        string                 `json:"mode"`
+	BuildProfile                BuildProfile           `json:"buildProfile"`
+	Signed                      bool                   `json:"signed"`
+	Document                    *mobileDocumentContext `json:"document,omitempty"`
+	PreviewSourceMapVersion     int                    `json:"previewSourceMapVersion,omitempty"`
+	PreviewNavigationMapVersion int                    `json:"previewNavigationMapVersion,omitempty"`
+	DeriveUUIDs                 bool                   `json:"deriveUUIDs,omitempty"`
 }
 
 func validateMobileDocumentContext(document *mobileDocumentContext) error {
@@ -69,7 +70,7 @@ func compileDocumentForMobile(requestJSON string) mobileCompileResponse {
 	}
 	return compileForMobileDocumentWithOptions(request.Source, request.Name, request.Mode, request.Signed,
 		CompileOptions{BuildProfile: request.BuildProfile, PreviewSourceMapVersion: request.PreviewSourceMapVersion,
-			DeriveUUIDs: request.DeriveUUIDs}, request.Document)
+			DeriveUUIDs: request.DeriveUUIDs, PreviewNavigationMapVersion: request.PreviewNavigationMapVersion}, request.Document)
 }
 
 // The existing bounded cache is shared with language-service analysis.

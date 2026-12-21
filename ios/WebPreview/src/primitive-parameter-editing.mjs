@@ -23,6 +23,33 @@ export function primitiveParameterPresentation(actionIdentifier, key, value) {
   return { raw, display: raw + suffix, suffix };
 }
 
+export function parseNumericParameterEdit(edited, valueType) {
+  const text = edited.trim();
+  if (!text) {
+    return null;
+  }
+
+  const number = Number(text);
+  if (valueType !== 'integer') {
+    return Number.isFinite(number) ? number : null;
+  }
+  if (!Number.isSafeInteger(number)) {
+    return null;
+  }
+
+  const decimal = /^[+-]?(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i.exec(text);
+  if (!decimal) {
+    // The remaining Number spellings are binary, octal or hexadecimal integers.
+    return number;
+  }
+  const [, whole, fraction = '', exponent = '0'] = decimal;
+  const lastNonzeroDigit = /^\d*[1-9]/.exec(whole + fraction)?.[0].length ?? 0;
+  const decimalPoint = whole.length + Number(exponent);
+
+  // A nonzero digit after the shifted point indicates a rounded or underflowed fraction.
+  return lastNonzeroDigit > 0 && lastNonzeroDigit > decimalPoint ? null : number;
+}
+
 /** A repeated value is not enough to identify which parameter owns a DOM node. */
 export function uniquePrimitiveContainer(candidates, used, presentation) {
   const matches = candidates.filter((element) =>
