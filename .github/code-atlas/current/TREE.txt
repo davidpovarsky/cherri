@@ -1,0 +1,746 @@
+# cherri · supplementary/native-editor-accessibility-labels-67096aab · 67a4d4e4f3 · 3041 tracked paths (synced 2026-12-21)
+
+.agents/  (16)
+  .agents/agents/  (7)
+  .agents/roles/  (7)
+  .agents/rules/  (1)
+  .agents/skills/  (1)
+    .agents/skills/asana-team-coordination/  (1)
+.codex/  (7)
+  .codex/agents/  (7)
+.gitattributes
+.github/  (25)
+  .github/ISSUE_TEMPLATE/  (1)
+  .github/workflows/  (23)
+.gitignore
+AGENTS.md
+CLAUDE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+EVIDENCE_ARCHIVE.md
+GEMINI.md
+LICENSE
+PROJECT_BOARD.md
+ReadMe.md
+action.go
+action_parity_test.go
+actions/  (25)
+actions_catalog.go
+actions_catalog_test.go
+actions_std.go
+app_intent_test.go
+architecture_cutover_test.go
+archive_format_codec.go
+archive_format_codec_test.go
+args.go
+assets/  (1)
+automations.go
+backend_recovery_red_test.go
+build_profile.go
+build_profile_test.go
+builtin_actions_native_test.go
+cache_blocks_legacy.go
+cache_values_legacy.go
+cache_values_legacy_test.go
+cherri_test.go
+cmd/  (3)
+  cmd/cherri-migrate/  (3)
+codec_matrix_test.go
+compiler_isolation_test.go
+compiler_state.go
+control_flow_matrix_test.go
+copy_paste.go
+core_variant_test.go
+date_field_codec.go
+debug_export.go
+debug_export_metadata.go
+debug_export_payload.go
+debug_export_source_events.go
+debug_labels.go
+debug_labels_test.go
+debug_source_events.go
+debug_source_provenance.go
+debug_stdlib.go
+debug_stdlib_test.go
+debug_timer_native_test.go
+decomp_includes_test.go
+decompile.go
+defects_repro_test.go
+derived_uuid_test.go
+docs.go
+docs/  (371)
+  docs/ai-team/  (76)
+    docs/ai-team/evidence/  (50)
+    docs/ai-team/handoffs/  (17)
+  docs/apple-runtime/  (182)
+    docs/apple-runtime/cherri-debug/  (1)
+    docs/apple-runtime/macos-26/  (18)
+    docs/apple-runtime/macos-27/  (33)
+    docs/apple-runtime/native-boolean-control-mode-20261204/  (2)
+    docs/apple-runtime/native-group-layout-parity-20261204/  (1)
+    docs/apple-runtime/p10/  (29)
+    docs/apple-runtime/p10r15/  (40)
+    docs/apple-runtime/p10r6/  (4)
+    docs/apple-runtime/p10r7/  (5)
+    docs/apple-runtime/triggers-27/  (46)
+  docs/architecture/  (6)
+  docs/language-v2/  (101)
+    docs/language-v2/evidence/  (44)
+docs_examples_test.go
+edit_cli_adapter.go
+embedded.go
+embedded_assets.go
+enum_action_test.go
+exact_text_snapshot_binding.go
+flake.lock
+flake.nix
+fork_negative_test.go
+fork_provenance_test.go
+fork_roundtrip_test.go
+function_usage_scan_test.go
+functions.go
+generated_action_identity.go
+generated_uuid.go
+glyphs.go
+go.mod
+go.sum
+hybrid_import.go
+import.go
+import_fidelity.go
+import_provenance.go
+import_provenance_oracle_nopatch.go
+import_provenance_restore.go
+includes.go
+internal/  (350)
+  internal/icloudshortcut/  (2)
+  internal/language/  (305)
+    internal/language/analysis/  (52)
+    internal/language/assets/  (2)
+    internal/language/backend/  (26)
+    internal/language/enums/  (1)
+    internal/language/ir/  (3)
+    internal/language/lower/  (69)
+    internal/language/lsp/  (7)
+    internal/language/migrate/  (12)
+    internal/language/modules/  (4)
+    internal/language/protocol/  (4)
+    internal/language/schema/  (59)
+    internal/language/service/  (26)
+    internal/language/source/  (2)
+    internal/language/syntax/  (27)
+    internal/language/types/  (8)
+    internal/language/workspace/  (3)
+  internal/shortcutcompare/  (43)
+    internal/shortcutcompare/testdata/  (24)
+ios/  (305)
+  ios/CherriApp/  (181)
+    ios/CherriApp/App/  (4)
+    ios/CherriApp/Compiler/  (2)
+    ios/CherriApp/Diagnostics/  (3)
+    ios/CherriApp/Documentation/  (3)
+    ios/CherriApp/Documents/  (2)
+    ios/CherriApp/Editor/  (13)
+    ios/CherriApp/Preview/  (20)
+    ios/CherriApp/Resources/  (134)
+  ios/CherriTests/  (38)
+  ios/CherriUITests/  (16)
+  ios/DependencyPatches/  (3)
+    ios/DependencyPatches/CodeEditorView/  (3)
+  ios/NativeActionPaletteAcceptance/  (1)
+  ios/NativePreviewControlAcceptance/  (1)
+  ios/NativeRichVariableAcceptance/  (1)
+  ios/NativeSourceParameterLocalizationAcceptance/  (1)
+  ios/NativeWorkspaceAcceptance/  (1)
+  ios/TestFixtures/  (2)
+  ios/TestSupport/  (1)
+  ios/WebPreview/  (7)
+    ios/WebPreview/src/  (2)
+    ios/WebPreview/tests/  (1)
+  ios/scripts/  (44)
+ios_bridge.go
+ios_bridge_matrix_test.go
+json_numeric_fidelity_test.go
+language_backend_adapter.go
+language_backend_session.go
+language_cli_adapter.go
+language_emit_adapter.go
+language_emit_adapter_test.go
+language_filter_adapter.go
+language_platform_version_adapter.go
+language_quantity_adapter.go
+language_registry_adapter.go
+language_typed_literal_adapter.go
+language_value_adapter.go
+legacy_compound_reference.go
+legacy_conditional_compound.go
+legacy_conditional_inputs.go
+legacy_content_inputs.go
+legacy_inline_arguments.go
+legacy_loop_reference_test.go
+legacy_output_transaction.go
+legacy_preview_source_edit.go
+legacy_preview_source_mapping.go
+literal_container_binding.go
+literal_text_carrier_binding.go
+main.go
+metadata_matrix_test.go
+mobile_compiler.go
+mobile_document_context.go
+mobile_language_service.go
+mobile_source_symbols.go
+modules_test.go
+modules_verification_test.go
+native_action_envelope.go
+native_action_result_binding.go
+native_aggrandizement_fields.go
+native_document_legacy.go
+native_test.go
+native_text_parameter_test.go
+native_trigger_acceptance_test.go
+native_trigger_admission_test.go
+native_trigger_advanced_test.go
+native_trigger_complete_test.go
+native_trigger_date_serialization_test.go
+native_trigger_decompile.go
+native_trigger_decompile_identity_test.go
+native_trigger_decompile_metadata_test.go
+native_trigger_decompile_platform_test.go
+native_trigger_decompile_test.go
+native_trigger_input.go
+native_trigger_input_test.go
+native_trigger_location_test.go
+native_verification_test.go
+natural_quantity_import_test.go
+output.go
+p10_catalog_execution_test.go
+p10_catalog_identifier_observer_test.go
+p10_compiler_bugfixes_test.go
+p10_compiler_serialization_test.go
+p10_http_json_oracle_test.go
+p10_http_json_test.go
+p10_independent_oracle_test.go
+p10_native_specimen_test.go
+p10_ssot_propagation_test.go
+p10_structural_roundtrip_test.go
+p10r10_corpus_gate_test.go
+p10r10_corpus_test.go
+p10r10_semantic_hybrid_test.go
+p10r2_adversarial_test.go
+p10r8_fidelity_test.go
+p10r9_hybrid_test.go
+p10r_acceptance_test.go
+p11_wire_fidelity_test.go
+p12_baseline_truth_test.go
+p12_complex_params_test.go
+p12_control_regions_test.go
+p13_fidelity_promotion_test.go
+p13_simulator_qa_harness_test.go
+p14_simulator_qa_runtime_trace_test.go
+p15_action_declaration_validation_test.go
+p15_actions_app_descriptor_test.go
+p15_asset_authorization_repair_test.go
+p15_asset_dependency_baseline_test.go
+p15_authored_repeat_context_test.go
+p15_backend_import_state_test.go
+p15_backend_state_concurrency_test.go
+p15_backend_state_panic_test.go
+p15_binding_acceptance_test.go
+p15_binding_capture_terminal_test.go
+p15_binding_defaults_acceptance_test.go
+p15_binding_scope_wire_test.go
+p15_binding_service_test.go
+p15_boolean_helper_import_test.go
+p15_brg09_container_test.go
+p15_brg15_joined_transport_test.go
+p15_brg19_safe_import_edit_test.go
+p15_cache_complex_carrier_test.go
+p15_cache_complex_test.go
+p15_cache_date_test.go
+p15_cache_literal_migration_test.go
+p15_cache_nested_lists_test.go
+p15_cache_presence_shapes_test.go
+p15_cache_previous_faults_test.go
+p15_cache_previous_test.go
+p15_cache_repeat_context_test.go
+p15_cache_storage_contract_test.go
+p15_cache_ttl_captures_test.go
+p15_cache_ttl_contract_test.go
+p15_cache_ttl_test.go
+p15_call_acceptance_test.go
+p15_call_order_oracle_test.go
+p15_call_order_test.go
+p15_canonical_source_propagation_test.go
+p15_canonical_variadic_bounds_test.go
+p15_cardinality_acceptance_test.go
+p15_catalog_acceptance_test.go
+p15_checked_compile_contract_test.go
+p15_cli_acceptance_test.go
+p15_cli_build_candidate_test.go
+p15_cli_build_reuse_test.go
+p15_cli_option_values_test.go
+p15_clipboard_action_identity_test.go
+p15_collect_list_boundary_test.go
+p15_collect_native_test.go
+p15_combined_arithmetic_test.go
+p15_combined_capture_order_test.go
+p15_combined_function_defaults_test.go
+p15_combined_function_transport_test.go
+p15_combined_index_arithmetic_test.go
+p15_combined_parameter_forms_test.go
+p15_combined_short_circuit_test.go
+p15_combined_unicode_text_test.go
+p15_combined_value_blocks_test.go
+p15_compiler_macro_catalog_test.go
+p15_compound_native_operands_test.go
+p15_computed_map_keys_recovery_test.go
+p15_computed_map_keys_test.go
+p15_container_order_test.go
+p15_container_shape_acceptance_test.go
+p15_content_conversion_acceptance_test.go
+p15_content_input_test.go
+p15_control_type_acceptance_test.go
+p15_custom_codec_acceptance_test.go
+p15_custom_codec_families_test.go
+p15_custom_output_evidence_test.go
+p15_date_field_codec_test.go
+p15_date_quantity_evidence_test.go
+p15_debug_clear_native_test.go
+p15_debug_currentdate_parity_test.go
+p15_debug_export_file_materialization_test.go
+p15_debug_export_metadata_test.go
+p15_debug_export_payload_test.go
+p15_debug_export_test.go
+p15_debug_source_events_index_test.go
+p15_debug_source_events_test.go
+p15_debug_uuid_identity_test.go
+p15_dedicated53_native_packets_test.go
+p15_dictionary_list_reserved_test.go
+p15_dictionary_list_test.go
+p15_direct_reference_recovery_test.go
+p15_distance_output_evidence_test.go
+p15_documentation_recovery_test.go
+p15_documentation_test.go
+p15_editor_clock_other_test.go
+p15_editor_clock_windows_test.go
+p15_editor_mobile_coordinates_test.go
+p15_editor_performance_test.go
+p15_editor_version_snapshot_test.go
+p15_embedded_asset_acceptance_test.go
+p15_empty_list_test.go
+p15_enum_acceptance_test.go
+p15_enum_registry_test.go
+p15_exhaustive_ast_boundary_test.go
+p15_exhaustive_ast_inventory_test.go
+p15_exhaustive_ast_native_witness_test.go
+p15_exhaustive_ast_type_boundary_test.go
+p15_extracted_atomic_install_test.go
+p15_extracted_install_contract_test.go
+p15_extracted_runtime_pair_test.go
+p15_extracted_selection_test.go
+p15_f01_native_diagnostics_test.go
+p15_f04_canonical_delay_admission_test.go
+p15_f04_explicit_context_test.go
+p15_f04_general_mutable_test.go
+p15_f04_general_promotions_test.go
+p15_f04_local_cell_consumers_test.go
+p15_f04_local_cell_scope_test.go
+p15_f04_loop_cell_count_test.go
+p15_f04_mutable_control_flow_test.go
+p15_f04_mutable_local_alias_test.go
+p15_f04_probe_test.go
+p15_f04_storage_append_test.go
+p15_file_name_binding_probe_test.go
+p15_filter_metadata_test.go
+p15_fn05_combined_transport_test.go
+p15_formatter_acceptance_test.go
+p15_frontend_entrypoint_audit_test.go
+p15_function_acceptance_test.go
+p15_function_array_native_serialization_test.go
+p15_function_caller_input_test.go
+p15_function_default_boundary_test.go
+p15_function_envelope_completeness_test.go
+p15_function_envelope_presence_probe_test.go
+p15_function_envelope_presence_r2_test.go
+p15_function_map_default_effect_test.go
+p15_function_native_oracle_test.go
+p15_function_optional_map_default_test.go
+p15_function_optional_predicate_test.go
+p15_function_optional_presence_test.go
+p15_function_transport_strict_oracle_test.go
+p15_gettype_contract_test.go
+p15_guard_compatibility_test.go
+p15_hybrid_conditions_test.go
+p15_hybrid_native_loop_result_test.go
+p15_hybrid_native_operands_test.go
+p15_hybrid_output_name_presence_test.go
+p15_imported_native_append_oracle_test.go
+p15_imported_native_append_test.go
+p15_imported_presence_demand_test.go
+p15_indexing_acceptance_test.go
+p15_inferred_list_shape_test.go
+p15_install_actual_tools_test.go
+p15_install_identity_contract_test.go
+p15_install_identity_order_test.go
+p15_install_index_and_lock_test.go
+p15_installed_docs_identity_test.go
+p15_intake_acceptance_test.go
+p15_joined_editor_mobile_test.go
+p15_joined_frontend_routes_test.go
+p15_json_list_required_inputs_test.go
+p15_l01_direct_map_graph_test.go
+p15_legacy_assignment_spacing_test.go
+p15_legacy_compound_boundaries_test.go
+p15_legacy_compound_conditions_test.go
+p15_legacy_compound_target_boundary_test.go
+p15_legacy_conditional_inputs_test.go
+p15_legacy_conditional_operands_test.go
+p15_legacy_conditional_snapshot_oracle_test.go
+p15_legacy_constant_snapshot_test.go
+p15_legacy_control_delimiter_test.go
+p15_legacy_inline_test.go
+p15_legacy_math_operand_boundaries_test.go
+p15_legacy_preview_source_mapping_test.go
+p15_legacy_raw_native_numbers_test.go
+p15_legacy_selected_numeric_codec_test.go
+p15_legacy_selector_boundary_test.go
+p15_list_property_import_test.go
+p15_literal_codec_controls_test.go
+p15_literal_collections_acceptance_test.go
+p15_loop_control_acceptance_test.go
+p15_loop_identity_acceptance_test.go
+p15_loop_identity_native_oracle_test.go
+p15_loop_index_native_test.go
+p15_loop_result_empty_inference_test.go
+p15_macro_explicit_output_oracle_test.go
+p15_macro_runtime_fixtures_test.go
+p15_main_output_graph_test.go
+p15_main_output_mode_test.go
+p15_main_output_oracle_controls_test.go
+p15_main_output_oracle_test.go
+p15_main_void_return_test.go
+p15_measure_input_boundary_oracle_test.go
+p15_measure_previous_test.go
+p15_measure_void_controls_test.go
+p15_measure_void_test.go
+p15_menus_asset_fixture_test.go
+p15_metadata_acceptance_test.go
+p15_migration_ambiguous_include_test.go
+p15_migration_atomic_contract_test.go
+p15_migration_include_path_test.go
+p15_migration_native_literal_test.go
+p15_migration_question_target_test.go
+p15_migration_reference_wire_test.go
+p15_migration_structural_acceptance_test.go
+p15_migration_structure_test.go
+p15_mobile_source_symbols_test.go
+p15_module_acceptance_test.go
+p15_module_alias_case_test.go
+p15_module_canonical_alias_test.go
+p15_module_contracts_test.go
+p15_module_std_source_test.go
+p15_n03_exact_region_oracle_test.go
+p15_n03_exact_text_complete_contract_test.go
+p15_n03_exact_text_controls_test.go
+p15_n03_exact_text_correction_controls_test.go
+p15_n03_exact_text_test.go
+p15_n03_explicit_text_input_regression_test.go
+p15_n03_migration_comparison_test.go
+p15_n03_migration_interactions_test.go
+p15_n03_text_equality_diagnostic_test.go
+p15_native_acceptance_test.go
+p15_native_complete_packet_test.go
+p15_native_complete_signing_test.go
+p15_native_complete_supplement_export_test.go
+p15_native_condition_operands_test.go
+p15_native_contract_caller_packets_test.go
+p15_native_contract_runtime_export_test.go
+p15_native_document_context_test.go
+p15_native_envelope_test.go
+p15_native_explicit_signing_export_test.go
+p15_native_flow_contract_export_test.go
+p15_native_loop_contract_export_test.go
+p15_native_metadata_test.go
+p15_native_numeric_contract_export_test.go
+p15_native_output_name_test.go
+p15_native_parameter_presence_test.go
+p15_native_paths_gate_test.go
+p15_native_rp12_original_export_test.go
+p15_native_typed_default_export_test.go
+p15_negated_predicates_test.go
+p15_nested_list_analysis_boundary_test.go
+p15_nested_list_native_probe_test.go
+p15_nil_clear_probe_test.go
+p15_nil_migration_test.go
+p15_none_clear_boundary_test.go
+p15_number_coercion_control_test.go
+p15_number_text_acceptance_test.go
+p15_numeric_fraction_acceptance_test.go
+p15_numeric_list_test.go
+p15_opaque_type_acceptance_test.go
+p15_optional_artifact_gate_test.go
+p15_optional_binding_presence_test.go
+p15_optional_dictionary_index_boundary_test.go
+p15_optional_dictionary_oracle_test.go
+p15_optional_dictionary_presence_test.go
+p15_optional_forwarding_oracle_test.go
+p15_optional_forwarding_test.go
+p15_optional_index_oracle_test.go
+p15_optional_index_presence_test.go
+p15_optional_loop_boundary_test.go
+p15_optional_mutable_presence_test.go
+p15_optional_native_diagnostic_test.go
+p15_optional_owned_selection_graph_test.go
+p15_optional_presence_acceptance_test.go
+p15_optional_presence_demand_test.go
+p15_optional_presence_implicit_test.go
+p15_optional_transport_boundary_test.go
+p15_optional_type_alias_test.go
+p15_optional_value_join_boundary_test.go
+p15_optional_value_join_consumers_test.go
+p15_optional_value_join_graph_test.go
+p15_optional_value_join_semantics_test.go
+p15_output_signing_contract_test.go
+p15_output_signing_security_test.go
+p15_paginate_callback_contract_test.go
+p15_paginate_callback_test.go
+p15_paginate_headers_test.go
+p15_paginate_modes_header_origin_test.go
+p15_paginate_modes_identity_test.go
+p15_paginate_modes_reject_test.go
+p15_paginate_modes_test.go
+p15_paginate_repeat_context_test.go
+p15_paginate_result_oracle_test.go
+p15_paginate_selection_test.go
+p15_paginate_selector_cache_integration_test.go
+p15_paginate_selector_test.go
+p15_paginate_test.go
+p15_parse_diagnostic_codes_test.go
+p15_parser_acceptance_test.go
+p15_platform_version_acceptance_test.go
+p15_preview_source_mapping_contract_test.go
+p15_preview_source_mapping_controls_test.go
+p15_preview_source_mapping_test.go
+p15_prompt_number_evidence_test.go
+p15_public_frontend_boundary_test.go
+p15_public_parser_route_test.go
+p15_pure_public_gate_test.go
+p15_raw_native_result_test.go
+p15_raw_null_boundary_test.go
+p15_record_acceptance_test.go
+p15_registry_lifetime_test.go
+p15_require_boolean_condition_contract_test.go
+p15_require_boolean_condition_test.go
+p15_require_constant_options_test.go
+p15_rp11_parameter_wire_test.go
+p15_rp20_dynamic_cell_oracle_test.go
+p15_rp20_joined_values_test.go
+p15_rp26_caller_input_void_test.go
+p15_runtime_diagnostic_graph_test.go
+p15_runtime_s01_f01_coverage_test.go
+p15_s01_container_carrier_test.go
+p15_s01_literal_placeholder_test.go
+p15_s01_release_carrier_test.go
+p15_s01_remaining_boundary_test.go
+p15_schema_generation_recovery_test.go
+p15_schema_identity_recovery_test.go
+p15_schema_labels_recovery_test.go
+p15_schema_optional_propagation_test.go
+p15_schema_production_test.go
+p15_scoped_blocks_legacy_test.go
+p15_scoped_blocks_test.go
+p15_scoped_control_results_legacy_test.go
+p15_scoped_typed_parameters_test.go
+p15_scoped_value_transport_test.go
+p15_semantic_typed_list_test.go
+p15_setter_mode_roundtrip_test.go
+p15_short_circuit_local_harness_test.go
+p15_short_circuit_local_test.go
+p15_short_circuit_test.go
+p15_signature_callee_test.go
+p15_signing_atomic_contract_test.go
+p15_signing_explicit_joined_test.go
+p15_skill_acceptance_test.go
+p15_skill_edit_native_graph_test.go
+p15_skill_edit_test.go
+p15_skill_edit_zlive_test.go
+p15_skill_installation_test.go
+p15_skill_packaging_test.go
+p15_skill_signal_test.go
+p15_state_race_disabled_test.go
+p15_state_race_enabled_test.go
+p15_statistic_roundtrip_test.go
+p15_stdfunc_native_test.go
+p15_storage_probe_test.go
+p15_structured_complete_contract_test.go
+p15_supplemental_local_contracts_test.go
+p15_tagged_backend_snapshot_test.go
+p15_tagged_boundary_alignment_test.go
+p15_tagged_carrier_engineering_test.go
+p15_tagged_contextual_field_oracle_test.go
+p15_tagged_contextual_oracle_test.go
+p15_tagged_contextual_transport_test.go
+p15_tagged_control_hardening_test.go
+p15_tagged_control_terminals_test.go
+p15_tagged_count_context_alignment_test.go
+p15_tagged_dictionary_cell_field_test.go
+p15_tagged_function_types_test.go
+p15_tagged_input_wrapper_test.go
+p15_tagged_invalid_producer_test.go
+p15_tagged_loop_payload_test.go
+p15_tagged_native_input_observer_test.go
+p15_tagged_value_cells_test.go
+p15_text_input_carrier_test.go
+p15_typed_capture_acceptance_test.go
+p15_typed_cell_payload_field_test.go
+p15_types_acceptance_test.go
+p15_unary_number_literal_test.go
+p15_unicode_text_acceptance_test.go
+p15_upstream_boundary_test.go
+p15_value_control_function_discovery_test.go
+p15_value_flow_native_test.go
+p15_value_flow_test.go
+p15_variadic_migration_test.go
+p15_variadic_required_test.go
+p15_variadic_structure_test.go
+p15_vcard_tokenstring_test.go
+p15_version_comparison_test.go
+p15_workspace_module_test.go
+packages.go
+paginate_callback.go
+paginate_callback_legacy.go
+paginate_items.go
+paginate_loop_context.go
+paginate_macro.go
+paginate_modes.go
+paginate_selector_legacy.go
+paginate_selector_legacy_control.go
+parser.go
+plist_format.go
+preview_source_mapping.go
+pro01_cache_output_binding_test.go
+pro01_export_redact_unicode_test.go
+pro01_legacy_keyword_boundary_test.go
+pro01_require_numeric_comparison_test.go
+python_cmd.go
+quantity_reference_test.go
+raw_actions.go
+references.go
+require_macro.go
+require_macro_test.go
+require_numeric_comparison.go
+require_type_metadata.go
+reverse_action_registry.go
+runtime_fixtures_test.go
+scoped_blocks_legacy.go
+scripts/  (5)
+search.go
+semantic_compile_errors.go
+semantic_compile_errors_test.go
+semantic_import_native_loop_results.go
+semantic_import_native_operands.go
+semantic_import_planner.go
+setup_question_binding.go
+shared_codec.go
+shared_control.go
+shortcut.go
+shortcutgen.go
+shortcuts/  (2)
+signing.go
+signing_test.go
+simulator_qa_oracle.go
+skills/  (24)
+  skills/cherri-shortcuts/  (24)
+    skills/cherri-shortcuts/agents/  (1)
+    skills/cherri-shortcuts/references/  (5)
+    skills/cherri-shortcuts/scripts/  (16)
+statistics_native_contract_test.go
+stdfunc.cherri
+tagged_native_input_boundary.go
+testdata/  (12)
+  testdata/native-specimens/  (2)
+  testdata/p15-cache-nested-lists/  (3)
+  testdata/p15-debug-export-metadata/  (4)
+    testdata/p15-debug-export-metadata/default/  (4)
+  testdata/p15-debug-export-payloads/  (2)
+    testdata/p15-debug-export-payloads/unredacted/  (2)
+  testdata/p15/  (1)
+tests/  (240)
+  tests/differential_30/  (111)
+    tests/differential_30/frozen_legacy/  (6)
+    tests/differential_30/legacy/  (39)
+    tests/differential_30/quantity_runtime/  (6)
+    tests/differential_30/text_runtime/  (7)
+    tests/differential_30/v2/  (39)
+  tests/fixtures/  (1)
+  tests/ipad_acceptance/  (10)
+  tests/language-v2/  (41)
+  tests/lumen/  (3)
+  tests/native-runtime/  (1)
+  tests/runtime_poc/  (12)
+    tests/runtime_poc/ImportHelper/  (3)
+text_parameter_codec.go
+third_party/  (64)
+  third_party/go-plist/  (64)
+    third_party/go-plist/.github/  (1)
+    third_party/go-plist/cmd/  (7)
+    third_party/go-plist/internal/  (1)
+    third_party/go-plist/testdata/  (11)
+token.go
+toolkit.go
+toolkit_columns_test.go
+tools/  (1011)
+  tools/actions-app/  (12)
+    tools/actions-app/source/  (3)
+    tools/actions-app/tests/  (4)
+  tools/ai-team/  (1)
+  tools/ci-test-discovery/  (2)
+  tools/ci/  (5)
+    tools/ci/distinct_functions/  (1)
+    tools/ci/native_complete/  (4)
+  tools/inventory/  (2)
+  tools/ios-runtime-verifier/  (3)
+  tools/language-acceptance/  (290)
+    tools/language-acceptance/testdata/  (5)
+  tools/language-ai-eval/  (23)
+    tools/language-ai-eval/testdata/  (4)
+  tools/language-docs/  (5)
+  tools/language-migrate/  (2)
+  tools/language-schema/  (3)
+  tools/language-stdlib/  (1)
+  tools/legacy-parity/  (8)
+  tools/p10r15/  (86)
+    tools/p10r15/fixtures/  (3)
+    tools/p10r15/testdata/  (3)
+  tools/p10r3/  (14)
+  tools/p10r6/  (1)
+  tools/p10r7/  (5)
+  tools/pure-pack-dates/  (12)
+    tools/pure-pack-dates/fixtures/  (5)
+  tools/pure-pack-notes/  (13)
+    tools/pure-pack-notes/fixtures/  (5)
+  tools/pure-pack-setters/  (22)
+    tools/pure-pack-setters/evidence/  (11)
+    tools/pure-pack-setters/fixtures/  (6)
+  tools/pure-pack-switches/  (13)
+    tools/pure-pack-switches/fixtures/  (6)
+  tools/pure-pack-urls/  (12)
+    tools/pure-pack-urls/fixtures/  (5)
+  tools/pure_remote/  (15)
+    tools/pure_remote/fixtures/  (8)
+  tools/shortcut-corpus/  (22)
+    tools/shortcut-corpus/scripts/  (1)
+    tools/shortcut-corpus/testdata/  (3)
+  tools/shortcut-runtime/  (38)
+    tools/shortcut-runtime/jxa/  (7)
+    tools/shortcut-runtime/tests/  (4)
+  tools/shortcuts-simulator-qa/  (401)
+    tools/shortcuts-simulator-qa/XcodeProject/  (32)
+    tools/shortcuts-simulator-qa/fixtures/  (128)
+    tools/shortcuts-simulator-qa/testdata/  (9)
+    tools/shortcuts-simulator-qa/tests/  (1)
+typed_array_value.go
+upstream_rehearsal_test.go
+value_constructor_arguments.go
+value_constructor_validation_test.go
+variables.go
+version.go
