@@ -1,0 +1,155 @@
+path	size	category
+.agents/agents/dana.md	878	תיעוד
+.agents/agents/eitan.md	878	תיעוד
+.agents/agents/maya.md	847	תיעוד
+.agents/agents/noam.md	856	תיעוד
+.agents/agents/roni.md	880	תיעוד
+.agents/agents/tomer.md	858	תיעוד
+.agents/agents/yael.md	847	תיעוד
+.agents/roles/dana.md	873	תיעוד
+.agents/roles/eitan.md	855	תיעוד
+.agents/roles/maya.md	858	תיעוד
+.agents/roles/noam.md	858	תיעוד
+.agents/roles/roni.md	882	תיעוד
+.agents/roles/tomer.md	851	תיעוד
+.agents/roles/yael.md	860	תיעוד
+.agents/rules/ai-team-router.md	2088	תיעוד
+.agents/skills/asana-team-coordination/SKILL.md	2230	תיעוד
+.codex/agents/dana.toml	758	בנייה וכלים
+.codex/agents/eitan.toml	775	בנייה וכלים
+.codex/agents/maya.toml	716	בנייה וכלים
+.codex/agents/noam.toml	737	בנייה וכלים
+.codex/agents/roni.toml	771	בנייה וכלים
+.codex/agents/tomer.toml	739	בנייה וכלים
+.codex/agents/yael.toml	746	בנייה וכלים
+.github/FUNDING.yml	943	בנייה וכלים
+.github/ISSUE_TEMPLATE/bug_report.md	752	בנייה וכלים
+.github/workflows/build-test.yml	1465	בנייה וכלים
+.github/workflows/cherri-shortcut-builder.yml	5086	בנייה וכלים
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/live-activity-bridge.yml	1494	בנייה וכלים
+.github/workflows/lumen-kilo-diagnostics.yml	612	בנייה וכלים
+.github/workflows/lumen-kilo-smoke.yml	823	בנייה וכלים
+.github/workflows/sign-apple-shortcut.yml	1128	בנייה וכלים
+.gitignore	962	משאבים ונכסים
+AGENTS.md	30945	תיעוד
+CLAUDE.md	28779	תיעוד
+CODE_ATLAS.md	6335	תיעוד
+CODE_OF_CONDUCT.md	1466	תיעוד
+CONTRIBUTING.md	8669	תיעוד
+EVIDENCE_ARCHIVE.md	1229	תיעוד
+GEMINI.md	4421	תיעוד
+LICENSE	18092	משאבים ונכסים
+PROJECT_BOARD.md	2585	תיעוד
+ReadMe.md	6394	תיעוד
+action.go	37001	מימוש
+actions/a11y.cherri	4487	משאבים ונכסים
+actions/basic.cherri	7024	משאבים ונכסים
+actions/calendar.cherri	5531	משאבים ונכסים
+actions/contacts.cherri	2345	משאבים ונכסים
+actions/crypto.cherri	529	משאבים ונכסים
+actions/device.cherri	4183	משאבים ונכסים
+actions/documents.cherri	5532	משאבים ונכסים
+actions/dropbox.cherri	640	משאבים ונכסים
+actions/images.cherri	6004	משאבים ונכסים
+actions/intelligence.cherri	3483	משאבים ונכסים
+actions/location.cherri	3095	משאבים ונכסים
+actions/mac.cherri	2500	משאבים ונכסים
+actions/math.cherri	1767	משאבים ונכסים
+actions/media.cherri	4284	משאבים ונכסים
+actions/music.cherri	2667	משאבים ונכסים
+actions/network.cherri	2213	משאבים ונכסים
+actions/pdf.cherri	837	משאבים ונכסים
+actions/photos.cherri	1585	משאבים ונכסים
+actions/settings.cherri	2138	משאבים ונכסים
+actions/sharing.cherri	1976	משאבים ונכסים
+actions/shortcuts.cherri	979	משאבים ונכסים
+actions/text.cherri	4811	משאבים ונכסים
+actions/translation.cherri	609	משאבים ונכסים
+actions/web.cherri	4511	משאבים ונכסים
+actions_std.go	54299	מימוש
+args.go	4520	מימוש
+assets/cherri_icon.png	66524	משאבים ונכסים
+cherri_test.go	6433	בדיקות
+copy_paste.go	1675	מימוש
+decompile.go	44798	מימוש
+docs.go	2668	מימוש
+docs/ai-team/ASANA_POLICY.md	6473	תיעוד
+docs/ai-team/BRANCH_INTEGRATION.md	1042	תיעוד
+docs/ai-team/PLATFORMS.md	2160	תיעוד
+docs/ai-team/PROJECT_ASSIGNMENTS.md	2998	תיעוד
+docs/ai-team/TASK_HANDOFF_TEMPLATE.md	1449	תיעוד
+docs/ai-team/TEAM.md	6706	תיעוד
+docs/ai-team/VALIDATION.md	1857	תיעוד
+flake.lock	1497	משאבים ונכסים
+flake.nix	1625	משאבים ונכסים
+functions.go	10360	מימוש
+glyphs.go	19617	מימוש
+go.mod	1618	בנייה וכלים
+go.sum	11884	משאבים ונכסים
+import.go	2935	מימוש
+includes.go	5537	מימוש
+main.go	7815	מימוש
+output.go	3828	מימוש
+packages.go	11170	מימוש
+parser.go	45342	מימוש
+raw_actions.go	1792	מימוש
+references.go	5013	מימוש
+scripts/validate-project-board.sh	500	מימוש
+search.go	3471	מימוש
+shortcut.go	10819	מימוש
+shortcutgen.go	34185	מימוש
+shortcuts/mot_getroutes_raw.cherri	1169	משאבים ונכסים
+signing.go	4704	מימוש
+stdlib.cherri	606	משאבים ונכסים
+tests/a11y.cherri	912	בדיקות
+tests/ai.cherri	2325	בדיקות
+tests/arrays.cherri	2022	בדיקות
+tests/conditionals.cherri	2666	בדיקות
+tests/control-flow-output.cherri	1166	בדיקות
+tests/copy-paste.cherri	505	בדיקות
+tests/crypto.cherri	1154	בדיקות
+tests/date-comparisons.cherri	1646	בדיקות
+tests/decomp-expected.cherri	747	בדיקות
+tests/decomp-me.plist	33054	בדיקות
+tests/definitions.cherri	294	בדיקות
+tests/dictionary.cherri	2662	בדיקות
+tests/empty-types.cherri	160	בדיקות
+tests/enum.cherri	253	בדיקות
+tests/functions.cherri	3196	בדיקות
+tests/getas-typecast.cherri	1007	בדיקות
+tests/globals.cherri	508	בדיקות
+tests/hello-world.cherri	223	בדיקות
+tests/images.cherri	304	בדיקות
+tests/import-questions.cherri	167	בדיקות
+tests/include-actions.cherri	89	בדיקות
+tests/include.cherri	87	בדיקות
+tests/includes.cherri	89	בדיקות
+tests/lumen/diagnostics_note.md	116	בדיקות
+tests/lumen/kilo_compare.py	3068	בדיקות
+tests/lumen/kilo_smoke.py	2401	בדיקות
+tests/math.cherri	1176	בדיקות
+tests/measurements.cherri	208	בדיקות
+tests/menus.cherri	716	בדיקות
+tests/nil.cherri	244	בדיקות
+tests/numbers.cherri	1328	בדיקות
+tests/qty-color.cherri	411	בדיקות
+tests/raw-action-variable-values.cherri	624	בדיקות
+tests/raw-action.cherri	168	בדיקות
+tests/repeats.cherri	3475	בדיקות
+tests/shortcuts.cherri	153	בדיקות
+tests/smol.cherri	302	בדיקות
+tests/split-screen.cherri	217	בדיקות
+tests/standard.cherri	353	בדיקות
+tests/text.cherri	2222	בדיקות
+tests/toggle-set.cherri	449	בדיקות
+tests/types.cherri	153	בדיקות
+tests/variable-interpolation-utf16.cherri	1606	בדיקות
+tests/variables.cherri	1584	בדיקות
+tests/web.cherri	1679	בדיקות
+tests/zz-action-identifiers.cherri	538	בדיקות
+token.go	3320	מימוש
+toolkit.go	12165	מימוש
+tools/ai-team/ensure-team.ps1	1793	משאבים ונכסים
+variables.go	5397	מימוש
+version.go	179	מימוש

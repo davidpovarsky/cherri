@@ -1,5 +1,80 @@
 # Cherri · שפת קיצורים
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/cherri` · **ענף:** `main` · **בסיס מסונכרן:** `382c20ef2e07` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `154` · **תיקיות קוד:** `3`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .agents/  (16)
+  .codex/  (7)
+  .github/  (9)
+  .gitignore
+  AGENTS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  CODE_OF_CONDUCT.md
+  CONTRIBUTING.md
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  LICENSE
+  PROJECT_BOARD.md
+  ReadMe.md
+  action.go
+  actions/  (24)
+  actions_std.go
+  args.go
+  assets/  (1)
+  cherri_test.go
+  copy_paste.go
+  decompile.go
+  docs/  (7)
+  docs.go
+  flake.lock
+  flake.nix
+  functions.go
+  glyphs.go
+  go.mod
+  go.sum
+  import.go
+  includes.go
+  main.go
+  output.go
+  packages.go
+  parser.go
+  raw_actions.go
+  references.go
+  scripts/  (1)
+  search.go
+  shortcut.go
+  shortcutgen.go
+  shortcuts/  (1)
+  signing.go
+  stdlib.cherri
+  tests/  (46)
+  token.go
+  toolkit.go
+  tools/  (1)
+  variables.go
+  version.go
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 47 | `cherri_test.go` · `tests/a11y.cherri` |
+| משאבים ונכסים | 33 | `.gitignore` · `LICENSE` |
+| תיעוד | 32 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| מימוש | 25 | `action.go` · `actions_std.go` |
+| בנייה וכלים | 17 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
