@@ -1,0 +1,6 @@
+#include '../Maps.cherri'
+// Synthetic wire producer; no claim that this text is a Maps entity or array.
+const mapsSeed = "synthetic Maps collection"
+const startedNavigation = pureStartMapsNavigation(pureMapsDescriptorStartNavigationIntent, mapsSeed, mapsSeed, pureMapsTransportationWalking, mapsSeed)
+const updatedNavigation = pureUpdateMapsNavigation(pureMapsDescriptorUpdateNavigationIntent, startedNavigation, mapsSeed)
+const shownPlacesAnchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, mapsSeed, mapsSeed, "he")

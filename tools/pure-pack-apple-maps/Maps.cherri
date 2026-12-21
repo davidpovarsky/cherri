@@ -1,0 +1,46 @@
+// Standalone Maps declarations for the unchanged original Pure compiler.
+// Exact descriptors and literal transport options use original #ref syntax.
+// Array/entity arguments require actual earlier named output references.
+// Every call requires its own const identity binding. The Show Places binding
+// is an unused native-void identity anchor: no later consumer is permitted.
+// Mandatory verify_maps.py checks original unsigned bytes before publication.
+
+action 'com.apple.Maps.MapsShowPlacesInAppIntent' pureShowPlacesInMaps(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable places: 'places',
+    variable attributes: 'attributes',
+    text languageId: 'languageId'
+)
+
+action 'com.apple.Maps.StartNavigationIntent' pureStartMapsNavigation(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable origin: 'origin',
+    variable destinations: 'destinations',
+    &dictionary transportationType: 'transportationType',
+    variable ?preferences: 'preferences'
+): variable
+
+// Dynamic transportation uses an attachment, not a text-token option name.
+action 'com.apple.Maps.StartNavigationIntent' pureStartMapsNavigationReferences(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable origin: 'origin',
+    variable destinations: 'destinations',
+    variable transportationType: 'transportationType',
+    variable ?preferences: 'preferences'
+): variable
+
+action 'com.apple.Maps.UpdateNavigationIntent' pureUpdateMapsNavigation(
+    &dictionary descriptor: 'AppIntentDescriptor',
+    variable navigation: 'navigation',
+    variable waypoints: 'waypoints'
+): variable
+
+#ref pureMapsDescriptorMapsShowPlacesInAppIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiTWFwc1Nob3dQbGFjZXNJbkFwcEludGVudCIsIkJ1bmRsZUlkZW50aWZpZXIiOiJjb20uYXBwbGUuTWFwcyIsIk5hbWUiOiJNYXBzIiwiVGVhbUlkZW50aWZpZXIiOiIwMDAwMDAwMDAwIn0=
+#ref pureMapsDescriptorStartNavigationIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiU3RhcnROYXZpZ2F0aW9uSW50ZW50IiwiQnVuZGxlSWRlbnRpZmllciI6ImNvbS5hcHBsZS5NYXBzIiwiTmFtZSI6Ik1hcHMiLCJUZWFtSWRlbnRpZmllciI6IjAwMDAwMDAwMDAifQ==
+#ref pureMapsDescriptorUpdateNavigationIntent eyJBcHBJbnRlbnRJZGVudGlmaWVyIjoiVXBkYXRlTmF2aWdhdGlvbkludGVudCIsIkJ1bmRsZUlkZW50aWZpZXIiOiJjb20uYXBwbGUuTWFwcyIsIk5hbWUiOiJNYXBzIiwiVGVhbUlkZW50aWZpZXIiOiIwMDAwMDAwMDAwIn0=
+
+#ref pureMapsTransportationDriving eyJpZGVudGlmaWVyIjoiZHJpdmluZyIsInZhbHVlIjoiZHJpdmluZyJ9
+#ref pureMapsTransportationWalking eyJpZGVudGlmaWVyIjoid2Fsa2luZyIsInZhbHVlIjoid2Fsa2luZyJ9
+#ref pureMapsTransportationTransit eyJpZGVudGlmaWVyIjoidHJhbnNpdCIsInZhbHVlIjoidHJhbnNpdCJ9
+#ref pureMapsTransportationCycling eyJpZGVudGlmaWVyIjoiY3ljbGluZyIsInZhbHVlIjoiY3ljbGluZyJ9
+#ref pureMapsTransportationAny eyJpZGVudGlmaWVyIjoiYW55IiwidmFsdWUiOiJhbnkifQ==

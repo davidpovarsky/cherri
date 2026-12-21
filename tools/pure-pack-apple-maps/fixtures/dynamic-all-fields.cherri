@@ -1,0 +1,7 @@
+#include '../Maps.cherri'
+const places = "synthetic Maps entity collection"
+const language = "עברית"
+const transportation = "walking"
+const dynamicSession = pureStartMapsNavigationReferences(pureMapsDescriptorStartNavigationIntent, places, places, transportation, places)
+const dynamicUpdated = pureUpdateMapsNavigation(pureMapsDescriptorUpdateNavigationIntent, dynamicSession, places)
+const shownDynamicAnchor = pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, places, places, "🧭 שלום {language}")

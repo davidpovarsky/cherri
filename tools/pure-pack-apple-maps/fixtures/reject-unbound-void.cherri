@@ -1,0 +1,3 @@
+#include '../Maps.cherri'
+const places = "synthetic input"
+pureShowPlacesInMaps(pureMapsDescriptorMapsShowPlacesInAppIntent, places, places, "he")

@@ -1,0 +1,3 @@
+#include '../Maps.cherri'
+const places = "synthetic input"
+const rejected = pureStartMapsNavigation({"AppIntentIdentifier":"StartNavigationIntent","BundleIdentifier":"com.apple.Maps","Name":"Maps","TeamIdentifier":"0000000000"}, places, places, pureMapsTransportationWalking)
