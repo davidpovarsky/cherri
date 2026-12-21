@@ -1,0 +1,33 @@
+# Bounded real application gesture acceptance for source-preserving cross-scope transfers.
+# The original app, dependency pins, resources and production guards remain included unchanged.
+include:
+  - project.yml
+
+targets:
+  CherriCrossScopeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CherriUITests/NativeCrossScopeSourceEditingUITests.swift
+      - path: CherriUITests/LocalDocumentBrowserStartup.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.cherrilang.CherriCrossScopeUITests
+        SWIFT_VERSION: "5.0"
+        TEST_TARGET_NAME: Cherri
+    dependencies:
+      - target: Cherri
+
+schemes:
+  CherriCrossScopeUIAcceptance:
+    build:
+      targets:
+        Cherri: all
+        CherriCrossScopeUITests: [test]
+    test:
+      targets:
+        - name: CherriCrossScopeUITests
+          parallelizable: false
+    run:
+      config: Debug
