@@ -317,12 +317,18 @@ def extract_cards(nodes, coverage):
         orders = [card.get("siblingOrder") for card in groups]
         if any(not isinstance(order, int) for order in orders) or any(a >= b for a, b in zip(orders, orders[1:])):
             issues.append(f"AX_GROUP_ORDER_CONFLICT_PAGE_{page}")
-        for index, left in enumerate(groups):
+        # Distinct same-page cards cannot prove a complete visual match while
+        # their interiors overlap, regardless of how the AX container formed.
+        for index, left in enumerate(cards):
             a = frame(left)
-            for right in groups[index + 1:]:
+            for right in cards[index + 1:]:
                 b = frame(right)
                 if intersects(a, b) and min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]) > 1:
-                    issues.append(f"AX_GROUP_OVERLAP_PAGE_{page}")
+                    kind = "GROUP" if all(card["containerEvidence"] == "AX_CANVAS_GROUP"
+                                          for card in (left, right)) else "CARD"
+                    issues.append(f"AX_{kind}_OVERLAP_PAGE_{page}")
+                    left["observationConflicts"].append("GEOMETRY_OVERLAP")
+                    right["observationConflicts"].append("GEOMETRY_OVERLAP")
         by_page.append(cards)
 
     observed = []
@@ -371,6 +377,7 @@ def extract_cards(nodes, coverage):
                     previous["observationConflicts"].append("CONTENT_CHANGED")
                 previous["evidence"].extend(card["evidence"])
                 previous["observations"].extend(card["observations"])
+                previous["observationConflicts"].extend(card["observationConflicts"])
                 previous["fullyVisible"] = previous["fullyVisible"] or card["fullyVisible"]
                 previous["texts"] = list(dict.fromkeys(previous["texts"] + card["texts"]))
                 previous["nativeIdentifierConflicts"] = sorted(set(
