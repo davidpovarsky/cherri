@@ -137,3 +137,6 @@ _The original Workflow app assigned a code name to each release. Cherri is named
 update "Cherries" (also cherry is one of my favorite flavors)._
 
 This project started on October 5, 2022.
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)

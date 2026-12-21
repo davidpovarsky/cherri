@@ -36,7 +36,7 @@
       "path": "Sources/CodeEditorView/CodeView.swift",
       "originalGitBlob": "9736d4eda78ff883e681892f664ce41d8b071e2c",
       "originalSha256": "19379fc7cdede4160b89496447952dce0784a49c0ed175b957cb400285833ca5",
-      "patchedSha256": "4a879873d882919f66f2c578a654940e136b62c104725754b6508ff5a3d3140e",
+      "patchedSha256": "d526547820e5e10726ddbd695ba1206e7169519880abae887f6dce96ea15ea96",
       "replacements": [
         {
           "old": "  // NB: Trying to do tiling and minimap adjusting on specific events, instead of here, leads to lots of tricky corner\n",
@@ -49,6 +49,10 @@
         {
           "old": "        minimapDividerView = UIView()\n    minimapView.codeView = self\n",
           "new": "        minimapDividerView = UIView()\n    minimapView.codeView = self\n    // The minimap observes the same source storage, including native Find edits.\n    // Match the main editor's code traits before attaching its layout manager.\n    minimapView.autocapitalizationType = .none\n    minimapView.autocorrectionType     = .no\n    minimapView.spellCheckingType      = .no\n    minimapView.smartQuotesType        = .no\n    minimapView.smartDashesType        = .no\n    minimapView.smartInsertDeleteType  = .no\n"
+        },
+        {
+          "old": "/// `UITextView` with a gutter\n///\nfinal class CodeView: UITextView {",
+          "new": "/// Literal source input policy for every UIKit view sharing the code storage.\n/// The superclass setters retain UIKit's input bookkeeping while later trait\n/// updates cannot opt a code view back into prose substitutions.\nclass LiteralCodeTextView: UITextView {\n  override var autocapitalizationType: UITextAutocapitalizationType {\n    get { .none }\n    set { super.autocapitalizationType = .none }\n  }\n\n  override var autocorrectionType: UITextAutocorrectionType {\n    get { .no }\n    set { super.autocorrectionType = .no }\n  }\n\n  override var spellCheckingType: UITextSpellCheckingType {\n    get { .no }\n    set { super.spellCheckingType = .no }\n  }\n\n  override var smartQuotesType: UITextSmartQuotesType {\n    get { .no }\n    set { super.smartQuotesType = .no }\n  }\n\n  override var smartDashesType: UITextSmartDashesType {\n    get { .no }\n    set { super.smartDashesType = .no }\n  }\n\n  override var smartInsertDeleteType: UITextSmartInsertDeleteType {\n    get { .no }\n    set { super.smartInsertDeleteType = .no }\n  }\n}\n\n/// `UITextView` with a gutter\n///\nfinal class CodeView: LiteralCodeTextView {"
         }
       ]
     },
@@ -77,6 +81,18 @@
         {
           "old": "      context.coordinator.info.language = language.name\n    }\n  }\n\n  public func makeCoordinator() -> Coordinator {\n    return Coordinator(text: $text,\n                       position: $position,\n                       messages: $messages,\n                       setAction: definitiveSetActions,\n                       setInfo: definitiveSetInfo)\n  }\n\n  public final class Coordinator: _Coordinator {\n\n    // Update of `self.text` happens in `CodeStorageDelegate` — see [Note Propagating text changes into SwiftUI].",
           "new": "      context.coordinator.info.language = language.name\n    }\n    context.coordinator.nativeViewObserver = nativeViewObserver\n    nativeViewObserver?(codeView, true)\n  }\n\n  public static func dismantleUIView(_ view: UITextView, coordinator: Coordinator) {\n    coordinator.nativeViewObserver?(view, false)\n    coordinator.nativeViewObserver = nil\n  }\n\n  public func makeCoordinator() -> Coordinator {\n    return Coordinator(text: $text,\n                       position: $position,\n                       messages: $messages,\n                       setAction: definitiveSetActions,\n                       setInfo: definitiveSetInfo)\n  }\n\n  public final class Coordinator: _Coordinator {\n\n    var nativeViewObserver: (@MainActor (UITextView, Bool) -> Void)?\n\n    // Update of `self.text` happens in `CodeStorageDelegate` — see [Note Propagating text changes into SwiftUI]."
+        }
+      ]
+    },
+    {
+      "path": "Sources/CodeEditorView/MinimapView.swift",
+      "originalGitBlob": "b22ad69411715779b9f4db332499a8f0478a82ca",
+      "originalSha256": "a4d745b528092da49cae27f72f14d35f3103b66c8d3b5821f08e96ccca1f9cae",
+      "patchedSha256": "c931cb50950f2f00a346906876c05563c79f42583a621937ec58f873cc84ea68",
+      "replacements": [
+        {
+          "old": "class MinimapView: UITextView {",
+          "new": "class MinimapView: LiteralCodeTextView {"
         }
       ]
     }
