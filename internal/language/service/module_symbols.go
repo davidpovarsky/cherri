@@ -375,6 +375,9 @@ func (s *Service) DefinitionLocation(uri string, line, column int) *DefinitionRe
 	if doc == nil {
 		return nil
 	}
+	if target, matched := typeAliasDefinition(doc, line, column); matched {
+		return target
+	}
 	if target, matched := moduleEnumDefinition(doc, line, column); matched {
 		return target
 	}

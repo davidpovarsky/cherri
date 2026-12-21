@@ -241,6 +241,10 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 		return items
 	}
 
+	if aliases, typed := s.typeAliasCompletions(doc, line, col); typed {
+		return aliases
+	}
+
 	importedEnums := s.moduleEnumCompletions(doc, line, col)
 	if importedEnums.namespace {
 		return importedEnums.items
@@ -390,6 +394,9 @@ func (s *Service) Hover(uri string, line, col int) *HoverResult {
 	doc := s.editorDocument(uri)
 	if doc == nil {
 		return nil
+	}
+	if hover := typeAliasHover(doc, line, col); hover != nil {
+		return hover
 	}
 	if hover := moduleEnumHover(doc, line, col); hover != nil {
 		return hover

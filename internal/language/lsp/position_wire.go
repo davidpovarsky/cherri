@@ -31,6 +31,8 @@ func completionWireItems(items []service.CompletionItem) []map[string]any {
 			kind = 14
 		case service.CompletionKindSnippet:
 			kind = 15
+		case service.CompletionKindType:
+			kind = 7
 		}
 		value := map[string]any{"label": item.Label, "kind": kind}
 		if item.Detail != "" {
