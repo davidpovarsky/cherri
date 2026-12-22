@@ -1,0 +1,16 @@
+// compile-only: import question actions
+
+#question name "What is your name?" "Brandon"
+#question age "What is your age?" "24"
+
+alert(name, "Name")
+
+alert(age, "Age")
+
+#question settings "Enter the settings" {"url": "", "draft": true}
+
+const config = dictionary(settings)
+
+alert("Settings", "Done")
+
+show("✅ All tests passed")

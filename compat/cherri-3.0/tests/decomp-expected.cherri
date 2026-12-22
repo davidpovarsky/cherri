@@ -1,0 +1,224 @@
+#define version 26
+#include 'actions/intelligence'
+#include 'actions/device'
+#include 'actions/network'
+#define mac true
+#include 'actions/mac'
+#include 'actions/text'
+#include 'actions/documents'
+#include 'actions/calendar'
+#include 'actions/web'
+#include 'actions/location'
+#define color red
+#define glyph apple
+
+#question WhatShouldTheFirstPromptAsk "What should the first prompt ask?" "Hello?"
+#question WhoIsIt "Who is it?" "me"
+#question EnterTheSettings "Enter the settings" {
+	"url": nil
+}
+
+const hello = prompt(WhatShouldTheFirstPromptAsk)
+@confirm = prompt("What do you want?", "Number")
+const location = location(Ask)
+@urls = url("https://google.com", "https://apple.com", "https://cherrilang.org")
+@int = 42
+@dict = {
+	"key": nil,
+	"key2": "value",
+	"key3": false,
+	"key4": "{@int}",
+	"key5": {
+		"key": "test",
+		"key1": 5
+	},
+	"key7": [
+		5,
+		6,
+		"say \"hi\" \\/ done"
+	]
+}
+@str = text(WhoIsIt)
+@var = "5 {@str}"
+
+if @int == 0 {
+	alert("Title", "Message")
+} else {
+	nothing()
+	if @int == 1 {
+	}
+}
+@list = list("Item 1", "Item 2")
+
+if @str == "me" {
+}
+
+if @var == @str && @int == 2 {
+}
+
+if ShortcutInput {
+} else if @str || ShortcutInput {
+}
+
+if ShortcutInput {
+} else if @var {
+}
+
+if @int >= 0.5 {
+}
+
+if @int >= 0.000001 && @int >= 123456789.5 && @int >= 1.0 && @int >= 9007199254740993 {
+}
+
+menu "Prompt" {
+item "Item 1":
+}
+alert("Title", "Message")
+alert("No title")
+confirm("No title")
+confirm("No button setting")
+show("{@var}")
+
+repeat _ for 3 {
+}
+
+for _ in @list {
+}
+
+repeat index for 2 {
+	repeat index2 for 3 {
+		show("i={index2}")
+		show("i={index}")
+	}
+}
+
+for _ in @list {
+	for item2, index2 in @list {
+		show("i={item2}")
+		show("i={index2}")
+	}
+}
+@val = @dict['key2']
+const settings = dictionary(EnterTheSettings)
+const negativeDecimal = -0.5
+const wholeFloat = 1.0
+const largeInteger = 9007199254740993
+const emptyNumber = nil
+const largeFloatSum = 0.000001 + 3000000.0
+run("Snack Tracker", @val)
+@withoutFile = {
+	"kept": "yes",
+	"unchosen": nil
+}
+const InlineSource = list("a", "b")
+show("{InlineSource}")
+@assigned = list("c")
+
+repeat _ for 2 {
+}
+
+const RepeatResults = repeat _ for 2 {
+}
+
+for _ in RepeatResults {
+}
+currentDate()
+wait(Ask: 'How long\'s the wait?')
+@emptyValues = {
+	"emptyArray": [],
+	"emptyNumber": nil,
+	"emptyText": nil,
+	"list": [
+		nil,
+		nil
+	],
+	"noValue": nil
+}
+const Text2 = "unread text"
+@unreadCopy = @emptyValues
+const Number1 = 5
+const Calculation = 2 * 3
+const Dictionary1 = {}
+@copy2 = @emptyValues
+number(@copy2)
+
+if @int == "a" {
+}
+
+if @int == "b" {
+}
+labelFile(nil, "none")
+const Dictionary2 = {
+	"off": false,
+	"on": true
+}
+// Note for {@int}
+
+// 
+
+splitText("a,b", "{@int},")
+const Text3 = "ab"
+splitText("a,b", "\"")
+joinText("x", "\n")
+splitText("a,b", "{@int}")
+const KeptText = "kept"
+// Between the text and the variable
+
+@keptLater = KeptText
+
+const RepeatAgain = repeat _ for 2 {
+	const Text4 = "again"
+}
+@repeated = RepeatAgain
+const i2 = "numbered"
+// After the numbered text
+
+@numberedLater = i2
+
+repeat _ for 2 {
+	const Text5 = "quiet"
+}
+
+repeat _ for 3 {
+	const Text6 = "hushed"
+}
+const FilterFiles = filterFiles(nil)
+filterFiles(FilterFiles, 7)
+getWindows("Name", "asc")
+const clash1 = "shared name"
+// After the text named like a variable
+
+@clash = clash1
+getWifiDetail("Network Name")
+lowercase("Quiet")
+url("https://cherrilang.org")
+openApp("com.apple.mobilesafari")
+const RawResult = rawAction("com.example.UnknownAction", {
+	"Setting": "on"
+})
+// After the raw action
+
+@rawVar = RawResult
+const Dictionary3 = {
+	"emptyNested": {}
+}
+const ListedText = "item one"
+list(ListedText)
+const BatteryLevel = getBatteryLevel()
+
+if BatteryLevel > 5 && BatteryLevel < 90 {
+}
+
+menu "Switch" {
+item "On":
+item "Off":
+}
+
+if  {
+}
+const DétailsDesImages = "accents"
+const 画像 = "letters only"
+const TừĐiển = "vietnamese"
+askCloudLLM("Name a color", false)
+const GetBatteryLevel = getBatteryLevel()
+count(GetBatteryLevel, "Items")

@@ -1,0 +1,51 @@
+const API_URL = "https://www.icloud.com/shortcuts/api/records/5ed735394c1e41cc8899bedb72e47f71"
+
+// downloadURL: iCloud Shortcuts records API returns stable, predictable JSON.
+// Replace the identifier with any shared Shortcut URL if needed.
+const response = downloadURL(API_URL)
+
+// raw text contains check (response is a String at this point)
+@responseText = "{response}"
+if @responseText !contains "downloadURL" {
+    mustOutput("❌ FAIL: downloadURL — response missing expected 'downloadURL' field", "❌ FAIL: downloadURL — response missing expected 'downloadURL' field")
+}
+
+// JSON extraction: getDictionary + getValue
+const dict = getDictionary(response)
+const fields = getValue(dict, "fields")
+if !fields {
+    mustOutput("❌ FAIL: getDictionary/getValue — could not extract 'fields' key", "❌ FAIL: getDictionary/getValue — could not extract 'fields' key")
+}
+
+// --- compile-only coverage: additional HTTP actions ---
+// These use placeholder URLs — only compile coverage is needed here.
+
+const created = jsonRequest("{API_URL}", "POST", {"name": "Test", "active": true})
+const authedPost = jsonRequest("{API_URL}", "POST", {"name": "Test"}, {"Authorization": "Bearer token"})
+const submitted = formRequest("{API_URL}", "POST", {"key": "value"})
+
+// A bare variable as a form value is sent as a file
+@uploadInput = ShortcutInput
+const uploadContents = text("file contents")
+const uploaded = formRequest("{API_URL}", "POST", {
+    "file": @uploadInput,
+    "contents": uploadContents,
+    "input": ShortcutInput,
+    "name": "{@uploadInput}"
+})
+
+// URL utilities
+const encoded = urlEncode("hello world & more")
+const decoded = urlDecode("hello%20world%20%26%20more")
+const expanded = expandURL("https://bit.ly/example")
+const host = getURLDetail("{API_URL}", "Host")
+
+// X-Callback URL
+openCustomXCallbackURL("myapp://do-something")
+openCustomXCallbackURL("myapp://do-something", "success", "cancel", "error", "myapp://done")
+
+// Safari reading list
+addToReadingList("https://cherrilang.org")
+addToReadingList("https://cherrilang.org", "https://example.com")
+
+show("✅ All tests passed")

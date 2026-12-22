@@ -1,0 +1,15 @@
+// compile-only: media/hardware dependent
+
+@images = selectPhotos(true)
+
+@combined = combineImages(@images, "In a Grid")
+
+@image = getFirstItem(@images)
+
+cropImage(@image)
+
+resizeImage(@image, "640", "480")
+resizeImageByPercent(@image, "50%")
+resizeImageByLongestEdge(@image, "280")
+
+show("{@combined}")
