@@ -115,6 +115,8 @@ Before a substantial change to a forked component:
 
 Do not force-push upstream state over local work.
 
+Cherri itself is the exception to step 3: never merge `electrikmilk/cherri` into this repository. Vendor official versions under `compat/` and port selected fixes to the root by hand. `.github/workflows/upstream-sync.yml` only reports new upstream commits. See `docs/FORK_DECISIONS.md`.
+
 ### Fork action provenance
 
 Any fork-specific action addition or material action change (parameters, serialization, compiler/decompiler handling, fork-specific metadata) must be recorded in `docs/fork-action-provenance.json` in the same task. No entry means the action is inherited from upstream untouched. See `docs/shortcut-action-development-playbook.md` for the full policy and recovery procedure.

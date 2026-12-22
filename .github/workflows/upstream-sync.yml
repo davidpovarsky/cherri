@@ -1,11 +1,11 @@
 name: Upstream Sync Check
 
-# Detects new upstream commits and opens a sync PR for human review.
-# Never auto-merges upstream into our branches.
+# Reports upstream commits that are newer than the newest official version
+# vendored under compat/. Report-only: it never merges, pushes or opens a PR.
+# Root merges silently skip upstream commits; see docs/FORK_DECISIONS.md.
 #
-# This is long-term infrastructure for the main branch only. Scheduled runs
-# always execute on the default branch; manual dispatches are pinned below so
-# experimental branches (agent/*) are never used as a sync base.
+# Scheduled runs always execute on the default branch; manual dispatches are
+# pinned to it below so experimental branches (agent/*) are never the baseline.
 
 on:
   schedule:
@@ -17,9 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  actions: read
-  contents: write
-  pull-requests: write
+  actions: read # Live Activity reads the state of this run.
+  contents: read
+  issues: write # One tracking issue in this fork.
 
 jobs:
   cherri-upstream:
@@ -39,6 +39,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: main
+          persist-credentials: false
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
@@ -48,39 +49,10 @@ jobs:
           device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
-      - name: Check upstream Cherri
+      - name: Test the report script
+        run: python3 -B scripts/test_upstream_report.py
+      - name: Report new upstream commits
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          git remote add upstream https://github.com/electrikmilk/cherri.git
-          git fetch upstream main
-
-          BEHIND=$(git rev-list --count HEAD..upstream/main)
-          echo "Behind upstream by $BEHIND commits."
-          if [ "$BEHIND" -eq 0 ]; then
-            echo "Up to date."
-            exit 0
-          fi
-
-          BRANCH="sync/upstream-main"
-          git branch -a --list "$BRANCH" | grep -q "$BRANCH" && {
-            echo "Sync branch already exists; a PR may already be open."
-            exit 0
-          }
-
-          git config user.name "cherri-sync-bot"
-          git config user.email "actions@github.com"
-          git checkout -b "$BRANCH"
-          if ! git merge --no-edit upstream/main; then
-            echo "::warning::Merge conflicts; manual resolution required."
-            git merge --abort
-            exit 1
-          fi
-
-          git push origin "$BRANCH"
-          gh pr create \
-            --base main \
-            --head "$BRANCH" \
-            --title "Sync upstream electrikmilk/cherri main" \
-            --body "Automated upstream synchronization ($BEHIND commits). CI must pass; do not blind-merge." \
-            --draft
+        # The repository is named because gh in a fork defaults to the parent.
+        run: python3 -B scripts/upstream_report.py --issue-repo davidpovarsky/cherri
