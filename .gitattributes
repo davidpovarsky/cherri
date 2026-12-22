@@ -5,3 +5,10 @@ tests/language-v2/backend-recovery-gates.json text eol=lf
 
 # Shared standard-library snapshots preserve exact upstream source bytes.
 stdfunc.cherri text eol=lf
+
+# Sources and fixtures check out with LF on Windows too, as upstream does.
+*.cherri text eol=lf
+*.plist text eol=lf
+*.tsv text eol=lf
+# This fixture tests mixed line endings, so its bytes are kept as committed.
+tests/language-v2/v2-dynamic-map-lookup.cherri -text
