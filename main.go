@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strconv"
 	"strings"
@@ -30,7 +31,7 @@ var relativePath string
 var inputPath string
 var outputPath string
 
-var internalDirectoryPath = os.ExpandEnv("$HOME/.cherri")
+var internalDirectoryPath = filepath.Join(homeDirectory(), ".cherri")
 
 const unsignedEnd = "_unsigned.shortcut"
 const darwin = runtime.GOOS == "darwin"
@@ -321,6 +322,19 @@ func handleFile() {
 	var fileBytes, readErr = os.ReadFile(filePath)
 	handle(readErr)
 	contents = string(fileBytes)
+}
+
+// homeDirectory is used instead of $HOME because Windows does not set it.
+// This runs during package initialization, including in the embedded mobile
+// core and in subprocesses with no environment, so a missing home is not fatal.
+// It falls back to the root, never the working directory: the package trust
+// list lives here and a project must not be able to supply its own.
+func homeDirectory() string {
+	var home, homeErr = os.UserHomeDir()
+	if homeErr != nil {
+		return string(filepath.Separator)
+	}
+	return home
 }
 
 // checkFile checks if the file exists and is a .cherri file.

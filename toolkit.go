@@ -3,7 +3,7 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -45,7 +45,7 @@ type enumerationCase struct {
 	title sql.NullString
 }
 
-var shortcutsDBPath = os.ExpandEnv("$HOME/Library/Shortcuts/ToolKit/Tools-active")
+var shortcutsDBPath = filepath.Join(homeDirectory(), "Library/Shortcuts/ToolKit/Tools-active")
 var toolkit *sql.DB
 var imported []string
 var toolkitLocale = "en"
