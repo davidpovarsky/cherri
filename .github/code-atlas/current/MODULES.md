@@ -1,10 +1,10 @@
-# cherri · מפת תיקיות מימוש חיה (dev/nadav-v5-successor-e7c1ae98)
+# cherri · מפת תיקיות מימוש חיה (upstream-sync/cherri-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `dev/nadav-v5-successor-e7c1ae98` · גרסה `998bd7bff4` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/cherri-20261222` · גרסה `823a4130fe` · סונכרן `2026-12-22`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
-| `.` | 690 | בדיקות · מודלים וחוזים · מימוש | `action.go` |
+| `.` | 698 | בדיקות · מודלים וחוזים · מימוש | `action.go` |
 | `tools/language-acceptance` | 284 | בדיקות · מודלים וחוזים · מימוש | `tools/language-acceptance/aggregate_contracts.go` |
 | `tools/shortcuts-simulator-qa` | 227 | מודלים וחוזים · מימוש · מסכים וממשק | `tools/shortcuts-simulator-qa/binding_defaults_probe.py` |
 | `tools/p10r15` | 84 | מודלים וחוזים · מימוש | `tools/p10r15/audit_native_continuation.py` |
@@ -16,6 +16,7 @@
 | `ios/scripts` | 44 | מודלים וחוזים · מימוש · מסכים וממשק | `ios/scripts/bootstrap.sh` |
 | `ios/CherriApp/Preview` | 38 | מסכים וממשק | `ios/CherriApp/Preview/CherriActionIdentityHistory.swift` |
 | `third_party/go-plist` | 36 | בדיקות · מודלים וחוזים · מימוש | `third_party/go-plist/bplist.go` |
+| `compat/cherri-3.0` | 31 | בדיקות · מימוש · שירותים וליבה | `compat/cherri-3.0/action.go` |
 | `compat/cherri-2.4` | 30 | בדיקות · מימוש · שירותים וליבה | `compat/cherri-2.4/action.go` |
 | `internal/language/syntax` | 30 | בדיקות · מימוש | `internal/language/syntax/ast.go` |
 | `internal/language/backend` | 27 | בדיקות · מודלים וחוזים · מימוש | `internal/language/backend/cache_value_contract.go` |
@@ -35,6 +36,7 @@
 | `tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp` | 9 | מימוש · שירותים וליבה | `tools/shortcuts-simulator-qa/XcodeProject/ReceiverApp/NativeEngineBridge.h` |
 | `tools/shortcuts-simulator-qa/XcodeProject/Shared` | 9 | מודלים וחוזים · מימוש · מסכים וממשק | `tools/shortcuts-simulator-qa/XcodeProject/Shared/CallbackPayloadDiagnostics.swift` |
 | `compat/cherri-2.4/.claude/skills/shortcuts-sync/scripts` | 8 | מימוש | `compat/cherri-2.4/.claude/skills/shortcuts-sync/scripts/actions-sync-params.sh` |
+| `compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts` | 8 | מימוש | `compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/actions-sync-params.sh` |
 | `tools/shortcut-runtime/jxa` | 7 | שירותים וליבה | `tools/shortcut-runtime/jxa/extract_encoding_table.js` |
 | `internal/shortcuttemplates` | 6 | בדיקות · מימוש | `internal/shortcuttemplates/catalog.go` |
 | `ios/CherriApp/Compiler` | 6 | מימוש · מסכים וממשק | `ios/CherriApp/Compiler/CherriCompiler.swift` |
@@ -94,6 +96,7 @@
 | `tools/pure-pack-duration-units/native-evidence` | 2 | מימוש | `tools/pure-pack-duration-units/native-evidence/duration-unit-definition.js` |
 | `tools/pure-pack-setters` | 2 | מימוש | `tools/pure-pack-setters/test_title_setters.py` |
 | `compat/cherri-2.4/.claude/skills/shortcuts-sync/scripts/lib` | 1 | מימוש | `compat/cherri-2.4/.claude/skills/shortcuts-sync/scripts/lib/toolkit.sh` |
+| `compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/lib` | 1 | מימוש | `compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/lib/toolkit.sh` |
 | `docs/apple-runtime/evidence/builtins-trello-20261205/native-state-01` | 1 | שירותים וליבה | `docs/apple-runtime/evidence/builtins-trello-20261205/native-state-01/probe.js` |
 | `internal/language/enums` | 1 | מימוש | `internal/language/enums/catalog.go` |
 | `ios/TestSupport` | 1 | מודלים וחוזים | `ios/TestSupport/CherriJoinedContract.swift` |

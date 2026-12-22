@@ -22,7 +22,7 @@ path	size	category
 .codex/agents/roni.toml	771	בנייה וכלים
 .codex/agents/tomer.toml	739	בנייה וכלים
 .codex/agents/yael.toml	746	בנייה וכלים
-.gitattributes	345	משאבים ונכסים
+.gitattributes	610	משאבים ונכסים
 .github/FUNDING.yml	943	בנייה וכלים
 .github/ISSUE_TEMPLATE/bug_report.md	752	בנייה וכלים
 .github/workflows/build-test.yml	63889	בנייה וכלים
@@ -39,6 +39,7 @@ path	size	category
 .github/workflows/lumen-kilo-smoke.yml	823	בנייה וכלים
 .github/workflows/macos-shortcuts-deep-extract.yml	31943	בנייה וכלים
 .github/workflows/macos-shortcuts-engine-probe.yml	1969	בנייה וכלים
+.github/workflows/official-compilers.yml	2317	בנייה וכלים
 .github/workflows/openminis-skill.yml	18697	בנייה וכלים
 .github/workflows/p10r15-cli-output-evidence.yml	7804	בנייה וכלים
 .github/workflows/p10r15-documentation-consumers.yml	6607	בנייה וכלים
@@ -56,12 +57,12 @@ CLAUDE.md	29892	תיעוד
 CODE_ATLAS.md	10842	תיעוד
 CODE_OF_CONDUCT.md	1466	תיעוד
 CONTRIBUTING.md	8669	תיעוד
-EVIDENCE_ARCHIVE.md	2104	תיעוד
+EVIDENCE_ARCHIVE.md	2365	תיעוד
 GEMINI.md	4421	תיעוד
 LICENSE	18092	משאבים ונכסים
 PROJECT_BOARD.md	104011	תיעוד
 ReadMe.md	6412	תיעוד
-action.go	59820	מימוש
+action.go	59828	מימוש
 action_parity_test.go	24345	בדיקות
 actions/a11y.cherri	4487	משאבים ונכסים
 actions/basic.cherri	7870	משאבים ונכסים
@@ -115,7 +116,7 @@ actions_catalog_test.go	9536	בדיקות
 actions_macos_accessibility_sirikit.go	2493	מימוש
 actions_notes_filter.go	5415	מימוש
 actions_notes_library_filter.go	1506	מימוש
-actions_std.go	136195	מימוש
+actions_std.go	136209	מימוש
 app_intent_test.go	30218	בדיקות
 apple_app_intents_delete_shortcuts_test.go	21829	בדיקות
 apple_app_intents_followup_test.go	12062	בדיקות
@@ -168,6 +169,7 @@ builtin_trello_native_test.go	25149	בדיקות
 cache_blocks_legacy.go	4745	מימוש
 cache_values_legacy.go	2586	מימוש
 cache_values_legacy_test.go	2058	בדיקות
+capitalize_test.go	350	בדיקות
 catalog_completion_propagation_test.go	1632	בדיקות
 catalog_consumer_identity_test.go	10656	בדיקות
 cherri_test.go	7923	בדיקות
@@ -175,7 +177,7 @@ cmd/cherri-migrate/install_identity.go	4156	מודלים וחוזים
 cmd/cherri-migrate/main.go	3993	מימוש
 cmd/cherri-migrate/migration_cli_args.go	814	מימוש
 codec_matrix_test.go	15546	בדיקות
-compat/README.md	2571	תיעוד
+compat/README.md	3461	תיעוד
 compat/cherri-2.4/.claude/skills/shortcut-format/SKILL.md	11936	תיעוד
 compat/cherri-2.4/.claude/skills/shortcuts-sync/SKILL.md	14873	תיעוד
 compat/cherri-2.4/.claude/skills/shortcuts-sync/scripts/actions-sync-params.sh	1493	מימוש
@@ -337,10 +339,176 @@ compat/cherri-2.4/toolkit.go	12282	מימוש
 compat/cherri-2.4/variables.go	8324	מימוש
 compat/cherri-2.4/version.go	179	מימוש
 compat/cherri-2.4/world_clock_cities.tsv	12408	משאבים ונכסים
-compiler24.go	4890	מימוש
-compiler24_benchmark_test.go	5348	בדיקות
-compiler24_disabled.go	193	מימוש
-compiler24_test.go	8735	בדיקות
+compat/cherri-3.0/.claude/skills/shortcut-format/SKILL.md	12189	תיעוד
+compat/cherri-3.0/.claude/skills/shortcuts-sync/SKILL.md	14873	תיעוד
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/actions-sync-params.sh	1493	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/actions-sync.sh	2701	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/content-item-properties.sh	1846	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/lib/cherri-definitions.awk	623	משאבים ונכסים
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/lib/compare-params.jq	3782	משאבים ונכסים
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/lib/toolkit.sh	1907	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/shortcut-plist.sh	1683	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/trigger-params.sh	2031	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/trigger-plist.sh	2032	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/triggers-sync.sh	2783	מימוש
+compat/cherri-3.0/.claude/skills/shortcuts-sync/scripts/world-clock-cities-sync.sh	3821	מימוש
+compat/cherri-3.0/.gitattributes	59	משאבים ונכסים
+compat/cherri-3.0/.github/FUNDING.yml	943	בנייה וכלים
+compat/cherri-3.0/.github/ISSUE_TEMPLATE/bug_report.md	752	תיעוד
+compat/cherri-3.0/.github/workflows/build-test.yml	2371	בנייה וכלים
+compat/cherri-3.0/.gitignore	609	משאבים ונכסים
+compat/cherri-3.0/AGENTS.md	14242	תיעוד
+compat/cherri-3.0/CLAUDE.md	14242	תיעוד
+compat/cherri-3.0/CODE_OF_CONDUCT.md	1466	תיעוד
+compat/cherri-3.0/CONTRIBUTING.md	9411	תיעוד
+compat/cherri-3.0/LICENSE	18092	משאבים ונכסים
+compat/cherri-3.0/ReadMe.md	6828	תיעוד
+compat/cherri-3.0/action.go	46944	מימוש
+compat/cherri-3.0/actions/a11y.cherri	4571	משאבים ונכסים
+compat/cherri-3.0/actions/basic.cherri	9176	משאבים ונכסים
+compat/cherri-3.0/actions/calendar.cherri	10982	משאבים ונכסים
+compat/cherri-3.0/actions/contacts.cherri	3076	משאבים ונכסים
+compat/cherri-3.0/actions/crypto.cherri	705	משאבים ונכסים
+compat/cherri-3.0/actions/device.cherri	6378	משאבים ונכסים
+compat/cherri-3.0/actions/documents.cherri	7201	משאבים ונכסים
+compat/cherri-3.0/actions/dropbox.cherri	1988	משאבים ונכסים
+compat/cherri-3.0/actions/images.cherri	6004	משאבים ונכסים
+compat/cherri-3.0/actions/intelligence.cherri	5315	משאבים ונכסים
+compat/cherri-3.0/actions/location.cherri	4032	משאבים ונכסים
+compat/cherri-3.0/actions/mac.cherri	2722	משאבים ונכסים
+compat/cherri-3.0/actions/math.cherri	2159	משאבים ונכסים
+compat/cherri-3.0/actions/media.cherri	4284	משאבים ונכסים
+compat/cherri-3.0/actions/music.cherri	2667	משאבים ונכסים
+compat/cherri-3.0/actions/network.cherri	3038	משאבים ונכסים
+compat/cherri-3.0/actions/pdf.cherri	1119	משאבים ונכסים
+compat/cherri-3.0/actions/photos.cherri	3166	משאבים ונכסים
+compat/cherri-3.0/actions/settings.cherri	3376	משאבים ונכסים
+compat/cherri-3.0/actions/sharing.cherri	2761	משאבים ונכסים
+compat/cherri-3.0/actions/shortcuts.cherri	1237	משאבים ונכסים
+compat/cherri-3.0/actions/storage.cherri	768	משאבים ונכסים
+compat/cherri-3.0/actions/text.cherri	5431	משאבים ונכסים
+compat/cherri-3.0/actions/translation.cherri	609	משאבים ונכסים
+compat/cherri-3.0/actions/web.cherri	5031	משאבים ונכסים
+compat/cherri-3.0/actions_std.go	40340	מימוש
+compat/cherri-3.0/args.go	4998	מימוש
+compat/cherri-3.0/assets/cherri_icon.png	66524	משאבים ונכסים
+compat/cherri-3.0/automations.go	5274	מימוש
+compat/cherri-3.0/cherri_test.go	17033	בדיקות
+compat/cherri-3.0/cities.go	5165	מימוש
+compat/cherri-3.0/copy_paste.go	1567	מימוש
+compat/cherri-3.0/decompile.go	68301	מימוש
+compat/cherri-3.0/docs.go	2652	מימוש
+compat/cherri-3.0/flake.lock	1497	משאבים ונכסים
+compat/cherri-3.0/flake.nix	1626	משאבים ונכסים
+compat/cherri-3.0/functions.go	10684	מימוש
+compat/cherri-3.0/glyphs.go	19660	מימוש
+compat/cherri-3.0/go.mod	627	בנייה וכלים
+compat/cherri-3.0/go.sum	5016	משאבים ונכסים
+compat/cherri-3.0/home_directory_test.go	312	בדיקות
+compat/cherri-3.0/host.go	110	מימוש
+compat/cherri-3.0/import.go	12967	מימוש
+compat/cherri-3.0/includes.go	7155	מימוש
+compat/cherri-3.0/main.go	8601	מימוש
+compat/cherri-3.0/mobile_wasip1.go	489	מימוש
+compat/cherri-3.0/output.go	4314	מימוש
+compat/cherri-3.0/packages.go	13057	מימוש
+compat/cherri-3.0/parser.go	80116	מימוש
+compat/cherri-3.0/raw_actions.go	2354	מימוש
+compat/cherri-3.0/references.go	4948	מימוש
+compat/cherri-3.0/search.go	5826	מימוש
+compat/cherri-3.0/shortcut.go	16904	מימוש
+compat/cherri-3.0/shortcutgen.go	34961	מימוש
+compat/cherri-3.0/signing.go	1718	מימוש
+compat/cherri-3.0/signing_service.go	4269	שירותים וליבה
+compat/cherri-3.0/stdfunc.cherri	606	משאבים ונכסים
+compat/cherri-3.0/tests/a11y.cherri	912	בדיקות
+compat/cherri-3.0/tests/ai.cherri	2306	בדיקות
+compat/cherri-3.0/tests/arrays.cherri	6678	בדיקות
+compat/cherri-3.0/tests/ask-prompts.cherri	273	בדיקות
+compat/cherri-3.0/tests/audio.cherri	133	בדיקות
+compat/cherri-3.0/tests/automations.cherri	1207	בדיקות
+compat/cherri-3.0/tests/block-comments.cherri	818	בדיקות
+compat/cherri-3.0/tests/calendar.cherri	1626	בדיקות
+compat/cherri-3.0/tests/conditional-errors/literal.cherri	12	בדיקות
+compat/cherri-3.0/tests/conditionals.cherri	5338	בדיקות
+compat/cherri-3.0/tests/contacts.cherri	692	בדיקות
+compat/cherri-3.0/tests/control-flow-output.cherri	4340	בדיקות
+compat/cherri-3.0/tests/copy-paste.cherri	1745	בדיקות
+compat/cherri-3.0/tests/crypto.cherri	2337	בדיקות
+compat/cherri-3.0/tests/date-comparisons.cherri	1646	בדיקות
+compat/cherri-3.0/tests/decomp-expected.cherri	3910	בדיקות
+compat/cherri-3.0/tests/decomp-me.plist	99387	בדיקות
+compat/cherri-3.0/tests/definitions.cherri	442	בדיקות
+compat/cherri-3.0/tests/device.cherri	774	בדיקות
+compat/cherri-3.0/tests/dictionary.cherri	6830	בדיקות
+compat/cherri-3.0/tests/documents.cherri	947	בדיקות
+compat/cherri-3.0/tests/dropbox.cherri	415	בדיקות
+compat/cherri-3.0/tests/empty-types.cherri	160	בדיקות
+compat/cherri-3.0/tests/enum.cherri	398	בדיקות
+compat/cherri-3.0/tests/functions.cherri	3659	בדיקות
+compat/cherri-3.0/tests/getas-typecast.cherri	1370	בדיקות
+compat/cherri-3.0/tests/globals.cherri	508	בדיקות
+compat/cherri-3.0/tests/hello-world.cherri	223	בדיקות
+compat/cherri-3.0/tests/images.cherri	304	בדיקות
+compat/cherri-3.0/tests/import-questions.cherri	329	בדיקות
+compat/cherri-3.0/tests/include-actions.cherri	89	בדיקות
+compat/cherri-3.0/tests/include-errors/main-error.cherri	23	בדיקות
+compat/cherri-3.0/tests/include-errors/main.cherri	46	בדיקות
+compat/cherri-3.0/tests/include-errors/shared/helper.cherri	33	בדיקות
+compat/cherri-3.0/tests/include-tree/inner/empty.cherri	0	בדיקות
+compat/cherri-3.0/tests/include-tree/inner/leaf.cherri	86	בדיקות
+compat/cherri-3.0/tests/include-tree/inner/middle.cherri	95	בדיקות
+compat/cherri-3.0/tests/include-tree/outer.cherri	53	בדיקות
+compat/cherri-3.0/tests/include-tree/up.cherri	14	בדיקות
+compat/cherri-3.0/tests/include.cherri	87	בדיקות
+compat/cherri-3.0/tests/includes.cherri	1043	בדיקות
+compat/cherri-3.0/tests/inline-conditionals.cherri	7879	בדיקות
+compat/cherri-3.0/tests/location.cherri	466	בדיקות
+compat/cherri-3.0/tests/loop-errors/out-of-scope.cherri	47	בדיקות
+compat/cherri-3.0/tests/loop-errors/same-names.cherri	82	בדיקות
+compat/cherri-3.0/tests/loop-variables.cherri	4018	בדיקות
+compat/cherri-3.0/tests/mac.cherri	190	בדיקות
+compat/cherri-3.0/tests/math.cherri	1655	בדיקות
+compat/cherri-3.0/tests/measurements.cherri	208	בדיקות
+compat/cherri-3.0/tests/menus.cherri	1353	בדיקות
+compat/cherri-3.0/tests/network.cherri	356	בדיקות
+compat/cherri-3.0/tests/nil.cherri	244	בדיקות
+compat/cherri-3.0/tests/numbers.cherri	9042	בדיקות
+compat/cherri-3.0/tests/pdf.cherri	226	בדיקות
+compat/cherri-3.0/tests/photos.cherri	395	בדיקות
+compat/cherri-3.0/tests/prompt.cherri	391	בדיקות
+compat/cherri-3.0/tests/qty-color.cherri	409	בדיקות
+compat/cherri-3.0/tests/raw-action-output-capture.cherri	490	בדיקות
+compat/cherri-3.0/tests/raw-action-variable-values.cherri	838	בדיקות
+compat/cherri-3.0/tests/raw-action.cherri	257	בדיקות
+compat/cherri-3.0/tests/repeats.cherri	5116	בדיקות
+compat/cherri-3.0/tests/settings.cherri	429	בדיקות
+compat/cherri-3.0/tests/sharing.cherri	203	בדיקות
+compat/cherri-3.0/tests/shortcuts.cherri	394	בדיקות
+compat/cherri-3.0/tests/smol.cherri	302	בדיקות
+compat/cherri-3.0/tests/split-screen.cherri	217	בדיקות
+compat/cherri-3.0/tests/standard.cherri	475	בדיקות
+compat/cherri-3.0/tests/storage.cherri	460	בדיקות
+compat/cherri-3.0/tests/text.cherri	3116	בדיקות
+compat/cherri-3.0/tests/toggle-set.cherri	449	בדיקות
+compat/cherri-3.0/tests/types.cherri	153	בדיקות
+compat/cherri-3.0/tests/variable-interpolation-utf16.cherri	1606	בדיקות
+compat/cherri-3.0/tests/variable-references.cherri	1225	בדיקות
+compat/cherri-3.0/tests/variables.cherri	2349	בדיקות
+compat/cherri-3.0/tests/web.cherri	2110	בדיקות
+compat/cherri-3.0/tests/zz-action-identifiers.cherri	538	בדיקות
+compat/cherri-3.0/token.go	3531	מימוש
+compat/cherri-3.0/toolkit.go	12297	מימוש
+compat/cherri-3.0/variables.go	8276	מימוש
+compat/cherri-3.0/version.go	179	מימוש
+compat/cherri-3.0/world_clock_cities.tsv	12408	משאבים ונכסים
+compiler24.go	5317	מימוש
+compiler24_benchmark_test.go	5360	בדיקות
+compiler24_disabled.go	278	מימוש
+compiler24_embed.go	248	מימוש
+compiler24_test.go	9167	בדיקות
+compiler30_embed.go	226	מימוש
+compiler30_test.go	394	בדיקות
 compiler_fixture_frontends_test.go	8237	בדיקות
 compiler_isolation_test.go	5008	בדיקות
 compiler_state.go	5812	מימוש
@@ -790,18 +958,21 @@ embedded.go	374	מימוש
 embedded_assets.go	1497	מימוש
 enum_action_test.go	4092	בדיקות
 exact_text_snapshot_binding.go	2812	מימוש
+file_label_none_test.go	1210	בדיקות
 flake.lock	1497	משאבים ונכסים
 flake.nix	1845	משאבים ונכסים
 fork_negative_test.go	7706	בדיקות
 fork_provenance_test.go	5592	בדיקות
 fork_roundtrip_test.go	34277	בדיקות
 function_usage_scan_test.go	6635	בדיקות
-functions.go	11468	מימוש
+functions.go	11544	מימוש
+functions_order_test.go	711	בדיקות
 generated_action_identity.go	2385	מודלים וחוזים
 generated_uuid.go	995	מימוש
 glyphs.go	381	מימוש
 go.mod	1791	בנייה וכלים
 go.sum	12216	משאבים ונכסים
+home_directory_test.go	312	בדיקות
 hybrid_import.go	30887	מימוש
 import.go	10711	מימוש
 import_fidelity.go	36376	מימוש
@@ -1051,7 +1222,7 @@ internal/language/schema/cache_test.go	5764	בדיקות
 internal/language/schema/cache_values.go	2237	מודלים וחוזים
 internal/language/schema/cache_values_test.go	2033	בדיקות
 internal/language/schema/debug_export.go	3679	מודלים וחוזים
-internal/language/schema/generated_registry.go	1469775	מודלים וחוזים
+internal/language/schema/generated_registry.go	1469791	מודלים וחוזים
 internal/language/schema/identity_encoding_test.go	8351	בדיקות
 internal/language/schema/loop_result_context.go	6221	מודלים וחוזים
 internal/language/schema/loop_result_context_test.go	11110	בדיקות
@@ -1688,10 +1859,10 @@ legacy_preview_source_mapping.go	6561	מסכים וממשק
 literal_container_binding.go	737	מימוש
 literal_text_carrier_binding.go	4302	מימוש
 macos_accessibility_sirikit_test.go	25566	בדיקות
-main.go	11861	מימוש
+main.go	12394	מימוש
 metadata_catalog_wire_test.go	2392	בדיקות
 metadata_matrix_test.go	22500	בדיקות
-mobile_compiler.go	23750	מימוש
+mobile_compiler.go	23830	מימוש
 mobile_document_context.go	3843	מימוש
 mobile_editor_request.go	7800	מימוש
 mobile_editor_request_test.go	12929	בדיקות
@@ -1726,7 +1897,8 @@ native_trigger_location_test.go	9406	בדיקות
 native_verification_test.go	30315	בדיקות
 natural_quantity_import_test.go	10577	בדיקות
 natural_quantity_literal_policy_test.go	3823	בדיקות
-output.go	4126	מימוש
+open_shortcut_test.go	576	בדיקות
+output.go	4199	מימוש
 p10_catalog_execution_test.go	28237	בדיקות
 p10_catalog_identifier_observer_test.go	1977	בדיקות
 p10_catalog_metadata_contract_test.go	2741	בדיקות
@@ -2139,7 +2311,7 @@ p15_variadic_structure_test.go	14111	בדיקות
 p15_vcard_tokenstring_test.go	9760	בדיקות
 p15_version_comparison_test.go	6283	בדיקות
 p15_workspace_module_test.go	4028	בדיקות
-packages.go	11170	מימוש
+packages.go	11197	מימוש
 paginate_callback.go	2320	מימוש
 paginate_callback_legacy.go	3302	מימוש
 paginate_items.go	2206	מימוש
@@ -2151,7 +2323,7 @@ paginate_selector_legacy_control.go	8427	מימוש
 parser.go	65520	מימוש
 plist_format.go	6130	מימוש
 preview_navigation.go	9159	מסכים וממשק
-preview_navigation_controls_test.go	6249	בדיקות
+preview_navigation_controls_test.go	6265	בדיקות
 preview_navigation_test.go	5684	בדיקות
 preview_source_mapping.go	20442	מסכים וממשק
 preview_source_mapping_functions.go	3335	מסכים וממשק
@@ -2173,8 +2345,8 @@ require_type_metadata.go	3677	מימוש
 reverse_action_registry.go	13823	מימוש
 runtime_fixtures_test.go	6027	בדיקות
 scoped_blocks_legacy.go	30923	מימוש
-scripts/build-cherri-compilers	370	משאבים ונכסים
-scripts/cherri-select	436	משאבים ונכסים
+scripts/build-cherri-compilers	450	משאבים ונכסים
+scripts/cherri-select	503	משאבים ונכסים
 scripts/generate-action-docs.sh	1099	מימוש
 scripts/ios27_runtime_poc.sh	53467	שירותים וליבה
 scripts/ios27_shortcuts_simulator_qa.sh	192589	מימוש
@@ -2207,7 +2379,7 @@ shortcuts/mot_getroutes_raw.plist	34076	בנייה וכלים
 signing.go	30298	מימוש
 signing_test.go	16178	בדיקות
 simulator_qa_oracle.go	19470	מימוש
-skills/cherri-shortcuts/SKILL.md	14199	תיעוד
+skills/cherri-shortcuts/SKILL.md	14412	תיעוד
 skills/cherri-shortcuts/agents/openai.yaml	112	בנייה וכלים
 skills/cherri-shortcuts/compatibility-manifest.json	724	משאבים ונכסים
 skills/cherri-shortcuts/references/actions-app.md	21154	תיעוד
@@ -2217,7 +2389,7 @@ skills/cherri-shortcuts/references/openminis.md	6282	תיעוד
 skills/cherri-shortcuts/references/workflow.md	5726	תיעוד
 skills/cherri-shortcuts/scripts/action.sh	510	מימוש
 skills/cherri-shortcuts/scripts/actions-app.sh	898	מימוש
-skills/cherri-shortcuts/scripts/build.sh	5954	מימוש
+skills/cherri-shortcuts/scripts/build.sh	6025	מימוש
 skills/cherri-shortcuts/scripts/catalog.sh	501	מימוש
 skills/cherri-shortcuts/scripts/common.sh	15261	מימוש
 skills/cherri-shortcuts/scripts/decompile.sh	1336	מימוש
@@ -2230,7 +2402,7 @@ skills/cherri-shortcuts/scripts/search-docs.sh	1515	מימוש
 skills/cherri-shortcuts/scripts/self-test.sh	17240	מימוש
 skills/cherri-shortcuts/scripts/setup.sh	17316	מימוש
 skills/cherri-shortcuts/scripts/test-compatibility-isolation.sh	7626	מימוש
-skills/cherri-shortcuts/scripts/test-compiler-pair.sh	1465	מימוש
+skills/cherri-shortcuts/scripts/test-compiler-pair.sh	1912	מימוש
 skills/cherri-shortcuts/scripts/test-json-boundary.sh	7479	מימוש
 standard_action_source_adapter.go	6799	מימוש
 statistics_native_contract_test.go	3018	בדיקות
@@ -2698,7 +2870,7 @@ third_party/go-plist/xml_test.go	1534	בדיקות
 third_party/go-plist/zerocopy.go	304	מימוש
 third_party/go-plist/zerocopy_appengine.go	136	שירותים וליבה
 token.go	3723	מימוש
-toolkit.go	12430	מימוש
+toolkit.go	12453	מימוש
 toolkit_columns_test.go	2284	בדיקות
 tools/actions-app/README.md	58860	תיעוד
 tools/actions-app/actions_app.py	54886	מימוש

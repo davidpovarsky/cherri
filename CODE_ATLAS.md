@@ -1,20 +1,20 @@
 # Cherri · שפת קיצורים
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`dev/nadav-v5-successor-e7c1ae98`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/cherri-20261222`)
 
-- **מאגר:** `davidpovarsky/cherri` · **ענף:** `dev/nadav-v5-successor-e7c1ae98` · **בסיס מסונכרן:** `998bd7bff4a3` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `4,195` · **תיקיות קוד:** `108`
+- **מאגר:** `davidpovarsky/cherri` · **ענף:** `upstream-sync/cherri-20261222` · **בסיס מסונכרן:** `823a4130fea6` · **תאריך סנכרון:** `2026-12-22`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `4,367` · **תיקיות קוד:** `111`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (dev/nadav-v5-successor-e7c1ae98)
+### עץ ברמה העליונה (upstream-sync/cherri-20261222)
 
 ```text
   .agents/  (16)
   .codex/  (7)
   .gitattributes
-  .github/  (27)
+  .github/  (28)
   .gitignore
   AGENTS.md
   CLAUDE.md
@@ -91,21 +91,21 @@
   architecture_cutover_test.go
   archive_format_codec.go
   archive_format_codec_test.go
-  ... (+644 more)
+  ... (+652 more)
 ```
 
-### התפלגות נתיבים (dev/nadav-v5-successor-e7c1ae98)
+### התפלגות נתיבים (upstream-sync/cherri-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| בדיקות | 1402 | `action_parity_test.go` · `actions_catalog_test.go` |
-| מימוש | 998 | `action.go` · `actions_apple_app_intents.go` |
-| משאבים ונכסים | 947 | `.gitattributes` · `.gitignore` |
-| שירותים וליבה | 262 | `compat/cherri-2.4/signing_service.go` · `docs/ai-team/evidence/20261121-ai-provider-controls/bindings.json` |
-| תיעוד | 257 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| בדיקות | 1486 | `action_parity_test.go` · `actions_catalog_test.go` |
+| מימוש | 1037 | `action.go` · `actions_apple_app_intents.go` |
+| משאבים ונכסים | 983 | `.gitattributes` · `.gitignore` |
+| תיעוד | 265 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| שירותים וליבה | 263 | `compat/cherri-2.4/signing_service.go` · `compat/cherri-3.0/signing_service.go` |
 | מסכים וממשק | 125 | `actions_apple_preview_workflows.go` · `docs/ai-team/evidence/20261121-ai-provider-root-review/original-review.zip` |
 | מודלים וחוזים | 121 | `cmd/cherri-migrate/install_identity.go` · `docs/apple-runtime/p10/coverage-evidence.schema.json` |
-| בנייה וכלים | 83 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+| בנייה וכלים | 87 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
 <!-- /code-atlas-live-sync-20261221 -->
 
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)

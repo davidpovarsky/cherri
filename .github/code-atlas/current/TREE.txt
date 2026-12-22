@@ -1,4 +1,4 @@
-# cherri · dev/nadav-v5-successor-e7c1ae98 · 998bd7bff4 · 4195 tracked paths (synced 2026-12-21)
+# cherri · upstream-sync/cherri-20261222 · 823a4130fe · 4367 tracked paths (synced 2026-12-22)
 
 .agents/  (16)
   .agents/agents/  (7)
@@ -9,9 +9,9 @@
 .codex/  (7)
   .codex/agents/  (7)
 .gitattributes
-.github/  (27)
+.github/  (28)
   .github/ISSUE_TEMPLATE/  (1)
-  .github/workflows/  (25)
+  .github/workflows/  (26)
 .gitignore
 AGENTS.md
 CLAUDE.md
@@ -106,23 +106,33 @@ builtin_trello_native_test.go
 cache_blocks_legacy.go
 cache_values_legacy.go
 cache_values_legacy_test.go
+capitalize_test.go
 catalog_completion_propagation_test.go
 catalog_consumer_identity_test.go
 cherri_test.go
 cmd/  (3)
   cmd/cherri-migrate/  (3)
 codec_matrix_test.go
-compat/  (162)
+compat/  (325)
   compat/cherri-2.4/  (161)
     compat/cherri-2.4/.claude/  (13)
     compat/cherri-2.4/.github/  (3)
     compat/cherri-2.4/actions/  (25)
     compat/cherri-2.4/assets/  (1)
     compat/cherri-2.4/tests/  (76)
+  compat/cherri-3.0/  (163)
+    compat/cherri-3.0/.claude/  (13)
+    compat/cherri-3.0/.github/  (3)
+    compat/cherri-3.0/actions/  (25)
+    compat/cherri-3.0/assets/  (1)
+    compat/cherri-3.0/tests/  (76)
 compiler24.go
 compiler24_benchmark_test.go
 compiler24_disabled.go
+compiler24_embed.go
 compiler24_test.go
+compiler30_embed.go
+compiler30_test.go
 compiler_fixture_frontends_test.go
 compiler_isolation_test.go
 compiler_state.go
@@ -181,6 +191,7 @@ embedded.go
 embedded_assets.go
 enum_action_test.go
 exact_text_snapshot_binding.go
+file_label_none_test.go
 flake.lock
 flake.nix
 fork_negative_test.go
@@ -188,11 +199,13 @@ fork_provenance_test.go
 fork_roundtrip_test.go
 function_usage_scan_test.go
 functions.go
+functions_order_test.go
 generated_action_identity.go
 generated_uuid.go
 glyphs.go
 go.mod
 go.sum
+home_directory_test.go
 hybrid_import.go
 import.go
 import_fidelity.go
@@ -317,6 +330,7 @@ native_trigger_location_test.go
 native_verification_test.go
 natural_quantity_import_test.go
 natural_quantity_literal_policy_test.go
+open_shortcut_test.go
 output.go
 p10_catalog_execution_test.go
 p10_catalog_identifier_observer_test.go
