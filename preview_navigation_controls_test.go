@@ -91,7 +91,7 @@ func TestPreviewNavigationRejectsChangedPrefix(t *testing.T) {
 }
 
 func TestPreviewNavigationCapabilityAndFailedBuild(t *testing.T) {
-	for _, mode := range []string{"v2", "legacy", "upstream-2.4", "auto", ""} {
+	for _, mode := range []string{"v2", "legacy", "upstream-2.4", "upstream-3.0", "auto", ""} {
 		if err := validatePreviewNavigationRequest(0, 1, mode); err != nil {
 			t.Fatal("omitted capability changed original request validation", mode, err)
 		}

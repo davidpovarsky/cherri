@@ -1,4 +1,4 @@
-//go:build ios || cherri24
+//go:build ios || cherri24 || cherri30
 
 package main
 

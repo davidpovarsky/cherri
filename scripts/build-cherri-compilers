@@ -7,4 +7,5 @@ out=$(cd "$out" && pwd)
 export GOWORK=off
 (cd "$root" && go build -mod=readonly -o "$out/cherri-v2" .)
 (cd "$root/compat/cherri-2.4" && go build -mod=readonly -o "$out/cherri-2.4" .)
+(cd "$root/compat/cherri-3.0" && go build -mod=readonly -o "$out/cherri-3.0" .)
 cp "$root/scripts/cherri-select" "$out/cherri"

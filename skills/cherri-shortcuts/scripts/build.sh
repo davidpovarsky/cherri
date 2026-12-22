@@ -4,7 +4,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$SCRIPT_DIR/common.sh"
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: build.sh SOURCE.cherri [OUTPUT.shortcut] [--signed|--unsigned] [--compiler=v2|--compiler=upstream-2.4] [--contacts|--anyone] [--original=ORIGINAL.plist --allowed-delta=POLICY.json]" >&2
+  echo "Usage: build.sh SOURCE.cherri [OUTPUT.shortcut] [--signed|--unsigned] [--compiler=v2|--compiler=upstream-2.4|--compiler=upstream-3.0] [--contacts|--anyone] [--original=ORIGINAL.plist --allowed-delta=POLICY.json]" >&2
   exit 2
 fi
 SOURCE=$1
@@ -24,7 +24,7 @@ if [ "$#" -gt 0 ]; then
 fi
 for arg in "$@"; do
   case "$arg" in
-    --compiler=v2|--compiler=upstream-2.4) COMPILER=${arg#--compiler=} ;;
+    --compiler=v2|--compiler=upstream-2.4|--compiler=upstream-3.0) COMPILER=${arg#--compiler=} ;;
     --signed) MODE=signed ;;
     --unsigned) MODE=unsigned ;;
     --contacts) SHARE=contacts ;;
@@ -71,13 +71,13 @@ if [ -n "$ORIGINAL" ] || [ -n "$POLICY" ]; then
   fi
 fi
 
-if [ "$COMPILER" = upstream-2.4 ]; then
+if [ "$COMPILER" != v2 ]; then
   if [ "$MODE" != unsigned ] || [ -n "$ORIGINAL" ]; then
     echo "[CHERRI_UPSTREAM_UNSIGNED_ONLY] Signing and native edits require V2." >&2
     exit 2
   fi
   if [ -z "${CHERRI_UPSTREAM_BIN:-}" ]; then
-    echo "Set CHERRI_UPSTREAM_BIN to the paired cherri-2.4 binary." >&2
+    echo "Set CHERRI_UPSTREAM_BIN to the paired cherri-${COMPILER#upstream-} binary." >&2
     exit 2
   fi
 fi
@@ -88,10 +88,10 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 UNSIGNED="$STAGE/verified-unsigned.shortcut"
 
-if [ "$COMPILER" = upstream-2.4 ]; then
-  # The original 2.4 CLI ignores --output when
+if [ "$COMPILER" != v2 ]; then
+  # The original official CLI ignores --output when
   # unsigned. Check that the safe staging option exists before parsing.
-  if [ "$("$CHERRI_UPSTREAM_BIN" --version --no-ansi)" != "Cherri Compiler v2.4.0" ] ||
+  if [ "$("$CHERRI_UPSTREAM_BIN" --version --no-ansi)" != "Cherri Compiler v${COMPILER#upstream-}.0" ] ||
      ! "$CHERRI_UPSTREAM_BIN" --help | grep -q -e '--unsigned-output='; then
     echo "Rebuild the paired Cherri compiler with unsigned staging support." >&2
     exit 2

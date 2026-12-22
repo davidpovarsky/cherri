@@ -2,14 +2,15 @@
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 case "${1-}" in
-  --compiler=upstream-2.4)
+  --compiler=upstream-2.4|--compiler=upstream-3.0)
+    version=${1#--compiler=upstream-}
     shift
     for arg in "$@"; do
       case "$arg" in
         *require-authored-workflow*) echo "Authored workflows require the V2 compiler" >&2; exit 2;;
       esac
     done
-    exec "$here/cherri-2.4" "$@";;
+    exec "$here/cherri-$version" "$@";;
   --compiler=v2) shift;;
   --compiler=*) echo "Unknown compiler" >&2; exit 2;;
 esac

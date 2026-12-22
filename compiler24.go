@@ -1,4 +1,4 @@
-//go:build ios || cherri24
+//go:build ios || cherri24 || cherri30
 
 package main
 
@@ -6,7 +6,6 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
-	_ "embed"
 	"errors"
 	"fmt"
 	runtimedebug "runtime/debug"
@@ -18,9 +17,6 @@ import (
 	"github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"
 	"howett.net/plist"
 )
-
-//go:embed .build/ios-cherri-core/compiler24.wasm
-var compiler24 []byte
 
 // Briefly retain the fixed embedded program and its WASI imports between
 // editor requests. Every guest has fresh memory, globals, parser state and
@@ -36,7 +32,7 @@ type compiler24Cache struct {
 	idleTimer  *time.Timer
 }
 
-var preparedCompiler24 = compiler24Cache{wasm: compiler24, idleTTL: 2 * time.Second}
+var preparedCompiler24 = compiler24Cache{wasm: embeddedOfficialCompiler, idleTTL: 2 * time.Second}
 
 func (cache *compiler24Cache) acquire(ctx context.Context) (wazero.Runtime, wazero.CompiledModule, error) {
 	cache.mu.Lock()
@@ -108,21 +104,30 @@ type limitedStream24 struct {
 
 func (s *limitedStream24) Write(b []byte) (int, error) {
 	if len(b) > s.limit-s.Len() {
-		return 0, errors.New("Cherri 2.4 exceeded its output limit")
+		return 0, errors.New(embeddedOfficialName + " exceeded its output limit")
 	}
 	return s.Buffer.Write(b)
 }
 
+// runOfficialCompiler refuses a version other than the embedded one instead of
+// compiling the source with a different language.
+func runOfficialCompiler(mode, src string) ([]byte, error) {
+	if mode != embeddedOfficialMode {
+		return nil, fmt.Errorf("This build embeds %s, not Cherri %s. Use the paired CLI.", embeddedOfficialName, strings.TrimPrefix(mode, "upstream-"))
+	}
+	return runCompiler24(src)
+}
+
 func runCompiler24(src string) ([]byte, error) {
 	if len(src) > 1<<20 {
-		return nil, errors.New("Cherri 2.4 source exceeds 1 MiB")
+		return nil, errors.New(embeddedOfficialName + " source exceeds 1 MiB")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	var r, program, prepareErr = preparedCompiler24.acquire(ctx)
 	if prepareErr != nil {
 		if ctx.Err() != nil {
-			return nil, errors.New("Cherri 2.4 compilation timed out")
+			return nil, errors.New(embeddedOfficialName + " compilation timed out")
 		}
 		return nil, prepareErr
 	}
@@ -139,19 +144,19 @@ func runCompiler24(src string) ([]byte, error) {
 	}
 	if err != nil {
 		if ctx.Err() != nil {
-			return nil, errors.New("Cherri 2.4 compilation timed out")
+			return nil, errors.New(embeddedOfficialName + " compilation timed out")
 		}
 		if out.Len() > 0 && out.Len() <= 16<<10 {
 			return nil, errors.New(strings.TrimSpace(out.String()))
 		}
-		return nil, fmt.Errorf("Cherri 2.4 compile failed: %w", err)
+		return nil, fmt.Errorf("%s compile failed: %w", embeddedOfficialName, err)
 	}
 	var document map[string]any
 	if _, err := plist.Unmarshal(out.Bytes(), &document); err != nil {
 		return nil, err
 	}
 	if _, ok := document["WFWorkflowActions"].([]any); !ok {
-		return nil, errors.New("Cherri 2.4 returned an invalid Shortcut")
+		return nil, errors.New(embeddedOfficialName + " returned an invalid Shortcut")
 	}
 	return out.Bytes(), nil
 }

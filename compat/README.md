@@ -3,7 +3,8 @@
 Run scripts/build-cherri-compilers with a new output directory and Go 1.27.
 The resulting cherri command retains the original V2 compiler and its authored
 workflow checks by default. To compile official 2.4 language input, pass
---compiler=upstream-2.4 first. Do not interchange the two action catalogs.
+--compiler=upstream-2.4 first. For official 3.0 input, pass
+--compiler=upstream-3.0. Do not interchange the action catalogs or languages.
 No automatic fallback occurs after a failed parse.
 
 compat/cherri-2.4 is electrikmilk/cherri c50f7fca4ad075878e4c52cba999b7328ad432ae
@@ -17,7 +18,14 @@ invocations retain the upstream output behavior.
 With V2 installed and CHERRI_UPSTREAM_BIN set to the absolute path of
 the resulting cherri-2.4 executable, run
 sh skills/cherri-shortcuts/scripts/test-compiler-pair.sh to exercise both
-compilers and the shared V2 document verification gate.
+compilers and the shared V2 document verification gate. For 3.0, set
+CHERRI_UPSTREAM_BIN to cherri-3.0 and pass 3.0 to the script.
+
+compat/cherri-3.0 is electrikmilk/cherri de26ec850416379109ad141ffadb76ea32fd83af
+(tag v3.0.0) with its license and unmodified test suite, which already runs each
+CLI case in its own process. It has the same adaptations as 2.4. It was added
+without an upstream parent commit, so the merge base with upstream is unchanged.
+
 ## iOS editor
 
 Use ios/scripts/build_cherri_core.sh with the Go 1.27 guest toolchain available.
@@ -41,5 +49,16 @@ xcrun --sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0
   -framework Security -framework CoreFoundation -framework SystemConfiguration \
   -lresolv -o .build/verify-compiler-pair
 xcrun simctl spawn "$SIMULATOR_UDID" "$PWD/.build/verify-compiler-pair"
-go test -tags=cherri24 -run '^TestOfficial24MobileIsolation$' .
+go test -tags=cherri24 -run '^TestOfficial' .
+```
+
+A build embeds one official version. The cherri30 tag embeds
+.build/ios-cherri-core/compiler30.wasm, built from compat/cherri-3.0, instead of
+2.4, and the other version is refused rather than substituted:
+
+```sh
+(cd compat/cherri-3.0 && GOWORK=off GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 \
+  go build -mod=readonly -trimpath -ldflags='-s -w' \
+  -o ../../.build/ios-cherri-core/compiler30.wasm .)
+go test -tags=cherri30 -run '^TestOfficial' .
 ```

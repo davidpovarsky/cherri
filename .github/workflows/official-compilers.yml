@@ -1,0 +1,67 @@
+name: Official Compilers
+
+# The vendored official compilers are separate modules and the embedded guest is
+# behind build tags, so the root package suite does not reach either.
+on:
+  push:
+    branches: ["main", "agent/**"]
+  pull_request:
+    paths:
+      - "compat/**"
+      - "compiler24*.go"
+      - "compiler30*.go"
+      - "mobile_compiler.go"
+      - "scripts/build-cherri-compilers"
+      - "scripts/cherri-select"
+      - "skills/cherri-shortcuts/scripts/**"
+      - ".github/workflows/official-compilers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: official-compilers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  official:
+    name: Cherri ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { version: "2.4", tag: cherri24, wasm: compiler24.wasm }
+          - { version: "3.0", tag: cherri30, wasm: compiler30.wasm }
+    env:
+      GOWORK: "off"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.x"
+          cache-dependency-path: |
+            go.sum
+            compat/cherri-${{ matrix.version }}/go.sum
+      # TestCherri signs with macOS Shortcuts and an iCloud account.
+      - name: Module suite
+        working-directory: compat/cherri-${{ matrix.version }}
+        run: |
+          go vet ./...
+          go test -count=1 -timeout=20m -skip '^TestCherri$' ./...
+      - name: Embedded guest
+        run: |
+          mkdir -p .build/ios-cherri-core
+          (cd compat/cherri-${{ matrix.version }} && GOOS=wasip1 GOARCH=wasm CGO_ENABLED=0 \
+            go build -mod=readonly -trimpath -ldflags='-s -w' \
+            -o ../../.build/ios-cherri-core/${{ matrix.wasm }} .)
+          go test -count=1 -timeout=20m -tags=${{ matrix.tag }} -run '^TestOfficial' -v . | tee official.out
+          grep -q '^--- PASS: TestOfficial24MobileIsolation' official.out
+      - name: Paired CLI
+        run: |
+          scripts/build-cherri-compilers "$RUNNER_TEMP/pair"
+          CHERRI_BIN="$RUNNER_TEMP/pair/cherri-v2" \
+          CHERRI_UPSTREAM_BIN="$RUNNER_TEMP/pair/cherri-${{ matrix.version }}" \
+            sh skills/cherri-shortcuts/scripts/test-compiler-pair.sh ${{ matrix.version }}

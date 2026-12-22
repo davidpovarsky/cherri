@@ -178,15 +178,15 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 	if err := validatePreviewNavigationRequest(options.PreviewNavigationMapVersion, previewVersion, mode); err != nil {
 		return mobileCompileResponse{OK: false, Error: err.Error(), Line: 1, Column: 1, Mode: mode}
 	}
-	if mode == "upstream-2.4" {
+	if mode == "upstream-2.4" || mode == "upstream-3.0" {
 		if sign || profile != BuildProfileDebug || options.DeriveUUIDs {
-			return mobileCompileResponse{Mode: mode, Error: "Cherri 2.4 supports unsigned debug builds only.", Line: 1, Column: 1}
+			return mobileCompileResponse{Mode: mode, Error: "Cherri " + strings.TrimPrefix(mode, "upstream-") + " supports unsigned debug builds only.", Line: 1, Column: 1}
 		}
 		// The guest has no access to the document URL. Echo the validated
 		// revision via the existing deferred response binding above.
 		mobileCompileMu.Lock()
 		defer mobileCompileMu.Unlock()
-		data, err := runCompiler24(src)
+		data, err := runOfficialCompiler(mode, src)
 		if err != nil {
 			return mobileCompileResponse{Mode: mode, Error: err.Error(), Line: 1, Column: 1}
 		}

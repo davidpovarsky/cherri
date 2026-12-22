@@ -1,9 +1,12 @@
-//go:build !ios && !cherri24
+//go:build !ios && !cherri24 && !cherri30
 
 package main
 
-import "errors"
+import (
+	"errors"
+	"strings"
+)
 
-func runCompiler24(string) ([]byte, error) {
-	return nil, errors.New("This build does not embed Cherri 2.4. Use the paired CLI.")
+func runOfficialCompiler(mode, _ string) ([]byte, error) {
+	return nil, errors.New("This build does not embed Cherri " + strings.TrimPrefix(mode, "upstream-") + ". Use the paired CLI.")
 }

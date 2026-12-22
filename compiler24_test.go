@@ -1,4 +1,4 @@
-//go:build ios || cherri24
+//go:build ios || cherri24 || cherri30
 
 package main
 
@@ -18,7 +18,7 @@ import (
 )
 
 func TestOfficial24MobileIsolation(t *testing.T) {
-	const mode = "upstream-2.4"
+	const mode = embeddedOfficialMode
 	const valid = "@name = \"hello\"\nshow(@name)\n"
 	doc := mobileDocumentContext{URI: "file:///tmp/input.cherri", DocumentID: "e394ecbf-a083-48dc-9435-e13b0fe63b7c", Revision: 7, AssetRevision: 3}
 	for _, tc := range []struct {
@@ -68,6 +68,17 @@ func TestOfficial24MobileIsolation(t *testing.T) {
 	}
 	if r := compileForMobile("show(\"V2\")\n", "V2", false); !r.OK || r.Mode != "v2" {
 		t.Fatalf("V2 regression: %s", r.Error)
+	}
+}
+
+func TestOfficialOtherVersionIsRefused(t *testing.T) {
+	other := "upstream-3.0"
+	if embeddedOfficialMode == other {
+		other = "upstream-2.4"
+	}
+	r := compileForMobileMode("show(\"x\")\n", "Other", other, false)
+	if r.OK || r.PlistBase64 != "" || !strings.Contains(r.Error, "This build embeds "+embeddedOfficialName) {
+		t.Fatalf("a different official version was not refused: ok=%v error=%q", r.OK, r.Error)
 	}
 }
 
