@@ -34,6 +34,9 @@ const unsignedEnd = "_unsigned.shortcut"
 const darwin = runtime.GOOS == "darwin"
 
 func main() {
+	if compileEmbedded() {
+		return
+	}
 	filePath = fileArg()
 	if filePath != "" {
 		filename = checkFile(filePath)
@@ -260,6 +263,10 @@ func normalizeLineEndings(text string) string {
 
 // homeDirectory is used instead of $HOME because Windows does not set it.
 func homeDirectory() string {
+	if runtime.GOOS == "wasip1" {
+		// The embedded guest has no environment, and this runs before main.
+		return "/"
+	}
 	var home, homeErr = os.UserHomeDir()
 	handle(homeErr)
 	return home

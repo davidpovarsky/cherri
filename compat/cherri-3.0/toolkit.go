@@ -8,7 +8,6 @@ import (
 	"strings"
 
 	"github.com/electrikmilk/args-parser"
-	_ "modernc.org/sqlite"
 )
 
 /*

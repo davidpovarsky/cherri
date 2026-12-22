@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strings"
 
@@ -257,6 +258,10 @@ func writeTrustedPackages() {
 
 // loadPackage loads the package in the current directory.
 func loadPackage(path string) (pkg *cherriPackage, found bool) {
+	if runtime.GOOS == "wasip1" {
+		// The mobile guest has no package directory or filesystem mount.
+		return nil, false
+	}
 	if _, statErr := os.Stat(path); os.IsNotExist(statErr) {
 		return nil, false
 	}

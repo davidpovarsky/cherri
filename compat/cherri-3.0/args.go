@@ -9,6 +9,11 @@ import "github.com/electrikmilk/args-parser"
 func init() {
 	args.CustomUsage = "[FILE]"
 	args.Register(args.Argument{
+		Name:         "unsigned-output",
+		Description:  "Write unsigned output to a new file only (requires --skip-sign).",
+		ExpectsValue: true,
+	})
+	args.Register(args.Argument{
 		Name:        "version",
 		Short:       "v",
 		Description: "Print version information.",
