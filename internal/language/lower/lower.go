@@ -470,6 +470,9 @@ func (l *Lowerer) LowerProgramToSession(prog *syntax.Program) error {
 	}
 	l.mainOutputMode = mode
 	l.lastEmittedIdentifier = ""
+	for _, name := range syntax.RawVariableNames(prog) {
+		l.bindings[name] = BindingRef{IsVariable: true, VariableName: name, Type: types.AnyContent}
+	}
 	if err := l.ensureModuleGraph(prog); err != nil {
 		return err
 	}
@@ -6266,6 +6269,12 @@ func (l *Lowerer) normalizeRawActionParamValue(v any) any {
 					Type:       "ActionOutput",
 					OutputUUID: ref.OutputUUID,
 					OutputName: ref.OutputName,
+				}
+			}
+			// ShortcutInput, RepeatItem and the like are not variables of their names.
+			if value, err := l.lowerExpression(&syntax.IdentExpr{Name: varName}); err == nil {
+				if builtin, isReference := value.(*ir.AttachmentToken); isReference {
+					return builtin
 				}
 			}
 			return &ir.AttachmentToken{

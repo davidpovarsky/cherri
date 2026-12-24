@@ -518,6 +518,8 @@ func copyIsolatedSSoTWorkspace(t *testing.T) string {
 	copyFile("go.mod")
 	copyFile("go.sum")
 	copyFile("stdfunc.cherri")
+	copyFile("official_actions.json")
+	copyFile("world_clock_cities.tsv")
 
 	rootEntries, err := os.ReadDir(".")
 	if err != nil {

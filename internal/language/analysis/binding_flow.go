@@ -39,7 +39,7 @@ type bindingFlow map[*Symbol]bindingFlowState
 func captureBindingFlow(scope *Scope) bindingFlow {
 	result := bindingFlow{}
 	for current := scope; current != nil; current = current.parent {
-		for _, symbol := range current.symbols {
+		for _, symbol := range current.varying {
 			result[symbol] = bindingFlowState{symbol.Initialized, symbol.readType(), symbol.optionalPresence, symbol.knownAbsent, symbol.invalidValue}
 		}
 	}

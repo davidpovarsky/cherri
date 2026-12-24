@@ -33,6 +33,7 @@ type controlFlowGroup struct {
 	uuid       string
 	// The operand is evaluated before this loop becomes a native parent.
 	pendingLoopHeader bool
+	hasElse           bool
 }
 
 var controlFlowGroups map[int]controlFlowGroup
@@ -365,7 +366,7 @@ func collectExpression(valueType *tokenType, value *any) {
 	}
 	if *valueType == Variable {
 		var valueRef = *value
-		*value = fmt.Sprintf("{%s}", valueRef.(varValue).value)
+		*value = fmt.Sprintf("{%s}", makeVariableReferenceString(valueRef.(varValue)))
 	} else {
 		*value = fmt.Sprintf("%v", *value)
 	}
@@ -416,7 +417,7 @@ func collectExpressionValue(value *any) {
 		varRef = true
 	}
 	collectReference(&refType, &refValue, &until, varRef)
-	*value = fmt.Sprintf("%s{%s}", *value, refValue.(varValue).value)
+	*value = fmt.Sprintf("%s{%s}", *value, makeVariableReferenceString(refValue.(varValue)))
 }
 
 func collectValue(valueType *tokenType, value *any, until rune) {
@@ -1440,6 +1441,17 @@ func collectConditionals(identifier string) {
 
 	var group = groupStatement(Conditional, &identifier)
 
+	var conditions = collectConditionList()
+
+	tokens = append(tokens, token{
+		typeof:    Conditional,
+		ident:     group.uuid,
+		valueType: If,
+		value:     conditions,
+	})
+}
+
+func collectConditionList() WFConditions {
 	producerStart := len(tokens)
 	var stages [][]token
 	var conditions WFConditions
@@ -1462,12 +1474,17 @@ func collectConditionals(identifier string) {
 		conditions = lowerLegacyConditionalStages(conditions, stages)
 	}
 
-	tokens = append(tokens, token{
-		typeof:    Conditional,
-		ident:     group.uuid,
-		valueType: If,
-		value:     conditions,
+	return conditions
+}
+
+// moveAboveIf moves the actions of an else if condition above the if that
+// opened the chain. Between two branches they would run as part of the first one.
+func moveAboveIf(group controlFlowGroup, tokensBefore int) {
+	var start = slices.IndexFunc(tokens, func(t token) bool {
+		return t.typeof == Conditional && t.valueType == If && t.ident == group.uuid
 	})
+	var inserted = slices.Clone(tokens[tokensBefore:])
+	tokens = slices.Insert(tokens[:tokensBefore], start, inserted...)
 }
 
 // collectLegacyComparisonFlag consumes an optional `legacy` keyword placed
@@ -1906,10 +1923,31 @@ func collectEndStatement() {
 		if !ok || group.groupType != Conditional {
 			parserError("Else has no starting if statement.")
 		}
+		if group.hasElse {
+			parserError("Else or else if cannot follow an else.")
+		}
 		skipWhitespace()
+		if consumeKeyword("if") {
+			if iosVersion < 27 {
+				parserError("'else if' requires iOS 27 or macOS 27. Nest an if in the else for older versions.")
+			}
+			skipWhitespace()
+			var tokensBefore = len(tokens)
+			var conditions = collectConditionList()
+			moveAboveIf(group, tokensBefore)
+			tokens = append(tokens, token{
+				typeof:    Conditional,
+				ident:     group.uuid,
+				valueType: Else,
+				value:     conditions,
+			})
+			return
+		}
 		if !tokenAhead(LeftBrace) {
 			parserError("Expected '{' after else.")
 		}
+		group.hasElse = true
+		controlFlowGroups[groupingIdx] = group
 		tokens = append(tokens, token{
 			typeof:    Conditional,
 			ident:     group.uuid,

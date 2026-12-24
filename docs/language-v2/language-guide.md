@@ -172,6 +172,14 @@ let statusText = if count > 0 {
 }
 ```
 
+### Short Forms (`? :` and `??`)
+```cherri
+let size = count > 10 ? "many" : "few"
+let name = nickname ?? "Guest"
+```
+Each is short for a value-producing `if`. `a ?? b` is `a` when it has any value,
+as in the Shortcuts app, so an empty text also gives `b`. `a` runs once.
+
 ### Counting Loops (`repeat`)
 ```cherri
 repeat 3 as i {
@@ -250,6 +258,15 @@ let result = native.action(
     }
 )
 ```
+
+`rawAction("identifier", {...})` stores a dictionary or list the way a Dictionary
+or List action does. Two keys change that, and imported source uses them:
+
+- `{"$native": {"isCurrentLocation": true}}` stores the value as it is.
+- `{"$file": "${photo}"}` as a form value sends the variable as a file.
+
+A variable that only a raw *Add to Variable* or *Set Variable* writes can be read
+by its name.
 
 ---
 

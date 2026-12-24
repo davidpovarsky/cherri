@@ -199,6 +199,10 @@ var duplicateDelta int
 var namedVars = make(map[string]bool)
 
 func isUsedOutputName(candidate string) bool {
+	// An unnamed output called like a constant would share the UUID of the constant.
+	if variables[candidate].constant {
+		return true
+	}
 	for name := range namedVars {
 		if strings.EqualFold(name, candidate) {
 			return true
@@ -217,11 +221,15 @@ func isUsedOutputName(candidate string) bool {
 	return false
 }
 
+// writingImportedSource is set while a shortcut is written as source. A name
+// is an identifier there, so a repeated one cannot take the space Shortcuts uses.
+var writingImportedSource bool
+
 func checkDuplicateOutputName(name string) string {
 	candidate := name
 	counter := 1
 	for isUsedOutputName(candidate) {
-		if args.Using("import") || semanticDecompileV2OutputIdentifiers {
+		if writingImportedSource || args.Using("import") || semanticDecompileV2OutputIdentifiers {
 			candidate = fmt.Sprintf("%s%d", name, counter)
 		} else {
 			candidate = fmt.Sprintf("%s %d", name, counter)

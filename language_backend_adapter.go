@@ -28,6 +28,8 @@ type CanonicalBackendSession struct {
 	exactActionParams        map[int]bool
 	buildProfile             BuildProfile
 	nativeActionResults      map[string]*nativeActionResultBinding
+	outputActions            map[string][]int
+	indexedOutputActions     int
 	literalCarrierInputs     map[string]literalCarrierInputBinding
 	exactNativeParameterMaps map[uintptr]bool
 	importQuestionBindings   []importQuestionBinding
@@ -602,6 +604,17 @@ func sanitizeRawParamValueContext(v any, inAttachmentsByRange bool) any {
 		}
 		return res
 	}
+	if item, ok := v.(backend.WFMenuItem); ok {
+		item.WFValue = sanitizeRawParamValueContext(item.WFValue, false)
+		return item
+	}
+	if items, ok := v.([]backend.WFMenuItem); ok {
+		res := make([]backend.WFMenuItem, len(items))
+		for i, item := range items {
+			res[i] = sanitizeRawParamValueContext(item, false).(backend.WFMenuItem)
+		}
+		return res
+	}
 	if s, ok := v.([]any); ok {
 		res := make([]any, len(s))
 		for i, el := range s {
@@ -662,6 +675,12 @@ func normalizeV2RawParamValue(value any) any {
 		}
 		if _, hasColor := v["WFColorRepresentationType"]; hasColor {
 			return v
+		}
+		if native, isNative := nativeRawValue(v); isNative {
+			return native
+		}
+		if file, isFile := rawFileValue(v); isFile {
+			return makeRawFileValue(file)
 		}
 		if isPlainNativeDictionary(v) {
 			return normalizeNativeDescriptor(v)
@@ -985,10 +1004,38 @@ func (s *CanonicalBackendSession) emitRawWithSourceControl(appleIdentifier strin
 	return outputUUID, nil
 }
 
+// actionWithOutput finds the only action with this output without reading the
+// ones before it, which made the time of a long program grow squared. It reports
+// false when the actions have moved or share the output, and all have to be read.
+func (s *CanonicalBackendSession) actionWithOutput(outputUUID string) (index int, found bool) {
+	var actions = s.shortcut.WFWorkflowActions
+	if s.outputActions == nil || s.indexedOutputActions > len(actions) {
+		s.outputActions = make(map[string][]int)
+		s.indexedOutputActions = 0
+	}
+	for ; s.indexedOutputActions < len(actions); s.indexedOutputActions++ {
+		if id, _ := actions[s.indexedOutputActions].WFWorkflowActionParameters["UUID"].(string); id != "" {
+			s.outputActions[id] = append(s.outputActions[id], s.indexedOutputActions)
+		}
+	}
+	var indexes = s.outputActions[outputUUID]
+	if len(indexes) != 1 {
+		return 0, false
+	}
+	var id, _ = actions[indexes[0]].WFWorkflowActionParameters["UUID"].(string)
+	return indexes[0], id == outputUUID
+}
+
 func (s *CanonicalBackendSession) RenameOutput(outputUUID string, newName string) {
 	if binding, found := s.nativeActionResults[outputUUID]; found {
 		if !binding.exact && binding.params != nil {
 			binding.params["CustomOutputName"] = newName
+		}
+		return
+	}
+	if index, found := s.actionWithOutput(outputUUID); found {
+		if params := s.shortcut.WFWorkflowActions[index].WFWorkflowActionParameters; !s.isExactNativeParameters(params) {
+			params["CustomOutputName"] = newName
 		}
 		return
 	}

@@ -18,6 +18,7 @@ var standardActionSourceBaselines = []struct {
 	path, originalSHA256, effectiveSHA256 string
 }{
 	{"actions/calendar.cherri", "3b81cc3488a00f44b1a9d48c7266fa6c2db7dc1e1b1c48fdcbf546aaa04bee24", "cf0a48399a4240d1ab0bd27a96faefe26056786fd5c5c9c594ab05c52ff17366"},
+	{"actions/contacts.cherri", "fae6c98274c721d0f1ccc23294eb202773b86a9d39f13e8bd07b34ca641b67da", "000f8bef3eb62572f19ceffc5b09142571d1410f379130e288e9bd5207d04607"},
 	{"actions/images.cherri", "74ff5f2fedb7c66d291070b3f29ec4e2c10498c494dd82915582317ea62518ec", "966a440137d624aa7df7956c69b2ef9f18d50d8eb8b2bd8c1f563212d40f155c"},
 	{"actions/mac.cherri", "477f82ecf0fc547fb925f8fad520decf7ea221241b3e0f3c488e2d4bd9b72eaf", "513a8c06c5dde3986667b4f31df75bbb20f6c3404760e68e3b46f10689349865"},
 	{"actions/media.cherri", "bbfd770c299f2c92c14d357b790ee0f88e0729a5a76a3d1bb642e60b1293d8e6", "7aa027051cd643d08bb012d7aa8680c60704d846e52de40e2906e3b35c1aa5e2"},

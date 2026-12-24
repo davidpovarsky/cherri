@@ -45,7 +45,7 @@ func defineRawAction() {
 			}
 
 			var params = getArgValue(args[1]).(map[string]interface{})
-			handleRawActionParams(params)
+			handleRawParams(params)
 
 			return params
 		},
@@ -54,14 +54,6 @@ func defineRawAction() {
 }
 
 func handleRawParams(params map[string]any) {
-	handleRawParamsWithOptions(params, false)
-}
-
-func handleRawActionParams(params map[string]any) {
-	handleRawParamsWithOptions(params, true)
-}
-
-func handleRawParamsWithOptions(params map[string]any, normalizeIntentApp bool) {
 	for key, value := range params {
 		if key == "WFWorkflow" {
 			continue
@@ -76,7 +68,7 @@ func handleRawParamsWithOptions(params map[string]any, normalizeIntentApp bool) 
 				}
 			}
 		}
-		if key == "AppIntentDescriptor" || (normalizeIntentApp && key == "IntentAppDefinition") {
+		if key == "AppIntentDescriptor" || key == "IntentAppDefinition" {
 			params[key] = normalizeNativeDescriptor(value)
 			continue
 		}
@@ -158,6 +150,12 @@ func normalizeRawActionParamValue(value any) any {
 		if _, hasType := v["WFSerializationType"]; hasType {
 			return v
 		}
+		if native, isNative := nativeRawValue(v); isNative {
+			return normalizeNativeRawValue(native)
+		}
+		if file, isFile := rawFileValue(v); isFile {
+			return makeRawFileValue(normalizeRawActionParamValue(file))
+		}
 		if isPlainNativeDictionary(v) {
 			return normalizeNativeDescriptor(v)
 		}
@@ -168,6 +166,68 @@ func normalizeRawActionParamValue(value any) any {
 	default:
 		return value
 	}
+}
+
+// nativeRawKey marks a dictionary or list of a raw action that Shortcuts stores
+// as it is: {"$native": {"isCurrentLocation": true}}. Without it, both are
+// stored as the values of a Dictionary or List action.
+const nativeRawKey = "$native"
+
+func nativeRawValue(value map[string]any) (native any, marked bool) {
+	native, marked = value[nativeRawKey]
+	return native, marked && len(value) == 1
+}
+
+// rawFileKey marks a form value that is sent as a file: {"$file": "${photo}"}.
+const rawFileKey = "$file"
+
+func rawFileValue(value map[string]any) (file any, marked bool) {
+	file, marked = value[rawFileKey]
+	return file, marked && len(value) == 1
+}
+
+func makeRawFileValue(file any) map[string]any {
+	return map[string]any{
+		"Value":               file,
+		"WFSerializationType": "WFTokenAttachmentParameterState",
+	}
+}
+
+// normalizeNativeRawValue only replaces the references in a native value.
+func normalizeNativeRawValue(value any) any {
+	switch v := value.(type) {
+	case string:
+		return normalizeRawActionParamValue(v)
+	case map[string]any:
+		if _, hasType := v["WFSerializationType"]; hasType {
+			return v
+		}
+		var native = make(map[string]any, len(v))
+		for key, item := range v {
+			native[key] = normalizeNativeRawValue(item)
+		}
+		return native
+	case []any:
+		var native = make([]any, len(v))
+		for index, item := range v {
+			native[index] = normalizeNativeRawValue(item)
+		}
+		return native
+	default:
+		return value
+	}
+}
+
+// needsNativeRawKey reports whether a parameter would be stored in another form without the key.
+func needsNativeRawKey(key string, value any) bool {
+	switch v := value.(type) {
+	case map[string]any:
+		return key != "WFWorkflow" && key != "AppIntentDescriptor" && key != "IntentAppDefinition" &&
+			isPlainDictionaryValue(v) && !isPlainNativeDictionary(v)
+	case []any:
+		return true
+	}
+	return false
 }
 
 func normalizeRawActionDictionary(value map[string]any) map[string]any {

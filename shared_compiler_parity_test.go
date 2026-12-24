@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	"maps"
 	"os"
@@ -164,16 +165,21 @@ func buildOfficialCompiler(t *testing.T) string {
 }
 
 func compileOfficial(binary string, path string, source string) ([]byte, error) {
+	return compileOfficialIn(".", binary, path, source)
+}
+
+// compileOfficialIn compiles from a directory, which is what the source's own includes are read from.
+func compileOfficialIn(directory string, binary string, path string, source string) ([]byte, error) {
 	if err := os.WriteFile(path, []byte(source), 0o600); err != nil {
 		return nil, err
 	}
 	var output = path + ".shortcut"
 	var command = exec.Command(binary, path, "--skip-sign", "--no-ansi", "--no-toolkit", "--unsigned-output="+output)
-	command.Dir, _ = filepath.Abs(".")
+	command.Dir, _ = filepath.Abs(directory)
 	if message, err := command.CombinedOutput(); err != nil {
 		// Some actions are always there in this compiler and in an include in the official one.
 		if include := sharedParityInclude.FindSubmatch(message); include != nil && !strings.Contains(source, string(include[1])) {
-			return compileOfficial(binary, path, string(include[1])+"\n"+source)
+			return compileOfficialIn(directory, binary, path, string(include[1])+"\n"+source)
 		}
 		return nil, fmt.Errorf("%v\n%s", err, message)
 	}
@@ -261,13 +267,18 @@ func sharedParityDifference(path string, ours any, official any) string {
 			}
 		}
 	case []any:
-		if other, isList := official.([]any); isList && len(other) == len(ours) {
-			for index := range ours {
+		if other, isList := official.([]any); isList {
+			for index := range min(len(ours), len(other)) {
 				if !reflect.DeepEqual(ours[index], other[index]) {
 					return sharedParityDifference(fmt.Sprintf("%s[%d]", path, index), ours[index], other[index])
 				}
 			}
 		}
 	}
-	return fmt.Sprintf("%s: ours %#v, official %#v", path, ours, official)
+	return fmt.Sprintf("%s: ours %s, official %s", path, sharedParityText(ours), sharedParityText(official))
+}
+
+func sharedParityText(value any) string {
+	var text, _ = json.Marshal(value)
+	return string(text)
 }

@@ -683,7 +683,7 @@ func copyCompilerWorkspaceForMutation(t *testing.T) string {
 		if name == "p10_independent_oracle_test.go" {
 			continue
 		}
-		if strings.HasSuffix(name, ".go") || name == "go.mod" || name == "go.sum" || name == "stdfunc.cherri" {
+		if strings.HasSuffix(name, ".go") || name == "go.mod" || name == "go.sum" || name == "stdfunc.cherri" || name == "official_actions.json" || name == "world_clock_cities.tsv" {
 			copyFile(name)
 		}
 	}

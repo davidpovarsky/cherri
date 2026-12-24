@@ -129,8 +129,8 @@ func p15StaticVariantCases() []p15StaticVariantCase {
 		{"convertToJPEG", "convertToJPEG(ShortcutInput)", "actions/images", "is.workflow.actions.image.convert", map[string]any{"WFImageFormat": "JPEG"}},
 		{"base64Encode", "base64Encode(ShortcutInput)", "actions/crypto", "is.workflow.actions.base64encode", map[string]any{"input": "Encode", "WFEncodeMode": "Encode"}},
 		{"base64Decode", "base64Decode(ShortcutInput)", "actions/crypto", "is.workflow.actions.base64encode", map[string]any{"WFEncodeMode": "Decode"}},
-		{"DNDOn", "DNDOn()", "actions/settings", "is.workflow.actions.dnd.set", map[string]any{"Enabled": float64(1)}},
-		{"DNDOff", "DNDOff()", "actions/settings", "is.workflow.actions.dnd.set", map[string]any{"Enabled": float64(0)}},
+		{"DNDOn", "DNDOn()", "actions/settings", "is.workflow.actions.dnd.set", map[string]any{"Enabled": uint64(1)}},
+		{"DNDOff", "DNDOff()", "actions/settings", "is.workflow.actions.dnd.set", map[string]any{"Enabled": uint64(0)}},
 	}
 }
 

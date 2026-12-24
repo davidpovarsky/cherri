@@ -108,6 +108,10 @@ func (s *CanonicalBackendSession) RecordDebugSourceType(outputUUID string, sourc
 	if outputUUID == "" || !s.DiagnosticsEnabled() {
 		return
 	}
+	if index, isOnly := s.actionWithOutput(outputUUID); isOnly {
+		debugMarkSourceProducer(&s.shortcut.WFWorkflowActions[index], sourceType)
+		return
+	}
 	found := -1
 	for i, action := range s.shortcut.WFWorkflowActions {
 		if id, _ := action.WFWorkflowActionParameters["UUID"].(string); id == outputUUID {

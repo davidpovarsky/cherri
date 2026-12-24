@@ -893,24 +893,8 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			key:       "WFCallContact",
 		}},
 		appendParams: map[string]any{
-			"IntentAppDefinition": WFDictionaryFieldValue{
-				Value: WFDictionaryFieldValueWrapper{
-					WFDictionaryFieldValueItems: []WFDictionaryFieldValueItem{WFDictionaryFieldValueItem{
-						WFKey: WFTextTokenString{
-							Value: WFTextTokenStringValue{
-								String: "BundleIdentifier",
-							},
-							WFSerializationType: "WFTextTokenString",
-						},
-						WFValue: WFTextTokenString{
-							Value: WFTextTokenStringValue{
-								String: "com.apple.TelephonyUtilities.PhoneIntentHandler",
-							},
-							WFSerializationType: "WFTextTokenString",
-						},
-					}},
-				},
-				WFSerializationType: "WFDictionaryFieldValue",
+			"IntentAppDefinition": map[string]any{
+				"BundleIdentifier": "com.apple.TelephonyUtilities.PhoneIntentHandler",
 			},
 		},
 		includeCategory: "contacts",
@@ -1833,24 +1817,8 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			optional:     true,
 		}},
 		appendParams: map[string]any{
-			"IntentAppDefinition": WFDictionaryFieldValue{
-				Value: WFDictionaryFieldValueWrapper{
-					WFDictionaryFieldValueItems: []WFDictionaryFieldValueItem{WFDictionaryFieldValueItem{
-						WFKey: WFTextTokenString{
-							Value: WFTextTokenStringValue{
-								String: "BundleIdentifier",
-							},
-							WFSerializationType: "WFTextTokenString",
-						},
-						WFValue: WFTextTokenString{
-							Value: WFTextTokenStringValue{
-								String: "com.apple.TelephonyUtilities.PhoneIntentHandler",
-							},
-							WFSerializationType: "WFTextTokenString",
-						},
-					}},
-				},
-				WFSerializationType: "WFDictionaryFieldValue",
+			"IntentAppDefinition": map[string]any{
+				"BundleIdentifier": "com.apple.TelephonyUtilities.PhoneIntentHandler",
 			},
 			"WFFaceTimeType": "Video",
 		},

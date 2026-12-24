@@ -3988,28 +3988,7 @@ func initDefaultRegistry() *Registry {
 			},
 			StaticParameters: map[string]any{
 				"IntentAppDefinition": map[string]any{
-					"Value": map[string]any{
-						"WFDictionaryFieldValueItems": []any{
-							map[string]any{
-								"WFItemType": 0,
-								"WFKey": map[string]any{
-									"Value": map[string]any{
-										"AttachmentsByRange": nil,
-										"String": "BundleIdentifier",
-									},
-									"WFSerializationType": "WFTextTokenString",
-								},
-								"WFValue": map[string]any{
-									"Value": map[string]any{
-										"AttachmentsByRange": nil,
-										"String": "com.apple.TelephonyUtilities.PhoneIntentHandler",
-									},
-									"WFSerializationType": "WFTextTokenString",
-								},
-							},
-						},
-					},
-					"WFSerializationType": "WFDictionaryFieldValue",
+					"BundleIdentifier": "com.apple.TelephonyUtilities.PhoneIntentHandler",
 				},
 			},
 			Parameters: []ParameterSchema{
@@ -6011,6 +5990,7 @@ func initDefaultRegistry() *Registry {
 			Module: "calendar",
 			AppleIdentifier: "com.apple.mobiletimer-framework.MobileTimerIntents.MTCreateAlarmIntent",
 			PrimaryParameterID: "name",
+			EmittedKeys: []string{"repeats"},
 			OutputType: types.Unknown,
 			OutputTypeName: "Unknown",
 			Builtin: true,
@@ -9562,28 +9542,7 @@ func initDefaultRegistry() *Registry {
 			},
 			StaticParameters: map[string]any{
 				"IntentAppDefinition": map[string]any{
-					"Value": map[string]any{
-						"WFDictionaryFieldValueItems": []any{
-							map[string]any{
-								"WFItemType": 0,
-								"WFKey": map[string]any{
-									"Value": map[string]any{
-										"AttachmentsByRange": nil,
-										"String": "BundleIdentifier",
-									},
-									"WFSerializationType": "WFTextTokenString",
-								},
-								"WFValue": map[string]any{
-									"Value": map[string]any{
-										"AttachmentsByRange": nil,
-										"String": "com.apple.TelephonyUtilities.PhoneIntentHandler",
-									},
-									"WFSerializationType": "WFTextTokenString",
-								},
-							},
-						},
-					},
-					"WFSerializationType": "WFDictionaryFieldValue",
+					"BundleIdentifier": "com.apple.TelephonyUtilities.PhoneIntentHandler",
 				},
 				"WFFaceTimeType": "Video",
 			},

@@ -47,6 +47,9 @@ type Symbol struct {
 type Scope struct {
 	parent  *Scope
 	symbols map[string]*Symbol
+	// Only these can have another value or read type on another path. Capturing
+	// every symbol at every if made the time of a long program grow squared.
+	varying []*Symbol
 }
 
 func NewScope(parent *Scope) *Scope {
@@ -61,6 +64,9 @@ func (s *Scope) Define(sym *Symbol) bool {
 		return false // duplicate in same scope
 	}
 	s.symbols[sym.Name] = sym
+	if _, optional := sym.Type.(types.OptionalType); optional || sym.Mutable || !sym.Initialized {
+		s.varying = append(s.varying, sym)
+	}
 	return true
 }
 
@@ -420,6 +426,9 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 		if b, ok := stmt.(*syntax.BindingStmt); ok {
 			a.topLevelVars[b.Name] = b.Span
 		}
+	}
+	for _, name := range syntax.RawVariableNames(prog) {
+		scope.Define(&Symbol{Name: name, Type: types.AnyContent, Initialized: true, Mutable: true})
 	}
 
 	// Pass 1: Collect declarations

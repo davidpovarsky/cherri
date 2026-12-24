@@ -457,10 +457,32 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 		seenVars[v] = true
 	}
 
+	// A name declared in a block that closed is unknown after it in V2.
+	var blockVars [][]string
+	declareVar := func(name string) {
+		seenVars[name] = true
+		if len(blockVars) != 0 {
+			blockVars[len(blockVars)-1] = append(blockVars[len(blockVars)-1], name)
+		}
+	}
+
 	var outLines []string
 	legacyBindingLines := make(map[int]string)
-	for _, line := range lines {
+	for index, line := range lines {
 		trimmed := strings.TrimSpace(line)
+		if index != 0 {
+			for _, char := range lines[index-1] {
+				if char == '{' {
+					blockVars = append(blockVars, nil)
+				}
+				if char == '}' && len(blockVars) != 0 {
+					for _, name := range blockVars[len(blockVars)-1] {
+						delete(seenVars, name)
+					}
+					blockVars = blockVars[:len(blockVars)-1]
+				}
+			}
+		}
 
 		// 2. Convert typed var declarations: @var: type -> var var: Type [= default]
 		if m := typedVarRegex.FindStringSubmatch(line); m != nil {
@@ -549,7 +571,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 				if typedVars[varName] != "" {
 					line = fmt.Sprintf("%s%s =%s", indent, varName, rhs)
 				} else if !seenVars[varName] {
-					seenVars[varName] = true
+					declareVar(varName)
 					keyword := "let"
 					if varAssignmentCount[varName] > 1 {
 						keyword = "var"
@@ -743,12 +765,16 @@ func mapLegacyType(t string) string {
 
 func migrateMenus(lines []string) []string {
 	var out []string
-	inMenu := false
-	openCase := false
-	openCaseIndent := ""
+	type openMenu struct {
+		depth      int // of the braces around its items
+		openCase   bool
+		caseIndent string
+	}
+	var menus []openMenu
+	depth := 0
 
 	menuRegex := regexp.MustCompile(`^(\s*)menu\s+("[^"]*"|[a-zA-Z0-9_]+)\s*\{\s*$`)
-	itemRegex := regexp.MustCompile(`^(\s*)item\s+("[^"]*")\s*:\s*$`)
+	itemRegex := regexp.MustCompile(`^(\s*)item\s+(\S.*?)\s*:\s*$`)
 
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
@@ -759,40 +785,49 @@ func migrateMenus(lines []string) []string {
 				prompt = "(" + prompt + ")"
 			}
 			out = append(out, indent+"menu"+prompt+" {")
-			inMenu = true
-			openCase = false
+			depth++
+			menus = append(menus, openMenu{depth: depth})
 			continue
 		}
 
-		if inMenu {
+		// A block inside an item has braces of its own.
+		if len(menus) != 0 && depth == menus[len(menus)-1].depth {
+			menu := &menus[len(menus)-1]
 			if im := itemRegex.FindStringSubmatch(line); im != nil {
 				indent := im[1]
 				label := im[2]
-				if openCase {
-					out = append(out, openCaseIndent+"}")
+				// V2 reads a bare name as the text of the item.
+				if variable := strings.TrimPrefix(label, "@"); isValidIdent(variable) && !strings.HasPrefix(variable, "__") {
+					label = `f"{` + variable + `}"`
+				}
+				if menu.openCase {
+					out = append(out, menu.caseIndent+"}")
 				}
 				out = append(out, indent+"case "+label+" {")
-				openCase = true
-				openCaseIndent = indent
+				menu.openCase = true
+				menu.caseIndent = indent
 				continue
 			}
 
 			if trimmed == "}" {
-				if openCase {
-					out = append(out, openCaseIndent+"}")
-					openCase = false
+				if menu.openCase {
+					out = append(out, menu.caseIndent+"}")
 				}
-				inMenu = false
+				menus = menus[:len(menus)-1]
+				depth--
 				out = append(out, line)
 				continue
 			}
 		}
 
+		depth += strings.Count(line, "{") - strings.Count(line, "}")
 		out = append(out, line)
 	}
 
-	if openCase {
-		out = append(out, openCaseIndent+"}")
+	for index := len(menus) - 1; index >= 0; index-- {
+		if menus[index].openCase {
+			out = append(out, menus[index].caseIndent+"}")
+		}
 	}
 	return out
 }

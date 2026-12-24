@@ -486,7 +486,7 @@ func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode
 	}
 
 	// semantic + v2
-	legResp, preservedWorkflow := decompileForMobileWithPreservation(plistBytes, requestedName)
+	legResp, preservedWorkflow := decompileForMobileWithPreservation(plistBytes, requestedName, true)
 	if !legResp.OK {
 		return legResp
 	}
@@ -503,11 +503,12 @@ func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode
 }
 
 func decompileForMobile(plistBytes []byte, requestedName string) mobileCompileResponse {
-	response, _ := decompileForMobileWithPreservation(plistBytes, requestedName)
+	response, _ := decompileForMobileWithPreservation(plistBytes, requestedName, false)
 	return response
 }
 
-func decompileForMobileWithPreservation(plistBytes []byte, requestedName string) (response mobileCompileResponse, preservedWorkflow bool) {
+// v2OutputIdentifiers keeps names clear of the V2 keywords, for source that is migrated next.
+func decompileForMobileWithPreservation(plistBytes []byte, requestedName string, v2OutputIdentifiers bool) (response mobileCompileResponse, preservedWorkflow bool) {
 	mobileCompileMu.Lock()
 	defer mobileCompileMu.Unlock()
 	// This embedded request shares state ownership with canonical emission.
@@ -516,6 +517,9 @@ func decompileForMobileWithPreservation(plistBytes []byte, requestedName string)
 	defer compilerSessionMutex.Unlock()
 
 	embeddedCompilerMode = true
+	writingImportedSource = true
+	previousIdentifiers := semanticDecompileV2OutputIdentifiers
+	semanticDecompileV2OutputIdentifiers = v2OutputIdentifiers
 	previousArgs := args.Args
 	args.Args = map[string]string{"no-ansi": ""}
 	if val, ok := previousArgs["comments"]; ok {
@@ -524,6 +528,8 @@ func decompileForMobileWithPreservation(plistBytes []byte, requestedName string)
 
 	defer func() {
 		embeddedCompilerMode = false
+		writingImportedSource = false
+		semanticDecompileV2OutputIdentifiers = previousIdentifiers
 		args.Args = previousArgs
 		if recovered := recover(); recovered != nil {
 			response = mobileCompileResponse{

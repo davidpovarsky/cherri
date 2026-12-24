@@ -13,6 +13,8 @@ import (
 
 	"github.com/electrikmilk/args-parser"
 	"github.com/electrikmilk/cherri/internal/language/types"
+
+	"github.com/electrikmilk/cherri/internal/language/backend"
 )
 
 // BuildWorkflowHeader creates an authoritative default Shortcut struct
@@ -442,7 +444,8 @@ func makeBoolValue(reference *WFActionReference, value *any) {
 func makeExpressionValue(reference *WFActionReference, value *any) {
 	var expression = fmt.Sprintf("%s", *value)
 	var expressionParts = strings.Split(expression, " ")
-	if len(expressionParts) == 3 && containsTokens(&expression, Plus, Minus, Multiply, Divide) {
+	// Parentheses would be split between the two operands.
+	if len(expressionParts) == 3 && !strings.ContainsAny(expression, "()") && containsTokens(&expression, Plus, Minus, Multiply, Divide) {
 		makeMathValue(reference, expressionParts)
 		return
 	}
@@ -904,6 +907,13 @@ func isDictAggrandizement(valueType tokenType, variable *varValue) bool {
 	switch valueType {
 	case Dict:
 		return true
+	case Variable:
+		// A copy of a dictionary has its keys too.
+		if variable != nil {
+			if copied, isCopy := variable.value.(varValue); isCopy {
+				return legacyCompoundReferenceType(copied) == Dict
+			}
+		}
 	case Action:
 		if variable != nil {
 			if a, ok := variable.value.(action); ok && a.def != nil && a.def.outputType == Dict {
@@ -1060,6 +1070,11 @@ func paramValue(arg actionArgument, handleAs tokenType) any {
 
 		return variableValue(varVal)
 	case Dict:
+		if dictionary, isMap := arg.value.(map[string]any); isMap {
+			if native, isNative := nativeRawValue(dictionary); isNative {
+				return normalizeNativeRawValue(native)
+			}
+		}
 		return makeDictionaryValue(&arg.value)
 	case Integer:
 		fallthrough
@@ -1170,6 +1185,14 @@ func makeDictionaryItem(key string, value any) WFDictionaryFieldValueItem {
 		}
 		wfValue = makeArrayValue(items)
 	case map[string]interface{}:
+		if file, isFile := rawFileValue(v); isFile {
+			v = makeRawFileValue(normalizeRawActionParamValue(file))
+		}
+		if v["WFSerializationType"] == "WFTokenAttachmentParameterState" {
+			itemType = itemTypeFile
+			wfValue = v
+			break
+		}
 		if ser, ok := v["WFSerializationType"].(string); ok && (ser == "WFTextTokenAttachment" || ser == "WFTextTokenString") {
 			itemType = itemTypeText
 			wfValue = v
@@ -1345,57 +1368,66 @@ func makeConditionalAction(t *token) {
 	opaqueReference := false
 	switch t.valueType {
 	case If:
-		var cond = t.value.(WFConditions)
-		if len(cond.conditions) == 0 {
-			exit("E_CONDITION_INPUT: a conditional requires at least one input")
-		}
-		if len(cond.conditions) > 1 && iosVersion < 18 {
-			exit("E_CONDITION_TARGET: old-target compound conditions must be lowered before native emission")
-		}
-		for _, item := range cond.conditions {
-			reference := legacyConditionalReference(item.arguments)
-			opaqueReference = opaqueReference || requireNumberLegacyTokenExplicit(reference)
-		}
-		spec := ConditionSpec{
-			GroupingIdentifier: t.ident,
-			IsLegacy:           cond.legacyComparison,
-		}
-		if len(cond.conditions) == 1 {
-			var firstCondition = cond.conditions[0]
-			var firstVar = legacyConditionalReference(firstCondition.arguments)
-			var conditionCode = firstCondition.condition
-			var inputType = conditionalComparisonInputType(&firstVar, firstCondition.arguments, conditionCode)
-			spec.Input = map[string]any{
-				"Type":     "Variable",
-				"Variable": variableValue(firstVar),
-			}
-			if len(firstCondition.arguments) > 1 && firstCondition.arguments[1].valueType == Quantity {
-				switch conditionCode {
-				case conditions[GreaterThan]:
-					conditionCode = 1000
-				case conditions[LessThan]:
-					conditionCode = 1001
-				}
-			}
-			spec.ConditionCode = conditionCode
-			if len(firstCondition.arguments) > 1 {
-				conditionalParameterLegacy(&spec, firstCondition.arguments[1], inputType)
-			}
-			if len(firstCondition.arguments) > 2 {
-				conditionalParameterLegacy(&spec, firstCondition.arguments[2], inputType)
-			}
-		} else {
-			spec.Conditions = makeConditions(&cond)
-		}
-		conditionalParams = BuildConditionalStart(spec)
+		conditionalParams, opaqueReference = conditionalStartParams(t.ident, t.value.(WFConditions))
 	case Else:
-		conditionalParams = BuildIfElse(t.ident)
+		if cond, isElseIf := t.value.(WFConditions); isElseIf {
+			// Else if is the else of the same group, with a condition.
+			conditionalParams, opaqueReference = conditionalStartParams(t.ident, cond)
+			conditionalParams["WFControlFlowMode"] = backend.ControlFlowElse
+		} else {
+			conditionalParams = BuildIfElse(t.ident)
+		}
 	case EndClosure:
 		conditionalParams = BuildIfEnd(t.ident, createUUIDReference(t.value.(string)))
 	}
 
 	addStdAction("conditional", conditionalParams)
 	shortcut.WFWorkflowActions[len(shortcut.WFWorkflowActions)-1].requireNumberOpaque = opaqueReference
+}
+
+func conditionalStartParams(group string, cond WFConditions) (params map[string]any, opaqueReference bool) {
+	if len(cond.conditions) == 0 {
+		exit("E_CONDITION_INPUT: a conditional requires at least one input")
+	}
+	if len(cond.conditions) > 1 && iosVersion < 18 {
+		exit("E_CONDITION_TARGET: old-target compound conditions must be lowered before native emission")
+	}
+	for _, item := range cond.conditions {
+		reference := legacyConditionalReference(item.arguments)
+		opaqueReference = opaqueReference || requireNumberLegacyTokenExplicit(reference)
+	}
+	spec := ConditionSpec{
+		GroupingIdentifier: group,
+		IsLegacy:           cond.legacyComparison,
+	}
+	if len(cond.conditions) == 1 {
+		var firstCondition = cond.conditions[0]
+		var firstVar = legacyConditionalReference(firstCondition.arguments)
+		var conditionCode = firstCondition.condition
+		var inputType = conditionalComparisonInputType(&firstVar, firstCondition.arguments, conditionCode)
+		spec.Input = map[string]any{
+			"Type":     "Variable",
+			"Variable": variableValue(firstVar),
+		}
+		if len(firstCondition.arguments) > 1 && firstCondition.arguments[1].valueType == Quantity {
+			switch conditionCode {
+			case conditions[GreaterThan]:
+				conditionCode = 1000
+			case conditions[LessThan]:
+				conditionCode = 1001
+			}
+		}
+		spec.ConditionCode = conditionCode
+		if len(firstCondition.arguments) > 1 {
+			conditionalParameterLegacy(&spec, firstCondition.arguments[1], inputType)
+		}
+		if len(firstCondition.arguments) > 2 {
+			conditionalParameterLegacy(&spec, firstCondition.arguments[2], inputType)
+		}
+	} else {
+		spec.Conditions = makeConditions(&cond)
+	}
+	return BuildConditionalStart(spec), opaqueReference
 }
 
 var filterTemplates []WFConditionParam

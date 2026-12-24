@@ -211,6 +211,9 @@ func decompile(b []byte) (preservedWorkflow bool) {
 		return true
 	}
 
+	writingImportedSource = true
+	defer func() { writingImportedSource = false }()
+
 	_, err := decodeShortcutDocument(b)
 	if err != nil {
 		handle(err)
@@ -760,6 +763,7 @@ func sanitizeIdentifier(identifier *string) {
 
 	*identifier = specialCharsRegex.ReplaceAllString(*identifier, "")
 	*identifier = strings.ReplaceAll(*identifier, "-", "_")
+	*identifier = semanticDecompileOutputIdentifier(*identifier)
 
 	// If empty after stripping special characters (e.g. Hebrew or non-ASCII name)
 	if *identifier == "" {
@@ -1667,44 +1671,7 @@ func decompConditional(action *ShortcutAction) {
 		activeControlFlowGroups = append(activeControlFlowGroups, groupingUUID)
 		beginStatement(If, action)
 
-		if action.WFWorkflowActionParameters["WFConditionalLegacyComparisonBehavior"] == true {
-			code.WriteString("legacy ")
-		}
-
-		if action.WFWorkflowActionParameters["WFConditions"] != nil {
-			var filterTemplates []any
-			var paramFilterPrefix string
-			conds := getMap(action.WFWorkflowActionParameters, "WFConditions")
-			if conds != nil {
-				valMap, _ := conds["Value"].(map[string]interface{})
-				if valMap == nil {
-					valMap, _ = conds["Value"].(map[string]any)
-				}
-				if valMap != nil {
-					intFilterPrefix := getInt(valMap, "WFActionParameterFilterPrefix")
-					paramFilterPrefix = convertFilterPrefix(intFilterPrefix)
-					if ft, ok := valMap["WFActionParameterFilterTemplates"].([]interface{}); ok {
-						filterTemplates = ft
-					} else if ft, ok := valMap["WFActionParameterFilterTemplates"].([]any); ok {
-						filterTemplates = ft
-					}
-				}
-			}
-			conditionsLen := len(filterTemplates)
-			for i, condition := range filterTemplates {
-				if condMap, ok := condition.(map[string]interface{}); ok {
-					decompCondition(condMap, action)
-				} else if condMap, ok := condition.(map[string]any); ok {
-					decompCondition(condMap, action)
-				}
-
-				if i != conditionsLen-1 {
-					code.WriteString(fmt.Sprintf(" %s ", paramFilterPrefix))
-				}
-			}
-		} else {
-			decompCondition(action.WFWorkflowActionParameters, action)
-		}
+		decompConditions(action)
 
 		code.WriteString(" {\n")
 		tabLevel++
@@ -1712,10 +1679,58 @@ func decompConditional(action *ShortcutAction) {
 		if tabLevel > 0 {
 			tabLevel--
 		}
-		newCodeLine("} else {\n")
+		var params = action.WFWorkflowActionParameters
+		if params["WFConditions"] != nil || params["WFCondition"] != nil {
+			newCodeLine("} else if ")
+			decompConditions(action)
+			code.WriteString(" {\n")
+		} else {
+			newCodeLine("} else {\n")
+		}
 		tabLevel++
 	case endStatement:
 		popControlFlowGroup(groupingUUID)
+	}
+}
+
+func decompConditions(action *ShortcutAction) {
+	if action.WFWorkflowActionParameters["WFConditionalLegacyComparisonBehavior"] == true {
+		code.WriteString("legacy ")
+	}
+
+	if action.WFWorkflowActionParameters["WFConditions"] != nil {
+		var filterTemplates []any
+		var paramFilterPrefix string
+		conds := getMap(action.WFWorkflowActionParameters, "WFConditions")
+		if conds != nil {
+			valMap, _ := conds["Value"].(map[string]interface{})
+			if valMap == nil {
+				valMap, _ = conds["Value"].(map[string]any)
+			}
+			if valMap != nil {
+				intFilterPrefix := getInt(valMap, "WFActionParameterFilterPrefix")
+				paramFilterPrefix = convertFilterPrefix(intFilterPrefix)
+				if ft, ok := valMap["WFActionParameterFilterTemplates"].([]interface{}); ok {
+					filterTemplates = ft
+				} else if ft, ok := valMap["WFActionParameterFilterTemplates"].([]any); ok {
+					filterTemplates = ft
+				}
+			}
+		}
+		conditionsLen := len(filterTemplates)
+		for i, condition := range filterTemplates {
+			if condMap, ok := condition.(map[string]interface{}); ok {
+				decompCondition(condMap, action)
+			} else if condMap, ok := condition.(map[string]any); ok {
+				decompCondition(condMap, action)
+			}
+
+			if i != conditionsLen-1 {
+				code.WriteString(fmt.Sprintf(" %s ", paramFilterPrefix))
+			}
+		}
+	} else {
+		decompCondition(action.WFWorkflowActionParameters, action)
 	}
 }
 
@@ -1725,8 +1740,6 @@ func matchConditionOperator(number int) tokenType {
 		return GreaterThan
 	case 1001:
 		return LessThan
-	case 1002:
-		return GreaterOrEqual
 	case 1003:
 		return Between
 	}
@@ -1782,18 +1795,7 @@ func decompCondition(condition map[string]interface{}, action *ShortcutAction) {
 	var secondOperandStr string
 	if condition["WFNumberValue"] != nil && condition["WFNumberValue"] != "" {
 		hasSecondOperand = true
-		if reflect.TypeOf(condition["WFNumberValue"]).Kind() == reflect.String {
-			str := condition["WFNumberValue"].(string)
-			if numberValue, convErr := strconv.Atoi(str); convErr == nil {
-				secondOperandStr = decompValue(numberValue)
-			} else if floatValue, fErr := strconv.ParseFloat(str, 64); fErr == nil {
-				secondOperandStr = decompValue(floatValue)
-			} else {
-				secondOperandStr = str
-			}
-		} else {
-			secondOperandStr = decompValue(condition["WFNumberValue"])
-		}
+		secondOperandStr = decompConditionNumber(condition["WFNumberValue"])
 	} else if _, foundStr := condition["WFConditionalActionString"]; foundStr {
 		hasSecondOperand = true
 		rawStr := condition["WFConditionalActionString"]
@@ -1807,13 +1809,41 @@ func decompCondition(condition map[string]interface{}, action *ShortcutAction) {
 		secondOperandStr = decompValue(condition["WFDate"])
 	}
 
+	if duration := getMap(condition, "WFDuration"); duration != nil {
+		hasSecondOperand = true
+		secondOperandStr = decompValue(duration)
+	}
+	// Between compares with two values.
+	for _, key := range []string{"WFAnotherNumber", "WFAnotherDate"} {
+		if condition[key] != nil {
+			secondOperandStr += " " + decompConditionNumber(condition[key])
+		}
+	}
+
 	if hasSecondOperand {
 		code.WriteString(fmt.Sprintf(" %s %s", conditionalOperator, secondOperandStr))
+	} else if conditionalOperator == IsToday {
+		code.WriteString(" " + string(IsToday))
 	} else if conditionalOperator == Is {
 		code.WriteString(" == true")
 	} else if conditionalOperator == Not {
 		code.WriteString(" == false")
 	}
+}
+
+// decompConditionNumber writes a number that Shortcuts often stores as text.
+func decompConditionNumber(value any) string {
+	var text, isText = value.(string)
+	if !isText {
+		return decompValue(value)
+	}
+	if number, err := strconv.Atoi(text); err == nil {
+		return decompValue(number)
+	}
+	if number, err := strconv.ParseFloat(text, 64); err == nil {
+		return decompValue(number)
+	}
+	return text
 }
 
 type DictionaryActionParameters struct {
@@ -1886,6 +1916,10 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 		itemValueMap = m
 	} else if m, ok := item.WFValue.(map[string]any); ok {
 		itemValueMap = m
+	}
+
+	if dictDataType(item.WFItemType) == itemTypeFile && itemValueMap != nil && isReferenceValue(itemValueMap["Value"]) {
+		return map[string]any{rawFileKey: fmt.Sprintf("${%s}", decompValue(itemValueMap["Value"]))}
 	}
 
 	if itemValueMap != nil && isReferenceValue(itemValueMap["Value"]) {
@@ -2007,6 +2041,19 @@ func escapeString(value string) string {
 }
 
 func decompValueObject(value map[string]interface{}) string {
+	if len(value) == 0 {
+		return "nil"
+	}
+	if value["WFColorRepresentationType"] == "WFColorRepresentationTypeCGColor" {
+		return decompColor(value)
+	}
+
+	if value["WFSerializationType"] == "WFQuantityFieldValue" {
+		if quantity := getMap(value, "Value"); quantity != nil {
+			return fmt.Sprintf("qty(%s, %s)", decompConditionNumber(quantity["Magnitude"]), decompValue(quantity["Unit"]))
+		}
+	}
+
 	if isPlainDictionaryValue(value) {
 		return decompPlainDictionary(value)
 	}
@@ -2014,6 +2061,9 @@ func decompValueObject(value map[string]interface{}) string {
 	if v, found := value["Value"]; found {
 		if reflect.TypeOf(v).Kind() == reflect.Map {
 			value = v.(map[string]interface{})
+			if len(value) == 0 {
+				return "nil"
+			}
 		}
 	}
 
@@ -2083,6 +2133,11 @@ func decompValueObject(value map[string]interface{}) string {
 		if valType, ok := value["Type"].(string); ok {
 			for name, global := range globals {
 				if global.variableType == valType {
+					if value["Aggrandizements"] != nil {
+						var aggrs []Aggrandizement
+						mapToStruct(value["Aggrandizements"], &aggrs)
+						decompAggrandizements(&name, aggrs)
+					}
 					return name
 				}
 			}
@@ -2093,6 +2148,21 @@ func decompValueObject(value map[string]interface{}) string {
 	}
 
 	return decompObjectValue(value)
+}
+
+func decompColor(color map[string]any) string {
+	var components []string
+	for _, name := range []string{"redComponent", "greenComponent", "blueComponent", "alphaComponent"} {
+		var component = "0.0" // Shortcuts leaves out a component that is zero.
+		if color[name] != nil {
+			component = decompValue(color[name])
+			if !strings.Contains(component, ".") {
+				component += ".0"
+			}
+		}
+		components = append(components, component)
+	}
+	return fmt.Sprintf("color(%s)", strings.Join(components, ", "))
 }
 
 // isPlainDictionaryValue reports whether the map is a plain nested dictionary
@@ -2387,10 +2457,6 @@ func shortcutPlatformRequirements() (hasMacOnly bool, hasNonMacOnly bool) {
 }
 
 func decompAction(action *ShortcutAction) {
-	if skipDecompAction(action) {
-		return
-	}
-
 	currentVariableValue = makeActionCallCode(action)
 	emitOrDeferActionCall(action)
 }
@@ -2630,6 +2696,9 @@ func isActionRepresentable(action *ShortcutAction, def *actionDefinition) bool {
 							return false
 						}
 					}
+					if action.WFWorkflowActionIdentifier == "is.workflow.actions.splitscreen" && (strVal == "½ + ½" || strVal == "⅓ + ⅔") {
+						continue // Its decomp names these.
+					}
 					enumVals := getEnum(param.enum)
 					if len(enumVals) > 0 && !slices.Contains(enumVals, strVal) {
 						return false
@@ -2832,24 +2901,7 @@ func checkOutputType(action *ShortcutAction) (isConstant bool, isVariableValue b
 	return
 }
 
-// skipDecompAction skips actions we don't support or when necessary.
-func skipDecompAction(action *ShortcutAction) bool {
-	var identifier = actionIdentifierEnd(action.WFWorkflowActionIdentifier)
-	if identifier == "nothing" && len(action.WFWorkflowActionParameters) == 0 && actionIndex+1 < len(shortcut.WFWorkflowActions) {
-		var nextAction = peekActions(1)
-		var controlflowActionIdentifiers = []string{"conditional", "repeat.each", "repeat.count", "choosefrommenu"}
-		var nextActionIdentifier = actionIdentifierEnd(nextAction.WFWorkflowActionIdentifier)
-		if slices.Contains(controlflowActionIdentifiers, nextActionIdentifier) {
-			var controlFlowMode = nextAction.WFWorkflowActionParameters["WFControlFlowMode"]
-			if controlFlowMode == endStatement || controlFlowMode == statementPart {
-				return true
-			}
-		}
-	}
-
-	return false
-}
-
+// actionIdentifierEnd removes the prefix of the actions in Shortcuts itself.
 func actionIdentifierEnd(identifier string) string {
 	return strings.Replace(identifier, "is.workflow.actions.", "", 1)
 }
@@ -2857,11 +2909,19 @@ func actionIdentifierEnd(identifier string) string {
 func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actionDefinition, action *ShortcutAction) {
 	wroteAny := false
 	for i, param := range matchedAction.parameters {
-		if param.key == "" && !(param.name == "defaultValue" && matchedAction.identifier == "ask") {
-			continue
-		}
-
 		var argValue string
+		if param.key == "" && !(param.name == "defaultValue" && matchedAction.identifier == "ask") {
+			var value, found = argumentWithoutKey(action, matchedAction, i)
+			if !found {
+				if matchedAction.appendParamsFunc == nil || !slices.ContainsFunc(matchedAction.parameters[i+1:], func(later parameterDefinition) bool {
+					return later.key != "" && action.WFWorkflowActionParameters[later.key] != nil
+				}) {
+					continue
+				}
+				value = "nil"
+			}
+			argValue = value
+		}
 		if importQuestionByActionParam != nil && importQuestionByActionParam[actionIndex] != nil {
 			if qName, isQ := importQuestionByActionParam[actionIndex][param.key]; isQ {
 				argValue = qName
@@ -2890,6 +2950,9 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 				}
 				if literal, previewDimension := applePreviewDimensionSourceLiteral(action.WFWorkflowActionIdentifier, param.key, value); previewDimension {
 					argValue = literal
+				} else if native, isMap := value.(map[string]any); isMap && len(native) != 0 &&
+					(param.validType == Variable || param.validType == Dict) && needsNativeRawKey(param.key, value) {
+					argValue = decompValue(map[string]any{nativeRawKey: decompStructuredValue(value)})
 				} else if (param.validType == String || param.validType == RawString || param.validType == Variable) && !isReferenceValue(value) {
 					if strVal, isStr := value.(string); isStr && isLiteralRawStringCandidate(strVal) {
 						argValue = fmt.Sprintf("'%s'", strVal)
@@ -2931,6 +2994,9 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 							hasLaterProvided = true
 							break
 						}
+					} else if _, ok := argumentWithoutKey(action, matchedAction, j); ok {
+						hasLaterProvided = true
+						break
 					}
 					if laterKey == "WFAskActionDefaultAnswer" || (laterParam.name == "defaultValue" && matchedAction.identifier == "ask") {
 						for _, altKey := range []string{
@@ -2991,6 +3057,63 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 	}
 }
 
+// argumentWithoutKey finds the option of a parameter that a function writes, by
+// writing each one and comparing. Leaving it out would move the arguments
+// after it one place back.
+func argumentWithoutKey(action *ShortcutAction, definition *actionDefinition, index int) (argument string, found bool) {
+	var param = definition.parameters[index]
+	if definition.appendParamsFunc == nil || (param.enum == "" && param.validType != Bool) {
+		return "", false
+	}
+
+	var options = []any{param.defaultValue}
+	if param.validType == Bool {
+		options = append(options, true, false)
+	}
+	for _, option := range getEnum(param.enum) {
+		options = append(options, option)
+	}
+	for _, key := range definition.emittedKeys {
+		if value := action.WFWorkflowActionParameters[key]; isReferenceValue(value) &&
+			!slices.ContainsFunc(definition.parameters, func(other parameterDefinition) bool { return other.key == key }) {
+			return decompValue(value), true
+		}
+	}
+	for _, option := range options {
+		if option == nil {
+			continue
+		}
+		var arguments = make([]actionArgument, len(definition.parameters))
+		for i := range arguments {
+			arguments[i] = actionArgument{valueType: Nil}
+		}
+		arguments[index] = actionArgument{valueType: param.validType, value: option}
+		if writesTheSame(action, definition, arguments[:index+1]) {
+			return decompValue(option), true
+		}
+	}
+
+	return "", false
+}
+
+func writesTheSame(action *ShortcutAction, definition *actionDefinition, arguments []actionArgument) (same bool) {
+	// These functions expect arguments that were checked.
+	defer func() {
+		if recover() != nil {
+			same = false
+		}
+	}()
+	var previous = currentAction.definition
+	currentAction.definition = *definition
+	defer func() { currentAction.definition = previous }()
+	for key, value := range definition.appendParamsFunc(arguments) {
+		if !plistCanonicalEqual(value, action.WFWorkflowActionParameters[key]) {
+			return false
+		}
+	}
+	return true
+}
+
 func makeDefaultValue(param parameterDefinition) string {
 	if param.defaultValue != nil {
 		if reflect.TypeOf(param.defaultValue).Kind() == reflect.String {
@@ -3047,6 +3170,9 @@ func processRawParameters(params map[string]any) map[string]any {
 		// must reach the generated rawAction source losslessly; strings and
 		// scalars pass through unchanged.
 		cleanParams[key] = decompStructuredValue(value)
+		if needsNativeRawKey(key, value) {
+			cleanParams[key] = map[string]any{nativeRawKey: cleanParams[key]}
+		}
 	}
 
 	return cleanParams

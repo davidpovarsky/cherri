@@ -10,7 +10,8 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/types"
 )
 
-// A Legacy mutable variable may be explicitly cleared. Carry that contract into
+// A Legacy mutable variable may be explicitly cleared, and may hold values of
+// different types. Carry that contract into
 // its own V2 declaration rather than weakening authored assignment evidence.
 // Origins identify generated declarations, not whole names or whole documents.
 func preserveLegacyOptionalBindings(program *syntax.Program, text string, origins map[int]string, headerLines int, registry *schema.Registry) {
@@ -18,15 +19,15 @@ func preserveLegacyOptionalBindings(program *syntax.Program, text string, origin
 		return
 	}
 	originals := make(map[int]*syntax.BindingStmt)
-	hasClear := false
+	reassigned := false
 	walkMigrationBindings(program, func(binding *syntax.BindingStmt) {
 		if binding.Mutable && origins[binding.Span.Start.Line-headerLines] == binding.Name {
 			originals[binding.Span.Start.ByteOffset] = binding
 		}
 	}, func(assignment *syntax.AssignStmt, _ *syntax.BindingStmt) {
-		hasClear = hasClear || isExplicitClear(assignment)
+		reassigned = reassigned || assignment.Op == syntax.TokenAssign
 	})
-	if !hasClear || len(originals) == 0 {
+	if !reassigned || len(originals) == 0 {
 		return
 	}
 
@@ -39,9 +40,22 @@ func preserveLegacyOptionalBindings(program *syntax.Program, text string, origin
 	}
 	analyzer := analysis.NewAnalyzer(registry)
 	analyzer.Analyze(evidence)
+	mismatched := make(map[source.Span]bool)
+	for _, diagnostic := range analyzer.Diagnostics() {
+		if diagnostic.Code == analysis.CodeArgumentType {
+			mismatched[diagnostic.Span] = true
+		}
+	}
 	expressionTypes := analyzer.ExprTypes()
 	walkMigrationBindings(evidence, nil, func(assignment *syntax.AssignStmt, binding *syntax.BindingStmt) {
-		if !isExplicitClear(assignment) || binding == nil {
+		if assignment.Op != syntax.TokenAssign || binding == nil {
+			return
+		}
+		if !isExplicitClear(assignment) {
+			original := originals[binding.Span.Start.ByteOffset]
+			if original != nil && original.Name == binding.Name && binding.TypeExpr == nil && mismatched[assignment.Value.NodeSpan()] {
+				original.TypeExpr = &syntax.NamedTypeAnnotation{Span: original.Span, Name: types.AnyContent.Name()}
+			}
 			return
 		}
 		original := originals[binding.Span.Start.ByteOffset]

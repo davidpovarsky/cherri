@@ -1662,7 +1662,8 @@ func TestP10R9_CoreParityAcrossAllSurfaces(t *testing.T) {
 			if _, ok := stdDefs[item.Name]; !ok {
 				t.Fatalf("callable action %s missing from EnsureCanonicalStandardActions()", item.Name)
 			}
-			if _, ok := revReg.ByCallableName[item.Name]; !ok {
+			// The import writes the first name of an action that has two.
+			if _, ok := revReg.ByCallableName[item.Name]; !ok && !stdDefs[item.Name].onlyOfficialName(stdDefs) {
 				t.Fatalf("callable action %s missing from DefaultReverseActionRegistry()", item.Name)
 			}
 		}

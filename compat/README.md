@@ -29,6 +29,34 @@ combineImages, getFileDetail and the Personal Hotspot actions. It still reports
 version 3.0.0. It has the same adaptations as 2.4. It was added without an
 upstream parent commit, so the merge base with upstream is unchanged.
 
+## One catalog for both compilers
+
+Our compiler, V2 and Legacy, is the base. The official one is kept complete next
+to it, and never merged into it: they share actions and triggers, not a parser.
+Every action and trigger is declared once and reaches both compilers:
+
+- Ours are written into compat/cherri-3.0 as shared_*_generated.go.
+- Those that only the official compiler declares are written into
+  official_actions.json, which ours reads. Where both declare an action under
+  different names, both names work.
+
+After adding or changing an action or trigger, or updating the vendored copy, run
+scripts/sync-shared-compiler with Go 1.27. It also writes the editor registry and
+the two references. Until it has run, TestSharedCompilerCatalogIsCurrent here or
+TestOfficialActionsAreShared there fails.
+
+TestSharedCompilerParity compiles every action with both and compares the result,
+and TestSharedCompilerTriggerParity does so for every trigger. The differences
+they accept are listed in shared_compiler_parity_test.go with their reasons.
+TestReadableImportOfOfficialShortcuts imports the official test shortcuts and
+compiles them again. The official compiler has no import of triggers.
+
+compat/cherri-2.4 is frozen at its release and does not get the shared catalog.
+
+Rejected: using only the official parser with our actions added, because V2's
+types, modules, exact import and source maps have no counterpart there; and
+merging upstream, because both sides rewrote the same files.
+
 ## iOS editor
 
 Use ios/scripts/build_cherri_core.sh with the Go 1.27 guest toolchain available.

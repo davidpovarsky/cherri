@@ -1028,6 +1028,25 @@ var actions = map[string]*actionDefinition{
 				"repeats": repeats,
 			}
 		},
+		decomp: func(action *ShortcutAction) (arguments []string) {
+			var params = action.WFWorkflowActionParameters
+			arguments = append(arguments, decompValue(params["name"]), decompValue(params["dateComponents"]))
+			var repeats, _ = params["repeats"].([]any)
+			if params["allowsSnooze"] != nil {
+				arguments = append(arguments, decompValue(params["allowsSnooze"]))
+			} else if len(repeats) != 0 {
+				arguments = append(arguments, "true")
+			}
+			if len(repeats) != 0 {
+				var days []any
+				for _, repeat := range repeats {
+					days = append(days, repeat.(map[string]any)["identifier"])
+				}
+				arguments = append(arguments, decompValue(days))
+			}
+			return
+		},
+		emittedKeys: []string{"repeats"},
 	},
 	"deleteAlarm": {
 		doc: selfDoc{
@@ -2107,6 +2126,9 @@ var actions = map[string]*actionDefinition{
 				var parts []string
 				if locType == "Home" {
 					parts = append(parts, "~")
+				} else {
+					// The first part names the location, which is only read when it is the home folder.
+					parts = append(parts, "Shortcuts")
 				}
 				if sub != "" {
 					parts = append(parts, sub)
@@ -3638,6 +3660,8 @@ func appendFocusModeParam(args []actionArgument) map[string]any {
 		if fm, found := focusModes[mode]; found {
 			params["FocusModes"] = fm
 		}
+	} else if args[0].valueType == Variable {
+		params["FocusModes"] = paramValue(args[0], Variable)
 	}
 
 	return params
@@ -4177,7 +4201,7 @@ func decompAppAction(key string, action *ShortcutAction) (arguments []string) {
 					arguments = append(arguments, fmt.Sprintf("\"%s\"", bundle))
 				}
 			}
-		case reflect.Array:
+		case reflect.Slice:
 			for _, app := range raw.([]interface{}) {
 				var bundleIdentifer = app.(map[string]interface{})["BundleIdentifier"]
 				arguments = append(arguments, fmt.Sprintf("\"%s\"", bundleIdentifer))
