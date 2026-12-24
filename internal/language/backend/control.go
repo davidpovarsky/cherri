@@ -196,6 +196,13 @@ func BuildIfElse(groupingID string) map[string]any {
 	}
 }
 
+// AsConditionalElse turns the parameters of BuildConditionalStart into an else if:
+// the else of the same group, with a condition.
+func AsConditionalElse(params map[string]any) map[string]any {
+	params["WFControlFlowMode"] = ControlFlowElse
+	return params
+}
+
 // BuildIfEnd constructs the closing action parameters for a conditional block.
 func BuildIfEnd(groupingID string, outputUUID string) map[string]any {
 	params := map[string]any{

@@ -2456,6 +2456,8 @@ func shortcutPlatformRequirements() (hasMacOnly bool, hasNonMacOnly bool) {
 	return
 }
 
+// decompAction writes every action, also a Nothing at the end of a block: it
+// clears the output of the block, and the compiler does not add it back.
 func decompAction(action *ShortcutAction) {
 	currentVariableValue = makeActionCallCode(action)
 	emitOrDeferActionCall(action)

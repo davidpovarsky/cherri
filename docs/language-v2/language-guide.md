@@ -174,6 +174,8 @@ let statusText = if count > 0 {
 
 ### Short Forms (`? :` and `??`)
 ```cherri
+let count = 12
+let nickname = ""
 let size = count > 10 ? "many" : "few"
 let name = nickname ?? "Guest"
 ```

@@ -1373,7 +1373,7 @@ func makeConditionalAction(t *token) {
 		if cond, isElseIf := t.value.(WFConditions); isElseIf {
 			// Else if is the else of the same group, with a condition.
 			conditionalParams, opaqueReference = conditionalStartParams(t.ident, cond)
-			conditionalParams["WFControlFlowMode"] = backend.ControlFlowElse
+			conditionalParams = backend.AsConditionalElse(conditionalParams)
 		} else {
 			conditionalParams = BuildIfElse(t.ident)
 		}

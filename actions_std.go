@@ -2126,8 +2126,9 @@ var actions = map[string]*actionDefinition{
 				var parts []string
 				if locType == "Home" {
 					parts = append(parts, "~")
-				} else {
+				} else if sub != "" {
 					// The first part names the location, which is only read when it is the home folder.
+					// A folder without a path to it is only its name.
 					parts = append(parts, "Shortcuts")
 				}
 				if sub != "" {

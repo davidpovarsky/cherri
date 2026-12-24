@@ -6061,7 +6061,7 @@ var sharedActions = map[string]*actionDefinition{
 				var parts []string
 				if locType == "Home" {
 					parts = append(parts, "~")
-				} else {
+				} else if sub != "" {
 
 					parts = append(parts, "Shortcuts")
 				}
