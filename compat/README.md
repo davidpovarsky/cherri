@@ -21,10 +21,13 @@ sh skills/cherri-shortcuts/scripts/test-compiler-pair.sh to exercise both
 compilers and the shared V2 document verification gate. For 3.0, set
 CHERRI_UPSTREAM_BIN to cherri-3.0 and pass 3.0 to the script.
 
-compat/cherri-3.0 is electrikmilk/cherri de26ec850416379109ad141ffadb76ea32fd83af
-(tag v3.0.0) with its license and unmodified test suite, which already runs each
-CLI case in its own process. It has the same adaptations as 2.4. It was added
-without an upstream parent commit, so the merge base with upstream is unchanged.
+compat/cherri-3.0 is electrikmilk/cherri 3c2294752c0ae0aabc6931de86c45c741c9079e8
+(main, 16 commits after tag v3.0.0) with its license and unmodified test suite,
+which already runs each CLI case in its own process. The tagged release is not
+used because it writes five actions wrongly: setFocusMode, openRemindersList,
+combineImages, getFileDetail and the Personal Hotspot actions. It still reports
+version 3.0.0. It has the same adaptations as 2.4. It was added without an
+upstream parent commit, so the merge base with upstream is unchanged.
 
 ## iOS editor
 

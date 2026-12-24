@@ -41,6 +41,8 @@ func main() {
 	if filePath != "" {
 		filename = checkFile(filePath)
 
+		checkSigningOptions()
+
 		handleFile()
 
 		initParse()

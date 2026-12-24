@@ -69,15 +69,19 @@ func createShortcut() {
 	if args.Using("debug") {
 		writeShortcut(relativeFile+".plist", workflowName+".plist")
 	}
-	writeShortcut(relativeFile+unsignedEnd, workflowName+unsignedEnd)
+
+	var unsignedPath = relativeFile + unsignedEnd
+	if args.Using("skip-sign") && args.Using("output") {
+		unsignedPath = outputPath
+	}
+	writeShortcut(unsignedPath, workflowName+unsignedEnd)
 
 	inputPath = fmt.Sprintf("%s%s%s", relativePath, workflowName, unsignedEnd)
 
 	if !args.Using("skip-sign") {
-		switch {
-		case args.Using("signing-server"), args.Using("hubsign"):
+		if args.Using("signing-server") {
 			useSigningService()
-		default:
+		} else {
 			sign()
 		}
 
