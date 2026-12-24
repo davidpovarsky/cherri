@@ -32,13 +32,6 @@ var importedDifferently = map[string]string{
 	"types":            "0.0 is read as 0",
 }
 
-// The readable V2 import of these official tests does not compile. V2 is
-// stricter, and their exact import does.
-var notReadableV2 = map[string]string{
-	"control-flow-output": "a variable that only blocks assign is read after them",
-	"numbers":             "a dictionary value is added to without saying that it is a number",
-}
-
 // TestReadableImportOfOfficialShortcuts imports every shortcut of the official
 // compiler's tests as readable source, and compiles that source again.
 // KEEP=directory writes what it compared.
@@ -80,10 +73,6 @@ func TestReadableImportOfOfficialShortcuts(t *testing.T) {
 			resetCompilerStateFully()
 			var response = compileForMobileMode(source.Source, name, mode, false)
 			if !response.OK {
-				if reason := notReadableV2[name]; mode == "v2" && reason != "" {
-					t.Logf("%s: %s: %s", name, reason, response.Error)
-					continue
-				}
 				t.Errorf("%s: its %s source does not compile: %s", name, mode, response.Error)
 				continue
 			}

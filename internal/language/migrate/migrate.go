@@ -730,7 +730,11 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 		if isEntry {
 			preserveMainOutputMode(prog)
 		}
-		return syntax.Format(prog), diags, nil
+		formatted := syntax.Format(prog)
+		if adapted, program := adaptToV2Rules(formatted, reg); adapted != formatted {
+			formatted = syntax.Format(program)
+		}
+		return formatted, diags, nil
 	}
 
 	// A preview that cannot parse must never become a successful in-place write.

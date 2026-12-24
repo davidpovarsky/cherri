@@ -17,6 +17,9 @@ import (
 	"howett.net/plist"
 )
 
+// NumericOperandMessage starts the diagnostic of an operand that is not a number.
+const NumericOperandMessage = "numeric operator requires Number"
+
 // Symbol represents a declared entity.
 type Symbol struct {
 	Name                  string
@@ -1487,10 +1490,10 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 				return types.Text
 			}
 			if leftType != nil && !types.HasAssignmentEvidence(leftType, types.Number) {
-				a.error(CodeArgumentType, e.Left.NodeSpan(), fmt.Sprintf("numeric operator requires Number, got %s", leftType))
+				a.error(CodeArgumentType, e.Left.NodeSpan(), NumericOperandMessage+", got "+leftType.String())
 			}
 			if rightType != nil && !types.HasAssignmentEvidence(rightType, types.Number) {
-				a.error(CodeArgumentType, e.Right.NodeSpan(), fmt.Sprintf("numeric operator requires Number, got %s", rightType))
+				a.error(CodeArgumentType, e.Right.NodeSpan(), NumericOperandMessage+", got "+rightType.String())
 			}
 			if (e.Op == syntax.TokenSlash || e.Op == syntax.TokenPercent) && isZeroNumberLiteral(e.Right) {
 				a.error(CodeArgumentType, e.Right.NodeSpan(), "division or modulus by constant zero is not allowed")
