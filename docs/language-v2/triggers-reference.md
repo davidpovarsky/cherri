@@ -1,6 +1,6 @@
 # Cherri native trigger reference
 
-**Trigger Fingerprint:** c99846df7e907e8a3d005642d65a7367ea86de751a9c4559fc427465021b952a
+**Trigger Fingerprint:** 13312a3b8196eb43db186d0ad89b2c66801a9fe0ea1d96e6374d62096f76b1dd
 
 Generated from the same registry and field codecs used by Legacy, V2 and the compiler capabilities protocol. Registry authoring support does not certify event availability or execution on every Apple platform.
 
@@ -123,6 +123,16 @@ Event input: `DisplayInput` (`WFDisplayContentItem`).
 | `uuid` | identity | WFTriggerUUID | WFTriggerUUID |  |
 | `platform` | authoring |  |  | ios, macos |
 | `event` | parameter | WFConnectionType | WFConnectionType | connect, disconnect, both |
+
+## duo
+
+Native identifier: `WFMultiTaskingArrangementTrigger`.
+
+| Option | Scope | iOS key | macOS key | Choices |
+|---|---|---|---|---|
+| `uuid` | identity | WFTriggerUUID | WFTriggerUUID |  |
+| `platform` | authoring |  |  | ios, macos |
+| `event` | parameter | WFArrangementMode | WFArrangementMode | open, closed, both |
 
 ## email
 

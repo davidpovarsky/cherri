@@ -260,7 +260,21 @@ type IfStmt struct {
 	Condition Expression
 	ThenBlock *BlockStmt
 	ElseBlock Statement // *BlockStmt or *IfStmt
+	Inline    InlineIf  // How it was written, when not with if.
 }
+
+// InlineIf is the operator that wrote an IfStmt. Both blocks of an inline if
+// only yield the value of their branch, so everything but the formatter can
+// treat it as the if expression it stands for.
+type InlineIf int
+
+const (
+	NotInlineIf InlineIf = iota
+	TernaryIf            // condition ? value : value
+	// CoalesceIf is value ?? fallback. The value is one expression node, both the
+	// condition and what the first block yields, and it must only run once.
+	CoalesceIf
+)
 
 func (s *IfStmt) NodeSpan() source.Span { return s.Span }
 func (s *IfStmt) statementNode()        {}

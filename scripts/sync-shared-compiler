@@ -6,4 +6,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 UPDATE_SHARED_COMPILER=1 go test -count=1 -run '^TestSharedCompilerCatalogIsCurrent$' .
-(cd compat/cherri-3.0 && UPDATE_SHARED_COMPILER=1 GOWORK=off go test -count=1 -run '^TestOfficialActionsAreShared$' .)
+(cd compat/cherri-3.0 && UPDATE_SHARED_COMPILER=1 GOWORK=off GOTOOLCHAIN=auto go test -count=1 -run '^TestOfficialActionsAreShared$' .)
+# The editor registry and the references describe the same catalog.
+go run ./tools/language-schema
+go run ./tools/language-docs
+go run ./tools/language-docs --triggers

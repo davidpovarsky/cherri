@@ -1016,14 +1016,19 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 
 	case *syntax.IfStmt:
 		condType := a.analyzeExpression(s.Condition, scope)
-		if condType != nil && !isConditionTypeAllowed(condType) {
+		if s.Inline != syntax.CoalesceIf && condType != nil && !isConditionTypeAllowed(condType) {
 			a.error(CodeArgumentType, s.Condition.NodeSpan(), fmt.Sprintf("if condition requires Bool, got %s", condType))
 		}
 		entry := captureBindingFlow(scope)
 		a.refineCondition(s.Condition, true, scope, nil)
-		thenScope := NewScope(scope)
-		for _, ts := range s.ThenBlock.Statements {
-			a.analyzeStatement(ts, thenScope)
+		if s.Inline == syntax.CoalesceIf {
+			// The first branch yields the condition, whose errors are already reported.
+			a.yieldedTypes = append(a.yieldedTypes, condType)
+		} else {
+			thenScope := NewScope(scope)
+			for _, ts := range s.ThenBlock.Statements {
+				a.analyzeStatement(ts, thenScope)
+			}
 		}
 		var paths []bindingFlow
 		if statementMayContinue(s.ThenBlock) {

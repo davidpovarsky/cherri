@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `e8b4221938ce1ba84861056f4dd065aefbc18fae7db1353105531bbd98196ecb`  
-**Total Actions:** 904  
+**Schema Fingerprint:** `14e787094f300107c08dddc10fc73e638a2c81abcc59751932a732a1689140a6`  
+**Total Actions:** 948  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -16,7 +16,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
 - [Documents](#module-documents) (54 actions)
-- [General](#module-general) (446 actions)
+- [General](#module-general) (490 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Itorah](#module-itorah) (181 actions)
 - [Location](#module-location) (4 actions)
@@ -2466,6 +2466,25 @@ addItemToList(item: AnyContent, list: AnyContent, position?: Text = "End", index
 
 ---
 
+### `addListItem`
+
+**Title:** Add List Item  
+**Apple Identifier:** `is.workflow.actions.additemtolist`  
+**Returns:** `List<AnyContent>`  
+
+Returns a new list with `item` added to the end of `list`. The original `list` does not change.
+
+```cherri
+addListItem(list: AnyContent, item: Text) -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `list` | `AnyContent` | Yes | - | `WFListVariable` | - |
+| `item` | `Text` | Yes | - | `WFListItem` | - |
+
+---
+
 ### `addQuickReminder`
 
 **Title:** Add Quick Reminder  
@@ -2594,6 +2613,28 @@ addWeatherLocation(location: AnyContent)
 |-----------|------|----------|---------|----------|---------|
 | `location` | `AnyContent` | Yes | - | `placemark` | - |
 
+**App Intent:** `AddSavedLocationIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `addWorldClock`
+
+**Title:** Add City  
+**Apple Identifier:** `com.apple.clock.AddWorldClockIntent`  
+
+Adds `city` to the world clock.
+
+```cherri
+addWorldClock(city: Text, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `city` | `Text` | Yes | - | `` | - |
+| `showWhenRun` | `Bool` | No | `true` | `OpenWhenRun` | - |
+
+**App Intent:** `AddWorldClockIntent` (Bundle: `com.apple.clock`)
+
 ---
 
 ### `adjustDate`
@@ -2689,6 +2730,25 @@ alternatingCase(text: Text) -> Text
 
 ---
 
+### `appendDropboxFile`
+
+**Title:** Append to Dropbox File  
+**Apple Identifier:** `is.workflow.actions.dropbox.appendfile`  
+
+Append text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
+
+```cherri
+appendDropboxFile(filePath: Text, input: Text, onNewLine?: Bool = false)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `filePath` | `Text` | Yes | - | `WFFilePath` | - |
+| `input` | `Text` | Yes | - | `WFInput` | - |
+| `onNewLine` | `Bool` | No | `false` | `WFAppendOnNewLine` | - |
+
+---
+
 ### `appendNote`
 
 **Title:** Append Note  
@@ -2704,6 +2764,27 @@ appendNote(note: Text, input: Text)
 |-----------|------|----------|---------|----------|---------|
 | `note` | `Text` | Yes | - | `WFNote` | - |
 | `input` | `Text` | Yes | - | `WFInput` | - |
+
+---
+
+### `appendNoteSection`
+
+**Title:** Append Note Section  
+**Apple Identifier:** `is.workflow.actions.appendnote`  
+
+Append text to the `section` of a note.
+
+```cherri
+appendNoteSection(note: Text, section: Text, input: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `note` | `Text` | Yes | - | `WFNote` | - |
+| `section` | `Text` | Yes | - | `section` | - |
+| `input` | `Text` | Yes | - | `WFInput` | - |
+
+**App Intent:** `AppendToNoteLinkAction` (Bundle: `com.apple.Notes`)
 
 ---
 
@@ -2916,6 +2997,21 @@ call(contact: AnyContent)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `contact` | `AnyContent` | Yes | - | `WFCallContact` | - |
+
+---
+
+### `cancelTimer`
+
+**Title:** Cancel Timer  
+**Apple Identifier:** `com.apple.clock.CancelTimerIntent`  
+
+Cancels the current timer.
+
+```cherri
+cancelTimer()
+```
+
+**App Intent:** `CancelTimerIntent` (Bundle: `com.apple.clock`)
 
 ---
 
@@ -3407,6 +3503,25 @@ define(word: Text) -> Text
 
 ---
 
+### `deleteAlbums`
+
+**Title:** Delete Albums  
+**Apple Identifier:** `com.apple.mobileslideshow.DeleteAlbumsIntent`  
+
+Delete albums.
+
+```cherri
+deleteAlbums(albums: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `albums` | `AnyContent` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteAlbumsIntent` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
 ### `deleteFiles`
 
 **Title:** Delete Files  
@@ -3436,6 +3551,46 @@ deletePhotos(photos: AnyContent)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `photos` | `AnyContent` | Yes | - | `photos` | - |
+
+---
+
+### `deleteRemindersGroups`
+
+**Title:** Delete Reminders Groups  
+**Apple Identifier:** `com.apple.reminders.DeleteRemindersListGroupsAppIntent`  
+
+Delete groups of reminders lists. Delete sublists also deletes the lists inside the groups.
+
+```cherri
+deleteRemindersGroups(groups: AnyContent, deleteSublists?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `groups` | `AnyContent` | Yes | - | `entities` | - |
+| `deleteSublists` | `Bool` | No | - | `deleteSublists` | - |
+
+**App Intent:** `DeleteRemindersListGroupsAppIntent` (Bundle: `com.apple.reminders`)
+
+---
+
+### `deleteRemindersSections`
+
+**Title:** Delete Reminders Sections  
+**Apple Identifier:** `com.apple.reminders.DeleteSectionsAppIntent`  
+
+Delete sections of a reminders list. Delete reminders also deletes the reminders inside the sections.
+
+```cherri
+deleteRemindersSections(sections: AnyContent, deleteReminders?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `sections` | `AnyContent` | Yes | - | `entities` | - |
+| `deleteReminders` | `Bool` | No | - | `deleteReminders` | - |
+
+**App Intent:** `DeleteSectionsAppIntent` (Bundle: `com.apple.reminders`)
 
 ---
 
@@ -3472,6 +3627,24 @@ detectLanguage(input: Text) -> Text
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `input` | `Text` | Yes | - | `WFInput` | - |
+
+---
+
+### `dictionary`
+
+**Title:** Dictionary  
+**Apple Identifier:** `is.workflow.actions.dictionary`  
+**Returns:** `Map<Text, AnyContent>`  
+
+Make a dictionary from `items`. Use this to bind an import question to a dictionary, otherwise a dictionary literal should be used.
+
+```cherri
+dictionary(items: Map<Text, AnyContent>) -> Map<Text, AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `items` | `Map<Text, AnyContent>` | Yes | - | `WFItems` | - |
 
 ---
 
@@ -3579,6 +3752,25 @@ encodeVideo(video: AnyContent, size?: Text = "Passthrough", speed?: Text = "Norm
 
 ---
 
+### `enhancePhotos`
+
+**Title:** Enhance Photos  
+**Apple Identifier:** `com.apple.mobileslideshow.EnhanceIntent`  
+
+Auto enhance photos.
+
+```cherri
+enhancePhotos(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `assets` | - |
+
+**App Intent:** `EnhanceIntent` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
 ### `expandURL`
 
 **Title:** Expand URL  
@@ -3643,6 +3835,25 @@ facetimeCall(contact: AnyContent, type?: Text = "Video")
 |-----------|------|----------|---------|----------|---------|
 | `contact` | `AnyContent` | Yes | - | `WFFaceTimeContact` | - |
 | `type` | `Text` | No | `Video` | `WFFaceTimeType` | Video, Audio |
+
+---
+
+### `favoritePhotos`
+
+**Title:** Favorite Photos  
+**Apple Identifier:** `com.apple.mobileslideshow.FavoriteAssetsIntent`  
+
+Add photos to Favorites.
+
+```cherri
+favoritePhotos(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `assets` | - |
+
+**App Intent:** `FavoriteAssetsIntent` (Bundle: `com.apple.mobileslideshow`)
 
 ---
 
@@ -3941,6 +4152,26 @@ filterVPNs(vpns?: AnyContent, filter?: AnyContent, sortBy?: Text, sortOrder?: Te
 
 ---
 
+### `findAlbums`
+
+**Title:** Find Albums  
+**Apple Identifier:** `com.apple.mobileslideshow.AlbumEntity`  
+
+Find albums, optionally ordered by creation date and limited.
+
+```cherri
+findAlbums(orderBy?: Text, limit?: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | Oldest First, Latest First |
+| `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
+
+**App Intent:** `AlbumEntity` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
 ### `findConversation`
 
 **Title:** Find Conversation  
@@ -3955,6 +4186,8 @@ findConversation(search: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
+
+**App Intent:** `ConversationEntity` (Bundle: `com.apple.MobileSMS`)
 
 ---
 
@@ -3989,6 +4222,27 @@ findMessage(search: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
+
+**App Intent:** `MessageEntity` (Bundle: `com.apple.MobileSMS`)
+
+---
+
+### `findVPNs`
+
+**Title:** Find VPNs  
+**Apple Identifier:** `is.workflow.actions.filter.vpns`  
+
+Find VPNs, optionally sorted and limited.
+
+```cherri
+findVPNs(sortBy?: Text, orderBy?: Text, limit?: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Name, Random, Server Address |
+| `orderBy` | `Text` | No | - | `WFContentItemSortOrder` | A to Z, Z to A |
+| `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
 ---
 
@@ -4314,6 +4568,8 @@ Returns all of the alarms on the device.
 getAlarms()
 ```
 
+**App Intent:** `AlarmEntity` (Bundle: `com.apple.clock`)
+
 ---
 
 ### `getAllWallpapers`
@@ -4449,6 +4705,26 @@ getChargeLimit() -> Number
 
 ---
 
+### `getCityTime`
+
+**Title:** Get City Time  
+**Apple Identifier:** `com.apple.clock.GetTimeForCityIntent`  
+**Returns:** `Text`  
+
+Returns the current time in `city`.
+
+```cherri
+getCityTime(city: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `city` | `Text` | Yes | - | `` | - |
+
+**App Intent:** `GetTimeForCityIntent` (Bundle: `com.apple.clock`)
+
+---
+
 ### `getClipboard`
 
 **Title:** Get Clipboard  
@@ -4547,6 +4823,26 @@ getCurrentSong(subject?: Text)
 
 ---
 
+### `getCurrentTimerDetail`
+
+**Title:** Get Current Timer Detail  
+**Apple Identifier:** `com.apple.mobiletimer.GetCurrentTimerDetailsIntent`  
+**Returns:** `AnyContent`  
+
+Returns the total duration or the remaining time of the current timer.
+
+```cherri
+getCurrentTimerDetail(detail: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `detail` | `Text` | Yes | - | `mode` | duration, remainingTime |
+
+**App Intent:** `GetCurrentTimerDetailsIntent` (Bundle: `com.apple.mobiletimer`)
+
+---
+
 ### `getCurrentURL`
 
 **Title:** Get Current URL  
@@ -4556,6 +4852,19 @@ Get current URL in Safari.
 
 ```cherri
 getCurrentURL()
+```
+
+---
+
+### `getCurrentVPN`
+
+**Title:** Get Current VPN  
+**Apple Identifier:** `is.workflow.actions.vpn.get`  
+
+Get the VPN that is currently connected.
+
+```cherri
+getCurrentVPN()
 ```
 
 ---
@@ -5301,6 +5610,8 @@ Get the current multitasking mode.
 getMultitaskingMode() -> Text
 ```
 
+**App Intent:** `GetMultitaskingModeAction` (Bundle: `com.apple.ShortcutsActions`)
+
 ---
 
 ### `getMusicDetail`
@@ -5400,6 +5711,8 @@ Get the current orientation of the device.
 getOrientation() -> Text
 ```
 
+**App Intent:** `GetOrientationAction` (Bundle: `com.apple.ShortcutsActions`)
+
 ---
 
 ### `getParentDirectory`
@@ -5461,12 +5774,12 @@ getParkedCarLocation() -> AnyContent
 Get phone numbers from input.
 
 ```cherri
-getPhoneNumbers(input: AnyContent) -> List<AnyContent>
+getPhoneNumbers(input: Text) -> List<AnyContent>
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `input` | `AnyContent` | Yes | - | `WFInput` | - |
+| `input` | `Text` | Yes | - | `WFInput` | - |
 
 ---
 
@@ -5986,6 +6299,19 @@ getVariable(variable: AnyContent) -> AnyContent
 
 ---
 
+### `getVisibleApps`
+
+**Title:** Get Current Visible App  
+**Apple Identifier:** `is.workflow.actions.getcurrentapp`  
+
+Get the current visible apps.
+
+```cherri
+getVisibleApps()
+```
+
+---
+
 ### `getWallpaper`
 
 **Title:** Get Wallpaper  
@@ -6145,6 +6471,38 @@ hash(input: AnyContent, type?: Text = "MD5") -> Text
 
 ---
 
+### `hidePhotos`
+
+**Title:** Hide Photos  
+**Apple Identifier:** `com.apple.mobileslideshow.HideAssetsIntent`  
+
+Hide photos.
+
+```cherri
+hidePhotos(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `assets` | - |
+
+**App Intent:** `HideAssetsIntent` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
+### `homeLocation`
+
+**Title:** Home Location  
+**Apple Identifier:** `is.workflow.actions.location`  
+
+Get the home location of whoever runs the shortcut.
+
+```cherri
+homeLocation()
+```
+
+---
+
 ### `importAudioFiles`
 
 **Title:** Import Audio Files into Music  
@@ -6162,6 +6520,26 @@ importAudioFiles(files: AnyContent, reencode?: Bool = false, encoder?: Text = "D
 | `files` | `AnyContent` | Yes | - | `WFInput` | - |
 | `reencode` | `Bool` | No | `false` | `WFImportAudioFilesReencode` | - |
 | `encoder` | `Text` | No | `Default` | `WFImportAudioFilesEncoder` | Default, AAC, AIFF, Lossless, MP3, WAV |
+
+---
+
+### `insertListItem`
+
+**Title:** Insert List Item  
+**Apple Identifier:** `is.workflow.actions.additemtolist`  
+**Returns:** `List<AnyContent>`  
+
+Returns a new list with `item` added to `list` at `index`. The original `list` does not change.
+
+```cherri
+insertListItem(list: AnyContent, item: Text, index: Number) -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `list` | `AnyContent` | Yes | - | `WFListVariable` | - |
+| `item` | `Text` | Yes | - | `WFListItem` | - |
+| `index` | `Number` | Yes | - | `WFItemIndex` | - |
 
 ---
 
@@ -6228,6 +6606,25 @@ jsonRequest(url: Text, method?: Text, body?: Map<Text, AnyContent>, headers?: Ma
 | `body` | `Map<Text, AnyContent>` | No | - | `WFJSONValues` | - |
 | `headers` | `Map<Text, AnyContent>` | No | - | `WFHTTPHeaders` | - |
 | `showHeaders` | `Bool` | No | - | `ShowHeaders` | - |
+
+---
+
+### `lapStopwatch`
+
+**Title:** Lap Stopwatch  
+**Apple Identifier:** `com.apple.clock.LapStopwatchIntent`  
+
+Laps the stopwatch.
+
+```cherri
+lapStopwatch(showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showWhenRun` | `Bool` | No | `true` | `OpenWhenRun` | - |
+
+**App Intent:** `LapStopwatchIntent` (Bundle: `com.apple.clock`)
 
 ---
 
@@ -6347,6 +6744,8 @@ lowercase(text: Text) -> Text
 magnifierDescribe()
 ```
 
+**App Intent:** `DescribeThisIntent` (Bundle: `com.apple.Magnifier`)
+
 ---
 
 ### `magnifierPointAndSpeak`
@@ -6357,6 +6756,8 @@ magnifierDescribe()
 magnifierPointAndSpeak()
 ```
 
+**App Intent:** `PointAndSpeakIntent` (Bundle: `com.apple.Magnifier`)
+
 ---
 
 ### `magnifierReader`
@@ -6366,6 +6767,8 @@ magnifierPointAndSpeak()
 ```cherri
 magnifierReader()
 ```
+
+**App Intent:** `ReaderModeIntent` (Bundle: `com.apple.Magnifier`)
 
 ---
 
@@ -6537,6 +6940,46 @@ makeQRCode(input: Text, errorCorrection?: Text = "Medium", foregroundColor?: Unk
 | `foregroundColor` | `Unknown` | No | `[{float 0} {float 0} {float 0} {float 1}]` | `WFQRForegroundColor` | - |
 | `backgroundColor` | `Unknown` | No | `[{float 2} {float 2} {float 2} {float 1}]` | `WFQRBackgroundColor` | - |
 | `rounded` | `Bool` | No | `false` | `WFQRRounded` | - |
+
+---
+
+### `makeRemindersGroup`
+
+**Title:** Make Reminders Group  
+**Apple Identifier:** `com.apple.reminders.CreateGroupAppIntent`  
+
+Make a group of reminders lists named `name`, optionally containing `lists`.
+
+```cherri
+makeRemindersGroup(name: Text, lists?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `name` | - |
+| `lists` | `AnyContent` | No | - | `lists` | - |
+
+**App Intent:** `CreateGroupAppIntent` (Bundle: `com.apple.reminders`)
+
+---
+
+### `makeRemindersSection`
+
+**Title:** Make Reminders Section  
+**Apple Identifier:** `com.apple.reminders.CreateSectionAppIntent`  
+
+Make a section named `name`, optionally in `list`.
+
+```cherri
+makeRemindersSection(name: Text, list?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `name` | - |
+| `list` | `AnyContent` | No | - | `list` | - |
+
+**App Intent:** `CreateSectionAppIntent` (Bundle: `com.apple.reminders`)
 
 ---
 
@@ -6761,6 +7204,44 @@ number(number: AnyContent) -> Number
 
 ---
 
+### `openAlarm`
+
+**Title:** Open Alarm  
+**Apple Identifier:** `com.apple.clock.OpenAlarmIntent`  
+
+Opens `alarm` in the Clock app.
+
+```cherri
+openAlarm(alarm: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `alarm` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenAlarmIntent` (Bundle: `com.apple.clock`)
+
+---
+
+### `openClockTab`
+
+**Title:** Open Clock Tab  
+**Apple Identifier:** `com.apple.clock.OpenTab`  
+
+Opens `tab` in the Clock app.
+
+```cherri
+openClockTab(tab: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tab` | `Text` | Yes | - | `tab` | clock, alarm, stopwatch, timer |
+
+**App Intent:** `OpenTab` (Bundle: `com.apple.clock`)
+
+---
+
 ### `openFile`
 
 **Title:** Open File  
@@ -6814,6 +7295,25 @@ openNote(note: AnyContent)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `note` | `AnyContent` | Yes | - | `WFInput` | - |
+
+---
+
+### `openPhoto`
+
+**Title:** Open Photo  
+**Apple Identifier:** `com.apple.mobileslideshow.OpenAssetIntent`  
+
+Open a photo in the Photos app.
+
+```cherri
+openPhoto(photo: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photo` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenAssetIntent` (Bundle: `com.apple.mobileslideshow`)
 
 ---
 
@@ -6987,6 +7487,21 @@ pause(route?: AnyContent)
 
 ---
 
+### `pauseTimer`
+
+**Title:** Pause Timer  
+**Apple Identifier:** `com.apple.clock.PauseTimerIntent`  
+
+Pauses the current timer.
+
+```cherri
+pauseTimer()
+```
+
+**App Intent:** `PauseTimerIntent` (Bundle: `com.apple.clock`)
+
+---
+
 ### `play`
 
 **Title:** Play  
@@ -7103,6 +7618,65 @@ postToSharedAlbum(photos: AnyContent)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `photos` | `AnyContent` | Yes | - | `ImageInput` | - |
+
+---
+
+### `prependDropboxFile`
+
+**Title:** Prepend to Dropbox File  
+**Apple Identifier:** `is.workflow.actions.dropbox.appendfile`  
+
+Prepend text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
+
+```cherri
+prependDropboxFile(filePath: Text, input: Text, onNewLine?: Bool = false)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `filePath` | `Text` | Yes | - | `WFFilePath` | - |
+| `input` | `Text` | Yes | - | `WFInput` | - |
+| `onNewLine` | `Bool` | No | `false` | `WFAppendOnNewLine` | - |
+
+---
+
+### `prependListItem`
+
+**Title:** Prepend List Item  
+**Apple Identifier:** `is.workflow.actions.additemtolist`  
+**Returns:** `List<AnyContent>`  
+
+Returns a new list with `item` added to the beginning of `list`. The original `list` does not change.
+
+```cherri
+prependListItem(list: AnyContent, item: Text) -> List<AnyContent>
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `list` | `AnyContent` | Yes | - | `WFListVariable` | - |
+| `item` | `Text` | Yes | - | `WFListItem` | - |
+
+---
+
+### `prependNoteSection`
+
+**Title:** Prepend Note Section  
+**Apple Identifier:** `is.workflow.actions.appendnote`  
+
+Prepend text to the `section` of a note.
+
+```cherri
+prependNoteSection(note: Text, section: Text, input: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `note` | `Text` | Yes | - | `WFNote` | - |
+| `section` | `Text` | Yes | - | `section` | - |
+| `input` | `Text` | Yes | - | `WFInput` | - |
+
+**App Intent:** `AppendToNoteLinkAction` (Bundle: `com.apple.Notes`)
 
 ---
 
@@ -7324,6 +7898,28 @@ removeWeatherLocation(location: AnyContent)
 |-----------|------|----------|---------|----------|---------|
 | `location` | `AnyContent` | Yes | - | `entities` | - |
 
+**App Intent:** `RemoveSavedLocationIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `removeWorldClock`
+
+**Title:** Remove City  
+**Apple Identifier:** `com.apple.clock.RemoveWorldClockIntent`  
+
+Removes `cities`, an array of city names, from the world clock.
+
+```cherri
+removeWorldClock(cities: List<AnyContent>, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `cities` | `List<AnyContent>` | Yes | - | `` | - |
+| `showWhenRun` | `Bool` | No | `true` | `OpenWhenRun` | - |
+
+**App Intent:** `RemoveWorldClockIntent` (Bundle: `com.apple.clock`)
+
 ---
 
 ### `rename`
@@ -7375,6 +7971,25 @@ replaceText(find: Text, replacement: Text, subject: Text, caseSensitive?: Bool =
 | `subject` | `Text` | Yes | - | `WFInput` | - |
 | `caseSensitive` | `Bool` | No | `true` | `WFReplaceTextCaseSensitive` | - |
 | `regExp` | `Bool` | No | `false` | `WFReplaceTextRegularExpression` | - |
+
+---
+
+### `resetStopwatch`
+
+**Title:** Reset Stopwatch  
+**Apple Identifier:** `com.apple.clock.ResetStopwatchIntent`  
+
+Resets the stopwatch.
+
+```cherri
+resetStopwatch(showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showWhenRun` | `Bool` | No | `true` | `OpenWhenRun` | - |
+
+**App Intent:** `ResetStopwatchIntent` (Bundle: `com.apple.clock`)
 
 ---
 
@@ -7445,6 +8060,21 @@ resizeWindow(window: AnyContent, configuration: Text, bringToFront?: Bool = true
 | `bringToFront` | `Bool` | No | `true` | `WFBringToFront` | - |
 | `width` | `Number` | No | - | `WFWidth` | - |
 | `height` | `Number` | No | - | `WFHeight` | - |
+
+---
+
+### `resumeTimer`
+
+**Title:** Resume Timer  
+**Apple Identifier:** `com.apple.clock.ResumeTimerIntent`  
+
+Resumes the current timer.
+
+```cherri
+resumeTimer()
+```
+
+**App Intent:** `ResumeTimerIntent` (Bundle: `com.apple.clock`)
 
 ---
 
@@ -7712,6 +8342,38 @@ scanBarcode(extract?: Bool = false, image?: AnyContent) -> List<AnyContent>
 
 ---
 
+### `scanCode`
+
+**Title:** Scan QR or Barcode  
+**Apple Identifier:** `is.workflow.actions.scanbarcode`  
+**Returns:** `AnyContent`  
+
+Scan a QR code or barcode using the camera.
+
+```cherri
+scanCode() -> AnyContent
+```
+
+---
+
+### `scanCodeInImage`
+
+**Title:** Scan QR or Barcode in Image  
+**Apple Identifier:** `is.workflow.actions.scanbarcode`  
+**Returns:** `AnyContent`  
+
+Scan a QR code or barcode in `image`.
+
+```cherri
+scanCodeInImage(image: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `image` | `AnyContent` | Yes | - | `imageFile` | - |
+
+---
+
 ### `search`
 
 **Title:** Search/Spotlight  
@@ -7833,6 +8495,8 @@ searchShortcuts(query: Text)
 |-----------|------|----------|---------|----------|---------|
 | `query` | `Text` | Yes | - | `searchPhrase` | - |
 
+**App Intent:** `SearchShortcutsAction` (Bundle: `com.apple.shortcuts`)
+
 ---
 
 ### `searchWeb`
@@ -7925,6 +8589,24 @@ selectContacts(contact?: AnyContent)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `contact` | `AnyContent` | No | - | `WFContact` | - |
+
+---
+
+### `selectDropboxFile`
+
+**Title:** Select Dropbox File  
+**Apple Identifier:** `is.workflow.actions.dropbox.open`  
+
+Prompt the user to select one or optionally multiple files from Dropbox, starting at `initialPath`. Requires user to setup Dropbox account in Shortcuts app.
+
+```cherri
+selectDropboxFile(initialPath?: Text, selectMultiple?: Bool = false)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `initialPath` | `Text` | No | - | `WFGetFileInitialDirectoryPath` | - |
+| `selectMultiple` | `Bool` | No | `false` | `SelectMultiple` | - |
 
 ---
 
@@ -8097,6 +8779,40 @@ setAirplaneMode(status: Bool)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `status` | `Bool` | Yes | - | `OnValue` | - |
+
+---
+
+### `setAlarmVolume`
+
+**Title:** Set Alarm Volume  
+**Apple Identifier:** `is.workflow.actions.setvolume`  
+
+Set the volume of alarms and timers.
+
+```cherri
+setAlarmVolume(volume: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `volume` | `Number` | Yes | - | `WFVolume` | - |
+
+---
+
+### `setAlertVolume`
+
+**Title:** Set Alert Volume  
+**Apple Identifier:** `is.workflow.actions.setvolume`  
+
+Set the volume of alerts and system sounds.
+
+```cherri
+setAlertVolume(volume: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `volume` | `Number` | Yes | - | `WFVolume` | - |
 
 ---
 
@@ -8578,6 +9294,20 @@ setReduceTransparency(status: Bool)
 
 ---
 
+### `setRingtoneVolume`
+
+**Title:** Set Ringtone Volume  
+**Apple Identifier:** `is.workflow.actions.setvolume`  
+```cherri
+setRingtoneVolume(volume: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `volume` | `Number` | Yes | - | `WFVolume` | - |
+
+---
+
 ### `setSilenceUnknownCallers`
 
 **Title:** Set Silence Unknown Callers  
@@ -8862,6 +9592,8 @@ Open the control center on the device.
 ```cherri
 showControlCenter()
 ```
+
+**App Intent:** `ShowControlCenterAction` (Bundle: `com.apple.ShortcutsActions`)
 
 ---
 
@@ -9608,6 +10340,25 @@ toggleSilenceUnknownCallers()
 
 ---
 
+### `toggleSleepAlarm`
+
+**Title:** Toggle Sleep Alarm  
+**Apple Identifier:** `com.apple.mobiletimer.EditSleepAlarmIntent`  
+
+Skips, unskips or toggles the next sleep alarm. Requires a Sleep schedule set up in the Health app.
+
+```cherri
+toggleSleepAlarm(operation: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | Yes | - | `operation` | skip, unskip, toggle |
+
+**App Intent:** `EditSleepAlarmIntent` (Bundle: `com.apple.mobiletimer`)
+
+---
+
 ### `toggleSmartInvert`
 
 **Title:** Toggle Smart Invert  
@@ -9766,6 +10517,63 @@ typeOf(input: AnyContent) -> Text
 
 ---
 
+### `unenhancePhotos`
+
+**Title:** Unenhance Photos  
+**Apple Identifier:** `com.apple.mobileslideshow.EnhanceIntent`  
+
+Remove the auto enhancement from photos.
+
+```cherri
+unenhancePhotos(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `assets` | - |
+
+**App Intent:** `EnhanceIntent` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
+### `unfavoritePhotos`
+
+**Title:** Unfavorite Photos  
+**Apple Identifier:** `com.apple.mobileslideshow.FavoriteAssetsIntent`  
+
+Remove photos from Favorites.
+
+```cherri
+unfavoritePhotos(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `assets` | - |
+
+**App Intent:** `FavoriteAssetsIntent` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
+### `unhidePhotos`
+
+**Title:** Unhide Photos  
+**Apple Identifier:** `com.apple.mobileslideshow.HideAssetsIntent`  
+
+Unhide photos.
+
+```cherri
+unhidePhotos(photos: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `photos` | `AnyContent` | Yes | - | `assets` | - |
+
+**App Intent:** `HideAssetsIntent` (Bundle: `com.apple.mobileslideshow`)
+
+---
+
 ### `uppercase`
 
 **Title:** Uppercase  
@@ -9870,6 +10678,19 @@ waitToReturn()
 
 ---
 
+### `workLocation`
+
+**Title:** Work Location  
+**Apple Identifier:** `is.workflow.actions.location`  
+
+Get the work location of whoever runs the shortcut.
+
+```cherri
+workLocation()
+```
+
+---
+
 ## Module: Intelligence
 
 ### `generateImage`
@@ -9889,6 +10710,8 @@ generateImage(prompt: Text, image?: AnyContent, style?: Text = "animation", save
 | `image` | `AnyContent` | No | - | `image` | - |
 | `style` | `Text` | No | `animation` | `` | animation, illustration, sketch, chatgpt, chatgpt_oil_painting, chatgpt_watercolor, chatgpt_vector, chatgpt_anime, chatgpt_print |
 | `saveToPlayground` | `Text` | No | `always` | `saveToPlayground` | always, askWhenRun, never |
+
+**App Intent:** `GenerateImageIntent` (Bundle: `com.apple.GenerativePlaygroundApp`)
 
 ---
 
@@ -15505,6 +16328,8 @@ openShortcut(shortcutName: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `shortcutName` | `Text` | Yes | - | `` | - |
+
+**App Intent:** `OpenWorkflowAction` (Bundle: `com.apple.shortcuts`)
 
 ---
 

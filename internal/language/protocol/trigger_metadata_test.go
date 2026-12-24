@@ -13,7 +13,7 @@ func TestCapabilitiesExposeSharedTriggerCatalog(t *testing.T) {
 	if caps.ActionCount != len(registry.AllActions()) || caps.SchemaFingerprint != registry.Fingerprint() {
 		t.Fatal("trigger metadata changed native action identity")
 	}
-	if len(caps.Triggers) != 28 || caps.TriggerFingerprint != schema.NativeTriggerFingerprint() {
+	if len(caps.Triggers) != len(schema.NativeTriggerSpecs) || caps.TriggerFingerprint != schema.NativeTriggerFingerprint() {
 		t.Fatal("shared trigger inventory or identity missing")
 	}
 	var inputCount int
@@ -44,7 +44,7 @@ func TestCapabilitiesExposeSharedTriggerCatalog(t *testing.T) {
 	if err := json.Unmarshal(data, &wire); err != nil {
 		t.Fatal(err)
 	}
-	if wire["triggerFingerprint"] != caps.TriggerFingerprint || len(wire["triggers"].([]any)) != 28 {
+	if wire["triggerFingerprint"] != caps.TriggerFingerprint || len(wire["triggers"].([]any)) != len(schema.NativeTriggerSpecs) {
 		t.Fatal("trigger discovery absent on protocol wire")
 	}
 }

@@ -42,7 +42,19 @@ func (a *Analyzer) normalControlValueEvidence(expr syntax.Expression) []controlV
 	}
 	switch control := expr.(type) {
 	case *syntax.IfStmt:
-		add(control.ThenBlock)
+		if control.Inline == syntax.CoalesceIf {
+			// The value is only output after the check that it is there.
+			var value = a.exprTypes[control.Condition]
+			if optional, isOptional := value.(types.OptionalType); isOptional {
+				value = optional.Inner
+			}
+			if value == nil {
+				value = types.AnyContent
+			}
+			values = append(values, controlValueEvidence{value: value, hasPresence: true})
+		} else {
+			add(control.ThenBlock)
+		}
 		switch alternate := control.ElseBlock.(type) {
 		case *syntax.BlockStmt:
 			add(alternate)

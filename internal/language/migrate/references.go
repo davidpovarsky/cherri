@@ -133,7 +133,12 @@ func inlineMigrationReferences(program *syntax.Program, references map[string]st
 			s.Value = expression(s.Value, scope)
 		case *syntax.IfStmt:
 			s.Condition = expression(s.Condition, scope)
-			block(s.ThenBlock, scope)
+			if s.Inline == syntax.CoalesceIf {
+				// Still the one node of the condition, rewritten once.
+				s.ThenBlock.Statements[0].(*syntax.YieldStmt).Value = s.Condition
+			} else {
+				block(s.ThenBlock, scope)
+			}
 			if s.ElseBlock != nil {
 				statement(s.ElseBlock, scope)
 			}

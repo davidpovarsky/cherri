@@ -110,6 +110,8 @@ func expandLocalIncludes(src string, includeRoot string, seen map[string]bool) (
 	return out.String(), nil
 }
 
+var blockAssignmentRegex = regexp.MustCompile(`\{\s*@(\w+)\s*[-+*/]?=`)
+
 // MigrateSourceWithDiagnostics converts legacy Cherri syntax into canonical Cherri v2.0 syntax.
 // It fails closed if unrecognized preprocessor directives, corrupted reference hashes,
 // or invalid trigger definitions are encountered.
@@ -440,6 +442,10 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 				varName = strings.TrimSuffix(varName, ":")
 				varAssignmentCount[varName]++
 			}
+		}
+		// A block written on one line can assign too: repeat i for 2 { @total += i }
+		for _, assignment := range blockAssignmentRegex.FindAllStringSubmatch(l, -1) {
+			varAssignmentCount[assignment[1]]++
 		}
 	}
 

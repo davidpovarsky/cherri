@@ -692,7 +692,7 @@ func collectScopesAndRefs(file *source.File, prog *syntax.Program) ([]scopedDecl
 			}
 		case *syntax.IfStmt:
 			walkExpr(s.Condition)
-			if s.ThenBlock != nil {
+			if s.ThenBlock != nil && s.Inline != syntax.CoalesceIf { // The value of ?? is its condition, already walked.
 				walkStmt(s.ThenBlock, s.ThenBlock.Span)
 			}
 			if s.ElseBlock != nil {

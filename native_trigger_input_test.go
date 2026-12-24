@@ -301,7 +301,7 @@ func TestNativeTriggerInputFamilyCoverage(t *testing.T) {
 			})
 		}
 	}
-	if seen != len(schema.NativeTriggerSpecs) || available != len(schema.NativeTriggerInputs()) {
+	if seen != len(schema.NativeTriggerSpecs)-len(undiscoveredTriggerFamilies) || available != len(schema.NativeTriggerInputs()) {
 		t.Fatalf("native input coverage differs: families=%d inputs=%d", seen, available)
 	}
 }

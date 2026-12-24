@@ -10,13 +10,18 @@ func (f *Formatter) formatBinaryOperand(expr Expression, parent TokenType, right
 		parenthesize = childPrec < parentPrec || (right && childPrec == parentPrec) ||
 			(isComparisonOperator(parent) && isComparisonOperator(child.Op))
 	}
-	f.formatGroupedExpression(expr, parenthesize)
+	f.formatGroupedExpression(expr, parenthesize || isInlineIf(expr))
 }
 
 func (f *Formatter) formatPostfixTarget(expr Expression) {
 	_, binary := expr.(*BinaryExpr)
 	_, unary := expr.(*UnaryExpr)
-	f.formatGroupedExpression(expr, binary || unary)
+	f.formatGroupedExpression(expr, binary || unary || isInlineIf(expr))
+}
+
+func isInlineIf(expr Expression) bool {
+	var control, isIf = expr.(*IfStmt)
+	return isIf && control.Inline != NotInlineIf
 }
 
 func (f *Formatter) formatGroupedExpression(expr Expression, parenthesize bool) {

@@ -130,6 +130,7 @@ type Lowerer struct {
 	visualSourceControls           map[syntax.Expression]capturedVisualControl
 	visualSourceControlGroups      map[string]backend.VisualControlSourceOrigin
 	functionNavigation             *FunctionNavigationOrigins
+	coalesced                      map[syntax.Expression]interface{} // Values of ?? that are already lowered for its condition.
 }
 
 // NewLowerer creates a new AST lowerer.
@@ -3090,12 +3091,47 @@ func (l *Lowerer) lowerIf(stmt *syntax.IfStmt) error {
 	return err
 }
 
+// lowerCoalesce lowers value ?? fallback. The value runs once, before the If
+// that checks whether it has any value, and the first branch outputs that
+// result. A Boolean is not compared as in an if, because false is a value.
+func (l *Lowerer) lowerCoalesce(stmt *syntax.IfStmt, groupUUID string, withOutput bool, bindingName string) (*ir.AttachmentToken, error) {
+	var value, err = l.lowerExpression(stmt.Condition)
+	if err != nil {
+		return nil, err
+	}
+	var input = l.materializeToAttachment(value)
+	if l.coalesced == nil {
+		l.coalesced = map[syntax.Expression]interface{}{}
+	}
+	l.coalesced[stmt.Condition] = input
+	l.emitIfStartTyped(groupUUID, input, 100, nil, nil, backend.OperandDefault, true)
+	err = l.lowerLexicalBlock(stmt.ThenBlock)
+	// A function body is lowered again for each call, with another value.
+	delete(l.coalesced, stmt.Condition)
+	if err != nil {
+		return nil, err
+	}
+	l.emitIfElse(groupUUID)
+	if err = l.lowerStatement(stmt.ElseBlock); err != nil {
+		return nil, err
+	}
+	var end = l.emitIfEnd(groupUUID, l.generateControlEndOutputUUID(withOutput, bindingName), "")
+	if withOutput {
+		return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: end.OutputUUID}, nil
+	}
+	return nil, nil
+}
+
 func (l *Lowerer) lowerIfWithOutput(stmt *syntax.IfStmt, withOutput bool) (*ir.AttachmentToken, error) {
 	bindingName := l.detachBindingName()
 	groupUUID := l.GenerateUUID()
 	l.rememberVisualControlGroup(stmt, groupUUID)
 	if stmt.Modern || stmt.Legacy {
 		l.markNativeTextComparisonScope(stmt.Condition)
+	}
+
+	if stmt.Inline == syntax.CoalesceIf {
+		return l.lowerCoalesce(stmt, groupUUID, withOutput, bindingName)
 	}
 
 	// Check if Condition is a compound BinaryExpr (&& or ||)
@@ -3816,6 +3852,9 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 	}()
 	if expr == nil {
 		return nil, nil
+	}
+	if value, lowered := l.coalesced[expr]; lowered {
+		return value, nil
 	}
 	if l.localLoopResultElement(expr) != nil &&
 		(l.loopResultLocalPlan == nil || !l.loopResultLocalPlan.AllowedValues[expr]) {

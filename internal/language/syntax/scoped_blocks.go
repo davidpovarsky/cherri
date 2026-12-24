@@ -24,6 +24,9 @@ func containsScopedBlock(expr Expression) bool {
 				return true
 			}
 		}
+	case *IfStmt:
+		return e.Inline != NotInlineIf && (containsScopedBlock(e.Condition) || containsScopedBlock(BlockResultExpression(e.ThenBlock)) ||
+			containsScopedBlock(BlockResultExpression(e.ElseBlock.(*BlockStmt))))
 	case *BinaryExpr:
 		return containsScopedBlock(e.Left) || containsScopedBlock(e.Right)
 	case *UnaryExpr:

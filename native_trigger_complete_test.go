@@ -103,7 +103,7 @@ func assertTriggerSubset(t *testing.T, actual map[string]any, witness map[string
 	}
 }
 func TestNativeRemainingTriggerFamilies(t *testing.T) {
-	if len(schema.TriggerFamilies) != 28 {
+	if len(schema.TriggerFamilies) != 29 {
 		t.Fatalf("named families: %d", len(schema.TriggerFamilies))
 	}
 	migrated, diags, err := migrate.MigrateSourceWithDiagnostics(remainingTriggerLegacy)

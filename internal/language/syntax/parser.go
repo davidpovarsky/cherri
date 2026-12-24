@@ -23,6 +23,8 @@ func (e ParseError) String() string {
 // Precedence levels for Pratt expression parsing
 const (
 	precNone = iota
+	precTernary
+	precCoalesce
 	precOr
 	precAnd
 	precEquality
@@ -1658,6 +1660,10 @@ func (p *Parser) parseFString() *FStringExpr {
 
 func infixPrecedence(tt TokenType) int {
 	switch tt {
+	case TokenQuestion:
+		return precTernary
+	case TokenCoalesce:
+		return precCoalesce
 	case TokenOr:
 		return precOr
 	case TokenAnd:
@@ -1720,6 +1726,21 @@ func (p *Parser) parseInfix(left Expression) Expression {
 	case TokenLParen:
 		return p.parseCallExpr(left)
 
+	case TokenQuestion:
+		p.advance()
+		whenTrue := p.parseExpression(precNone)
+		if !p.match(TokenColon) {
+			p.errorAt(p.curr.Span, "expected ':' and a value for when the condition is false")
+			return left
+		}
+		// One below the operator, so that another ternary can follow the colon.
+		whenFalse := p.parseExpression(precTernary - 1)
+		return inlineIf(TernaryIf, left, whenTrue, whenFalse)
+
+	case TokenCoalesce:
+		p.advance()
+		return inlineIf(CoalesceIf, left, left, p.parseExpression(precCoalesce-1))
+
 	default:
 		prec := infixPrecedence(opTok.Type)
 		p.advance()
@@ -1736,6 +1757,22 @@ func (p *Parser) parseInfix(left Expression) Expression {
 			Op:    opTok.Type,
 			Right: right,
 		}
+	}
+}
+
+func inlineIf(operator InlineIf, condition, whenTrue, whenFalse Expression) Expression {
+	if whenTrue == nil || whenFalse == nil {
+		return condition // The missing value is already an error.
+	}
+	var yield = func(value Expression) *BlockStmt {
+		return &BlockStmt{Span: value.NodeSpan(), Statements: []Statement{&YieldStmt{Span: value.NodeSpan(), Value: value}}}
+	}
+	return &IfStmt{
+		Span:      condition.NodeSpan().Merge(whenFalse.NodeSpan()),
+		Condition: condition,
+		ThenBlock: yield(whenTrue),
+		ElseBlock: yield(whenFalse),
+		Inline:    operator,
 	}
 }
 

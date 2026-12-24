@@ -72,6 +72,7 @@ const (
 	TokenDot       // .
 	TokenArrow     // ->
 	TokenQuestion  // ?
+	TokenCoalesce  // ??
 	TokenPipe      // |
 
 	// Operators

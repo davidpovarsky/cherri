@@ -426,6 +426,30 @@ func (f *Formatter) formatIfStmt(s *IfStmt, withIndent bool) {
 	}
 }
 
+func (f *Formatter) formatInlineIf(e *IfStmt) {
+	var whenTrue, whenFalse = BlockResultExpression(e.ThenBlock), BlockResultExpression(e.ElseBlock.(*BlockStmt))
+	f.formatInlineOperand(e.Condition, e.Inline, false)
+	if e.Inline == CoalesceIf {
+		f.buf.WriteString(" ?? ")
+	} else {
+		f.buf.WriteString(" ? ")
+		f.formatExpression(whenTrue)
+		f.buf.WriteString(" : ")
+	}
+	f.formatInlineOperand(whenFalse, e.Inline, true)
+}
+
+// formatInlineOperand keeps the parentheses that the operand of an inline if
+// needs to be read back the same way.
+func (f *Formatter) formatInlineOperand(operand Expression, operator InlineIf, last bool) {
+	var parenthesize bool
+	if isInlineIf(operand) {
+		var inner = operand.(*IfStmt).Inline
+		parenthesize = inner < operator || (inner == operator && !last)
+	}
+	f.formatGroupedExpression(operand, parenthesize)
+}
+
 func (f *Formatter) formatExpression(expr Expression) {
 	switch e := expr.(type) {
 	case *LiteralExpr:
@@ -505,7 +529,7 @@ func (f *Formatter) formatExpression(expr Expression) {
 			opStr = "+"
 		}
 		f.buf.WriteString(opStr)
-		if _, isBin := e.Operand.(*BinaryExpr); isBin {
+		if _, isBin := e.Operand.(*BinaryExpr); isBin || isInlineIf(e.Operand) {
 			f.buf.WriteString("(")
 			f.formatExpression(e.Operand)
 			f.buf.WriteString(")")
@@ -574,6 +598,10 @@ func (f *Formatter) formatExpression(expr Expression) {
 		}
 		f.buf.WriteString("}")
 	case *IfStmt:
+		if e.Inline != NotInlineIf {
+			f.formatInlineIf(e)
+			return
+		}
 		f.formatIfStmt(e, false)
 	case *ForStmt:
 		f.buf.WriteString("for ")

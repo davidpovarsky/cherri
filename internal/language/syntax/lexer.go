@@ -181,6 +181,10 @@ func (l *Lexer) NextToken() Token {
 	case '.':
 		return l.makeToken(TokenDot, ".", startPos, leadingTrivia)
 	case '?':
+		if l.peekRune() == '?' {
+			l.nextRune()
+			return l.makeToken(TokenCoalesce, "??", startPos, leadingTrivia)
+		}
 		return l.makeToken(TokenQuestion, "?", startPos, leadingTrivia)
 	case '|':
 		if l.peekRune() == '|' {

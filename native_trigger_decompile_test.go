@@ -42,11 +42,11 @@ func naturalTriggerRows(t *testing.T, root map[string]any) []any {
 func TestNativeTriggerNaturalRoundTripAllFamilies(t *testing.T) {
 	var doc, compiled = nativeTriggerNaturalFixture(t)
 	var originalRows = naturalTriggerRows(t, doc.RawRoot)
-	if len(originalRows) != 28 {
-		t.Fatalf("expected 28 independent trigger families, got %d", len(originalRows))
+	if len(originalRows) != 29 {
+		t.Fatalf("expected 29 independent trigger families, got %d", len(originalRows))
 	}
 	var declarations, err = decodeNaturalTriggerDeclarations(doc.Header)
-	if err != nil || len(declarations) != 28 {
+	if err != nil || len(declarations) != 29 {
 		t.Fatalf("natural eligibility: %v (%d declarations)", err, len(declarations))
 	}
 	var families = map[string]bool{}
@@ -84,7 +84,7 @@ func TestNativeTriggerNaturalRoundTripAllFamilies(t *testing.T) {
 			if mode == "legacy" {
 				marker = "#trigger "
 			}
-			if strings.Count(hybrid.Source, marker) != 28 {
+			if strings.Count(hybrid.Source, marker) != 29 {
 				t.Fatalf("hybrid did not expose every trigger: %s", hybrid.Source)
 			}
 			var verified = VerifyWholeWorkflowAgainstOriginal(doc, hybrid.Source, mode == "legacy")

@@ -156,7 +156,7 @@ func buildOfficialCompiler(t *testing.T) string {
 	}
 	var build = exec.Command("go", "build", "-o", binary, ".")
 	build.Dir = sharedCompilerModule
-	build.Env = append(os.Environ(), "GOWORK=off")
+	build.Env = append(os.Environ(), "GOWORK=off", "GOTOOLCHAIN=auto") // It needs a newer Go than this module.
 	if output, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build the official compiler: %v\n%s", err, output)
 	}

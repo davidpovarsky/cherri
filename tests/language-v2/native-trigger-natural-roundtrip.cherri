@@ -28,5 +28,6 @@ shortcut "Natural Trigger Round Trip" {
     trigger file(configureOnDevice: true, uuid: "0badcafe-0000-4000-8000-000000000026")
     trigger folder(configureOnDevice: true, uuid: "0badcafe-0000-4000-8000-000000000027")
     trigger diskMount(configureOnDevice: true, uuid: "0badcafe-0000-4000-8000-000000000028")
+    trigger duo(event: "open", uuid: "0badcafe-0000-4000-8000-000000000029")
 }
 quicklook("SYNTHETIC_NATURAL_TRIGGER_CONTROL")

@@ -147,6 +147,11 @@ quicklook("x")`
 // Every discovered native ID is accounted for; discovery-only IDs are not
 // silently advertised as authorable. Raw round trips preserve their metadata
 // without claiming that the empty synthetic parameter states can execute.
+//
+// The device this was discovered on has no trigger for duo. It is taken from
+// the official compiler, so nothing on a device confirms it yet.
+var undiscoveredTriggerFamilies = map[string]bool{"duo": true}
+
 func TestNativeTriggerDiscoveryCoverage(t *testing.T) {
 	b, err := os.ReadFile("docs/apple-runtime/triggers-27/native-discovery.json")
 	if err != nil {
@@ -179,10 +184,15 @@ func TestNativeTriggerDiscoveryCoverage(t *testing.T) {
 		t.Fatalf("unexpected discovery coverage %d/%d", len(report.Platforms), len(ids))
 	}
 	accounted := map[string]bool{}
-	for _, id := range schema.TriggerFamilies {
-		accounted[id] = true
+	for family, id := range schema.TriggerFamilies {
+		if !undiscoveredTriggerFamilies[family] {
+			accounted[id] = true
+		}
 	}
 	for family, spec := range schema.NativeTriggerSpecs {
+		if undiscoveredTriggerFamilies[family] {
+			continue
+		}
 		accounted[spec.Identifier] = true
 		if !spec.Authorable {
 			if _, ok := schema.LookupTriggerFamily(family); ok {

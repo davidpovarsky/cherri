@@ -225,6 +225,7 @@ func TestNativeTriggerValidFormsPreserved(t *testing.T) {
 		{"original_seven", p15SevenLegacyTriggers, 7},
 		{"extended_seven", extendedNativeLegacy, 8},
 		{"remaining_fourteen", remainingTriggerLegacy, 14},
+		{"duo", "#trigger duo open\nshow(\"Synthetic\")", 1},
 	} {
 		t.Run(fixture.name, func(t *testing.T) {
 			code, diagnostics, err := migrate.MigrateSourceWithDiagnostics(fixture.legacy)
@@ -256,7 +257,7 @@ func TestNativeTriggerValidFormsPreserved(t *testing.T) {
 			}
 		})
 	}
-	if len(seenFamilies) != 28 || len(schema.TriggerFamilies) != 28 {
+	if len(seenFamilies) != 29 || len(schema.TriggerFamilies) != 29 {
 		t.Fatalf("named family inventory changed: executed=%d declared=%d", len(seenFamilies), len(schema.TriggerFamilies))
 	}
 	for family, identifier := range schema.TriggerFamilies {

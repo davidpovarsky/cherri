@@ -242,6 +242,9 @@ func (l *Lowerer) optionalValuePresence(expr syntax.Expression, value interface{
 	if value == nil {
 		return "0", nil
 	}
+	if _, checked := l.coalesced[expr]; checked {
+		return "1", nil
+	}
 	if name, ok := expr.(*syntax.IdentExpr); ok {
 		if binding, found := l.bindings[name.Name]; found && binding.OptionalPresence != nil {
 			return binding.OptionalPresence, nil
