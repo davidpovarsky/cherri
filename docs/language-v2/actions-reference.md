@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `988162264c3a9c32c91e7b9444cca147a3e9fd36cdef3800f34ca453907996d0`  
-**Total Actions:** 722  
+**Schema Fingerprint:** `e8b4221938ce1ba84861056f4dd065aefbc18fae7db1353105531bbd98196ecb`  
+**Total Actions:** 904  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -18,6 +18,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Documents](#module-documents) (54 actions)
 - [General](#module-general) (446 actions)
 - [Intelligence](#module-intelligence) (1 actions)
+- [Itorah](#module-itorah) (181 actions)
 - [Location](#module-location) (4 actions)
 - [Mac](#module-mac) (1 actions)
 - [Math](#module-math) (4 actions)
@@ -25,7 +26,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Pdf](#module-pdf) (1 actions)
 - [Productivity](#module-productivity) (53 actions)
 - [Scripting](#module-scripting) (10 actions)
-- [Settings](#module-settings) (5 actions)
+- [Settings](#module-settings) (6 actions)
 - [Sharing](#module-sharing) (22 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
 - [Text](#module-text) (4 actions)
@@ -1917,7 +1918,7 @@ labelFile(file: AnyContent, color: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `file` | `AnyContent` | Yes | - | `WFInput` | - |
-| `color` | `Text` | Yes | - | `` | red, orange, yellow, green, blue, purple, gray |
+| `color` | `Text` | Yes | - | `` | none, red, orange, yellow, green, blue, purple, gray |
 
 ---
 
@@ -2386,9 +2387,18 @@ DNDOff()
 
 **Title:** Turn On Do Not Disturb  
 **Apple Identifier:** `is.workflow.actions.dnd.set`  
+
+Optionally set until with optional arguments for time or event.
+
 ```cherri
-DNDOn()
+DNDOn(until?: Text = "Turned Off", time?: Text, event?: AnyContent)
 ```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `until` | `Text` | No | `Turned Off` | `AssertionType` | Turned Off, Time, I Leave, Event Ends |
+| `time` | `Text` | No | - | `Time` | - |
+| `event` | `AnyContent` | No | - | `Event` | - |
 
 ---
 
@@ -3003,14 +3013,14 @@ clearUpNext()
 **Title:** Combine Images  
 **Apple Identifier:** `is.workflow.actions.image.combine`  
 ```cherri
-combineImages(images: AnyContent, mode?: Text = "Vertically", spacing?: Number = 1)
+combineImages(images: AnyContent, mode?: Text = "Horizontally", spacing?: Number = 0)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `images` | `AnyContent` | Yes | - | `WFInput` | - |
-| `mode` | `Text` | No | `Vertically` | `WFImageCombineMode` | Vertically, In a Grid |
-| `spacing` | `Number` | No | `1` | `WFImageCombineSpacing` | - |
+| `mode` | `Text` | No | `Horizontally` | `WFImageCombineMode` | Horizontally, Vertically, In a Grid |
+| `spacing` | `Number` | No | `0` | `WFImageCombineSpacing` | - |
 
 ---
 
@@ -9882,6 +9892,3219 @@ generateImage(prompt: Text, image?: AnyContent, style?: Text = "animation", save
 
 ---
 
+## Module: Itorah
+
+### `gsdCompleteTask`
+
+**Title:** CompleteTaskIntent  
+**Apple Identifier:** `com.itorah.gsd.CompleteTaskIntent`  
+```cherri
+gsdCompleteTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `CompleteTaskIntent` (Bundle: `com.itorah.gsd`)
+
+---
+
+### `gsdCreateTask`
+
+**Title:** CreateTaskIntent  
+**Apple Identifier:** `com.itorah.gsd.CreateTaskIntent`  
+```cherri
+gsdCreateTask(taskTitle: Text, quadrant?: AnyContent, dueDate?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `taskTitle` | `Text` | Yes | - | `taskTitle` | - |
+| `quadrant` | `AnyContent` | No | - | `quadrant` | - |
+| `dueDate` | `AnyContent` | No | - | `dueDate` | - |
+
+**App Intent:** `CreateTaskIntent` (Bundle: `com.itorah.gsd`)
+
+---
+
+### `gsdDraftTask`
+
+**Title:** DraftTaskIntent  
+**Apple Identifier:** `com.itorah.gsd.DraftTaskIntent`  
+```cherri
+gsdDraftTask(taskTitle: Text, sourceURL?: Text, dueDate?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `taskTitle` | `Text` | Yes | - | `taskTitle` | - |
+| `sourceURL` | `Text` | No | - | `sourceURL` | - |
+| `dueDate` | `AnyContent` | No | - | `dueDate` | - |
+
+**App Intent:** `DraftTaskIntent` (Bundle: `com.itorah.gsd`)
+
+---
+
+### `gsdOpenGSD`
+
+**Title:** OpenGSDIntent  
+**Apple Identifier:** `com.itorah.gsd.OpenGSDIntent`  
+```cherri
+gsdOpenGSD(destination?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `destination` | `AnyContent` | No | - | `destination` | - |
+
+**App Intent:** `OpenGSDIntent` (Bundle: `com.itorah.gsd`)
+
+---
+
+### `hanlinAskHanlin`
+
+**Title:** AskHanlinIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.AskHanlinIntent`  
+**Returns:** `AnyContent`  
+```cherri
+hanlinAskHanlin(prompt?: Text, files?: AnyContent, urls?: AnyContent, model?: AnyContent, conversationID?: Text, conversationStorage?: AnyContent, responseMode?: AnyContent, toolMode?: AnyContent, capabilities?: AnyContent, search?: Bool, knowledge?: Bool, reasoning?: Bool, thinkingLength?: Number, temperature?: Number, topP?: Number, maxTokens?: Number, systemMessage?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `prompt` | `Text` | No | - | `prompt` | - |
+| `files` | `AnyContent` | No | - | `files` | - |
+| `urls` | `AnyContent` | No | - | `urls` | - |
+| `model` | `AnyContent` | No | - | `model` | - |
+| `conversationID` | `Text` | No | - | `conversationID` | - |
+| `conversationStorage` | `AnyContent` | No | - | `conversationStorage` | - |
+| `responseMode` | `AnyContent` | No | - | `responseMode` | - |
+| `toolMode` | `AnyContent` | No | - | `toolMode` | - |
+| `capabilities` | `AnyContent` | No | - | `capabilities` | - |
+| `search` | `Bool` | No | - | `search` | - |
+| `knowledge` | `Bool` | No | - | `knowledge` | - |
+| `reasoning` | `Bool` | No | - | `reasoning` | - |
+| `thinkingLength` | `Number` | No | - | `thinkingLength` | - |
+| `temperature` | `Number` | No | - | `temperature` | - |
+| `topP` | `Number` | No | - | `topP` | - |
+| `maxTokens` | `Number` | No | - | `maxTokens` | - |
+| `systemMessage` | `Text` | No | - | `systemMessage` | - |
+
+**App Intent:** `AskHanlinIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinEnableChavrusaNotifications`
+
+**Title:** EnableChavrusaNotificationsIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.EnableChavrusaNotificationsIntent`  
+```cherri
+hanlinEnableChavrusaNotifications()
+```
+
+**App Intent:** `EnableChavrusaNotificationsIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinAwaitInvocationResult`
+
+**Title:** HanlinAwaitInvocationResultIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinAwaitInvocationResultIntent`  
+**Returns:** `Text`  
+```cherri
+hanlinHanlinAwaitInvocationResult(invocationID: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinAwaitInvocationResultIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinCancelInvocation`
+
+**Title:** HanlinCancelInvocationIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinCancelInvocationIntent`  
+**Returns:** `Text`  
+```cherri
+hanlinHanlinCancelInvocation(invocationID: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinCancelInvocationIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinGetInvocationResult`
+
+**Title:** HanlinGetInvocationResultIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinGetInvocationResultIntent`  
+**Returns:** `AnyContent`  
+```cherri
+hanlinHanlinGetInvocationResult(invocationID: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinGetInvocationResultIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinInvokeScriptAction`
+
+**Title:** HanlinInvokeScriptActionIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinInvokeScriptActionIntent`  
+**Returns:** `Text`  
+```cherri
+hanlinHanlinInvokeScriptAction(installedPackageID: Text, packageID: Text, generation: Number, entrypointID: Text, actionName: Text, parametersJSON: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `installedPackageID` | `Text` | Yes | - | `installedPackageID` | - |
+| `packageID` | `Text` | Yes | - | `packageID` | - |
+| `generation` | `Number` | Yes | - | `generation` | - |
+| `entrypointID` | `Text` | Yes | - | `entrypointID` | - |
+| `actionName` | `Text` | Yes | - | `actionName` | - |
+| `parametersJSON` | `Text` | Yes | - | `parametersJSON` | - |
+
+**App Intent:** `HanlinInvokeScriptActionIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinOpenInstalledMiniApp`
+
+**Title:** HanlinOpenInstalledMiniAppIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinOpenInstalledMiniAppIntent`  
+```cherri
+hanlinHanlinOpenInstalledMiniApp(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `HanlinOpenInstalledMiniAppIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinPrepareMiniAppShare`
+
+**Title:** HanlinPrepareMiniAppShareIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinPrepareMiniAppShareIntent`  
+**Returns:** `AnyContent`  
+```cherri
+hanlinHanlinPrepareMiniAppShare(miniApp: AnyContent, text?: Text, parametersJSON?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `miniApp` | `AnyContent` | Yes | - | `miniApp` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `parametersJSON` | `Text` | No | - | `parametersJSON` | - |
+
+**App Intent:** `HanlinPrepareMiniAppShareIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinRefreshInvocationSnippet`
+
+**Title:** HanlinRefreshInvocationSnippetIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinRefreshInvocationSnippetIntent`  
+```cherri
+hanlinHanlinRefreshInvocationSnippet(invocationID: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinRefreshInvocationSnippetIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinRunScriptAction`
+
+**Title:** HanlinRunScriptActionIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinRunScriptActionIntent`  
+**Returns:** `Text`  
+```cherri
+hanlinHanlinRunScriptAction(action: AnyContent, input?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `action` | `AnyContent` | Yes | - | `action` | - |
+| `input` | `Text` | No | - | `input` | - |
+
+**App Intent:** `HanlinRunScriptActionIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinHanlinShowMiniAppSnippet`
+
+**Title:** HanlinShowMiniAppSnippetIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.HanlinShowMiniAppSnippetIntent`  
+**Returns:** `Text`  
+```cherri
+hanlinHanlinShowMiniAppSnippet(miniApp: AnyContent, text?: Text, parametersJSON?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `miniApp` | `AnyContent` | Yes | - | `miniApp` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `parametersJSON` | `Text` | No | - | `parametersJSON` | - |
+
+**App Intent:** `HanlinShowMiniAppSnippetIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinOpenVision`
+
+**Title:** OpenVisionIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.OpenVisionIntent`  
+```cherri
+hanlinOpenVision()
+```
+
+**App Intent:** `OpenVisionIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `hanlinScheduleChavrusaAlarm`
+
+**Title:** ScheduleChavrusaAlarmIntent  
+**Apple Identifier:** `com.itorah.chavrusachat.ScheduleChavrusaAlarmIntent`  
+```cherri
+hanlinScheduleChavrusaAlarm(hour: Number, minute: Number, alarmTitle: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `hour` | `Number` | Yes | - | `hour` | - |
+| `minute` | `Number` | Yes | - | `minute` | - |
+| `alarmTitle` | `Text` | Yes | - | `alarmTitle` | - |
+
+**App Intent:** `ScheduleChavrusaAlarmIntent` (Bundle: `com.itorah.chavrusachat`)
+
+---
+
+### `kitGetConnectedDevices`
+
+**Title:** GetConnectedDevicesIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.GetConnectedDevicesIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitGetConnectedDevices() -> AnyContent
+```
+
+**App Intent:** `GetConnectedDevicesIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahAskDuration`
+
+**Title:** iTorahAskDurationIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahAskDurationIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahAskDuration(duration: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `duration` | `AnyContent` | Yes | - | `duration` | - |
+
+**App Intent:** `iTorahAskDurationIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahAskText`
+
+**Title:** iTorahAskTextIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahAskTextIntent`  
+**Returns:** `Text`  
+```cherri
+kitITorahAskText(prompt?: Text, text?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `prompt` | `Text` | No | - | `prompt` | - |
+| `text` | `Text` | No | - | `text` | - |
+
+**App Intent:** `iTorahAskTextIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahBridge`
+
+**Title:** iTorahBridgeIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahBridgeIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahBridge(operation?: AnyContent, request: AnyContent, reference?: Text, removeNotification?: Bool, action?: Text, notificationTitle?: Text, notificationSubtitle?: Text, notificationBody?: Text, delivery?: AnyContent, sound?: Bool, delay?: Number, agent?: Text, avatarImage?: AnyContent, preview?: Bool, shortcutName?: Text, shortcutInputKind?: AnyContent, text?: Text, richText?: AnyContent, json?: Text, integer?: Number, decimal?: Number, boolean?: Bool, dateValue?: AnyContent, duration?: AnyContent, urls?: AnyContent, contacts?: AnyContent, locations?: AnyContent, objects?: AnyContent, files?: AnyContent, reason?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `AnyContent` | No | - | `operation` | - |
+| `request` | `AnyContent` | Yes | - | `request` | - |
+| `reference` | `Text` | No | - | `reference` | - |
+| `removeNotification` | `Bool` | No | - | `removeNotification` | - |
+| `action` | `Text` | No | - | `action` | - |
+| `notificationTitle` | `Text` | No | - | `notificationTitle` | - |
+| `notificationSubtitle` | `Text` | No | - | `notificationSubtitle` | - |
+| `notificationBody` | `Text` | No | - | `notificationBody` | - |
+| `delivery` | `AnyContent` | No | - | `delivery` | - |
+| `sound` | `Bool` | No | - | `sound` | - |
+| `delay` | `Number` | No | - | `delay` | - |
+| `agent` | `Text` | No | - | `agent` | - |
+| `avatarImage` | `AnyContent` | No | - | `avatarImage` | - |
+| `preview` | `Bool` | No | - | `preview` | - |
+| `shortcutName` | `Text` | No | - | `shortcutName` | - |
+| `shortcutInputKind` | `AnyContent` | No | - | `shortcutInputKind` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `richText` | `AnyContent` | No | - | `richText` | - |
+| `json` | `Text` | No | - | `json` | - |
+| `integer` | `Number` | No | - | `integer` | - |
+| `decimal` | `Number` | No | - | `decimal` | - |
+| `boolean` | `Bool` | No | - | `boolean` | - |
+| `dateValue` | `AnyContent` | No | - | `dateValue` | - |
+| `duration` | `AnyContent` | No | - | `duration` | - |
+| `urls` | `AnyContent` | No | - | `urls` | - |
+| `contacts` | `AnyContent` | No | - | `contacts` | - |
+| `locations` | `AnyContent` | No | - | `locations` | - |
+| `objects` | `AnyContent` | No | - | `objects` | - |
+| `files` | `AnyContent` | No | - | `files` | - |
+| `reason` | `Text` | No | - | `reason` | - |
+
+**App Intent:** `iTorahBridgeIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahChooseContact`
+
+**Title:** iTorahChooseContactIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahChooseContactIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahChooseContact(contact: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `contact` | `AnyContent` | Yes | - | `contact` | - |
+
+**App Intent:** `iTorahChooseContactIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahCreateLinkMetadata`
+
+**Title:** iTorahCreateLinkMetadataIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateLinkMetadataIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahCreateLinkMetadata(url: Text, linkTitle?: Text, cover?: AnyContent, icon?: AnyContent, legacy?: Bool) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `url` | `Text` | Yes | - | `url` | - |
+| `linkTitle` | `Text` | No | - | `linkTitle` | - |
+| `cover` | `AnyContent` | No | - | `cover` | - |
+| `icon` | `AnyContent` | No | - | `icon` | - |
+| `legacy` | `Bool` | No | - | `legacy` | - |
+
+**App Intent:** `iTorahCreateLinkMetadataIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahCreateMixedMenu`
+
+**Title:** iTorahCreateMixedMenuIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateMixedMenuIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahCreateMixedMenu(json: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+
+**App Intent:** `iTorahCreateMixedMenuIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahCreateNativeValues`
+
+**Title:** iTorahCreateNativeValuesIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateNativeValuesIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahCreateNativeValues(json: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+
+**App Intent:** `iTorahCreateNativeValuesIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahCreateUnifiedItems`
+
+**Title:** iTorahCreateUnifiedItemsIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahCreateUnifiedItemsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahCreateUnifiedItems(json: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+
+**App Intent:** `iTorahCreateUnifiedItemsIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahIndexSearchItems`
+
+**Title:** iTorahIndexSearchItemsIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahIndexSearchItemsIntent`  
+**Returns:** `Number`  
+```cherri
+kitITorahIndexSearchItems(json: Text) -> Number
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+
+**App Intent:** `iTorahIndexSearchItemsIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahListSharedDrafts`
+
+**Title:** iTorahListSharedDraftsIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahListSharedDraftsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahListSharedDrafts() -> AnyContent
+```
+
+**App Intent:** `iTorahListSharedDraftsIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahPruneSessions`
+
+**Title:** iTorahPruneSessionsIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahPruneSessionsIntent`  
+**Returns:** `Number`  
+```cherri
+kitITorahPruneSessions() -> Number
+```
+
+**App Intent:** `iTorahPruneSessionsIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahReadDiagnostics`
+
+**Title:** iTorahReadDiagnosticsIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadDiagnosticsIntent`  
+**Returns:** `Text`  
+```cherri
+kitITorahReadDiagnostics() -> Text
+```
+
+**App Intent:** `iTorahReadDiagnosticsIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahReadSharedDraft`
+
+**Title:** iTorahReadSharedDraftIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadSharedDraftIntent`  
+**Returns:** `Text`  
+```cherri
+kitITorahReadSharedDraft(draftID: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `draftID` | `Text` | Yes | - | `draftID` | - |
+
+**App Intent:** `iTorahReadSharedDraftIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahReadSnippetChoice`
+
+**Title:** iTorahReadSnippetChoiceIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahReadSnippetChoiceIntent`  
+**Returns:** `Text`  
+```cherri
+kitITorahReadSnippetChoice(session: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `session` | `Text` | Yes | - | `session` | - |
+
+**App Intent:** `iTorahReadSnippetChoiceIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahRemoveSearchIndex`
+
+**Title:** iTorahRemoveSearchIndexIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahRemoveSearchIndexIntent`  
+```cherri
+kitITorahRemoveSearchIndex()
+```
+
+**App Intent:** `iTorahRemoveSearchIndexIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahSelectRichItem`
+
+**Title:** iTorahSelectRichItemIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahSelectRichItemIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahSelectRichItem(item: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `item` | `AnyContent` | Yes | - | `item` | - |
+
+**App Intent:** `iTorahSelectRichItemIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahSharedDraftFiles`
+
+**Title:** iTorahSharedDraftFilesIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahSharedDraftFilesIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahSharedDraftFiles(draftID: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `draftID` | `Text` | Yes | - | `draftID` | - |
+
+**App Intent:** `iTorahSharedDraftFilesIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahShowMixedMenu`
+
+**Title:** iTorahShowMixedMenuIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahShowMixedMenuIntent`  
+**Returns:** `Text`  
+```cherri
+kitITorahShowMixedMenu(json: Text, selectedItem?: AnyContent) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+| `selectedItem` | `AnyContent` | No | - | `selectedItem` | - |
+
+**App Intent:** `iTorahShowMixedMenuIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahShowSnippet`
+
+**Title:** iTorahShowSnippetIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahShowSnippetIntent`  
+**Returns:** `Text`  
+```cherri
+kitITorahShowSnippet(json: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+
+**App Intent:** `iTorahShowSnippetIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahUnifiedPicker`
+
+**Title:** iTorahUnifiedPickerIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahUnifiedPickerIntent`  
+**Returns:** `AnyContent`  
+```cherri
+kitITorahUnifiedPicker(json: Text, selectedItem?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `json` | `Text` | Yes | - | `json` | - |
+| `selectedItem` | `AnyContent` | No | - | `selectedItem` | - |
+
+**App Intent:** `iTorahUnifiedPickerIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `kitITorahUpdateSnippet`
+
+**Title:** iTorahUpdateSnippetIntent  
+**Apple Identifier:** `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate.iTorahUpdateSnippetIntent`  
+```cherri
+kitITorahUpdateSnippet(session: Text, json: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `session` | `Text` | Yes | - | `session` | - |
+| `json` | `Text` | Yes | - | `json` | - |
+
+**App Intent:** `iTorahUpdateSnippetIntent` (Bundle: `il.itorah.shortcuts.qa.spotlightcancel.s3be487f3.candidate`)
+
+---
+
+### `lorvexAddLorvexChecklistItem`
+
+**Title:** AddLorvexChecklistItemIntent  
+**Apple Identifier:** `com.itorah.lorvex.AddLorvexChecklistItemIntent`  
+```cherri
+lorvexAddLorvexChecklistItem(task: AnyContent, text: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `text` | `Text` | Yes | - | `text` | - |
+
+**App Intent:** `AddLorvexChecklistItemIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexAddLorvexHabitReminder`
+
+**Title:** AddLorvexHabitReminderIntent  
+**Apple Identifier:** `com.itorah.lorvex.AddLorvexHabitReminderIntent`  
+```cherri
+lorvexAddLorvexHabitReminder(habit: AnyContent, reminderTime: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `reminderTime` | `AnyContent` | Yes | - | `reminderTime` | - |
+
+**App Intent:** `AddLorvexHabitReminderIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexAddLorvexTaskRecurrenceException`
+
+**Title:** AddLorvexTaskRecurrenceExceptionIntent  
+**Apple Identifier:** `com.itorah.lorvex.AddLorvexTaskRecurrenceExceptionIntent`  
+```cherri
+lorvexAddLorvexTaskRecurrenceException(task: AnyContent, exceptionDate: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `exceptionDate` | `AnyContent` | Yes | - | `exceptionDate` | - |
+
+**App Intent:** `AddLorvexTaskRecurrenceExceptionIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexAddLorvexTaskReminder`
+
+**Title:** AddLorvexTaskReminderIntent  
+**Apple Identifier:** `com.itorah.lorvex.AddLorvexTaskReminderIntent`  
+```cherri
+lorvexAddLorvexTaskReminder(task: AnyContent, reminderAt: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `reminderAt` | `AnyContent` | Yes | - | `reminderAt` | - |
+
+**App Intent:** `AddLorvexTaskReminderIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexAmendLorvexDailyReview`
+
+**Title:** AmendLorvexDailyReviewIntent  
+**Apple Identifier:** `com.itorah.lorvex.AmendLorvexDailyReviewIntent`  
+```cherri
+lorvexAmendLorvexDailyReview(date: AnyContent, summary?: Text, mood?: Number, energy?: Number, wins?: Text, blockers?: Text, learnings?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `date` | `AnyContent` | Yes | - | `date` | - |
+| `summary` | `Text` | No | - | `summary` | - |
+| `mood` | `Number` | No | - | `mood` | - |
+| `energy` | `Number` | No | - | `energy` | - |
+| `wins` | `Text` | No | - | `wins` | - |
+| `blockers` | `Text` | No | - | `blockers` | - |
+| `learnings` | `Text` | No | - | `learnings` | - |
+
+**App Intent:** `AmendLorvexDailyReviewIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexAppendLorvexTaskBody`
+
+**Title:** AppendLorvexTaskBodyIntent  
+**Apple Identifier:** `com.itorah.lorvex.AppendLorvexTaskBodyIntent`  
+```cherri
+lorvexAppendLorvexTaskBody(task: AnyContent, text: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `text` | `Text` | Yes | - | `text` | - |
+
+**App Intent:** `AppendLorvexTaskBodyIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexBatchCompleteLorvexHabits`
+
+**Title:** BatchCompleteLorvexHabitsIntent  
+**Apple Identifier:** `com.itorah.lorvex.BatchCompleteLorvexHabitsIntent`  
+```cherri
+lorvexBatchCompleteLorvexHabits(habits: AnyContent, date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habits` | `AnyContent` | Yes | - | `habits` | - |
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `BatchCompleteLorvexHabitsIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexBatchCompleteLorvexTasks`
+
+**Title:** BatchCompleteLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.BatchCompleteLorvexTasksIntent`  
+```cherri
+lorvexBatchCompleteLorvexTasks(tasks: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tasks` | `AnyContent` | Yes | - | `tasks` | - |
+
+**App Intent:** `BatchCompleteLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexBatchCreateLorvexTasks`
+
+**Title:** BatchCreateLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.BatchCreateLorvexTasksIntent`  
+```cherri
+lorvexBatchCreateLorvexTasks(titles: Text, notes?: Text, list?: AnyContent, priority?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `titles` | `Text` | Yes | - | `titles` | - |
+| `notes` | `Text` | No | - | `notes` | - |
+| `list` | `AnyContent` | No | - | `list` | - |
+| `priority` | `AnyContent` | No | - | `priority` | - |
+
+**App Intent:** `BatchCreateLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexBatchDeferLorvexTasks`
+
+**Title:** BatchDeferLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.BatchDeferLorvexTasksIntent`  
+```cherri
+lorvexBatchDeferLorvexTasks(tasks: AnyContent, until: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tasks` | `AnyContent` | Yes | - | `tasks` | - |
+| `until` | `AnyContent` | Yes | - | `until` | - |
+
+**App Intent:** `BatchDeferLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexBatchMoveLorvexTasks`
+
+**Title:** BatchMoveLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.BatchMoveLorvexTasksIntent`  
+```cherri
+lorvexBatchMoveLorvexTasks(tasks: AnyContent, list: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tasks` | `AnyContent` | Yes | - | `tasks` | - |
+| `list` | `AnyContent` | Yes | - | `list` | - |
+
+**App Intent:** `BatchMoveLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexBatchReopenLorvexTasks`
+
+**Title:** BatchReopenLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.BatchReopenLorvexTasksIntent`  
+```cherri
+lorvexBatchReopenLorvexTasks(tasks: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tasks` | `AnyContent` | Yes | - | `tasks` | - |
+
+**App Intent:** `BatchReopenLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCancelLorvexTask`
+
+**Title:** CancelLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.CancelLorvexTaskIntent`  
+```cherri
+lorvexCancelLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `CancelLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCaptureLorvexTask`
+
+**Title:** CaptureLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.CaptureLorvexTaskIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexCaptureLorvexTask(title: Text, notes?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `title` | `Text` | Yes | - | `title` | - |
+| `notes` | `Text` | No | - | `notes` | - |
+
+**App Intent:** `CaptureLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCompleteLorvexHabit`
+
+**Title:** CompleteLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.CompleteLorvexHabitIntent`  
+```cherri
+lorvexCompleteLorvexHabit(habit: AnyContent, date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `CompleteLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCompleteLorvexSetup`
+
+**Title:** CompleteLorvexSetupIntent  
+**Apple Identifier:** `com.itorah.lorvex.CompleteLorvexSetupIntent`  
+```cherri
+lorvexCompleteLorvexSetup(dayStart?: AnyContent, dayEnd?: AnyContent, defaultList?: AnyContent, timezone?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `dayStart` | `AnyContent` | No | - | `dayStart` | - |
+| `dayEnd` | `AnyContent` | No | - | `dayEnd` | - |
+| `defaultList` | `AnyContent` | No | - | `defaultList` | - |
+| `timezone` | `Text` | No | - | `timezone` | - |
+
+**App Intent:** `CompleteLorvexSetupIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCompleteLorvexTask`
+
+**Title:** CompleteLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.CompleteLorvexTaskIntent`  
+```cherri
+lorvexCompleteLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `CompleteLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCreateLorvexCalendarEvent`
+
+**Title:** CreateLorvexCalendarEventIntent  
+**Apple Identifier:** `com.itorah.lorvex.CreateLorvexCalendarEventIntent`  
+```cherri
+lorvexCreateLorvexCalendarEvent(title: Text, startDate?: AnyContent, startTime?: AnyContent, endTime?: AnyContent, allDay: Bool, location?: Text, notes?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `title` | `Text` | Yes | - | `title` | - |
+| `startDate` | `AnyContent` | No | - | `startDate` | - |
+| `startTime` | `AnyContent` | No | - | `startTime` | - |
+| `endTime` | `AnyContent` | No | - | `endTime` | - |
+| `allDay` | `Bool` | Yes | - | `allDay` | - |
+| `location` | `Text` | No | - | `location` | - |
+| `notes` | `Text` | No | - | `notes` | - |
+
+**App Intent:** `CreateLorvexCalendarEventIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCreateLorvexHabit`
+
+**Title:** CreateLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.CreateLorvexHabitIntent`  
+```cherri
+lorvexCreateLorvexHabit(name: Text, cue?: Text, targetCount?: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `name` | - |
+| `cue` | `Text` | No | - | `cue` | - |
+| `targetCount` | `Number` | No | - | `targetCount` | - |
+
+**App Intent:** `CreateLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCreateLorvexList`
+
+**Title:** CreateLorvexListIntent  
+**Apple Identifier:** `com.itorah.lorvex.CreateLorvexListIntent`  
+```cherri
+lorvexCreateLorvexList(name: Text, listDescription?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | Yes | - | `name` | - |
+| `listDescription` | `Text` | No | - | `listDescription` | - |
+
+**App Intent:** `CreateLorvexListIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCreateLorvexSiriList`
+
+**Title:** CreateLorvexSiriListIntent  
+**Apple Identifier:** `com.itorah.lorvex.CreateLorvexSiriListIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexCreateLorvexSiriList() -> AnyContent
+```
+
+**App Intent:** `CreateLorvexSiriListIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexCreateLorvexSiriTask`
+
+**Title:** CreateLorvexSiriTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.CreateLorvexSiriTaskIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexCreateLorvexSiriTask() -> AnyContent
+```
+
+**App Intent:** `CreateLorvexSiriTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeferLorvexTask`
+
+**Title:** DeferLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeferLorvexTaskIntent`  
+```cherri
+lorvexDeferLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `DeferLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeleteLorvexCalendarEvent`
+
+**Title:** DeleteLorvexCalendarEventIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeleteLorvexCalendarEventIntent`  
+```cherri
+lorvexDeleteLorvexCalendarEvent(event: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `event` | `AnyContent` | Yes | - | `event` | - |
+
+**App Intent:** `DeleteLorvexCalendarEventIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeleteLorvexHabit`
+
+**Title:** DeleteLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeleteLorvexHabitIntent`  
+```cherri
+lorvexDeleteLorvexHabit(habit: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+
+**App Intent:** `DeleteLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeleteLorvexHabitReminder`
+
+**Title:** DeleteLorvexHabitReminderIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeleteLorvexHabitReminderIntent`  
+```cherri
+lorvexDeleteLorvexHabitReminder(reminder: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `reminder` | `AnyContent` | Yes | - | `reminder` | - |
+
+**App Intent:** `DeleteLorvexHabitReminderIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeleteLorvexList`
+
+**Title:** DeleteLorvexListIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeleteLorvexListIntent`  
+```cherri
+lorvexDeleteLorvexList(list: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `list` | `AnyContent` | Yes | - | `list` | - |
+
+**App Intent:** `DeleteLorvexListIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeleteLorvexMemory`
+
+**Title:** DeleteLorvexMemoryIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeleteLorvexMemoryIntent`  
+```cherri
+lorvexDeleteLorvexMemory(memory: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `memory` | `AnyContent` | Yes | - | `memory` | - |
+
+**App Intent:** `DeleteLorvexMemoryIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexDeleteLorvexSiriTasks`
+
+**Title:** DeleteLorvexSiriTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.DeleteLorvexSiriTasksIntent`  
+```cherri
+lorvexDeleteLorvexSiriTasks()
+```
+
+**App Intent:** `DeleteLorvexSiriTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexExportLorvexCalendarICS`
+
+**Title:** ExportLorvexCalendarICSIntent  
+**Apple Identifier:** `com.itorah.lorvex.ExportLorvexCalendarICSIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexExportLorvexCalendarICS(from?: AnyContent, to?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `from` | `AnyContent` | No | - | `from` | - |
+| `to` | `AnyContent` | No | - | `to` | - |
+
+**App Intent:** `ExportLorvexCalendarICSIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexExportLorvexData`
+
+**Title:** ExportLorvexDataIntent  
+**Apple Identifier:** `com.itorah.lorvex.ExportLorvexDataIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexExportLorvexData(format: AnyContent, entities: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `format` | `AnyContent` | Yes | - | `format` | - |
+| `entities` | `AnyContent` | Yes | - | `entities` | - |
+
+**App Intent:** `ExportLorvexDataIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexFindLorvexTasksByTag`
+
+**Title:** FindLorvexTasksByTagIntent  
+**Apple Identifier:** `com.itorah.lorvex.FindLorvexTasksByTagIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexFindLorvexTasksByTag(tag: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tag` | `Text` | Yes | - | `tag` | - |
+
+**App Intent:** `FindLorvexTasksByTagIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexListLorvexTags`
+
+**Title:** ListLorvexTagsIntent  
+**Apple Identifier:** `com.itorah.lorvex.ListLorvexTagsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexListLorvexTags() -> AnyContent
+```
+
+**App Intent:** `ListLorvexTagsIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexListLorvexTasks`
+
+**Title:** ListLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.ListLorvexTasksIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexListLorvexTasks(status?: AnyContent, list?: AnyContent, priority?: AnyContent, text?: Text, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `status` | `AnyContent` | No | - | `status` | - |
+| `list` | `AnyContent` | No | - | `list` | - |
+| `priority` | `AnyContent` | No | - | `priority` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `ListLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexOpenLorvex`
+
+**Title:** OpenLorvexIntent  
+**Apple Identifier:** `com.itorah.lorvex.OpenLorvexIntent`  
+```cherri
+lorvexOpenLorvex(destination: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `destination` | `AnyContent` | Yes | - | `destination` | - |
+
+**App Intent:** `OpenLorvexIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexOpenLorvexTask`
+
+**Title:** OpenLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.OpenLorvexTaskIntent`  
+```cherri
+lorvexOpenLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `OpenLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexPauseLorvexTask`
+
+**Title:** PauseLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.PauseLorvexTaskIntent`  
+```cherri
+lorvexPauseLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `PauseLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexPlanLorvexTaskForToday`
+
+**Title:** PlanLorvexTaskForTodayIntent  
+**Apple Identifier:** `com.itorah.lorvex.PlanLorvexTaskForTodayIntent`  
+```cherri
+lorvexPlanLorvexTaskForToday(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `PlanLorvexTaskForTodayIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexPrepareLorvexTaskDraft`
+
+**Title:** PrepareLorvexTaskDraftIntent  
+**Apple Identifier:** `com.itorah.lorvex.PrepareLorvexTaskDraftIntent`  
+```cherri
+lorvexPrepareLorvexTaskDraft(text: Text, source?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `text` | `Text` | Yes | - | `text` | - |
+| `source` | `Text` | No | - | `source` | - |
+
+**App Intent:** `PrepareLorvexTaskDraftIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexProposeLorvexDayTimes`
+
+**Title:** ProposeLorvexDayTimesIntent  
+**Apple Identifier:** `com.itorah.lorvex.ProposeLorvexDayTimesIntent`  
+```cherri
+lorvexProposeLorvexDayTimes(date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `ProposeLorvexDayTimesIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexCalendarTimeline`
+
+**Title:** ReadLorvexCalendarTimelineIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexCalendarTimelineIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexCalendarTimeline(from: AnyContent, to: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `from` | `AnyContent` | Yes | - | `from` | - |
+| `to` | `AnyContent` | Yes | - | `to` | - |
+
+**App Intent:** `ReadLorvexCalendarTimelineIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexDayTimes`
+
+**Title:** ReadLorvexDayTimesIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexDayTimesIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexDayTimes(date?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `ReadLorvexDayTimesIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexDeferredTasks`
+
+**Title:** ReadLorvexDeferredTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexDeferredTasksIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexDeferredTasks(list?: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `list` | `AnyContent` | No | - | `list` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `ReadLorvexDeferredTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexDependencyGraph`
+
+**Title:** ReadLorvexDependencyGraphIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexDependencyGraphIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexDependencyGraph(rootTask?: AnyContent, list?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `rootTask` | `AnyContent` | No | - | `rootTask` | - |
+| `list` | `AnyContent` | No | - | `list` | - |
+
+**App Intent:** `ReadLorvexDependencyGraphIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexDueTaskReminders`
+
+**Title:** ReadLorvexDueTaskRemindersIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexDueTaskRemindersIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexDueTaskReminders(asOf?: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `asOf` | `AnyContent` | No | - | `asOf` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `ReadLorvexDueTaskRemindersIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexHabitCompletions`
+
+**Title:** ReadLorvexHabitCompletionsIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexHabitCompletionsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexHabitCompletions(habit: AnyContent, from?: AnyContent, to?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `from` | `AnyContent` | No | - | `from` | - |
+| `to` | `AnyContent` | No | - | `to` | - |
+
+**App Intent:** `ReadLorvexHabitCompletionsIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexHabitReminders`
+
+**Title:** ReadLorvexHabitRemindersIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexHabitRemindersIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexHabitReminders(habit: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+
+**App Intent:** `ReadLorvexHabitRemindersIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexHabitStats`
+
+**Title:** ReadLorvexHabitStatsIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexHabitStatsIntent`  
+**Returns:** `Number`  
+```cherri
+lorvexReadLorvexHabitStats(habit: AnyContent) -> Number
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+
+**App Intent:** `ReadLorvexHabitStatsIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexLinkedEventsForTask`
+
+**Title:** ReadLorvexLinkedEventsForTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexLinkedEventsForTaskIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexLinkedEventsForTask(task: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `ReadLorvexLinkedEventsForTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexLinkedTasksForEvent`
+
+**Title:** ReadLorvexLinkedTasksForEventIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexLinkedTasksForEventIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexLinkedTasksForEvent(event: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `event` | `AnyContent` | Yes | - | `event` | - |
+
+**App Intent:** `ReadLorvexLinkedTasksForEventIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexListHealth`
+
+**Title:** ReadLorvexListHealthIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexListHealthIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexListHealth() -> AnyContent
+```
+
+**App Intent:** `ReadLorvexListHealthIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexLists`
+
+**Title:** ReadLorvexListsIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexListsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexLists() -> AnyContent
+```
+
+**App Intent:** `ReadLorvexListsIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexMemory`
+
+**Title:** ReadLorvexMemoryIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexMemoryIntent`  
+**Returns:** `Text`  
+```cherri
+lorvexReadLorvexMemory(memory: AnyContent) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `memory` | `AnyContent` | Yes | - | `memory` | - |
+
+**App Intent:** `ReadLorvexMemoryIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexOverview`
+
+**Title:** ReadLorvexOverviewIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexOverviewIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexOverview() -> AnyContent
+```
+
+**App Intent:** `ReadLorvexOverviewIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexReviewHistory`
+
+**Title:** ReadLorvexReviewHistoryIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexReviewHistoryIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexReviewHistory(from?: AnyContent, to?: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `from` | `AnyContent` | No | - | `from` | - |
+| `to` | `AnyContent` | No | - | `to` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `ReadLorvexReviewHistoryIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexTask`
+
+**Title:** ReadLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexTaskIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexTask(task: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `ReadLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexUpcomingTaskReminders`
+
+**Title:** ReadLorvexUpcomingTaskRemindersIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexUpcomingTaskRemindersIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexUpcomingTaskReminders(hoursAhead?: Number, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `hoursAhead` | `Number` | No | - | `hoursAhead` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `ReadLorvexUpcomingTaskRemindersIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexUpcomingTasks`
+
+**Title:** ReadLorvexUpcomingTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexUpcomingTasksIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexUpcomingTasks(daysAhead?: Number, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `daysAhead` | `Number` | No | - | `daysAhead` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `ReadLorvexUpcomingTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReadLorvexWeeklyReview`
+
+**Title:** ReadLorvexWeeklyReviewIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReadLorvexWeeklyReviewIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexReadLorvexWeeklyReview(weekOf?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `weekOf` | `AnyContent` | No | - | `weekOf` | - |
+
+**App Intent:** `ReadLorvexWeeklyReviewIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexRemoveLorvexChecklistItem`
+
+**Title:** RemoveLorvexChecklistItemIntent  
+**Apple Identifier:** `com.itorah.lorvex.RemoveLorvexChecklistItemIntent`  
+```cherri
+lorvexRemoveLorvexChecklistItem(item: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `item` | `AnyContent` | Yes | - | `item` | - |
+
+**App Intent:** `RemoveLorvexChecklistItemIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexRemoveLorvexTaskRecurrence`
+
+**Title:** RemoveLorvexTaskRecurrenceIntent  
+**Apple Identifier:** `com.itorah.lorvex.RemoveLorvexTaskRecurrenceIntent`  
+```cherri
+lorvexRemoveLorvexTaskRecurrence(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `RemoveLorvexTaskRecurrenceIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexRemoveLorvexTaskRecurrenceException`
+
+**Title:** RemoveLorvexTaskRecurrenceExceptionIntent  
+**Apple Identifier:** `com.itorah.lorvex.RemoveLorvexTaskRecurrenceExceptionIntent`  
+```cherri
+lorvexRemoveLorvexTaskRecurrenceException(task: AnyContent, exceptionDate: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `exceptionDate` | `AnyContent` | Yes | - | `exceptionDate` | - |
+
+**App Intent:** `RemoveLorvexTaskRecurrenceExceptionIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexRemoveLorvexTaskReminder`
+
+**Title:** RemoveLorvexTaskReminderIntent  
+**Apple Identifier:** `com.itorah.lorvex.RemoveLorvexTaskReminderIntent`  
+```cherri
+lorvexRemoveLorvexTaskReminder(reminder: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `reminder` | `AnyContent` | Yes | - | `reminder` | - |
+
+**App Intent:** `RemoveLorvexTaskReminderIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexRenameLorvexTag`
+
+**Title:** RenameLorvexTagIntent  
+**Apple Identifier:** `com.itorah.lorvex.RenameLorvexTagIntent`  
+```cherri
+lorvexRenameLorvexTag(oldTag: Text, newTag: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `oldTag` | `Text` | Yes | - | `oldTag` | - |
+| `newTag` | `Text` | Yes | - | `newTag` | - |
+
+**App Intent:** `RenameLorvexTagIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexReopenLorvexTask`
+
+**Title:** ReopenLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.ReopenLorvexTaskIntent`  
+```cherri
+lorvexReopenLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `ReopenLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexResetLorvexHabit`
+
+**Title:** ResetLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.ResetLorvexHabitIntent`  
+```cherri
+lorvexResetLorvexHabit(habit: AnyContent, date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `ResetLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSaveLorvexDailyReview`
+
+**Title:** SaveLorvexDailyReviewIntent  
+**Apple Identifier:** `com.itorah.lorvex.SaveLorvexDailyReviewIntent`  
+```cherri
+lorvexSaveLorvexDailyReview(summary: Text, date?: AnyContent, mood?: Number, energy?: Number, wins?: Text, blockers?: Text, learnings?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `summary` | `Text` | Yes | - | `summary` | - |
+| `date` | `AnyContent` | No | - | `date` | - |
+| `mood` | `Number` | No | - | `mood` | - |
+| `energy` | `Number` | No | - | `energy` | - |
+| `wins` | `Text` | No | - | `wins` | - |
+| `blockers` | `Text` | No | - | `blockers` | - |
+| `learnings` | `Text` | No | - | `learnings` | - |
+
+**App Intent:** `SaveLorvexDailyReviewIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSaveLorvexDayTimes`
+
+**Title:** SaveLorvexDayTimesIntent  
+**Apple Identifier:** `com.itorah.lorvex.SaveLorvexDayTimesIntent`  
+```cherri
+lorvexSaveLorvexDayTimes(date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `SaveLorvexDayTimesIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSaveLorvexMemory`
+
+**Title:** SaveLorvexMemoryIntent  
+**Apple Identifier:** `com.itorah.lorvex.SaveLorvexMemoryIntent`  
+```cherri
+lorvexSaveLorvexMemory(key: Text, content: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `key` | `Text` | Yes | - | `key` | - |
+| `content` | `Text` | Yes | - | `content` | - |
+
+**App Intent:** `SaveLorvexMemoryIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSearchLorvexCalendarEvents`
+
+**Title:** SearchLorvexCalendarEventsIntent  
+**Apple Identifier:** `com.itorah.lorvex.SearchLorvexCalendarEventsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexSearchLorvexCalendarEvents(query: Text, from?: AnyContent, to?: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `query` | `Text` | Yes | - | `query` | - |
+| `from` | `AnyContent` | No | - | `from` | - |
+| `to` | `AnyContent` | No | - | `to` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `SearchLorvexCalendarEventsIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSearchLorvexTasks`
+
+**Title:** SearchLorvexTasksIntent  
+**Apple Identifier:** `com.itorah.lorvex.SearchLorvexTasksIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexSearchLorvexTasks(query: Text, status?: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `query` | `Text` | Yes | - | `query` | - |
+| `status` | `AnyContent` | No | - | `status` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `SearchLorvexTasksIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSetLorvexTaskRecurrence`
+
+**Title:** SetLorvexTaskRecurrenceIntent  
+**Apple Identifier:** `com.itorah.lorvex.SetLorvexTaskRecurrenceIntent`  
+```cherri
+lorvexSetLorvexTaskRecurrence(task: AnyContent, frequency: AnyContent, interval?: Number, weekdays?: AnyContent, until?: AnyContent, count?: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `frequency` | `AnyContent` | Yes | - | `frequency` | - |
+| `interval` | `Number` | No | - | `interval` | - |
+| `weekdays` | `AnyContent` | No | - | `weekdays` | - |
+| `until` | `AnyContent` | No | - | `until` | - |
+| `count` | `Number` | No | - | `count` | - |
+
+**App Intent:** `SetLorvexTaskRecurrenceIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSetLorvexTaskReminders`
+
+**Title:** SetLorvexTaskRemindersIntent  
+**Apple Identifier:** `com.itorah.lorvex.SetLorvexTaskRemindersIntent`  
+```cherri
+lorvexSetLorvexTaskReminders(task: AnyContent, reminders: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `reminders` | `AnyContent` | Yes | - | `reminders` | - |
+
+**App Intent:** `SetLorvexTaskRemindersIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexSkipLorvexHabit`
+
+**Title:** SkipLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.SkipLorvexHabitIntent`  
+```cherri
+lorvexSkipLorvexHabit(habit: AnyContent, date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `SkipLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexStartLorvexTask`
+
+**Title:** StartLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.StartLorvexTaskIntent`  
+```cherri
+lorvexStartLorvexTask(task: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+
+**App Intent:** `StartLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexToggleLorvexChecklistItem`
+
+**Title:** ToggleLorvexChecklistItemIntent  
+**Apple Identifier:** `com.itorah.lorvex.ToggleLorvexChecklistItemIntent`  
+```cherri
+lorvexToggleLorvexChecklistItem(item: AnyContent, completed: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `item` | `AnyContent` | Yes | - | `item` | - |
+| `completed` | `Bool` | Yes | - | `completed` | - |
+
+**App Intent:** `ToggleLorvexChecklistItemIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUnskipLorvexHabit`
+
+**Title:** UnskipLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.UnskipLorvexHabitIntent`  
+```cherri
+lorvexUnskipLorvexHabit(habit: AnyContent, date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `UnskipLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexCalendarEvent`
+
+**Title:** UpdateLorvexCalendarEventIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexCalendarEventIntent`  
+```cherri
+lorvexUpdateLorvexCalendarEvent(event: AnyContent, title?: Text, startDate?: AnyContent, startTime?: AnyContent, endTime?: AnyContent, allDay?: Bool, location?: Text, notes?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `event` | `AnyContent` | Yes | - | `event` | - |
+| `title` | `Text` | No | - | `title` | - |
+| `startDate` | `AnyContent` | No | - | `startDate` | - |
+| `startTime` | `AnyContent` | No | - | `startTime` | - |
+| `endTime` | `AnyContent` | No | - | `endTime` | - |
+| `allDay` | `Bool` | No | - | `allDay` | - |
+| `location` | `Text` | No | - | `location` | - |
+| `notes` | `Text` | No | - | `notes` | - |
+
+**App Intent:** `UpdateLorvexCalendarEventIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexChecklistItem`
+
+**Title:** UpdateLorvexChecklistItemIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexChecklistItemIntent`  
+```cherri
+lorvexUpdateLorvexChecklistItem(item: AnyContent, text: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `item` | `AnyContent` | Yes | - | `item` | - |
+| `text` | `Text` | Yes | - | `text` | - |
+
+**App Intent:** `UpdateLorvexChecklistItemIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexHabit`
+
+**Title:** UpdateLorvexHabitIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexHabitIntent`  
+```cherri
+lorvexUpdateLorvexHabit(habit: AnyContent, name?: Text, cue?: Text, targetCount?: Number)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `habit` | `AnyContent` | Yes | - | `habit` | - |
+| `name` | `Text` | No | - | `name` | - |
+| `cue` | `Text` | No | - | `cue` | - |
+| `targetCount` | `Number` | No | - | `targetCount` | - |
+
+**App Intent:** `UpdateLorvexHabitIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexHabitReminder`
+
+**Title:** UpdateLorvexHabitReminderIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexHabitReminderIntent`  
+```cherri
+lorvexUpdateLorvexHabitReminder(reminder: AnyContent, reminderTime?: AnyContent, enabled?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `reminder` | `AnyContent` | Yes | - | `reminder` | - |
+| `reminderTime` | `AnyContent` | No | - | `reminderTime` | - |
+| `enabled` | `Bool` | No | - | `enabled` | - |
+
+**App Intent:** `UpdateLorvexHabitReminderIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexList`
+
+**Title:** UpdateLorvexListIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexListIntent`  
+```cherri
+lorvexUpdateLorvexList(list: AnyContent, name?: Text, listDescription?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `list` | `AnyContent` | Yes | - | `list` | - |
+| `name` | `Text` | No | - | `name` | - |
+| `listDescription` | `Text` | No | - | `listDescription` | - |
+
+**App Intent:** `UpdateLorvexListIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexSiriTask`
+
+**Title:** UpdateLorvexSiriTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexSiriTaskIntent`  
+**Returns:** `AnyContent`  
+```cherri
+lorvexUpdateLorvexSiriTask() -> AnyContent
+```
+
+**App Intent:** `UpdateLorvexSiriTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `lorvexUpdateLorvexTask`
+
+**Title:** UpdateLorvexTaskIntent  
+**Apple Identifier:** `com.itorah.lorvex.UpdateLorvexTaskIntent`  
+```cherri
+lorvexUpdateLorvexTask(task: AnyContent, title?: Text, notes?: Text, priority?: AnyContent, estimatedMinutes?: Number, plannedDate?: AnyContent, removesPlannedDate?: Bool, tags?: Text, dependsOn?: AnyContent, removesDependencies?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `task` | `AnyContent` | Yes | - | `task` | - |
+| `title` | `Text` | No | - | `title` | - |
+| `notes` | `Text` | No | - | `notes` | - |
+| `priority` | `AnyContent` | No | - | `priority` | - |
+| `estimatedMinutes` | `Number` | No | - | `estimatedMinutes` | - |
+| `plannedDate` | `AnyContent` | No | - | `plannedDate` | - |
+| `removesPlannedDate` | `Bool` | No | - | `removesPlannedDate` | - |
+| `tags` | `Text` | No | - | `tags` | - |
+| `dependsOn` | `AnyContent` | No | - | `dependsOn` | - |
+| `removesDependencies` | `Bool` | No | - | `removesDependencies` | - |
+
+**App Intent:** `UpdateLorvexTaskIntent` (Bundle: `com.itorah.lorvex`)
+
+---
+
+### `maktabahAddMaktabahNote`
+
+**Title:** AddMaktabahNoteIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.AddMaktabahNoteIntent`  
+**Returns:** `Text`  
+```cherri
+maktabahAddMaktabahNote(passage: AnyContent, note: Text, selectedText?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `passage` | `AnyContent` | Yes | - | `passage` | - |
+| `note` | `Text` | Yes | - | `note` | - |
+| `selectedText` | `Text` | No | - | `selectedText` | - |
+
+**App Intent:** `AddMaktabahNoteIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahAskMaktabahPassage`
+
+**Title:** AskMaktabahPassageIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.AskMaktabahPassageIntent`  
+**Returns:** `Text`  
+```cherri
+maktabahAskMaktabahPassage(question: Text, passage: AnyContent, connection: AnyContent) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `question` | `Text` | Yes | - | `question` | - |
+| `passage` | `AnyContent` | Yes | - | `passage` | - |
+| `connection` | `AnyContent` | Yes | - | `connection` | - |
+
+**App Intent:** `AskMaktabahPassageIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahFilterLibrary`
+
+**Title:** FilterLibraryIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.FilterLibraryIntent`  
+```cherri
+maktabahFilterLibrary(query: Text, category?: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `query` | `Text` | Yes | - | `query` | - |
+| `category` | `AnyContent` | No | - | `category` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `FilterLibraryIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahFindMaktabahBooks`
+
+**Title:** FindMaktabahBooksIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.FindMaktabahBooksIntent`  
+**Returns:** `AnyContent`  
+```cherri
+maktabahFindMaktabahBooks(library?: AnyContent, query: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `library` | `AnyContent` | No | - | `library` | - |
+| `query` | `Text` | Yes | - | `query` | - |
+
+**App Intent:** `FindMaktabahBooksIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahGetMaktabahContents`
+
+**Title:** GetMaktabahContentsIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.GetMaktabahContentsIntent`  
+**Returns:** `AnyContent`  
+```cherri
+maktabahGetMaktabahContents(book: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `book` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `GetMaktabahContentsIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahGetMaktabahPassageText`
+
+**Title:** GetMaktabahPassageTextIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.GetMaktabahPassageTextIntent`  
+**Returns:** `Text`  
+```cherri
+maktabahGetMaktabahPassageText(passage: AnyContent, maximumSegments?: Number) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `passage` | `AnyContent` | Yes | - | `passage` | - |
+| `maximumSegments` | `Number` | No | - | `maximumSegments` | - |
+
+**App Intent:** `GetMaktabahPassageTextIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahGetMaktabahRelatedSources`
+
+**Title:** GetMaktabahRelatedSourcesIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.GetMaktabahRelatedSourcesIntent`  
+**Returns:** `AnyContent`  
+```cherri
+maktabahGetMaktabahRelatedSources(passage: AnyContent, limit?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `passage` | `AnyContent` | Yes | - | `passage` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+
+**App Intent:** `GetMaktabahRelatedSourcesIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahGetOriginalSearchLink`
+
+**Title:** GetOriginalSearchLinkIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.GetOriginalSearchLinkIntent`  
+**Returns:** `Text`  
+```cherri
+maktabahGetOriginalSearchLink(target: AnyContent) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `GetOriginalSearchLinkIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahListMaktabahBooks`
+
+**Title:** ListMaktabahBooksIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.ListMaktabahBooksIntent`  
+**Returns:** `AnyContent`  
+```cherri
+maktabahListMaktabahBooks(library?: AnyContent, limit?: Number, offset?: Number) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `library` | `AnyContent` | No | - | `library` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+| `offset` | `Number` | No | - | `offset` | - |
+
+**App Intent:** `ListMaktabahBooksIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahLoadNextOriginalSearchPage`
+
+**Title:** LoadNextOriginalSearchPageIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.LoadNextOriginalSearchPageIntent`  
+```cherri
+maktabahLoadNextOriginalSearchPage(page: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `page` | `AnyContent` | Yes | - | `page` | - |
+
+**App Intent:** `LoadNextOriginalSearchPageIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenAnnotationEditor`
+
+**Title:** OpenAnnotationEditorIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenAnnotationEditorIntent`  
+```cherri
+maktabahOpenAnnotationEditor(annotation: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `annotation` | `AnyContent` | Yes | - | `annotation` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `OpenAnnotationEditorIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenBookAtLocation`
+
+**Title:** OpenBookAtLocationIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenBookAtLocationIntent`  
+```cherri
+maktabahOpenBookAtLocation(book: AnyContent, location: AnyContent, window: AnyContent, newTab?: Bool, commentaryBook?: AnyContent, proposedNote?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `book` | - |
+| `location` | `AnyContent` | Yes | - | `location` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+| `newTab` | `Bool` | No | - | `newTab` | - |
+| `commentaryBook` | `AnyContent` | No | - | `commentaryBook` | - |
+| `proposedNote` | `Text` | No | - | `proposedNote` | - |
+
+**App Intent:** `OpenBookAtLocationIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenCommentaryAtLocation`
+
+**Title:** OpenCommentaryAtLocationIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenCommentaryAtLocationIntent`  
+```cherri
+maktabahOpenCommentaryAtLocation(book: AnyContent, location: AnyContent, commentaryBook: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `book` | - |
+| `location` | `AnyContent` | Yes | - | `location` | - |
+| `commentaryBook` | `AnyContent` | Yes | - | `commentaryBook` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `OpenCommentaryAtLocationIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenLibraryBookInformation`
+
+**Title:** OpenLibraryBookInformationIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenLibraryBookInformationIntent`  
+```cherri
+maktabahOpenLibraryBookInformation(book: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `book` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `OpenLibraryBookInformationIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenNativeDestination`
+
+**Title:** OpenNativeDestinationIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenNativeDestinationIntent`  
+```cherri
+maktabahOpenNativeDestination(destination: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `destination` | `AnyContent` | Yes | - | `destination` | - |
+
+**App Intent:** `OpenNativeDestinationIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenReaderContents`
+
+**Title:** OpenReaderContentsIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenReaderContentsIntent`  
+```cherri
+maktabahOpenReaderContents(contents: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `contents` | `AnyContent` | Yes | - | `contents` | - |
+
+**App Intent:** `OpenReaderContentsIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenReaderTab`
+
+**Title:** OpenReaderTabIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenReaderTabIntent`  
+```cherri
+maktabahOpenReaderTab(tab: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tab` | `AnyContent` | Yes | - | `tab` | - |
+
+**App Intent:** `OpenReaderTabIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenReadingHistory`
+
+**Title:** OpenReadingHistoryIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenReadingHistoryIntent`  
+```cherri
+maktabahOpenReadingHistory(window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `OpenReadingHistoryIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenSettingsSection`
+
+**Title:** OpenSettingsSectionIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenSettingsSectionIntent`  
+```cherri
+maktabahOpenSettingsSection(section: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `section` | `AnyContent` | Yes | - | `section` | - |
+
+**App Intent:** `OpenSettingsSectionIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenStudyProfile`
+
+**Title:** OpenStudyProfileIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenStudyProfileIntent`  
+```cherri
+maktabahOpenStudyProfile(selection: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `selection` | `AnyContent` | Yes | - | `selection` | - |
+
+**App Intent:** `OpenStudyProfileIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahOpenStudyTabGroup`
+
+**Title:** OpenStudyTabGroupIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.OpenStudyTabGroupIntent`  
+```cherri
+maktabahOpenStudyTabGroup(selection: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `selection` | `AnyContent` | Yes | - | `selection` | - |
+
+**App Intent:** `OpenStudyTabGroupIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahPrepareReaderNoteDraft`
+
+**Title:** PrepareReaderNoteDraftIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.PrepareReaderNoteDraftIntent`  
+```cherri
+maktabahPrepareReaderNoteDraft(book: AnyContent, location: AnyContent, window: AnyContent, proposedNote?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `book` | - |
+| `location` | `AnyContent` | Yes | - | `location` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+| `proposedNote` | `Text` | No | - | `proposedNote` | - |
+
+**App Intent:** `PrepareReaderNoteDraftIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahResolveMaktabahReference`
+
+**Title:** ResolveMaktabahReferenceIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.ResolveMaktabahReferenceIntent`  
+**Returns:** `AnyContent`  
+```cherri
+maktabahResolveMaktabahReference(library?: AnyContent, reference: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `library` | `AnyContent` | No | - | `library` | - |
+| `reference` | `Text` | Yes | - | `reference` | - |
+
+**App Intent:** `ResolveMaktabahReferenceIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahResumeHistoryReading`
+
+**Title:** ResumeHistoryReadingIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.ResumeHistoryReadingIntent`  
+```cherri
+maktabahResumeHistoryReading(entry: AnyContent, window: AnyContent, newTab?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entry` | `AnyContent` | Yes | - | `entry` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+| `newTab` | `Bool` | No | - | `newTab` | - |
+
+**App Intent:** `ResumeHistoryReadingIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealAnnotation`
+
+**Title:** RevealAnnotationIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealAnnotationIntent`  
+```cherri
+maktabahRevealAnnotation(annotation: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `annotation` | `AnyContent` | Yes | - | `annotation` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealAnnotationIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealFavoriteRecord`
+
+**Title:** RevealFavoriteRecordIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealFavoriteRecordIntent`  
+```cherri
+maktabahRevealFavoriteRecord(favorite: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `favorite` | `AnyContent` | Yes | - | `favorite` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealFavoriteRecordIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealHistoryEntry`
+
+**Title:** RevealHistoryEntryIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealHistoryEntryIntent`  
+```cherri
+maktabahRevealHistoryEntry(entry: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entry` | `AnyContent` | Yes | - | `entry` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealHistoryEntryIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealInspectorSelection`
+
+**Title:** RevealInspectorSelectionIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealInspectorSelectionIntent`  
+```cherri
+maktabahRevealInspectorSelection(selection: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `selection` | `AnyContent` | Yes | - | `selection` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealInspectorSelectionIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealLibraryItem`
+
+**Title:** RevealLibraryItemIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealLibraryItemIntent`  
+```cherri
+maktabahRevealLibraryItem(item: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `item` | `AnyContent` | Yes | - | `item` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealLibraryItemIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealLoadedSearchResult`
+
+**Title:** RevealLoadedSearchResultIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealLoadedSearchResultIntent`  
+```cherri
+maktabahRevealLoadedSearchResult(result: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `result` | `AnyContent` | Yes | - | `result` | - |
+
+**App Intent:** `RevealLoadedSearchResultIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealSavedResult`
+
+**Title:** RevealSavedResultIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealSavedResultIntent`  
+```cherri
+maktabahRevealSavedResult(result: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `result` | `AnyContent` | Yes | - | `result` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealSavedResultIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahRevealSavedResultsFolder`
+
+**Title:** RevealSavedResultsFolderIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.RevealSavedResultsFolderIntent`  
+```cherri
+maktabahRevealSavedResultsFolder(folder: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `folder` | `AnyContent` | Yes | - | `folder` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `RevealSavedResultsFolderIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahSearchMaktabahLibrary`
+
+**Title:** SearchMaktabahLibraryIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.SearchMaktabahLibraryIntent`  
+**Returns:** `AnyContent`  
+```cherri
+maktabahSearchMaktabahLibrary(library?: AnyContent, text: Text, mode?: AnyContent, limit?: Number, wordDistance?: Number, book?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `library` | `AnyContent` | No | - | `library` | - |
+| `text` | `Text` | Yes | - | `text` | - |
+| `mode` | `AnyContent` | No | - | `mode` | - |
+| `limit` | `Number` | No | - | `limit` | - |
+| `wordDistance` | `Number` | No | - | `wordDistance` | - |
+| `book` | `AnyContent` | No | - | `book` | - |
+
+**App Intent:** `SearchMaktabahLibraryIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahSetMaktabahBookFavorite`
+
+**Title:** SetMaktabahBookFavoriteIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.SetMaktabahBookFavoriteIntent`  
+**Returns:** `Bool`  
+```cherri
+maktabahSetMaktabahBookFavorite(book: AnyContent, favorite?: Bool) -> Bool
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `book` | `AnyContent` | Yes | - | `book` | - |
+| `favorite` | `Bool` | No | - | `favorite` | - |
+
+**App Intent:** `SetMaktabahBookFavoriteIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahSetMaktabahPassageFavorite`
+
+**Title:** SetMaktabahPassageFavoriteIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.SetMaktabahPassageFavoriteIntent`  
+**Returns:** `Bool`  
+```cherri
+maktabahSetMaktabahPassageFavorite(passage: AnyContent, favorite?: Bool) -> Bool
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `passage` | `AnyContent` | Yes | - | `passage` | - |
+| `favorite` | `Bool` | No | - | `favorite` | - |
+
+**App Intent:** `SetMaktabahPassageFavoriteIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `maktabahShowSearchResults`
+
+**Title:** ShowSearchResultsIntent  
+**Apple Identifier:** `com.davidpovarsky.chavrusatext.ShowSearchResultsIntent`  
+```cherri
+maktabahShowSearchResults(query: Text, books?: AnyContent, mode?: AnyContent, sort?: AnyContent, window: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `query` | `Text` | Yes | - | `query` | - |
+| `books` | `AnyContent` | No | - | `books` | - |
+| `mode` | `AnyContent` | No | - | `mode` | - |
+| `sort` | `AnyContent` | No | - | `sort` | - |
+| `window` | `AnyContent` | Yes | - | `window` | - |
+
+**App Intent:** `ShowSearchResultsIntent` (Bundle: `com.davidpovarsky.chavrusatext`)
+
+---
+
+### `miniappsHanlinAwaitInvocationResult`
+
+**Title:** HanlinAwaitInvocationResultIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinAwaitInvocationResultIntent`  
+**Returns:** `Text`  
+```cherri
+miniappsHanlinAwaitInvocationResult(invocationID: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinAwaitInvocationResultIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinCancelInvocation`
+
+**Title:** HanlinCancelInvocationIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinCancelInvocationIntent`  
+**Returns:** `Text`  
+```cherri
+miniappsHanlinCancelInvocation(invocationID: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinCancelInvocationIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinGetInvocationResult`
+
+**Title:** HanlinGetInvocationResultIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinGetInvocationResultIntent`  
+**Returns:** `AnyContent`  
+```cherri
+miniappsHanlinGetInvocationResult(invocationID: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinGetInvocationResultIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinInvokeScriptAction`
+
+**Title:** HanlinInvokeScriptActionIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinInvokeScriptActionIntent`  
+**Returns:** `Text`  
+```cherri
+miniappsHanlinInvokeScriptAction(installedPackageID: Text, packageID: Text, generation: Number, entrypointID: Text, actionName: Text, parametersJSON: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `installedPackageID` | `Text` | Yes | - | `installedPackageID` | - |
+| `packageID` | `Text` | Yes | - | `packageID` | - |
+| `generation` | `Number` | Yes | - | `generation` | - |
+| `entrypointID` | `Text` | Yes | - | `entrypointID` | - |
+| `actionName` | `Text` | Yes | - | `actionName` | - |
+| `parametersJSON` | `Text` | Yes | - | `parametersJSON` | - |
+
+**App Intent:** `HanlinInvokeScriptActionIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinPrepareMiniAppShare`
+
+**Title:** HanlinPrepareMiniAppShareIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinPrepareMiniAppShareIntent`  
+**Returns:** `AnyContent`  
+```cherri
+miniappsHanlinPrepareMiniAppShare(miniApp: AnyContent, text?: Text, parametersJSON?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `miniApp` | `AnyContent` | Yes | - | `miniApp` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `parametersJSON` | `Text` | No | - | `parametersJSON` | - |
+
+**App Intent:** `HanlinPrepareMiniAppShareIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinRefreshInvocationSnippet`
+
+**Title:** HanlinRefreshInvocationSnippetIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinRefreshInvocationSnippetIntent`  
+```cherri
+miniappsHanlinRefreshInvocationSnippet(invocationID: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `invocationID` | `Text` | Yes | - | `invocationID` | - |
+
+**App Intent:** `HanlinRefreshInvocationSnippetIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinRunMiniAppShortcut`
+
+**Title:** HanlinRunMiniAppShortcutIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinRunMiniAppShortcutIntent`  
+**Returns:** `AnyContent`  
+```cherri
+miniappsHanlinRunMiniAppShortcut(action: AnyContent, inputType?: AnyContent, input?: Text, jsonFile?: AnyContent, allowLongRunning?: Bool, textItems?: AnyContent, integerItems?: AnyContent, numberItems?: AnyContent, booleanItems?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `action` | `AnyContent` | Yes | - | `action` | - |
+| `inputType` | `AnyContent` | No | - | `inputType` | - |
+| `input` | `Text` | No | - | `input` | - |
+| `jsonFile` | `AnyContent` | No | - | `jsonFile` | - |
+| `allowLongRunning` | `Bool` | No | - | `allowLongRunning` | - |
+| `textItems` | `AnyContent` | No | - | `textItems` | - |
+| `integerItems` | `AnyContent` | No | - | `integerItems` | - |
+| `numberItems` | `AnyContent` | No | - | `numberItems` | - |
+| `booleanItems` | `AnyContent` | No | - | `booleanItems` | - |
+
+**App Intent:** `HanlinRunMiniAppShortcutIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinRunScriptAction`
+
+**Title:** HanlinRunScriptActionIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinRunScriptActionIntent`  
+**Returns:** `Text`  
+```cherri
+miniappsHanlinRunScriptAction(action: AnyContent, input?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `action` | `AnyContent` | Yes | - | `action` | - |
+| `input` | `Text` | No | - | `input` | - |
+
+**App Intent:** `HanlinRunScriptActionIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `miniappsHanlinShowMiniAppSnippet`
+
+**Title:** HanlinShowMiniAppSnippetIntent  
+**Apple Identifier:** `com.itorah.hanlinminiapps.HanlinShowMiniAppSnippetIntent`  
+**Returns:** `Text`  
+```cherri
+miniappsHanlinShowMiniAppSnippet(miniApp: AnyContent, text?: Text, parametersJSON?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `miniApp` | `AnyContent` | Yes | - | `miniApp` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `parametersJSON` | `Text` | No | - | `parametersJSON` | - |
+
+**App Intent:** `HanlinShowMiniAppSnippetIntent` (Bundle: `com.itorah.hanlinminiapps`)
+
+---
+
+### `nivOpenNivTemplateLibrary`
+
+**Title:** OpenNivTemplateLibraryIntent  
+**Apple Identifier:** `com.itorah.niv.OpenNivTemplateLibraryIntent`  
+```cherri
+nivOpenNivTemplateLibrary(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `OpenNivTemplateLibraryIntent` (Bundle: `com.itorah.niv`)
+
+---
+
+### `notebookAppleNotesNotification`
+
+**Title:** AppleNotesNotificationIntent  
+**Apple Identifier:** `com.davidpovarsky.NotebookHebrew.AppleNotesNotificationIntent`  
+**Returns:** `Text`  
+```cherri
+notebookAppleNotesNotification(request: AnyContent) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `request` | `AnyContent` | Yes | - | `request` | - |
+
+**App Intent:** `AppleNotesNotificationIntent` (Bundle: `com.davidpovarsky.NotebookHebrew`)
+
+---
+
+### `notebookAppleNotesSync`
+
+**Title:** AppleNotesSyncIntent  
+**Apple Identifier:** `com.davidpovarsky.NotebookHebrew.AppleNotesSyncIntent`  
+**Returns:** `Text`  
+```cherri
+notebookAppleNotesSync(action?: AnyContent, files?: AnyContent, payload?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `action` | `AnyContent` | No | - | `action` | - |
+| `files` | `AnyContent` | No | - | `files` | - |
+| `payload` | `Text` | No | - | `payload` | - |
+
+**App Intent:** `AppleNotesSyncIntent` (Bundle: `com.davidpovarsky.NotebookHebrew`)
+
+---
+
+### `notebookITorahBridge`
+
+**Title:** iTorahBridgeIntent  
+**Apple Identifier:** `com.davidpovarsky.NotebookHebrew.iTorahBridgeIntent`  
+**Returns:** `AnyContent`  
+```cherri
+notebookITorahBridge(operation?: AnyContent, request: AnyContent, reference?: Text, removeNotification?: Bool, action?: Text, notificationTitle?: Text, notificationSubtitle?: Text, notificationBody?: Text, delivery?: AnyContent, sound?: Bool, delay?: Number, agent?: Text, avatarImage?: AnyContent, preview?: Bool, shortcutName?: Text, shortcutInputKind?: AnyContent, text?: Text, richText?: AnyContent, json?: Text, integer?: Number, decimal?: Number, boolean?: Bool, dateValue?: AnyContent, duration?: AnyContent, urls?: AnyContent, contacts?: AnyContent, locations?: AnyContent, objects?: AnyContent, files?: AnyContent, reason?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `AnyContent` | No | - | `operation` | - |
+| `request` | `AnyContent` | Yes | - | `request` | - |
+| `reference` | `Text` | No | - | `reference` | - |
+| `removeNotification` | `Bool` | No | - | `removeNotification` | - |
+| `action` | `Text` | No | - | `action` | - |
+| `notificationTitle` | `Text` | No | - | `notificationTitle` | - |
+| `notificationSubtitle` | `Text` | No | - | `notificationSubtitle` | - |
+| `notificationBody` | `Text` | No | - | `notificationBody` | - |
+| `delivery` | `AnyContent` | No | - | `delivery` | - |
+| `sound` | `Bool` | No | - | `sound` | - |
+| `delay` | `Number` | No | - | `delay` | - |
+| `agent` | `Text` | No | - | `agent` | - |
+| `avatarImage` | `AnyContent` | No | - | `avatarImage` | - |
+| `preview` | `Bool` | No | - | `preview` | - |
+| `shortcutName` | `Text` | No | - | `shortcutName` | - |
+| `shortcutInputKind` | `AnyContent` | No | - | `shortcutInputKind` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `richText` | `AnyContent` | No | - | `richText` | - |
+| `json` | `Text` | No | - | `json` | - |
+| `integer` | `Number` | No | - | `integer` | - |
+| `decimal` | `Number` | No | - | `decimal` | - |
+| `boolean` | `Bool` | No | - | `boolean` | - |
+| `dateValue` | `AnyContent` | No | - | `dateValue` | - |
+| `duration` | `AnyContent` | No | - | `duration` | - |
+| `urls` | `AnyContent` | No | - | `urls` | - |
+| `contacts` | `AnyContent` | No | - | `contacts` | - |
+| `locations` | `AnyContent` | No | - | `locations` | - |
+| `objects` | `AnyContent` | No | - | `objects` | - |
+| `files` | `AnyContent` | No | - | `files` | - |
+| `reason` | `Text` | No | - | `reason` | - |
+
+**App Intent:** `iTorahBridgeIntent` (Bundle: `com.davidpovarsky.NotebookHebrew`)
+
+---
+
+### `notebookNewNote`
+
+**Title:** NewNoteIntent  
+**Apple Identifier:** `com.davidpovarsky.NotebookHebrew.NewNoteIntent`  
+```cherri
+notebookNewNote(text?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `text` | `Text` | No | - | `text` | - |
+
+**App Intent:** `NewNoteIntent` (Bundle: `com.davidpovarsky.NotebookHebrew`)
+
+---
+
+### `settingsGetPendingSMCPRequest`
+
+**Title:** GetPendingSMCPRequestIntent  
+**Apple Identifier:** `com.itorah.settings.GetPendingSMCPRequestIntent`  
+**Returns:** `Text`  
+```cherri
+settingsGetPendingSMCPRequest(jobID?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `jobID` | `Text` | No | - | `jobID` | - |
+
+**App Intent:** `GetPendingSMCPRequestIntent` (Bundle: `com.itorah.settings`)
+
+---
+
+### `settingsITorahBridge`
+
+**Title:** iTorahBridgeIntent  
+**Apple Identifier:** `com.itorah.settings.iTorahBridgeIntent`  
+**Returns:** `AnyContent`  
+```cherri
+settingsITorahBridge(operation?: AnyContent, request: AnyContent, reference?: Text, removeNotification?: Bool, action?: Text, notificationTitle?: Text, notificationSubtitle?: Text, notificationBody?: Text, delivery?: AnyContent, sound?: Bool, delay?: Number, agent?: Text, avatarImage?: AnyContent, preview?: Bool, shortcutName?: Text, shortcutInputKind?: AnyContent, text?: Text, richText?: AnyContent, json?: Text, integer?: Number, decimal?: Number, boolean?: Bool, dateValue?: AnyContent, duration?: AnyContent, urls?: AnyContent, contacts?: AnyContent, locations?: AnyContent, objects?: AnyContent, files?: AnyContent, reason?: Text) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `AnyContent` | No | - | `operation` | - |
+| `request` | `AnyContent` | Yes | - | `request` | - |
+| `reference` | `Text` | No | - | `reference` | - |
+| `removeNotification` | `Bool` | No | - | `removeNotification` | - |
+| `action` | `Text` | No | - | `action` | - |
+| `notificationTitle` | `Text` | No | - | `notificationTitle` | - |
+| `notificationSubtitle` | `Text` | No | - | `notificationSubtitle` | - |
+| `notificationBody` | `Text` | No | - | `notificationBody` | - |
+| `delivery` | `AnyContent` | No | - | `delivery` | - |
+| `sound` | `Bool` | No | - | `sound` | - |
+| `delay` | `Number` | No | - | `delay` | - |
+| `agent` | `Text` | No | - | `agent` | - |
+| `avatarImage` | `AnyContent` | No | - | `avatarImage` | - |
+| `preview` | `Bool` | No | - | `preview` | - |
+| `shortcutName` | `Text` | No | - | `shortcutName` | - |
+| `shortcutInputKind` | `AnyContent` | No | - | `shortcutInputKind` | - |
+| `text` | `Text` | No | - | `text` | - |
+| `richText` | `AnyContent` | No | - | `richText` | - |
+| `json` | `Text` | No | - | `json` | - |
+| `integer` | `Number` | No | - | `integer` | - |
+| `decimal` | `Number` | No | - | `decimal` | - |
+| `boolean` | `Bool` | No | - | `boolean` | - |
+| `dateValue` | `AnyContent` | No | - | `dateValue` | - |
+| `duration` | `AnyContent` | No | - | `duration` | - |
+| `urls` | `AnyContent` | No | - | `urls` | - |
+| `contacts` | `AnyContent` | No | - | `contacts` | - |
+| `locations` | `AnyContent` | No | - | `locations` | - |
+| `objects` | `AnyContent` | No | - | `objects` | - |
+| `files` | `AnyContent` | No | - | `files` | - |
+| `reason` | `Text` | No | - | `reason` | - |
+
+**App Intent:** `iTorahBridgeIntent` (Bundle: `com.itorah.settings`)
+
+---
+
+### `settingsRegisterSMCPShortcut`
+
+**Title:** RegisterSMCPShortcutIntent  
+**Apple Identifier:** `com.itorah.settings.RegisterSMCPShortcutIntent`  
+**Returns:** `Text`  
+```cherri
+settingsRegisterSMCPShortcut(shortcutName?: Text, shortcutVersion?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `shortcutName` | `Text` | No | - | `shortcutName` | - |
+| `shortcutVersion` | `Text` | No | - | `shortcutVersion` | - |
+
+**App Intent:** `RegisterSMCPShortcutIntent` (Bundle: `com.itorah.settings`)
+
+---
+
+### `settingsSubmitSMCPResult`
+
+**Title:** SubmitSMCPResultIntent  
+**Apple Identifier:** `com.itorah.settings.SubmitSMCPResultIntent`  
+**Returns:** `Text`  
+```cherri
+settingsSubmitSMCPResult(jobID: Text, response?: Text, success?: Bool, errorCode?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `jobID` | `Text` | Yes | - | `jobID` | - |
+| `response` | `Text` | No | - | `response` | - |
+| `success` | `Bool` | No | - | `success` | - |
+| `errorCode` | `Text` | No | - | `errorCode` | - |
+
+**App Intent:** `SubmitSMCPResultIntent` (Bundle: `com.itorah.settings`)
+
+---
+
+### `settingsSyncSMCPManifest`
+
+**Title:** SyncSMCPManifestIntent  
+**Apple Identifier:** `com.itorah.settings.SyncSMCPManifestIntent`  
+**Returns:** `Text`  
+```cherri
+settingsSyncSMCPManifest(servers: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `servers` | `Text` | Yes | - | `servers` | - |
+
+**App Intent:** `SyncSMCPManifestIntent` (Bundle: `com.itorah.settings`)
+
+---
+
+### `settingsSyncSMCPServer`
+
+**Title:** SyncSMCPServerIntent  
+**Apple Identifier:** `com.itorah.settings.SyncSMCPServerIntent`  
+**Returns:** `Text`  
+```cherri
+settingsSyncSMCPServer(serverName: Text, definitions: Text, modified?: Text) -> Text
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `serverName` | `Text` | Yes | - | `serverName` | - |
+| `definitions` | `Text` | Yes | - | `definitions` | - |
+| `modified` | `Text` | No | - | `modified` | - |
+
+**App Intent:** `SyncSMCPServerIntent` (Bundle: `com.itorah.settings`)
+
+---
+
+### `zmanimGetZmanim`
+
+**Title:** GetZmanimIntent  
+**Apple Identifier:** `com.itorah.zmanim.GetZmanimIntent`  
+**Returns:** `Text`  
+```cherri
+zmanimGetZmanim() -> Text
+```
+
+**App Intent:** `GetZmanimIntent` (Bundle: `com.itorah.zmanim`)
+
+---
+
+### `zmanimOpenZmanim`
+
+**Title:** OpenZmanimIntent  
+**Apple Identifier:** `com.itorah.zmanim.OpenZmanimIntent`  
+```cherri
+zmanimOpenZmanim()
+```
+
+**App Intent:** `OpenZmanimIntent` (Bundle: `com.itorah.zmanim`)
+
+---
+
 ## Module: Location
 
 ### `findPlaces`
@@ -11606,7 +14829,7 @@ stopRunningShortcut(context?: Text)
 **Title:** Set Focus Mode  
 **Apple Identifier:** `is.workflow.actions.dnd.set`  
 
-Set a default focus mode on or off. If setting to on, optionally set until with optional arguments for time or event.
+Turn a focus mode on. Optionally set until with optional arguments for time or event.
 
 ```cherri
 setFocusMode(focusMode?: Text = "Do Not Disturb", until?: Text = "Turned Off", time?: Text, event?: AnyContent)
@@ -11689,6 +14912,23 @@ Toggle a focus mode.
 
 ```cherri
 toggleFocusMode(focusMode?: Text = "Do Not Disturb")
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `focusMode` | `Text` | No | `Do Not Disturb` | `` | Do Not Disturb, Personal, Work, Sleep, Driving |
+
+---
+
+### `turnFocusOff`
+
+**Title:** Turn Focus Off  
+**Apple Identifier:** `is.workflow.actions.dnd.set`  
+
+Turn a focus mode off.
+
+```cherri
+turnFocusOff(focusMode?: Text = "Do Not Disturb")
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |

@@ -55,6 +55,25 @@ action 'addnewevent' addEvent(
 `,
 		},
 	},
+	"actions/images.cherri": {
+		// The native default is Horizontally with no spacing. An omitted mode was
+		// documented as Vertically but always combined horizontally.
+		{
+			before: `enum imageCombineMode {
+    'Vertically',
+`,
+			after: `enum imageCombineMode {
+    'Horizontally',
+    'Vertically',
+`,
+		},
+		{
+			before: `imageCombineMode ?mode: 'WFImageCombineMode' = "Vertically", number ?spacing: 'WFImageCombineSpacing' = 1)
+`,
+			after: `imageCombineMode ?mode: 'WFImageCombineMode' = "Horizontally", number ?spacing: 'WFImageCombineSpacing' = 0)
+`,
+		},
+	},
 	"actions/mac.cherri": {
 		// reviewed Music import action, encoder enum, platform and defaults.
 		{
@@ -162,6 +181,15 @@ action 'com.apple.mobileslideshow.StreamShareService' postToSharedAlbum(variable
 		},
 	},
 	"actions/settings.cherri": {
+		// reviewed Do Not Disturb end condition, as in the native Set Focus action.
+		{
+			before: `// [Doc]: [Notifications] Turn On Do Not Disturb
+action 'dnd.set' DNDOn() {
+`,
+			after: `// [Doc]: [Notifications] Turn On Do Not Disturb: Optionally set until with optional arguments for time or event.
+action 'dnd.set' DNDOn(FocusUntil ?until: 'AssertionType' = "Turned Off", text ?time: 'Time', variable ?event: 'Event') {
+`,
+		},
 		// reviewed native wallpaper-switch action.
 		{
 			before: `

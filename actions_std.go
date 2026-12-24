@@ -3389,7 +3389,7 @@ var actions = map[string]*actionDefinition{
 	"setFocusMode": {
 		doc: selfDoc{
 			title:       "Set Focus Mode",
-			description: "Set a default focus mode on or off. If setting to on, optionally set until with optional arguments for time or event.",
+			description: "Turn a focus mode on. Optionally set until with optional arguments for time or event.",
 			category:    "settings",
 			subcategory: "Notifications",
 		},
@@ -3424,18 +3424,13 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
-			if len(args) > 0 {
-				var mode = getArgValue(args[0]).(string)
-				if fm, found := focusModes[mode]; found {
-					return map[string]any{
-						"FocusModes": fm,
-					}
-				}
-			}
+			// Apple defaults Enabled to false, so omitting it turns the focus off.
+			var params = appendFocusModeParam(args)
+			params["Enabled"] = true
 
-			return map[string]any{}
+			return params
 		},
-		emittedKeys: []string{"FocusModes"},
+		emittedKeys: []string{"Enabled", "FocusModes"},
 	},
 	"toggleFocusMode": {
 		doc: selfDoc{
@@ -3455,20 +3450,37 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
-			var params = map[string]any{
-				"Operation": "Toggle",
-			}
-
-			if len(args) > 0 {
-				var mode = getArgValue(args[0]).(string)
-				if fm, found := focusModes[mode]; found {
-					params["FocusModes"] = fm
-				}
-			}
+			var params = appendFocusModeParam(args)
+			params["Operation"] = "Toggle"
 
 			return params
 		},
 		emittedKeys: []string{"Operation", "FocusModes"},
+	},
+	"turnFocusOff": {
+		doc: selfDoc{
+			title:       "Turn Focus Off",
+			description: "Turn a focus mode off.",
+			category:    "settings",
+			subcategory: "Notifications",
+		},
+		identifier: "dnd.set",
+		parameters: []parameterDefinition{
+			{
+				name:         "focusMode",
+				validType:    String,
+				defaultValue: "Do Not Disturb",
+				enum:         "focusModes",
+				optional:     true,
+			},
+		},
+		appendParamsFunc: func(args []actionArgument) map[string]any {
+			var params = appendFocusModeParam(args)
+			params["Enabled"] = false
+
+			return params
+		},
+		emittedKeys: []string{"Enabled", "FocusModes"},
 	},
 	"generateImage": {
 		doc: selfDoc{
@@ -3610,6 +3622,21 @@ var actions = map[string]*actionDefinition{
 type focusMode struct {
 	DisplayString string
 	Identifier    string
+}
+
+func appendFocusModeParam(args []actionArgument) map[string]any {
+	var params = map[string]any{}
+	if len(args) == 0 {
+		return params
+	}
+
+	if mode, isText := getArgValue(args[0]).(string); isText {
+		if fm, found := focusModes[mode]; found {
+			params["FocusModes"] = fm
+		}
+	}
+
+	return params
 }
 
 var focusModes = map[string]focusMode{
