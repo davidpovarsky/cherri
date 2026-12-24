@@ -11,7 +11,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier: "dnd.set",
 		appendParams: map[string]any{
-			"Enabled": float64(0),
+			"Enabled": int(0),
 			"FocusModes": WFDictionaryFieldValue{
 				Value: WFDictionaryFieldValueWrapper{
 					WFDictionaryFieldValueItems: []WFDictionaryFieldValueItem{WFDictionaryFieldValueItem{
@@ -74,7 +74,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			optional:  true,
 		}},
 		appendParams: map[string]any{
-			"Enabled": float64(1),
+			"Enabled": int(1),
 			"FocusModes": WFDictionaryFieldValue{
 				Value: WFDictionaryFieldValueWrapper{
 					WFDictionaryFieldValueItems: []WFDictionaryFieldValueItem{WFDictionaryFieldValueItem{
@@ -2411,7 +2411,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier: "flashlight",
 		appendParams: map[string]any{
-			"state": float64(0),
+			"state": int(0),
 		},
 		nonMacOnly:      true,
 		includeCategory: "device",
@@ -2430,7 +2430,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			defaultValue: float64(0.5),
 		}},
 		appendParams: map[string]any{
-			"state": float64(1),
+			"state": int(1),
 		},
 		nonMacOnly:      true,
 		includeCategory: "device",

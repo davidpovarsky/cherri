@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"reflect"
 	"regexp"
 	"slices"
@@ -165,6 +166,7 @@ type actionDefinition struct {
 	maxVersionString   string
 	platformVersions   map[string]schema.PlatformVersionBounds
 	builtin            bool   // builtin is based on if the action was in the actions map when it was first initialized.
+	official           bool   // Only the official compiler declares it (official_actions.go).
 	includeCategory    string // Standard action include category ('actions/<cat>') that declared this definition; "" for builtin/Go-defined actions and basic actions that never require an include.
 }
 
@@ -1588,12 +1590,31 @@ func collectToggleSetAction(doc selfDoc) {
 func collectAdditionalParams() (params map[string]interface{}) {
 	if char == '{' {
 		advance()
-		var dict = collectDictionary()
-		handleRawParams(dict.(map[string]interface{}))
-		return dict.(map[string]interface{})
+		// Shortcuts stores whole numbers as integers, and reading them as JSON made them decimal.
+		var dict = restoreIntegers(collectDictionary()).(map[string]interface{})
+		handleRawParams(dict)
+		return dict
 	}
 
 	return
+}
+
+func restoreIntegers(value any) any {
+	switch value := value.(type) {
+	case float64:
+		if value == math.Trunc(value) {
+			return int(value)
+		}
+	case map[string]any:
+		for key := range value {
+			value[key] = restoreIntegers(value[key])
+		}
+	case []any:
+		for index := range value {
+			value[index] = restoreIntegers(value[index])
+		}
+	}
+	return value
 }
 
 var docCommentRegex = regexp.MustCompile(`^\[Doc]: ?(?:\[(.*?)])?\s(.*?)?(?:: (.*?))?$`)

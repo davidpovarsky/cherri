@@ -5,7 +5,9 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -13,9 +15,11 @@ import (
 // definitions have a typed codec or explicit local-configuration grammar.
 // Authoring availability does not assert on-device event execution.
 type NativeTriggerSpec struct {
-	Identifier                    string
-	EventKey                      string
-	Events                        []string
+	Identifier string
+	EventKey   string
+	Events     []string
+	// EventValues are the stored values of events that are not stored by name.
+	EventValues                   map[string]string
 	AppKey                        string
 	DiscoveredKeys                []string
 	Authorable                    bool
@@ -57,7 +61,9 @@ var NativeTriggerSpecs = map[string]NativeTriggerSpec{
 	"workout":          {Identifier: "WFWorkoutTrigger", EventKey: "WFWorkoutEvent", Events: []string{"start", "end", "both"}, DiscoveredKeys: []string{"WFWorkoutTypes"}, Authorable: true},
 	"file":             {Identifier: "WFFileTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true, InputName: "FileInput", InputContentItemClass: "WFGenericFileContentItem"},
 	"folder":           {Identifier: "WFFolderTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true},
-	"diskMount":        {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true, InputName: "DiskMountInput", InputContentItemClass: "WFDiskContentItem"},
+	// The posture of a folding iPhone. No runtime of ours has the trigger; the values are those of upstream Cherri.
+	"duo":       {Identifier: "WFMultiTaskingArrangementTrigger", EventKey: "WFArrangementMode", Events: []string{"open", "closed", "both"}, EventValues: map[string]string{"open": "ModeA", "closed": "ModeB", "both": "Any"}, Authorable: true},
+	"diskMount": {Identifier: "WFDiskMountTrigger", DiscoveredKeys: []string{"__legacy_parameter__"}, Authorable: true, RequiresOnDeviceConfiguration: true, InputName: "DiskMountInput", InputContentItemClass: "WFDiskContentItem"},
 }
 
 func init() {
@@ -89,6 +95,38 @@ func IsLegacyShorthandTriggerFamily(family string) bool {
 		return true
 	}
 	return false
+}
+
+// officialTriggerNames are the triggers that upstream Cherri names differently.
+var officialTriggerNames = map[string]string{"charger": "charging", "carplay": "carPlay"}
+
+// OfficialTriggerShorthand reads the trigger syntax of upstream Cherri that is
+// not already Legacy syntax here, so its source also compiles with this
+// compiler. It returns the family and its arguments as a JSON object, or
+// arguments unchanged when they are something else.
+func OfficialTriggerShorthand(name, arguments string) (family string, object string) {
+	family = name
+	if known, renamed := officialTriggerNames[name]; renamed {
+		family = known
+	}
+	var value = strings.TrimSpace(arguments)
+	if family == "battery" && value != "" {
+		var comparison = map[byte]string{'>': "rises_above", '<': "falls_below"}[value[0]]
+		var level, err = strconv.ParseFloat(strings.TrimSpace(value[1:]), 64)
+		if comparison != "" && err == nil {
+			// Upstream stores a comparison with the same offset as a plain level.
+			return family, fmt.Sprintf(`{"level":%v,"comparison":%q}`, level-0.01, comparison)
+		}
+		return family, arguments
+	}
+	if family == "duo" && value == "either" {
+		value = "both"
+	}
+	var spec, _ = lookupNativeTriggerSpec(family)
+	if !IsLegacyShorthandTriggerFamily(family) && slices.Contains(spec.Events, value) {
+		return family, fmt.Sprintf(`{"event":%q}`, value)
+	}
+	return family, arguments
 }
 
 func SupportedTriggerFamilies() string {
@@ -151,6 +189,9 @@ func BuildNativeTriggerParameters(family string, args map[string]any) (map[strin
 		}
 		if !found {
 			return nil, fmt.Errorf("invalid %s event %q; expected %s", family, event, strings.Join(spec.Events, ", "))
+		}
+		if value, named := spec.EventValues[event]; named {
+			event = value
 		}
 		params[spec.EventKey] = event
 	}

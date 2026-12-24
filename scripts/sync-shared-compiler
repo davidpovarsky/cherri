@@ -1,6 +1,9 @@
 #!/bin/sh
-# Writes the actions and triggers of this compiler into compat/cherri-3.0.
-# Run it after changing either; TestSharedCompilerCatalogIsCurrent fails until then.
+# Writes the actions and triggers of this compiler into compat/cherri-3.0, and
+# the actions that only that one declares into official_actions.json here. Run it
+# after changing either or updating the vendored copy. Until then
+# TestSharedCompilerCatalogIsCurrent, or TestOfficialActionsAreShared there, fails.
 set -eu
 cd "$(dirname "$0")/.."
 UPDATE_SHARED_COMPILER=1 go test -count=1 -run '^TestSharedCompilerCatalogIsCurrent$' .
+(cd compat/cherri-3.0 && UPDATE_SHARED_COMPILER=1 GOWORK=off go test -count=1 -run '^TestOfficialActionsAreShared$' .)

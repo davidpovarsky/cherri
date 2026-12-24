@@ -338,7 +338,7 @@ func sharedActionDeclarations(t *testing.T) []byte {
 	out.WriteString(sharedCompilerHeader + "package main\n\nvar sharedDeclaredActions = map[string]*actionDefinition{\n")
 	for _, name := range slices.Sorted(maps.Keys(actions)) {
 		var definition = actions[name]
-		if goDefined[name] == definition || isDebugStdlibMacro(name) {
+		if goDefined[name] == definition || definition.official || isDebugStdlibMacro(name) {
 			continue
 		}
 		if definition.check != nil || definition.makeParams != nil || definition.appendParamsFunc != nil || definition.decomp != nil {
@@ -350,6 +350,9 @@ func sharedActionDeclarations(t *testing.T) []byte {
 	}
 	out.WriteString("}\n\nvar sharedEnumerations = map[string][]string{\n")
 	for _, name := range slices.Sorted(maps.Keys(enumerations)) {
+		if strings.HasPrefix(name, "official") {
+			continue
+		}
 		fmt.Fprintf(&out, "%q: %#v,\n", name, enumerations[name])
 	}
 	out.WriteString("}\n")

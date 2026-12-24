@@ -788,6 +788,9 @@ var identifierMap map[string][]actionValue
 func mapSplitActions() {
 	identifierMap = make(map[string][]actionValue)
 	for identifier, action := range actions {
+		if action.onlyOfficialName(actions) {
+			continue
+		}
 		var ident = action.identifier
 		if action.identifier == "" {
 			ident = identifier
@@ -3090,7 +3093,7 @@ func rebuildMatchActionCache() {
 	byID := make(map[string]matchActionCacheEntry, len(sortedCalls)*2)
 	for _, call := range sortedCalls {
 		def := actions[call]
-		if def == nil {
+		if def == nil || def.onlyOfficialName(actions) {
 			continue
 		}
 		var identifier = strings.ToLower(call)

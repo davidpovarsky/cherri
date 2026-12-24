@@ -1,0 +1,885 @@
+{
+  "actions": {
+    "addListItem": {
+      "title": "Add List Item",
+      "description": "Returns a new list with `item` added to the end of `list`. The original `list` does not change.",
+      "subcategory": "Lists",
+      "identifier": "is.workflow.actions.additemtolist",
+      "parameters": [
+        {
+          "name": "list",
+          "type": "variable",
+          "key": "WFListVariable"
+        },
+        {
+          "name": "item",
+          "type": "text",
+          "key": "WFListItem"
+        }
+      ],
+      "output": "array",
+      "minVersion": 27
+    },
+    "addWorldClock": {
+      "title": "Add City",
+      "description": "Adds `city` to the world clock.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.AddWorldClockIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "AddWorldClockIntent",
+      "parameters": [
+        {
+          "name": "city",
+          "type": "text"
+        },
+        {
+          "name": "showWhenRun",
+          "type": "bool",
+          "key": "OpenWhenRun",
+          "default": true,
+          "optional": true
+        }
+      ],
+      "logic": true
+    },
+    "appendDropboxFile": {
+      "title": "Append to Dropbox File",
+      "description": "Append text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.",
+      "identifier": "is.workflow.actions.dropbox.appendfile",
+      "parameters": [
+        {
+          "name": "filePath",
+          "type": "text",
+          "key": "WFFilePath"
+        },
+        {
+          "name": "input",
+          "type": "text",
+          "key": "WFInput"
+        },
+        {
+          "name": "onNewLine",
+          "type": "bool",
+          "key": "WFAppendOnNewLine",
+          "default": false,
+          "optional": true
+        }
+      ]
+    },
+    "appendNoteSection": {
+      "title": "Append Note Section",
+      "description": "Append text to the `section` of a note.",
+      "subcategory": "Notes",
+      "identifier": "is.workflow.actions.appendnote",
+      "intentName": "Notes",
+      "bundle": "com.apple.Notes",
+      "intent": "AppendToNoteLinkAction",
+      "parameters": [
+        {
+          "name": "note",
+          "type": "text",
+          "key": "WFNote"
+        },
+        {
+          "name": "section",
+          "type": "text",
+          "key": "section"
+        },
+        {
+          "name": "input",
+          "type": "text",
+          "key": "WFInput"
+        }
+      ],
+      "fixed": {
+        "ignoreWhitespace": true,
+        "interpretAsMarkdown": true
+      }
+    },
+    "cancelTimer": {
+      "title": "Cancel Timer",
+      "description": "Cancels the current timer.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.CancelTimerIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "CancelTimerIntent",
+      "nonMacOnly": true
+    },
+    "deleteAlbums": {
+      "title": "Delete Albums",
+      "description": "Delete albums.",
+      "identifier": "com.apple.mobileslideshow.DeleteAlbumsIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "DeleteAlbumsIntent",
+      "parameters": [
+        {
+          "name": "albums",
+          "type": "variable",
+          "key": "entities"
+        }
+      ],
+      "minVersion": 27
+    },
+    "deleteRemindersGroups": {
+      "title": "Delete Reminders Groups",
+      "description": "Delete groups of reminders lists. Delete sublists also deletes the lists inside the groups.",
+      "subcategory": "Reminders",
+      "identifier": "com.apple.reminders.DeleteRemindersListGroupsAppIntent",
+      "intentName": "Reminders",
+      "bundle": "com.apple.reminders",
+      "intent": "DeleteRemindersListGroupsAppIntent",
+      "parameters": [
+        {
+          "name": "groups",
+          "type": "variable",
+          "key": "entities"
+        },
+        {
+          "name": "deleteSublists",
+          "type": "bool",
+          "key": "deleteSublists",
+          "optional": true
+        }
+      ],
+      "minVersion": 27
+    },
+    "deleteRemindersSections": {
+      "title": "Delete Reminders Sections",
+      "description": "Delete sections of a reminders list. Delete reminders also deletes the reminders inside the sections.",
+      "subcategory": "Reminders",
+      "identifier": "com.apple.reminders.DeleteSectionsAppIntent",
+      "intentName": "Reminders",
+      "bundle": "com.apple.reminders",
+      "intent": "DeleteSectionsAppIntent",
+      "parameters": [
+        {
+          "name": "sections",
+          "type": "variable",
+          "key": "entities"
+        },
+        {
+          "name": "deleteReminders",
+          "type": "bool",
+          "key": "deleteReminders",
+          "optional": true
+        }
+      ],
+      "minVersion": 27
+    },
+    "dictionary": {
+      "title": "Dictionary",
+      "description": "Make a dictionary from `items`. Use this to bind an import question to a dictionary, otherwise a dictionary literal should be used.",
+      "subcategory": "Dictionaries",
+      "identifier": "is.workflow.actions.dictionary",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "dictionary",
+          "key": "WFItems"
+        }
+      ],
+      "output": "dictionary"
+    },
+    "enhancePhotos": {
+      "title": "Enhance Photos",
+      "description": "Auto enhance photos.",
+      "identifier": "com.apple.mobileslideshow.EnhanceIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "EnhanceIntent",
+      "parameters": [
+        {
+          "name": "photos",
+          "type": "variable",
+          "key": "assets"
+        }
+      ],
+      "minVersion": 27
+    },
+    "favoritePhotos": {
+      "title": "Favorite Photos",
+      "description": "Add photos to Favorites.",
+      "identifier": "com.apple.mobileslideshow.FavoriteAssetsIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "FavoriteAssetsIntent",
+      "parameters": [
+        {
+          "name": "photos",
+          "type": "variable",
+          "key": "assets"
+        }
+      ],
+      "minVersion": 27
+    },
+    "findAlbums": {
+      "title": "Find Albums",
+      "description": "Find albums, optionally ordered by creation date and limited.",
+      "identifier": "com.apple.mobileslideshow.AlbumEntity",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "AlbumEntity",
+      "parameters": [
+        {
+          "name": "orderBy",
+          "type": "text",
+          "key": "WFContentItemSortOrder",
+          "enum": "albumOrderings",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "key": "WFContentItemLimitNumber",
+          "optional": true
+        }
+      ],
+      "minVersion": 27,
+      "logic": true
+    },
+    "findVPNs": {
+      "title": "Find VPNs",
+      "description": "Find VPNs, optionally sorted and limited.",
+      "subcategory": "VPN",
+      "identifier": "is.workflow.actions.filter.vpns",
+      "parameters": [
+        {
+          "name": "sortBy",
+          "type": "text",
+          "key": "WFContentItemSortProperty",
+          "enum": "vpnSortBy",
+          "optional": true
+        },
+        {
+          "name": "orderBy",
+          "type": "text",
+          "key": "WFContentItemSortOrder",
+          "enum": "abcSortOrder",
+          "optional": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "key": "WFContentItemLimitNumber",
+          "optional": true
+        }
+      ],
+      "minVersion": 27,
+      "logic": true
+    },
+    "getCityTime": {
+      "title": "Get City Time",
+      "description": "Returns the current time in `city`.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.GetTimeForCityIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "GetTimeForCityIntent",
+      "parameters": [
+        {
+          "name": "city",
+          "type": "text"
+        }
+      ],
+      "output": "text",
+      "logic": true
+    },
+    "getCurrentTimerDetail": {
+      "title": "Get Current Timer Detail",
+      "description": "Returns the total duration or the remaining time of the current timer.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.mobiletimer.GetCurrentTimerDetailsIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.mobiletimer",
+      "intent": "GetCurrentTimerDetailsIntent",
+      "parameters": [
+        {
+          "name": "detail",
+          "type": "text",
+          "key": "mode",
+          "enum": "currentTimerDetail"
+        }
+      ],
+      "output": "variable",
+      "nonMacOnly": true
+    },
+    "getCurrentVPN": {
+      "title": "Get Current VPN",
+      "description": "Get the VPN that is currently connected.",
+      "subcategory": "VPN",
+      "identifier": "is.workflow.actions.vpn.get",
+      "minVersion": 27
+    },
+    "getVisibleApps": {
+      "title": "Get Current Visible App",
+      "description": "Get the current visible apps.",
+      "identifier": "is.workflow.actions.getcurrentapp",
+      "fixed": {
+        "WFVisibleAppScope": "Visible"
+      },
+      "minVersion": 26
+    },
+    "hidePhotos": {
+      "title": "Hide Photos",
+      "description": "Hide photos.",
+      "identifier": "com.apple.mobileslideshow.HideAssetsIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "HideAssetsIntent",
+      "parameters": [
+        {
+          "name": "photos",
+          "type": "variable",
+          "key": "assets"
+        }
+      ],
+      "minVersion": 27
+    },
+    "homeLocation": {
+      "title": "Home Location",
+      "description": "Get the home location of whoever runs the shortcut.",
+      "identifier": "is.workflow.actions.location",
+      "fixed": {
+        "WFLocation": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 4,
+                "WFKey": {
+                  "Value": {
+                    "string": "isHomeLocation"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": true,
+                  "WFSerializationType": "WFNumberSubstitutableState"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      },
+      "minVersion": 27,
+      "nonMacOnly": true
+    },
+    "insertListItem": {
+      "title": "Insert List Item",
+      "description": "Returns a new list with `item` added to `list` at `index`. The original `list` does not change.",
+      "subcategory": "Lists",
+      "identifier": "is.workflow.actions.additemtolist",
+      "parameters": [
+        {
+          "name": "list",
+          "type": "variable",
+          "key": "WFListVariable"
+        },
+        {
+          "name": "item",
+          "type": "text",
+          "key": "WFListItem"
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "key": "WFItemIndex"
+        }
+      ],
+      "fixed": {
+        "WFInsertPosition": "Index"
+      },
+      "output": "array",
+      "minVersion": 27
+    },
+    "lapStopwatch": {
+      "title": "Lap Stopwatch",
+      "description": "Laps the stopwatch.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.LapStopwatchIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "LapStopwatchIntent",
+      "parameters": [
+        {
+          "name": "showWhenRun",
+          "type": "bool",
+          "key": "OpenWhenRun",
+          "default": true,
+          "optional": true
+        }
+      ],
+      "nonMacOnly": true
+    },
+    "makeRemindersGroup": {
+      "title": "Make Reminders Group",
+      "description": "Make a group of reminders lists named `name`, optionally containing `lists`.",
+      "subcategory": "Reminders",
+      "identifier": "com.apple.reminders.CreateGroupAppIntent",
+      "intentName": "Reminders",
+      "bundle": "com.apple.reminders",
+      "intent": "CreateGroupAppIntent",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "text",
+          "key": "name"
+        },
+        {
+          "name": "lists",
+          "type": "variable",
+          "key": "lists",
+          "optional": true
+        }
+      ],
+      "minVersion": 27
+    },
+    "makeRemindersSection": {
+      "title": "Make Reminders Section",
+      "description": "Make a section named `name`, optionally in `list`.",
+      "subcategory": "Reminders",
+      "identifier": "com.apple.reminders.CreateSectionAppIntent",
+      "intentName": "Reminders",
+      "bundle": "com.apple.reminders",
+      "intent": "CreateSectionAppIntent",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "text",
+          "key": "name"
+        },
+        {
+          "name": "list",
+          "type": "variable",
+          "key": "list",
+          "optional": true
+        }
+      ],
+      "minVersion": 27
+    },
+    "openAlarm": {
+      "title": "Open Alarm",
+      "description": "Opens `alarm` in the Clock app.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.OpenAlarmIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "OpenAlarmIntent",
+      "parameters": [
+        {
+          "name": "alarm",
+          "type": "variable",
+          "key": "target"
+        }
+      ]
+    },
+    "openClockTab": {
+      "title": "Open Clock Tab",
+      "description": "Opens `tab` in the Clock app.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.OpenTab",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "OpenTab",
+      "parameters": [
+        {
+          "name": "tab",
+          "type": "text",
+          "key": "tab",
+          "enum": "clockTab"
+        }
+      ]
+    },
+    "openPhoto": {
+      "title": "Open Photo",
+      "description": "Open a photo in the Photos app.",
+      "identifier": "com.apple.mobileslideshow.OpenAssetIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "OpenAssetIntent",
+      "parameters": [
+        {
+          "name": "photo",
+          "type": "variable",
+          "key": "target"
+        }
+      ],
+      "minVersion": 27
+    },
+    "pauseTimer": {
+      "title": "Pause Timer",
+      "description": "Pauses the current timer.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.PauseTimerIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "PauseTimerIntent",
+      "nonMacOnly": true
+    },
+    "prependDropboxFile": {
+      "title": "Prepend to Dropbox File",
+      "description": "Prepend text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.",
+      "identifier": "is.workflow.actions.dropbox.appendfile",
+      "parameters": [
+        {
+          "name": "filePath",
+          "type": "text",
+          "key": "WFFilePath"
+        },
+        {
+          "name": "input",
+          "type": "text",
+          "key": "WFInput"
+        },
+        {
+          "name": "onNewLine",
+          "type": "bool",
+          "key": "WFAppendOnNewLine",
+          "default": false,
+          "optional": true
+        }
+      ],
+      "fixed": {
+        "WFAppendFileWriteMode": "Prepend"
+      }
+    },
+    "prependListItem": {
+      "title": "Prepend List Item",
+      "description": "Returns a new list with `item` added to the beginning of `list`. The original `list` does not change.",
+      "subcategory": "Lists",
+      "identifier": "is.workflow.actions.additemtolist",
+      "parameters": [
+        {
+          "name": "list",
+          "type": "variable",
+          "key": "WFListVariable"
+        },
+        {
+          "name": "item",
+          "type": "text",
+          "key": "WFListItem"
+        }
+      ],
+      "fixed": {
+        "WFInsertPosition": "Beginning"
+      },
+      "output": "array",
+      "minVersion": 27
+    },
+    "prependNoteSection": {
+      "title": "Prepend Note Section",
+      "description": "Prepend text to the `section` of a note.",
+      "subcategory": "Notes",
+      "identifier": "is.workflow.actions.appendnote",
+      "intentName": "Notes",
+      "bundle": "com.apple.Notes",
+      "intent": "AppendToNoteLinkAction",
+      "parameters": [
+        {
+          "name": "note",
+          "type": "text",
+          "key": "WFNote"
+        },
+        {
+          "name": "section",
+          "type": "text",
+          "key": "section"
+        },
+        {
+          "name": "input",
+          "type": "text",
+          "key": "WFInput"
+        }
+      ],
+      "fixed": {
+        "ignoreWhitespace": true,
+        "interpretAsMarkdown": true,
+        "operation": "prepend"
+      }
+    },
+    "removeWorldClock": {
+      "title": "Remove City",
+      "description": "Removes `cities`, an array of city names, from the world clock.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.RemoveWorldClockIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "RemoveWorldClockIntent",
+      "parameters": [
+        {
+          "name": "cities",
+          "type": "array"
+        },
+        {
+          "name": "showWhenRun",
+          "type": "bool",
+          "key": "OpenWhenRun",
+          "default": true,
+          "optional": true
+        }
+      ],
+      "logic": true
+    },
+    "resetStopwatch": {
+      "title": "Reset Stopwatch",
+      "description": "Resets the stopwatch.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.ResetStopwatchIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "ResetStopwatchIntent",
+      "parameters": [
+        {
+          "name": "showWhenRun",
+          "type": "bool",
+          "key": "OpenWhenRun",
+          "default": true,
+          "optional": true
+        }
+      ],
+      "nonMacOnly": true
+    },
+    "resumeTimer": {
+      "title": "Resume Timer",
+      "description": "Resumes the current timer.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.clock.ResumeTimerIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.clock",
+      "intent": "ResumeTimerIntent",
+      "nonMacOnly": true
+    },
+    "scanCode": {
+      "title": "Scan QR or Barcode",
+      "description": "Scan a QR code or barcode using the camera.",
+      "subcategory": "QR Code",
+      "identifier": "is.workflow.actions.scanbarcode",
+      "output": "variable"
+    },
+    "scanCodeInImage": {
+      "title": "Scan QR or Barcode in Image",
+      "description": "Scan a QR code or barcode in `image`.",
+      "subcategory": "QR Code",
+      "identifier": "is.workflow.actions.scanbarcode",
+      "parameters": [
+        {
+          "name": "image",
+          "type": "variable",
+          "key": "imageFile"
+        }
+      ],
+      "fixed": {
+        "WFScanCodeActionMode": 1
+      },
+      "output": "variable"
+    },
+    "selectDropboxFile": {
+      "title": "Select Dropbox File",
+      "description": "Prompt the user to select one or optionally multiple files from Dropbox, starting at `initialPath`. Requires user to setup Dropbox account in Shortcuts app.",
+      "identifier": "is.workflow.actions.dropbox.open",
+      "parameters": [
+        {
+          "name": "initialPath",
+          "type": "text",
+          "key": "WFGetFileInitialDirectoryPath",
+          "optional": true
+        },
+        {
+          "name": "selectMultiple",
+          "type": "bool",
+          "key": "SelectMultiple",
+          "default": false,
+          "optional": true
+        }
+      ],
+      "fixed": {
+        "WFShowFilePicker": true
+      }
+    },
+    "setAlarmVolume": {
+      "title": "Set Alarm Volume",
+      "description": "Set the volume of alarms and timers.",
+      "identifier": "is.workflow.actions.setvolume",
+      "parameters": [
+        {
+          "name": "volume",
+          "type": "float",
+          "key": "WFVolume"
+        }
+      ],
+      "fixed": {
+        "WFVolumeSetting": "Alarms & Timers"
+      },
+      "minVersion": 27,
+      "nonMacOnly": true
+    },
+    "setAlertVolume": {
+      "title": "Set Alert Volume",
+      "description": "Set the volume of alerts and system sounds.",
+      "identifier": "is.workflow.actions.setvolume",
+      "parameters": [
+        {
+          "name": "volume",
+          "type": "float",
+          "key": "WFVolume"
+        }
+      ],
+      "fixed": {
+        "WFVolumeSetting": "Alerts & System Sounds"
+      },
+      "minVersion": 27,
+      "nonMacOnly": true
+    },
+    "setRingtoneVolume": {
+      "title": "Set Ringtone Volume",
+      "identifier": "is.workflow.actions.setvolume",
+      "parameters": [
+        {
+          "name": "volume",
+          "type": "float",
+          "key": "WFVolume"
+        }
+      ],
+      "fixed": {
+        "WFVolumeSetting": "Ringtone"
+      }
+    },
+    "toggleSleepAlarm": {
+      "title": "Toggle Sleep Alarm",
+      "description": "Skips, unskips or toggles the next sleep alarm. Requires a Sleep schedule set up in the Health app.",
+      "subcategory": "Clock",
+      "identifier": "com.apple.mobiletimer.EditSleepAlarmIntent",
+      "intentName": "Clock",
+      "bundle": "com.apple.mobiletimer",
+      "intent": "EditSleepAlarmIntent",
+      "parameters": [
+        {
+          "name": "operation",
+          "type": "text",
+          "key": "operation",
+          "enum": "sleepAlarmOperation"
+        }
+      ],
+      "nonMacOnly": true
+    },
+    "unenhancePhotos": {
+      "title": "Unenhance Photos",
+      "description": "Remove the auto enhancement from photos.",
+      "identifier": "com.apple.mobileslideshow.EnhanceIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "EnhanceIntent",
+      "parameters": [
+        {
+          "name": "photos",
+          "type": "variable",
+          "key": "assets"
+        }
+      ],
+      "fixed": {
+        "enabled": 0
+      },
+      "minVersion": 27
+    },
+    "unfavoritePhotos": {
+      "title": "Unfavorite Photos",
+      "description": "Remove photos from Favorites.",
+      "identifier": "com.apple.mobileslideshow.FavoriteAssetsIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "FavoriteAssetsIntent",
+      "parameters": [
+        {
+          "name": "photos",
+          "type": "variable",
+          "key": "assets"
+        }
+      ],
+      "fixed": {
+        "action": "unfavorite"
+      },
+      "minVersion": 27
+    },
+    "unhidePhotos": {
+      "title": "Unhide Photos",
+      "description": "Unhide photos.",
+      "identifier": "com.apple.mobileslideshow.HideAssetsIntent",
+      "intentName": "Photos",
+      "bundle": "com.apple.mobileslideshow",
+      "intent": "HideAssetsIntent",
+      "parameters": [
+        {
+          "name": "photos",
+          "type": "variable",
+          "key": "assets"
+        }
+      ],
+      "fixed": {
+        "action": "unhide"
+      },
+      "minVersion": 27
+    },
+    "workLocation": {
+      "title": "Work Location",
+      "description": "Get the work location of whoever runs the shortcut.",
+      "identifier": "is.workflow.actions.location",
+      "fixed": {
+        "WFLocation": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 4,
+                "WFKey": {
+                  "Value": {
+                    "string": "isWorkLocation"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": true,
+                  "WFSerializationType": "WFNumberSubstitutableState"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      },
+      "minVersion": 27,
+      "nonMacOnly": true
+    }
+  },
+  "enumerations": {
+    "abcSortOrder": [
+      "A to Z",
+      "Z to A"
+    ],
+    "albumOrderings": [
+      "Oldest First",
+      "Latest First"
+    ],
+    "clockTab": [
+      "clock",
+      "alarm",
+      "stopwatch",
+      "timer"
+    ],
+    "currentTimerDetail": [
+      "duration",
+      "remainingTime"
+    ],
+    "sleepAlarmOperation": [
+      "skip",
+      "unskip",
+      "toggle"
+    ],
+    "vpnSortBy": [
+      "Name",
+      "Random",
+      "Server Address"
+    ]
+  }
+}

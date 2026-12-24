@@ -49,7 +49,12 @@ func collectSharedTrigger(name string) {
 		}
 	}
 
-	var arguments, err = schema.DecodeNativeTriggerArguments(family, strings.TrimSpace(collectUntil('\n')))
+	var object string
+	family, object = schema.OfficialTriggerShorthand(family, strings.TrimSpace(collectUntil('\n')))
+	if !strings.HasPrefix(object, "{") {
+		object = fmt.Sprintf("{\"event\": %q}", strings.TrimSpace(object))
+	}
+	var arguments, err = schema.DecodeNativeTriggerArguments(family, object)
 	if err != nil {
 		parserError(err.Error())
 	}

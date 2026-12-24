@@ -40,6 +40,11 @@ func DecodeNativeTrigger(identifier string, params map[string]any) (string, map[
 	}
 	if spec.EventKey != "" {
 		if event, present := params[spec.EventKey]; present {
+			for name, value := range spec.EventValues {
+				if event == value {
+					event = name
+				}
+			}
 			args["event"] = event
 		}
 	}

@@ -292,6 +292,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			}
 			family := parts[0]
 			argRest := strings.TrimSpace(rest[len(family):])
+			family, argRest = schema.OfficialTriggerShorthand(family, argRest)
 
 			if schema.TriggerFamilies[family] == "" {
 				addDiag(lineNum, 1, fmt.Sprintf("unknown trigger family %q; supported families: %s", family, schema.SupportedTriggerFamilies()))

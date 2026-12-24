@@ -43,14 +43,17 @@ func collectTrigger() {
 	if collectIdentifier == "" {
 		parserError("Expected trigger identifier")
 	}
+	var official string
+	collectIdentifier, official = schema.OfficialTriggerShorthand(collectIdentifier, strings.TrimPrefix(lookAheadUntil('\n'), " "))
 	checkTriggerIdentifier(collectIdentifier)
 
 	advance()
 
 	var triggerParams = make(map[string]any)
 	var authoredUUID string
-	if !schema.IsLegacyShorthandTriggerFamily(collectIdentifier) || strings.HasPrefix(strings.TrimSpace(lookAheadUntil('\n')), "{") {
-		args, err := schema.DecodeNativeTriggerArguments(collectIdentifier, strings.TrimSpace(collectUntil('\n')))
+	if !schema.IsLegacyShorthandTriggerFamily(collectIdentifier) || strings.HasPrefix(strings.TrimSpace(official), "{") {
+		collectUntil('\n')
+		args, err := schema.DecodeNativeTriggerArguments(collectIdentifier, strings.TrimSpace(official))
 		if err != nil {
 			parserError(err.Error())
 			return

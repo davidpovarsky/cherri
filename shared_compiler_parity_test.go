@@ -227,10 +227,9 @@ func sharedParityActions(t *testing.T, data []byte) any {
 			for _, key := range slices.Sorted(maps.Keys(value)) {
 				value[key] = normalize(value[key])
 			}
-		case int64:
-			return float64(value)
 		case uint64:
-			return float64(value)
+			// The same integer, read as signed or not depending on how it was written.
+			return int64(value)
 		}
 		return value
 	}
