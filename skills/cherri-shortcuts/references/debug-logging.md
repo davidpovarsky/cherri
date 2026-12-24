@@ -1,5 +1,40 @@
 # Cherri native object debugging & QA structured tracing
 
+## Checking a Shortcut without running it
+
+`cherri debug FILE.cherri` (or an unsigned `.shortcut` from any compiler) prints
+one JSON report. `scripts/build.sh` runs it on every build. Exit codes: 0 no
+errors, 1 errors, 2 unusable input.
+
+- `findings`: each fault with its action number, source line and code.
+- `runs`: a simulated run per scenario, and one for each branch the others did
+  not take. `steps` holds what went into and came out of each action.
+- `coverage.notRun`: actions no run reached.
+- `needsRealDevice`: results only a device, an app or the network can give. In
+  the steps they appear in ‹marks›, and they were not checked.
+
+`--scenarios=FILE.json` takes one scenario or a list. Unknown fields and unused
+samples are errors:
+
+```json
+[{
+  "name": "hot day",
+  "input": "text given to the Shortcut",
+  "answers": {"Name?": "Dana"},
+  "choices": {"Pick one": "Coffee"},
+  "samples": [{"action": "downloadURL", "output": {"temp": 35}}],
+  "expect": {"output": "DANA: 35", "shown": ["hot"], "values": {"temp": 35}}
+}]
+```
+
+Other fields: `clipboard`, `now`, `timeZone`, `stored`; `outputs` or `fail` in a
+sample; `outputContains` or `fails` in `expect`. A sample's `action` is a name,
+`line:7`, or the action's number in the report.
+
+`--release` checks the build the user receives, and rejects debugging actions
+that are still in it. The rest of this page is about recording values on a real
+device, for what the simulation cannot answer.
+
 ## Source of truth
 The user-provided iPadOS native Shortcut export (`משתני לוג-2`) demonstrates
 the exact dated native display chain:

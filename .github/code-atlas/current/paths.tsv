@@ -517,12 +517,15 @@ control_flow_matrix_test.go	23769	בדיקות
 copy_paste.go	2438	מימוש
 core_variant_test.go	7977	בדיקות
 date_field_codec.go	584	מימוש
+debug_cli_adapter.go	8948	מימוש
+debug_cli_test.go	5315	בדיקות
 debug_export.go	9909	מימוש
 debug_export_metadata.go	16805	מימוש
 debug_export_payload.go	7978	מימוש
 debug_export_source_events.go	7227	מימוש
 debug_labels.go	17403	מימוש
 debug_labels_test.go	32554	בדיקות
+debug_loop_scope.go	3545	מימוש
 debug_source_events.go	9683	מימוש
 debug_source_provenance.go	11446	מימוש
 debug_stdlib.go	54809	מימוש
@@ -533,6 +536,7 @@ decompile.go	105826	מימוש
 defects_repro_test.go	5227	בדיקות
 derived_uuid_test.go	13966	בדיקות
 docs.go	2668	מימוש
+docs/DECISIONS.md	837	תיעוד
 docs/agent-technical-reference.md	25040	תיעוד
 docs/ai-team/ASANA_POLICY.md	6473	תיעוד
 docs/ai-team/BRANCH_INTEGRATION.md	1042	תיעוד
@@ -1084,6 +1088,7 @@ internal/language/backend/scoped_measure_input_test.go	2530	בדיקות
 internal/language/backend/scoped_measure_test.go	2548	בדיקות
 internal/language/backend/scoped_measure_void_test.go	2251	בדיקות
 internal/language/backend/scoped_paginate.go	1142	מימוש
+internal/language/backend/statement_source.go	305	מימוש
 internal/language/backend/visual_source.go	1260	מימוש
 internal/language/enums/catalog.go	2868	מימוש
 internal/language/ir/ir.go	3725	מימוש
@@ -1416,6 +1421,15 @@ internal/shortcutcompare/testdata/numeric-lists/provenance.json	2609	משאבי�
 internal/shortcutcompare/testdata/numeric-lists/types-legacy.shortcut	6780	מודלים וחוזים
 internal/shortcutcompare/testdata/numeric-lists/types-provenance.json	3636	מודלים וחוזים
 internal/shortcutcompare/testdata/numeric-lists/types-v2.shortcut	7686	מודלים וחוזים
+internal/shortcutdebug/actions.go	48939	מימוש
+internal/shortcutdebug/condition.go	7693	מימוש
+internal/shortcutdebug/debug.go	16242	מימוש
+internal/shortcutdebug/debug_test.go	10209	בדיקות
+internal/shortcutdebug/engine.go	28083	מימוש
+internal/shortcutdebug/expression.go	3592	מימוש
+internal/shortcutdebug/program.go	12700	מימוש
+internal/shortcutdebug/static.go	6314	מימוש
+internal/shortcutdebug/values.go	11084	מימוש
 internal/shortcuttemplates/COVERAGE.md	5201	תיעוד
 internal/shortcuttemplates/catalog.go	2413	מימוש
 internal/shortcuttemplates/catalog.json	170658	משאבים ונכסים
@@ -2379,6 +2393,7 @@ shortcuts/mot_getroutes_raw.plist	34076	בנייה וכלים
 signing.go	30298	מימוש
 signing_test.go	16178	בדיקות
 simulator_qa_oracle.go	19470	מימוש
+skill_debug_test.go	2770	בדיקות
 skills/cherri-shortcuts/SKILL.md	14412	תיעוד
 skills/cherri-shortcuts/agents/openai.yaml	112	בנייה וכלים
 skills/cherri-shortcuts/compatibility-manifest.json	724	משאבים ונכסים
@@ -2405,6 +2420,7 @@ skills/cherri-shortcuts/scripts/test-compatibility-isolation.sh	7626	מימוש
 skills/cherri-shortcuts/scripts/test-compiler-pair.sh	1912	מימוש
 skills/cherri-shortcuts/scripts/test-json-boundary.sh	7479	מימוש
 standard_action_source_adapter.go	6799	מימוש
+statement_lines.go	2165	מימוש
 statistics_native_contract_test.go	3018	בדיקות
 stdfunc.cherri	606	משאבים ונכסים
 tagged_native_input_boundary.go	16175	מימוש

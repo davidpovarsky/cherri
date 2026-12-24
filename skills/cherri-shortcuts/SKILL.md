@@ -104,11 +104,23 @@ sh "$SKILL_DIR/scripts/build.sh" official3.cherri staged.shortcut --unsigned --c
 sh "$SKILL_DIR/scripts/build.sh" source.cherri output.shortcut --unsigned
 ```
 
+   Every build also debugs the whole Shortcut, without being asked, and writes
+   `output.debug.json` next to the result: broken references and blocks, and a
+   simulated run through every branch with the input and output of each step.
+   Read it each time. Fix every `error`, look into every `warning`, and compare
+   the outputs with what the user asked for. Values in ‹marks› can only come
+   from a device; give samples and expected results with `--scenarios=FILE.json`.
+   See [debugging](references/debug-logging.md).
+
 7. If compilation fails, read the compiler diagnostic code (e.g. `E_UNKNOWN_ARGUMENT`, `E_ARGUMENT_TYPE`, `E_MISSING_ARGUMENT`), search the relevant action/docs, edit the source, and retry. Never claim success without a successful compiler exit.
 8. For final delivery, sign explicitly through Cherri remote signing (Shortcuty Sign / HubSign) unless the user asks for unsigned output:
 ```sh
 sh "$SKILL_DIR/scripts/build.sh" source.cherri output.shortcut --signed
 ```
+
+   The signed build is clean: debugging calls are left out, and signing stops
+   when debugging finds an error or a debugging action remains. For an unsigned
+   delivery, pass `--unsigned --release` to get the same clean build.
 
 9. Verify a signed result starts with `AEA1`. The build wrapper performs this format check automatically; it does not establish successful Apple import or execution.
 10. Return both the `.cherri` source and final `.shortcut` when practical so the workflow remains editable and reproducible.

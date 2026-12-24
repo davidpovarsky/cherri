@@ -4,17 +4,20 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 . "$SCRIPT_DIR/common.sh"
 
 if [ "$#" -lt 1 ]; then
-  echo "Usage: build.sh SOURCE.cherri [OUTPUT.shortcut] [--signed|--unsigned] [--compiler=v2|--compiler=upstream-2.4|--compiler=upstream-3.0] [--contacts|--anyone] [--original=ORIGINAL.plist --allowed-delta=POLICY.json]" >&2
+  echo "Usage: build.sh SOURCE.cherri [OUTPUT.shortcut] [--signed|--unsigned [--release]] [--compiler=v2|--compiler=upstream-2.4|--compiler=upstream-3.0] [--contacts|--anyone] [--original=ORIGINAL.plist --allowed-delta=POLICY.json] [--scenarios=FILE.json] [--allow-debug-errors]" >&2
   exit 2
 fi
 SOURCE=$1
 shift
 OUTPUT=""
 MODE=signed
+RELEASE=0
 COMPILER=v2
 SHARE=anyone
 ORIGINAL=""
 POLICY=""
+SCENARIOS=""
+ALLOW_DEBUG_ERRORS=0
 
 if [ "$#" -gt 0 ]; then
   case "$1" in
@@ -27,14 +30,21 @@ for arg in "$@"; do
     --compiler=v2|--compiler=upstream-2.4|--compiler=upstream-3.0) COMPILER=${arg#--compiler=} ;;
     --signed) MODE=signed ;;
     --unsigned) MODE=unsigned ;;
+    --release) RELEASE=1 ;;
     --contacts) SHARE=contacts ;;
     --anyone) SHARE=anyone ;;
     --original=*) ORIGINAL=${arg#--original=} ;;
     --allowed-delta=*) POLICY=${arg#--allowed-delta=} ;;
+    --scenarios=*) SCENARIOS=${arg#--scenarios=} ;;
+    --allow-debug-errors) ALLOW_DEBUG_ERRORS=1 ;;
     *) echo "Unknown option: $arg" >&2; exit 2 ;;
   esac
 done
 
+# What the user installs is always clean.
+[ "$MODE" = unsigned ] || RELEASE=1
+
+[ -z "$SCENARIOS" ] || [ -f "$SCENARIOS" ] || { echo "Scenarios not found: $SCENARIOS" >&2; exit 1; }
 [ -f "$SOURCE" ] || { echo "Source not found: $SOURCE" >&2; exit 1; }
 SOURCE_DIR=$(CDPATH= cd -- "$(dirname -- "$SOURCE")" && pwd)
 SOURCE_ABS="$SOURCE_DIR/$(basename -- "$SOURCE")"
@@ -104,6 +114,8 @@ else
   # did not load native workflow provenance (including through local modules).
   # The decision comes from actual lowering, independent of source formatting.
   set -- compile "$SOURCE_ABS" --skip-sign "--output=$UNSIGNED" --no-ansi
+  # Debugging calls belong to the versions an agent tests, never to the one the user installs.
+  [ "$RELEASE" = 0 ] || set -- "$@" --build-profile=release
   if [ "$MODE" = signed ] && [ -z "$ORIGINAL" ]; then
     set -- "$@" --require-authored-workflow
   fi
@@ -129,6 +141,38 @@ fi
 if ! GATE_RESULT=$(json_file_is_valid_object "$GATE" ok project) || [ "$GATE_RESULT" != '{"ok":true}' ]; then
   echo "[CHERRI_EDIT_GATE_FAILED] Comparison returned no successful structured receipt." >&2
   exit 1
+fi
+
+# Every build is debugged. An installed compiler older than the debugger still
+# builds, and says that this check did not run.
+if "$CHERRI_BIN_RESOLVED" debug 2>&1 | grep -q CHERRI_DEBUG_USAGE; then
+  REPORT="$STAGE/debug.json"
+  if [ "$COMPILER" = v2 ]; then set -- debug "$SOURCE_ABS"; else set -- debug "$UNSIGNED"; fi
+  [ -z "$SCENARIOS" ] || set -- "$@" "--scenarios=$SCENARIOS"
+  DEBUG_CODE=0
+  "$CHERRI_BIN_RESOLVED" "$@" > "$REPORT" || DEBUG_CODE=$?
+  [ "$DEBUG_CODE" -le 1 ] || { echo "[CHERRI_DEBUG_FAILED] The debugger could not read its input." >&2; exit "$DEBUG_CODE"; }
+  mv -f "$REPORT" "${OUTPUT_ABS%.*}.debug.json"
+  if [ "$DEBUG_CODE" = 0 ]; then
+    echo "Debugged. Read every step, output and warning: ${OUTPUT_ABS%.*}.debug.json" >&2
+  else
+    echo "[CHERRI_DEBUG_ERRORS] Debugging found errors: ${OUTPUT_ABS%.*}.debug.json" >&2
+    # An imported Shortcut may carry its author's own faults, so only new work is stopped.
+    if [ "$MODE" = signed ] && [ -z "$ORIGINAL" ] && [ "$ALLOW_DEBUG_ERRORS" = 0 ]; then
+      echo "Signing stopped. Fix them, or pass --allow-debug-errors when the simulation itself is wrong." >&2
+      exit 1
+    fi
+  fi
+  if [ "$RELEASE" = 1 ]; then
+    "$CHERRI_BIN_RESOLVED" debug "$UNSIGNED" --release > "$STAGE/release.json" || true
+    if grep -q E_DEBUG_LEFTOVER "$STAGE/release.json"; then
+      echo "[CHERRI_DEBUG_LEFTOVER] The final build still holds debugging actions." >&2
+      exit 1
+    fi
+  fi
+else
+  [ -z "$SCENARIOS" ] || { echo "The installed compiler cannot run scenarios. Update it with setup.sh." >&2; exit 2; }
+  echo "The installed compiler has no debugger, so only compilation was checked." >&2
 fi
 
 if [ "$MODE" = signed ]; then
