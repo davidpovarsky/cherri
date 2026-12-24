@@ -423,6 +423,12 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			validType: tokenType("variable"),
 			key:       "placemark",
 		}},
+		appIntent: appIntent{
+			name:                      "Weather",
+			bundleIdentifier:          "com.apple.weather",
+			appIntentIdentifier:       "AddSavedLocationIntent",
+			legacyAppleTeamIdentifier: true,
+		},
 		includeCategory: "location",
 	},
 	"adjustDate": {
@@ -2351,6 +2357,12 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
 		}},
+		appIntent: appIntent{
+			name:                      "Messages",
+			bundleIdentifier:          "com.apple.MobileSMS",
+			appIntentIdentifier:       "ConversationEntity",
+			legacyAppleTeamIdentifier: true,
+		},
 		includeCategory: "sharing",
 	},
 	"findEmail": {
@@ -2383,6 +2395,12 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
 		}},
+		appIntent: appIntent{
+			name:                      "Messages",
+			bundleIdentifier:          "com.apple.MobileSMS",
+			appIntentIdentifier:       "MessageEntity",
+			legacyAppleTeamIdentifier: true,
+		},
 		includeCategory: "sharing",
 	},
 	"flashlightOff": {
@@ -2781,7 +2799,13 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "getalarms",
 		overrideIdentifier: "com.apple.mobiletimer-framework.MobileTimerIntents.MTGetAlarmsIntent",
-		includeCategory:    "calendar",
+		appIntent: appIntent{
+			name:                      "Clock",
+			bundleIdentifier:          "com.apple.clock",
+			appIntentIdentifier:       "AlarmEntity",
+			legacyAppleTeamIdentifier: true,
+		},
+		includeCategory: "calendar",
 	},
 	"getAllWallpapers": {
 		doc: selfDoc{
@@ -3868,9 +3892,15 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "getmultitaskingmode",
 		overrideIdentifier: "com.apple.ShortcutsActions.GetMultitaskingModeAction",
-		outputType:         tokenType("text"),
-		minVersion:         float64(26),
-		includeCategory:    "settings",
+		appIntent: appIntent{
+			name:                      "ShortcutsActions",
+			bundleIdentifier:          "com.apple.ShortcutsActions",
+			appIntentIdentifier:       "GetMultitaskingModeAction",
+			legacyAppleTeamIdentifier: true,
+		},
+		outputType:      tokenType("text"),
+		minVersion:      float64(26),
+		includeCategory: "settings",
 	},
 	"getMusicDetail": {
 		doc: selfDoc{
@@ -3958,8 +3988,14 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "getorientation",
 		overrideIdentifier: "com.apple.ShortcutsActions.GetOrientationAction",
-		outputType:         tokenType("text"),
-		includeCategory:    "device",
+		appIntent: appIntent{
+			name:                      "ShortcutsActions",
+			bundleIdentifier:          "com.apple.ShortcutsActions",
+			appIntentIdentifier:       "GetOrientationAction",
+			legacyAppleTeamIdentifier: true,
+		},
+		outputType:      tokenType("text"),
+		includeCategory: "device",
 	},
 	"getParentDirectory": {
 		doc: selfDoc{
@@ -4020,7 +4056,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		identifier: "detect.phonenumber",
 		parameters: []parameterDefinition{parameterDefinition{
 			name:      "input",
-			validType: tokenType("variable"),
+			validType: tokenType("text"),
 			key:       "WFInput",
 		}},
 		outputType:      tokenType("array"),
@@ -4992,9 +5028,15 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "magnifierdescribe",
 		overrideIdentifier: "com.apple.Magnifier.DescribeThisIntent",
-		nonMacOnly:         true,
-		minVersion:         float64(18),
-		includeCategory:    "a11y",
+		appIntent: appIntent{
+			name:                      "Magnifier",
+			bundleIdentifier:          "com.apple.Magnifier",
+			appIntentIdentifier:       "DescribeThisIntent",
+			legacyAppleTeamIdentifier: true,
+		},
+		nonMacOnly:      true,
+		minVersion:      float64(18),
+		includeCategory: "a11y",
 	},
 	"magnifierPointAndSpeak": {
 		doc: selfDoc{
@@ -5004,9 +5046,15 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "magnifierpointandspeak",
 		overrideIdentifier: "com.apple.Magnifier.PointAndSpeakIntent",
-		nonMacOnly:         true,
-		minVersion:         float64(18),
-		includeCategory:    "a11y",
+		appIntent: appIntent{
+			name:                      "Magnifier",
+			bundleIdentifier:          "com.apple.Magnifier",
+			appIntentIdentifier:       "PointAndSpeakIntent",
+			legacyAppleTeamIdentifier: true,
+		},
+		nonMacOnly:      true,
+		minVersion:      float64(18),
+		includeCategory: "a11y",
 	},
 	"magnifierReader": {
 		doc: selfDoc{
@@ -5016,9 +5064,15 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "magnifierreader",
 		overrideIdentifier: "com.apple.Magnifier.ReaderModeIntent",
-		nonMacOnly:         true,
-		minVersion:         float64(18),
-		includeCategory:    "a11y",
+		appIntent: appIntent{
+			name:                      "Magnifier",
+			bundleIdentifier:          "com.apple.Magnifier",
+			appIntentIdentifier:       "ReaderModeIntent",
+			legacyAppleTeamIdentifier: true,
+		},
+		nonMacOnly:      true,
+		minVersion:      float64(18),
+		includeCategory: "a11y",
 	},
 	"makeArchive": {
 		doc: selfDoc{
@@ -6299,6 +6353,12 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			validType: tokenType("variable"),
 			key:       "entities",
 		}},
+		appIntent: appIntent{
+			name:                      "Weather",
+			bundleIdentifier:          "com.apple.weather",
+			appIntentIdentifier:       "RemoveSavedLocationIntent",
+			legacyAppleTeamIdentifier: true,
+		},
 		includeCategory: "location",
 	},
 	"rename": {
@@ -7003,6 +7063,12 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			validType: tokenType("text"),
 			key:       "searchPhrase",
 		}},
+		appIntent: appIntent{
+			name:                      "Shortcuts",
+			bundleIdentifier:          "com.apple.shortcuts",
+			appIntentIdentifier:       "SearchShortcutsAction",
+			legacyAppleTeamIdentifier: true,
+		},
 		minVersion:      float64(16.4),
 		includeCategory: "shortcuts",
 	},
@@ -8261,7 +8327,13 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 		},
 		identifier:         "showcontrolcenter",
 		overrideIdentifier: "com.apple.ShortcutsActions.ShowControlCenterAction",
-		includeCategory:    "device",
+		appIntent: appIntent{
+			name:                      "ShortcutsActions",
+			bundleIdentifier:          "com.apple.ShortcutsActions",
+			appIntentIdentifier:       "ShowControlCenterAction",
+			legacyAppleTeamIdentifier: true,
+		},
+		includeCategory: "device",
 	},
 	"showInCalendar": {
 		doc: selfDoc{

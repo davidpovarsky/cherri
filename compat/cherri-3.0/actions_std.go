@@ -695,19 +695,10 @@ var actions = map[string]*actionDefinition{
 			return
 		},
 		appendParamsFunc: func(args []actionArgument) (params map[string]any) {
-			if len(args) == 0 {
-				return map[string]any{}
-			}
-
-			if args[2].value != nil {
-				params = map[string]any{
-					"WFContentItemLimitEnabled": true,
-				}
-			}
-			return
+			return limitEnabledParams(args, 2)
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			if args[1].value != nil {
+			if len(args) > 1 && args[1].value != nil && args[0].value != nil {
 				var alphabetic = []string{"Title", "App Name", "Name", "Random"}
 				var numeric = []string{"Width", "Height", "X Position", "Y Position", "Window Index"}
 				var sortBy = getArgValue(args[0]).(string)

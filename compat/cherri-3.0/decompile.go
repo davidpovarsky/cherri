@@ -1914,6 +1914,11 @@ func decompArgumentValue(param parameterDefinition, action *ShortcutAction) stri
 		return ""
 	}
 
+	// Shortcuts stores the archive format without the dot it is declared with.
+	if format, isText := value.(string); isText && param.key == "WFArchiveFormat" && slices.Contains(getEnum(param.enum), "."+format) {
+		value = "." + format
+	}
+
 	var argValue = decompValue(value)
 	if param.validType == Integer && !startsWith(Ask, argValue) {
 		argValue = strings.Trim(argValue, "\"")

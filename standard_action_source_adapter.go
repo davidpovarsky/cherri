@@ -55,6 +55,13 @@ action 'addnewevent' addEvent(
 `,
 		},
 	},
+	"actions/contacts.cherri": {
+		// The native input is a text field, which does not read an attachment.
+		{
+			before: `getPhoneNumbers(variable input: 'WFInput')`,
+			after:  `getPhoneNumbers(text input: 'WFInput')`,
+		},
+	},
 	"actions/images.cherri": {
 		// The native default is Horizontally with no spacing. An omitted mode was
 		// documented as Vertically but always combined horizontally.

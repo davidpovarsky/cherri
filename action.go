@@ -1508,6 +1508,7 @@ func collectDefinedAction() {
 		maxVersion:         m.maxVersion,
 		doc:                doc,
 		includeCategory:    currentCategory,
+		appIntent:          standardActionAppIntents[m.overrideIdentifier],
 	}
 }
 

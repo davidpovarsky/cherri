@@ -2613,9 +2613,10 @@ var actions = map[string]*actionDefinition{
 				}
 				switch args[2].value {
 				case "half":
-					args[2].value = "Â½ + Â½"
+					// Shortcuts matches these texts exactly.
+					args[2].value = "½ + ½"
 				case "thirdByTwo":
-					args[2].value = "â…“ + â…”"
+					args[2].value = "⅓ + ⅔"
 				}
 			}
 		},
@@ -2672,6 +2673,7 @@ var actions = map[string]*actionDefinition{
 		},
 		appIdentifier: "com.apple.shortcuts",
 		identifier:    "OpenWorkflowAction",
+		appIntent:     appleAppIntent("Shortcuts", "com.apple.shortcuts", "OpenWorkflowAction"),
 		parameters: []parameterDefinition{
 			{
 				name:      "shortcutName",
@@ -3492,6 +3494,7 @@ var actions = map[string]*actionDefinition{
 		},
 		appIdentifier: "com.apple.GenerativePlaygroundApp",
 		identifier:    "GenerateImageIntent",
+		appIntent:     appleAppIntent("Image Playground", "com.apple.GenerativePlaygroundApp", "GenerateImageIntent"),
 		parameters: []parameterDefinition{
 			{
 				name:      "prompt",

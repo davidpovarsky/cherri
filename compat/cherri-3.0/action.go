@@ -28,9 +28,9 @@ var stdActions embed.FS
 // actionReference holds the state for a single action being parsed or generated.
 type actionReference struct {
 	embeddedAsset *sharedEmbeddedAsset // always nil here, read by a shared action.
-	definition actionDefinition
-	identifier string
-	arguments  []actionArgument
+	definition    actionDefinition
+	identifier    string
+	arguments     []actionArgument
 }
 
 var currentAction actionReference
@@ -51,6 +51,7 @@ type parameterDefinition struct {
 
 	// Used by the actions shared with the V2 compiler (shared_support.go).
 	shared              bool
+	officialType        tokenType
 	compileTimeMetadata bool
 }
 
@@ -207,7 +208,9 @@ func makeAction(arguments []actionArgument, reference *WFActionReference) {
 	// Determine parameters
 	var params = getActionParameters(arguments)
 	// Additionally add the output name and UUID of this action if provided
-	addAction(ident, attachReferenceToParams(params, reference))
+	params = attachReferenceToParams(params, reference)
+	identifyClipboardAction(ident, params)
+	addAction(ident, params)
 }
 
 // getFullActionIdentifier determines the full identifier of currentAction.definition.
@@ -252,10 +255,6 @@ func getActionParameters(arguments []actionArgument) map[string]any {
 		if len(arguments) == 0 {
 			return params
 		}
-		if currentAction.definition.shared {
-			makeActionParamsWithOrigins(arguments, params, nil)
-			return params
-		}
 		makeActionParams(arguments, params)
 	}
 
@@ -263,6 +262,10 @@ func getActionParameters(arguments []actionArgument) map[string]any {
 }
 
 func makeActionParams(arguments []actionArgument, params map[string]any) {
+	if currentAction.definition.shared {
+		makeActionParamsWithOrigins(arguments, params, nil)
+		return
+	}
 	var argumentsSize = len(arguments)
 	for i, param := range currentAction.definition.parameters {
 		if argumentsSize <= i {

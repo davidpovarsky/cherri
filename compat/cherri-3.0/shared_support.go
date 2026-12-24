@@ -47,11 +47,8 @@ func getVariableValue(identifier string) (*varValue, bool) {
 	return nil, false
 }
 
-// sharedParamValue also takes a literal list, which this compiler only expects as a variable's value.
+// sharedParamValue is the name the copied actions use for paramValue, which some of them have as a variable.
 func sharedParamValue(argument actionArgument, handleAs tokenType) any {
-	if argument.valueType == Arr {
-		return argument.value
-	}
 	return paramValue(argument, handleAs)
 }
 
@@ -63,6 +60,7 @@ func init() {
 	registerITorahActions()
 	for name, definition := range sharedEnumerations {
 		enumerations[sharedEnumerationName(name)] = definition
+		sharedBuilderEnumerations[sharedEnumerationName(name)] = definition
 	}
 	for _, definitions := range []map[string]*actionDefinition{sharedActions, sharedDeclaredActions} {
 		for _, definition := range definitions {
@@ -124,16 +122,18 @@ func withSharedParameters(name string, definition *actionDefinition) *actionDefi
 		return definition
 	}
 
-	if len(shared.parameters) == len(definition.parameters) && !sharedAddsValues(shared, definition) {
+	var corrected = sharedCorrections[name] != ""
+	if !corrected && len(shared.parameters) == len(definition.parameters) && !sharedAddsValues(shared, definition) {
 		return definition
 	}
 
-	if sharedAccepts(shared, definition) {
+	if corrected || sharedAccepts(shared, definition) {
 		var merged = *shared
 		merged.parameters = slices.Clone(shared.parameters)
 		for index, parameter := range definition.parameters {
 			merged.parameters[index].name = parameter.name
-			merged.parameters[index].shared = false
+			merged.parameters[index].shared = corrected
+			merged.parameters[index].officialType = parameter.validType
 			merged.parameters[index].enum = mergedEnumeration(name, parameter, merged.parameters[index])
 		}
 		merged.doc = definition.doc
@@ -145,7 +145,7 @@ func withSharedParameters(name string, definition *actionDefinition) *actionDefi
 		return &merged
 	}
 
-	if hasLogic(shared) || hasLogic(definition) || !maps.EqualFunc(shared.appendParams, definition.appendParams, func(a, b any) bool { return a == b }) {
+	if !slices.Contains(sharedAppended, name) && (hasLogic(shared) || hasLogic(definition)) || !sharedKeepsFixed(name, shared, definition) {
 		return definition
 	}
 	var merged = *definition
@@ -154,6 +154,7 @@ func withSharedParameters(name string, definition *actionDefinition) *actionDefi
 		var declared = slices.IndexFunc(merged.parameters, func(existing parameterDefinition) bool { return existing.key == parameter.key })
 		if declared != -1 {
 			merged.parameters[declared].enum = mergedEnumeration(name, merged.parameters[declared], parameter)
+			merged.parameters[declared].optional = merged.parameters[declared].optional || parameter.optional
 			continue
 		}
 		parameter.optional = true
@@ -163,8 +164,37 @@ func withSharedParameters(name string, definition *actionDefinition) *actionDefi
 	return &merged
 }
 
+// sharedCorrections are the official actions that write something Shortcuts does not read, or cannot take something it
+// does. The shared action is used for them, with the arguments in the official order.
+var sharedCorrections = map[string]string{
+	"DNDOff":        "leaves out the focus mode",
+	"DNDOn":         "leaves out the focus mode",
+	"base64Encode":  "writes the mode under a key that does not exist",
+	"calculate":     "writes the second operand under the key of the basic operations",
+	"call":          "leaves out the app",
+	"combineImages": "takes the spacing as text only",
+	"editEvent":     "cannot remove a detail",
+	"facetimeCall":  "leaves out the app",
+	"flashlightOn":  "leaves out the state",
+	"makeArchive":   "writes the format with a leading dot",
+	"makeVCard":     "writes the value a variable had while compiling",
+	"run":           "requires the input, which Shortcuts does not",
+	"setFocusMode":  "writes a switch as a number",
+	"statistic":     "writes the input under a key that does not exist",
+	"turnFocusOff":  "leaves out that the focus is off",
+	"toggleDND":     "leaves out the focus mode",
+}
+
+// sharedAppended are the actions whose Go logic does not look at arguments after the ones they declare.
+var sharedAppended = []string{"filterFiles", "getDropboxFile", "getWindows"}
+
 func hasLogic(definition *actionDefinition) bool {
 	return definition.makeParams != nil || definition.appendParamsFunc != nil
+}
+
+func sharedKeepsFixed(name string, shared *actionDefinition, definition *actionDefinition) bool {
+	return slices.Contains(sharedAppended, name) ||
+		maps.EqualFunc(shared.appendParams, definition.appendParams, func(a, b any) bool { return a == b })
 }
 
 func sharedIdentifier(name string, definition *actionDefinition) string {
@@ -239,6 +269,13 @@ func (definition *actionDefinition) onlyShared() bool {
 // for a variable, where Shortcuts stores either, and does not tell whole and decimal numbers apart.
 func sharedTypeAccepted(param *parameterDefinition, argument *actionArgument) bool {
 	var valueType = checkTypeTransform(argument.valueType)
+	if valueType == param.officialType && valueType != "" {
+		return true
+	}
+	// The input of a shortcut can be anything, although this compiler describes it as text.
+	if reference, isReference := argument.value.(varValue); isReference && reference.value == ShortcutInput {
+		return true
+	}
 	switch param.validType {
 	case Variable:
 		return valueType != Variable && valueType != Action
@@ -248,6 +285,13 @@ func sharedTypeAccepted(param *parameterDefinition, argument *actionArgument) bo
 		return param.key == "WFContentItemFilter" && (valueType == Arr || valueType == Dict)
 	}
 	return false
+}
+
+// identifyClipboardAction stores an identity with Copy to Clipboard as Shortcuts does, so its output can be used.
+func identifyClipboardAction(identifier string, params map[string]any) {
+	if identifier == "is.workflow.actions.setclipboard" && params[UUID] == nil {
+		params[UUID] = nextGeneratedUUID("generated-clipboard-action")
+	}
 }
 
 func sharedActionsByIdentifier(identifier string) (names []string) {

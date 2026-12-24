@@ -639,6 +639,8 @@ func paramValue(arg actionArgument, handleAs tokenType) any {
 		return makeQuantityFieldValue(arg.value.([]actionArgument))
 	case RawString:
 		return arg.value.(string)
+	case Arr:
+		return arg.value
 	default:
 		return attachmentValues(arg.value.(string))
 	}
