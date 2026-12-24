@@ -58,7 +58,7 @@ func init() {
 
 // HandleLanguageV2CLI processes v2 CLI commands. Returns true if handled.
 func HandleLanguageV2CLI() bool {
-	if handleEditVerificationCLI() {
+	if handleEditVerificationCLI() || handleDebugCLI() {
 		return true
 	}
 	// 0. compile <file> [--output <out>] [--skip-sign]

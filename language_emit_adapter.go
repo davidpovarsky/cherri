@@ -399,6 +399,9 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	session.configureAssets(filePath, options.AssetCache)
 	session.configurePlatformVersions(analyzer.Registry(), analyzer.Targets(), analyzer.MinTargetVersionString(), analyzer.MaxTargetVersionString())
 
+	if options.actionOrigins != nil {
+		session.statementLines = &statementLines{document: file.ID, lines: map[uintptr]int{}}
+	}
 	lowerer := lower.NewLowererWithSession(analyzer.Registry(), session)
 	lowerer.WorkflowName = strings.TrimSuffix(filepath.Base(filePath), ".cherri")
 	if options.mobileWorkflowName != "" {
@@ -442,6 +445,9 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	plistBytes, err := session.Finalize()
 	if err != nil {
 		return nil, err
+	}
+	if options.actionOrigins != nil {
+		*options.actionOrigins = session.statementLines.finish(session.shortcut.WFWorkflowActions)
 	}
 	if options.previewSourceMap != nil {
 		*options.previewSourceMap = session.finalizePreviewSourceMap(filePath, content, profile, plistBytes)

@@ -1,0 +1,259 @@
+/*
+ * Copyright (c) Cherri
+ */
+
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+
+	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/shortcutdebug"
+)
+
+const debugUsage = "Usage: cherri debug <file.cherri|unsigned.shortcut> [--scenarios=FILE.json] [--release] [--legacy]"
+
+// handleDebugCLI implements `cherri debug`. It always prints one JSON report,
+// because its readers are agents and services. Exit codes: 0 no faults found,
+// 1 faults found, 2 unusable arguments or files.
+func handleDebugCLI() bool {
+	if len(os.Args) < 2 || os.Args[1] != "debug" {
+		return false
+	}
+	// The argument parser reads the bare word as the --debug flag, whose compiler
+	// tracing would bury the report.
+	delete(args.Args, "debug")
+	var path, scenarioPath string
+	var release, legacy bool
+	for _, argument := range os.Args[2:] {
+		switch {
+		case strings.HasPrefix(argument, "--scenarios="):
+			scenarioPath = strings.TrimPrefix(argument, "--scenarios=")
+		case argument == "--release":
+			release = true
+		case argument == "--legacy":
+			legacy = true
+		case argument == "--no-ansi", argument == "--json":
+		case !strings.HasPrefix(argument, "-") && path == "":
+			path = argument
+		default:
+			debugUsageError("unknown argument " + argument)
+		}
+	}
+	if path == "" {
+		debugUsageError("a file is required")
+	}
+	var options = shortcutdebug.Options{Release: release}
+	if scenarioPath != "" {
+		var scenarios, err = readDebugScenarios(scenarioPath)
+		if err != nil {
+			debugUsageError(err.Error())
+		}
+		options.Scenarios = scenarios
+	}
+	var profile = BuildProfileDebug
+	if release {
+		profile = BuildProfileRelease
+	}
+	var err error
+	switch {
+	case !strings.HasSuffix(path, ".cherri"):
+		options.Plist, err = os.ReadFile(path)
+		if err != nil {
+			debugUsageError(err.Error())
+		}
+	case legacy:
+		options.Plist, err = compileLegacyForDebug(path, profile)
+	default:
+		var origins actionOrigins
+		options.Plist, origins, err = compileV2ForDebug(path, profile)
+		options.Lines, options.Macros = origins.lines, origins.macros
+	}
+	if err != nil {
+		printDebugReport(shortcutdebug.CompileFailure(withActionSuggestions(err.Error())))
+		os.Exit(1)
+	}
+	options.Catalog = newDebugCatalog()
+	var report, debugErr = shortcutdebug.Debug(options)
+	if debugErr != nil {
+		debugUsageError(debugErr.Error())
+	}
+	printDebugReport(report)
+	if !report.OK {
+		os.Exit(1)
+	}
+	return true
+}
+
+var unknownActionName = regexp.MustCompile(`unknown action or function "([A-Za-z0-9_]+)"[^\n]*`)
+
+// withActionSuggestions names the closest real actions next to each unknown one,
+// which saves an agent a search for every misremembered name.
+func withActionSuggestions(message string) string {
+	return unknownActionName.ReplaceAllStringFunc(message, func(found string) string {
+		var wanted = nameWords(unknownActionName.FindStringSubmatch(found)[1])
+		type candidate struct {
+			name  string
+			score float64
+		}
+		var candidates []candidate
+		for name := range EnsureCanonicalStandardActions() {
+			var words = nameWords(name)
+			var shared float64
+			for word := range wanted {
+				if words[word] {
+					shared++
+				}
+			}
+			if shared > 0 {
+				candidates = append(candidates, candidate{name, shared * 2 / float64(len(words)+len(wanted))})
+			}
+		}
+		if len(candidates) == 0 {
+			return found
+		}
+		sort.Slice(candidates, func(i, j int) bool {
+			if candidates[i].score != candidates[j].score {
+				return candidates[i].score > candidates[j].score
+			}
+			return candidates[i].name < candidates[j].name
+		})
+		var names []string
+		for _, entry := range candidates[:min(4, len(candidates))] {
+			names = append(names, entry.name)
+		}
+		return found + ". Similar actions: " + strings.Join(names, ", ")
+	})
+}
+
+var nameWord = regexp.MustCompile(`[A-Z]+[a-z0-9]*|[a-z0-9]+`)
+
+func nameWords(name string) map[string]bool {
+	var words = map[string]bool{}
+	for _, word := range nameWord.FindAllString(name, -1) {
+		words[strings.TrimSuffix(strings.ToLower(word), "s")] = true
+	}
+	return words
+}
+
+func debugUsageError(message string) {
+	fmt.Fprintln(os.Stderr, "[CHERRI_DEBUG_USAGE] "+message+"\n"+debugUsage)
+	os.Exit(2)
+}
+
+func printDebugReport(report shortcutdebug.Report) {
+	var encoder = json.NewEncoder(os.Stdout)
+	encoder.SetEscapeHTML(false)
+	_ = encoder.Encode(report)
+}
+
+// readDebugScenarios accepts one scenario or a list. Unknown fields are errors,
+// so a misspelled expectation cannot pass by being ignored.
+func readDebugScenarios(path string) ([]shortcutdebug.Scenario, error) {
+	var data, err = os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	data = bytes.TrimSpace(data)
+	var decoder = json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if len(data) > 0 && data[0] == '[' {
+		var list []shortcutdebug.Scenario
+		if err = decoder.Decode(&list); err != nil {
+			return nil, fmt.Errorf("scenarios: %w", err)
+		}
+		return list, nil
+	}
+	var one shortcutdebug.Scenario
+	if err = decoder.Decode(&one); err != nil {
+		return nil, fmt.Errorf("scenario: %w", err)
+	}
+	return []shortcutdebug.Scenario{one}, nil
+}
+
+func compileV2ForDebug(path string, profile BuildProfile) ([]byte, actionOrigins, error) {
+	var origins actionOrigins
+	var content, err = os.ReadFile(path)
+	if err != nil {
+		return nil, origins, err
+	}
+	var data, compileErr = CompileSourceToPlistWithOptions(path, string(content), CompileOptions{BuildProfile: profile, actionOrigins: &origins})
+	return data, origins, compileErr
+}
+
+// compileLegacyForDebug uses a child process: the Legacy pipeline reports its
+// errors by exiting, which would otherwise end this command without a report.
+func compileLegacyForDebug(path string, profile BuildProfile) ([]byte, error) {
+	var binary, err = os.Executable()
+	if err != nil {
+		return nil, err
+	}
+	var absolute, absoluteErr = filepath.Abs(path)
+	if absoluteErr != nil {
+		return nil, absoluteErr
+	}
+	var output = strings.TrimSuffix(absolute, ".cherri") + unsignedEnd
+	if _, statErr := os.Stat(output); statErr == nil {
+		return nil, fmt.Errorf("%s already exists; remove it or debug that file directly", filepath.Base(output))
+	}
+	defer os.Remove(output)
+	var message, runErr = exec.Command(binary, absolute, "--legacy", "--skip-sign", "--no-ansi", "--build-profile="+string(profile)).CombinedOutput()
+	var data, readErr = os.ReadFile(output)
+	if runErr != nil || readErr != nil {
+		return nil, fmt.Errorf("%s", strings.TrimSpace(string(message)))
+	}
+	return data, nil
+}
+
+type debugCatalogEntry struct{ name, outputType string }
+
+// debugCatalog reads the compiler's own action definitions, so a new action is
+// known to the debugger as soon as it is added to the shared catalog.
+type debugCatalog map[string]debugCatalogEntry
+
+func newDebugCatalog() debugCatalog {
+	var catalog = debugCatalog{}
+	for name, definition := range EnsureCanonicalStandardActions() {
+		if definition == nil || isDebugStdlibMacro(name) {
+			continue
+		}
+		var identifier = catalogShortcutIdentifier(name, definition)
+		var current, exists = catalog[identifier]
+		// Several definitions share one native action; the shortest name is the
+		// general one (text over textFromFile), and ties stay alphabetical.
+		if !exists || len(name) < len(current.name) || len(name) == len(current.name) && name < current.name {
+			current.name = name
+		}
+		if current.outputType == "" {
+			current.outputType = string(definition.outputType)
+		}
+		catalog[identifier] = current
+	}
+	for _, structural := range []string{"conditional", "repeat.count", "repeat.each", "choosefrommenu", "setvariable", "appendvariable", "getvariable",
+		"gettext", "number", "dictionary", "list", "nothing", "comment", "exit", "output", "math", "calculateexpression", "runworkflow", "getvalueforkey", "getitemfromlist", "text.changecase", "detect.dictionary", "detect.number", "detect.text"} {
+		var identifier = "is.workflow.actions." + structural
+		var entry = catalog[identifier]
+		if name := debugStructuralNames[structural]; name != "" {
+			entry.name = name
+		}
+		catalog[identifier] = entry
+	}
+	return catalog
+}
+
+var debugStructuralNames = map[string]string{"conditional": "if", "repeat.count": "repeat", "repeat.each": "for", "choosefrommenu": "menu",
+	"setvariable": "set variable", "appendvariable": "add to variable", "getvariable": "get variable", "gettext": "text", "number": "number",
+	"dictionary": "dictionary", "list": "list", "exit": "stop", "output": "output", "math": "calculate", "runworkflow": "run shortcut",
+	"getvalueforkey": "getValue", "text.changecase": "changeCase", "getitemfromlist": "getListItem", "detect.dictionary": "getDictionary", "detect.number": "getNumbers", "detect.text": "getText"}
+
+func (c debugCatalog) Known(identifier string) bool        { _, ok := c[identifier]; return ok }
+func (c debugCatalog) Name(identifier string) string       { return c[identifier].name }
+func (c debugCatalog) OutputType(identifier string) string { return c[identifier].outputType }

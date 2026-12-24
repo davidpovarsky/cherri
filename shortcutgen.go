@@ -90,6 +90,7 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	if sourceEventErr != nil {
 		exit(sourceEventErr.Error())
 	}
+	scopeDebugLoopVariables(withEvents)
 	shortcut.WFWorkflowActions = withEvents
 	exactActionParamsPresence = debugReindexExactActions(exactActionParamsPresence, positions)
 	if positions != nil {

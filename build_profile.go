@@ -31,6 +31,8 @@ type CompileOptions struct {
 	RequireAuthoredWorkflow bool
 	// previewSourceMap is opt-in compiler-owned mobile provenance, never plist data.
 	previewSourceMap *previewSourceMap
+	// actionOrigins receives where each final action came from, for debugging.
+	actionOrigins *actionOrigins
 	// PreviewSourceMapVersion is an explicit mobile provenance capability.
 	// Zero/one preserves the original top-level map; two adds authored control bodies.
 	PreviewSourceMapVersion int

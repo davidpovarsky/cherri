@@ -22,6 +22,7 @@ type CanonicalBackendSession struct {
 	tx                       *BackendTransaction
 	cleanup                  func()
 	shortcut                 Shortcut
+	statementLines           *statementLines
 	rawWorkflow              map[string]any
 	hasRawWorkflow           bool
 	rawWorkflowExact         bool
@@ -1185,6 +1186,7 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	if sourceEventErr != nil {
 		return nil, sourceEventErr
 	}
+	scopeDebugLoopVariables(withEvents)
 	s.shortcut.WFWorkflowActions = withEvents
 	s.exactActionParams = debugReindexExactActions(s.exactActionParams, positions)
 	if err := s.finalizeImportQuestions(); err != nil {

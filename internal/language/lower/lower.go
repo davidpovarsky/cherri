@@ -71,6 +71,7 @@ type Lowerer struct {
 	taggedNativeVariables          map[string]bool
 	registry                       *schema.Registry
 	session                        backend.Session
+	statementSource                source.Span
 	workflow                       *ir.NativeWorkflow
 	bindings                       map[string]BindingRef
 	functions                      map[string]*syntax.FunctionDecl
@@ -1548,6 +1549,16 @@ func (l *Lowerer) materializeYieldValue(val interface{}) {
 }
 
 func (l *Lowerer) lowerStatement(stmt syntax.Statement) error {
+	if session, okay := l.session.(backend.StatementSourceSession); okay && stmt != nil {
+		previous := l.statementSource
+		l.statementSource = stmt.NodeSpan()
+		session.SetStatementSource(l.statementSource)
+		defer func() {
+			// An enclosing statement still has its closing actions to write.
+			l.statementSource = previous
+			session.SetStatementSource(previous)
+		}()
+	}
 	// Some resolved/macro routes emit directly to the canonical session. If a
 	// statement does not identify its final native action, require the ordinary
 	// Void boundary instead of trusting an older action in the IR collection.
@@ -4702,6 +4713,14 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 			condCode = 0
 		case syntax.TokenLessEqual:
 			condCode = 1
+		// Without these, a text test used as a value, such as !(name beginsWith "a"),
+		// fell through to arithmetic and became an addition.
+		case syntax.TokenContains:
+			condCode = 99
+		case syntax.TokenBeginsWith:
+			condCode = 8
+		case syntax.TokenEndsWith:
+			condCode = 9
 		default:
 			isComp = false
 		}
@@ -4779,7 +4798,7 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 		}
 
 		// Arithmetic: +, -, *, /
-		opStr := "+"
+		var opStr string
 		switch e.Op {
 		case syntax.TokenPlus:
 			opStr = "+"
@@ -4789,6 +4808,8 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 			opStr = "×"
 		case syntax.TokenSlash:
 			opStr = "÷"
+		default:
+			return nil, fmt.Errorf("unsupported operator %q in a calculated value at %s", e.Op, e.NodeSpan())
 		}
 		uuid := l.GenerateUUID()
 		node := &ir.NativeActionNode{
