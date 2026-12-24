@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 )
 
 //go:embed stdfunc.cherri
@@ -26,6 +27,7 @@ var stdActions embed.FS
 
 // actionReference holds the state for a single action being parsed or generated.
 type actionReference struct {
+	embeddedAsset *sharedEmbeddedAsset // always nil here, read by a shared action.
 	definition actionDefinition
 	identifier string
 	arguments  []actionArgument
@@ -46,6 +48,10 @@ type parameterDefinition struct {
 	optional     bool
 	infinite     bool
 	literal      bool
+
+	// Used by the actions shared with the V2 compiler (shared_support.go).
+	shared              bool
+	compileTimeMetadata bool
 }
 
 // actionArgument is a varValue value used to define collected argument values by the parser.
@@ -77,6 +83,13 @@ type appIntent struct {
 	name                string
 	bundleIdentifier    string
 	appIntentIdentifier string
+
+	// Used by the actions shared with the V2 compiler (shared_support.go).
+	shared                    bool
+	omitName                  bool
+	teamIdentifier            string
+	requiresAppInstallation   *bool
+	legacyAppleTeamIdentifier bool
 }
 
 // actionDefinition defines an action, what it expects and has functions for checking the arguments and creating the parameters.
@@ -100,6 +113,15 @@ type actionDefinition struct {
 	maxVersion         float64
 	parsed             bool // parsed is false for an action defined only in Go, and is how a second Cherri definition of the same name is detected as a duplicate.
 	internal           bool // internal marks a Cherri declaration that attaches to the logic of a compiler-defined action.
+
+	// Used by the actions shared with the V2 compiler (shared_support.go).
+	shared           bool
+	builtin          bool
+	emittedKeys      []string
+	minVersionString string
+	maxVersionString string
+	platformVersions map[string]schema.PlatformVersionBounds
+	includeCategory  string
 }
 
 // app is an app declared in Cherri that actions refer to the intents of.
@@ -228,6 +250,10 @@ func getActionParameters(arguments []actionArgument) map[string]any {
 	}
 	if currentAction.definition.parameters != nil {
 		if len(arguments) == 0 {
+			return params
+		}
+		if currentAction.definition.shared {
+			makeActionParamsWithOrigins(arguments, params, nil)
 			return params
 		}
 		makeActionParams(arguments, params)
@@ -399,6 +425,10 @@ func checkTypeTransform(valueType tokenType) tokenType {
 
 // typeCheck is used to check the types of arguments given for actions.
 func typeCheck(param *parameterDefinition, argument *actionArgument) {
+	if param.shared && sharedTypeAccepted(param, argument) {
+		return
+	}
+
 	var argValueType = checkTypeTransform(argument.valueType)
 	var argVal = argument.value
 	switch {
@@ -871,6 +901,9 @@ func generateActionDebugDefinition() string {
 }
 
 func appIntentDescriptor(intent appIntent) map[string]any {
+	if intent.shared {
+		return sharedAppIntentDescriptor(intent)
+	}
 	return map[string]any{
 		"AppIntentDescriptor": map[string]string{
 			"TeamIdentifier":      "0000000000",
@@ -1039,6 +1072,7 @@ func callableAction(name string) bool {
 // keyword must match whether that entry exists so a declaration shows when it depends on code outside of Cherri. It is checked
 // as soon as the name is collected so an error is reported where the declaration is.
 func matchInternalDefinition(name string, internal bool) *actionDefinition {
+	forgetSharedAction(name)
 	var compilerDefinition = internalDefinition(name)
 	if compilerDefinition == nil && internal {
 		parserError(fmt.Sprintf("Action '%s()' is declared internal but has no compiler-defined logic", name))
@@ -1061,7 +1095,7 @@ func defineAction(name string, definition *actionDefinition, compilerDefinition 
 	}
 
 	definition.parsed = true
-	actions[name] = definition
+	actions[name] = withSharedParameters(name, definition)
 }
 
 func collectDefinedAction() {
@@ -1272,6 +1306,7 @@ func collectVersionLimitsDefinition() (minVersion float64, maxVersion float64) {
 
 func checkDuplicateFunctionDeclaration(identifier string) {
 	checkDuplicateFunction(identifier)
+	forgetSharedAction(identifier)
 	if _, found := actions[identifier]; found {
 		parserError(fmt.Sprintf("Duplicate declaration of action '%s()'", identifier))
 	}
@@ -1281,6 +1316,7 @@ func checkDuplicateFunctionDeclaration(identifier string) {
 // declarations in Cherri attach to internal logic.
 func checkDuplicateActionDeclaration(identifier string) {
 	checkDuplicateFunction(identifier)
+	forgetSharedAction(identifier)
 	if _, found := actions[identifier]; found && internalDefinition(identifier) == nil {
 		parserError(fmt.Sprintf("Duplicate declaration of action '%s()'", identifier))
 	}

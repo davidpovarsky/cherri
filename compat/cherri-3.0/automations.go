@@ -10,6 +10,7 @@ type AutomationTrigger struct {
 	WFTriggerIdentifier           string
 	WFTriggerSerializedParameters map[string]any
 	WFTriggerUUID                 string
+	WFTriggerMinimumClientVersion string `plist:",omitempty"`
 }
 
 var automationTriggers []AutomationTrigger
@@ -58,6 +59,11 @@ func collectTrigger() {
 	checkTriggerIdentifier(collectIdentifier)
 
 	advance()
+
+	if usesSharedTrigger(collectIdentifier) {
+		collectSharedTrigger(collectIdentifier)
+		return
+	}
 
 	var triggerParams = make(map[string]any)
 	switch collectIdentifier {

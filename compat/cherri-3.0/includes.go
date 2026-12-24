@@ -143,6 +143,7 @@ func parseInclude() (includedPath string, includeSource string) {
 		if includeReadErr != nil {
 			parserError(fmt.Sprintf("Undefined actions include '%s'.", actionCat))
 		}
+		includeSharedActions(actionCat)
 	} else {
 		if runtime.GOOS == "wasip1" {
 			parserError("Local includes are unavailable in the isolated Cherri 3.0 compiler.")

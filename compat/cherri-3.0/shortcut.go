@@ -42,6 +42,7 @@ type Value struct {
 	VariableName                string                       `plist:",omitempty"`
 	OutputUUID                  string                       `plist:",omitempty"`
 	OutputName                  string                       `plist:",omitempty"`
+	TriggerIdentifier           string                       `plist:",omitempty"`
 	Value                       any                          `plist:",omitempty"`
 	Variable                    any                          `plist:",omitempty"`
 	WFDictionaryFieldValueItems []WFDictionaryFieldValueItem `plist:",omitempty"`

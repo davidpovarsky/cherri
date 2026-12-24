@@ -26,6 +26,11 @@ type varValue struct {
 	constant     bool
 	repeatItem   bool
 	prompt       string
+
+	// Never set here, read by the actions shared with the V2 compiler (shared_support.go).
+	coerceFirst bool
+	descriptor  *ReferenceDescriptor
+	selected    *legacySelectedValue
 }
 
 var globals = map[string]varValue{

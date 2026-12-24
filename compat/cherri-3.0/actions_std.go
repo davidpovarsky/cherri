@@ -1165,7 +1165,7 @@ func checkMissingStandardInclude(identifier *string, parsing bool) (requiredIncl
 		return ""
 	}
 
-	if !parsing && !args.Using("no-toolkit") {
+	if !parsing && !args.Using("no-toolkit") && !hasSharedAction(*identifier) {
 		importToolkitActions(identifier)
 		mapSplitActions()
 	}
@@ -1213,6 +1213,9 @@ func getActionNameByIdentifier(identifier *string) (name string, err error) {
 
 func findActionByIdentifier(identifier *string) (name string, found bool) {
 	for actionName, action := range actions {
+		if action.onlyShared() {
+			continue
+		}
 		currentAction.definition = *action
 		var actionIdentifier = getFullActionIdentifier()
 		if *identifier == actionIdentifier {

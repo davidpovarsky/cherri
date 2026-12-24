@@ -1,0 +1,6 @@
+#!/bin/sh
+# Writes the actions and triggers of this compiler into compat/cherri-3.0.
+# Run it after changing either; TestSharedCompilerCatalogIsCurrent fails until then.
+set -eu
+cd "$(dirname "$0")/.."
+UPDATE_SHARED_COMPILER=1 go test -count=1 -run '^TestSharedCompilerCatalogIsCurrent$' .

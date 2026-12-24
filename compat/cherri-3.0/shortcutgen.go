@@ -436,6 +436,9 @@ func referenceValue(reference varValue) Value {
 		if global.variableType == Ask {
 			value.Prompt = reference.prompt
 		}
+		if global.variableType == sharedTriggerOutput {
+			value.TriggerIdentifier = sharedTriggerInputIdentifier(identifier)
+		}
 		// Shortcuts only stores a name for the repeat variables, the globals of type Variable,
 		// and their value holds the spaced display name (e.g. "Repeat Index").
 		if global.variableType == "Variable" {

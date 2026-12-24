@@ -402,6 +402,9 @@ func mapSplitActions() {
 		identifierMap = make(map[string][]actionValue)
 	}
 	for call, action := range actions {
+		if action.onlyShared() {
+			continue
+		}
 		var splitActionValue = actionValue{
 			identifier: call,
 			definition: action,
@@ -1790,11 +1793,12 @@ func makeActionCallCode(action *ShortcutAction) string {
 		checkMissingStandardInclude(&action.WFWorkflowActionIdentifier, false)
 
 		matchedIdentifier, matchedAction = matchAction(action)
-		if matchedIdentifier == "" {
-			lastCallName = "rawAction"
-			actionCallCode.WriteString(makeRawAction(action))
-			return actionCallCode.String()
-		}
+	}
+	matchedIdentifier, matchedAction = preferSharedAction(action, matchedIdentifier, matchedAction)
+	if matchedIdentifier == "" {
+		lastCallName = "rawAction"
+		actionCallCode.WriteString(makeRawAction(action))
+		return actionCallCode.String()
 	}
 	writeStandardInclude(matchedIdentifier)
 
@@ -1998,7 +2002,7 @@ func processRawParameters(params map[string]any) map[string]any {
 
 func matchAction(action *ShortcutAction) (name string, definition actionDefinition) {
 	for call, def := range actions {
-		if !slices.Contains(actionIdentifiers(call, def), action.WFWorkflowActionIdentifier) {
+		if def.onlyShared() || !slices.Contains(actionIdentifiers(call, def), action.WFWorkflowActionIdentifier) {
 			continue
 		}
 

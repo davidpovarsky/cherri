@@ -2074,8 +2074,9 @@ var actions = map[string]*actionDefinition{
 			var fileLocationType = pathParts[0]
 
 			var filename = end(pathParts)
-			slices.Delete(pathParts, 0, len(pathParts)-1)
-			folderPath = strings.Trim(strings.Join(pathParts, "/"), "/")
+			// Shortcuts stores the subpath relative to the location root, with every
+			// folder on the way: only the last one names a different folder.
+			folderPath = strings.Trim(strings.Join(pathParts[1:], "/"), "/")
 			var fileLocation = map[string]any{
 				"relativeSubpath": folderPath,
 			}
@@ -2110,7 +2111,7 @@ var actions = map[string]*actionDefinition{
 				if sub != "" {
 					parts = append(parts, sub)
 				}
-				if fn != "" {
+				if fn != "" && sub != fn && !strings.HasSuffix(sub, "/"+fn) {
 					parts = append(parts, fn)
 				}
 				folder = strings.Join(parts, "/")
