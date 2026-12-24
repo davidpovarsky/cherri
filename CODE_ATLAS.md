@@ -138,7 +138,7 @@
 
 פעולה או טריגר מוגדרים פעם אחת, ו-`scripts/sync-shared-compiler` מעביר אותם לשני המהדרים, לרישום העורך ולתיעוד. ההסבר המלא ב-[`compat/README.md`](compat/README.md).
 
-- `shared_compiler_catalog.go` ו-`compat/cherri-3.0/shared_*_generated.go`: משלנו אל המקורי.
+- `shared_compiler_catalog_test.go` ו-`compat/cherri-3.0/shared_*_generated.go`: משלנו אל המקורי.
 - `official_actions.go` ו-`official_actions.json`: מהמקורי אלינו.
 - `shared_compiler_*_test.go`: בדיקות שנכשלות כשצד אחד מפגר, והשוואת התוצאה של כל פעולה, טריגר וייבוא.
 
