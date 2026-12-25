@@ -356,6 +356,9 @@ func (e *engine) sameOnApple(expected []Value, actual []any) bool {
 }
 
 func (e *engine) sameValue(expected Value, actual any) bool {
+	if actual == "<deep>" {
+		return true // the Mac reports only the first levels of a dictionary
+	}
 	switch typed := plain(expected).(type) {
 	case File:
 		return true // the Mac reports a file by name only
