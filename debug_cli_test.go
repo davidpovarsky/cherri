@@ -147,3 +147,27 @@ func TestDebugScenarioFiles(t *testing.T) {
 		}
 	}
 }
+
+// Apple's "has any value" is true for an empty text, so ?? also has to compare
+// with one. Other empty values and the falsy ones keep their meaning.
+func TestCoalesceReplacesEmptyTextOnly(t *testing.T) {
+	var values = map[string]string{
+		`let v = ""`:  "fallback",
+		`let v = " "`: " ",
+		`let v = "x"`: "x",
+		`let v = 0`:   "0",
+		`let d = {"k": ""}` + "\n" + `let v = d["k"]`:      "fallback",
+		`let d = {"k": 0}` + "\n" + `let v = d["k"]`:       "0",
+		`let d = {"k": 1}` + "\n" + `let v = d["missing"]`: "fallback",
+		`var v: Text? = none`:                              "fallback",
+		`var v: Text? = ""`:                                "fallback",
+		`let v = text("")`:                                 "fallback",
+		`let v = trimWhitespace("  ")`:                     "fallback",
+	}
+	for source, want := range values {
+		var report = debugV2Source(t, source+"\nlet r = v ?? \"fallback\"\noutput(f\"{r}\")\n", BuildProfileDebug)
+		if got := report.Runs[0].Output; got != want {
+			t.Errorf("%s: %q, want %q %+v", source, got, want, report.Findings)
+		}
+	}
+}

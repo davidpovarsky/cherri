@@ -141,6 +141,36 @@ func TestSimulationFollowsApplesEngine(t *testing.T) {
 	}
 }
 
+// An empty text exists, and nothing at all is not equal to it.
+func TestEmptyTextIsAValue(t *testing.T) {
+	for name, row := range map[string]struct {
+		left any
+		code int
+		want string
+	}{
+		"empty text has a value": {"", 100, "yes"}, "empty text is empty": {"", 4, "yes"}, "empty text is not empty": {"", 5, "no"},
+		"nothing has a value": {nil, 100, "no"}, "nothing is empty text": {nil, 4, "no"}, "nothing is not empty text": {nil, 5, "yes"},
+	} {
+		var params = map[string]any{"UUID": "A", "WFTextActionText": row.left}
+		var source = act("gettext", params)
+		if row.left == nil {
+			source = act("nothing", map[string]any{"UUID": "A"})
+		}
+		var right any
+		if row.code != 100 {
+			right = ""
+		}
+		var report = debug(t, Options{}, source, when("G", ref("A"), row.code, right), act("showresult", map[string]any{"Text": "yes"}),
+			control("conditional", "G", 1, nil), act("showresult", map[string]any{"Text": "no"}), control("conditional", "G", 2, nil))
+		if got := strings.Join(report.Runs[0].Shown, ","); got != "Show: "+row.want {
+			t.Errorf("%s: %q, want %q", name, got, row.want)
+		}
+		if warned := strings.Contains(codes(report), "W_EMPTY_TEXT_IS_VALUE"); warned != (name == "empty text has a value") {
+			t.Errorf("%s: %s", name, codes(report))
+		}
+	}
+}
+
 // The Mac checks every action again, against its own copy of the list.
 func TestMacAcceptsExactlyWhatIsSent(t *testing.T) {
 	var source, err = os.ReadFile("../../tools/shortcut-apple-run/engine.m")

@@ -2005,15 +2005,41 @@ func collectInlineConditions(first condition, until rune) (conditions WFConditio
 	}
 }
 
-// collectCoalesce collects `value ?? fallback`, which outputs value when it has any value, otherwise the fallback.
+// collectCoalesce collects `value ?? fallback`, which outputs value when it has any value and is not an empty text,
+// otherwise the fallback.
 func collectCoalesce(group controlFlowGroup, first condition, until rune) (trueOutput tokenType, falseOutput tokenType) {
 	advanceTimes(len(Coalesce))
-	appendConditionalToken(group, If, WFConditions{WFActionParameterFilterPrefix: -1, conditions: []condition{first}})
+	var checked = WFConditions{WFActionParameterFilterPrefix: -1, conditions: []condition{first}}
+	if reference := first.arguments[0].value.(varValue); mayBeText(reference) {
+		// Apple's "has any value" is also true for an empty text. The value is compared as text, because Apple stops
+		// when it compares an empty list or dictionary.
+		if reference.coerce == "" {
+			reference.coerce = "text"
+		}
+		checked.WFActionParameterFilterPrefix = 1
+		checked.conditions = append(checked.conditions, condition{condition: conditions[Not], arguments: []actionArgument{
+			{valueType: Variable, value: reference},
+			{valueType: String, value: ""},
+		}})
+	}
+	appendConditionalToken(group, If, checked)
 	trueOutput = appendBranch(group, first.arguments[0].valueType, first.arguments[0].value)
 	appendConditionalToken(group, Else, nil)
 	falseOutput = collectBranch(group, until)
 
 	return
+}
+
+// mayBeText is false for the types that an empty text cannot have. The type of a dictionary's value is unknown.
+func mayBeText(reference varValue) bool {
+	if reference.getAs != "" && reference.coerce == "" {
+		return true
+	}
+	switch referenceType(reference) {
+	case Integer, Float, Bool, Dict, Arr, Date:
+		return false
+	}
+	return true
 }
 
 // collectTernary collects the branches of `conditions ? value : value`, starting after the '?'.

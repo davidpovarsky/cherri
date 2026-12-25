@@ -179,8 +179,8 @@ let nickname = ""
 let size = count > 10 ? "many" : "few"
 let name = nickname ?? "Guest"
 ```
-Each is short for a value-producing `if`. `a ?? b` is `a` when it has any value,
-as in the Shortcuts app, so an empty text also gives `b`. `a` runs once.
+Each is short for a value-producing `if`. `a ?? b` is `b` when `a` is missing
+or is an empty text, list or dictionary. `0` and `false` are values. `a` runs once.
 
 ### Counting Loops (`repeat`)
 ```cherri

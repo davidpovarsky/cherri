@@ -3105,6 +3105,69 @@ func (l *Lowerer) lowerIf(stmt *syntax.IfStmt) error {
 	return err
 }
 
+// emitCoalesceStart begins the If of value ?? fallback. Apple's "has any value"
+// is also true for an empty text, so a value that may be text is compared with
+// an empty text too. The comparison reads it as text, because Apple stops with
+// "Please choose a value" when it compares an empty list or dictionary.
+func (l *Lowerer) emitCoalesceStart(groupUUID string, input *ir.AttachmentToken, value syntax.Expression) {
+	if !l.mayBeText(value) {
+		l.emitIfStartTyped(groupUUID, input, 100, nil, nil, backend.OperandDefault, true)
+		return
+	}
+	var operand = func(token *ir.AttachmentToken) map[string]any {
+		return map[string]any{"Type": "Variable", "Variable": token}
+	}
+	l.emitConditionalStartSpec(backend.ConditionSpec{
+		GroupingIdentifier: groupUUID,
+		IsLegacy:           true,
+		Conditions: map[string]any{
+			"Value": map[string]any{
+				"WFActionParameterFilterPrefix": 1,
+				"WFActionParameterFilterTemplates": []any{
+					map[string]any{"WFCondition": 100, "WFInput": operand(input)},
+					map[string]any{"WFCondition": 5, "WFInput": operand(readAsText(input)), "WFConditionalActionString": ""},
+				},
+				"WFContentPredicateBoundedDate": false,
+			},
+			"WFSerializationType": "WFContentPredicateTableTemplate",
+		},
+	})
+}
+
+// mayBeText is false for the types that an empty text cannot have.
+func (l *Lowerer) mayBeText(expr syntax.Expression) bool {
+	var valueType = l.exprTypes[expr]
+	if optional, ok := valueType.(types.OptionalType); ok {
+		valueType = optional.Inner
+	}
+	if valueType == nil {
+		return true
+	}
+	switch valueType.Kind() {
+	case types.KindList, types.KindMap, types.KindRecord:
+		return false
+	}
+	return !valueType.Equals(types.Number) && !valueType.Equals(types.Bool) && !valueType.Equals(types.Date)
+}
+
+// readAsText is the reference read as text, unless it already reads a property or type.
+func readAsText(reference *ir.AttachmentToken) *ir.AttachmentToken {
+	if reference == nil || reference.Type == "DeviceDetails" {
+		return reference
+	}
+	for _, aggrandizement := range reference.Aggrandizements {
+		if aggrandizement["Type"] == "WFCoercionVariableAggrandizement" || aggrandizement["Type"] == "WFPropertyVariableAggrandizement" {
+			return reference
+		}
+	}
+	var text = *reference
+	text.Aggrandizements = append(append([]map[string]interface{}{}, reference.Aggrandizements...), map[string]interface{}{
+		"Type":              "WFCoercionVariableAggrandizement",
+		"CoercionItemClass": "WFStringContentItem",
+	})
+	return &text
+}
+
 // lowerCoalesce lowers value ?? fallback. The value runs once, before the If
 // that checks whether it has any value, and the first branch outputs that
 // result. A Boolean is not compared as in an if, because false is a value.
@@ -3118,7 +3181,7 @@ func (l *Lowerer) lowerCoalesce(stmt *syntax.IfStmt, groupUUID string, withOutpu
 		l.coalesced = map[syntax.Expression]interface{}{}
 	}
 	l.coalesced[stmt.Condition] = input
-	l.emitIfStartTyped(groupUUID, input, 100, nil, nil, backend.OperandDefault, true)
+	l.emitCoalesceStart(groupUUID, input, stmt.Condition)
 	err = l.lowerLexicalBlock(stmt.ThenBlock)
 	// A function body is lowered again for each call, with another value.
 	delete(l.coalesced, stmt.Condition)

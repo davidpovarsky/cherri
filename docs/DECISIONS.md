@@ -29,3 +29,12 @@ The live service confines the compiler to one binary without network access. It 
 every action outside its list, and `engine.sb` runs the engine without network, home folder or other programs.
 Rejected: letting the confined compiler start `ssh`, which would need its key and the network inside the sandbox;
 and trusting the compiler's replacement of actions alone, because the source comes from any connected user.
+
+## 2026-12-25: `??` checks for an empty text itself
+
+Apple's "has any value" is also true for an empty text (macOS 27.3), so `"" ?? "Guest"` gave an empty text in every
+compiler. The If now asks for a value and, read as text, for one other than an empty text. Types that cannot be an
+empty text keep the single check.
+Ruled out: comparing without reading as text, because Apple stops with "Please choose a value for each parameter" on
+an empty list or dictionary; and counting characters, which adds an action and replaces a list of empty texts.
+The same applies to `if name` and `!name`: they keep Apple's meaning, and the debugger warns when the value is an empty text.

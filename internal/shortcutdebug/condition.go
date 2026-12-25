@@ -15,6 +15,10 @@ func (e *engine) condition(marker Action, f *frame) (met, known bool) {
 		met, known = e.conditionTable(raw, f)
 	} else {
 		met, known = e.compare(marker.Params, f)
+		var code, _ = toFloat(marker.Params["WFCondition"])
+		if value := e.eval(marker.Params["WFInput"], f); (code == 100 || code == 101) && len(value) == 1 && value[0] != nil && value[0].kind() == "text" && textOf(value[0]) == "" && !e.program.generated[marker.Index] {
+			e.report("W_EMPTY_TEXT_IS_VALUE", SeverityWarning, "This asks whether a value exists. An empty text is a value for Apple, so compare with \"\" to find an empty text.")
+		}
 	}
 	if !known && e.program.generated[marker.Index] {
 		// The function dispatcher asks whether this run is a function call. A
@@ -61,7 +65,8 @@ func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 				return false, false
 			}
 		}
-		var empty = len(left) == 0 || len(left) == 1 && (left[0] == nil || left[0].kind() == "text" && textOf(left[0]) == "")
+		// Apple counts an empty text as a value.
+		var empty = len(left) == 0 || len(left) == 1 && left[0] == nil
 		return empty == (code == 101), true
 	}
 	if hasUnknown(left) {
@@ -104,6 +109,9 @@ func (e *engine) compareText(code int, left []Value, right string) (bool, bool) 
 		return false, true
 	}
 	if len(left) == 0 {
+		if code == 4 || code == 5 {
+			return negate, true // for Apple nothing is not equal even to an empty text
+		}
 		return test("", right) != negate, true
 	}
 	var exact, folded bool
