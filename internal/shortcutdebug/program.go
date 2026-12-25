@@ -225,7 +225,8 @@ func markDispatchHelpers(actions []Action, generated map[int]bool) {
 			var used = readers[action.text("UUID")]
 			var onlyDispatch = len(used) > 0 && action.name() == ""
 			for _, index := range used {
-				onlyDispatch = onlyDispatch && generated[index]
+				// A debug log is generated too, but what it records is the author's.
+				onlyDispatch = onlyDispatch && generated[index] && actions[index].short() != "appendvariable"
 			}
 			generated[action.Index] = generated[action.Index] || onlyDispatch
 		}
@@ -440,3 +441,12 @@ func walkTokenStrings(raw any, visit func(map[string]any)) {
 }
 
 func isWhole(n float64) bool { return n == math.Trunc(n) }
+
+// isRead reports whether any action uses the output with this identifier.
+func (p *program) isRead(id string) bool {
+	var found bool
+	for _, action := range p.actions {
+		walkReferences(action.Params, func(ref map[string]any) { found = found || ref["OutputUUID"] == id })
+	}
+	return found
+}

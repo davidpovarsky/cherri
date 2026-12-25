@@ -23,7 +23,7 @@
 | `tools/shortcut-runtime` | 26 | מודלים וחוזים · שירותים וליבה | `tools/shortcut-runtime/action_dispositions.py` |
 | `internal/language/lsp` | 23 | בדיקות · מימוש | `internal/language/lsp/asset_watcher_test.go` |
 | `ios/CherriApp/Editor` | 20 | מימוש · מסכים וממשק · שירותים וליבה | `ios/CherriApp/Editor/ActionPaletteLocalization.swift` |
-| `internal/shortcutdebug` | 9 | בדיקות · מימוש | `internal/shortcutdebug/debug.go` |
+| `internal/shortcutdebug` | 11 | בדיקות · מימוש | `internal/shortcutdebug/debug.go` |
 | `internal/shortcutcompare` | 19 | בדיקות · מימוש | `internal/shortcutcompare/compare.go` |
 | `ios/CherriUITests` | 18 | בדיקות | `ios/CherriUITests/CherriDefinitionNavigationUITests.swift` |
 | `tools/p10r3` | 18 | מודלים וחוזים · מימוש | `tools/p10r3/generate_action_contract_coverage.py` |

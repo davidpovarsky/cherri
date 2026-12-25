@@ -124,6 +124,7 @@ func (e *engine) mocked(action Action) ([]Value, bool, error) {
 			continue
 		}
 		e.usedMocks[index] = true
+		e.mockedActions[action.Index] = true
 		if mock.Fail != "" {
 			return nil, true, failure("E_ACTION_FAILED", "The scenario makes this action fail: %s", mock.Fail)
 		}
@@ -211,8 +212,57 @@ func doDictionary(e *engine, a Action, f *frame) ([]Value, error) {
 }
 
 func doList(e *engine, a Action, f *frame) ([]Value, error) {
-	return e.eval(a.Params["WFItems"], f), nil
+	var raw, ok = a.Params["WFItems"].([]any)
+	if !ok {
+		return e.eval(a.Params["WFItems"], f), nil
+	}
+	var out []Value
+	for _, entry := range raw {
+		// Unlike a dictionary's text field, List keeps the type of a lone variable.
+		var item, _ = entry.(map[string]any)
+		var kind, typed = toFloat(item["WFItemType"])
+		if attached := loneAttachment(item["WFValue"]); typed && kind == 0 && attached != nil {
+			out = append(out, single(e.eval(attached, f)))
+			continue
+		}
+		out = append(out, e.listItem(entry, f)...)
+	}
+	return out, nil
 }
+
+// loneAttachment returns the variable of a value that holds nothing else.
+func loneAttachment(raw any) map[string]any {
+	var outer, _ = raw.(map[string]any)
+	if outer["WFSerializationType"] == "WFTextTokenAttachment" {
+		return outer
+	}
+	var value, _ = outer["Value"].(map[string]any)
+	var attachments, _ = value["attachmentsByRange"].(map[string]any)
+	if value["string"] != "\uFFFC" || len(attachments) != 1 {
+		return nil
+	}
+	for _, attachment := range attachments {
+		return map[string]any{"Value": attachment, "WFSerializationType": "WFTextTokenAttachment"}
+	}
+	return nil
+}
+
+// encodeURL escapes what an address may not contain, as Shortcuts does.
+func encodeURL(text string) string {
+	var out strings.Builder
+	for index := 0; index < len(text); index++ {
+		var char = text[index]
+		var escaped = char == '%' && index+2 < len(text) && isHex(text[index+1]) && isHex(text[index+2])
+		if escaped || char > ' ' && char < 0x7f && !strings.ContainsRune("<>\"{}|\\^`[]%", rune(char)) {
+			out.WriteByte(char)
+		} else {
+			fmt.Fprintf(&out, "%%%02X", char)
+		}
+	}
+	return out.String()
+}
+
+func isHex(char byte) bool { return strings.IndexByte("0123456789abcdefABCDEF", char) >= 0 }
 
 func doURL(e *engine, a Action, f *frame) ([]Value, error) {
 	var raw = a.Params["WFURLActionURL"]
@@ -229,10 +279,13 @@ func doURL(e *engine, a Action, f *frame) ([]Value, error) {
 			}
 			var text = textOf(value)
 			var parsed, err = url.Parse(text)
+			if (err != nil || parsed.Scheme == "") && strings.ContainsAny(text, " \t\n") && !strings.Contains(text, ":") {
+				return nil, failure("E_URL", "%q is not an address, so Shortcuts stops here.", truncate(text, 100))
+			}
 			if err != nil || parsed.Scheme == "" {
 				e.report("W_URL", SeverityWarning, "%q is not a complete address; it needs a scheme such as https://.", truncate(text, 100))
 			}
-			out = append(out, Link(text))
+			out = append(out, Link(encodeURL(text)))
 		}
 	}
 	return out, nil
@@ -555,10 +608,9 @@ func doItemFromList(e *engine, a Action, f *frame) ([]Value, error) {
 			return device, err
 		}
 		if index < 1 || index > len(items) {
-			// The original compiler relies on an empty result for optional
-			// arguments, so this cannot be treated as a certain stop.
-			e.report("W_LIST_INDEX", SeverityWarning, "Asks for item %d of a list with %d items. Shortcuts counts from 1. The device returns nothing or stops here.", index, len(items))
-			return nil, nil
+			// Seen in Apple's engine, macOS 27.3. The original compiler reads
+			// omitted function arguments this way, so those calls stop too.
+			return nil, failure("E_LIST_INDEX", "Asks for item %d of a list with %d items. Shortcuts counts from 1 and stops here.", index, len(items))
 		}
 		return items[index-1 : index], nil
 	case "Items in Range":
@@ -570,11 +622,10 @@ func doItemFromList(e *engine, a Action, f *frame) ([]Value, error) {
 		if startDevice != nil || endDevice != nil {
 			return unknown("", "items in a range"), nil
 		}
-		if start < 1 || start > len(items) || end < start {
-			e.report("W_LIST_INDEX", SeverityWarning, "Asks for items %d to %d of a list with %d items. The device returns nothing or stops here.", start, end, len(items))
-			return nil, nil
+		if start < 1 || end > len(items) || end < start {
+			return nil, failure("E_LIST_INDEX", "Asks for items %d to %d of a list with %d items. Shortcuts stops here.", start, end, len(items))
 		}
-		return items[start-1 : min(end, len(items))], nil
+		return items[start-1 : end], nil
 	default:
 		return unknown("", mode), nil
 	}
@@ -775,11 +826,21 @@ func doItemType(e *engine, a Action, f *frame) ([]Value, error) {
 	}
 	var names = map[string]string{"text": "Text", "number": "Number", "boolean": "Boolean", "url": "URL", "date": "Date",
 		"dictionary": "Dictionary", "file": "File", "measurement": "Measurement", "list": "List"}
-	if _, ok := items[0].(Unknown); ok || names[items[0].kind()] == "" {
-		return unknown("text", "type name"), nil
-	}
 	e.approximate("The type's name follows the device's language.")
-	return []Value{Text(names[items[0].kind()])}, nil
+	var out []Value
+	for _, item := range items {
+		var _, device = item.(Unknown)
+		var file, isFile = item.(File)
+		switch {
+		case device || names[item.kind()] == "" || isFile && !strings.HasSuffix(file.Name, ".txt"):
+			out = append(out, Unknown{Type: "text", Preview: "type name"}) // Apple names the file's own type
+		case isFile:
+			out = append(out, Text("Text"))
+		default:
+			out = append(out, Text(names[item.kind()]))
+		}
+	}
+	return out, nil
 }
 
 func (e *engine) separator(a Action, f *frame) string {
@@ -1025,8 +1086,20 @@ func doBase64(e *engine, a Action, f *frame) ([]Value, error) {
 	if hasUnknown(items) {
 		return unknown("text", "Base64 of "+bare(preview(items))), nil
 	}
-	var data = []byte(textOf(items[0]))
-	if file, ok := items[0].(File); ok {
+	var out []Value
+	for _, item := range items {
+		var coded, err = e.base64Of(a, item, f)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, coded)
+	}
+	return out, nil
+}
+
+func (e *engine) base64Of(a Action, item Value, f *frame) (Value, error) {
+	var data = []byte(textOf(item))
+	if file, ok := item.(File); ok {
 		data = file.Data
 	}
 	if e.setting(a, "WFEncodeMode", "Encode", f) == "Decode" {
@@ -1035,7 +1108,7 @@ func doBase64(e *engine, a Action, f *frame) ([]Value, error) {
 		if err != nil {
 			return nil, failure("E_BASE64", "This is not valid Base64: %s", truncate(string(data), 80))
 		}
-		return []Value{File{Name: "Decoded", Data: decoded}}, nil
+		return File{Name: "Decoded", Data: decoded}, nil
 	}
 	var encoded = base64.StdEncoding.EncodeToString(data)
 	var width int
@@ -1054,7 +1127,7 @@ func doBase64(e *engine, a Action, f *frame) ([]Value, error) {
 		encoded = strings.Join(append(lines, encoded), "\r\n")
 		e.note = fmt.Sprintf("Contains a line break every %d characters. Set the line break option to None for headers and JSON.", width)
 	}
-	return []Value{Text(encoded)}, nil
+	return Text(encoded), nil
 }
 
 func doURLEncode(e *engine, a Action, f *frame) ([]Value, error) {
@@ -1390,18 +1463,19 @@ func doTimeBetween(e *engine, a Action, f *frame) ([]Value, error) {
 	if startDevice != nil || endDevice != nil {
 		return unknown("number", "time between dates"), nil
 	}
-	var seconds = end.Sub(start).Seconds()
+	var seconds = math.Floor(end.Sub(start).Seconds())
+	var whole = func(value float64) []Value { return []Value{Number(math.Trunc(value) + 0)} }
 	switch unit := e.setting(a, "WFTimeUntilUnit", "Minutes", f); unit {
 	case "Seconds":
-		return []Value{Number(math.Trunc(seconds))}, nil
+		return whole(seconds), nil
 	case "Minutes":
-		return []Value{Number(math.Trunc(seconds / 60))}, nil
+		return whole(seconds / 60), nil
 	case "Hours":
-		return []Value{Number(math.Trunc(seconds / 3600))}, nil
+		return whole(seconds / 3600), nil
 	case "Days":
-		return []Value{Number(math.Trunc(seconds / 86400))}, nil
+		return whole(seconds / 86400), nil
 	case "Weeks":
-		return []Value{Number(math.Trunc(seconds / 604800))}, nil
+		return whole(seconds / 604800), nil
 	default:
 		return unknown("text", "time in "+unit), nil
 	}

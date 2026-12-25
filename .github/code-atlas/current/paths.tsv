@@ -1422,6 +1422,8 @@ internal/shortcutcompare/testdata/numeric-lists/types-legacy.shortcut	6780	מו�
 internal/shortcutcompare/testdata/numeric-lists/types-provenance.json	3636	מודלים וחוזים
 internal/shortcutcompare/testdata/numeric-lists/types-v2.shortcut	7686	מודלים וחוזים
 internal/shortcutdebug/actions.go	48939	מימוש
+internal/shortcutdebug/apple.go	14818	מימוש
+internal/shortcutdebug/apple_test.go	5995	בדיקות
 internal/shortcutdebug/condition.go	7693	מימוש
 internal/shortcutdebug/debug.go	16242	מימוש
 internal/shortcutdebug/debug_test.go	10209	בדיקות
@@ -3903,6 +3905,10 @@ tools/pure_remote/service.py	28650	שירותים וליבה
 tools/pure_remote/test_execute.py	10576	מימוש
 tools/pure_remote/test_filter_gate.py	23535	מימוש
 tools/pure_remote/test_service.py	15891	שירותים וליבה
+tools/shortcut-apple-run/README.md	1817	תיעוד
+tools/shortcut-apple-run/engine.m	11575	מימוש
+tools/shortcut-apple-run/run.pl	239	מימוש
+tools/shortcut-apple-run/run.sh	920	מימוש
 tools/shortcut-corpus/README.md	9365	תיעוד
 tools/shortcut-corpus/acquire.go	17817	מימוש
 tools/shortcut-corpus/acquire_test.go	5824	בדיקות

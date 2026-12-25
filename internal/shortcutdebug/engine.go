@@ -102,7 +102,16 @@ type engine struct {
 	named     map[string][]Value
 
 	missingInput bool
-	devices      map[int]bool // compiler-written actions that need a device
+	failed       error
+	truncated    bool
+	lastOnly     bool // no action returned an output; the last result stands in
+
+	// What Apple's engine is given and compared with, for every action.
+	trace         map[int][][]Value
+	mockedActions map[int]bool
+	failedActions map[int]string
+	menuChoices   map[int]map[int]bool
+	devices       map[int]bool // compiler-written actions that need a device
 }
 
 // Effect is something the Shortcut would do outside itself.
@@ -128,6 +137,7 @@ func newEngine(p *program, catalog Catalog, scenario Scenario, forced map[int]in
 	var e = &engine{program: p, catalog: catalog, scenario: scenario, forced: forced,
 		decisions: map[int]*decision{}, executed: map[int]bool{}, stepByID: map[int]*Step{}, effectIDs: map[int]bool{},
 		stored: map[string][]Value{}, mockUses: map[int]int{}, usedMocks: map[int]bool{}, reported: map[string]bool{}, named: map[string][]Value{}, devices: map[int]bool{},
+		trace: map[int][][]Value{}, mockedActions: map[int]bool{}, failedActions: map[int]string{}, menuChoices: map[int]map[int]bool{},
 		zone: time.UTC, started: time.Now(), random: 1}
 	if scenario.TimeZone != "" {
 		var zone, err = time.LoadLocation(scenario.TimeZone)
@@ -170,7 +180,7 @@ func (e *engine) run() error {
 	}
 	var state, _ = e.runNodes(e.program.nodes, root)
 	if e.output == nil && state == signalNone {
-		e.output = root.last
+		e.output, e.lastOnly = root.last, true
 	}
 	return nil
 }
@@ -201,12 +211,16 @@ func (e *engine) runNodes(nodes []node, f *frame) (signal, []Value) {
 		if len(current.branches) == 0 {
 			var output, err = e.perform(current.action, f)
 			e.current = current.action
+			if err == nil || errors.Is(err, errStop) {
+				e.trace[current.action.Index] = append(e.trace[current.action.Index], output)
+			}
 			if errors.Is(err, errStop) {
 				e.record(current.action, output, f)
 				return signalStop, output
 			}
 			var problem runError
 			if errors.As(err, &problem) {
+				e.failed, e.failedActions[current.action.Index] = err, problem.message
 				if problem.code != "" {
 					e.report(problem.code, SeverityError, "%s", problem.message)
 				}
@@ -413,7 +427,7 @@ func (e *engine) runBlock(current node, f *frame) (signal, []Value) {
 		}
 		if count > maxLoop {
 			e.report("W_LOOP_SHORTENED", SeverityWarning, "This loop runs %s times. The debug run stops after %d.", formatNumber(count), maxLoop)
-			count = maxLoop
+			count, e.truncated = maxLoop, true
 		}
 		return e.runLoop(current, make([]Value, max(0, int(count))), f)
 	default:
@@ -423,7 +437,7 @@ func (e *engine) runBlock(current node, f *frame) (signal, []Value) {
 		}
 		if len(items) > maxLoop {
 			e.report("W_LOOP_SHORTENED", SeverityWarning, "This loop has %d items. The debug run stops after %d.", len(items), maxLoop)
-			items = items[:maxLoop]
+			items, e.truncated = items[:maxLoop], true
 		}
 		return e.runLoop(current, items, f)
 	}
@@ -482,6 +496,10 @@ func (e *engine) runMenu(current node, f *frame) (signal, []Value) {
 	if chosen < 0 {
 		chosen = e.decide(current.action, titles)
 	}
+	if e.menuChoices[current.action.Index] == nil {
+		e.menuChoices[current.action.Index] = map[int]bool{}
+	}
+	e.menuChoices[current.action.Index][chosen] = true
 	return e.runBranch(current.branches[chosen+1], f)
 }
 
@@ -863,6 +881,19 @@ func (e *engine) dictionaryField(raw any, f *frame) *Dict {
 	return dict
 }
 
+// dropsVariable reports a variable put straight into a list or dictionary field.
+// Apple's engine reads only literal content there, and the value arrives empty.
+func (e *engine) dropsVariable(raw any, f *frame, kind string) bool {
+	var outer, _ = raw.(map[string]any)
+	if outer["WFSerializationType"] != "WFTextTokenAttachment" {
+		return false
+	}
+	if held := e.eval(raw, f); len(held) > 0 {
+		e.report("W_FIELD_DROPPED", SeverityWarning, "A dictionary field of type %s holds a variable. Apple's engine leaves the field empty and loses %s. Set the key with setValue instead.", kind, truncate(preview(held), 80))
+	}
+	return true
+}
+
 func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 	var kind, _ = toFloat(field["WFItemType"])
 	var raw = field["WFValue"]
@@ -877,8 +908,14 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 				return e.dictionaryField(inner, f)
 			}
 		}
+		if e.dropsVariable(raw, f, "dictionary") {
+			return newDict()
+		}
 		return single(e.eval(raw, f))
 	case 2:
+		if e.dropsVariable(raw, f, "list") {
+			return List{}
+		}
 		return List(e.eval(raw, f))
 	case 3:
 		var items = e.eval(raw, f)
@@ -900,7 +937,12 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 		return single(e.eval(raw, f))
 	}
 	if outer, ok := raw.(map[string]any); ok && outer["WFSerializationType"] == "WFTextTokenAttachment" {
-		return single(e.eval(raw, f))
+		// A text field keeps text only: a dictionary becomes its JSON.
+		var items = e.eval(raw, f)
+		if hasUnknown(items) {
+			return single(items)
+		}
+		return Text(joinText(items, "\n"))
 	}
 	return single(e.evalText(raw, f))
 }

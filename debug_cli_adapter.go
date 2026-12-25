@@ -6,6 +6,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -14,12 +15,13 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/electrikmilk/args-parser"
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
-const debugUsage = "Usage: cherri debug <file.cherri|unsigned.shortcut> [--scenarios=FILE.json] [--release] [--legacy]"
+const debugUsage = "Usage: cherri debug <file.cherri|unsigned.shortcut> [--scenarios=FILE.json] [--release] [--legacy] [--apple|--no-apple]"
 
 // handleDebugCLI implements `cherri debug`. It always prints one JSON report,
 // because its readers are agents and services. Exit codes: 0 no faults found,
@@ -32,7 +34,7 @@ func handleDebugCLI() bool {
 	// tracing would bury the report.
 	delete(args.Args, "debug")
 	var path, scenarioPath string
-	var release, legacy bool
+	var release, legacy, apple, noApple bool
 	for _, argument := range os.Args[2:] {
 		switch {
 		case strings.HasPrefix(argument, "--scenarios="):
@@ -41,6 +43,10 @@ func handleDebugCLI() bool {
 			release = true
 		case argument == "--legacy":
 			legacy = true
+		case argument == "--apple":
+			apple = true
+		case argument == "--no-apple":
+			noApple = true
 		case argument == "--no-ansi", argument == "--json":
 		case !strings.HasPrefix(argument, "-") && path == "":
 			path = argument
@@ -82,6 +88,13 @@ func handleDebugCLI() bool {
 		os.Exit(1)
 	}
 	options.Catalog = newDebugCatalog()
+	var runner = os.Getenv(appleRunnerVariable)
+	if apple && runner == "" {
+		debugUsageError("--apple needs " + appleRunnerVariable + ". See tools/shortcut-apple-run/README.md")
+	}
+	if runner != "" && !noApple {
+		options.Apple = appleRunner(runner)
+	}
 	var report, debugErr = shortcutdebug.Debug(options)
 	if debugErr != nil {
 		debugUsageError(debugErr.Error())
@@ -91,6 +104,27 @@ func handleDebugCLI() bool {
 		os.Exit(1)
 	}
 	return true
+}
+
+// appleRunnerVariable holds the command that reaches a Mac. Setting it once
+// adds Apple's engine to every debug run on that machine.
+const appleRunnerVariable = "CHERRI_APPLE_RUNNER"
+
+func appleRunner(command string) shortcutdebug.AppleRunner {
+	return func(request []byte) ([]byte, error) {
+		var limited, cancel = context.WithTimeout(context.Background(), 45*time.Second)
+		defer cancel()
+		var process = exec.CommandContext(limited, "sh", "-c", command)
+		process.WaitDelay = time.Second
+		process.Stdin = bytes.NewReader(request)
+		var problems bytes.Buffer
+		process.Stderr = &problems
+		var answer, err = process.Output()
+		if err != nil && len(answer) == 0 {
+			return nil, fmt.Errorf("%w %s", err, strings.TrimSpace(problems.String()))
+		}
+		return answer, nil
+	}
 }
 
 var unknownActionName = regexp.MustCompile(`unknown action or function "([A-Za-z0-9_]+)"[^\n]*`)

@@ -67,7 +67,8 @@ type Options struct {
 	Macros    map[int]bool // actions a debug macro wrote; hidden from the steps
 	Catalog   Catalog
 	Scenarios []Scenario
-	Release   bool // also require that no debugging action is left
+	Apple     AppleRunner // runs each scenario in Apple's engine too
+	Release   bool        // also require that no debugging action is left
 }
 
 type Report struct {
@@ -82,16 +83,17 @@ type Report struct {
 }
 
 type Run struct {
-	Name       string   `json:"name"`
-	Automatic  bool     `json:"automatic,omitempty"`
-	OK         bool     `json:"ok"`
-	Output     string   `json:"output,omitempty"`
-	OutputType string   `json:"outputType,omitempty"`
-	Shown      []string `json:"shown,omitempty"`
-	Effects    []Effect `json:"effects,omitempty"`
-	Failures   []string `json:"failedExpectations,omitempty"`
-	Steps      []*Step  `json:"steps,omitempty"`
-	Hidden     int      `json:"stepsNotShown,omitempty"`
+	Name       string    `json:"name"`
+	Automatic  bool      `json:"automatic,omitempty"`
+	OK         bool      `json:"ok"`
+	Output     string    `json:"output,omitempty"`
+	OutputType string    `json:"outputType,omitempty"`
+	Shown      []string  `json:"shown,omitempty"`
+	Effects    []Effect  `json:"effects,omitempty"`
+	Failures   []string  `json:"failedExpectations,omitempty"`
+	Apple      *AppleRun `json:"appleEngine,omitempty"`
+	Steps      []*Step   `json:"steps,omitempty"`
+	Hidden     int       `json:"stepsNotShown,omitempty"`
 }
 
 type Coverage struct {
@@ -258,6 +260,14 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 			}
 		}
 		run.OK = len(run.Failures) == 0 && (!failed || item.scenario.Expect != nil && item.scenario.Expect.Fails)
+		if options.Apple != nil && len(item.forced) == 0 {
+			run.Apple = e.runOnApple(options.Apple, options.Plist, func(finding Finding) {
+				finding.Scenario = item.scenario.Name
+				failed = failed || finding.Severity == SeverityError
+				add(finding)
+			})
+			run.OK = run.OK && !failed || item.scenario.Expect != nil && item.scenario.Expect.Fails && len(run.Failures) == 0
+		}
 		for index := range e.devices {
 			devices[index] = ""
 		}

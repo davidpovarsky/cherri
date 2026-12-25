@@ -92,6 +92,14 @@ func TestReleaseBuildIsCleanAndBehavesTheSame(t *testing.T) {
 	}
 }
 
+// An action that only a log reads is still the author's.
+func TestDebugKeepsLoggedStepsInTheReport(t *testing.T) {
+	var report = debugV2Source(t, "text(\"value\")\ndebugLog()\nshow(\"done\")\ndebugShowLogs()\n", BuildProfileDebug)
+	if steps := report.Runs[0].Steps; len(steps) != 2 || steps[0].Out != "value" || steps[0].Line != 1 {
+		t.Fatalf("%+v", steps)
+	}
+}
+
 // The label loop runs inside the log loop, and the whole macro may run inside
 // the author's loop. Each has to read its own level's item.
 func TestDebugLogLabelsReachThePreview(t *testing.T) {

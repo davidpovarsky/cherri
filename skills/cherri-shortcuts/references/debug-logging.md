@@ -97,6 +97,14 @@ structure are verified independently from native runtime behavior on every type.
   deterministic JSON snapshot envelope (`kind: "COLLECTOR_EVENT"`) suitable for
   `Stop and Output` or `cherriqa://` callback verification.
 
+## Apple's engine
+With `CHERRI_APPLE_RUNNER` set, every scenario also runs in the real Shortcuts engine of a Mac, and
+`runs[].appleEngine` holds the result. Where it differs from the simulated run, trust Apple's.
+- `E_APPLE_FAILED`: Apple's engine stopped at this step. Fix it.
+- `W_APPLE_DIFFERS`: the step returned something else. Read both values and correct the Shortcut if its result changes.
+- `skipped`: names the action that needs a sample. Add it to the scenario and run again.
+Actions that send, change or delete something never reach the Mac; they return the sample value.
+
 ## Integration
 - Shared compiler macro builder: `debug_stdlib.go`
 - Frontends: `action.go` and `language_backend_adapter.go`

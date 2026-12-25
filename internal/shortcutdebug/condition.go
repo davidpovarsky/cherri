@@ -119,6 +119,25 @@ func (e *engine) compareText(code int, left []Value, right string) (bool, bool) 
 	return exact != negate, true
 }
 
+// losesNumber finds a numeric "is not" on the output of Get Variable. That
+// output has no type of its own, so Apple's engine compares it as text, ignores
+// the number, and always answers yes. Seen on macOS 27.3; reading the variable
+// itself, or converting the output to a number, compares correctly.
+func (e *engine) losesNumber(params map[string]any, code int) bool {
+	var input, _ = params["WFInput"].(map[string]any)
+	var variable, _ = input["Variable"].(map[string]any)
+	var value, _ = variable["Value"].(map[string]any)
+	if code != 5 || value["Type"] != "ActionOutput" || value["Aggrandizements"] != nil {
+		return false
+	}
+	for _, action := range e.program.actions {
+		if id := action.text("UUID"); id != "" && id == value["OutputUUID"] {
+			return action.short() == "getvariable"
+		}
+	}
+	return false
+}
+
 func (e *engine) compareNumber(params map[string]any, code int, left []Value, f *frame) (bool, bool) {
 	var rightItems = e.eval(params["WFNumberValue"], f)
 	if hasUnknown(rightItems) {
@@ -127,6 +146,12 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 	if len(left) == 0 {
 		e.report("W_EMPTY_COMPARISON", SeverityWarning, "Compares an empty value with a number.")
 		return code == 5, true
+	}
+	if e.losesNumber(params, code) {
+		if number, ok := numberOf(left[0]); ok && len(rightItems) == 1 && textOf(Number(number)) == textOf(rightItems[0]) {
+			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads the output of Get Variable, which has no number type.", textOf(left[0]), textOf(rightItems[0]))
+		}
+		return true, true
 	}
 	var a, leftOK = numberOf(left[0])
 	var b, rightOK = numberOf(single(rightItems))

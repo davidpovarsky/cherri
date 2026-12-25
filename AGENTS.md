@@ -23,7 +23,7 @@ This file is the operating contract for coding agents working in this repository
 Agents must co-author their commits with a Co-Authored-By trailer identifying the model that wrote the changes.
 
 Read `CONTRIBUTING.md` at the start of every session. Then read this file before making changes.
-After building any Shortcut, run `cherri debug FILE` and read every step, output and warning. This is the default for agents and needs no request; only the final signed build is clean. The report is explained in `skills/cherri-shortcuts/references/debug-logging.md`.
+After building any Shortcut, run `cherri debug FILE` and read every step, output and warning. This is the default for agents and needs no request; only the final signed build is clean. The report is explained in `skills/cherri-shortcuts/references/debug-logging.md`. Where a Mac is configured (`tools/shortcut-apple-run/README.md`), it also runs in Apple's own engine.
 
 For Cherri v2 language work, also read the living master plan at `docs/language-v2/CHERRI-V2-LIVING-MASTER-PLAN.md` before editing.
 
