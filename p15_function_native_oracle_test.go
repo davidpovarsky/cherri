@@ -58,6 +58,11 @@ func p15FunctionEdge(uuid string) map[string]any {
 	return p15FunctionAttachment(map[string]any{"Type": "ActionOutput", "OutputUUID": uuid})
 }
 
+// p15WholeEdge fills a whole dictionary field with a dictionary.
+func p15WholeEdge(uuid string) map[string]any {
+	return map[string]any{"WFSerializationType": "WFDictionarySubstitutableParameterState", "Value": p15FunctionEdge(uuid)}
+}
+
 func p15FunctionVariable(name string) map[string]any {
 	return p15FunctionAttachment(map[string]any{"Type": "Variable", "VariableName": name})
 }
@@ -251,6 +256,75 @@ func (g *p15FunctionGraph) finishExplicitMainReturn() error {
 	return g.compare()
 }
 
+// p15SameNative compares an action with a graph's expectation. The graphs name
+// a list or dictionary that fills a field by its edge alone. Here the action must
+// hold it in Apple's exact pair of type and state: any other form arrives empty.
+func p15SameNative(action, expected map[string]any) bool {
+	want := p15FunctionComparable(p15WholeFieldEdges(expected, true), false)
+	return reflect.DeepEqual(p15FunctionComparable(p15WholeFieldEdges(action, false), false), want) ||
+		reflect.DeepEqual(p15FunctionComparable(p15WholeFieldEdges(p15PlainNumberInput(action), false), false), want)
+}
+
+// p15WholeFieldEdges reduces the exact pairs to a plain edge. An expectation may
+// also give the type with a plain edge.
+func p15WholeFieldEdges(raw any, expected bool) any {
+	switch value := raw.(type) {
+	case []any:
+		result := make([]any, len(value))
+		for index, item := range value {
+			result[index] = p15WholeFieldEdges(item, expected)
+		}
+		return result
+	case map[string]any:
+		result := make(map[string]any, len(value))
+		for key, item := range value {
+			result[key] = p15WholeFieldEdges(item, expected)
+		}
+		states := map[string]any{"1": "WFDictionarySubstitutableParameterState", "2": "WFArraySubstitutableParameterState"}
+		state, whole := states[fmt.Sprint(value["WFItemType"])]
+		field, _ := value["WFValue"].(map[string]any)
+		attachment, _ := field["Value"].(map[string]any)
+		var zero any
+		if whole {
+			zero = reflect.Zero(reflect.TypeOf(value["WFItemType"])).Interface() // strict graphs also check integer against real
+		}
+		if whole && len(field) == 2 && field["WFSerializationType"] == state && attachment["WFSerializationType"] == "WFTextTokenAttachment" {
+			result["WFItemType"], result["WFValue"] = zero, attachment
+		} else if whole && expected && field["WFSerializationType"] == "WFTextTokenAttachment" {
+			result["WFItemType"] = zero
+		}
+		return result
+	}
+	return raw
+}
+
+// p15PlainNumberInput drops the one conversion to a number that a numeric
+// condition may add to its input, which these graphs do not name.
+// TestNumericConditionsKeepTheirNumber checks where it is needed.
+func p15PlainNumberInput(action map[string]any) map[string]any {
+	params := p15C01Params(action)
+	input, _ := params["WFInput"].(map[string]any)
+	variable, _ := input["Variable"].(map[string]any)
+	value, _ := variable["Value"].(map[string]any)
+	conversion := []any{map[string]any{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFNumberContentItem"}}
+	if action["WFWorkflowActionIdentifier"] != "is.workflow.actions.conditional" || params["WFNumberValue"] == nil ||
+		!reflect.DeepEqual(value["Aggrandizements"], conversion) {
+		return action
+	}
+	with := func(source map[string]any, key string, item any) map[string]any {
+		copied := make(map[string]any, len(source))
+		for name, old := range source {
+			copied[name] = old
+		}
+		if copied[key] = item; item == nil {
+			delete(copied, key)
+		}
+		return copied
+	}
+	plain := with(input, "Variable", with(variable, "Value", with(value, "Aggrandizements", nil)))
+	return with(action, "WFWorkflowActionParameters", with(params, "WFInput", plain))
+}
+
 // compare also checks complete workflows without the function dispatcher.
 func (g *p15FunctionGraph) compare() error {
 	if g.err != nil {
@@ -271,7 +345,7 @@ func (g *p15FunctionGraph) compare() error {
 			}
 			positions[name] = index
 		}
-		if !reflect.DeepEqual(p15FunctionComparable(action, false), p15FunctionComparable(g.expected[index], false)) {
+		if !p15SameNative(action, g.expected[index]) {
 			return fmt.Errorf("native operation/edge/control mismatch at %d: got %#v want %#v", index, p15FunctionComparable(action, false), p15FunctionComparable(g.expected[index], false))
 		}
 	}

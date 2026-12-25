@@ -19,6 +19,12 @@ func p15ContainerText(value string) map[string]any {
 	return map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{"string": value}}
 }
 
+// p15ContainerWhole is a list (2) or dictionary (1) that fills a whole field.
+type p15ContainerWhole struct {
+	kind      uint64
+	reference map[string]any
+}
+
 func p15ContainerFieldValue(value any) (uint64, any) {
 	switch value := value.(type) {
 	case string:
@@ -29,6 +35,11 @@ func p15ContainerFieldValue(value any) (uint64, any) {
 		return 4, map[string]any{"WFSerializationType": "WFNumberSubstitutableState", "Value": value}
 	case p15ContainerReference:
 		return 0, map[string]any{"WFSerializationType": "WFTextTokenAttachment", "Value": map[string]any(value)}
+	case p15ContainerWhole:
+		// Apple reads a whole list or dictionary only from these states. The
+		// plain attachment that this test once expected arrives empty.
+		state := map[uint64]string{1: "WFDictionarySubstitutableParameterState", 2: "WFArraySubstitutableParameterState"}[value.kind]
+		return value.kind, map[string]any{"WFSerializationType": state, "Value": p15SCAttachment(value.reference)}
 	case []any:
 		rows := []any{}
 		for _, item := range value {
@@ -174,8 +185,12 @@ getVariable(result)`
 	if !ok {
 		t.Fatal("snapshot argument is absent")
 	}
-	token, ok := value["Value"].(map[string]any)
-	if !ok || value["WFSerializationType"] != "WFTextTokenAttachment" || token["Type"] != "ActionOutput" {
+	attachment, ok := value["Value"].(map[string]any)
+	if !ok || fields["arg_0"]["WFItemType"] != uint64(1) || value["WFSerializationType"] != "WFDictionarySubstitutableParameterState" {
+		t.Fatal("map does not fill the whole field")
+	}
+	token, ok := attachment["Value"].(map[string]any)
+	if !ok || attachment["WFSerializationType"] != "WFTextTokenAttachment" || token["Type"] != "ActionOutput" {
 		t.Fatal("map was not captured before subsequent mutation")
 	}
 	want := map[string]any{"WFSerializationType": "WFTextTokenString", "Value": "ordinary", "observed": p15ContainerReference{"Type": "Variable", "VariableName": "state"}}

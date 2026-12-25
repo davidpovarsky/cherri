@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"reflect"
 	"strings"
 	"testing"
 )
@@ -45,7 +44,7 @@ func p15S01CompleteGraph(g *p15FunctionGraph) error {
 	}
 	positions := map[string]int{}
 	for index, action := range g.actual {
-		if !reflect.DeepEqual(p15FunctionComparable(action, false), p15FunctionComparable(g.expected[index], false)) {
+		if !p15SameNative(action, g.expected[index]) {
 			return fmt.Errorf("complete action/parameter/edge mismatch at %d: got %#v want %#v", index, p15FunctionComparable(action, false), p15FunctionComparable(g.expected[index], false))
 		}
 		if id, found := p15Param(action)["UUID"]; found {

@@ -561,14 +561,13 @@ func TestPRO01RequireNumberSourceContracts(t *testing.T) {
 							}
 						}
 					}
+					// An unknown result needs the conversion too: Apple compares it as
+					// text, so "!= 0" was true for 0.
 					want := 4
-					if kind == "unguarded_opaque" {
-						want = 0
-					}
 					if consumers != 4 || numeric != want {
 						t.Fatalf("got %d consumers / %d numeric references; want 4 / %d", consumers, numeric, want)
 					}
-					if want != 0 {
+					{
 						controlSource := strings.NewReplacer(
 							"required ==", "required.number ==", "required !=", "required.number !=",
 							"bound ==", "bound.number ==", "bound !=", "bound.number !=",
@@ -691,8 +690,9 @@ func TestPRO01RequireNumberExplicitNativeSource(t *testing.T) {
 						actual = append(actual, pro01RequireNumberHasCoercion(action))
 					}
 				}
-				if !reflect.DeepEqual(actual, []bool{false, true}) {
-					t.Fatalf("raw alias then ordinary assignment coercions: %v; want [false true]", actual)
+				// Both comparisons are ordinary code, so both need Apple to see a number.
+				if !reflect.DeepEqual(actual, []bool{true, true}) {
+					t.Fatalf("raw alias then ordinary assignment coercions: %v; want [true true]", actual)
 				}
 			})
 		}
@@ -727,8 +727,10 @@ func TestPRO01RequireNumberAuthoredNativeSource(t *testing.T) {
 							continue
 						}
 						consumers++
-						if pro01RequireNumberHasCoercion(action) {
-							t.Fatal("authored native result was promoted by a guard")
+						// The guard itself promotes nothing. Both forms read the value through
+						// Get Variable, which Apple compares as text without the conversion.
+						if !pro01RequireNumberHasCoercion(action) {
+							t.Fatal("numeric comparison lost its number")
 						}
 					}
 					if consumers != 1 {

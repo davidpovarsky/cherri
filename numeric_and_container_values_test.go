@@ -160,3 +160,19 @@ output(f"{whole}")
 		}
 	}
 }
+
+// The macros write their conditions with native references of their own.
+func TestMacroConditionsKeepTheirNumber(t *testing.T) {
+	for _, profile := range []BuildProfile{BuildProfileDebug, BuildProfileRelease} {
+		var report = debugV2Source(t, `let names = paginateSelect("https://example.com/items", maxPages: 5) { item in
+    yield f"{item["name"]}"
+}
+show(f"{count(names)} names")
+`, profile)
+		for _, finding := range report.Findings {
+			if strings.HasPrefix(finding.Code, "E_NUMBER") {
+				t.Errorf("%s: %+v", profile, finding)
+			}
+		}
+	}
+}

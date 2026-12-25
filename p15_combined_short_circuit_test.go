@@ -250,7 +250,7 @@ func (c *p15SCCursor) take(kind, name string, fields map[string]any, output bool
 	if name != "" {
 		fields["CustomOutputName"] = name
 	}
-	if len(action) != 2 || action["WFWorkflowActionIdentifier"] != "is.workflow.actions."+kind || !reflect.DeepEqual(parameters, fields) {
+	if len(action) != 2 || action["WFWorkflowActionIdentifier"] != "is.workflow.actions."+kind || !reflect.DeepEqual(p15WholeFieldEdges(parameters, false), p15WholeFieldEdges(fields, true)) {
 		c.err = fmt.Errorf("native %s action differs at %d: got %#v want %#v", kind, c.index, parameters, fields)
 		return nil
 	}

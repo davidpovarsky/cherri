@@ -78,7 +78,7 @@ func p15TaggedCountContextGraph(actual []map[string]any, name string) (map[strin
 		// The typed List cell stores its absent inner cell as a Dictionary.
 		// Keep the surrounding closed-Count payload's existing context exact.
 		outer := p15TaggedCellGraph(g, "list", p15F04ArrayValue(
-			p15FunctionArgument{true, 1, p15FunctionEdge(absent)}))
+			p15FunctionArgument{true, 1, p15WholeEdge(absent)}))
 		payload = p15F04ArrayValue(p15FunctionArgument{true, 0, p15FunctionEdge(outer)})
 	default:
 		return nil, fmt.Errorf("unregistered exact Count specimen %q", name)

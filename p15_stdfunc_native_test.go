@@ -427,6 +427,15 @@ func p15StdfuncNativeError(actions []map[string]any) error {
 			var row, _ = rows[index].(map[string]any)
 			for _, value := range []any{fields[fmt.Sprintf("arg_%d", index)], row["WFValue"]} {
 				if edge, ok := expected.(p15StdfuncEdge); ok {
+					// A list or dictionary argument fills the whole field.
+					states := map[string]any{"1": "WFDictionarySubstitutableParameterState", "2": "WFArraySubstitutableParameterState"}
+					if state, whole := states[fmt.Sprint(row["WFItemType"])]; whole {
+						field, _ := value.(map[string]any)
+						if len(field) != 2 || field["WFSerializationType"] != state {
+							return fmt.Errorf("argument does not fill its field")
+						}
+						value = field["Value"]
+					}
 					if err := p15StdfuncAttachmentError(value, edge); err != nil {
 						return err
 					}

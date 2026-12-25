@@ -26,7 +26,30 @@ func convertNumericConditions(actions []ShortcutAction, native func(int) bool) {
 // nativeCondition says that the author gave the exact native form.
 func nativeCondition(actions []ShortcutAction, exact map[int]bool, index int) bool {
 	var _, given = exact[index]
-	return given || actions[index].rawNativeEnvelope != nil || actions[index].requireNumberOpaque
+	return (given || actions[index].rawNativeEnvelope != nil || actions[index].requireNumberOpaque) &&
+		!readsMacroValue(actions[index].WFWorkflowActionParameters["WFInput"])
+}
+
+// readsMacroValue recognizes the macros' own values. They use native references
+// too, and no author wrote those. Without it, paginateSelect reads no page.
+func readsMacroValue(raw any) bool {
+	var token any
+	switch input := raw.(type) {
+	case WFInputVariable:
+		token = input.Variable
+	case map[string]any:
+		token = input["Variable"]
+	}
+	switch token := token.(type) {
+	case WFTextTokenAttachment:
+		return strings.HasPrefix(token.Value.OutputName+token.Value.VariableName, "__cherri_")
+	case map[string]any:
+		var body, _ = token["Value"].(map[string]any)
+		var output, _ = body["OutputName"].(string)
+		var variable, _ = body["VariableName"].(string)
+		return strings.HasPrefix(output+variable, "__cherri_")
+	}
+	return false
 }
 
 func typedActions(actions []ShortcutAction) []shortcutdebug.TypedAction {

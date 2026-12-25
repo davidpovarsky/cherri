@@ -153,7 +153,13 @@ func p15RequireConditionGraph(actions []ShortcutAction, tc p15RequireConditionCa
 	if tc.presence {
 		guard = g.value("count", map[string]any{"Input": p15FunctionEdge(input), "WFCountType": "Items"})
 	}
-	group := g.conditional(4, p15FunctionEdge(guard), "WFNumberValue", 0)
+	edge := p15FunctionEdge(guard)
+	if tc.storage == "mutable" && !tc.presence {
+		// Apple compares the output of Get Variable as text without this.
+		edge["Value"].(map[string]any)["Aggrandizements"] = []any{map[string]any{
+			"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFNumberContentItem"}}
+	}
+	group := g.conditional(4, edge, "WFNumberValue", 0)
 	at := len(g.expected)
 	if at >= len(actual) {
 		return fmt.Errorf("REQUIRE_CONDITION_GRAPH: missing failure alert")

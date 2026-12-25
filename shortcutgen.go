@@ -86,9 +86,6 @@ func generateShortcutWithProfile(profile BuildProfile) {
 		shortcut.WFWorkflowImportQuestions = []WFQuestion{}
 	}
 	finalizeRequireNumberComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence)
-	convertNumericConditions(shortcut.WFWorkflowActions, func(index int) bool {
-		return nativeCondition(shortcut.WFWorkflowActions, exactActionParamsPresence, index)
-	})
 	withEvents, positions, sourceEventErr := finalizeDebugSourceEvents(shortcut.WFWorkflowActions)
 	if sourceEventErr != nil {
 		exit(sourceEventErr.Error())
@@ -96,6 +93,10 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	scopeDebugLoopVariables(withEvents)
 	shortcut.WFWorkflowActions = withEvents
 	exactActionParamsPresence = debugReindexExactActions(exactActionParamsPresence, positions)
+	// After the debug events, which check their own actions and need the same conversion.
+	convertNumericConditions(shortcut.WFWorkflowActions, func(index int) bool {
+		return nativeCondition(shortcut.WFWorkflowActions, exactActionParamsPresence, index)
+	})
 	if positions != nil {
 		for i := range shortcut.WFWorkflowImportQuestions {
 			old := shortcut.WFWorkflowImportQuestions[i].ActionIndex

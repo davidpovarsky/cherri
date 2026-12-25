@@ -93,7 +93,7 @@ func p15OptionalOwnedSelectionGraph(actual []map[string]any, name string) (map[s
 		dictionary := g.value("dictionary", map[string]any{"WFItems": map[string]any{
 			"WFSerializationType": "WFDictionaryFieldValue",
 			"Value": map[string]any{"WFDictionaryFieldValueItems": []any{
-				map[string]any{"WFKey": p15FunctionText("key"), "WFItemType": 1, "WFValue": p15FunctionEdge(cell)},
+				map[string]any{"WFKey": p15FunctionText("key"), "WFItemType": 1, "WFValue": p15WholeEdge(cell)},
 			}},
 		}})
 		key := g.value("gettext", map[string]any{"WFTextActionText": "key"})

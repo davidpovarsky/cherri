@@ -152,6 +152,9 @@ func p15MutateDictionaryLookupGraph(actions []map[string]any, fault string) bool
 					return true
 				case "wrong_lookup":
 					descriptor := fields["value"]["WFValue"].(map[string]any)["Value"].(map[string]any)
+					if inner, whole := descriptor["Value"].(map[string]any); whole {
+						descriptor = inner // a list or dictionary fills the whole field
+					}
 					descriptor["Aggrandizements"].([]any)[0].(map[string]any)["DictionaryKey"] = "other"
 					return true
 				}

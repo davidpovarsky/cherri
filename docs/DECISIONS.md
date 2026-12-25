@@ -44,7 +44,8 @@ The same applies to `if name` and `!name`: they keep Apple's meaning, and the de
 Measured on macOS 27.3, for this compiler and for both original versions.
 
 **Numeric conditions.** Apple compares numbers only when it knows that the value is one. After Get Variable, a repeat
-result or a text, `x != 4` was true for 4 and `x > 4` stopped the Shortcut. `FindNumberTypes` follows the values, and
+result or a text, `x != 4` was true for 4 and `x > 4` stopped the Shortcut. The V2 language asks for Apple's older
+comparison, where only `!=` had the fault. `FindNumberTypes` follows the values, and
 only an input without a known number type is converted. Ruled out: converting every input, which changes Shortcuts that
 already work; and an extra Number action, which reads an empty value as 0.
 

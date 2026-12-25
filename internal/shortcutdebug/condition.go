@@ -184,7 +184,9 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 	}
 	var input, _ = params["WFInput"].(map[string]any)
 	var types = e.program.types()
-	if ordered := code != 4 && code != 5; types.StopsComparison(input["Variable"]) || ordered && types.ComparesText(input["Variable"]) {
+	// The older behavior looks at the value itself, except for "is not".
+	var older = params["WFConditionalLegacyComparisonBehavior"] == true && code != 5
+	if ordered := code != 4 && code != 5; !older && (types.StopsComparison(input["Variable"]) || ordered && types.ComparesText(input["Variable"])) {
 		e.stopped = failure("E_NUMBER_UNKNOWN", "Apple's engine stops here, because it cannot tell that the compared value is a number. Convert it to a number first.")
 		return false, true
 	}
@@ -192,7 +194,8 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 		e.report("W_EMPTY_COMPARISON", SeverityWarning, "Compares an empty value with a number.")
 		return code == 5, true
 	}
-	if types.ComparesText(input["Variable"]) {
+	var _, isText = plain(left[0]).(Text)
+	if older && code == 4 && isText || !older && types.ComparesText(input["Variable"]) {
 		if number, ok := numberOf(left[0]); ok && len(rightItems) == 1 && textOf(Number(number)) == textOf(rightItems[0]) {
 			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads a value with no number type, such as a text or the output of Get Variable. Convert it to a number first.", textOf(left[0]), textOf(rightItems[0]))
 		}

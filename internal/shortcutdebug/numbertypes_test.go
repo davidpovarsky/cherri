@@ -101,3 +101,32 @@ func TestVariablesFillWholeFields(t *testing.T) {
 		}
 	}
 }
+
+// The older comparison, which the V2 language writes, finds the number in the
+// value itself. Only "is not" still needs a known type.
+func TestOlderNumericConditions(t *testing.T) {
+	var number = []map[string]any{act("number", map[string]any{"UUID": "N", "WFNumberActionNumber": 4}),
+		act("setvariable", map[string]any{"WFVariableName": "v", "WFInput": ref("N")}), act("getvariable", map[string]any{"UUID": "G", "WFVariable": variable("v")})}
+	var text = []map[string]any{act("gettext", map[string]any{"UUID": "G", "WFTextActionText": "4"})}
+	for name, row := range map[string]struct {
+		before []map[string]any
+		code   int
+		want   string
+	}{
+		"number is": {number, 4, ""}, "number is above": {number, 2, ""}, "number is not": {number, 5, "E_NUMBER_IGNORED"},
+		"text is": {text, 4, "E_NUMBER_IGNORED"}, "text is above": {text, 2, ""},
+	} {
+		var condition = control("conditional", "C", 0, map[string]any{"WFCondition": row.code, "WFNumberValue": 4, "WFConditionalLegacyComparisonBehavior": true,
+			"WFInput": map[string]any{"Type": "Variable", "Variable": ref("G")}})
+		var report = debug(t, Options{}, append(append([]map[string]any{}, row.before...), condition, control("conditional", "C", 2, nil))...)
+		var got string
+		for _, finding := range report.Findings {
+			if strings.HasPrefix(finding.Code, "E_NUMBER") {
+				got = finding.Code
+			}
+		}
+		if got != row.want {
+			t.Errorf("%s: %q, want %q: %+v", name, got, row.want, report.Findings)
+		}
+	}
+}
