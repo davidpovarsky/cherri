@@ -11,6 +11,8 @@ export CHERRI_APPLE_RUNNER='ssh MAC sh /path/to/tools/shortcut-apple-run/run.sh'
 cherri debug FILE.cherri
 ```
 
+A server that confines the compiler passes an open socket instead, with `--apple-fd=N`.
+
 Setting the variable once is enough. `--apple` makes a missing variable an error, and `--no-apple` skips the Mac. The
 result is in `runs[].appleEngine`; differences also appear as `W_APPLE_DIFFERS` and `E_APPLE_FAILED` findings.
 
@@ -18,7 +20,8 @@ result is in `runs[].appleEngine`; differences also appear as `W_APPLE_DIFFERS` 
 
 Only actions whose result depends on their inputs alone, such as text, numbers, lists, dictionaries, dates and
 conditions. Anything that needs a screen, a device, the network or another app is removed before the request leaves, and
-an empty placeholder returns the value of the simulated run, so nothing can be sent, changed or deleted there. A menu
+an empty placeholder returns the value of the simulated run, so nothing can be sent, changed or deleted there. The Mac checks the request again against its own list, and runs it in
+a sandbox (`engine.sb`) with no network, home folder, other programs or system services. A menu
 keeps the choice the simulated run made.
 
 Not covered: permissions, app actions, device values and iOS-only behaviour. Those still need a real device.

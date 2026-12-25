@@ -7,13 +7,16 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -35,6 +38,7 @@ func handleDebugCLI() bool {
 	delete(args.Args, "debug")
 	var path, scenarioPath string
 	var release, legacy, apple, noApple bool
+	var socket shortcutdebug.AppleRunner
 	for _, argument := range os.Args[2:] {
 		switch {
 		case strings.HasPrefix(argument, "--scenarios="):
@@ -45,6 +49,12 @@ func handleDebugCLI() bool {
 			legacy = true
 		case argument == "--apple":
 			apple = true
+		case strings.HasPrefix(argument, "--apple-fd="):
+			var number, err = strconv.Atoi(strings.TrimPrefix(argument, "--apple-fd="))
+			if err != nil || number < 3 {
+				debugUsageError("--apple-fd needs the number of an open socket")
+			}
+			socket = appleSocket(os.NewFile(uintptr(number), "apple"))
 		case argument == "--no-apple":
 			noApple = true
 		case argument == "--no-ansi", argument == "--json":
@@ -57,7 +67,7 @@ func handleDebugCLI() bool {
 	if path == "" {
 		debugUsageError("a file is required")
 	}
-	var options = shortcutdebug.Options{Release: release}
+	var options = shortcutdebug.Options{Release: release, Apple: socket}
 	if scenarioPath != "" {
 		var scenarios, err = readDebugScenarios(scenarioPath)
 		if err != nil {
@@ -89,7 +99,7 @@ func handleDebugCLI() bool {
 	}
 	options.Catalog = newDebugCatalog()
 	var runner = os.Getenv(appleRunnerVariable)
-	if apple && runner == "" {
+	if apple && runner == "" && socket == nil {
 		debugUsageError("--apple needs " + appleRunnerVariable + ". See tools/shortcut-apple-run/README.md")
 	}
 	if runner != "" && !noApple {
@@ -126,6 +136,30 @@ func appleRunner(command string) shortcutdebug.AppleRunner {
 		return answer, nil
 	}
 }
+
+// appleSocket reaches the Mac through a socket its parent process holds. A
+// server confines this program, so it can neither start another nor connect.
+// Each message is preceded by its length in four bytes.
+func appleSocket(socket *os.File) shortcutdebug.AppleRunner {
+	return func(request []byte) ([]byte, error) {
+		var size = binary.BigEndian.AppendUint32(nil, uint32(len(request)))
+		if _, err := socket.Write(append(size, request...)); err != nil {
+			return nil, err
+		}
+		if _, err := io.ReadFull(socket, size); err != nil {
+			return nil, err
+		}
+		var length = binary.BigEndian.Uint32(size)
+		if length > maxAppleAnswer {
+			return nil, fmt.Errorf("the answer is too large")
+		}
+		var answer = make([]byte, length)
+		var _, err = io.ReadFull(socket, answer)
+		return answer, err
+	}
+}
+
+const maxAppleAnswer = 32 << 20
 
 var unknownActionName = regexp.MustCompile(`unknown action or function "([A-Za-z0-9_]+)"[^\n]*`)
 

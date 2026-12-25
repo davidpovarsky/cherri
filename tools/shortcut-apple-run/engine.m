@@ -18,6 +18,33 @@ static NSMutableArray *steps;
 static NSMutableDictionary *uses;
 static int depth;
 
+// The only actions this program agrees to run: their result depends on their inputs
+// alone. A test keeps the list equal to the debugger's, which replaces all others.
+static NSString *const pure =
+    @"additemtolist adjustdate appendvariable base64encode calculateexpression comment conditional count "
+    @"date detect.date detect.dictionary detect.link detect.number detect.text dictionary exit "
+    @"format.date format.number getitemfromlist getitemtype gettext gettimebetweendates geturlcomponent getvalueforkey "
+    @"getvariable hash list math measurement.create nothing number output "
+    @"repeat.count repeat.each round runworkflow setitemname setvalueforkey setvariable statistics "
+    @"text.changecase text.combine text.match text.match.getgroup text.replace text.split text.trimwhitespace url "
+    @"urlencode ";
+
+static NSString *forbidden(NSDictionary *shortcut) {
+    NSSet *known = [NSSet setWithArray:[pure componentsSeparatedByString:@" "]];
+    NSArray *actions = shortcut[@"WFWorkflowActions"];
+    if (![actions isKindOfClass:NSArray.class]) return @"no actions";
+    for (NSDictionary *action in actions) {
+        NSString *name = [action isKindOfClass:NSDictionary.class] ? action[@"WFWorkflowActionIdentifier"] : nil;
+        if (![name isKindOfClass:NSString.class] || ![name hasPrefix:@"is.workflow.actions."] || ![known containsObject:[name substringFromIndex:20]]) return [name description] ?: @"an unnamed action";
+        if ([name hasSuffix:@".runworkflow"]) {
+            NSDictionary *parameters = action[@"WFWorkflowActionParameters"];
+            NSDictionary *target = [parameters isKindOfClass:NSDictionary.class] ? parameters[@"WFWorkflow"] : nil;
+            if (![target isKindOfClass:NSDictionary.class] || ![target[@"isSelf"] boolValue]) return @"another Shortcut";
+        }
+    }
+    return nil;
+}
+
 static id plain(id value, int level) {
     if (!value || value == NSNull.null) return NSNull.null;
     if (level > 9) return @"<deep>";
@@ -159,6 +186,8 @@ __attribute__((visibility("default"))) void cherri_run(void) {
         for (NSString *name in @[@"WorkflowKit", @"ActionKit"]) if (!dlopen([NSString stringWithFormat:@"/System/Library/PrivateFrameworks/%@.framework/%@", name, name].UTF8String, RTLD_NOW | RTLD_GLOBAL)) { print(@{@"unavailable": @(dlerror())}); _exit(3); }
         NSDictionary *request = [NSDictionary dictionaryWithContentsOfFile:@(path)];
         if (![request[@"shortcut"] isKindOfClass:NSDictionary.class]) { print(@{@"unavailable": @"the request could not be read"}); _exit(3); }
+        NSString *refused = forbidden(request[@"shortcut"]);
+        if (refused) { print(@{@"unavailable": [@"refused to run " stringByAppendingString:refused]}); _exit(3); }
         plist = request[@"shortcut"]; stubs = [request[@"stubs"] mutableCopy] ?: NSMutableDictionary.dictionary; allowed = [NSSet setWithArray:request[@"allowed"] ?: @[]];
         if ([NSTimeZone timeZoneWithName:request[@"timeZone"] ?: @""]) NSTimeZone.defaultTimeZone = [NSTimeZone timeZoneWithName:request[@"timeZone"]];
         // The engine can wait forever for something a server cannot give.

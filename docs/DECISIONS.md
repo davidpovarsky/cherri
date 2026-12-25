@@ -21,3 +21,11 @@ Major choices and the alternatives that were ruled out. Append only.
 - Ruled out: GitHub's Macs, because every run would first start a new machine. `shortcuts run`, because it needs a signed
   import, a logged-in screen, and shows no step values. A tool of our own, because ActionKit loads only into programs
   that ship with macOS.
+
+## 2026-12-25: A server reaches Apple's engine through a socket and a locked Mac
+
+The live service confines the compiler to one binary without network access. It therefore gets an open socket
+(`--apple-fd`), and the service's own bridge talks to the Mac. The Mac does not trust the request: `engine.m` refuses
+every action outside its list, and `engine.sb` runs the engine without network, home folder or other programs.
+Rejected: letting the confined compiler start `ssh`, which would need its key and the network inside the sandbox;
+and trusting the compiler's replacement of actions alone, because the source comes from any connected user.

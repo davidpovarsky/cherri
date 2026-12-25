@@ -829,15 +829,15 @@ func doItemType(e *engine, a Action, f *frame) ([]Value, error) {
 	e.approximate("The type's name follows the device's language.")
 	var out []Value
 	for _, item := range items {
-		var _, device = item.(Unknown)
-		var file, isFile = item.(File)
-		switch {
-		case device || names[item.kind()] == "" || isFile && !strings.HasSuffix(file.Name, ".txt"):
-			out = append(out, Unknown{Type: "text", Preview: "type name"}) // Apple names the file's own type
-		case isFile:
-			out = append(out, Text("Text"))
-		default:
-			out = append(out, Text(names[item.kind()]))
+		switch item.(type) {
+		case Unknown, File: // Apple names a file's own type
+			out = append(out, Unknown{Type: "text", Preview: "type name"})
+			continue
+		}
+		if name := names[item.kind()]; name != "" {
+			out = append(out, Text(name))
+		} else {
+			out = append(out, Unknown{Type: "text", Preview: "type name"})
 		}
 	}
 	return out, nil

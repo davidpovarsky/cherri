@@ -14,4 +14,6 @@ fi
 request=$(mktemp -t cherri-run)
 trap 'rm -f "$request"' EXIT
 cat > "$request"
-CHERRI_RUN_INPUT="$request" CHERRI_RUN_SECONDS="${CHERRI_RUN_SECONDS:-20}" /usr/bin/perl "$here/run.pl" "$library" -AppleLocale "${CHERRI_RUN_LOCALE:-en_US}" -AppleLanguages "(en)"
+# mktemp answers with the /var link, and the sandbox knows only the real path.
+request=$(cd "$(dirname "$request")" && pwd -P)/$(basename "$request")
+CHERRI_RUN_INPUT="$request" CHERRI_RUN_SECONDS="${CHERRI_RUN_SECONDS:-20}" /usr/bin/sandbox-exec -D HERE="$here" -D REQUEST="$request" -f "$here/engine.sb" /usr/bin/perl "$here/run.pl" "$library" -AppleLocale "${CHERRI_RUN_LOCALE:-en_US}" -AppleLanguages "(en)"

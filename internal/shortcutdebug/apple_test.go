@@ -6,6 +6,9 @@ package shortcutdebug
 
 import (
 	"encoding/json"
+	"os"
+	"regexp"
+	"sort"
 	"strings"
 	"testing"
 
@@ -135,5 +138,29 @@ func TestSimulationFollowsApplesEngine(t *testing.T) {
 		if !found {
 			t.Errorf("%s is missing: %+v", code, report.Findings)
 		}
+	}
+}
+
+// The Mac checks every action again, against its own copy of the list.
+func TestMacAcceptsExactlyWhatIsSent(t *testing.T) {
+	var source, err = os.ReadFile("../../tools/shortcut-apple-run/engine.m")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var list = regexp.MustCompile(`(?s)const pure =(.*?);`).FindSubmatch(source)
+	if list == nil {
+		t.Fatal("the list is missing")
+	}
+	var accepted = strings.Fields(strings.NewReplacer("@", "", `"`, "").Replace(string(list[1])))
+	var sent = []string{"conditional", "repeat.count", "repeat.each"}
+	for name := range handlers {
+		if !suppliedOnApple[name] {
+			sent = append(sent, name)
+		}
+	}
+	sort.Strings(accepted)
+	sort.Strings(sent)
+	if strings.Join(accepted, " ") != strings.Join(sent, " ") {
+		t.Errorf("the Mac accepts\n%v\nand is sent\n%v", accepted, sent)
 	}
 }
