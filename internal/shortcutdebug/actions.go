@@ -886,6 +886,9 @@ func doSplit(e *engine, a Action, f *frame) ([]Value, error) {
 	}
 	var out []Value
 	for _, item := range items {
+		if textOf(item) == "" && separator == "\n" {
+			continue // Apple finds no lines in an empty text
+		}
 		for _, part := range strings.Split(textOf(item), separator) {
 			out = append(out, Text(part))
 		}

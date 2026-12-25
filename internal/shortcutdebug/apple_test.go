@@ -11,6 +11,7 @@ import (
 	"sort"
 	"strings"
 	"testing"
+	"time"
 
 	"howett.net/plist"
 )
@@ -100,6 +101,14 @@ func TestSimulationFollowsApplesEngine(t *testing.T) {
 		if got := encodeURL(text); got != want {
 			t.Errorf("%s became %s", text, got)
 		}
+	}
+	if date, _ := dateOf(Text("2026-01-02"), time.UTC); date.Hour() != 12 {
+		t.Errorf("a date without a time is %s", date)
+	}
+	var lines = debug(t, Options{}, act("gettext", map[string]any{"UUID": "A", "WFTextActionText": ""}),
+		act("text.split", map[string]any{"text": ref("A"), "WFTextSeparator": "New Lines"}))
+	if lines.Runs[0].Output != "" || len(lines.Runs[0].Steps) != 2 || lines.Runs[0].Steps[1].Out != "" {
+		t.Errorf("an empty text has lines: %+v", lines.Runs[0].Steps)
 	}
 	var number = func(id string, value any) map[string]any {
 		return map[string]any{"WFWorkflowActionIdentifier": nativePrefix + "number", "WFWorkflowActionParameters": map[string]any{"UUID": id, "WFNumberActionNumber": value}}

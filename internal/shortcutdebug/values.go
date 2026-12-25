@@ -296,6 +296,9 @@ func dateOf(value Value, zone *time.Location) (time.Time, bool) {
 	case Text:
 		for _, layout := range dateLayouts {
 			if parsed, err := time.ParseInLocation(layout, strings.TrimSpace(string(typed)), zone); err == nil {
+				if !strings.Contains(layout, "15") && !strings.Contains(layout, "3:04") {
+					parsed = parsed.Add(12 * time.Hour) // Apple reads a date without a time as noon
+				}
 				return parsed, true
 			}
 		}
