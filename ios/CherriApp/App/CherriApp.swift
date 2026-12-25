@@ -2,7 +2,10 @@ import SwiftUI
 
 @main
 struct CherriApp: App {
+    @UIApplicationDelegateAdaptor(AppOpeningDelegate.self) private var openingDelegate
+
     init() {
+        AppOpening.shared.install(.cherri)
         CherriStartupLifecycleObserver.shared?.record(.appInitialized)
     }
 
