@@ -1,14 +1,20 @@
 (version 1)
 ; The engine gets nothing but the system's own frameworks: no network, no home
-; folder, no other programs, no services, and nothing it writes is kept.
+; folder and no other programs, and it writes to one temporary folder only.
 (deny default)
 (import "system.sb")
 (allow file-read* (subpath "/System") (subpath "/usr") (subpath "/Library/Apple") (subpath "/private/var/db/dyld") (literal "/") (literal "/dev/null") (literal "/dev/random") (literal "/dev/urandom"))
-(allow file-read* (subpath (param "HERE")) (literal (param "REQUEST")))
+(allow file-read* (subpath (param "HERE")))
+(allow file-read* (subpath (param "WORK")))
+; Files that actions make go to one folder, which later runs empty.
+(allow file-read* file-write* (subpath (param "FILES")))
 (allow file-read-metadata)
 (allow file-map-executable (subpath "/System") (subpath "/usr") (subpath (param "HERE")))
 (allow process-exec (literal "/usr/bin/perl") (subpath "/usr/bin") )
 (allow sysctl-read)
 (allow process-info* (target self))
+; Text actions ask which app they belong to. This read-only list answers it, and
+; without it they stop with "a required app is missing".
+(allow mach-lookup (global-name "com.apple.lsd.mapdb"))
 (deny network*)
 (deny process-fork)
