@@ -174,7 +174,7 @@ func (l *Lowerer) lowerTypedMapSemantic(expr *syntax.MapExpr, target types.MapTy
 			if err != nil {
 				return backend.SemanticValue{}, err
 			}
-			value = l.captureCallSemanticValue(value, laterWrites[i*2+1])
+			value = l.containerField(entry.Value, l.captureCallSemanticValue(value, laterWrites[i*2+1]))
 		}
 		entries = append(entries, backend.DictEntry{Key: key.StrVal, KeySegments: key.Segments, Value: value})
 	}

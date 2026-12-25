@@ -30,7 +30,7 @@ func encodeTypedLiteralParam(value backend.SemanticValue) any {
 			Value:               WFTextTokenStringValue{String: value.StrVal},
 		}
 	case backend.ValReference:
-		return EncodeReferenceAttachment(ReferenceToDescriptor(value.Ref), "WFTextTokenAttachment")
+		return typedReference(value, EncodeReferenceAttachment(ReferenceToDescriptor(value.Ref), "WFTextTokenAttachment"))
 	case backend.ValTextSegments:
 		return EncodeTextSegmentsShared(value.Segments)
 	default:
@@ -38,9 +38,19 @@ func encodeTypedLiteralParam(value backend.SemanticValue) any {
 	}
 }
 
-// The checked cell constructor retains the native field kind of its captured
-// references. Keep their actual object attachment; a List field references the
-// complete array and must not add a one-element array around that reference.
+// typedReference writes a captured reference in the state of its native field. A
+// List field references the complete array and must not add a one-element array
+// around that reference.
+func typedReference(value backend.SemanticValue, attachment any) any {
+	switch value.ReferenceFieldKind {
+	case backend.ReferenceFieldDictionary:
+		return containerField(itemTypeDict, attachment)
+	case backend.ReferenceFieldList:
+		return containerField(itemTypeArray, attachment)
+	}
+	return attachment
+}
+
 func encodeTypedLiteralItem(value backend.SemanticValue) WFDictionaryFieldValueItem {
 	var item = EncodeDictionaryItemShared("", encodeTypedLiteralParam(value))
 	if value.ReferenceFieldKind == backend.ReferenceFieldDefault {
@@ -49,16 +59,9 @@ func encodeTypedLiteralItem(value backend.SemanticValue) WFDictionaryFieldValueI
 	if value.Kind != backend.ValReference || value.Ref == nil {
 		panic("typed field intent requires a compiler-owned reference")
 	}
-	switch value.ReferenceFieldKind {
-	case backend.ReferenceFieldDictionary:
-		item.WFItemType = 1
-	case backend.ReferenceFieldList:
-		item.WFItemType = 2
-	case backend.ReferenceFieldNumber:
-		item.WFItemType = 3
+	if value.ReferenceFieldKind == backend.ReferenceFieldNumber {
+		item.WFItemType = int(itemTypeNumber)
 		item.WFValue = EncodeTextSegmentsShared([]backend.TextSegment{{IsExpr: true, Reference: value.Ref}})
-	default:
-		panic("unknown compiler-owned reference field kind")
 	}
 	return item
 }

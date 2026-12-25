@@ -213,12 +213,25 @@ func generateFunctions(functionsHeader *strings.Builder) {
 }
 
 func handleFunctionArguments(functionsHeader *strings.Builder, identifier string, function *function) {
+	// Shortcuts stops when it is asked for an item that the call did not send, so
+	// an argument that may be left out is read only when the call has it.
+	var argumentCount = fmt.Sprintf("_cherri_%s_arg_count", identifier)
+	if slices.ContainsFunc(function.definition.parameters, canOmitArgument) {
+		functionsHeader.WriteString(fmt.Sprintf("                const %s = count(_cherri_function_args)\n", argumentCount))
+	}
 	for i, param := range function.definition.parameters {
 		var idx = i + 1
 		var argumentReference = fmt.Sprintf("_cherri_%s_arg_%d_%s", identifier, idx, param.name)
 
+		if canOmitArgument(param) {
+			functionsHeader.WriteString(fmt.Sprintf("                @%s: %s\n", param.name, param.validType))
+			functionsHeader.WriteString(fmt.Sprintf("                if %s >= %d {\n", argumentCount, idx))
+		}
 		functionsHeader.WriteString(fmt.Sprintf("                const %s = getListItem(_cherri_function_args, %d)\n", argumentReference, idx))
-		functionsHeader.WriteString(fmt.Sprintf("                @%s: %s\n                ", param.name, param.validType))
+		if !canOmitArgument(param) {
+			functionsHeader.WriteString(fmt.Sprintf("                @%s: %s\n", param.name, param.validType))
+		}
+		functionsHeader.WriteString("                ")
 
 		switch param.validType {
 		case String:
@@ -244,11 +257,19 @@ func handleFunctionArguments(functionsHeader *strings.Builder, identifier string
 
 			functionsHeader.WriteString(fmt.Sprintf("                if !%s {\n", argumentReference))
 			functionsHeader.WriteString(fmt.Sprintf("                   @%s = %v\n", param.name, defaultValue))
-			functionsHeader.WriteString("                }\n")
+			functionsHeader.WriteString("                }\n                } else {\n")
+			functionsHeader.WriteString(fmt.Sprintf("                   @%s = %v\n", param.name, defaultValue))
+		}
+		if canOmitArgument(param) {
+			functionsHeader.WriteString("\n                }\n")
 		}
 
 		functionsHeader.WriteRune('\n')
 	}
+}
+
+func canOmitArgument(param parameterDefinition) bool {
+	return param.optional || param.defaultValue != nil
 }
 
 func makeFunctionRef(identifier *string) any {
@@ -348,7 +369,11 @@ func makeFunctionArgValue(arg actionArgument, paramType tokenType) any {
 	case Variable:
 		var refStr = makeVariableReferenceString(arg.value.(varValue))
 		if paramType == Arr {
-			return map[string]any{"array": fmt.Sprintf("{%s}", refStr)}
+			// As text, the whole list would arrive as one item.
+			return map[string]any{"array": containerReference{arg.value.(varValue), itemTypeArray}}
+		}
+		if paramType == Dict {
+			return containerReference{arg.value.(varValue), itemTypeDict}
 		}
 		return fmt.Sprintf("{%s}", refStr)
 	case Arr:

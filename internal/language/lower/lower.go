@@ -1614,7 +1614,7 @@ func (l *Lowerer) lowerStatement(stmt syntax.Statement) error {
 				if err != nil {
 					return err
 				}
-				val = l.optionalCarrier(val, presence, "has_value", "value", "_cherri_optional_result_v1")
+				val = l.optionalCarrier(val, presence, "has_value", "value", "_cherri_optional_result_v1", l.transportType(s.Value), l.functionValueReturnType)
 			}
 			if val == nil {
 				l.emitNoContentReturn()
@@ -5858,9 +5858,9 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 					}
 				}
 				if optionalValue {
-					argVal = l.optionalCarrier(argVal, provided.presence, "has_value", "value", "_cherri_optional_argument_v1")
+					argVal = l.optionalCarrier(argVal, provided.presence, "has_value", "value", "_cherri_optional_argument_v1", provided.logical, l.resolveTypeAnnotation(param.TypeExpr))
 				} else {
-					argVal = l.functionEnvelopeValue(argVal)
+					argVal = l.carrierContainer(l.functionEnvelopeValue(argVal), provided.logical, l.resolveTypeAnnotation(param.TypeExpr))
 				}
 				dispatchDict[fmt.Sprintf("has_arg_%d", i)] = "1"
 				if argVal != nil {

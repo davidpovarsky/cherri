@@ -6,6 +6,7 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/ir"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
+	"github.com/electrikmilk/cherri/internal/language/types"
 	"sort"
 	"strings"
 )
@@ -25,6 +26,7 @@ func (l *Lowerer) lowerCallValue(expr syntax.Expression) (interface{}, error) {
 type providedFunctionValue struct {
 	value, presence interface{}
 	supplied        bool
+	logical         types.Type
 }
 
 func (l *Lowerer) lowerProvidedFunctionValues(fn *syntax.FunctionDecl, call *syntax.CallExpr) ([]providedFunctionValue, error) {
@@ -83,7 +85,7 @@ func (l *Lowerer) lowerProvidedFunctionValues(fn *syntax.FunctionDecl, call *syn
 		if err != nil {
 			return nil, err
 		}
-		values[slot] = providedFunctionValue{value, presence, true}
+		values[slot] = providedFunctionValue{value, presence, true, l.transportType(expr)}
 	}
 	return values, nil
 }

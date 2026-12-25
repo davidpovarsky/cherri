@@ -86,6 +86,9 @@ func generateShortcutWithProfile(profile BuildProfile) {
 		shortcut.WFWorkflowImportQuestions = []WFQuestion{}
 	}
 	finalizeRequireNumberComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence)
+	convertNumericConditions(shortcut.WFWorkflowActions, func(index int) bool {
+		return nativeCondition(shortcut.WFWorkflowActions, exactActionParamsPresence, index)
+	})
 	withEvents, positions, sourceEventErr := finalizeDebugSourceEvents(shortcut.WFWorkflowActions)
 	if sourceEventErr != nil {
 		exit(sourceEventErr.Error())
@@ -1033,7 +1036,7 @@ func argumentValue(args []actionArgument, idx int) any {
 	if arg.valueType == Variable && argumentUsesAttachmentCarrier(arg, actionParameter, idx) {
 		handleAs = Variable
 	}
-	return paramValue(arg, handleAs)
+	return paramValue(containerArgument(actionParameter.key, arg), handleAs)
 }
 
 func paramValue(arg actionArgument, handleAs tokenType) any {
@@ -1186,6 +1189,9 @@ func makeDictionaryItem(key string, value any) WFDictionaryFieldValueItem {
 		}
 		wfValue = makeArrayValue(items)
 	case map[string]interface{}:
+		if field, marked := markedContainer(v); marked {
+			return makeDictionaryItem(key, field)
+		}
 		if file, isFile := rawFileValue(v); isFile {
 			v = makeRawFileValue(normalizeRawActionParamValue(file))
 		}
@@ -1243,6 +1249,9 @@ func makeDictionaryItem(key string, value any) WFDictionaryFieldValueItem {
 		wfValue = v
 	case WFDictionaryFieldValue:
 		itemType = itemTypeDict
+		if v.WFSerializationType == arrayFieldState {
+			itemType = itemTypeArray
+		}
 		wfValue = v
 	case WFArrayValue:
 		itemType = itemTypeArray
@@ -1250,6 +1259,9 @@ func makeDictionaryItem(key string, value any) WFDictionaryFieldValueItem {
 	case WFBoolValue:
 		itemType = itemTypeBool
 		wfValue = v
+	case containerReference:
+		itemType = v.itemType
+		wfValue = containerField(itemType, makeDictionaryItem("", v.reference).WFValue)
 	case varValue:
 		itemType = itemTypeText
 		if v.descriptor == nil && v.getAs == "" && v.coerce == "" {

@@ -127,23 +127,54 @@ func (e *engine) compareText(code int, left []Value, right string) (bool, bool) 
 	return exact != negate, true
 }
 
-// losesNumber finds a numeric "is not" on the output of Get Variable. That
-// output has no type of its own, so Apple's engine compares it as text, ignores
-// the number, and always answers yes. Seen on macOS 27.3; reading the variable
-// itself, or converting the output to a number, compares correctly.
-func (e *engine) losesNumber(params map[string]any, code int) bool {
-	var input, _ = params["WFInput"].(map[string]any)
-	var variable, _ = input["Variable"].(map[string]any)
-	var value, _ = variable["Value"].(map[string]any)
-	if code != 5 || value["Type"] != "ActionOutput" || value["Aggrandizements"] != nil {
-		return false
+func readNumberReference(raw any) (reference NumberReference, ok bool) {
+	var token, _ = raw.(map[string]any)
+	if token["WFSerializationType"] != "WFTextTokenAttachment" {
+		return reference, false
 	}
-	for _, action := range e.program.actions {
-		if id := action.text("UUID"); id != "" && id == value["OutputUUID"] {
-			return action.short() == "getvariable"
+	var body, _ = token["Value"].(map[string]any)
+	switch kind, _ := body["Type"].(string); kind {
+	case "":
+		return reference, false
+	case "Variable":
+		reference.Variable = true
+		reference.Name, _ = body["VariableName"].(string)
+	case "ActionOutput":
+		reference.Name, _ = body["OutputUUID"].(string)
+	default:
+		reference.Special = kind
+	}
+	if list, _ := body["Aggrandizements"].([]any); len(list) > 0 {
+		var last, _ = list[len(list)-1].(map[string]any)
+		switch last["Type"] {
+		case "WFCoercionVariableAggrandizement":
+			reference.Last, _ = last["CoercionItemClass"].(string)
+		case "WFDictionaryValueVariableAggrandizement":
+			reference.Last = "key"
+		default:
+			reference.Last = "property"
 		}
 	}
-	return false
+	return reference, true
+}
+
+func (p *program) types() *NumberTypes {
+	if p.numbers == nil {
+		var actions = make([]TypedAction, len(p.actions))
+		for index, action := range p.actions {
+			actions[index] = TypedAction{Name: action.short(), Params: action.Params}
+			if rows, isList := action.Params["WFItems"].([]any); isList && action.short() == "list" {
+				for _, item := range rows {
+					if row, isRow := item.(map[string]any); isRow && row["WFValue"] != nil {
+						item = row["WFValue"]
+					}
+					actions[index].Items = append(actions[index].Items, item)
+				}
+			}
+		}
+		p.numbers = FindNumberTypes(actions, readNumberReference)
+	}
+	return p.numbers
 }
 
 func (e *engine) compareNumber(params map[string]any, code int, left []Value, f *frame) (bool, bool) {
@@ -151,15 +182,21 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 	if hasUnknown(rightItems) {
 		return false, false
 	}
+	var input, _ = params["WFInput"].(map[string]any)
+	var types = e.program.types()
+	if ordered := code != 4 && code != 5; types.StopsComparison(input["Variable"]) || ordered && types.ComparesText(input["Variable"]) {
+		e.stopped = failure("E_NUMBER_UNKNOWN", "Apple's engine stops here, because it cannot tell that the compared value is a number. Convert it to a number first.")
+		return false, true
+	}
 	if len(left) == 0 {
 		e.report("W_EMPTY_COMPARISON", SeverityWarning, "Compares an empty value with a number.")
 		return code == 5, true
 	}
-	if e.losesNumber(params, code) {
+	if types.ComparesText(input["Variable"]) {
 		if number, ok := numberOf(left[0]); ok && len(rightItems) == 1 && textOf(Number(number)) == textOf(rightItems[0]) {
-			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads the output of Get Variable, which has no number type.", textOf(left[0]), textOf(rightItems[0]))
+			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads a value with no number type, such as a text or the output of Get Variable. Convert it to a number first.", textOf(left[0]), textOf(rightItems[0]))
 		}
-		return true, true
+		return code == 5, true
 	}
 	var a, leftOK = numberOf(left[0])
 	var b, rightOK = numberOf(single(rightItems))

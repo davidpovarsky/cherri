@@ -9,7 +9,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
-	"reflect"
 	"regexp"
 	"strconv"
 	"strings"
@@ -403,18 +402,34 @@ func (e *engine) sameValue(expected Value, actual any) bool {
 	}
 	// Both sides write dates inside text in their own style.
 	var wanted, got = datePattern.ReplaceAllString(textOf(expected), "date"), datePattern.ReplaceAllString(appleText([]any{actual}), "date")
-	return wanted == got || sameJSON(wanted, got)
+	return wanted == got || sortedJSON(wanted) == sortedJSON(got)
 }
 
 var datePattern = regexp.MustCompile(`\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ|\d{1,2} [A-Z][a-z]{2} \d{4} at \d\d:\d\d|[A-Z][a-z]{2} \d{1,2}, \d{4} at \d{1,2}:\d\d[\s\x{202f}][AP]M`)
 
-// sameJSON accepts another key order, which Shortcuts does not promise.
-func sameJSON(first, second string) bool {
-	if !strings.HasPrefix(first, "{") && !strings.HasPrefix(first, "[") {
-		return false
+// sortedJSON gives every dictionary in a text the same key order, which
+// Shortcuts does not promise.
+func sortedJSON(text string) string {
+	var sorted strings.Builder
+	for {
+		var start = strings.IndexAny(text, "{[")
+		if start < 0 {
+			sorted.WriteString(text)
+			return sorted.String()
+		}
+		sorted.WriteString(text[:start])
+		var decoder = json.NewDecoder(strings.NewReader(text[start:]))
+		var value any
+		var length = 1
+		if decoder.Decode(&value) == nil {
+			length = int(decoder.InputOffset())
+			var encoded, _ = json.Marshal(value)
+			sorted.Write(encoded)
+		} else {
+			sorted.WriteByte(text[start])
+		}
+		text = text[start+length:]
 	}
-	var a, b any
-	return json.Unmarshal([]byte(first), &a) == nil && json.Unmarshal([]byte(second), &b) == nil && reflect.DeepEqual(a, b)
 }
 
 func appleText(items []any) string {

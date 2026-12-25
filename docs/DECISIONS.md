@@ -38,3 +38,24 @@ empty text keep the single check.
 Ruled out: comparing without reading as text, because Apple stops with "Please choose a value for each parameter" on
 an empty list or dictionary; and counting characters, which adds an action and replaces a list of empty texts.
 The same applies to `if name` and `!name`: they keep Apple's meaning, and the debugger warns when the value is an empty text.
+
+## 2026-12-25: Numbers, whole dictionaries and omitted arguments follow Apple's engine
+
+Measured on macOS 27.3, for this compiler and for both original versions.
+
+**Numeric conditions.** Apple compares numbers only when it knows that the value is one. After Get Variable, a repeat
+result or a text, `x != 4` was true for 4 and `x > 4` stopped the Shortcut. `FindNumberTypes` follows the values, and
+only an input without a known number type is converted. Ruled out: converting every input, which changes Shortcuts that
+already work; and an extra Number action, which reads an empty value as 0.
+
+**Whole fields.** A variable in a dictionary field needs the state `WFDictionarySubstitutableParameterState` or
+`WFArraySubstitutableParameterState`. A bare reference there is dropped without an error. Ruled out: writing JSON text
+and reading it back, which turns a list of one item into the item.
+Function arguments use the same fields, so a list arrives as its items and not as one text. In JSON-like source, the
+marks `$dictionary` and `$list` say it.
+
+**Omitted arguments.** Get Item from List stops beyond the end of the list, so the Legacy function header counts the
+arguments that were sent before it reads one that may be missing. Ruled out: filling the defaults in at the call,
+because another Shortcut may call the function too.
+
+`numbertypes.go` is copied into both original compilers, which are modules of their own. A test compares the copies.

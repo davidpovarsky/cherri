@@ -103,6 +103,7 @@ type engine struct {
 
 	missingInput bool
 	failed       error
+	stopped      error // Apple stops at the condition that was just compared
 	truncated    bool
 	lastOnly     bool // no action returned an output; the last result stands in
 
@@ -404,8 +405,14 @@ func (e *engine) runBlock(current node, f *frame) (signal, []Value) {
 			if index > 0 && isElse {
 				return e.runBranch(item, f)
 			}
-			e.current = item.marker
-			if e.branch(item.marker, f) {
+			e.current, e.stopped = item.marker, nil
+			var met = e.branch(item.marker, f)
+			if problem, stops := e.stopped.(runError); stops {
+				e.failed, e.failedActions[item.marker.Index] = problem, problem.message
+				e.report(problem.code, SeverityError, "%s", problem.message)
+				return signalAbort, nil
+			}
+			if met {
 				return e.runBranch(item, f)
 			}
 		}
@@ -881,15 +888,27 @@ func (e *engine) dictionaryField(raw any, f *frame) *Dict {
 	return dict
 }
 
-// dropsVariable reports a variable put straight into a list or dictionary field.
-// Apple's engine reads only literal content there, and the value arrives empty.
+// substituted finds the variable that fills a whole dictionary, list or boolean
+// field. Apple writes it in a state of its own, and reads it back completely.
+func substituted(raw any) (any, bool) {
+	var outer, _ = raw.(map[string]any)
+	switch outer["WFSerializationType"] {
+	case "WFDictionarySubstitutableParameterState", "WFArraySubstitutableParameterState", "WFNumberSubstitutableState":
+		var inner, isReference = outer["Value"].(map[string]any)
+		return inner, isReference
+	}
+	return nil, false
+}
+
+// dropsVariable reports a variable put straight into a list or dictionary field,
+// without that state. The value arrives empty in Apple's engine.
 func (e *engine) dropsVariable(raw any, f *frame, kind string) bool {
 	var outer, _ = raw.(map[string]any)
 	if outer["WFSerializationType"] != "WFTextTokenAttachment" {
 		return false
 	}
 	if held := e.eval(raw, f); len(held) > 0 {
-		e.report("W_FIELD_DROPPED", SeverityWarning, "A dictionary field of type %s holds a variable. Apple's engine leaves the field empty and loses %s. Set the key with setValue instead.", kind, truncate(preview(held), 80))
+		e.report("W_FIELD_DROPPED", SeverityWarning, "A dictionary field of type %s holds a variable. in a form that Apple's engine does not read, so the field is empty and loses %s. Set the key with setValue instead.", kind, truncate(preview(held), 80))
 	}
 	return true
 }
@@ -899,6 +918,19 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 	var raw = field["WFValue"]
 	switch int(kind) {
 	case 1:
+		if reference, ok := substituted(raw); ok {
+			var items = e.eval(reference, f)
+			if hasUnknown(items) {
+				return single(items)
+			}
+			// Anything that is not a dictionary leaves an empty one.
+			for _, item := range items {
+				if found, isDictionary := dictOf(item); isDictionary {
+					return found
+				}
+			}
+			return newDict()
+		}
 		if outer, ok := raw.(map[string]any); ok {
 			if outer["WFSerializationType"] == "WFDictionaryFieldValue" {
 				var inner = outer["Value"]
@@ -913,6 +945,9 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 		}
 		return single(e.eval(raw, f))
 	case 2:
+		if reference, ok := substituted(raw); ok {
+			return List(e.eval(reference, f))
+		}
 		if e.dropsVariable(raw, f, "list") {
 			return List{}
 		}
@@ -928,6 +963,9 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 		e.report("W_NOT_NUMBER", SeverityWarning, "A number field holds %q, which is not a number.", preview(items))
 		return nil
 	case 4:
+		if reference, ok := substituted(raw); ok {
+			raw = reference
+		}
 		var items = e.eval(raw, f)
 		if number, ok := numberOf(single(items)); ok {
 			return Bool(number != 0)

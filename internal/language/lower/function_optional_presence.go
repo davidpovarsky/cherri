@@ -262,7 +262,7 @@ func (l *Lowerer) optionalValuePresence(expr syntax.Expression, value interface{
 	return "1", nil
 }
 
-func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valueKey, marker string) *ir.AttachmentToken {
+func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valueKey, marker string, logical ...types.Type) *ir.AttachmentToken {
 	presence = l.snapshotCarrierReference(presence)
 	emit := func(present bool) *ir.AttachmentToken {
 		flag := "0"
@@ -275,7 +275,7 @@ func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valu
 		}
 		if present {
 			// Read the payload only on the independently present branch.
-			fields[valueKey] = l.functionEnvelopeValue(l.snapshotCarrierReference(value))
+			fields[valueKey] = l.carrierContainer(l.functionEnvelopeValue(l.snapshotCarrierReference(value)), logical...)
 		}
 		uuid := l.GenerateUUID()
 		l.emitAction(&ir.NativeActionNode{
@@ -314,7 +314,7 @@ func (l *Lowerer) lowerOptionalParameter(dictionary string, slot int, name strin
 		if err != nil {
 			return "", "", err
 		}
-		l.optionalCarrier(defaultValue, defaultPresence, "has_value", "value", "_cherri_optional_argument_v1")
+		l.optionalCarrier(defaultValue, defaultPresence, "has_value", "value", "_cherri_optional_argument_v1", l.transportType(fallback), expected)
 		selected := l.GenerateUUID()
 		l.emitIfEnd(group, selected, "OptionalArgument")
 		dictionary = selected

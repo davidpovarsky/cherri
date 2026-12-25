@@ -8293,7 +8293,7 @@ func sharedArgumentValue(args []actionArgument, idx int) any {
 	if arg.valueType == Variable && argumentUsesAttachmentCarrier(arg, actionParameter, idx) {
 		handleAs = Variable
 	}
-	return sharedParamValue(arg, handleAs)
+	return sharedParamValue(containerArgument(actionParameter.key, arg), handleAs)
 }
 
 func argumentUsesAttachmentCarrier(arg actionArgument, parameter parameterDefinition, index int) bool {

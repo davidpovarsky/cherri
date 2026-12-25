@@ -128,7 +128,7 @@ func ConvertSemanticValueToParam(v backend.SemanticValue) any {
 	case backend.ValString:
 		return v.StrVal
 	case backend.ValReference:
-		return encodeReferenceMap(v.Ref)
+		return typedReference(v, encodeReferenceMap(v.Ref))
 	case backend.ValTextSegments:
 		return encodeTextSegments(v.Segments)
 	case backend.ValList:

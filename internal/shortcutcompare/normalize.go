@@ -1378,7 +1378,7 @@ func parseFunctionsLegacy(actions []any) (map[string]*CanonicalFunction, []any) 
 			continue
 		}
 
-		fnActs := actions[i+1 : endIdx]
+		fnActs := withoutOmittedArgumentChecks(actions[i+1:endIdx], fnName)
 		fn := &CanonicalFunction{
 			Name:    fnName,
 			VarMap:  make(map[string]string),
@@ -1553,6 +1553,42 @@ func parseFunctionsLegacy(actions []any) (map[string]*CanonicalFunction, []any) 
 	}
 
 	return funcs, mainActions
+}
+
+// withoutOmittedArgumentChecks leaves out the check that the call sent an
+// argument, with its default in the other branch. The same default follows the
+// argument itself, for a value that was sent empty, and is compared there.
+func withoutOmittedArgumentChecks(actions []any, function string) []any {
+	var count = fmt.Sprintf("_cherri_%s_arg_count", function)
+	var kept []any
+	var output, group string
+	var omitted bool
+	for _, raw := range actions {
+		var action, _ = raw.(map[string]any)
+		var params, _ = action["WFWorkflowActionParameters"].(map[string]any)
+		if params["CustomOutputName"] == count {
+			output, _ = params["UUID"].(string)
+			continue
+		}
+		if action["WFWorkflowActionIdentifier"] == "is.workflow.actions.conditional" {
+			var mode = fmt.Sprint(params["WFControlFlowMode"])
+			if mode == "0" && group == "" && output != "" && strings.Contains(fmt.Sprint(params["WFInput"]), output) {
+				group, _ = params["GroupingIdentifier"].(string)
+				continue
+			}
+			if group != "" && params["GroupingIdentifier"] == group {
+				omitted = mode == "1"
+				if mode == "2" {
+					group = ""
+				}
+				continue
+			}
+		}
+		if !omitted {
+			kept = append(kept, raw)
+		}
+	}
+	return kept
 }
 
 func parseFunctionsV2(actions []any) (map[string]*CanonicalFunction, []any) {

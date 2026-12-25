@@ -234,6 +234,7 @@ compat/cherri-2.4/automations.go	5274	מימוש
 compat/cherri-2.4/cherri_test.go	11812	בדיקות
 compat/cherri-2.4/coalesce_test.go	1842	בדיקות
 compat/cherri-2.4/cities.go	3757	מימוש
+compat/cherri-2.4/container_fields.go	1948	מימוש
 compat/cherri-2.4/copy_paste.go	1567	מימוש
 compat/cherri-2.4/decompile.go	50107	מימוש
 compat/cherri-2.4/docs.go	2652	מימוש
@@ -248,6 +249,9 @@ compat/cherri-2.4/import.go	12987	מימוש
 compat/cherri-2.4/includes.go	7043	מימוש
 compat/cherri-2.4/main.go	7843	מימוש
 compat/cherri-2.4/mobile_wasip1.go	489	מימוש
+compat/cherri-2.4/numbertypes.go	7109	מימוש
+compat/cherri-2.4/numeric_and_container_values_test.go	3027	בדיקות
+compat/cherri-2.4/numeric_conditions.go	7767	מימוש
 compat/cherri-2.4/output.go	4241	מימוש
 compat/cherri-2.4/packages.go	13137	מימוש
 compat/cherri-2.4/parser.go	80093	מימוש
@@ -397,6 +401,7 @@ compat/cherri-3.0/automations.go	5274	מימוש
 compat/cherri-3.0/cherri_test.go	17033	בדיקות
 compat/cherri-3.0/coalesce_test.go	1842	בדיקות
 compat/cherri-3.0/cities.go	5165	מימוש
+compat/cherri-3.0/container_fields.go	1948	מימוש
 compat/cherri-3.0/copy_paste.go	1567	מימוש
 compat/cherri-3.0/decompile.go	68301	מימוש
 compat/cherri-3.0/docs.go	2652	מימוש
@@ -412,6 +417,9 @@ compat/cherri-3.0/import.go	12967	מימוש
 compat/cherri-3.0/includes.go	7155	מימוש
 compat/cherri-3.0/main.go	8601	מימוש
 compat/cherri-3.0/mobile_wasip1.go	489	מימוש
+compat/cherri-3.0/numbertypes.go	7109	מימוש
+compat/cherri-3.0/numeric_and_container_values_test.go	3027	בדיקות
+compat/cherri-3.0/numeric_conditions.go	7767	מימוש
 compat/cherri-3.0/output.go	4314	מימוש
 compat/cherri-3.0/packages.go	13057	מימוש
 compat/cherri-3.0/parser.go	80116	מימוש
@@ -514,6 +522,7 @@ compiler30_test.go	394	בדיקות
 compiler_fixture_frontends_test.go	8237	בדיקות
 compiler_isolation_test.go	5008	בדיקות
 compiler_state.go	5812	מימוש
+container_fields.go	3135	מימוש
 content_delivery_native_test.go	27746	בדיקות
 control_flow_matrix_test.go	23769	בדיקות
 copy_paste.go	2438	מימוש
@@ -1431,6 +1440,8 @@ internal/shortcutdebug/debug.go	16242	מימוש
 internal/shortcutdebug/debug_test.go	10209	בדיקות
 internal/shortcutdebug/engine.go	28083	מימוש
 internal/shortcutdebug/expression.go	3592	מימוש
+internal/shortcutdebug/numbertypes.go	7118	מימוש
+internal/shortcutdebug/numbertypes_test.go	5548	בדיקות
 internal/shortcutdebug/program.go	12700	מימוש
 internal/shortcutdebug/static.go	6314	מימוש
 internal/shortcutdebug/values.go	11084	מימוש
@@ -1915,6 +1926,8 @@ native_trigger_location_test.go	9406	בדיקות
 native_verification_test.go	30315	בדיקות
 natural_quantity_import_test.go	10577	בדיקות
 natural_quantity_literal_policy_test.go	3823	בדיקות
+numeric_and_container_values_test.go	6083	בדיקות
+numeric_conditions.go	8342	מימוש
 open_shortcut_test.go	576	בדיקות
 output.go	4199	מימוש
 p10_catalog_execution_test.go	28237	בדיקות

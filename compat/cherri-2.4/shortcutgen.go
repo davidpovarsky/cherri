@@ -45,6 +45,7 @@ func generateShortcut() {
 	)
 
 	generateActions()
+	convertNumericConditions(shortcut.WFWorkflowActions)
 
 	// Must run after generateActions(): question.actionIndex is only populated
 	// once each action referencing it has actually been generated.
@@ -227,8 +228,9 @@ func makeVariableValue(reference *WFActionReference, valueType tokenType, value 
 		setCurrentActionFromCall(action)
 		makeAction(action.args, reference)
 	case Dict:
+		var fields = containerFields(*value)
 		addStdAction("dictionary", attachReferenceToParams(map[string]any{
-			"WFItems": makeDictionaryValue(value, false),
+			"WFItems": makeDictionaryValue(&fields, false),
 		}, reference))
 	}
 }
@@ -601,7 +603,7 @@ func argumentValue(args []actionArgument, idx int) any {
 		arg = args[idx]
 	}
 
-	return paramValue(arg, actionParameter.validType)
+	return paramValue(containerArgument(actionParameter.key, arg), actionParameter.validType)
 }
 
 func paramValue(arg actionArgument, handleAs tokenType) any {
@@ -721,6 +723,9 @@ func makeDictionaryItem(key string, value any, fileItems bool) WFDictionaryField
 	case WFTextTokenAttachment, WFTextTokenString:
 		itemType = itemTypeText
 		wfValue = v
+	case containerReference:
+		itemType = v.itemType
+		wfValue = containerField(itemType, variableValue(v.reference))
 	case functionArgReference:
 		itemType = itemTypeText
 		wfValue = textTokenStringValue(varValue(v))

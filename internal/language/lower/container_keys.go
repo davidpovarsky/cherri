@@ -12,6 +12,13 @@ import (
 // captured before its own value can write it; an earlier value must also be
 // captured before a later key can write it.
 func (l *Lowerer) lowerSemanticMap(expr *syntax.MapExpr) (backend.SemanticValue, error) {
+	if value, kind := markedContainer(expr); value != nil {
+		field, err := l.lowerSemanticValue(value)
+		if err == nil && field.Kind == backend.ValReference {
+			field.ReferenceFieldKind = kind
+		}
+		return field, err
+	}
 	if types.PrivateValueTransport(l.transportType(expr)) {
 		return l.lowerTaggedMapSemantic(expr)
 	}
@@ -39,10 +46,77 @@ func (l *Lowerer) lowerSemanticMap(expr *syntax.MapExpr) (backend.SemanticValue,
 		}
 		entries = append(entries, backend.DictEntry{
 			Key: key.StrVal, KeySegments: key.Segments,
-			Value: l.captureCallSemanticValue(value, laterWrites[index*2+1]),
+			Value: l.containerField(entry.Value, l.captureCallSemanticValue(value, laterWrites[index*2+1])),
 		})
 	}
 	return backend.SemanticValue{Kind: backend.ValDict, DictVal: entries}, nil
+}
+
+// markedContainer reads {"$dictionary": x} and {"$list": x}, which imports write
+// for a whole value whose type is known only in the original Shortcut.
+func markedContainer(expr *syntax.MapExpr) (syntax.Expression, backend.ReferenceFieldKind) {
+	if len(expr.Entries) != 1 {
+		return nil, backend.ReferenceFieldDefault
+	}
+	key, literal := expr.Entries[0].Key.(*syntax.LiteralExpr)
+	if !literal {
+		return nil, backend.ReferenceFieldDefault
+	}
+	value := expr.Entries[0].Value
+	if text, interpolated := value.(*syntax.FStringExpr); interpolated && len(text.Parts) == 1 && text.Parts[0].IsExpr {
+		value = text.Parts[0].Expr
+	}
+	switch key.Value {
+	case "$dictionary":
+		return value, backend.ReferenceFieldDictionary
+	case "$list":
+		return value, backend.ReferenceFieldList
+	}
+	return nil, backend.ReferenceFieldDefault
+}
+
+// containerField keeps a whole dictionary or list that a key receives. Without
+// the kind, Apple writes the reference into a text field and the value turns
+// into text.
+func (l *Lowerer) containerField(expr syntax.Expression, value backend.SemanticValue) backend.SemanticValue {
+	if list, literal := expr.(*syntax.ListExpr); literal && value.Kind == backend.ValList && len(list.Elements) == len(value.ListVal) {
+		for index, element := range list.Elements {
+			value.ListVal[index] = l.containerField(element, value.ListVal[index])
+		}
+		return value
+	}
+	if value.Kind != backend.ValReference || value.ReferenceFieldKind != backend.ReferenceFieldDefault {
+		return value
+	}
+	value.ReferenceFieldKind = containerFieldKind(l.transportType(expr))
+	return value
+}
+
+func containerFieldKind(logical types.Type) backend.ReferenceFieldKind {
+	switch presentType(logical).(type) {
+	case types.MapType, types.RecordType:
+		return backend.ReferenceFieldDictionary
+	case types.ListType:
+		return backend.ReferenceFieldList
+	}
+	return backend.ReferenceFieldDefault
+}
+
+// carrierContainer does the same for a value that the compiler carries in a
+// dictionary of its own, such as a function argument. The first type that names
+// a dictionary or a list decides.
+func (l *Lowerer) carrierContainer(value any, logical ...types.Type) any {
+	semantic := l.toSemanticValue(value)
+	if semantic.Kind != backend.ValReference || semantic.ReferenceFieldKind != backend.ReferenceFieldDefault {
+		return value
+	}
+	for _, candidate := range logical {
+		if kind := containerFieldKind(candidate); kind != backend.ReferenceFieldDefault {
+			semantic.ReferenceFieldKind = kind
+			return semantic
+		}
+	}
+	return value
 }
 
 // Computed Text keys use the same explicit text/reference contract as other

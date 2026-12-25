@@ -1,0 +1,103 @@
+package shortcutdebug
+
+import (
+	"os"
+	"strings"
+	"testing"
+)
+
+// The original compilers are modules of their own and cannot import this one.
+func TestNumberTypesCopiesAreCurrent(t *testing.T) {
+	var source, err = os.ReadFile("numbertypes.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var want = strings.Replace(string(source), "package shortcutdebug", "package main", 1)
+	for _, module := range []string{"cherri-3.0", "cherri-2.4"} {
+		var copied, copyErr = os.ReadFile("../../compat/" + module + "/numbertypes.go")
+		if copyErr != nil {
+			t.Fatal(copyErr)
+		}
+		if string(copied) != want {
+			t.Errorf("compat/%s/numbertypes.go is behind. Copy internal/shortcutdebug/numbertypes.go and change its package to main.", module)
+		}
+	}
+}
+
+// Every row was compared with 4 in Apple's engine on macOS 27.3. "ignored" gave
+// a wrong answer, and "stops" ended the Shortcut.
+func TestNumericConditionsWithoutANumberType(t *testing.T) {
+	var four = act("number", map[string]any{"UUID": "N", "WFNumberActionNumber": 4})
+	var set = func(name string, value any) map[string]any {
+		return act("setvariable", map[string]any{"WFVariableName": name, "WFInput": value})
+	}
+	var dictionary = act("dictionary", map[string]any{"UUID": "D", "WFItems": map[string]any{"WFSerializationType": "WFDictionaryFieldValue",
+		"Value": map[string]any{"WFDictionaryFieldValueItems": []any{map[string]any{"WFItemType": 3, "WFKey": "n", "WFValue": "4"}}}}})
+	var converted = ref("G")
+	converted["Value"].(map[string]any)["Aggrandizements"] = []any{map[string]any{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFNumberContentItem"}}
+	var get = act("getvariable", map[string]any{"UUID": "G", "WFVariable": variable("v")})
+	for name, row := range map[string]struct {
+		before  []map[string]any
+		input   any
+		is      string
+		greater string
+	}{
+		"number":                     {[]map[string]any{four}, ref("N"), "yes", "no"},
+		"variable":                   {[]map[string]any{four, set("v", ref("N")), set("w", variable("v"))}, variable("w"), "yes", "no"},
+		"Get Variable":               {[]map[string]any{four, set("v", ref("N")), get}, ref("G"), "ignored", "stops"},
+		"variable from Get Variable": {[]map[string]any{four, set("v", ref("N")), get, set("w", ref("G"))}, variable("w"), "ignored", "stops"},
+		"converted Get Variable":     {[]map[string]any{four, set("v", ref("N")), get}, converted, "yes", "no"},
+		"text":                       {[]map[string]any{act("gettext", map[string]any{"UUID": "T", "WFTextActionText": "4"})}, ref("T"), "ignored", "stops"},
+		"dictionary value":           {[]map[string]any{dictionary, act("getvalueforkey", map[string]any{"UUID": "V", "WFInput": ref("D"), "WFDictionaryKey": "n"})}, ref("V"), "stops", "stops"},
+		"different types":            {[]map[string]any{act("gettext", map[string]any{"UUID": "T", "WFTextActionText": "x"}), set("v", ref("T")), four, set("v", ref("N"))}, variable("v"), "stops", "stops"},
+		"variable without a value":   {nil, variable("v"), "stops", "stops"},
+	} {
+		for code, want := range map[int]string{4: row.is, 2: row.greater} {
+			var condition = control("conditional", "C", 0, map[string]any{"WFCondition": code, "WFNumberValue": 4,
+				"WFInput": map[string]any{"Type": "Variable", "Variable": row.input}})
+			var actions = append(append([]map[string]any{}, row.before...), condition, act("showresult", map[string]any{"Text": "yes"}),
+				control("conditional", "C", 1, nil), act("showresult", map[string]any{"Text": "no"}), control("conditional", "C", 2, nil))
+			var report = debug(t, Options{}, actions...)
+			var got = strings.TrimPrefix(strings.Join(report.Runs[0].Shown, ","), "Show: ")
+			for _, finding := range report.Findings {
+				switch finding.Code {
+				case "E_NUMBER_IGNORED":
+					got = "ignored"
+				case "E_NUMBER_UNKNOWN":
+					got = "stops"
+				}
+			}
+			if got != want {
+				t.Errorf("%s, comparison %d: %s, want %s: %+v", name, code, got, want, report.Findings)
+			}
+		}
+	}
+}
+
+// A variable fills a whole dictionary or list field only in the state that
+// Apple gives it.
+func TestVariablesFillWholeFields(t *testing.T) {
+	var field = func(kind int, state string, value any) map[string]any {
+		return map[string]any{"WFItemType": kind, "WFKey": "k", "WFValue": map[string]any{"WFSerializationType": state, "Value": value}}
+	}
+	var dictionary = func(id string, item map[string]any) map[string]any {
+		return act("dictionary", map[string]any{"UUID": id, "WFItems": map[string]any{"WFSerializationType": "WFDictionaryFieldValue",
+			"Value": map[string]any{"WFDictionaryFieldValueItems": []any{item}}}})
+	}
+	var inner = dictionary("A", map[string]any{"WFItemType": 0, "WFKey": "a", "WFValue": "x"})
+	var list = act("list", map[string]any{"UUID": "A", "WFItems": []any{"x"}})
+	for name, row := range map[string]struct {
+		source, item map[string]any
+		want         string
+	}{
+		"dictionary":           {inner, field(1, "WFDictionarySubstitutableParameterState", ref("A")), `{"k":{"a":"x"}}`},
+		"list of one":          {list, field(2, "WFArraySubstitutableParameterState", ref("A")), `{"k":["x"]}`},
+		"list as a dictionary": {list, field(1, "WFDictionarySubstitutableParameterState", ref("A")), `{"k":{}}`},
+		"bare list":            {list, map[string]any{"WFItemType": 2, "WFKey": "k", "WFValue": ref("A")}, `{"k":[]}`},
+	} {
+		var report = debug(t, Options{}, row.source, dictionary("B", row.item), act("output", map[string]any{"WFOutput": ref("B")}))
+		if got := report.Runs[0].Output; got != row.want {
+			t.Errorf("%s: %s, want %s", name, got, row.want)
+		}
+	}
+}

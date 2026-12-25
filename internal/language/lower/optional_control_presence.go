@@ -85,7 +85,7 @@ func (l *Lowerer) lowerOptionalJoinYield(yield *syntax.YieldStmt) error {
 	if err != nil {
 		return err
 	}
-	l.optionalCarrier(value, presence, "has_value", "value", "_cherri_optional_join_v1")
+	l.optionalCarrier(value, presence, "has_value", "value", "_cherri_optional_join_v1", l.transportType(yield.Value))
 	return nil
 }
 

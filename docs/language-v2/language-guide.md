@@ -267,6 +267,12 @@ or List action does. Two keys change that, and imported source uses them:
 - `{"$native": {"isCurrentLocation": true}}` stores the value as it is.
 - `{"$file": "${photo}"}` as a form value sends the variable as a file.
 
+A variable in a dictionary keeps its type: `{"k": info}` stores the whole dictionary
+or list, and `{"k": f"{info}"}` stores it as text. When the type is not known, as in
+imported source, `{"$dictionary": info}` or `{"$list": info}` in place of the value
+says which one it is. The Legacy syntax, whose dictionaries are JSON, always needs
+the mark: `{"k": {"$dictionary": "{info}"}}`.
+
 A variable that only a raw *Add to Variable* or *Set Variable* writes can be read
 by its name.
 

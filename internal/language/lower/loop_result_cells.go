@@ -135,7 +135,7 @@ func (l *Lowerer) lowerLoopResultYield(yield *syntax.YieldStmt, frame *loopResul
 	if err != nil {
 		return err
 	}
-	cell := l.optionalCarrier(value, presence, "has_value", "value", "_cherri_loop_result_cell_v1")
+	cell := l.optionalCarrier(value, presence, "has_value", "value", "_cherri_loop_result_cell_v1", l.transportType(yield.Value))
 	l.emitAction(&ir.NativeActionNode{
 		NodeID: l.GenerateUUID(), AppleIdentifier: "is.workflow.actions.appendvariable",
 		Parameters: map[string]interface{}{

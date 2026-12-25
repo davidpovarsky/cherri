@@ -71,6 +71,7 @@ type program struct {
 	nodes     []node
 	questions []map[string]any
 	generated map[int]bool
+	numbers   *NumberTypes // found when first needed
 }
 
 func toFloat(raw any) (float64, bool) {

@@ -415,12 +415,22 @@ func sampleValue(raw json.RawMessage, zone *time.Location) ([]Value, error) {
 	return collection(value), nil
 }
 
+// collection gives the items that an action returns for a value. Apple's engine
+// has no list inside a list there: [["x","y"],"z"] becomes three items.
 func collection(value Value) []Value {
 	switch typed := value.(type) {
 	case nil:
 		return nil
 	case List:
-		return []Value(typed)
+		var items = make([]Value, 0, len(typed))
+		for _, item := range typed {
+			if _, nested := item.(List); nested {
+				items = append(items, collection(item)...)
+			} else {
+				items = append(items, item)
+			}
+		}
+		return items
 	}
 	return []Value{value}
 }

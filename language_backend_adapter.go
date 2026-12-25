@@ -1189,6 +1189,10 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	scopeDebugLoopVariables(withEvents)
 	s.shortcut.WFWorkflowActions = withEvents
 	s.exactActionParams = debugReindexExactActions(s.exactActionParams, positions)
+	// After the debug events, whose own conditions need the same conversion.
+	convertNumericConditions(s.shortcut.WFWorkflowActions, func(index int) bool {
+		return nativeCondition(s.shortcut.WFWorkflowActions, s.exactActionParams, index)
+	})
 	if err := s.finalizeImportQuestions(); err != nil {
 		return nil, err
 	}

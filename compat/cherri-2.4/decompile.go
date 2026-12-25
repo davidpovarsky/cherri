@@ -1007,6 +1007,11 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 	}
 
 	if isReferenceValue(itemValueMap["Value"]) {
+		switch dictDataType(item.WFItemType) {
+		case itemTypeDict, itemTypeArray:
+			// In quotes, the whole dictionary or list would become text.
+			return bareReference(decompValue(itemValueMap["Value"]))
+		}
 		return fmt.Sprintf("{%s}", itemStringValue)
 	}
 

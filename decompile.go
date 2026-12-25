@@ -1923,6 +1923,9 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 	}
 
 	if itemValueMap != nil && isReferenceValue(itemValueMap["Value"]) {
+		if mark := containerMark(dictDataType(item.WFItemType)); mark != "" {
+			return map[string]any{mark: fmt.Sprintf("{%s}", decompValue(itemValueMap["Value"]))}
+		}
 		return fmt.Sprintf("{%s}", itemStringValue)
 	}
 
