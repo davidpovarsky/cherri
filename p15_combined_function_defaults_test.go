@@ -199,17 +199,7 @@ func p15RP25Graph(actions []map[string]any, tc p15RP25Case) (*p15FTCursor, error
 		observation = c.take("gettext", "Text", map[string]any{"WFTextActionText": p15SCToken("\ufffc:\ufffc|\ufffc:\ufffc|\ufffc:\ufffc|\ufffc:\ufffc", fields)}, true)
 	} else {
 		c.mark("observation")
-		var observed = map[string]any{}
-		for _, name := range []string{"omitted", "positional", "named"} {
-			observed[name] = p15ContainerReference(results[name])
-			switch tc.value.(type) {
-			case []any:
-				observed[name] = p15ContainerWhole{2, results[name]}
-			case map[string]any:
-				observed[name] = p15ContainerWhole{1, results[name]}
-			}
-		}
-		observation = c.dictionary("Dictionary", observed)
+		observation = c.dictionary("Dictionary", map[string]any{"omitted": p15ContainerReference(results["omitted"]), "positional": p15ContainerReference(results["positional"]), "named": p15ContainerReference(results["named"])})
 	}
 	c.mark("final_return")
 	c.output(observation)

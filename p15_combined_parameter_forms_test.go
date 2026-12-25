@@ -114,9 +114,6 @@ func p15BRG11Graph(actions []map[string]any) (*p15FTCursor, error) {
 			value = c.numberCast(value, name)
 		}
 		values[name] = p15ContainerReference(value)
-		if kind := map[string]uint64{"items": 2, "mapping": 1}[name]; kind != 0 {
-			values[name] = p15ContainerWhole{kind, value}
-		}
 	}
 	c.mark("child_result")
 	var returned = c.dictionary("Dictionary", values)
@@ -133,7 +130,7 @@ func p15BRG11Graph(actions []map[string]any) (*p15FTCursor, error) {
 		c.mark(name + "_payload")
 		var payload = c.payload("forms", args...)
 		c.mark(name + "_call")
-		observed[name] = p15ContainerWhole{1, c.call(payload, name)}
+		observed[name] = p15ContainerReference(c.call(payload, name))
 	}
 	c.mark("literal")
 	p15BRG11ExternalAction(c, "Ocean")
@@ -153,11 +150,11 @@ func p15BRG11Graph(actions []map[string]any) (*p15FTCursor, error) {
 	observed["rounded"] = p15ContainerReference(c.take("round", "rounded", map[string]any{"WFInput": p15SCAttachment(converted), "WFRoundTo": "Integer", "WFRoundMode": "Normal"}, true))
 	var dynamic = c.take("gettext", "dynamic", map[string]any{"WFTextActionText": "DYNAMIC"}, true)
 	c.mark("variadic")
-	observed["packed"] = p15ContainerWhole{2, c.take("list", "packed", map[string]any{"WFItems": []any{
+	observed["packed"] = p15ContainerReference(c.take("list", "packed", map[string]any{"WFItems": []any{
 		map[string]any{"WFItemType": uint64(0), "WFValue": "FIRST"},
 		map[string]any{"WFItemType": uint64(0), "WFValue": p15SCRefToken(dynamic)},
 		map[string]any{"WFItemType": uint64(0), "WFValue": "LAST"},
-	}}, true)}
+	}}, true))
 	c.mark("observation")
 	var result = c.dictionary("Dictionary", observed)
 	c.mark("final_return")
