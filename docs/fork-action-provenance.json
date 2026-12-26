@@ -10476,7 +10476,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Serialize literal alerts with native enumeration IDs and expose both location conditions.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.addnewreminder). TestSharedApple27Wire/addReminder",
@@ -10495,7 +10495,7 @@
         "compat/cherri-3.0/actions/dropbox.cherri",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Correct the declared newline default to true in the originating compiler.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.dropbox.appendfile). TestSharedApple27Wire/appendDropboxFile",
@@ -10516,7 +10516,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.math.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.math). TestSharedApple27Wire/calculate",
@@ -10536,7 +10536,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.printcenter.CancelPrintJob.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.printcenter.CancelPrintJob). TestSharedApple27Wire/cancelPrintJob",
@@ -10557,7 +10557,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose native place names and use Ones Place as the declared default.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.round). TestSharedApple27Wire/ceil",
@@ -10576,7 +10576,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.image.convert.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.image.convert). TestSharedApple27Wire/convertImage",
@@ -10596,7 +10596,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose Electric Resistance with its registered units.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.measurement.convert). TestSharedApple27Wire/convertMeasurement",
@@ -10616,7 +10616,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.MobileSMS.DeleteConversationIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.DeleteConversationIntent). TestSharedApple27Wire/deleteConversations",
@@ -10636,7 +10636,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.MobileSMS.DeleteMessageIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.DeleteMessageIntent). TestSharedApple27Wire/deleteMessages",
@@ -10655,7 +10655,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.deletephotos.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.deletephotos). TestSharedApple27Wire/deletePhotos",
@@ -10675,7 +10675,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.reminders.UpdateListAppIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.reminders.UpdateListAppIntent). TestSharedApple27Wire/editRemindersList",
@@ -10696,7 +10696,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Separate preset speed from the numeric custom field and expose the native sizes.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.encodemedia). TestSharedApple27Wire/encodeVideo",
@@ -10715,7 +10715,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for is.workflow.actions.workout.end.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json (is.workflow.actions.workout.end). TestSharedApple27Wire/endWorkout",
@@ -10734,7 +10734,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Use imageFile and expose allText, lists and tables.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.extracttextfromimage). TestSharedApple27Wire/extractImageText",
@@ -10755,7 +10755,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.format.filesize.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.format.filesize). TestSharedApple27Wire/fileSize",
@@ -10774,7 +10774,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the native filter, ordering, input and limit fields.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.ConversationEntity). TestSharedApple27Wire/findConversation",
@@ -10793,7 +10793,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the native filter, ordering, input and limit fields.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.MessageEntity). TestSharedApple27Wire/findMessage",
@@ -10814,7 +10814,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose native place names and use Ones Place as the declared default.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.round). TestSharedApple27Wire/floor",
@@ -10833,7 +10833,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Return formatted text.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.format.number). TestSharedApple27Wire/formatNumber",
@@ -10852,7 +10852,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the native filter, ordering, input and limit fields.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.mobiletimer-framework.MobileTimerIntents.MTGetAlarmsIntent). TestSharedApple27Wire/getAlarms",
@@ -10871,7 +10871,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.getdevicedetails.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getdevicedetails). TestSharedApple27Wire/getDeviceDetail",
@@ -10892,7 +10892,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.getwifi.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getwifi). TestSharedApple27Wire/getEthernetDetail",
@@ -10913,7 +10913,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.properties.calendarevents.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.calendarevents). TestSharedApple27Wire/getEventDetail",
@@ -10932,7 +10932,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.properties.locations.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.locations). TestSharedApple27Wire/getLocationDetail",
@@ -10953,7 +10953,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.properties.music.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.music). TestSharedApple27Wire/getMusicDetail",
@@ -10972,7 +10972,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Report text output and the native title switch default.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getitemname). TestSharedApple27Wire/getName",
@@ -10991,7 +10991,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Report the collection of detected numbers.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.detect.number). TestSharedApple27Wire/getNumbers",
@@ -11010,7 +11010,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.properties.workflow.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.workflow). TestSharedApple27Wire/getShortcutDetail",
@@ -11029,7 +11029,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Use imageFile and expose allText, lists and tables.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.extracttextfromimage). TestSharedApple27Wire/getTextFromImage",
@@ -11050,7 +11050,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.dictatetext.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.dictatetext). TestSharedApple27Wire/listen",
@@ -11069,7 +11069,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Report Apple’s 0.2-second delay.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.makegif). TestSharedApple27Wire/makeGIF",
@@ -11088,7 +11088,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Use unit white components for the default background.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.generatebarcode). TestSharedApple27Wire/makeQRCode",
@@ -11108,7 +11108,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose Electric Resistance with its registered units.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.measurement.create). TestSharedApple27Wire/measurement",
@@ -11127,7 +11127,7 @@
         "actions_std.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Correct the default for ShowWhenRun.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.addnewcontact). TestSharedApple27Wire/newContact",
@@ -11147,7 +11147,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Accept the native mode and allow an omitted target for the most recent item.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.iBooksX.OpenBookIntent). TestSharedApple27Wire/openBook",
@@ -11167,7 +11167,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.MobileSMS.ChangeFilterModeIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.ChangeFilterModeIntent). TestSharedApple27Wire/openMessagesInbox",
@@ -11187,7 +11187,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.printcenter.LaunchPrintCenterAppIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.printcenter.LaunchPrintCenterAppIntent). TestSharedApple27Wire/openPrintCenter",
@@ -11207,7 +11207,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.reminders.TTROpenSmartListAppIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.reminders.TTROpenSmartListAppIntent). TestSharedApple27Wire/openRemindersSmartList",
@@ -11227,7 +11227,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.helpviewer.CollectionOpenIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.helpviewer.CollectionOpenIntent). TestSharedApple27Wire/openTipsCollection",
@@ -11247,7 +11247,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.OpenWeatherAirQualityIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenWeatherAirQualityIntent). TestSharedApple27Wire/openWeatherAirQuality",
@@ -11267,7 +11267,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.OpenWeatherSpecificConditionIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenWeatherSpecificConditionIntent). TestSharedApple27Wire/openWeatherCondition",
@@ -11287,7 +11287,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.OpenMoonIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenMoonIntent). TestSharedApple27Wire/openWeatherMoon",
@@ -11308,7 +11308,7 @@
         "action.go",
         "compat/cherri-3.0/action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.OpenNotificationsConfigurationIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenNotificationsConfigurationIntent). TestSharedApple27Wire/openWeatherNotifications",
@@ -11330,7 +11330,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.OpenSunriseSunsetIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenSunriseSunsetIntent). TestSharedApple27Wire/openWeatherSunriseSunset",
@@ -11351,7 +11351,7 @@
         "action.go",
         "compat/cherri-3.0/action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.OpenUnitsConfigurationIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenUnitsConfigurationIntent). TestSharedApple27Wire/openWeatherUnits",
@@ -11373,7 +11373,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Accept the native mode and allow an omitted target for the most recent item.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.iBooksX.PlayAudiobookIntent). TestSharedApple27Wire/playAudiobook",
@@ -11392,7 +11392,7 @@
         "compat/cherri-3.0/actions/dropbox.cherri",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Correct the declared newline default to true in the originating compiler.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.dropbox.appendfile). TestSharedApple27Wire/prependDropboxFile",
@@ -11412,7 +11412,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.printcenter.PrintDocuments.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.printcenter.PrintDocuments). TestSharedApple27Wire/printDocuments",
@@ -11431,7 +11431,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.musicrecognition.RecognizeMusicIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.musicrecognition.RecognizeMusicIntent). TestSharedApple27Wire/recognizeMusic",
@@ -11450,7 +11450,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.image.removebackground.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.image.removebackground). TestSharedApple27Wire/removeBackground",
@@ -11471,7 +11471,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose native place names and use Ones Place as the declared default.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.round). TestSharedApple27Wire/round",
@@ -11490,7 +11490,7 @@
         "actions_std.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Add the App Store SystemSearchIntent with its criteria field.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.AppStore.SystemSearchIntent). TestSharedApple27Wire/searchInAppStore",
@@ -11510,7 +11510,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.MobileSMS.SearchMessagesIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.SearchMessagesIntent). TestSharedApple27Wire/searchMessages",
@@ -11529,7 +11529,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for com.apple.shortcuts.SearchShortcutsAction.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.shortcuts.SearchShortcutsAction). TestSharedApple27Wire/searchShortcuts",
@@ -11548,7 +11548,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Report the native ShowWhenRun default.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.sendmessage). TestSharedApple27Wire/sendMessage",
@@ -11568,7 +11568,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.MobileSMS.SendMessageReactionIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.SendMessageReactionIntent). TestSharedApple27Wire/sendTapback",
@@ -11589,7 +11589,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.setairdropreceiving.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.setairdropreceiving). TestSharedApple27Wire/setAirdropReceiving",
@@ -11608,7 +11608,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent). TestSharedApple27Wire/setBackgroundSoundsTimer",
@@ -11628,7 +11628,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.MobileSMS.MarkConversationAsUnreadIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.MarkConversationAsUnreadIntent). TestSharedApple27Wire/setConversationRead",
@@ -11647,7 +11647,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for com.apple.ShortcutsActions.ShowControlCenterAction.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.ShortcutsActions.ShowControlCenterAction). TestSharedApple27Wire/showControlCenter",
@@ -11666,7 +11666,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.news.TodayIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.news.TodayIntent). TestSharedApple27Wire/showNewsToday",
@@ -11685,7 +11685,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.news.TagIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.news.TagIntent). TestSharedApple27Wire/showNewsTopic",
@@ -11704,7 +11704,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.Notes.ICNotesFolderIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.Notes.ICNotesFolderIntent). TestSharedApple27Wire/showNotesFolder",
@@ -11723,7 +11723,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the registered action for com.apple.weather.WeatherIntent.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.weather.WeatherIntent). TestSharedApple27Wire/showWeather",
@@ -11743,7 +11743,7 @@
         "shared_apple_metadata_test.go",
         "action.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.splitscreen.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.splitscreen). TestSharedApple27Wire/splitApps",
@@ -11762,7 +11762,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Expose the contextual assistance layer switch.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.takescreenshot). TestSharedApple27Wire/takeScreenshot",
@@ -11781,7 +11781,7 @@
         "standard_action_source_adapter.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Report the back camera as the native default.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.takevideo). TestSharedApple27Wire/takeVideo",
@@ -11802,7 +11802,7 @@
         "action.go",
         "actions_apple_literals.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Align the shared parameters and choices for is.workflow.actions.text.translate.",
       "reason": "Use the Apple 27 parameter contract in both compilers.",
       "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.text.translate). TestSharedApple27Wire/translate",
@@ -15902,7 +15902,7 @@
         "internal/language/schema/trigger_catalog.go",
         "shared_apple_metadata_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
       "change": "Publish the screenshot, battery and time offset choices used by the shared trigger codecs.",
       "evidence": "docs/apple-runtime/triggers-27/native-discovery.json"
     }
