@@ -25,7 +25,9 @@ type p15EditFixture struct {
 
 func p15NewEditFixture(t *testing.T) p15EditFixture {
 	t.Helper()
-	return p15NewEditFixtureWithBinary(t, roundTripBinary(t))
+	var f = p15NewEditFixtureWithBinary(t, roundTripBinary(t))
+	p15WriteComponentManifest(t, f.skill, f.binary)
+	return f
 }
 
 func p15NewEditFixtureWithBinary(t *testing.T, binary string) p15EditFixture {

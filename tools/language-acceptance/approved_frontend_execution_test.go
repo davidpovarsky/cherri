@@ -7,7 +7,15 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 )
+
+func TestApprovedFrontendCombinedBudget(t *testing.T) {
+	tests := approvedFrontendScenario.TestNames
+	if productionTestTimeout(tests) != 8*time.Minute || productionTestTimeout(tests[:1]) != 3*time.Minute {
+		t.Fatal("the extended budget belongs only to the complete BRG33 selection")
+	}
+}
 
 func TestP15BRG33ProductionEvidence(t *testing.T) {
 	all, err := LoadAllContracts("", "", "")

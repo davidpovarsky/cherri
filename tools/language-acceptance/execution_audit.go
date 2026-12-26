@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 )
@@ -34,6 +35,11 @@ var cliProductionTests = map[string][]string{
 // Real install producers include source builds and multiple controlled shell
 // transactions. Keep finite per-family budgets; all assertions remain unchanged.
 func productionTestTimeout(required []string) time.Duration {
+	// BRG33 runs a full native catalog migration and 22 other checks in
+	// one process. Give only that combined selection the schema suite budget.
+	if slices.Equal(required, approvedFrontendScenario.TestNames) {
+		return 8 * time.Minute
+	}
 	budget := 3 * time.Minute
 	for _, name := range required {
 		// Canonical schema scenarios build and restore multiple actual consumers

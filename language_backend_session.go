@@ -29,6 +29,9 @@ func EnsureCanonicalStandardActions() map[string]*actionDefinition {
 func ensureCanonicalStandardActionsLocked() map[string]*actionDefinition {
 	canonicalActionsOnce.Do(func() {
 		resetCompilerStateFully()
+		// Match catalog initialization even when no Legacy parse has yet
+		// marked the built-ins. Later DSL declarations are not built-ins.
+		markBuiltins()
 		loadBasicStandardActions()
 		loadAllStandardActionsForDecompile()
 		defineRawAction()

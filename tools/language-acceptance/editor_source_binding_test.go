@@ -11,14 +11,15 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/electrikmilk/cherri/internal/testfixture"
 )
 
 // Replay actual archived Linux receipts as intake controls only. Copying their
 // bytes to a temporary directory does not establish a new production execution.
 func editorArchivedActualRecord(t *testing.T, id string) EvidenceRecord {
 	t.Helper()
-	var filename = filepath.Join(resolveRepoRoot(), "docs", "language-v2", "evidence", "p15-formal-local-e61-20261119", "p10r15-local-acceptance-44621856878.zip")
-	var raw, err = os.ReadFile(filename)
+	var raw, err = testfixture.Archived("docs/language-v2/evidence/p15-formal-local-e61-20261119/p10r15-local-acceptance-44621856878.zip")
 	if err != nil {
 		t.Fatal(err)
 	}

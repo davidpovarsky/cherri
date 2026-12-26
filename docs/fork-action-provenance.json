@@ -345,7 +345,9 @@
         "action.go",
         "date_field_codec.go",
         "builtin_calendar_compose_test.go",
-        "tests/apple-builtin-calendar-metadata-20261204.json",
+        "tests/apple-builtin-calendar-metadata-20261204.json"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/builtins-calendar-20261204.md"
       ],
       "firstForkCommit": "ea304e0217d18e28ac63a9de575a751221d238f1",
@@ -1511,7 +1513,9 @@
         "p10_compiler_bugfixes_test.go",
         "p10_compiler_serialization_test.go",
         "p10_independent_oracle_test.go",
-        "p15_statistic_roundtrip_test.go",
+        "p15_statistic_roundtrip_test.go"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/statistics-input-20261125/README.md"
       ],
       "firstForkCommit": "d8c2387db6f429c80d161000b19ce6ebb4194311",
@@ -1570,7 +1574,6 @@
         "p15_content_input_test.go",
         "p15_function_caller_input_test.go",
         "p15_native_contract_caller_packets_test.go",
-        "docs/language-v2/native-content-input-materialization-20261129.md",
         "action.go",
         "generated_action_identity.go",
         "language_backend_adapter.go",
@@ -1579,6 +1582,9 @@
         "p15_clipboard_action_identity_test.go",
         "docs/language-v2/p15-generated-clipboard-identity-20261129.md",
         "p15_native_parameter_presence_test.go"
+      ],
+      "archivedForkLocations": [
+        "docs/language-v2/native-content-input-materialization-20261129.md"
       ],
       "firstForkCommit": "825db2849ec3a07c746bad2fb405a8dfa4c52281",
       "change": "Materialize authored scalar/interpolated content values once when the existing parameter declaration requires an attachment; pass the exact producer ActionOutput in both dialects. Preserve declared inline Text forms, existing references, custom makeParams and explicit raw/native values.",
@@ -1621,7 +1627,9 @@
         "parser.go",
         "p15_content_input_test.go",
         "p15_function_caller_input_test.go",
-        "p15_native_contract_caller_packets_test.go",
+        "p15_native_contract_caller_packets_test.go"
+      ],
+      "archivedForkLocations": [
         "docs/language-v2/native-content-input-materialization-20261129.md"
       ],
       "firstForkCommit": "825db2849ec3a07c746bad2fb405a8dfa4c52281",
@@ -2580,7 +2588,9 @@
         "actions_std.go",
         "actions_builtin_dropbox.go",
         "builtin_dropbox_native_test.go",
-        "tests/apple-builtin-dropbox-metadata-20261204.json",
+        "tests/apple-builtin-dropbox-metadata-20261204.json"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/builtins-dropbox-20261204.md"
       ],
       "history": [],
@@ -2606,7 +2616,9 @@
         "actions_std.go",
         "actions_builtin_dropbox.go",
         "builtin_dropbox_native_test.go",
-        "tests/apple-builtin-dropbox-metadata-20261204.json",
+        "tests/apple-builtin-dropbox-metadata-20261204.json"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/builtins-dropbox-20261204.md"
       ],
       "history": [],
@@ -2808,7 +2820,9 @@
         "actions_std.go",
         "actions_builtin_sharing.go",
         "builtin_sharing_native_test.go",
-        "tests/apple-builtin-sharing-metadata-20261205.json",
+        "tests/apple-builtin-sharing-metadata-20261205.json"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/builtins-sharing-20261205.md"
       ],
       "firstForkCommit": "380eae60bc82eae9cc871ff35087eadf8129481b",
@@ -2833,7 +2847,9 @@
         "actions_std.go",
         "actions_builtin_sharing.go",
         "builtin_sharing_native_test.go",
-        "tests/apple-builtin-sharing-metadata-20261205.json",
+        "tests/apple-builtin-sharing-metadata-20261205.json"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/builtins-sharing-20261205.md"
       ],
       "firstForkCommit": "380eae60bc82eae9cc871ff35087eadf8129481b",
@@ -2867,7 +2883,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -2901,7 +2919,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -2935,7 +2955,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -2969,7 +2991,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3003,7 +3027,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3037,7 +3063,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3071,7 +3099,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3105,7 +3135,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3139,7 +3171,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3173,7 +3207,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3207,7 +3243,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3241,7 +3279,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3275,7 +3315,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3309,7 +3351,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3343,7 +3387,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3377,7 +3423,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3411,7 +3459,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3445,7 +3495,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3479,7 +3531,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3513,7 +3567,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3547,7 +3603,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3581,7 +3639,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3615,7 +3675,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -3649,7 +3711,9 @@
         "apple_safari_workflows_native_test.go",
         "apple_safari_workflow_carriers_test.go",
         "testdata/apple-safari-workflows-native",
-        "tests/apple-safari-workflows-20261206",
+        "tests/apple-safari-workflows-20261206"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/apple-safari-workflows-20261206.md"
       ],
       "firstForkCommit": "ec944a378aa3650cb6534a40182030a939c49e2b",
@@ -6329,9 +6393,11 @@
         "actions_notes_filter.go",
         "actions_std.go",
         "apple_notes_filter_native_test.go",
-        "docs/apple-runtime/notes-filter-20261204.md",
         "apple_notes_filter_metadata_capability_test.go",
-        "p10_catalog_metadata_contract_test.go",
+        "p10_catalog_metadata_contract_test.go"
+      ],
+      "archivedForkLocations": [
+        "docs/apple-runtime/notes-filter-20261204.md",
         "docs/language-v2/compile-time-metadata.md"
       ],
       "firstForkCommit": "4a1cd4252500e31b4149caa2100f86c3354cec0a",
@@ -6362,7 +6428,9 @@
         "actions_std.go",
         "internal/language/analysis/apple_voicememos_reference_args.go",
         "apple_voicememos_workflows_native_test.go",
-        "testdata/apple-voicememos-workflows-native",
+        "testdata/apple-voicememos-workflows-native"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
       "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
@@ -6390,7 +6458,9 @@
         "actions_std.go",
         "internal/language/analysis/apple_voicememos_reference_args.go",
         "apple_voicememos_workflows_native_test.go",
-        "testdata/apple-voicememos-workflows-native",
+        "testdata/apple-voicememos-workflows-native"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
       "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
@@ -6418,7 +6488,9 @@
         "actions_std.go",
         "internal/language/analysis/apple_voicememos_reference_args.go",
         "apple_voicememos_workflows_native_test.go",
-        "testdata/apple-voicememos-workflows-native",
+        "testdata/apple-voicememos-workflows-native"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
       "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
@@ -6446,7 +6518,9 @@
         "actions_std.go",
         "internal/language/analysis/apple_voicememos_reference_args.go",
         "apple_voicememos_workflows_native_test.go",
-        "testdata/apple-voicememos-workflows-native",
+        "testdata/apple-voicememos-workflows-native"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/voicememos-workflows-20261207.md"
       ],
       "firstForkCommit": "8a0bb06a87c374e5e5f1f58c19710aab3c4db284",
@@ -6479,7 +6553,9 @@
         "apple_journal_catalog_execution_test.go",
         "p10_native_reference_fixture_test.go",
         "testdata/apple-journal-workflows-native",
-        "tests/apple-journal-workflows-20261207",
+        "tests/apple-journal-workflows-20261207"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/journal-workflows-20261207.md"
       ],
       "firstForkCommit": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
@@ -6513,7 +6589,9 @@
         "apple_journal_catalog_execution_test.go",
         "p10_native_reference_fixture_test.go",
         "testdata/apple-journal-workflows-native",
-        "tests/apple-journal-workflows-20261207",
+        "tests/apple-journal-workflows-20261207"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/journal-workflows-20261207.md"
       ],
       "firstForkCommit": "7c725bbf8ce9ac3effbdd02fdab95a130c29baed",
@@ -6551,7 +6629,9 @@
         "apple_books_catalog_execution_test.go",
         "p10_native_reference_fixture_test.go",
         "testdata/apple-books-workflows-native",
-        "tests/apple-books-workflows-20261207",
+        "tests/apple-books-workflows-20261207"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/books-workflows-20261207.md"
       ],
       "firstForkCommit": "5224850903c8f806a32575c215094239e4586fc6",
@@ -6588,7 +6668,9 @@
         "apple_books_catalog_execution_test.go",
         "p10_native_reference_fixture_test.go",
         "testdata/apple-books-workflows-native",
-        "tests/apple-books-workflows-20261207",
+        "tests/apple-books-workflows-20261207"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/books-workflows-20261207.md"
       ],
       "firstForkCommit": "5224850903c8f806a32575c215094239e4586fc6",
@@ -6625,7 +6707,9 @@
         "apple_books_catalog_execution_test.go",
         "p10_native_reference_fixture_test.go",
         "testdata/apple-books-workflows-native",
-        "tests/apple-books-workflows-20261207",
+        "tests/apple-books-workflows-20261207"
+      ],
+      "archivedForkLocations": [
         "docs/apple-runtime/books-workflows-20261207.md"
       ],
       "firstForkCommit": "5224850903c8f806a32575c215094239e4586fc6",

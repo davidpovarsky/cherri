@@ -73,11 +73,10 @@ func p15AssertSkillCases(t *testing.T, output string) {
 
 func TestP15K04OfflineCacheProduction(t *testing.T) {
 	p15FullSuiteSubprocessParallel(t)
-	root, err := filepath.Abs(".")
-	if err != nil {
-		t.Fatal(err)
-	}
-	output, err := p15RunSkillIsolation(t, root, p15InstallActualCompiler(t))
+	var binary = p15InstallActualCompiler(t)
+	var root = p15CopySkillOracle(t)
+	p15WriteComponentManifest(t, filepath.Join(root, "skills", "cherri-shortcuts"), binary)
+	output, err := p15RunSkillIsolation(t, root, binary)
 	if err != nil {
 		t.Fatalf("real compiler offline compatibility failed: %v\n%s", err, output)
 	}
@@ -116,6 +115,7 @@ func TestP15K04OfflineOracleRejectsBypasses(t *testing.T) {
 	p15FullSuiteSubprocessParallel(t)
 	binary := p15InstallActualCompiler(t)
 	root := p15CopySkillOracle(t)
+	p15WriteComponentManifest(t, filepath.Join(root, "skills", "cherri-shortcuts"), binary)
 	healthy, err := p15RunSkillIsolation(t, root, binary)
 	if err != nil {
 		t.Fatalf("isolated healthy control failed: %v\n%s", err, healthy)

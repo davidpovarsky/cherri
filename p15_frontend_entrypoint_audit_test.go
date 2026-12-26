@@ -268,7 +268,7 @@ const p15RP52ApprovedSwiftRequestCompile = `static func compile(request: CherriE
         try Task.checkCancellation()
         // The selected file's existing security scope lives across the native
         // call. This neither grants sibling access nor changes the resolver root.
-        let fileURL = request.document?.fileURL
+        let fileURL = request.mode == "upstream-2.4" ? nil : request.document?.fileURL
         let accessed = fileURL?.startAccessingSecurityScopedResource() ?? false
         defer { if accessed { fileURL?.stopAccessingSecurityScopedResource() } }
         let result = try await Task.detached(priority: .userInitiated) {
@@ -316,6 +316,7 @@ const p15RP52ApprovedSwiftDocumentRequest = `private struct DocumentCompileReque
         let signed: Bool
         let document: CherriDocumentCompileContext?
         let previewSourceMapVersion: Int?
+        let previewNavigationMapVersion: Int?
         let deriveUUIDs: Bool?
     }`
 
@@ -329,6 +330,7 @@ const p15RP52ApprovedSwiftDocumentBridge = `private static func callDocumentComp
                                              mode: request.mode, buildProfile: request.buildProfile.rawValue,
                                              signed: signed, document: request.document,
                                              previewSourceMapVersion: previewVersion,
+                                             previewNavigationMapVersion: request.mode == "v2" && previewVersion == 3 ? 1 : nil,
                                              deriveUUIDs: previewVersion == 3 ? true : nil)
         let json = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
@@ -345,7 +347,10 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
             throw CompilationDiagnostic(message: "Compiler response did not contain plist data.", line: 1, column: 1)
         }
 
-        guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
+        guard let actualMode = response.mode,
+              request.mode == "upstream-2.4"
+                ? actualMode == "upstream-2.4"
+                : (actualMode == "v2" || actualMode == "legacy") else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
         }
         if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode),
@@ -365,7 +370,8 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
             signedShortcut: signedData,
             sourceRequest: request,
             previewSourceMap: response.previewSourceMap,
-            sourceSymbols: response.sourceSymbols
+            sourceSymbols: response.sourceSymbols,
+            previewNavigationMap: response.previewNavigationMap?.value
         )
     }`
 
@@ -669,6 +675,10 @@ func TestP15RP52EntrypointSourceBoundaries(t *testing.T) {
 		{"response_map_context_dropped", "response.previewSourceMap == nil || response.previewSourceMap?.document == request.document", "true"},
 		{"response_source_request_relabel", "sourceRequest: request,", "sourceRequest: CherriEditorBuildRequest(source: \"\", mode: \"legacy\", name: \"\"),"},
 		{"response_mode_validation_dropped", "actualMode == \"v2\" || actualMode == \"legacy\"", "actualMode == actualMode"},
+		{"upstream_mode_relabelled", "actualMode == \"upstream-2.4\"", "actualMode == \"v2\""},
+		{"upstream_file_access", "request.mode == \"upstream-2.4\" ? nil : request.document?.fileURL", "request.document?.fileURL"},
+		{"navigation_unconditional", "request.mode == \"v2\" && previewVersion == 3 ? 1 : nil", "1"},
+		{"navigation_response_dropped", "previewNavigationMap: response.previewNavigationMap?.value", "previewNavigationMap: nil"},
 		{"response_source_symbols_validation_dropped", "_ = try sourceSymbols.validatedNames(for: request, actualMode: actualMode)", "_ = sourceSymbols"},
 		{"response_source_symbols_forwarding_dropped", "sourceSymbols: response.sourceSymbols", "sourceSymbols: nil"},
 		{"response_ok_validation_dropped", p15RP52ApprovedSwiftDecode, strings.Replace(p15RP52ApprovedSwiftDecode, "guard response.ok else {", "guard true else {", 1)},

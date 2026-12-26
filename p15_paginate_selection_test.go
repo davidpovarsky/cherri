@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"compress/gzip"
 	"crypto/sha256"
 	"encoding/json"
@@ -11,6 +12,8 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+
+	"github.com/electrikmilk/cherri/internal/testfixture"
 )
 
 func p15SelectionSource(kind, key string, legacy bool, cap int) string {
@@ -377,7 +380,24 @@ func p15PaginateNativeLoopSnapshot(before []byte, legacy bool) ([]byte, error) {
 	if len(after) != afterBytes || fmt.Sprintf("%x", sha256.Sum256(after)) != afterSHA {
 		return nil, fmt.Errorf("pagination snapshot delta changed more than its three native Item ordinals")
 	}
-	return after, nil
+	// 252d8d95 requires numeric coercion on macro-owned conditions. Without
+	// it Apple's "is not 1" loses the number and reports a missing items key.
+	for _, at := range []int{18, 29, 57, 96, 98} {
+		params := debugParamMap(rows[at]["WFWorkflowActionParameters"])
+		input := debugParamMap(params["WFInput"])
+		token := debugParamMap(input["Variable"])
+		value := debugParamMap(token["Value"])
+		if rows[at]["WFWorkflowActionIdentifier"] != "is.workflow.actions.conditional" ||
+			params["WFNumberValue"] != float64(1) || value["OutputUUID"] != fmt.Sprintf("producer-%d", at-1) ||
+			value["Aggrandizements"] != nil {
+			return nil, fmt.Errorf("historical numeric guard changed at %d", at)
+		}
+		value["Aggrandizements"] = []map[string]any{{
+			"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFNumberContentItem",
+		}}
+	}
+	raw, err = json.MarshalIndent(rows, "", "  ")
+	return append(raw, '\n'), err
 }
 
 func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
@@ -412,19 +432,17 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 			before, e = os.ReadFile(path)
 		} else {
 			frozen = true
-			// Ordinary CI retains the immutable pre-implementation graph and
-			// applies only its separately pinned native-loop reference delta.
+			// Apply the reviewed loop and numeric changes to the frozen graph.
 			// Capture writes still require an explicit external override.
 			var name = "default-v2-before.original.json.gz"
 			if legacy {
 				name = "default-legacy-before.original.json.gz"
 			}
-			var file, err = os.Open(filepath.Join("docs", "language-v2", "evidence", "p15-paginate-selection-20261127", name))
+			var snapshot, err = testfixture.Archived("docs/language-v2/evidence/p15-paginate-selection-20261127/" + name)
 			if err != nil {
 				t.Fatal(err)
 			}
-			defer file.Close()
-			var reader, zipErr = gzip.NewReader(file)
+			var reader, zipErr = gzip.NewReader(bytes.NewReader(snapshot))
 			if zipErr != nil {
 				t.Fatal(zipErr)
 			}
@@ -441,7 +459,7 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 			}
 		}
 		if !reflect.DeepEqual(append(raw, '\n'), before) {
-			t.Fatal("default native graph differs from frozen source and its exact native-loop delta")
+			t.Fatal("default native graph differs from the frozen source and reviewed loop and numeric changes")
 		}
 	}
 }

@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/schema"
+	"github.com/electrikmilk/cherri/internal/testfixture"
 	"howett.net/plist"
 )
 
@@ -43,7 +44,7 @@ func TestAppleBuiltinTrelloCatalog(t *testing.T) {
 		t.Fatal("incorrect native observation scope")
 	}
 	for _, source := range fixture.Source.Files {
-		b, err := os.ReadFile(source.Path)
+		b, err := testfixture.Archived(source.Path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -349,7 +350,7 @@ func TestAppleBuiltinTrelloRetainedNativeStates(t *testing.T) {
 			SHA256 string
 		}
 	}
-	b, err := os.ReadFile(dir + "receipt.json")
+	b, err := testfixture.Archived(dir + "receipt.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -365,7 +366,7 @@ func TestAppleBuiltinTrelloRetainedNativeStates(t *testing.T) {
 		}
 	}
 	for name, pin := range receipt.Files {
-		raw, err := os.ReadFile(dir + name)
+		raw, err := testfixture.Archived(dir + name)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -380,7 +381,7 @@ func TestAppleBuiltinTrelloRetainedNativeStates(t *testing.T) {
 		Submitted, Serialized   map[string]any
 		Validity                map[string]bool
 	}
-	b, err = os.ReadFile(dir + "native-output.json")
+	b, err = testfixture.Archived(dir + "native-output.json")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"sort"
@@ -503,6 +504,16 @@ func TestAppleNativeAppIntentLosslessRoundTrip(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestAppleNativeAppIntentColdStart(t *testing.T) {
+	// An earlier Legacy parse marks shared definitions and can hide missing
+	// built-in flags in the canonical registry on the first v2 compilation.
+	cmd := exec.Command(os.Args[0], "-test.run=^TestAppleNativeAppIntentPlatformAvailability$", "-test.v")
+	out, err := cmd.CombinedOutput()
+	if err != nil || !strings.Contains(string(out), "--- PASS: TestAppleNativeAppIntentPlatformAvailability ") {
+		t.Fatalf("cold platform availability: %v\n%s", err, out)
 	}
 }
 

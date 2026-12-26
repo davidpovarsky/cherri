@@ -21,7 +21,10 @@ import (
 )
 
 const publicationCurrentSuiteSchema = "cherri-ci04-current-suite/1"
-const publicationCurrentSuiteWorkflowSHA = "e3cfc4fc56033a368b45cd5ff0275685da437cf3a3a6f9b94a8df315371be4a7"
+
+// 52410e5b adds editor_identity_mapping.py and editor_native_structure.py
+// to the Inspector source snapshot. The Go suite steps and verifier are unchanged.
+const publicationCurrentSuiteWorkflowSHA = "d10003740e0d47361e0ae9c9740e41c22c1de1e474eaea7da0039414ef971572"
 const publicationCurrentSuiteRunnerSHA = "db5e06d3c8e7064bb9741db171ab600c48b8d2f90bb7970ea9f23df49676fb56"
 const publicationCurrentSuiteVerifierSHA = "ee1a233b41cee5d5fd5971c931191b98c1ac1354cbaa321eccb49ace23377269"
 const publicationOrdinaryStep = "Ordinary Go package suite"

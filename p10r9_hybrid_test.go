@@ -1389,7 +1389,7 @@ func TestHYB30_IndependentPythonOracleCheckOnHybridOutputs(t *testing.T) {
 	}
 
 	oracleScript := filepath.Join("tools", "p10r7", "independent_fidelity_oracle.py")
-	cmd := exec.Command("python", oracleScript, "--source-plist", origPath, "--compiled-shortcut", rebuiltPath)
+	cmd := exec.Command(resolvePythonCommand(), oracleScript, "--source-plist", origPath, "--compiled-shortcut", rebuiltPath)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("independent_fidelity_oracle.py failed on hybrid output: %v\n%s", err, string(out))

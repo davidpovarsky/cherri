@@ -12,15 +12,15 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/electrikmilk/cherri/internal/testfixture"
 )
 
 // TestForkActionProvenanceRegistry guards the structural integrity of the
 // fork provenance registry so provenance cannot silently rot.
 //
-// Every finalized entry must reference a real firstForkCommit. When a .git
-// directory is available the referenced commits are additionally verified to
-// exist and be ancestors of HEAD; in source archives without .git only the
-// SHA shape is checked so normal unit tests never depend on Git history.
+// Verify live paths against the checkout and archived documents against the
+// last tree before offload. The latter requires the repository's Git history.
 func TestForkActionProvenanceRegistry(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("docs", "fork-action-provenance.json"))
 	if err != nil {
@@ -34,15 +34,16 @@ func TestForkActionProvenanceRegistry(t *testing.T) {
 			BaselineSha string `json:"baselineSha"`
 		} `json:"upstream"`
 		Actions []struct {
-			Name             string   `json:"name"`
-			Identifier       string   `json:"identifier"`
-			ChangeType       string   `json:"changeType"`
-			UpstreamStatus   string   `json:"upstreamStatus"`
-			BaselineSha      string   `json:"baselineSha"`
-			UpstreamLocation string   `json:"upstreamLocation"`
-			ForkLocations    []string `json:"forkLocations"`
-			FirstForkCommit  *string  `json:"firstForkCommit"`
-			Evidence         string   `json:"evidence"`
+			Name                  string   `json:"name"`
+			Identifier            string   `json:"identifier"`
+			ChangeType            string   `json:"changeType"`
+			UpstreamStatus        string   `json:"upstreamStatus"`
+			BaselineSha           string   `json:"baselineSha"`
+			UpstreamLocation      string   `json:"upstreamLocation"`
+			ForkLocations         []string `json:"forkLocations"`
+			ArchivedForkLocations []string `json:"archivedForkLocations"`
+			FirstForkCommit       *string  `json:"firstForkCommit"`
+			Evidence              string   `json:"evidence"`
 		} `json:"actions"`
 		Infrastructure []struct {
 			Name            string   `json:"name"`
@@ -100,6 +101,11 @@ func TestForkActionProvenanceRegistry(t *testing.T) {
 		for _, location := range entry.ForkLocations {
 			if _, statErr := os.Stat(location); statErr != nil {
 				t.Errorf("%s: fork location does not exist: %s", entry.Name, location)
+			}
+		}
+		for _, location := range entry.ArchivedForkLocations {
+			if raw, err := testfixture.Archived(location); err != nil || len(raw) == 0 {
+				t.Errorf("%s: missing archived fork document %s: %v", entry.Name, location, err)
 			}
 		}
 		if entry.FirstForkCommit == nil || *entry.FirstForkCommit == "" {

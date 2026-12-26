@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/electrikmilk/cherri/internal/language/schema"
+	"github.com/electrikmilk/cherri/internal/testfixture"
 	"howett.net/plist"
 	"os"
 	"slices"
@@ -116,7 +117,7 @@ func TestAppleBuiltinEvernoteCatalog(t *testing.T) {
 		t.Fatal("native evidence scope changed")
 	}
 	for _, pin := range fixture.Source.Files {
-		b, err := os.ReadFile(pin.Path)
+		b, err := testfixture.Archived(pin.Path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -437,7 +438,7 @@ func TestAppleBuiltinEvernoteRetainedNativeStates(t *testing.T) {
 			Bytes  int64
 		}
 	}
-	raw, err := os.ReadFile(dir + "receipt.json")
+	raw, err := testfixture.Archived(dir + "receipt.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -453,7 +454,7 @@ func TestAppleBuiltinEvernoteRetainedNativeStates(t *testing.T) {
 		}
 	}
 	for name, pin := range receipt.Files {
-		b, err := os.ReadFile(dir + name)
+		b, err := testfixture.Archived(dir + name)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -468,7 +469,7 @@ func TestAppleBuiltinEvernoteRetainedNativeStates(t *testing.T) {
 		Submitted, Serialized   map[string]any
 		Validity                map[string]bool
 	}
-	raw, err = os.ReadFile(dir + "native-output.json")
+	raw, err = testfixture.Archived(dir + "native-output.json")
 	if err != nil {
 		t.Fatal(err)
 	}

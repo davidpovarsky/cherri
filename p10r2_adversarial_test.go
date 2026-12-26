@@ -347,15 +347,15 @@ print("A07_REAL_GENERATOR_OK")
 // A08: Disposition points at missing codePath or claimed emitter doesn't emit native key: gate fails.
 func TestP10R2_A08_DispositionCodePathVerification(t *testing.T) {
 	codePaths := []struct {
-		spec       string
+		spec        string
 		mustContain string
 	}{
 		{
-			spec:       "actions_std.go:buildContentItemFilter() / action.go:makeActionParams",
+			spec:        "actions_std.go:buildContentItemFilter() / action.go:makeActionParams",
 			mustContain: "func buildContentItemFilter",
 		},
 		{
-			spec:       "action.go:appIntentDescriptor()",
+			spec:        "action.go:appIntentDescriptor()",
 			mustContain: "func appIntentDescriptor",
 		},
 	}
@@ -1090,11 +1090,12 @@ func TestP10R2_A28_FullReleaseTupleStructure(t *testing.T) {
 		}
 	}
 
-	// 1. Verify schema fingerprint matches DefaultRegistry
-	reg := schema.DefaultRegistry()
-	expectedFp := reg.Fingerprint()
-	if manifest["schemaFingerprint"] != expectedFp {
-		t.Fatalf("A28 failure: schemaFingerprint mismatch: manifest %s vs registry %s", manifest["schemaFingerprint"], expectedFp)
+	// The generated reference follows HEAD. The release manifest follows the
+	// separately qualified compiler commit, even as new actions land.
+	var reference = p15InstallRead(t, "docs/language-v2/actions-reference.md")
+	var expected = "**Schema Fingerprint:** `" + schema.DefaultRegistry().Fingerprint() + "`"
+	if !strings.Contains(string(reference), expected) {
+		t.Fatalf("A28 failure: generated action reference lacks %s", expected)
 	}
 
 	// 2. Verify compilerCommit is a valid Git commit object and ancestor of HEAD
@@ -1109,5 +1110,21 @@ func TestP10R2_A28_FullReleaseTupleStructure(t *testing.T) {
 	outCat, errCat := cmdCat.Output()
 	if errCat != nil || strings.TrimSpace(string(outCat)) != "commit" {
 		t.Fatalf("A28 failure: compilerCommit %s is not a valid git commit object: %v", compilerCommit, errCat)
+	}
+
+	var root, rootErr = filepath.Abs(".")
+	if rootErr != nil {
+		t.Fatal(rootErr)
+	}
+	var binary = p15PackageBuild(t, root, compilerCommit)
+	var output, stderr, runErr = p15RunCLI(t, binary, t.TempDir(), nil, "--capabilities-json")
+	if runErr != nil || len(stderr) != 0 {
+		t.Fatalf("pinned compiler capabilities: %v %s", runErr, stderr)
+	}
+	var capabilities = p15DecodeOneJSON(t, output).(map[string]any)
+	for _, key := range []string{"schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
+		if manifest[key] == "" || manifest[key] != capabilities[key] {
+			t.Fatalf("A28 failure: %s mismatch: manifest %s vs pinned compiler %v", key, manifest[key], capabilities[key])
+		}
 	}
 }

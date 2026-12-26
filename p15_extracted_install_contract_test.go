@@ -126,6 +126,43 @@ func p15ExtractedCommit(t *testing.T, root, message string) string {
 	return p15ExtractedRevision(t, root)
 }
 
+// Component tests use the checkout's compiler, while the published Skill stays
+// pinned to its qualified release. Only derive capabilities on disposable copies.
+func p15ComponentManifest(t *testing.T, binary string, original []byte) (map[string]any, []byte) {
+	t.Helper()
+	out, stderr, err := p15RunCLI(t, binary, t.TempDir(), nil, "--capabilities-json")
+	if err != nil || len(stderr) != 0 {
+		t.Fatalf("actual source capabilities: %v %s", err, stderr)
+	}
+	caps, okay := p15DecodeOneJSON(t, out).(map[string]any)
+	if !okay {
+		t.Fatal("capabilities must be a JSON object")
+	}
+	var manifest map[string]any
+	if err := json.Unmarshal(original, &manifest); err != nil {
+		t.Fatal(err)
+	}
+	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
+		value, ok := caps[key].(string)
+		if !ok || value == "" {
+			t.Fatalf("actual capabilities missing %s", key)
+		}
+		manifest[key] = value
+	}
+	return manifest, out
+}
+
+func p15WriteComponentManifest(t *testing.T, skill, binary string) {
+	t.Helper()
+	var path = filepath.Join(skill, "compatibility-manifest.json")
+	var manifest, _ = p15ComponentManifest(t, binary, p15InstallRead(t, path))
+	var raw, err = json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p15InstallWrite(t, path, append(raw, '\n'))
+}
+
 func p15ExtractedFixture(t *testing.T, requirement string, install bool) *p15ExtractedInstall {
 	t.Helper()
 	root, err := filepath.Abs(".")
@@ -150,25 +187,7 @@ func p15ExtractedFixture(t *testing.T, requirement string, install bool) *p15Ext
 		t.Logf("P15_EXTRACTED_COMPONENT_RECEIPT %s", data)
 	})
 	binary := p15InstallActualTool(t, root, f.sourceSHA, ".", "")
-	out, stderr, err := p15RunCLI(t, binary, t.TempDir(), nil, "--capabilities-json")
-	if err != nil || len(stderr) != 0 {
-		t.Fatalf("actual source capabilities: %v %s", err, stderr)
-	}
-	caps, okay := p15DecodeOneJSON(t, out).(map[string]any)
-	if !okay {
-		t.Fatal("capabilities must be a JSON object")
-	}
-	var manifest map[string]any
-	if err := json.Unmarshal(manifestBefore, &manifest); err != nil {
-		t.Fatal(err)
-	}
-	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
-		value, ok := caps[key].(string)
-		if !ok || value == "" {
-			t.Fatalf("actual capabilities missing %s", key)
-		}
-		manifest[key] = value
-	}
+	var manifest, out = p15ComponentManifest(t, binary, manifestBefore)
 	tmp := t.TempDir()
 	docs := filepath.Join(tmp, "docs-repository")
 	docsPath := filepath.Join(docs, "fork-language", "actions.md")
