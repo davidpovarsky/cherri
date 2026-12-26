@@ -60,3 +60,19 @@ arguments that were sent before it reads one that may be missing. Ruled out: fil
 because another Shortcut may call the function too.
 
 `numbertypes.go` is copied into both original compilers, which are modules of their own. A test compares the copies.
+
+## The opening: two cherries, once (2026-12-25)
+
+- **What:** On the first full launch the stems grow, a leaf opens, and two cherries hang from them and swing for a
+  moment. One second. Only once, because the app opens on a document browser that people return to often. A tap skips
+  it. With Reduce Motion the finished picture only fades in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** again after the first full launch, or when a link, a document, a notification or a shortcut opened the
+  app (the next full launch still has it); when tests launch the app with arguments, unless `-AppOpening` is one of
+  them. Whoever already has the app sees it once, after the update.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **If undone:** nothing else changes; the launch screen is as it was.
+- **Where:** `ios/CherriApp/App/AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Cherri.swift`, two
+  lines in `CherriApp`.
