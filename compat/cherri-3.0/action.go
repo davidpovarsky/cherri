@@ -1062,6 +1062,11 @@ func internalDefinition(name string) *actionDefinition {
 // logicOnly reports whether a compiler-defined entry has no definition of its own, so it only holds the logic that a Cherri
 // declaration attaches to and cannot be called until that declaration is included.
 func logicOnly(definition *actionDefinition) bool {
+	// Shared App Intents may supply only a fully qualified identifier and
+	// descriptor. A zero-argument intent is already callable in that case.
+	if definition.shared && definition.overrideIdentifier != "" && definition.appIntent != emptyAppIntent {
+		return false
+	}
 	return !definition.parsed && definition.identifier == "" && len(definition.parameters) == 0
 }
 

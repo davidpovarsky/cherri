@@ -41,14 +41,14 @@ action 'dropbox.savefile' saveToDropboxPrompt(
 action 'dropbox.appendfile' appendDropboxFile(
     text filePath: 'WFFilePath',
     text input: 'WFInput',
-    bool ?onNewLine: 'WFAppendOnNewLine' = false
+    bool ?onNewLine: 'WFAppendOnNewLine' = true
 )
 
 // [Doc]: Prepend to Dropbox File: Prepend text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
 action 'dropbox.appendfile' prependDropboxFile(
     text filePath: 'WFFilePath',
     text input: 'WFInput',
-    bool ?onNewLine: 'WFAppendOnNewLine' = false
+    bool ?onNewLine: 'WFAppendOnNewLine' = true
 ) {
     "WFAppendFileWriteMode": "Prepend"
 }

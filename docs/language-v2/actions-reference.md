@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `ff9dd3a10d75c2a16aa6788ddfe29cb4b7523a9f974e2bf40fe64182102586c9`  
-**Total Actions:** 948  
+**Schema Fingerprint:** `94c12f0a251417933b24a2d2fdc8e7b770bcfb15f118e0703969e4f6c2a0c72a`  
+**Total Actions:** 974  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -11,15 +11,15 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 
 - [Basic](#module-basic) (2 actions)
 - [Builtin](#module-builtin) (2 actions)
-- [Calendar](#module-calendar) (10 actions)
+- [Calendar](#module-calendar) (12 actions)
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
-- [Documents](#module-documents) (54 actions)
-- [General](#module-general) (490 actions)
+- [Documents](#module-documents) (59 actions)
+- [General](#module-general) (497 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Itorah](#module-itorah) (181 actions)
-- [Location](#module-location) (4 actions)
+- [Location](#module-location) (10 actions)
 - [Mac](#module-mac) (1 actions)
 - [Math](#module-math) (4 actions)
 - [Media](#module-media) (12 actions)
@@ -27,7 +27,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Productivity](#module-productivity) (53 actions)
 - [Scripting](#module-scripting) (10 actions)
 - [Settings](#module-settings) (6 actions)
-- [Sharing](#module-sharing) (22 actions)
+- [Sharing](#module-sharing) (28 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
 - [Text](#module-text) (4 actions)
 - [Web](#module-web) (29 actions)
@@ -142,8 +142,15 @@ createAlarm(name: Text, time: Text, allowsSnooze?: Bool = true, repeatWeekdays?:
 Creates a new list in Reminders.
 
 ```cherri
-createRemindersList()
+createRemindersList(name?: Text, type?: Text, group?: AnyContent, open?: Bool)
 ```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `name` | `Text` | No | - | `name` | - |
+| `type` | `Text` | No | - | `type` | groceries, standard |
+| `group` | `AnyContent` | No | - | `group` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
 
 **App Intent:** `TTRCreateListAppIntent` (Bundle: `com.apple.reminders`)
 
@@ -205,6 +212,45 @@ editReminder(reminder: AnyContent, detail: Text, newValue?: AnyContent, mode?: T
 | `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Title, List, Due Date, Priority, Is Completed, Notes, URL, Is Flagged, Images, Parent Reminder, Tags, When Messaging, Subtasks |
 | `newValue` | `AnyContent` | No | - | `WFReminderContentItemTitle` | - |
 | `mode` | `Text` | No | - | `Mode` | Set, Remove |
+
+---
+
+### `editRemindersList`
+
+**Title:** Edit List  
+**Apple Identifier:** `com.apple.reminders.UpdateListAppIntent`  
+**Returns:** `AnyContent`  
+```cherri
+editRemindersList(target: AnyContent, propertyToUpdate: Text, name?: Text, type?: Text, color?: AnyContent, badge?: AnyContent, parent?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+| `propertyToUpdate` | `Text` | Yes | - | `propertyToUpdate` | badge, color, name, parent, type |
+| `name` | `Text` | No | - | `name` | - |
+| `type` | `Text` | No | - | `type` | groceries, standard |
+| `color` | `AnyContent` | No | - | `color` | - |
+| `badge` | `AnyContent` | No | - | `badge` | - |
+| `parent` | `AnyContent` | No | - | `parent` | - |
+
+**App Intent:** `UpdateListAppIntent` (Bundle: `com.apple.reminders`)
+
+---
+
+### `openRemindersSmartList`
+
+**Title:** Open List  
+**Apple Identifier:** `com.apple.reminders.TTROpenSmartListAppIntent`  
+```cherri
+openRemindersSmartList(target: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `AnyContent` | Yes | - | `target` | - |
+
+**App Intent:** `TTROpenSmartListAppIntent` (Bundle: `com.apple.reminders`)
 
 ---
 
@@ -326,7 +372,7 @@ emailAddress(email: Text)
 Create a new contact.
 
 ```cherri
-newContact(firstName: Text, lastName: Text, phoneNumber: Text, emailAddress: Text, company: Text, notes: Text, prompt?: Bool = false, photo?: AnyContent)
+newContact(firstName: Text, lastName: Text, phoneNumber: Text, emailAddress: Text, company: Text, notes: Text, prompt?: Bool = true, photo?: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -337,7 +383,7 @@ newContact(firstName: Text, lastName: Text, phoneNumber: Text, emailAddress: Tex
 | `emailAddress` | `Text` | Yes | - | `` | - |
 | `company` | `Text` | Yes | - | `WFContactCompany` | - |
 | `notes` | `Text` | Yes | - | `WFContactNotes` | - |
-| `prompt` | `Bool` | No | `false` | `ShowWhenRun` | - |
+| `prompt` | `Bool` | No | `true` | `ShowWhenRun` | - |
 | `photo` | `AnyContent` | No | - | `WFContactPhoto` | - |
 
 ---
@@ -1290,7 +1336,7 @@ splitApps(firstAppID: Text, secondAppID: Text, ratio?: Text = "half")
 |-----------|------|----------|---------|----------|---------|
 | `firstAppID` | `Text` | Yes | - | `` | - |
 | `secondAppID` | `Text` | Yes | - | `` | - |
-| `ratio` | `Text` | No | `half` | `WFAppRatio` | half, thirdByTwo |
+| `ratio` | `Text` | No | `half` | `WFAppRatio` | half, thirdByTwo, ½ + ½, ⅔ + ⅓ |
 
 ---
 
@@ -1374,6 +1420,22 @@ bookmarkPreviewPages(pages: List<AnyContent>) -> AnyContent
 | `pages` | `List<AnyContent>` | Yes | - | `pages` | - |
 
 **App Intent:** `BookmarkIntent` (Bundle: `com.apple.Preview`)
+
+---
+
+### `cancelPrintJob`
+
+**Title:** Cancel Print Job  
+**Apple Identifier:** `com.apple.printcenter.CancelPrintJob`  
+```cherri
+cancelPrintJob(jobContextIdentifier?: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `jobContextIdentifier` | `Text` | No | - | `jobContextIdentifier` | - |
+
+**App Intent:** `CancelPrintJob` (Bundle: `com.apple.printcenter`)
 
 ---
 
@@ -1931,12 +1993,13 @@ labelFile(file: AnyContent, color: Text)
 Opens a book in Books. `target` is expected to be a book reference.
 
 ```cherri
-openBook(target: AnyContent)
+openBook(target?: AnyContent, mode?: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `target` | `AnyContent` | Yes | - | `target` | - |
+| `target` | `AnyContent` | No | - | `target` | - |
+| `mode` | `Text` | No | - | `mode` | mostRecent, specific |
 
 **App Intent:** `OpenBookIntent` (Bundle: `com.apple.iBooksX`)
 
@@ -2075,6 +2138,38 @@ openPreviewDocuments(files: List<AnyContent>) -> AnyContent
 
 ---
 
+### `openPrintCenter`
+
+**Title:** Open Print Center  
+**Apple Identifier:** `com.apple.printcenter.LaunchPrintCenterAppIntent`  
+```cherri
+openPrintCenter(target: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `target` | `Text` | Yes | - | `target` | launch |
+
+**App Intent:** `LaunchPrintCenterAppIntent` (Bundle: `com.apple.printcenter`)
+
+---
+
+### `openTipsCollection`
+
+**Title:** Open Collection  
+**Apple Identifier:** `com.apple.helpviewer.CollectionOpenIntent`  
+```cherri
+openTipsCollection(collection: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `collection` | `AnyContent` | Yes | - | `collection` | - |
+
+**App Intent:** `CollectionOpenIntent` (Bundle: `com.apple.helpviewer`)
+
+---
+
 ### `playAudiobook`
 
 **Title:** Play Audiobook  
@@ -2084,14 +2179,32 @@ openPreviewDocuments(files: List<AnyContent>) -> AnyContent
 Plays an audiobook in Books. `target` is expected to be a book or audiobook reference.
 
 ```cherri
-playAudiobook(target: AnyContent)
+playAudiobook(target?: AnyContent, mode?: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `target` | `AnyContent` | Yes | - | `target` | - |
+| `target` | `AnyContent` | No | - | `target` | - |
+| `mode` | `Text` | No | - | `mode` | mostRecent, specific |
 
 **App Intent:** `PlayAudiobookIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `printDocuments`
+
+**Title:** Print Documents  
+**Apple Identifier:** `com.apple.printcenter.PrintDocuments`  
+```cherri
+printDocuments(printer: AnyContent, documents?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `printer` | `AnyContent` | Yes | - | `printer` | - |
+| `documents` | `AnyContent` | No | - | `documents` | - |
+
+**App Intent:** `PrintDocuments` (Bundle: `com.apple.printcenter`)
 
 ---
 
@@ -2255,6 +2368,22 @@ searchBooks(search: Text)
 | `search` | `Text` | Yes | - | `searchPhrase` | - |
 
 **App Intent:** `SearchBooksIntent` (Bundle: `com.apple.iBooksX`)
+
+---
+
+### `searchInAppStore`
+
+**Title:** Search App Store  
+**Apple Identifier:** `com.apple.AppStore.SystemSearchIntent`  
+```cherri
+searchInAppStore(criteria: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `criteria` | `Text` | Yes | - | `criteria` | - |
+
+**App Intent:** `SystemSearchIntent` (Bundle: `com.apple.AppStore`)
 
 ---
 
@@ -2511,7 +2640,7 @@ addReminder(title: Text, alert?: Bool, list?: AnyContent, alertCondition?: Text,
 | `title` | `Text` | Yes | - | `WFCalendarItemTitle` | - |
 | `alert` | `Bool` | No | - | `WFAlertEnabled` | - |
 | `list` | `AnyContent` | No | - | `WFCalendarDescriptor` | - |
-| `alertCondition` | `Text` | No | - | `WFAlertCondition` | At Time, When Arriving, When Leaving, When Messaging |
+| `alertCondition` | `Text` | No | - | `WFAlertCondition` | When I Arrive, When I Leave, At Time, When Arriving, When Leaving, When Messaging |
 | `alertLocation` | `AnyContent` | No | - | `WFAlertLocation` | - |
 | `alertPerson` | `AnyContent` | No | - | `WFAlertPerson` | - |
 | `alertRadius` | `Text` | No | - | `WFAlertLocationRadius` | - |
@@ -2738,14 +2867,14 @@ alternatingCase(text: Text) -> Text
 Append text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
 
 ```cherri
-appendDropboxFile(filePath: Text, input: Text, onNewLine?: Bool = false)
+appendDropboxFile(filePath: Text, input: Text, onNewLine?: Bool = true)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `filePath` | `Text` | Yes | - | `WFFilePath` | - |
 | `input` | `Text` | Yes | - | `WFInput` | - |
-| `onNewLine` | `Bool` | No | `false` | `WFAppendOnNewLine` | - |
+| `onNewLine` | `Bool` | No | `true` | `WFAppendOnNewLine` | - |
 
 ---
 
@@ -2977,7 +3106,7 @@ calculate(operation: Text, operandOne: Number, operandTwo?: Number) -> Number
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `operation` | `Text` | Yes | - | `WFScientificMathOperation` | x^2, х^3, x^у, e^x, 10^x, In(x), log(x), √x, ∛x, x!, sin(x), cos(X), tan(x), abs(x), Modulus |
+| `operation` | `Text` | Yes | - | `WFScientificMathOperation` | cos(x), ln(x), x^3, x^y, x^2, х^3, x^у, e^x, 10^x, In(x), log(x), √x, ∛x, x!, sin(x), cos(X), tan(x), abs(x), Modulus |
 | `operandOne` | `Number` | Yes | - | `WFInput` | - |
 | `operandTwo` | `Number` | No | - | `WFScientificMathOperand` | - |
 
@@ -3060,13 +3189,13 @@ capitalizeAll(text: Text) -> Text
 Always round a number up to a specified rounding place.
 
 ```cherri
-ceil(number: Number, roundTo?: Text = "Integer", powerOfTen?: Number) -> Number
+ceil(number: Number, roundTo?: Text = "Ones Place", powerOfTen?: Number) -> Number
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `number` | `Number` | Yes | - | `WFInput` | - |
-| `roundTo` | `Text` | No | `Integer` | `WFRoundTo` | Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
+| `roundTo` | `Text` | No | `Ones Place` | `WFRoundTo` | 10 ^, Hundred Millionths, Hundred Thousandths, Hundreds Place, Ones Place, Ten Millionths, Ten Thousandths, Tens Place, Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
 | `powerOfTen` | `Number` | No | - | `TenToThePowerOf` | - |
 
 ---
@@ -3218,7 +3347,7 @@ convertImage(image: AnyContent, format: Text, quality?: Number, preserveMetadata
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `image` | `AnyContent` | Yes | - | `WFInput` | - |
-| `format` | `Text` | Yes | - | `WFImageFormat` | TIFF, GIF, PNG, BMP, PDF, HEIF |
+| `format` | `Text` | Yes | - | `WFImageFormat` | JPEG, Match Input, TIFF, GIF, PNG, BMP, PDF, HEIF |
 | `quality` | `Number` | No | - | `WFImageCompressionQuality` | - |
 | `preserveMetadata` | `Bool` | No | `true` | `WFImagePreserveMetadata` | - |
 
@@ -3550,7 +3679,7 @@ deletePhotos(photos: AnyContent)
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `photos` | `AnyContent` | Yes | - | `photos` | - |
+| `photos` | `AnyContent` | Yes | - | `entities` | - |
 
 ---
 
@@ -3739,16 +3868,26 @@ encodeAudio(audio: AnyContent, format?: Text = "M4A", speed?: Text = "Normal")
 Encode a video to a different format, size and/or speed.
 
 ```cherri
-encodeVideo(video: AnyContent, size?: Text = "Passthrough", speed?: Text = "Normal", preserveTransparency?: Bool = false, mediaSpeed?: Text)
+encodeVideo(video: AnyContent, size?: Text = "Passthrough", speed?: Text = "Normal", preserveTransparency?: Bool = false, mediaSpeed?: Number)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `video` | `AnyContent` | Yes | - | `WFMedia` | - |
-| `size` | `Text` | No | `Passthrough` | `WFMediaSize` | 640×480, 960×540, 1280×720, 1920×1080, 3840×2160, HEVC 1920×1080, HEVC 3840x2160, ProRes 422 |
-| `speed` | `Text` | No | `Normal` | `WFMediaCustomSpeed` | 0.5X, Normal, 2X |
+| `size` | `Text` | No | `Passthrough` | `WFMediaSize` | 1280x720, 1920x1080, 3840x2160, 640x480, 960x540, HEVC 1920x1080, Passthrough, 640×480, 960×540, 1280×720, 1920×1080, 3840×2160, HEVC 1920×1080, HEVC 3840x2160, ProRes 422 |
+| `speed` | `Text` | No | `Normal` | `WFMediaSpeed` | 1.5X, Custom, 0.5X, Normal, 2X |
 | `preserveTransparency` | `Bool` | No | `false` | `WFMediaPreserveTransparency` | - |
-| `mediaSpeed` | `Text` | No | - | `WFMediaSpeed` | - |
+| `mediaSpeed` | `Number` | No | - | `WFMediaCustomSpeed` | - |
+
+---
+
+### `endWorkout`
+
+**Title:** End Workout  
+**Apple Identifier:** `is.workflow.actions.workout.end`  
+```cherri
+endWorkout()
+```
 
 ---
 
@@ -3811,12 +3950,13 @@ extractArchive(file: AnyContent)
 **Apple Identifier:** `is.workflow.actions.extracttextfromimage`  
 **Returns:** `Text`  
 ```cherri
-extractImageText(image: AnyContent) -> Text
+extractImageText(image: AnyContent, contentType?: Text) -> Text
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `image` | `AnyContent` | Yes | - | `WFImage` | - |
+| `image` | `AnyContent` | Yes | - | `imageFile` | - |
+| `contentType` | `Text` | No | - | `contentType` | allText, lists, tables |
 
 ---
 
@@ -3910,7 +4050,7 @@ fileSize(file: Text, format: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `file` | `Text` | Yes | - | `WFFileSize` | - |
-| `format` | `Text` | Yes | - | `WFFileSizeFormat` | Closest Unit, Bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes, Exabytes, Zettabytes, Yottabytes |
+| `format` | `Text` | Yes | - | `WFFileSizeFormat` | Automatic, EB, GB, KB, MB, PB, TB, YB or Higher, ZB, Closest Unit, Bytes, Kilobytes, Megabytes, Gigabytes, Terabytes, Petabytes, Exabytes, Zettabytes, Yottabytes |
 
 ---
 
@@ -4176,16 +4316,21 @@ findAlbums(orderBy?: Text, limit?: Number)
 
 **Title:** Find Conversation  
 **Apple Identifier:** `com.apple.MobileSMS.ConversationEntity`  
+**Returns:** `List<AnyContent>`  
 
 Find SMS/iMessage conversation.
 
 ```cherri
-findConversation(search: Text)
+findConversation(search: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: Text, limit?: Number) -> List<AnyContent>
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
+| `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | - |
+| `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
+| `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
 **App Intent:** `ConversationEntity` (Bundle: `com.apple.MobileSMS`)
 
@@ -4212,16 +4357,21 @@ findEmail(search: Text)
 
 **Title:** Find Message  
 **Apple Identifier:** `com.apple.MobileSMS.MessageEntity`  
+**Returns:** `List<AnyContent>`  
 
 Find SMS/iMessage message.
 
 ```cherri
-findMessage(search: Text)
+findMessage(search: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: Text, limit?: Number) -> List<AnyContent>
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
+| `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | - |
+| `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
+| `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
 **App Intent:** `MessageEntity` (Bundle: `com.apple.MobileSMS`)
 
@@ -4300,13 +4450,13 @@ flipImage(image: AnyContent, direction: Text)
 Always round a number down to a specified rounding place.
 
 ```cherri
-floor(number: Number, roundTo?: Text = "Integer", powerOfTen?: Number) -> Number
+floor(number: Number, roundTo?: Text = "Ones Place", powerOfTen?: Number) -> Number
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `number` | `Number` | Yes | - | `WFInput` | - |
-| `roundTo` | `Text` | No | `Integer` | `WFRoundTo` | Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
+| `roundTo` | `Text` | No | `Ones Place` | `WFRoundTo` | 10 ^, Hundred Millionths, Hundred Thousandths, Hundreds Place, Ones Place, Ten Millionths, Ten Thousandths, Tens Place, Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
 | `powerOfTen` | `Number` | No | - | `TenToThePowerOf` | - |
 
 ---
@@ -4374,12 +4524,12 @@ formatDate(date: Date, dateFormat?: Text = "Short", customDateFormat?: Text) -> 
 
 **Title:** Format Number  
 **Apple Identifier:** `is.workflow.actions.format.number`  
-**Returns:** `Number`  
+**Returns:** `Text`  
 
 Format number based on decimal place.
 
 ```cherri
-formatNumber(number: Number, decimalPlaces?: Number = 2) -> Number
+formatNumber(number: Number, decimalPlaces?: Number = 2) -> Text
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -4561,12 +4711,21 @@ getAddresses(input: AnyContent)
 
 **Title:** Get Alarms  
 **Apple Identifier:** `com.apple.mobiletimer-framework.MobileTimerIntents.MTGetAlarmsIntent`  
+**Returns:** `List<AnyContent>`  
 
 Returns all of the alarms on the device.
 
 ```cherri
-getAlarms()
+getAlarms(input?: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: Text, limit?: Number) -> List<AnyContent>
 ```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `input` | `Text` | No | - | `WFContentItemInputParameter` | - |
+| `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | - |
+| `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
+| `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
 **App Intent:** `AlarmEntity` (Bundle: `com.apple.clock`)
 
@@ -4916,7 +5075,7 @@ getDeviceDetail(detail: Text)
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `detail` | `Text` | Yes | - | `WFDeviceDetail` | Device Name, Device Hostname, Device Model, Device Is Watch, System Version, Screen Width, Screen Height, Current Volume, Current Brightness, Current Appearance |
+| `detail` | `Text` | Yes | - | `WFDeviceDetail` | Device Is Locked, System Build Number, Device Name, Device Hostname, Device Model, Device Is Watch, System Version, Screen Width, Screen Height, Current Volume, Current Brightness, Current Appearance |
 
 ---
 
@@ -5067,7 +5226,7 @@ getEthernetDetail(detail: Text)
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `detail` | `Text` | Yes | - | `WFEthernetDetail` | Network Name, BSSID, IPv4 Address, IPv6 Address, Subnet Mask, Router |
+| `detail` | `Text` | Yes | - | `WFEthernetDetail` | Ethernet Standard, Hardware MAC Address, Interface Name, Is Connected, Link Speed, Router IP, Network Name, BSSID, IPv4 Address, IPv6 Address, Subnet Mask, Router |
 
 ---
 
@@ -5103,7 +5262,7 @@ getEventDetail(event: AnyContent, detail: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `event` | `AnyContent` | Yes | - | `WFInput` | - |
-| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Start Date, End Date, Is All Day, Calendar, Location, Has Alarms, Duration, Is Canceled, My Status, Organizer, Organizer Is Me, Attendees, Number of Attendees, URL, Title, Notes, Attachments, File Size, File Extension, Creation Date, File Path, Last Modified Date, Name |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Canceled, Start Date, End Date, Is All Day, Calendar, Location, Has Alarms, Duration, Is Canceled, My Status, Organizer, Organizer Is Me, Attendees, Number of Attendees, URL, Title, Notes, Attachments, File Size, File Extension, Creation Date, File Path, Last Modified Date, Name |
 
 ---
 
@@ -5542,7 +5701,7 @@ getLocationDetail(location: AnyContent, detail: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `location` | `AnyContent` | Yes | - | `WFInput` | - |
-| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Name, URL, Label, Phone Number, Region, ZIP Code, State, City, Street, Altitude, Longitude, Latitude |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Country, Name, URL, Label, Phone Number, Region, ZIP Code, State, City, Street, Altitude, Longitude, Latitude |
 
 ---
 
@@ -5628,7 +5787,7 @@ getMusicDetail(music: AnyContent, detail: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `music` | `AnyContent` | Yes | - | `WFInput` | - |
-| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Title, Album, Artist, Album Artist, Genre, Composer, Date Added, Media Kind, Duration, Play Count, Track Number, Disc Number, Album Artwork, Is Explicit, Lyrics, Release Date, Comments, Is Cloud Item, Skip Count, Last Played Date, Rating, File Path, Name |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Album Track #, Disc #, Title, Album, Artist, Album Artist, Genre, Composer, Date Added, Media Kind, Duration, Play Count, Track Number, Disc Number, Album Artwork, Is Explicit, Lyrics, Release Date, Comments, Is Cloud Item, Skip Count, Last Played Date, Rating, File Path, Name |
 
 ---
 
@@ -5636,17 +5795,18 @@ getMusicDetail(music: AnyContent, detail: Text)
 
 **Title:** Get Name  
 **Apple Identifier:** `is.workflow.actions.getitemname`  
+**Returns:** `Text`  
 
 Get the name of an item.
 
 ```cherri
-getName(item: AnyContent, getWebPageTitle?: Bool = false)
+getName(item: AnyContent, getWebPageTitle?: Bool = true) -> Text
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `item` | `AnyContent` | Yes | - | `WFInput` | - |
-| `getWebPageTitle` | `Bool` | No | `false` | `GetWebPageTitle` | - |
+| `getWebPageTitle` | `Bool` | No | `true` | `GetWebPageTitle` | - |
 
 ---
 
@@ -5654,12 +5814,12 @@ getName(item: AnyContent, getWebPageTitle?: Bool = false)
 
 **Title:** Get Numbers  
 **Apple Identifier:** `is.workflow.actions.detect.number`  
-**Returns:** `Number`  
+**Returns:** `List<AnyContent>`  
 
 Get numbers from input.
 
 ```cherri
-getNumbers(input: AnyContent) -> Number
+getNumbers(input: AnyContent) -> List<AnyContent>
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -5914,7 +6074,7 @@ getReminderDetail(reminder: AnyContent, detail: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `reminder` | `AnyContent` | Yes | - | `WFInput` | - |
-| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Title, List, Due Date, Priority, Is Completed, Completion Date, Has Alarms, Notes, URL, Creation Date, Last Modified Date, Name |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | File Extension, File Path, File Size, Has Subtasks, Images, Is Flagged, Parent Reminder, Reminder Location, Subtasks, Tags, Title, List, Due Date, Priority, Is Completed, Completion Date, Has Alarms, Notes, URL, Creation Date, Last Modified Date, Name |
 
 ---
 
@@ -6004,7 +6164,7 @@ getShortcutDetail(shortcut: AnyContent, detail: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `shortcut` | `AnyContent` | Yes | - | `WFInput` | - |
-| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Folder, Icon, Action Count, File Size, File Extension Creation Date, File Path, Last Modified Date, Name |
+| `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Creation Date, File Extension, Folder, Icon, Action Count, File Size, File Extension Creation Date, File Path, Last Modified Date, Name |
 
 ---
 
@@ -6068,12 +6228,13 @@ getText(input: AnyContent) -> Text
 **Apple Identifier:** `is.workflow.actions.extracttextfromimage`  
 **Returns:** `Text`  
 ```cherri
-getTextFromImage(image: AnyContent) -> Text
+getTextFromImage(image: AnyContent, contentType?: Text) -> Text
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `image` | `AnyContent` | Yes | - | `WFImage` | - |
+| `image` | `AnyContent` | Yes | - | `imageFile` | - |
+| `contentType` | `Text` | No | - | `contentType` | allText, lists, tables |
 
 ---
 
@@ -6194,19 +6355,20 @@ getURLs(input: Text) -> List<AnyContent>
 
 **Title:** Get Upcoming Events  
 **Apple Identifier:** `is.workflow.actions.getupcomingevents`  
-**Returns:** `AnyContent`  
+**Returns:** `List<AnyContent>`  
 
 Get upcoming events from the calendars on this device.
 
 ```cherri
-getUpcomingEvents(count?: Number, dateSpecifier?: Text, specifiedDate?: Text) -> AnyContent
+getUpcomingEvents(count?: Number = 1, dateSpecifier?: Text = "Any Day", specifiedDate?: Text, calendar?: AnyContent) -> List<AnyContent>
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `count` | `Number` | No | - | `WFGetUpcomingItemCount` | - |
-| `dateSpecifier` | `Text` | No | - | `WFDateSpecifier` | - |
+| `count` | `Number` | No | `1` | `WFGetUpcomingItemCount` | - |
+| `dateSpecifier` | `Text` | No | `Any Day` | `WFDateSpecifier` | - |
 | `specifiedDate` | `Text` | No | - | `WFSpecifiedDate` | - |
+| `calendar` | `AnyContent` | No | - | `WFGetUpcomingItemCalendar` | - |
 
 ---
 
@@ -6653,7 +6815,7 @@ listen(stopListening?: Text = "After Pause", language?: Text) -> Text
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `stopListening` | `Text` | No | `After Pause` | `WFDictateTextStopListening` | After Pause, After Short Pause, On Tap |
-| `language` | `Text` | No | - | `WFSpeechLanguage` | ar-AE, zh-CN, zh-TW, nl-NL, en-GB, en-US, fr-FR, de-DE, id-ID, it-IT, jp-JP, ko-KR, pl-PL, pt-BR, ru-RU, es-ES, th-TH, tr-TR, vn-VN |
+| `language` | `Text` | No | - | `WFSpeechLanguage` | ar-SA, ca-ES, cs-CZ, da-DK, de-AT, de-CH, el-GR, en-AE, en-AU, en-CA, en-ID, en-IE, en-IN, en-NZ, en-PH, en-SA, en-SG, en-ZA, es-419, es-CL, es-CO, es-MX, es-US, fi-FI, fr-BE, fr-CA, fr-CH, he-IL, hi-IN, hi-IN-translit, hr-HR, hu-HU, it-CH, ja-JP, ms-MY, nb-NO, nl-BE, pt-PT, ro-RO, sk-SK, sv-SE, uk-UA, vi-VN, wuu-CN, yue-CN, zh-HK, ar-AE, zh-CN, zh-TW, nl-NL, en-GB, en-US, fr-FR, de-DE, id-ID, it-IT, jp-JP, ko-KR, pl-PL, pt-BR, ru-RU, es-ES, th-TH, tr-TR, vn-VN |
 
 ---
 
@@ -6816,13 +6978,13 @@ makeDiskImage(name: Text, contents: AnyContent, encrypt?: Bool = false) -> File
 **Title:** Make GIF  
 **Apple Identifier:** `is.workflow.actions.makegif`  
 ```cherri
-makeGIF(input: AnyContent, delay?: Text = "0.3", loops?: Number, width?: Text, height?: Text)
+makeGIF(input: AnyContent, delay?: Text = "0.2", loops?: Number, width?: Text, height?: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `input` | `AnyContent` | Yes | - | `WFInput` | - |
-| `delay` | `Text` | No | `0.3` | `WFMakeGIFActionDelayTime` | - |
+| `delay` | `Text` | No | `0.2` | `WFMakeGIFActionDelayTime` | - |
 | `loops` | `Number` | No | - | `WFMakeGIFActionLoopCount` | - |
 | `width` | `Text` | No | - | `WFMakeGIFActionManualSizeWidth` | - |
 | `height` | `Text` | No | - | `WFMakeGIFActionManualSizeHeight` | - |
@@ -6930,7 +7092,7 @@ makePDF(input: AnyContent, includeMargin?: Bool = false, mergeBehavior?: Text = 
 **Title:** Make QR Code  
 **Apple Identifier:** `is.workflow.actions.generatebarcode`  
 ```cherri
-makeQRCode(input: Text, errorCorrection?: Text = "Medium", foregroundColor?: Unknown = "[{float 0} {float 0} {float 0} {float 1}]", backgroundColor?: Unknown = "[{float 2} {float 2} {float 2} {float 1}]", rounded?: Bool = false)
+makeQRCode(input: Text, errorCorrection?: Text = "Medium", foregroundColor?: Unknown = "[{float 0} {float 0} {float 0} {float 1}]", backgroundColor?: Unknown = "[{float 1} {float 1} {float 1} {float 1}]", rounded?: Bool = false)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -6938,7 +7100,7 @@ makeQRCode(input: Text, errorCorrection?: Text = "Medium", foregroundColor?: Unk
 | `input` | `Text` | Yes | - | `WFText` | - |
 | `errorCorrection` | `Text` | No | `Medium` | `WFQRErrorCorrectionLevel` | Low, Medium, Quartile, High |
 | `foregroundColor` | `Unknown` | No | `[{float 0} {float 0} {float 0} {float 1}]` | `WFQRForegroundColor` | - |
-| `backgroundColor` | `Unknown` | No | `[{float 2} {float 2} {float 2} {float 1}]` | `WFQRBackgroundColor` | - |
+| `backgroundColor` | `Unknown` | No | `[{float 1} {float 1} {float 1} {float 1}]` | `WFQRBackgroundColor` | - |
 | `rounded` | `Bool` | No | `false` | `WFQRRounded` | - |
 
 ---
@@ -7447,7 +7609,7 @@ overlayText(image: AnyContent, text: Text, position?: Text = "Center", font?: Te
 |-----------|------|----------|---------|----------|---------|
 | `image` | `AnyContent` | Yes | - | `WFImage` | - |
 | `text` | `Text` | Yes | - | `WFText` | - |
-| `position` | `Text` | No | `Center` | `WFTextPosition` | Center, Top Left, Top Right, Bottom Left, Bottom Right, Custom |
+| `position` | `Text` | No | `Center` | `WFTextPosition` | Bottom Center, Bottom Left, Bottom Right, Center, Custom Position, Middle Left, Middle Right, Top Center, Top Left, Top Right, Custom |
 | `font` | `Text` | No | - | `WFFont` | - |
 | `fontSize` | `Number` | No | `36` | `WFFontSize` | - |
 | `alignment` | `Text` | No | `Center` | `WFTextAlignment` | - |
@@ -7629,14 +7791,14 @@ postToSharedAlbum(photos: AnyContent)
 Prepend text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
 
 ```cherri
-prependDropboxFile(filePath: Text, input: Text, onNewLine?: Bool = false)
+prependDropboxFile(filePath: Text, input: Text, onNewLine?: Bool = true)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `filePath` | `Text` | Yes | - | `WFFilePath` | - |
 | `input` | `Text` | Yes | - | `WFInput` | - |
-| `onNewLine` | `Bool` | No | `false` | `WFAppendOnNewLine` | - |
+| `onNewLine` | `Bool` | No | `true` | `WFAppendOnNewLine` | - |
 
 ---
 
@@ -7783,6 +7945,25 @@ reboot()
 
 ---
 
+### `recognizeMusic`
+
+**Title:** Recognize Music  
+**Apple Identifier:** `com.apple.musicrecognition.RecognizeMusicIntent`  
+**Returns:** `AnyContent`  
+
+Identify nearby music using Shazam.
+
+```cherri
+recognizeMusic(show?: Bool = true, showError?: Bool = true) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `show` | `Bool` | No | `true` | `WFShazamMediaActionShowWhenRun` | - |
+| `showError` | `Bool` | No | `true` | `WFShazamMediaActionErrorIfNotRecognized` | - |
+
+---
+
 ### `recordAudio`
 
 **Title:** Record Audio  
@@ -7813,8 +7994,8 @@ removeBackground(image: AnyContent, crop?: Bool = false)
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `image` | `AnyContent` | Yes | - | `WFInput` | - |
-| `crop` | `Bool` | No | `false` | `WFCropToBounds` | - |
+| `image` | `AnyContent` | Yes | - | `imageFiles` | - |
+| `crop` | `Bool` | No | `false` | `crop` | - |
 
 ---
 
@@ -8132,13 +8313,13 @@ rotateMedia(media: AnyContent, degrees: Text)
 Rounds number to specified rounding place.
 
 ```cherri
-round(number: Number, roundTo?: Text = "Integer", powerOfTen?: Number) -> Number
+round(number: Number, roundTo?: Text = "Ones Place", powerOfTen?: Number) -> Number
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `number` | `Number` | Yes | - | `WFInput` | - |
-| `roundTo` | `Text` | No | `Integer` | `WFRoundTo` | Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
+| `roundTo` | `Text` | No | `Ones Place` | `WFRoundTo` | 10 ^, Hundred Millionths, Hundred Thousandths, Hundreds Place, Ones Place, Ten Millionths, Ten Thousandths, Tens Place, Millions, Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, Integer, Tenths, Hundredths, Thousandths, Ten-Thousandths, Hundred-Thousandths, Millionths, Ten-Millionths, Hundred-Millionths, Billionths, 10^ |
 | `powerOfTen` | `Number` | No | - | `TenToThePowerOf` | - |
 
 ---
@@ -8488,12 +8669,13 @@ searchPodcasts(query: Text, country?: Text, attribute?: Text, entity?: Text, lim
 Search the users Shortcuts.
 
 ```cherri
-searchShortcuts(query: Text)
+searchShortcuts(query: Text, folder?: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `query` | `Text` | Yes | - | `searchPhrase` | - |
+| `folder` | `AnyContent` | No | - | `folder` | - |
 
 **App Intent:** `SearchShortcutsAction` (Bundle: `com.apple.shortcuts`)
 
@@ -8739,14 +8921,14 @@ sendEmail(contact: AnyContent, from: Text, subject: Text, body: Text, prompt?: B
 Send an SMS/iMessage to a contact.
 
 ```cherri
-sendMessage(contact: AnyContent, message: Text, prompt?: Bool = true, prefix?: Text)
+sendMessage(contact: AnyContent, message: Text, prompt?: Bool = false, prefix?: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `contact` | `AnyContent` | Yes | - | `WFSendMessageActionRecipients` | - |
 | `message` | `Text` | Yes | - | `WFSendMessageContent` | - |
-| `prompt` | `Bool` | No | `true` | `ShowWhenRun` | - |
+| `prompt` | `Bool` | No | `false` | `ShowWhenRun` | - |
 | `prefix` | `Text` | No | - | `WFSendMessagePrefix` | - |
 
 ---
@@ -8764,7 +8946,7 @@ setAirdropReceiving(state?: Text = "Everyone")
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `state` | `Text` | No | `Everyone` | `WFAirDropState` | No One, Contacts Only, Everyone |
+| `state` | `Text` | No | `Everyone` | `WFAirDropState` | Off, No One, Contacts Only, Everyone |
 
 ---
 
@@ -8893,6 +9075,24 @@ setBackgroundSounds(status: Bool)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `status` | `Bool` | Yes | - | `state` | - |
+
+---
+
+### `setBackgroundSoundsTimer`
+
+**Title:** Set Background Sounds Timer Interval  
+**Apple Identifier:** `com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent`  
+```cherri
+setBackgroundSoundsTimer(interval?: Text = "duration", duration?: AnyContent, endInterval?: AnyContent, always?: Bool = false, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `interval` | `Text` | No | `duration` | `interval` | duration, endInterval |
+| `duration` | `AnyContent` | No | - | `duration` | - |
+| `endInterval` | `AnyContent` | No | - | `endInterval` | - |
+| `always` | `Bool` | No | `false` | `always` | - |
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
 
 ---
 
@@ -9590,8 +9790,12 @@ show(input: AnyContent)
 Open the control center on the device.
 
 ```cherri
-showControlCenter()
+showControlCenter(operation?: Text)
 ```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `operation` | `Text` | No | - | `operation` | hide, show, toggle |
 
 **App Intent:** `ShowControlCenterAction` (Bundle: `com.apple.ShortcutsActions`)
 
@@ -9628,6 +9832,50 @@ showIniTunes(product: AnyContent)
 
 ---
 
+### `showNewsToday`
+
+**Title:** Show Today Feed  
+**Apple Identifier:** `com.apple.news.TodayIntent`  
+```cherri
+showNewsToday(showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
+
+---
+
+### `showNewsTopic`
+
+**Title:** Show Topic  
+**Apple Identifier:** `com.apple.news.TagIntent`  
+```cherri
+showNewsTopic(tag: AnyContent, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `tag` | `AnyContent` | Yes | - | `tag` | - |
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
+
+---
+
+### `showNotesFolder`
+
+**Title:** Show Notes Folder  
+**Apple Identifier:** `com.apple.Notes.ICNotesFolderIntent`  
+```cherri
+showNotesFolder(folder: AnyContent, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `folder` | `AnyContent` | Yes | - | `folder` | - |
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
+
+---
+
 ### `showNotification`
 
 **Title:** Show Notification  
@@ -9658,6 +9906,21 @@ Show quick note.
 ```cherri
 showQuickNote()
 ```
+
+---
+
+### `showWeather`
+
+**Title:** Show Weather  
+**Apple Identifier:** `com.apple.weather.WeatherIntent`  
+```cherri
+showWeather(location: AnyContent, showWhenRun?: Bool = true)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `location` | `AnyContent` | Yes | - | `location` | - |
+| `showWhenRun` | `Bool` | No | `true` | `ShowWhenRun` | - |
 
 ---
 
@@ -9982,12 +10245,13 @@ takePhoto(count?: Number = 1, showPreview?: Bool = true, camera?: Text = "Back")
 **Title:** Take Screenshot  
 **Apple Identifier:** `is.workflow.actions.takescreenshot`  
 ```cherri
-takeScreenshot(mainMonitorOnly?: Bool = false)
+takeScreenshot(mainMonitorOnly?: Bool = false, ignoreAssistanceLayers?: Bool = false)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `mainMonitorOnly` | `Bool` | No | `false` | `WFTakeScreenshotMainMonitorOnly` | - |
+| `ignoreAssistanceLayers` | `Bool` | No | `false` | `WFTakeScreenshotIgnoreContextualAssistanceLayers` | - |
 
 ---
 
@@ -9999,12 +10263,12 @@ takeScreenshot(mainMonitorOnly?: Bool = false)
 Prompt the user to start recording a video.
 
 ```cherri
-takeVideo(camera?: Text = "Front", quality?: Text = "High", recordingStart?: Text = "Immediately")
+takeVideo(camera?: Text = "Back", quality?: Text = "High", recordingStart?: Text = "Immediately")
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `camera` | `Text` | No | `Front` | `WFCameraCaptureDevice` | Front, Back |
+| `camera` | `Text` | No | `Back` | `WFCameraCaptureDevice` | Front, Back |
 | `quality` | `Text` | No | `High` | `WFCameraCaptureQuality` | Low, Medium, High |
 | `recordingStart` | `Text` | No | `Immediately` | `WFRecordingStart` | On Tap, Immediately |
 
@@ -10453,14 +10717,14 @@ toggleZoom()
 Translate text.
 
 ```cherri
-translate(text: Text, to: Text, from?: Text = "Detected language") -> Text
+translate(text: Text, to: Text, from?: Text = "Detect Language") -> Text
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `text` | `Text` | Yes | - | `WFInputText` | - |
-| `to` | `Text` | Yes | - | `WFSelectedLanguage` | ar_AE, zh_CN, zh_TW, nl_NL, en_GB, en_US, fr_FR, de_DE, id_ID, it_IT, jp_JP, ko_KR, pl_PL, pt_BR, ru_RU, es_ES, th_TH, tr_TR, vn_VN |
-| `from` | `Text` | No | `Detected language` | `WFSelectedFromLanguage` | ar_AE, zh_CN, zh_TW, nl_NL, en_GB, en_US, fr_FR, de_DE, id_ID, it_IT, jp_JP, ko_KR, pl_PL, pt_BR, ru_RU, es_ES, th_TH, tr_TR, vn_VN |
+| `to` | `Text` | Yes | - | `WFSelectedLanguage` | hi_IN, ja_JP, uk_UA, vi_VN, ar_AE, zh_CN, zh_TW, nl_NL, en_GB, en_US, fr_FR, de_DE, id_ID, it_IT, jp_JP, ko_KR, pl_PL, pt_BR, ru_RU, es_ES, th_TH, tr_TR, vn_VN |
+| `from` | `Text` | No | `Detect Language` | `WFSelectedFromLanguage` | Detect Language, ar_AE, de_DE, en_GB, en_US, es_ES, fr_FR, hi_IN, id_ID, it_IT, ja_JP, ko_KR, nl_NL, pl_PL, pt_BR, ru_RU, th_TH, tr_TR, uk_UA, vi_VN, zh_CN, zh_TW, jp_JP, vn_VN |
 
 ---
 
@@ -10709,7 +10973,7 @@ generateImage(prompt: Text, image?: AnyContent, style?: Text = "animation", save
 | `prompt` | `Text` | Yes | - | `prompt` | - |
 | `image` | `AnyContent` | No | - | `image` | - |
 | `style` | `Text` | No | `animation` | `` | animation, illustration, sketch, chatgpt, chatgpt_oil_painting, chatgpt_watercolor, chatgpt_vector, chatgpt_anime, chatgpt_print |
-| `saveToPlayground` | `Text` | No | `always` | `saveToPlayground` | always, askWhenRun, never |
+| `saveToPlayground` | `Text` | No | `always` | `saveToLibrary` | always, askWhenRun, never |
 
 **App Intent:** `GenerateImageIntent` (Bundle: `com.apple.GenerativePlaygroundApp`)
 
@@ -13951,6 +14215,98 @@ findPlaces(query: Text, location?: AnyContent, radius?: Quantity, sortBy?: Text 
 
 ---
 
+### `openWeatherAirQuality`
+
+**Title:** Open Air Quality Details  
+**Apple Identifier:** `com.apple.weather.OpenWeatherAirQualityIntent`  
+```cherri
+openWeatherAirQuality(location: AnyContent, position: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `location` | `AnyContent` | Yes | - | `location` | - |
+| `position` | `Text` | Yes | - | `position` | details, top |
+
+**App Intent:** `OpenWeatherAirQualityIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `openWeatherCondition`
+
+**Title:** Open Weather Condition Details  
+**Apple Identifier:** `com.apple.weather.OpenWeatherSpecificConditionIntent`  
+```cherri
+openWeatherCondition(location: AnyContent, specificCondition: Text, temperatureKind?: Text, date?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `location` | `AnyContent` | Yes | - | `location` | - |
+| `specificCondition` | `Text` | Yes | - | `specificCondition` | conditions, humidity, precipitation, pressure, uvi, visibility, wind |
+| `temperatureKind` | `Text` | No | - | `temperatureKind` | actual, apparent |
+| `date` | `AnyContent` | No | - | `date` | - |
+
+**App Intent:** `OpenWeatherSpecificConditionIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `openWeatherMoon`
+
+**Title:** Open Moon Details  
+**Apple Identifier:** `com.apple.weather.OpenMoonIntent`  
+```cherri
+openWeatherMoon(location: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `location` | `AnyContent` | Yes | - | `location` | - |
+
+**App Intent:** `OpenMoonIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `openWeatherNotifications`
+
+**Title:** Open Notifications Configuration  
+**Apple Identifier:** `com.apple.weather.OpenNotificationsConfigurationIntent`  
+```cherri
+openWeatherNotifications()
+```
+
+**App Intent:** `OpenNotificationsConfigurationIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `openWeatherSunriseSunset`
+
+**Title:** Open Sunrise and Sunset Details  
+**Apple Identifier:** `com.apple.weather.OpenSunriseSunsetIntent`  
+```cherri
+openWeatherSunriseSunset(location: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `location` | `AnyContent` | Yes | - | `location` | - |
+
+**App Intent:** `OpenSunriseSunsetIntent` (Bundle: `com.apple.weather`)
+
+---
+
+### `openWeatherUnits`
+
+**Title:** Open Units Configuration  
+**Apple Identifier:** `com.apple.weather.OpenUnitsConfigurationIntent`  
+```cherri
+openWeatherUnits()
+```
+
+**App Intent:** `OpenUnitsConfigurationIntent` (Bundle: `com.apple.weather`)
+
+---
+
 ### `showPlacesInMaps`
 
 **Title:** Show Places in Maps  
@@ -14059,7 +14415,7 @@ convertMeasurement(measurement: AnyContent, unitType: Text, unit: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `measurement` | `AnyContent` | Yes | - | `WFInput` | - |
-| `unitType` | `Text` | Yes | - | `WFMeasurementUnitType` | Acceleration, Angle, Area, Concentration Mass, Dispersion, Duration, Electric Charge, Electric Current, Electric Potential Difference, V Electric Resistance, Energy, Frequency, Fuel Efficiency, Illuminance, Information Storage, Length, Mass, Power, Pressure, Speed, Temperature, Volume |
+| `unitType` | `Text` | Yes | - | `WFMeasurementUnitType` | Acceleration, Angle, Area, Concentration Mass, Dispersion, Duration, Electric Charge, Electric Current, Electric Potential Difference, Electric Resistance, V Electric Resistance, Energy, Frequency, Fuel Efficiency, Illuminance, Information Storage, Length, Mass, Power, Pressure, Speed, Temperature, Volume |
 | `unit` | `Text` | Yes | - | `` | - |
 
 ---
@@ -14075,7 +14431,7 @@ measurement(magnitude: Text, unitType: Text, unit: Text)
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `magnitude` | `Text` | Yes | - | `` | - |
-| `unitType` | `Text` | Yes | - | `WFMeasurementUnitType` | Acceleration, Angle, Area, Concentration Mass, Dispersion, Duration, Electric Charge, Electric Current, Electric Potential Difference, V Electric Resistance, Energy, Frequency, Fuel Efficiency, Illuminance, Information Storage, Length, Mass, Power, Pressure, Speed, Temperature, Volume |
+| `unitType` | `Text` | Yes | - | `WFMeasurementUnitType` | Acceleration, Angle, Area, Concentration Mass, Dispersion, Duration, Electric Charge, Electric Current, Electric Potential Difference, Electric Resistance, V Electric Resistance, Energy, Frequency, Fuel Efficiency, Illuminance, Information Storage, Length, Mass, Power, Pressure, Speed, Temperature, Volume |
 | `unit` | `Text` | Yes | - | `` | - |
 
 ---
@@ -15871,6 +16227,22 @@ createTrelloList(name: Text, board: AnyContent, position?: Text) -> AnyContent
 
 ---
 
+### `deleteConversations`
+
+**Title:** Delete Conversations  
+**Apple Identifier:** `com.apple.MobileSMS.DeleteConversationIntent`  
+```cherri
+deleteConversations(entities: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `AnyContent` | Yes | - | `entities` | - |
+
+**App Intent:** `DeleteConversationIntent` (Bundle: `com.apple.MobileSMS`)
+
+---
+
 ### `deleteMailDrafts`
 
 **Title:** Delete Mail Drafts  
@@ -15907,6 +16279,23 @@ deleteMailMessages(messages: List<AnyContent>) -> AnyContent
 | `messages` | `List<AnyContent>` | Yes | - | `entities` | - |
 
 **App Intent:** `DeleteMessageIntent` (Bundle: `com.apple.mail`)
+
+---
+
+### `deleteMessages`
+
+**Title:** Delete Messages  
+**Apple Identifier:** `com.apple.MobileSMS.DeleteMessageIntent`  
+```cherri
+deleteMessages(entities: AnyContent, picker?: AnyContent)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `entities` | `AnyContent` | Yes | - | `entities` | - |
+| `picker` | `AnyContent` | No | - | `WFLinkMessagesEntityVariablePickerKey` | - |
+
+**App Intent:** `DeleteMessageIntent` (Bundle: `com.apple.MobileSMS`)
 
 ---
 
@@ -15973,6 +16362,22 @@ getTrelloItems(itemType?: Text, board?: AnyContent, list?: AnyContent) -> AnyCon
 | `itemType` | `Text` | No | - | `WFTrelloItemType` | Boards, Lists, Cards |
 | `board` | `AnyContent` | No | - | `WFTrelloBoard` | - |
 | `list` | `AnyContent` | No | - | `WFTrelloList` | - |
+
+---
+
+### `openMessagesInbox`
+
+**Title:** Open Inbox  
+**Apple Identifier:** `com.apple.MobileSMS.ChangeFilterModeIntent`  
+```cherri
+openMessagesInbox(filterMode: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `filterMode` | `Text` | Yes | - | `filterMode` | 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25, 26, 3, 4, 5, 6, 7, 8, 9 |
+
+**App Intent:** `ChangeFilterModeIntent` (Bundle: `com.apple.MobileSMS`)
 
 ---
 
@@ -16086,6 +16491,22 @@ saveMailDraft(draft: AnyContent) -> AnyContent
 
 ---
 
+### `searchMessages`
+
+**Title:** Search in Messages  
+**Apple Identifier:** `com.apple.MobileSMS.SearchMessagesIntent`  
+```cherri
+searchMessages(criteria: Text)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `criteria` | `Text` | Yes | - | `criteria` | - |
+
+**App Intent:** `SearchMessagesIntent` (Bundle: `com.apple.MobileSMS`)
+
+---
+
 ### `sendMailDraft`
 
 **Title:** Send Mail Draft  
@@ -16129,6 +16550,44 @@ sendMailMessage(to: List<AnyContent>, cc: List<AnyContent>, bcc: List<AnyContent
 | `inReplyTo` | `AnyContent` | No | - | `inReplyTo` | - |
 
 **App Intent:** `SendMail` (Bundle: `com.apple.mail`)
+
+---
+
+### `sendTapback`
+
+**Title:** Send Tapback  
+**Apple Identifier:** `com.apple.MobileSMS.SendMessageReactionIntent`  
+**Returns:** `AnyContent`  
+```cherri
+sendTapback(message: AnyContent, reaction: AnyContent, picker?: AnyContent) -> AnyContent
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `message` | `AnyContent` | Yes | - | `message` | - |
+| `reaction` | `AnyContent` | Yes | - | `reaction` | - |
+| `picker` | `AnyContent` | No | - | `WFLinkMessagesEntityVariablePickerKey` | - |
+
+**App Intent:** `SendMessageReactionIntent` (Bundle: `com.apple.MobileSMS`)
+
+---
+
+### `setConversationRead`
+
+**Title:** Mark as Read  
+**Apple Identifier:** `com.apple.MobileSMS.MarkConversationAsUnreadIntent`  
+```cherri
+setConversationRead(conversation: AnyContent, operation: Text, unreadState?: Bool, open?: Bool)
+```
+
+| Parameter | Type | Required | Default | Wire Key | Choices |
+|-----------|------|----------|---------|----------|---------|
+| `conversation` | `AnyContent` | Yes | - | `conversation` | - |
+| `operation` | `Text` | Yes | - | `operation` | mark, toggle |
+| `unreadState` | `Bool` | No | - | `unreadState` | - |
+| `open` | `Bool` | No | - | `OpenWhenRun` | - |
+
+**App Intent:** `MarkConversationAsUnreadIntent` (Bundle: `com.apple.MobileSMS`)
 
 ---
 

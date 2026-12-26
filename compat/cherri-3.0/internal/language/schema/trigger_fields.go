@@ -323,11 +323,17 @@ func triggerLocation(v any) (any, error) {
 	return map[string]any{"locationName": m["name"], "placemark": map[string]any{"location": location}}, nil
 }
 
+var triggerFieldChoices = map[string][]string{
+	"ScreenshotLocations":      {"photos", "files", "clipboard"},
+	"WFBatteryLevelComparison": {"equals", "rises_above", "falls_below"},
+	"WFTimeOffset":             {"4_hours_before", "3_hours_before", "2_hours_before", "1_hour_before", "45_mins_before", "30_mins_before", "15_mins_before", "at_time", "15_mins_after", "30_mins_after", "45_mins_after", "1_hour_after", "2_hours_after", "3_hours_after", "4_hours_after"},
+}
+
 var extendedTriggerFields = map[string][]triggerField{
 	"wifi":       {{"networks", "WFNetworks", triggerPicker(triggerText)}, {"runAfterInterruption", "WFRunAfterConnectionInterruption", triggerBool}},
 	"bluetooth":  {{"devices", "WFSelectedDevices", triggerPicker(triggerUUID)}},
 	"screenshot": {{"locations", "ScreenshotLocations", triggerScreenshotLocations}},
-	"battery":    {{"level", "WFBatteryLevel", triggerNumberRange(0, 100)}, {"comparison", "WFBatteryLevelComparison", triggerEnum("equals", "rises_above", "falls_below")}},
+	"battery":    {{"level", "WFBatteryLevel", triggerNumberRange(0, 100)}, {"comparison", "WFBatteryLevelComparison", triggerEnum(triggerFieldChoices["WFBatteryLevelComparison"]...)}},
 	"alarm": {{"alarms", "WFAlarms", triggerPicker(triggerRecord(
 		triggerRecordField{"alarmID", triggerUUID, false}, triggerRecordField{"cachedDescription", triggerText, false}, triggerRecordField{"isSleepAlarm", triggerBool, false},
 	))}},
@@ -349,7 +355,7 @@ var extendedTriggerFields = map[string][]triggerField{
 	"soundrecognition": {{"sounds", "WFSounds", triggerPicker(triggerText)}},
 	"timeofday": {
 		{"time", "WFTimeComponents", triggerClock},
-		{"offset", "WFTimeOffset", triggerEnum("4_hours_before", "3_hours_before", "2_hours_before", "1_hour_before", "45_mins_before", "30_mins_before", "15_mins_before", "at_time", "15_mins_after", "30_mins_after", "45_mins_after", "1_hour_after", "2_hours_after", "3_hours_after", "4_hours_after")},
+		{"offset", "WFTimeOffset", triggerEnum(triggerFieldChoices["WFTimeOffset"]...)},
 		{"recurrence", "WFRecurrence", triggerRecurrence},
 	},
 	"arrive": {{"location", "WFArriveLocation", triggerLocation}, {"start", "WFArriveStartTimeComponents", triggerClock}, {"end", "WFArriveEndTimeComponents", triggerClock}},

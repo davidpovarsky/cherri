@@ -62,7 +62,7 @@
           "name": "onNewLine",
           "type": "bool",
           "key": "WFAppendOnNewLine",
-          "default": false,
+          "default": true,
           "optional": true
         }
       ]
@@ -538,7 +538,7 @@
           "name": "onNewLine",
           "type": "bool",
           "key": "WFAppendOnNewLine",
-          "default": false,
+          "default": true,
           "optional": true
         }
       ],

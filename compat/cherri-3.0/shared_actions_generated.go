@@ -60,6 +60,10 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 		if !canonicalParameterUsesAutomaticEncoding(currentAction.identifier, param) {
 			continue
 		}
+		if value, handled := appleLiteralValue(getFullActionIdentifier(), param.key, arguments[i]); handled {
+			params[param.key] = value
+			continue
+		}
 
 		if value, handled := canonicalArchiveFormatValue(getFullActionIdentifier(), param, arguments[i]); handled {
 			params[param.key] = value
@@ -857,6 +861,41 @@ func checkAppleJournalWorkflowArguments(args []actionArgument, definition *actio
 			}
 		}
 	}
+}
+
+var appleLiteralAliases = map[string]map[string]map[string]string{
+	"is.workflow.actions.math":                      {"WFScientificMathOperation": {"х^3": "x^3", "x^у": "x^y", "In(x)": "ln(x)", "cos(X)": "cos(x)"}},
+	"is.workflow.actions.round":                     {"WFRoundTo": {"Hundreds": "Hundreds Place", "Tens": "Tens Place", "Integer": "Ones Place", "Ten-Thousandths": "Ten Thousandths", "Hundred-Thousandths": "Hundred Thousandths", "Ten-Millionths": "Ten Millionths", "Hundred-Millionths": "Hundred Millionths", "10^": "10 ^"}},
+	"is.workflow.actions.format.filesize":           {"WFFileSizeFormat": {"Closest Unit": "Automatic", "Kilobytes": "KB", "Megabytes": "MB", "Gigabytes": "GB", "Terabytes": "TB", "Petabytes": "PB", "Exabytes": "EB", "Zettabytes": "ZB", "Yottabytes": "YB or Higher"}},
+	"is.workflow.actions.addnewreminder":            {"WFAlertCondition": {"When Arriving": "When I Arrive", "When Leaving": "When I Leave"}},
+	"is.workflow.actions.getwifi":                   {"WFEthernetDetail": {"Router": "Router IP"}},
+	"is.workflow.actions.overlaytext":               {"WFTextPosition": {"Custom": "Custom Position"}},
+	"is.workflow.actions.encodemedia":               {"WFMediaSize": {"640×480": "640x480", "960×540": "960x540", "1280×720": "1280x720", "1920×1080": "1920x1080", "3840×2160": "3840x2160", "HEVC 1920×1080": "HEVC 1920x1080"}},
+	"is.workflow.actions.properties.calendarevents": {"WFContentItemPropertyName": {"Is Canceled": "Canceled"}},
+	"is.workflow.actions.properties.music":          {"WFContentItemPropertyName": {"Track Number": "Album Track #", "Disc Number": "Disc #"}},
+	"is.workflow.actions.setairdropreceiving":       {"WFAirDropState": {"No One": "Off"}},
+	"is.workflow.actions.dictatetext":               {"WFSpeechLanguage": {"jp-JP": "ja-JP", "vn-VN": "vi-VN"}},
+	"is.workflow.actions.text.translate":            {"WFSelectedLanguage": {"jp_JP": "ja_JP", "vn_VN": "vi_VN"}, "WFSelectedFromLanguage": {"jp_JP": "ja_JP", "vn_VN": "vi_VN"}},
+}
+
+func appleLiteralValue(identifier, key string, arg actionArgument) (string, bool) {
+	if identifier == "is.workflow.actions.addnewreminder" && key == "WFAlertEnabled" && arg.valueType == Bool {
+		if enabled, ok := arg.value.(bool); ok {
+			if enabled {
+				return "Alert", true
+			}
+			return "No Alert", true
+		}
+	}
+	if arg.valueType != String && arg.valueType != RawString {
+		return "", false
+	}
+	value, ok := arg.value.(string)
+	if !ok {
+		return "", false
+	}
+	wire, found := appleLiteralAliases[identifier][key][value]
+	return wire, found
 }
 
 type appleMailWorkflowParameter struct {
@@ -4015,6 +4054,173 @@ func actionInstanceUUID() map[string]any {
 
 var sharedActions = map[string]*actionDefinition{
 
+	"openWeatherMoon": {
+		doc:                selfDoc{title: "Open Moon Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenMoonIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenMoonIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+		},
+	},
+	"openWeatherNotifications": {
+		doc:                selfDoc{title: "Open Notifications Configuration", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenNotificationsConfigurationIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenNotificationsConfigurationIntent", requiresAppInstallation: requiresAppInstallation(true)},
+	},
+	"openWeatherSunriseSunset": {
+		doc:                selfDoc{title: "Open Sunrise and Sunset Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenSunriseSunsetIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenSunriseSunsetIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+		},
+	},
+	"openWeatherUnits": {
+		doc:                selfDoc{title: "Open Units Configuration", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenUnitsConfigurationIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenUnitsConfigurationIntent", requiresAppInstallation: requiresAppInstallation(true)},
+	},
+	"openWeatherAirQuality": {
+		doc:                selfDoc{title: "Open Air Quality Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenWeatherAirQualityIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenWeatherAirQualityIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+			{name: "position", key: "position", validType: String, enum: "openWeatherAirQualityPosition"},
+		},
+	},
+	"openWeatherCondition": {
+		doc:                selfDoc{title: "Open Weather Condition Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenWeatherSpecificConditionIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenWeatherSpecificConditionIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+			{name: "specificCondition", key: "specificCondition", validType: String, enum: "openWeatherConditionSpecificCondition"},
+			{name: "temperatureKind", key: "temperatureKind", validType: String, optional: true, enum: "openWeatherConditionTemperatureKind"},
+			{name: "date", key: "date", validType: Variable, optional: true},
+		},
+	},
+	"openRemindersSmartList": {
+		doc:                selfDoc{title: "Open List", category: "calendar"},
+		overrideIdentifier: "com.apple.reminders.TTROpenSmartListAppIntent",
+		appIntent:          appIntent{name: "Reminders", bundleIdentifier: "com.apple.reminders", appIntentIdentifier: "TTROpenSmartListAppIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: Variable},
+		},
+	},
+	"searchInAppStore": {
+		doc:                selfDoc{title: "Search App Store", category: "documents"},
+		overrideIdentifier: "com.apple.AppStore.SystemSearchIntent",
+		appIntent:          appIntent{name: "App Store", bundleIdentifier: "com.apple.AppStore", appIntentIdentifier: "SystemSearchIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "criteria", key: "criteria", validType: String},
+		},
+	},
+	"openTipsCollection": {
+		doc:                selfDoc{title: "Open Collection", category: "documents"},
+		overrideIdentifier: "com.apple.helpviewer.CollectionOpenIntent",
+		appIntent:          appIntent{name: "Tips", bundleIdentifier: "com.apple.helpviewer", appIntentIdentifier: "CollectionOpenIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "collection", key: "collection", validType: Variable},
+		},
+	},
+	"cancelPrintJob": {
+		doc:                selfDoc{title: "Cancel Print Job", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.CancelPrintJob",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "CancelPrintJob", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "jobContextIdentifier", key: "jobContextIdentifier", validType: String, optional: true},
+		},
+	},
+	"openPrintCenter": {
+		doc:                selfDoc{title: "Open Print Center", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.LaunchPrintCenterAppIntent",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "LaunchPrintCenterAppIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: String, enum: "openPrintCenterTarget"},
+		},
+	},
+	"printDocuments": {
+		doc:                selfDoc{title: "Print Documents", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.PrintDocuments",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "PrintDocuments", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "printer", key: "printer", validType: Variable},
+			{name: "documents", key: "documents", validType: Variable, optional: true},
+		},
+	},
+
+	"openMessagesInbox": {
+		doc:                selfDoc{title: "Open Inbox", category: "sharing"},
+		overrideIdentifier: "com.apple.MobileSMS.ChangeFilterModeIntent",
+		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "ChangeFilterModeIntent"),
+		parameters: []parameterDefinition{
+			{name: "filterMode", key: "filterMode", validType: String, enum: "openMessagesInboxFilterMode"},
+		},
+	},
+	"deleteConversations": {
+		doc:                selfDoc{title: "Delete Conversations", category: "sharing"},
+		overrideIdentifier: "com.apple.MobileSMS.DeleteConversationIntent",
+		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "DeleteConversationIntent"),
+		parameters: []parameterDefinition{
+			{name: "entities", key: "entities", validType: Variable},
+		},
+	},
+	"deleteMessages": {
+		doc:                selfDoc{title: "Delete Messages", category: "sharing"},
+		overrideIdentifier: "com.apple.MobileSMS.DeleteMessageIntent",
+		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "DeleteMessageIntent"),
+		parameters: []parameterDefinition{
+			{name: "entities", key: "entities", validType: Variable},
+			{name: "picker", key: "WFLinkMessagesEntityVariablePickerKey", validType: Variable, optional: true},
+		},
+	},
+	"setConversationRead": {
+		doc:                selfDoc{title: "Mark as Read", category: "sharing"},
+		overrideIdentifier: "com.apple.MobileSMS.MarkConversationAsUnreadIntent",
+		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "MarkConversationAsUnreadIntent"),
+		parameters: []parameterDefinition{
+			{name: "conversation", key: "conversation", validType: Variable},
+			{name: "operation", key: "operation", validType: String, enum: "setConversationReadOperation"},
+			{name: "unreadState", key: "unreadState", validType: Bool, optional: true},
+			{name: "open", key: "OpenWhenRun", validType: Bool, optional: true},
+		},
+	},
+	"searchMessages": {
+		doc:                selfDoc{title: "Search in Messages", category: "sharing"},
+		overrideIdentifier: "com.apple.MobileSMS.SearchMessagesIntent",
+		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "SearchMessagesIntent"),
+		parameters: []parameterDefinition{
+			{name: "criteria", key: "criteria", validType: String},
+		},
+	},
+	"sendTapback": {
+		doc:                selfDoc{title: "Send Tapback", category: "sharing"},
+		overrideIdentifier: "com.apple.MobileSMS.SendMessageReactionIntent",
+		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "SendMessageReactionIntent"),
+		parameters: []parameterDefinition{
+			{name: "message", key: "message", validType: Variable},
+			{name: "reaction", key: "reaction", validType: Variable},
+			{name: "picker", key: "WFLinkMessagesEntityVariablePickerKey", validType: Variable, optional: true},
+		},
+		outputType: Variable,
+	},
+	"editRemindersList": {
+		doc:                selfDoc{title: "Edit List", category: "calendar"},
+		overrideIdentifier: "com.apple.reminders.UpdateListAppIntent",
+		appIntent:          appleAppIntent("Reminders", "com.apple.reminders", "UpdateListAppIntent"),
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: Variable},
+			{name: "propertyToUpdate", key: "propertyToUpdate", validType: String, enum: "editRemindersListPropertyToUpdate"},
+			{name: "name", key: "name", validType: String, optional: true},
+			{name: "type", key: "type", validType: String, optional: true, enum: "remindersListKind"},
+			{name: "color", key: "color", validType: Variable, optional: true},
+			{name: "badge", key: "badge", validType: Variable, optional: true},
+			{name: "parent", key: "parent", validType: Variable, optional: true},
+		},
+		outputType: Variable,
+	},
+
 	"addFileToNote":                 newAppleNotesWorkflowAction("AddFileAttachmentLinkAction"),
 	"addLinkToNote":                 newAppleNotesWorkflowAction("AddLinkAttachmentLinkAction"),
 	"changeNoteLock":                newAppleNotesWorkflowAction("AddOrRemoveNoteLockLinkAction"),
@@ -5143,6 +5349,12 @@ var sharedActions = map[string]*actionDefinition{
 		appIdentifier: "com.apple.reminders",
 		identifier:    "TTRCreateListAppIntent",
 		appIntent:     createRemindersListIntent,
+		parameters: []parameterDefinition{
+			{name: "name", key: "name", validType: String, optional: true},
+			{name: "type", key: "type", validType: String, enum: "remindersListKind", optional: true},
+			{name: "group", key: "group", validType: Variable, optional: true},
+			{name: "open", key: "OpenWhenRun", validType: Bool, optional: true},
+		},
 		appendParamsFunc: func([]actionArgument) map[string]any {
 			return actionInstanceUUID()
 		},
@@ -5275,7 +5487,9 @@ var sharedActions = map[string]*actionDefinition{
 				name:      "target",
 				validType: Variable,
 				key:       "target",
+				optional:  true,
 			},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode", optional: true},
 		},
 		appendParamsFunc: func([]actionArgument) map[string]any {
 			return actionInstanceUUID()
@@ -5297,7 +5511,9 @@ var sharedActions = map[string]*actionDefinition{
 				name:      "target",
 				validType: Variable,
 				key:       "target",
+				optional:  true,
 			},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode", optional: true},
 		},
 		appendParamsFunc: func([]actionArgument) map[string]any {
 			return actionInstanceUUID()
@@ -5395,7 +5611,7 @@ var sharedActions = map[string]*actionDefinition{
 				name:         "prompt",
 				validType:    Bool,
 				key:          "ShowWhenRun",
-				defaultValue: false,
+				defaultValue: true,
 				optional:     true,
 			},
 			{
@@ -6610,6 +6826,8 @@ var sharedActions = map[string]*actionDefinition{
 				var splitRatio = strings.Trim(decompValue(action.WFWorkflowActionParameters["WFAppRatio"]), "\"")
 				var ratio = "half"
 				switch splitRatio {
+				case "⅔ + ⅓":
+					ratio = splitRatio
 				case "Â½ + Â½", "½ + ½", "half":
 					ratio = "half"
 				case "â…“ + â…”", "⅓ + ⅔", "thirdByTwo":
@@ -7471,7 +7689,7 @@ var sharedActions = map[string]*actionDefinition{
 			{
 				name:         "saveToPlayground",
 				validType:    String,
-				key:          "saveToPlayground",
+				key:          "saveToLibrary",
 				enum:         "saveToPlaygroundBehavior",
 				defaultValue: "always",
 				optional:     true,
