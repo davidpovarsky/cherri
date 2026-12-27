@@ -79,7 +79,7 @@ func (s *Service) EditorRequestUTF16(request EditorRequest) (EditorResult, error
 
 	var result EditorResult
 	current := s.documents[request.URI]
-	if request.URI == "" || current == nil || current.File == nil || current.Program == nil ||
+	if request.URI == "" || current == nil || current.File == nil || current.Program == nil && current.one == nil ||
 		current.URI != request.URI || current.File.URI != request.URI ||
 		current.File.ID != source.DocumentID(request.URI) {
 		return result, fmt.Errorf("editor request requires the exact current open document URI")
@@ -107,6 +107,13 @@ func (s *Service) EditorRequestUTF16(request EditorRequest) (EditorResult, error
 	var updated string
 	var edits []TextEdit
 	var err error
+	if current.one != nil {
+		switch request.Method {
+		case "completion", "hover", "definition", "signatureHelp", "rename":
+		default:
+			return result, fmt.Errorf("unsupported One editor method %q", request.Method)
+		}
+	}
 	switch request.Method {
 	case "renameEnumMember":
 		updated, edits, err = s.renameEnumMemberLocked(request.URI, request.Version,
@@ -164,8 +171,10 @@ func (s *Service) EditorRequestUTF16(request EditorRequest) (EditorResult, error
 		return EditorResult{}, err
 	}
 
+	validated := map[source.Span]bool{}
 	for _, item := range result.Completion {
-		if item.TextEdit != nil {
+		if item.TextEdit != nil && !validated[item.TextEdit.Span] {
+			validated[item.TextEdit.Span] = true
 			if err := editorValidateSpan(result.Documents, request.URI, item.TextEdit.Span); err != nil {
 				return EditorResult{}, err
 			}
@@ -224,6 +233,16 @@ func (s *Service) editorDocumentsLocked(doc *DocumentState) ([]ReferenceDocument
 	}
 	if err := add(doc.URI, doc.File.Content); err != nil {
 		return nil, err
+	}
+	if doc.one != nil {
+		p := doc.one.facts().program
+		for _, m := range p.Modules {
+			if m != p.Root && m.Tree.File.ID != doc.File.ID {
+				if err := add(oneURI(m.Tree.File), m.Tree.File.Content); err != nil {
+					return nil, err
+				}
+			}
+		}
 	}
 	if doc.ModuleGraph != nil {
 		entry, local := workspace.FilePath(doc.URI)

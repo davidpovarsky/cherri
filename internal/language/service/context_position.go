@@ -17,7 +17,8 @@ func (s *Service) PositionFromLSP(uri string, line, character int) (source.Posit
 	if !ok || doc.File == nil || line < 0 || character < 0 {
 		return source.Position{}, false
 	}
-	return doc.File.PositionFromLSP(line, character), true
+	pos := doc.File.PositionFromLSP(line, character)
+	return pos, doc.one == nil || pos.LSPLine() == line && pos.LSPCharacterColumn() == character
 }
 
 func annotationText(file *source.File, annotation syntax.TypeAnnotation, fallback string) string {

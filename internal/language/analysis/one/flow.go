@@ -35,6 +35,7 @@ func Check(tree *s.Program) (p *Program) {
 	p.Descriptors = map[*s.Definition]Descriptor{}
 	p.Metadata = map[string]any{}
 	c := &check{Program: p, vars: map[s.Token]Type{{Text: "ShortcutInput"}: typ("AnyContent").Maybe()}, mutable: map[s.Token]bool{}, present: map[s.Token]bool{}, bounded: map[s.Token]s.Token{}, direct: map[s.Node]bool{}, uses: map[s.Token]int{}, names: map[string]bool{}}
+	p.DeclarationTypes = c.vars
 	for _, v := range strings.Fields("Text Number Bool Date Color Quantity JSON AnyContent Image File URL Contact CalendarEvent") {
 		c.names[v] = true
 	}

@@ -29,6 +29,8 @@ type Call struct {
 	Slots  []int // source order -> parameter index
 }
 type Program struct {
+	DeclarationTypes map[s.Token]Type
+
 	Terminates  bool
 	Descriptors map[*s.Definition]Descriptor
 	Archive     []byte

@@ -58,6 +58,7 @@ type TextEdit struct {
 
 // DocumentState holds in-memory parsed and analyzed state for an open file.
 type DocumentState struct {
+	one               *oneDocument
 	AssetDiagnostics  []analysis.Diagnostic
 	AssetDependencies []assets.Snapshot
 	URI               string
@@ -73,6 +74,8 @@ type DocumentState struct {
 
 // Service is the shared language service implementation for CLI, LSP, and iOS bridge.
 type Service struct {
+	forceOne              bool
+	checkOne              OneChecker
 	assetCache            *assets.Cache
 	mu                    sync.RWMutex
 	registry              *schema.Registry
@@ -162,6 +165,10 @@ func (s *Service) AnalyzeVersioned(uri string, version int, text string) ([]anal
 
 func (s *Service) analyzeDocumentSnapshotLocked(uri string) ([]analysis.Diagnostic, string, int) {
 	doc, ok := s.documents[uri]
+	if ok && doc.one != nil {
+		doc = s.editorDocumentLocked(uri)
+		return doc.one.diagnostics(s.checkOne), s.registry.Fingerprint(), doc.Version
+	}
 	if ok && modules.HasImports(doc.Program) {
 		doc = s.analyzeDocumentLocked(uri, doc.Version, doc.File.Content)
 		s.documents[uri] = doc
@@ -238,6 +245,9 @@ func (s *Service) Complete(uri string, line, col int) []CompletionItem {
 }
 
 func (s *Service) completeDocument(doc *DocumentState, line, col int) []CompletionItem {
+	if doc != nil && doc.one != nil {
+		return doc.one.facts().complete(byteOffsetAtLineCol(doc.File, line, col))
+	}
 
 	var items []CompletionItem
 	if doc == nil {
@@ -398,6 +408,9 @@ func (s *Service) Hover(uri string, line, col int) *HoverResult {
 }
 
 func (s *Service) hoverDocument(doc *DocumentState, line, col int) *HoverResult {
+	if doc != nil && doc.one != nil {
+		return doc.one.facts().hover(byteOffsetAtLineCol(doc.File, line, col))
+	}
 	if doc == nil {
 		return nil
 	}
@@ -466,6 +479,9 @@ func (s *Service) SignatureHelp(uri string, line, col int) *SignatureHelpResult 
 }
 
 func (s *Service) signatureHelpDocument(doc *DocumentState, line, col int) *SignatureHelpResult {
+	if doc != nil && doc.one != nil {
+		return doc.one.facts().signature(byteOffsetAtLineCol(doc.File, line, col))
+	}
 	if doc == nil || !validDocumentPosition(doc, line, col) {
 		return nil
 	}
@@ -874,6 +890,12 @@ func (s *Service) Definition(uri string, line, col int) *source.Span {
 	if !ok {
 		return nil
 	}
+	if doc.one != nil {
+		if target := s.DefinitionLocation(uri, line, col); target != nil && target.URI == uri {
+			return &target.Span
+		}
+		return nil
+	}
 	ref, declarations, _, found := semanticIdentifierAt(doc, line, col)
 	if !found {
 		return nil
@@ -915,13 +937,14 @@ func isValidNewIdent(name string) bool {
 // Rename performs a token- and scope-aware rename of the symbol at 1-based (line, col).
 // It ignores string literals, comments, and shadowed inner bindings.
 func (s *Service) Rename(uri string, line, col int, newName string) (string, []TextEdit, error) {
-	s.mu.RLock()
-	doc := s.documents[uri]
-	s.mu.RUnlock()
+	doc := s.editorDocument(uri)
 	return renameDocument(doc, uri, line, col, newName)
 }
 
 func renameDocument(doc *DocumentState, uri string, line, col int, newName string) (string, []TextEdit, error) {
+	if doc != nil && doc.one != nil {
+		return doc.one.rename(byteOffsetAtLineCol(doc.File, line, col), newName)
+	}
 	if !isValidNewIdent(newName) {
 		return "", nil, fmt.Errorf("invalid identifier %q for rename", newName)
 	}

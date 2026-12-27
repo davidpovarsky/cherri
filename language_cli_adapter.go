@@ -20,6 +20,7 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/service"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
+	"github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
 func init() {
@@ -492,8 +493,7 @@ func HandleLanguageV2CLI() bool {
 
 	// 4. lsp
 	if len(os.Args) > 1 && os.Args[1] == "lsp" {
-		srv := lsp.NewServer(os.Stdin, os.Stdout, schema.DefaultRegistry())
-		if err := srv.Run(); err != nil {
+		if err := runLanguageServer(false); err != nil {
 			fmt.Fprintf(os.Stderr, "LSP server error: %v\n", err)
 			os.Exit(1)
 		}
@@ -501,6 +501,15 @@ func HandleLanguageV2CLI() bool {
 	}
 
 	return false
+}
+
+func runLanguageServer(forceOne bool) error {
+	srv := lsp.NewServer(os.Stdin, os.Stdout, schema.DefaultRegistry())
+	srv.ConfigureOne(forceOne, func(tree *one.Program) []one.Diagnostic {
+		_, _, issues := compileOne(tree, BuildProfileRelease)
+		return issues
+	})
+	return srv.Run()
 }
 
 func atomicWriteFile(filePath string, data []byte, perm os.FileMode) error {

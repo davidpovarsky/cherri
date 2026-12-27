@@ -11,6 +11,7 @@ import (
 
 	"github.com/electrikmilk/args-parser"
 	"github.com/electrikmilk/cherri/internal/language/edition"
+	"github.com/electrikmilk/cherri/internal/language/service"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
@@ -78,7 +79,7 @@ func selectEdition(argv []string) (editionRequest, error) {
 		if !strings.HasPrefix(arg, "-") && r.path == "" {
 			if r.command == "" {
 				switch arg {
-				case "check", "format", "fmt", "debug", "compile", "build", "migrate":
+				case "docs", "lsp", "check", "format", "fmt", "debug", "compile", "build", "migrate":
 					r.command = arg
 				default:
 					if strings.HasSuffix(arg, ".cherri") {
@@ -97,11 +98,16 @@ func selectEdition(argv []string) (editionRequest, error) {
 	if !strings.HasSuffix(r.path, ".cherri") && len(flags) == 0 {
 		return r, nil
 	}
-	id, err := edition.Resolve(r.path, flags...)
+	tool := r.command == "docs" || r.command == "lsp"
+	path := r.path
+	if tool {
+		path = ""
+	}
+	id, err := edition.Resolve(path, flags...)
 	if err != nil || id == "" {
 		return r, err
 	}
-	if r.path == "" || !strings.HasSuffix(r.path, ".cherri") {
+	if !(tool && id == edition.One) && (r.path == "" || !strings.HasSuffix(r.path, ".cherri")) {
 		return r, fmt.Errorf("--edition requires a .cherri source file")
 	}
 	for _, mode := range modes {
@@ -189,7 +195,23 @@ func runOriginal(r editionRequest) bool {
 }
 
 func (r editionRequest) runOne() error {
-	if r.command == "debug" {
+	switch r.command {
+	case "docs":
+		if len(r.argv) != 2 {
+			return fmt.Errorf("Use cherri docs ACTION --edition=one")
+		}
+		text, err := service.OneActionDocs(r.path)
+		if err != nil {
+			return err
+		}
+		fmt.Println(text)
+		return nil
+	case "lsp":
+		if len(r.argv) != 1 {
+			return fmt.Errorf("Use cherri lsp --edition=one")
+		}
+		return runLanguageServer(true)
+	case "debug":
 		if !debugWithCompiler(r.argv, compileOneForDebug) {
 			return fmt.Errorf("Use cherri debug FILE --edition=one")
 		}

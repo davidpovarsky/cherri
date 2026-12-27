@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-27 — One editor services and authoring guide
+
+- The editor always parsed V2. Select One explicitly or by manifest, share
+  check diagnostics with the CLI-hosted LSP and use the One tree and binding
+  facts for typed suggestions, navigation, symbol edits, fixes and formatting.
+  Preserve original UTF-16 ranges and scope across edits. Completion must
+  never invoke the backend or run actions. Keep unmarked clients on V2.
+- One lacked a concise authoring guide and action lookup. Compile and simulate
+  the guide examples and share catalog signatures with docs, hover and help.
+  Keep positional arguments, omission, enum spelling and result types aligned.
+
 ## 2026-12-27 — V2 loop context and Legacy migration
 
 - Making Output optional caused V2 to reject list-valued loops alongside
