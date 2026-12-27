@@ -1,0 +1,8 @@
+// Shared labels for stock and delivery workflows.
+export function label(section: Text, number: Number) -> Text {
+    return "{uppercase(section)}-{number}"
+}
+
+export function rangeLabel(section: Text, last: Number) -> Text {
+    return "{label(section, number: 1)} to {label(section, number: last)}"
+}

@@ -1,0 +1,5 @@
+// Crop a square avatar and preview it before sharing.
+const headshot = selectPhotos()
+const avatar = cropImage(headshot, width: "256", height: "256")
+quickLook(avatar)
+share(avatar)

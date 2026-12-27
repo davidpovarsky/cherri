@@ -1,0 +1,7 @@
+// Preview a message and send only after confirmation.
+const draft = Ask("Message")
+show(draft)
+menu "Send" {
+    item "Yes": sendMessage(draft, to: Ask("To"))
+    item "Keep": copyToClipboard(draft)
+}

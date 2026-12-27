@@ -1,0 +1,5 @@
+// Ask for a title and add a one-hour meeting starting now.
+const title = Ask("Meeting") ?? "Meeting"
+const start = currentDate()
+const end = adjustDate(start, add: 1, unit: .hr)
+addEvent(title, startDate: start, endDate: end)

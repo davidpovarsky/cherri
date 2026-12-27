@@ -1,0 +1,7 @@
+// Preview matching notes or report an empty search.
+const matches = findNotes("Itinerary")
+if count(matches) == 0 {
+    show("No itinerary")
+} else {
+    quickLook(matches)
+}

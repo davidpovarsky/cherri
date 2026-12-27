@@ -1,0 +1,5 @@
+// Count seat codes in a booking message.
+const booking = Ask("Booking")
+const seats = matchText(booking, pattern: '\b\d{1,2}[A-F]\b')
+show("Seats found: {count(seats)}")
+output(seats)

@@ -1,0 +1,5 @@
+// Create a two-line meeting note from prompts.
+const topic = Ask("Topic")
+const decision = Ask("Decision")
+createNote("{topic}\nDecision: {decision}")
+show("Recorded {topic}")

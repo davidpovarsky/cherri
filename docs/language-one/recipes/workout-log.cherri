@@ -1,0 +1,6 @@
+// Offer to record a short reflection after a workout.
+shortcut "Workout review" {
+    trigger workout(event: .end)
+}
+const summary = Ask("How did it go")
+appendNote(summary, to: "Training")

@@ -1,0 +1,6 @@
+// Record a chosen drink size in a daily water note.
+const size = menu "Drink" {
+    item "Glass": yield 250
+    item "Bottle": yield 500
+}
+appendNote("{size} mL", to: "Water log")

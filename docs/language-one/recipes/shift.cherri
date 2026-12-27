@@ -1,0 +1,8 @@
+// Distinguish an omitted shift from a supplied blank.
+const fields = splitText(Ask("Name|shift"), separator: "|")
+const shift = fields[2]
+if present(shift) {
+    output("Assigned: {shift}")
+} else {
+    output("Not assigned")
+}

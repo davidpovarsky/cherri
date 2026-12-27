@@ -1,0 +1,5 @@
+// Extract the audio track of a chosen video.
+const clip = selectFile()
+const track = encodeAudio(clip)
+playSound(track)
+saveFile(track)

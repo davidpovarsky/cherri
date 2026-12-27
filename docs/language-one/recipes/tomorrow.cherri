@@ -1,0 +1,5 @@
+// Put tomorrow’s date on the clipboard.
+const tomorrow = adjustDate(currentDate(), add: 1, unit: .days)
+const stamp = formatDate(tomorrow, dateFormat: .custom, customDateFormat: "yyyy-MM-dd")
+copyToClipboard(stamp)
+output(stamp)

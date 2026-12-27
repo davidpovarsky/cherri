@@ -1,0 +1,5 @@
+// Convert kilometers to meters for a route summary.
+function meters(km: Number) -> Number {
+    return km * 1000
+}
+output("Route: {meters(2.5)} m")

@@ -1,0 +1,5 @@
+// Send the latest two screenshots to a nearby device.
+const shots = getLatestScreenshots(2)
+quickLook(shots)
+confirm("Send both screenshots?")
+airdrop(shots)

@@ -1,0 +1,6 @@
+// Send an arrival message to a chosen contact.
+const place = Ask("Where")
+const person = selectContact()
+const update = "Just reached {place}"
+show(update)
+sendMessage(update, to: person)

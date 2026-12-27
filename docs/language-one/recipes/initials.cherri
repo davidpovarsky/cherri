@@ -1,0 +1,5 @@
+// Get a two-letter shelf code from a book title.
+const words = matchText(uppercase(Ask("Title")), pattern: '\b[A-Z]')
+const first = words[1] ?? "X"
+const second = words[2] ?? "X"
+output("{first}{second}")

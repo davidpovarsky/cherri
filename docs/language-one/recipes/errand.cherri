@@ -1,0 +1,6 @@
+// Add a reminder only when the errand has a name.
+const task = trimWhitespace(Ask("Errand"))
+if empty(task) {
+    stop()
+}
+addReminder(task)

@@ -1,0 +1,8 @@
+// Return shared text as a quotation.
+shortcut "Quote selection" {
+    from: ["sharesheet"]
+    inputs: ["text"]
+    noInput: stopWith("Share some text")
+}
+const excerpt = getText(require(ShortcutInput))
+output("“{excerpt}”")

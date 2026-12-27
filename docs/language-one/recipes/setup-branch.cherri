@@ -1,0 +1,8 @@
+// Ask for a branch name at install and stamp reports with it.
+setup branch: Text {
+    prompt: "Branch"
+    default: "East"
+}
+const office = text(branch)
+const title = Ask("Report")
+output("{office} / {title}")

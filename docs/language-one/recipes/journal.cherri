@@ -1,0 +1,5 @@
+// Append a dated entry to an existing journal.
+const entry = Ask("Journal entry")
+const day = formatDate(currentDate(), dateFormat: .custom, customDateFormat: "yyyy-MM-dd")
+appendNote("{day} — {entry}", to: "Journal")
+show(day)

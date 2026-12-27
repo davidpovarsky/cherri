@@ -1,0 +1,6 @@
+// Choose a status and copy a reply.
+const status = menu "Availability" {
+    item "Busy": yield "In a meeting"
+    item "Free": yield "Call now"
+}
+copyToClipboard(status)

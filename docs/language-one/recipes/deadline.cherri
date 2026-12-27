@@ -1,0 +1,5 @@
+// Calculate the last return date for a two-week loan.
+const checkout = date("2028-02-16 09:00")
+const due = adjustDate(checkout, add: 14, unit: .days)
+const stamp = formatDate(due, dateFormat: .custom, customDateFormat: "yyyy-MM-dd")
+output("Return by {stamp}")

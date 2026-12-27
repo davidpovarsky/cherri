@@ -1,0 +1,5 @@
+// Remove a photo background and save the cutout.
+const original = selectPhotos()
+const subject = removeBackground(original, crop: true)
+quickLook(subject)
+saveFile(subject)

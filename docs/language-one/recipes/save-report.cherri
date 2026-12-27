@@ -1,0 +1,5 @@
+// Write a short report to a named file.
+const title = Ask("Report")
+const body = Ask("Details")
+saveFile("{title}\n{body}", to: "report.txt")
+show("Saved {title}")

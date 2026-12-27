@@ -1,0 +1,5 @@
+// Number a Hebrew shopping list from one.
+const שורות = for מוצר, i in splitText(Ask("מוצרים"), separator: ",") {
+    yield "{i}. {מוצר}"
+}
+output(combineText(שורות, separator: "\n"))

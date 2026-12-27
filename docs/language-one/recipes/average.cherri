@@ -1,0 +1,7 @@
+// Calculate the average of a week of commute times.
+const minutes = [21, 19, 25, 15, 20]
+var total = 0
+for duration in minutes {
+    total += duration
+}
+output(total / count(minutes))

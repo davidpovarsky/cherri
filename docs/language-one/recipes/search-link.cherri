@@ -1,0 +1,5 @@
+// Make a search link from a phrase.
+const query = Ask("Keywords")
+const link = "https://example.org/search?q={urlEncode(query)}"
+copyToClipboard(link)
+output(link)

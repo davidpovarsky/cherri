@@ -1,0 +1,5 @@
+// Drop the query from a pasted link.
+const parts = splitText(Ask("Link"), separator: "?")
+const base = parts[1] ?? "No link"
+copyToClipboard(base)
+output(base)

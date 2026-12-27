@@ -1,0 +1,5 @@
+// Use a module to label a delivery range.
+import "lib/labels.cherri" as labels
+const section = Ask("Section")
+const range = labels.rangeLabel(section, last: 8)
+output("Deliver {range}")

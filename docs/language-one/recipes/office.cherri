@@ -1,0 +1,6 @@
+// Choose a destination and return its floor number.
+const floors = {"Lab": 4, "Cafe": 2}
+menu "Where" {
+    item "Lab": output(floors["Lab"])
+    item "Cafe": output(floors["Cafe"])
+}

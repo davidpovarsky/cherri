@@ -1,0 +1,5 @@
+// Decode a percent-encoded filename.
+const fragment = Ask("Encoded name")
+const name = urlDecode(fragment)
+show(name)
+output(name)

@@ -1,0 +1,6 @@
+// Add a nonempty article address to the reading list.
+const article = trimWhitespace(Ask("Article URL"))
+if empty(article) {
+    stop()
+}
+addToReadingList([article])

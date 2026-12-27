@@ -1,0 +1,7 @@
+// Open a Finder quick action to copy selected text in uppercase.
+shortcut "Uppercase" {
+    quickActions: ["finder", "services"]
+    inputs: ["text"]
+}
+const selected = getText(require(ShortcutInput))
+copyToClipboard(uppercase(selected))

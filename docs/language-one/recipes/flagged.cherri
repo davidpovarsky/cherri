@@ -1,0 +1,5 @@
+// Create a flagged reminder with a context note.
+const title = Ask("Follow up")
+const context = Ask("Background")
+addReminder(title, flagged: true, notes: context)
+show("Flagged: {title}")

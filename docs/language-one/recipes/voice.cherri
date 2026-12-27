@@ -1,0 +1,5 @@
+// Record and review a voice memo before saving.
+const recording = recordAudio()
+playSound(recording)
+confirm("Keep recording?")
+saveFile(recording)

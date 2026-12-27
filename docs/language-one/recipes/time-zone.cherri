@@ -1,0 +1,5 @@
+// Convert a London wall time for a Tokyo colleague.
+const call = date("2027-02-01 09:00")
+const tokyo = convertTimeZone(call, sourceTimeZone: "Europe/London", destinationTimeZone: "Asia/Tokyo")
+show("Tokyo")
+show(tokyo)

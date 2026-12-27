@@ -1,0 +1,5 @@
+// Sign clipboard text with an optional alias.
+const note = getText(getClipboard())
+const alias = Ask("Signature") ?? "Team"
+const signed = "{note}\n— {alias}"
+copyToClipboard(signed)

@@ -1,0 +1,5 @@
+// Count and preview upcoming reminders.
+const due = getUpcomingReminders(count: 5)
+const total = count(due)
+show("{total} upcoming")
+quickLook(due)

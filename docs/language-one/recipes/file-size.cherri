@@ -1,0 +1,5 @@
+// Show the selected file alongside its size.
+const file = selectFile()
+const size = getFileDetail(file, detail: .fileSize)
+quickLook(file)
+show("Size: {size}")
