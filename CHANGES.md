@@ -14,6 +14,8 @@
   attachments. After upstream merges check the Text UUID in WFInput, raw
   and escaped strings, numeric names, undefined references and UTF-16
   offsets with each module's TestJSONBraces tests.
+- Recorded the compatibility-only Get Dictionary change in the action
+  provenance registry. Keep its implementation SHA separate from this entry.
 
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
