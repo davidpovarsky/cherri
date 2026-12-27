@@ -74,6 +74,9 @@ func getOutputPath(name string) string {
 func createShortcut() {
 	outputPath = getOutputPath(workflowName + ".shortcut")
 	handle(writeLegacyShortcutOutput(outputPath))
+	if workflowName != strings.TrimSuffix(filepath.Base(filePath), ".cherri") {
+		reportInstalledName(workflowName, outputPath)
+	}
 	if !args.Using("skip-sign") && args.Using("open") {
 		openShortcut()
 	}

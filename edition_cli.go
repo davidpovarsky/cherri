@@ -298,6 +298,7 @@ func (r editionRequest) runOne() error {
 			return err
 		}
 		fmt.Println("Unsigned Shortcut written to", out)
+		reportInstalledName(oneDeclaredName(tree), out)
 		return nil
 	case "format", "fmt":
 		text, err := oneanalysis.Format(tree)

@@ -10,6 +10,17 @@ import (
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
+// oneDeclaredName returns the name in the shortcut header, or nothing without one.
+func oneDeclaredName(tree *s.Program) string {
+	name := ""
+	for _, n := range tree.Body {
+		if h, ok := n.(*s.Header); ok {
+			name, _ = a.Text(h.Name)
+		}
+	}
+	return name
+}
+
 func compileOne(tree *s.Program, profile BuildProfile) (data []byte, origins actionOrigins, issues []s.Diagnostic) {
 	p := a.Check(tree)
 	if len(p.Diagnostics) > 0 {
@@ -29,11 +40,9 @@ func compileOne(tree *s.Program, profile BuildProfile) (data []byte, origins act
 	session.configureAssets(tree.File.URI, nil)
 	session.configurePlatformVersions(p.Registry, nil, "", "")
 	ensureCanonicalStandardActionsLocked()
-	name := strings.TrimSuffix(filepath.Base(tree.File.URI), ".cherri")
-	for _, n := range tree.Body {
-		if h, ok := n.(*s.Header); ok {
-			name, _ = a.Text(h.Name)
-		}
+	name := oneDeclaredName(tree)
+	if name == "" {
+		name = strings.TrimSuffix(filepath.Base(tree.File.URI), ".cherri")
 	}
 	configureGeneratedUUIDs(true, func() string { return name })
 	if err := SafeExecute(func() error {

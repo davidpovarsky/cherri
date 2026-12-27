@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-27 — Say when the file name differs from the shortcut name
+
+- Shortcuts names an imported shortcut after its file, because the workflow format has no name field. A build could silently write a file under another name than the source declares, and calls by the declared name then failed on the device. Print a note on stderr with both names and the right file name after compiling in every edition, and after `sign` with `--source-file`. Keep output paths, exit codes and stdout unchanged. Never drop the note for the default path, which follows the source file.
+
 ## 2026-12-27 — Join unsigned shortcuts
 
 - Combining workflows by concatenation captured variables, broke references and let a child stop its caller. Add `cherri merge menu|embed` and an in-memory linker with check-only and privacy reports. Preserve native fields, app descriptors, setup defaults and result types. Keep unsafe calls fail-closed and covered by simulator comparisons.
