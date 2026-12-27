@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/electrikmilk/cherri/internal/language/schema"
+	"github.com/electrikmilk/cherri/internal/testfixture"
 	"howett.net/plist"
 	"os"
 	"slices"
@@ -116,7 +117,7 @@ func TestAppleBuiltinEvernoteCatalog(t *testing.T) {
 		t.Fatal("native evidence scope changed")
 	}
 	for _, pin := range fixture.Source.Files {
-		b, err := readHistoricalFixture(pin.Path)
+		b, err := testfixture.Archived(pin.Path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -424,53 +425,18 @@ func TestAppleBuiltinEvernoteAbsentAndEmptyParameters(t *testing.T) {
 }
 
 func TestAppleBuiltinEvernoteRetainedNativeStates(t *testing.T) {
-	dir := "docs/apple-runtime/evidence/builtins-evernote-20261205/native-state-02/"
-	var receipt struct {
-		RuntimeExecuted bool   `json:"runtime_executed"`
-		BinarySHA256    string `json:"binary_sha256"`
-		Commands        []struct {
-			Name string
-			Exit *int
-		}
-		Files map[string]struct {
-			SHA256 string
-			Bytes  int64
-		}
-	}
-	raw, err := os.ReadFile(dir + "receipt.json")
+	var receipt, raw, err = readRetainedNativeStates(evernoteNativeDir, os.DirFS(evernoteNativeDir))
 	if err != nil {
-		t.Fatal(err)
-	}
-	if err = json.Unmarshal(raw, &receipt); err != nil {
 		t.Fatal(err)
 	}
 	if receipt.RuntimeExecuted || receipt.BinarySHA256 != "5302b4171c6c15fa913952eb39501ec4a7f1c58ec9d58ea0f25e2bf1bbb4c349" || len(receipt.Commands) != 4 || len(receipt.Files) != 21 {
 		t.Fatal("native producer scope changed")
-	}
-	for _, c := range receipt.Commands {
-		if c.Exit == nil || *c.Exit != 0 {
-			t.Fatalf("native producer command failed: %s", c.Name)
-		}
-	}
-	for name, pin := range receipt.Files {
-		b, err := readHistoricalFixture(dir + name)
-		if err != nil {
-			t.Fatal(err)
-		}
-		h := sha256.Sum256(b)
-		if int64(len(b)) != pin.Bytes || hex.EncodeToString(h[:]) != pin.SHA256 {
-			t.Fatalf("native evidence changed: %s", name)
-		}
 	}
 	var states []struct {
 		Name, Identifier, Error string
 		IsMissing               bool
 		Submitted, Serialized   map[string]any
 		Validity                map[string]bool
-	}
-	raw, err = os.ReadFile(dir + "native-output.json")
-	if err != nil {
-		t.Fatal(err)
 	}
 	if err = json.Unmarshal(raw, &states); err != nil {
 		t.Fatal(err)

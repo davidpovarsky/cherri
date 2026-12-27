@@ -12,15 +12,15 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+
+	"github.com/electrikmilk/cherri/internal/testfixture"
 )
 
 // TestForkActionProvenanceRegistry guards the structural integrity of the
 // fork provenance registry so provenance cannot silently rot.
 //
-// Every finalized entry must reference a real firstForkCommit. When a .git
-// directory is available the referenced commits are additionally verified to
-// exist and be ancestors of HEAD; in source archives without .git only the
-// SHA shape is checked so normal unit tests never depend on Git history.
+// Verify live paths against the checkout and archived documents against the
+// last tree before offload. The latter requires the repository's Git history.
 func TestForkActionProvenanceRegistry(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("docs", "fork-action-provenance.json"))
 	if err != nil {
@@ -34,15 +34,16 @@ func TestForkActionProvenanceRegistry(t *testing.T) {
 			BaselineSha string `json:"baselineSha"`
 		} `json:"upstream"`
 		Actions []struct {
-			Name             string   `json:"name"`
-			Identifier       string   `json:"identifier"`
-			ChangeType       string   `json:"changeType"`
-			UpstreamStatus   string   `json:"upstreamStatus"`
-			BaselineSha      string   `json:"baselineSha"`
-			UpstreamLocation string   `json:"upstreamLocation"`
-			ForkLocations    []string `json:"forkLocations"`
-			FirstForkCommit  *string  `json:"firstForkCommit"`
-			Evidence         string   `json:"evidence"`
+			Name                  string   `json:"name"`
+			Identifier            string   `json:"identifier"`
+			ChangeType            string   `json:"changeType"`
+			UpstreamStatus        string   `json:"upstreamStatus"`
+			BaselineSha           string   `json:"baselineSha"`
+			UpstreamLocation      string   `json:"upstreamLocation"`
+			ForkLocations         []string `json:"forkLocations"`
+			ArchivedForkLocations []string `json:"archivedForkLocations"`
+			FirstForkCommit       *string  `json:"firstForkCommit"`
+			Evidence              string   `json:"evidence"`
 		} `json:"actions"`
 		Infrastructure []struct {
 			Name            string   `json:"name"`
@@ -99,10 +100,12 @@ func TestForkActionProvenanceRegistry(t *testing.T) {
 		}
 		for _, location := range entry.ForkLocations {
 			if _, statErr := os.Stat(location); statErr != nil {
-				if _, err := readHistoricalFixture(location); err == nil {
-					continue
-				}
 				t.Errorf("%s: fork location does not exist: %s", entry.Name, location)
+			}
+		}
+		for _, location := range entry.ArchivedForkLocations {
+			if raw, err := testfixture.Archived(location); err != nil || len(raw) == 0 {
+				t.Errorf("%s: missing archived fork document %s: %v", entry.Name, location, err)
 			}
 		}
 		if entry.FirstForkCommit == nil || *entry.FirstForkCommit == "" {
@@ -161,20 +164,4 @@ func assertRecordedCommit(t *testing.T, field string, sha string) {
 	if !gitArgs("merge-base", "--is-ancestor", sha, "HEAD") {
 		t.Errorf("%s: commit %s exists but is not an ancestor of HEAD", field, sha)
 	}
-}
-
-// Only paths actually removed by the offload may use the last pre-offload
-// blob. A missing live fixture or an unreadable working file must still fail.
-func readHistoricalFixture(path string) ([]byte, error) {
-	data, err := os.ReadFile(path)
-	if !os.IsNotExist(err) {
-		return data, err
-	}
-	const offload = "34982cc07535cd628d019d638d72de5d32dcaa26"
-	name := filepath.ToSlash(path)
-	deleted, diffErr := exec.Command("git", "--no-replace-objects", "diff", "--no-renames", "--name-only", "-z", "--diff-filter=D", offload+"^", offload, "--", ":(literal)"+name).Output()
-	if diffErr != nil || string(deleted) != name+"\x00" {
-		return nil, err
-	}
-	return exec.Command("git", "--no-replace-objects", "cat-file", "blob", offload+"^:"+name).Output()
 }

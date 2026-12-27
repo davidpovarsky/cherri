@@ -1,0 +1,7 @@
+[
+  {"name":"main wins", "input":{"plainText":"Main", "parts":[{"text":"Other"}], "toolCalls":[]}, "expect":{"output":"Main"}},
+  {"name":"parts only", "input":{"plainText":"", "parts":[{"text":"One"},{"text":""},{"text":"Two"}], "toolCalls":[]}, "expect":{"output":"One\nTwo"}},
+  {"name":"no text", "input":{"plainText":"", "parts":[], "toolCalls":[]}, "expect":{"output":"EMPTY"}},
+  {"name":"empty parts", "input":{"plainText":"", "parts":[{"text":""}], "toolCalls":[]}, "expect":{"output":"EMPTY"}},
+  {"name":"tool pending", "input":{"plainText":"Draft", "parts":[{"text":"Other"}], "toolCalls":[{"name":"example"}]}, "expect":{"output":"TOOLS"}}
+]

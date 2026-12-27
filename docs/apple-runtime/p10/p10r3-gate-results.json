@@ -1,8 +1,8 @@
 {
   "milestone": "P10R4",
-  "timestamp": "2026-12-04T05:29:10.264392+00:00",
-  "sourceCommit": "06bc39dd245e7fafb4f641d6eb8035bec01b23cb",
-  "inputDependencyFingerprint": "25cb155310b584b9a2b74ce3dd0b7120bfa158957590011d21ea640120db4895",
+  "timestamp": "2026-12-27T12:27:24.989062+00:00",
+  "sourceCommit": "517e575bc25878926aefa94350ffef7af2c41853",
+  "inputDependencyFingerprint": "9b275aa3d36b35603802ad52a1e76b9d80b3a75161d794a549c6b07afd17dcd9",
   "verdict": "PARTIAL_WITH_EXTERNAL_BLOCKERS",
   "legacyVerdict": "P10R3_CORRECTIVE_PARTIAL_VERIFIED",
   "summary": {
@@ -25,7 +25,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r01_missing_runtime_dir_fails_closed tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.573,
+      "durationSeconds": 0.152,
       "outputSha256": "d10ffbd9f0faa72cd6837063279524e199b59fbc3d035051302a1e8dbc4b36ad",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -36,8 +36,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r02_corrupt_snapshot_checksum_failure tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.165,
-      "outputSha256": "d10ffbd9f0faa72cd6837063279524e199b59fbc3d035051302a1e8dbc4b36ad",
+      "durationSeconds": 0.142,
+      "outputSha256": "c3dc4ce80790d0a5a68dcff2d3009be59564c24dfe01144e0f6b50051e539cc3",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
     {
@@ -47,7 +47,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r03_macos26_manifest_in_macos27_dir_fails tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.163,
+      "durationSeconds": 0.138,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -58,7 +58,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r04_dropped_or_faked_shard_invariant_failure tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.161,
+      "durationSeconds": 0.146,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -69,7 +69,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r05_corrupt_or_missing_cherri_catalog_fails tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.16,
+      "durationSeconds": 0.166,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -80,7 +80,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r06_disposition_builder_producer_exists tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.164,
+      "durationSeconds": 0.143,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -91,7 +91,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r07_filter_signature_without_predicate_not_verified tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.163,
+      "durationSeconds": 0.142,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -102,8 +102,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R08_FilterTwoLevelAndOrRoundTrip -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 48.609,
-      "outputSha256": "13cc27bb1868efb04aa3467f1fb724f3287fdd31bac1883f2f2a7448dd7850b7",
+      "durationSeconds": 8.252,
+      "outputSha256": "816ed79a2be066c471223d99a59f2d7a4170fc5111847a3ad093de26416408d6",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -113,8 +113,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R09_FilterOperatorParsing -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.954,
-      "outputSha256": "0aafa418b0210152fed5f2996a4f7dd9c51d6072713417b429e7341fe63859ba",
+      "durationSeconds": 2.191,
+      "outputSha256": "dd3460a7d5ef787c41e22478419b4915f626223265beb406601e141f1d802b1b",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -124,8 +124,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R10_LimitAbsentSortOnly -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.977,
-      "outputSha256": "1b139a318c0cf7bc9416c8aef26b51fd85f6f09382df85733b7c111ddc0ec76f",
+      "durationSeconds": 4.078,
+      "outputSha256": "7d30604e6de4fd013b56f2b7d0bca4cd310c440bc9b69087740272112535bebb",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -135,8 +135,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R11_EditReminderInvalidDetail -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.048,
-      "outputSha256": "cd584816d4592538d241f61958a9aa2db6a97c3ecab36f702eccbbdfbd662a70",
+      "durationSeconds": 2.014,
+      "outputSha256": "507432636bb858469a76872c0569a63ef2569f5a4964adfe03b033a0b6214a43",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -146,8 +146,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R12_EditEventInvalidDetail -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.047,
-      "outputSha256": "31cea164d26ff01dfc99162148b08771775fb76c160fbe330a9cc06ebd0d7b35",
+      "durationSeconds": 2.517,
+      "outputSha256": "dc79c17a613015b40870642b5163cb15cb9bf32de6d30b2c9218329be4b7e3cb",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -157,8 +157,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R13_SetterModesAndDecompile -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.018,
-      "outputSha256": "502b95a53450d34fc0e6ce4b9a2db1fa05a5ffa2c32d28e78c97c8b299e5654d",
+      "durationSeconds": 2.19,
+      "outputSha256": "5682b90cf47e804317190cc7400b1520c9a3191d631b09d9b61287ef7dcb83b0",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -168,7 +168,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r14_residual_gaps_adjudication_integrity tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.162,
+      "durationSeconds": 0.16,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -179,7 +179,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r15_calendar_picker_requires_runtime_evidence tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.158,
+      "durationSeconds": 0.16,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -190,7 +190,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r16_output_type_mismatch_yields_partial tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.162,
+      "durationSeconds": 0.148,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -201,8 +201,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R17_FingerprintDriftOnEvidenceStatus -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.021,
-      "outputSha256": "a6bcd6036355ec7060d836eacd1a67db9b3b9f3e43355220a69f747fdcf58776",
+      "durationSeconds": 2.02,
+      "outputSha256": "41f42879bc67718ba35ec913ab653859bc8eaefebdc69153c58478a8266352c0",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -212,8 +212,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R18_SemanticVersionComparison -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.13,
-      "outputSha256": "e3a2feff5ce34d2b44fc68d32adc523f3255534914474b33a240a6a76f13f482",
+      "durationSeconds": 2.012,
+      "outputSha256": "67c992e2e18381beaada6138388814c004c2559c3621e7d815a8e14e41c7adfc",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -223,7 +223,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r19_os_availability_not_assumed_universal tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.161,
+      "durationSeconds": 0.134,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -234,8 +234,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R20_UnrepresentableValueRawActionFallback -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.972,
-      "outputSha256": "95fc71d604cc08f0bd3616bba3b3102a3577b55d33ae65789f65f0bbec17a2d0",
+      "durationSeconds": 3.537,
+      "outputSha256": "3f38cac324c00136f551a79865cb5f937a376ded8e598a0ac8901ab73f81659a",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -245,8 +245,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R21_HebrewEmojiUtf16Tokens -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.985,
-      "outputSha256": "13dc72e9dcbfdeba346cc69003e5dec7c7b6dc67fb75be1f29b264137de132e9",
+      "durationSeconds": 3.675,
+      "outputSha256": "1d3b82154e5add18949c6d953ba97988b2a6114a3f8912a71b36ec04461b9cc9",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -272,16 +272,16 @@
       "status": "PASS",
       "exitCode": 0,
       "historicalBaselineResult": "FAIL",
-      "historicalDiffSha256": "27827a32b465ca25bf3161d5c0c2b1f620a2f636b51ff4760dab5bd4814289b6",
-      "reviewedCommit": "9d6cb628f32f054f38d8a6ec18f8823be9935c3c",
-      "reviewSha256": "40b51af2c5ec8eb98c6bb1f1e6629ba43aaa9dcb730bbf0f00bb74bdd874f811",
+      "historicalDiffSha256": "89e1a55f5c469a931a3b80c1f375b5a36a6aac5843d30fa88f8f2ebc6e9ab72c",
+      "reviewedCommit": "15520f5a7121c5681f36e0fcfdd479fe8e29314b",
+      "reviewSha256": "f9a0ed2ff27dfcff8afdfc2114a5d5ceded46f6a85016d3e28943d39bd4067d4",
       "protectedFiles": [
         {
           "path": "ios/CherriUITests/CherriEditorUITests.swift",
           "baselineBlob": "1cb31feeb7e641e27f58d52e7e6822c11258c9a0",
-          "reviewedBlob": "e1208da1522fa37ee8530171b64da30f76241bd4",
+          "reviewedBlob": "510c4af199112f9f80305a22d459938f9df0b780",
           "baselineTestsRetained": 9,
-          "reviewedTests": 13
+          "reviewedTests": 14
         },
         {
           "path": "ios/CherriApp/Views/CodeEditorView.swift",
@@ -292,7 +292,7 @@
         }
       ],
       "scope": "Reviewed source preservation; iOS execution remains an independent gate",
-      "durationSeconds": 0.041,
+      "durationSeconds": 0.117,
       "command": "reviewed R23 baseline..HEAD, pinned blobs and working tree",
       "observations": [
         {
@@ -302,7 +302,7 @@
             "merge-base",
             "--is-ancestor",
             "76d722502e20db977e84a095444d0172442655b8",
-            "9d6cb628f32f054f38d8a6ec18f8823be9935c3c"
+            "15520f5a7121c5681f36e0fcfdd479fe8e29314b"
           ],
           "exitCode": 0,
           "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -314,7 +314,7 @@
             "--no-replace-objects",
             "merge-base",
             "--is-ancestor",
-            "9d6cb628f32f054f38d8a6ec18f8823be9935c3c",
+            "15520f5a7121c5681f36e0fcfdd479fe8e29314b",
             "HEAD"
           ],
           "exitCode": 0,
@@ -332,7 +332,7 @@
             "ios/CherriApp/Views/CodeEditorView.swift"
           ],
           "exitCode": 0,
-          "stdoutSha256": "27827a32b465ca25bf3161d5c0c2b1f620a2f636b51ff4760dab5bd4814289b6",
+          "stdoutSha256": "89e1a55f5c469a931a3b80c1f375b5a36a6aac5843d30fa88f8f2ebc6e9ab72c",
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -358,7 +358,7 @@
             "HEAD:docs/apple-runtime/p10/r23-protected-ios-review.json"
           ],
           "exitCode": 0,
-          "stdoutSha256": "40b51af2c5ec8eb98c6bb1f1e6629ba43aaa9dcb730bbf0f00bb74bdd874f811",
+          "stdoutSha256": "f9a0ed2ff27dfcff8afdfc2114a5d5ceded46f6a85016d3e28943d39bd4067d4",
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -393,12 +393,12 @@
             "--no-replace-objects",
             "ls-tree",
             "-z",
-            "9d6cb628f32f054f38d8a6ec18f8823be9935c3c",
+            "15520f5a7121c5681f36e0fcfdd479fe8e29314b",
             "--",
             "ios/CherriUITests/CherriEditorUITests.swift"
           ],
           "exitCode": 0,
-          "stdoutSha256": "5254db5b2bb8deb75c663ec1801f8fc6041d8064659bb8575ebbd164cf3e7144",
+          "stdoutSha256": "fbd5f899447b06916eddbfe82d72ee0e00af602f1abfc458d1622d43ea9ca2bc",
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -407,10 +407,10 @@
             "--no-replace-objects",
             "cat-file",
             "blob",
-            "e1208da1522fa37ee8530171b64da30f76241bd4"
+            "510c4af199112f9f80305a22d459938f9df0b780"
           ],
           "exitCode": 0,
-          "stdoutSha256": "ba9d148b569710d83addc55b32160fe110eb8da7ce9ed641fe44a17dd6236c69",
+          "stdoutSha256": "6857e9098f67fb5dfcfb15a74fccb3f81b0945ab0efd378358a77bdcdb3f6092",
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -424,7 +424,7 @@
             "ios/CherriUITests/CherriEditorUITests.swift"
           ],
           "exitCode": 0,
-          "stdoutSha256": "5254db5b2bb8deb75c663ec1801f8fc6041d8064659bb8575ebbd164cf3e7144",
+          "stdoutSha256": "fbd5f899447b06916eddbfe82d72ee0e00af602f1abfc458d1622d43ea9ca2bc",
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -433,10 +433,10 @@
             "--no-replace-objects",
             "cat-file",
             "blob",
-            "e1208da1522fa37ee8530171b64da30f76241bd4"
+            "510c4af199112f9f80305a22d459938f9df0b780"
           ],
           "exitCode": 0,
-          "stdoutSha256": "ba9d148b569710d83addc55b32160fe110eb8da7ce9ed641fe44a17dd6236c69",
+          "stdoutSha256": "6857e9098f67fb5dfcfb15a74fccb3f81b0945ab0efd378358a77bdcdb3f6092",
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
@@ -459,7 +459,7 @@
             "--no-replace-objects",
             "ls-tree",
             "-z",
-            "9d6cb628f32f054f38d8a6ec18f8823be9935c3c",
+            "15520f5a7121c5681f36e0fcfdd479fe8e29314b",
             "--",
             "ios/CherriApp/Views/CodeEditorView.swift"
           ],
@@ -482,7 +482,7 @@
           "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
       ],
-      "outputSha256": "1e93c6e6b6c1615168ba2a95586809b9f0a3e81ffc4edb83f277fbef2ea1b9a9"
+      "outputSha256": "70051f873404f5af26d61007f5a32c9bb11e9d0f84dfd528b683c508aca27905"
     },
     {
       "id": "R24",
@@ -491,7 +491,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r24_toolkit_entities_and_config_excluded tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.167,
+      "durationSeconds": 0.155,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -502,8 +502,8 @@
       "tier": "STATIC_CONTRACT",
       "command": "go test -run TestP10R_R25_ActionCatalogAndGoBridgeExport -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.953,
-      "outputSha256": "77999aa7cadc28be787d4c1f70dee73cc6a5e9acc0332c113397f61bbf385963",
+      "durationSeconds": 3.473,
+      "outputSha256": "046be61f35a8a7bca095db452ded759cbb03d9f9718996147508c14836c2d2a2",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -513,8 +513,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R26_ProvenanceRegistryIntegrity -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.296,
-      "outputSha256": "e2cc2760017405d1a4781ff6c660e19cb48b90bf2dee87f73b77fb6c69c25078",
+      "durationSeconds": 2.666,
+      "outputSha256": "3524e924b112adb1899362e46305f491f0665f597261fbc4dd71963c43da2487",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -524,7 +524,7 @@
       "tier": "PRODUCTION_PATH",
       "command": "python -m unittest -k test_r27_missing_serializer_classification tools/shortcut-runtime/tests/test_runtime_extraction.py",
       "exitCode": 0,
-      "durationSeconds": 0.165,
+      "durationSeconds": 0.138,
       "outputSha256": "fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5",
       "sourceFile": "tools/shortcut-runtime/tests/test_runtime_extraction.py"
     },
@@ -535,8 +535,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R_R28_AcceptanceSuiteCompleteness -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.164,
-      "outputSha256": "a8906090b6666a3f1fc7abc85b5222d0d1f4595398761d122d41a19c5b625a1f",
+      "durationSeconds": 1.852,
+      "outputSha256": "7b248cdc9ab562ffdc7f5eac18de65197f834a2a957171c6a218713dcc11a943",
       "sourceFile": "p10r_acceptance_test.go"
     },
     {
@@ -546,8 +546,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A01_ManifestCompilerShaNonExistentInGitFails -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.018,
-      "outputSha256": "ac1620c97dfdc866cd519c2d783215fc27f6ca1cdf85fee1751d55347861d590",
+      "durationSeconds": 2.09,
+      "outputSha256": "dea9f7091a2e96d8163c9e851115947f267e1c28baae5be47e03ad98f75f3426",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -557,8 +557,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A02_StaleDocsFingerprintRejected -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.079,
-      "outputSha256": "bf894d785bc4ab37fd4d3a8cacfe78c00b536828cef1d0471d7aff92a5e8aedb",
+      "durationSeconds": 2.213,
+      "outputSha256": "0ad6f7a80231c0d7d7631cfe2c9da30aba877bc44bf1a1a4d0e2e51704ce0067",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -568,8 +568,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A03_SourceSelectorFailsClosedOnMissing27 -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 4.995,
-      "outputSha256": "e0cc12a65ea6d73fae61ec4e5e28ab62087a09202e7b3b1360fc9ab1163cce61",
+      "durationSeconds": 2.448,
+      "outputSha256": "e2741c3671537bc2e461d3bf912740b9c7e6b080e3c486d8c56dd0d1dd128e1f",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -579,8 +579,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A04_LegitimateEmpty27GapsPreserved -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.113,
-      "outputSha256": "c8314fb8e5762f39644e6e018da1af187b7a6f9cd5398c37b6dd7f38dd98d18a",
+      "durationSeconds": 1.93,
+      "outputSha256": "3d0198dfd1adedea147d415b33a41a0b11c43597d9bcc1de0d1dc8c06f054703",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -590,8 +590,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A05_ManifestVersionCheckRejectsMismatch -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.172,
-      "outputSha256": "4d268adedcb40db28fbb824b7f62fcd5e25681750646e9dfe36905b4af746da7",
+      "durationSeconds": 2.017,
+      "outputSha256": "26732c7ce707b3ea0a2e31970a139ee43dc63ce39c382cdb061f884cc4f7d3b2",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -601,8 +601,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A06_ShardSummaryIntegrity -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.009,
-      "outputSha256": "05a34630b9fc30b071b41006653985045a66d9c7fc139fec4875a34857bca882",
+      "durationSeconds": 1.671,
+      "outputSha256": "f9b354237608a469f5b810408b15f189e9f78f55e4be1b3020be744d37243682",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -612,8 +612,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A07_UnassessedOutputDowngradesVerifiedStatus -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.062,
-      "outputSha256": "a6301428830bf4ad49cd0d1fed3f560d97a4f26db838934f98495edbaafa6a12",
+      "durationSeconds": 1.758,
+      "outputSha256": "2c124cff1816ce16070c4468c646a6108d7166ce5872c29e7ac23c5050c71d52",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -623,8 +623,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A08_DispositionCodePathVerification -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.956,
-      "outputSha256": "d71815c0d8edd76266d850d61c2aa1ff064fd08142665d48b69339d71bd549a8",
+      "durationSeconds": 3.212,
+      "outputSha256": "623927ee14d2f6253d36a823d1a75f3602857a8d49f8c97a2d472553210a4c5c",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -634,8 +634,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A09_UnknownPredicateOperatorFailsClosed -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.987,
-      "outputSha256": "8a2bd1f76ec2749474e69eebeb1ee1a260533c177234d09d821b382535161147",
+      "durationSeconds": 1.743,
+      "outputSha256": "ad63f46b03ffbd5cd16ade7f3f295b840d1732859e5754d3942e387ca5a7690b",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -645,8 +645,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A10_MalformedFilterPredicatesFailsClosed -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.947,
-      "outputSha256": "0a5d87b286b0bf17358814585eea959cde8f570782e6da9f300c7770c1c75293",
+      "durationSeconds": 1.871,
+      "outputSha256": "69fd91845ba6db738d3a3dcc2f19230a144a05bedbcc1c011b91ddc71a2b5cd9",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -656,8 +656,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A11_InvalidReminderDetailFailsUnderRemoveAndSet -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.0,
-      "outputSha256": "a9c48243cc24b63b39d0892004a3ec3dfda2619a102a1454371750a34785dedf",
+      "durationSeconds": 1.329,
+      "outputSha256": "154738c06f68895dd129d1fe133d7fb71c3d96682bc844e5916f363d3232068a",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -667,8 +667,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A12_InvalidEventDetailFailsUnderRemoveAndSet -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.955,
-      "outputSha256": "7c8dd66412fbd902464a7c61889660379e84dedfc1a70e03f175b83f8739874b",
+      "durationSeconds": 1.535,
+      "outputSha256": "c7ed1b086b6b6b561fb546a91736f80c1a0ab71331067a5911a83f13c4a4a84e",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -678,8 +678,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A13_UnknownSetterModeFailsClosed -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.001,
-      "outputSha256": "a08149bdfeeaec27e889ecba56e6e508868f47b877d4eec42b526422f9cf775f",
+      "durationSeconds": 1.458,
+      "outputSha256": "b82e971687cf207558e19ddcf535d797240866f9e97e1c74a14fcb62128aba92",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -689,8 +689,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A14_RemoveSpecifiedValueEmission -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.881,
-      "outputSha256": "59be1639c33f2719c9b4d2720b0effd245f143ba056f2545a4dac404d2b2cfa9",
+      "durationSeconds": 2.939,
+      "outputSha256": "ae6cf5fb5eca1fea8be3eb0d0ee81042338d821e44abed3fd5b1ba336ddf42a7",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -700,8 +700,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A15_SemanticVersionCompilerCheck -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.995,
-      "outputSha256": "9ddba46036e390e039467d378362e702899a2be88b86c98e54b9c4bbf630d9ab",
+      "durationSeconds": 1.611,
+      "outputSha256": "0a622b8b3c40c4c0e95fc9cd85fb47c905a6b5a9e59ea9ec6fc35b4dc6ac061e",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -711,8 +711,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A16_HebrewEmojiUtf16Offset -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.89,
-      "outputSha256": "18bd6ec01ea0edefbe05af20c8d98754c20ec37bf43c4c66c35231cbc67816cb",
+      "durationSeconds": 3.842,
+      "outputSha256": "dc52534afdf2dbddb8c3b28644a25fb4a2320b0c9b7039b370792e42aa85436f",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -722,8 +722,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A17_RawActionFallbackLossless -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.986,
-      "outputSha256": "392df65ea8f7e1936d94b02a7b990cdaafe46d9f100032389dce4d883de0d368",
+      "durationSeconds": 3.15,
+      "outputSha256": "cb0dbd8b659a34a7b5b39eeef5f07e2d15ffa26e5b2d5f817a38d4d13d4e8dc0",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -733,8 +733,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A18_FakeFirstForkCommitDetected -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.221,
-      "outputSha256": "d3de027540b2b03129e9593bce17ddca4406d5c12c1e7b01a113c4474cf30ea9",
+      "durationSeconds": 2.488,
+      "outputSha256": "3303acb22026e284b408f5b28557802a3f38014c7a2193ae300328095d9ffe68",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -744,8 +744,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A19_AggregateGateFailsOnMissingTest -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.181,
-      "outputSha256": "c436e54d91719fff5ed133b2c7d662ca910590c467137ee32be7da6c9d68a235",
+      "durationSeconds": 1.71,
+      "outputSha256": "bfe79f3d73f5f7759a450aa6029f6d7c0490a3d5677de50b5a0f07139703000f",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -755,8 +755,8 @@
       "tier": "STATIC_CONTRACT",
       "command": "go test -run TestP10R2_A20_IOSPaletteActionCoverage -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.928,
-      "outputSha256": "45847d40a45454c5739e583d9c23d75d2497f6607f5135bb4df7f2bde57250e2",
+      "durationSeconds": 1.479,
+      "outputSha256": "016d240439f2a77f15b36968eda89492b882d4cb4159d57937150fdca00931d7",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -766,8 +766,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A21_DerivedArtifactTamperingFails -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.965,
-      "outputSha256": "715634488494ce3f488c9192a63de732814ddda198ab6678c6cfde5707e3f79c",
+      "durationSeconds": 1.297,
+      "outputSha256": "34a15cbcdcad62a2d0af547403d943be18b92c2c23ddb23bad7e192674553ff0",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -777,8 +777,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A22_EmptyShardSummaryRejection -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.963,
-      "outputSha256": "be87b28bfb48c62609a9c04521bbfcff036b73e3323d1eeb43cc6f13b497d4f4",
+      "durationSeconds": 1.357,
+      "outputSha256": "37883ab406e8aa9eb0f31ae563b4f3819e7f65f42fb3b820ee29c4e7ff3f9f79",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -788,8 +788,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A23_MacOnlyFlagPreserved -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 2.007,
-      "outputSha256": "8c3e354e963f3bbe43f012f552a840790b7e86c52980b0dd3a75f82745bbde10",
+      "durationSeconds": 1.33,
+      "outputSha256": "587d419abab2302d090a530b5fb9e7fb49d764a3971acd42bea4e83496babe7b",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -799,8 +799,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A24_ToolKitConfigExcludedFromUserActions -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.907,
-      "outputSha256": "46c3b14018aee063c13b2c58802bbdf5b002b83f43993c89c15281e1f1917ea9",
+      "durationSeconds": 1.56,
+      "outputSha256": "28d69dd4c1a079911ef0196186e308cf4f238b09d19c6b7c8478961d5cf991f5",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -810,8 +810,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A25_SchemaFingerprintDriftDetection -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.928,
-      "outputSha256": "c11d6801649e51e1beba21fc005a75bbc16331e687d6bdf5643f1a0083d82e20",
+      "durationSeconds": 1.408,
+      "outputSha256": "aa0d313eb917d36a3ff77989a4b3f0e181e626ad1781ab7bf03467fc54dd62ad",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -821,8 +821,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A26_ThirdPartyAppIntentConditional -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.969,
-      "outputSha256": "1c0268c2eb5dbffc03999a0c5ce35fe6cfb30f75004891212d988b73842552c0",
+      "durationSeconds": 1.592,
+      "outputSha256": "f68fa8bc05c3c2ba44264da8f7be5e2ce9b0d3c5568ffc5227c025d812e154d2",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -832,8 +832,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A27_ExistingFixturesUnbroken -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 3.132,
-      "outputSha256": "f3b8e2f7b0af854d097f8e9bc4d3f2046b3fb88b5b750af16278ed66c688fd40",
+      "durationSeconds": 3.39,
+      "outputSha256": "dec6825dfd90114d3611fd4b2a86f9a6072ef0424b766d8b9cccc570843beba0",
       "sourceFile": "p10r2_adversarial_test.go"
     },
     {
@@ -843,8 +843,8 @@
       "tier": "PRODUCTION_PATH",
       "command": "go test -run TestP10R2_A28_FullReleaseTupleStructure -count=1 -v .",
       "exitCode": 0,
-      "durationSeconds": 1.944,
-      "outputSha256": "79a3203a45d45c82f09c5a075cd15381bd554dca5abb4be0a10014247c0919ca",
+      "durationSeconds": 3.881,
+      "outputSha256": "6195db82f9e8003d62c4fa879f2f205dc14ccb3b8f5160ad3ac4ac9c37539ae3",
       "sourceFile": "p10r2_adversarial_test.go"
     }
   ]

@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/schema"
+	"github.com/electrikmilk/cherri/internal/testfixture"
 	"howett.net/plist"
 )
 
@@ -43,7 +44,7 @@ func TestAppleBuiltinTrelloCatalog(t *testing.T) {
 		t.Fatal("incorrect native observation scope")
 	}
 	for _, source := range fixture.Source.Files {
-		b, err := readHistoricalFixture(source.Path)
+		b, err := testfixture.Archived(source.Path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -338,51 +339,18 @@ func TestAppleBuiltinTrelloUnknownNativeShapesStayLossless(t *testing.T) {
 }
 
 func TestAppleBuiltinTrelloRetainedNativeStates(t *testing.T) {
-	dir := "docs/apple-runtime/evidence/builtins-trello-20261205/native-state-01/"
-	var receipt struct {
-		Commands []struct {
-			Name string
-			Exit *int
-		}
-		Files map[string]struct {
-			Bytes  int64
-			SHA256 string
-		}
-	}
-	b, err := os.ReadFile(dir + "receipt.json")
+	var receipt, b, err = readRetainedNativeStates(trelloNativeDir, os.DirFS(trelloNativeDir))
 	if err != nil {
-		t.Fatal(err)
-	}
-	if err = json.Unmarshal(b, &receipt); err != nil {
 		t.Fatal(err)
 	}
 	if len(receipt.Commands) != 2 || len(receipt.Files) != 10 {
 		t.Fatal("incomplete producer command or artifact receipt")
-	}
-	for _, c := range receipt.Commands {
-		if c.Exit == nil || *c.Exit != 0 {
-			t.Fatalf("native evidence producer did not finish: %s", c.Name)
-		}
-	}
-	for name, pin := range receipt.Files {
-		raw, err := readHistoricalFixture(dir + name)
-		if err != nil {
-			t.Fatal(err)
-		}
-		h := sha256.Sum256(raw)
-		if int64(len(raw)) != pin.Bytes || hex.EncodeToString(h[:]) != pin.SHA256 {
-			t.Fatalf("original artifact changed: %s", name)
-		}
 	}
 	var states []struct {
 		Name, Identifier, Error string
 		IsMissing               bool
 		Submitted, Serialized   map[string]any
 		Validity                map[string]bool
-	}
-	b, err = os.ReadFile(dir + "native-output.json")
-	if err != nil {
-		t.Fatal(err)
 	}
 	if err = json.Unmarshal(b, &states); err != nil {
 		t.Fatal(err)

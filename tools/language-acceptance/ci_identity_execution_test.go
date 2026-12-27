@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"sort"
 	"strconv"
 	"strings"
@@ -430,17 +431,23 @@ func ciTestBuildBinary(t *testing.T, root, output, packagePath string) []byte {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
-	command := exec.CommandContext(ctx, "go", "build", "-buildvcs=true", "-trimpath", "-o", output, packagePath)
+	// An inherited GOTOOLCHAIN can make the PATH launcher verify a toolchain
+	// module even though this fixture intentionally has no proxy or sum database.
+	goTool := "go"
+	if goroot := runtime.GOROOT(); goroot != "" {
+		goTool = filepath.Join(goroot, "bin", "go")
+	}
+	command := exec.CommandContext(ctx, goTool, "build", "-buildvcs=true", "-trimpath", "-o", output, packagePath)
 	command.Dir = root
 	command.WaitDelay = 2 * time.Second
 	for _, entry := range os.Environ() {
 		key := strings.SplitN(entry, "=", 2)[0]
-		if strings.HasPrefix(key, "GIT_") || key == "GOFLAGS" || key == "GOWORK" || key == "GOOS" || key == "GOARCH" || key == "CGO_ENABLED" || key == "GOPROXY" || key == "GOSUMDB" {
+		if strings.HasPrefix(key, "GIT_") || key == "GOTOOLCHAIN" || key == "GOFLAGS" || key == "GOWORK" || key == "GOOS" || key == "GOARCH" || key == "CGO_ENABLED" || key == "GOPROXY" || key == "GOSUMDB" {
 			continue
 		}
 		command.Env = append(command.Env, entry)
 	}
-	command.Env = append(command.Env, "GOWORK=off", "GOFLAGS=", "GOOS=linux", "GOARCH=arm64", "CGO_ENABLED=0", "GOPROXY=off", "GOSUMDB=off", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL="+os.DevNull)
+	command.Env = append(command.Env, "GOTOOLCHAIN=local", "GOWORK=off", "GOFLAGS=", "GOOS=linux", "GOARCH=arm64", "CGO_ENABLED=0", "GOPROXY=off", "GOSUMDB=off", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_GLOBAL="+os.DevNull)
 	outputBytes, err := command.CombinedOutput()
 	if err != nil {
 		t.Fatalf("owned no-network binary fixture failed: %v: %s", err, outputBytes)

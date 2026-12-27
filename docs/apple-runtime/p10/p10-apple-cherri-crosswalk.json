@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
-  "sourceCommit": "510e35e41a3c76da5bd3a542ee15085dfca29098",
-  "inputDependencyFingerprint": "75ea17fa9dd1dabb5402b57f1fc11964ac54da5dcd6b130c743160d8c4e1e018",
+  "sourceCommit": "517e575bc25878926aefa94350ffef7af2c41853",
+  "inputDependencyFingerprint": "9b275aa3d36b35603802ad52a1e76b9d80b3a75161d794a549c6b07afd17dcd9",
   "denominators": {
     "appleRuntimeDiscoveredTotal": 2396,
     "appleEligibleUserFacingTotal": 1527,
@@ -19,19 +19,19 @@
     "appleExcludedConfigOnlyIdentifiers": 29,
     "appleExcludedNonRunnableIdentifiers": 596,
     "appleExcludedThirdPartyDependencyIdentifiers": 27,
-    "cherriCatalogTotalEntries": 722,
-    "cherriCallableActions": 714,
+    "cherriCatalogTotalEntries": 948,
+    "cherriCallableActions": 940,
     "cherriCompilerConstructs": 8,
-    "uniqueIdentifiersInCherriCatalog": 603,
-    "uniqueCallableIdentifiersInCherriCatalog": 595,
+    "uniqueIdentifiersInCherriCatalog": 806,
+    "uniqueCallableIdentifiersInCherriCatalog": 799,
     "uniqueConstructIdentifiersInCherriCatalog": 8,
-    "sharedCallableIdentifiersCount": 82,
-    "aliasCallableActionsOverSharedIdentifiers": 119,
+    "sharedCallableIdentifiersCount": 93,
+    "aliasCallableActionsOverSharedIdentifiers": 141,
     "cherriPureOriginalEntries": 441,
     "cherriPurePlusPackEntries": 487,
     "cherriPackDeclarativeAddedOrAliasedEntries": 46,
     "cherriP10OnlyGoRequiredEntries": 2,
-    "cherriLaterForkCatalogEntries": 217,
+    "cherriLaterForkCatalogEntries": 443,
     "cherriRequiresAppIntentDescriptorEntries": 12
   },
   "coveredPartialReasonBreakdown": {
@@ -45,13 +45,13 @@
   "historicalDiscrepancyNote": {
     "earlierTextClaim": "100 MISSING_HIGH_PRIORITY + 1037 MISSING_LOW_PRIORITY; or 2482 / 1613 double-counting DEFERRED_NO_EVIDENCE",
     "authoritativeLedgerTruth": "2396 total = 1527 eligible (487 ELIGIBLE_USER_FACING + 1040 ELIGIBLE_APP_INTENT) + 869 excluded/deferred (including 86 DEFERRED_NO_EVIDENCE); 97 NEW_NATIVE_ACTION + 1040 MISSING_APP_INTENT_DESCRIPTOR = 1137 uncovered eligible",
-    "explanation": "1) DEFERRED_NO_EVIDENCE (86 records) is already part of the 869 non-eligible records (596 EXCLUDED_NONRUNNABLE + 131 EXCLUDED_HIDDEN_INTERNAL + 86 DEFERRED_NO_EVIDENCE + 29 EXCLUDED_CONFIG_ONLY + 27 EXCLUDED_THIRD_PARTY_DEPENDENCY = 869; 1527 + 869 = 2396). Adding 86 again to 2396 (2482) or to 1527 (1613) is a double-counting error. 2) The current 722 Cherri catalog entries map to 603 unique ShortcutIdentifiers (595 callable identifiers and 8 construct identifiers), with 119 additional callable aliases sharing 82 identifiers. These current compiler counts are distinct from the preserved historical Apple extraction ledger."
+    "explanation": "1) DEFERRED_NO_EVIDENCE (86 records) is already part of the 869 non-eligible records (596 EXCLUDED_NONRUNNABLE + 131 EXCLUDED_HIDDEN_INTERNAL + 86 DEFERRED_NO_EVIDENCE + 29 EXCLUDED_CONFIG_ONLY + 27 EXCLUDED_THIRD_PARTY_DEPENDENCY = 869; 1527 + 869 = 2396). Adding 86 again to 2396 (2482) or to 1527 (1613) is a double-counting error. 2) The current 948 Cherri catalog entries map to 806 unique ShortcutIdentifiers (799 callable identifiers and 8 construct identifiers), with 141 additional callable aliases sharing 93 identifiers. These current compiler counts are distinct from the preserved historical Apple extraction ledger."
   },
   "reconciliationFormula": {
     "appleDiscoveryEquation": "2396 discovered = 1527 eligible user-facing (487 ELIGIBLE_USER_FACING + 1040 ELIGIBLE_APP_INTENT) + 869 excluded/deferred (596 EXCLUDED_NONRUNNABLE + 131 EXCLUDED_HIDDEN_INTERNAL + 86 DEFERRED_NO_EVIDENCE + 29 EXCLUDED_CONFIG_ONLY + 27 EXCLUDED_THIRD_PARTY_DEPENDENCY)",
     "appleCoverageEquation": "1527 eligible user-facing = 390 COVERED_PARTIAL unique Apple identifiers (0 COVERED_VERIFIED: 313 outputTypeConcordance=UNASSESSED + 77 outputTypeConcordance=DIFFERS) + 1137 uncovered eligible Apple identifiers (97 NEW_NATIVE_ACTION + 1040 MISSING_APP_INTENT_DESCRIPTOR)",
-    "cherriToAppleMappingEquation": "722 Cherri catalog entries (714 callable actions + 8 compiler constructs) map to 603 unique ShortcutIdentifiers in the CLI catalog (595 unique callable identifiers + 8 construct identifiers = 603 unique identifiers; the retained Apple ledger separately records 390 COVERED_PARTIAL and 0 COVERED_VERIFIED identifiers), with 119 additional callable variant/alias actions sharing 82 identifiers (595 + 119 = 714 callables; 714 + 8 = 722).",
-    "pureToPackToP10Equation": "722 current P10 catalog entries = 441 names from Pure Original at bcc0095754e2cc0baaeb4d93dae172b8153b4716 + 48 additional names supported by Pure+Pack at 141b9cc96cf1df3f9d1593548dc49ae8a46a256a + 233 further P10 names. Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution."
+    "cherriToAppleMappingEquation": "948 Cherri catalog entries (940 callable actions + 8 compiler constructs) map to 806 unique ShortcutIdentifiers in the CLI catalog (799 unique callable identifiers + 8 construct identifiers = 806 unique identifiers; the retained Apple ledger separately records 390 COVERED_PARTIAL and 0 COVERED_VERIFIED identifiers), with 141 additional callable variant/alias actions sharing 93 identifiers (799 + 141 = 940 callables; 940 + 8 = 948).",
+    "pureToPackToP10Equation": "948 current P10 catalog entries = 441 names from Pure Original at bcc0095754e2cc0baaeb4d93dae172b8153b4716 + 48 additional names supported by Pure+Pack at 141b9cc96cf1df3f9d1593548dc49ae8a46a256a + 459 further P10 names. Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution."
   },
   "ledgerStatusBreakdown": {
     "DEFERRED_NO_EVIDENCE": 86,
@@ -151,9 +151,27 @@
       "generateKeyPoints",
       "generateSummary"
     ],
+    "com.apple.mobileslideshow.EnhanceIntent": [
+      "enhancePhotos",
+      "unenhancePhotos"
+    ],
+    "com.apple.mobileslideshow.FavoriteAssetsIntent": [
+      "favoritePhotos",
+      "unfavoritePhotos"
+    ],
+    "com.apple.mobileslideshow.HideAssetsIntent": [
+      "hidePhotos",
+      "unhidePhotos"
+    ],
     "com.apple.mobiletimer-framework.MobileTimerIntents.MTToggleAlarmIntent": [
       "turnOffAlarm",
       "turnOnAlarm"
+    ],
+    "is.workflow.actions.additemtolist": [
+      "addItemToList",
+      "addListItem",
+      "insertListItem",
+      "prependListItem"
     ],
     "is.workflow.actions.addmusictoupnext": [
       "playLater",
@@ -182,7 +200,9 @@
     ],
     "is.workflow.actions.appendnote": [
       "appendNote",
-      "appendTextToNote"
+      "appendNoteSection",
+      "appendTextToNote",
+      "prependNoteSection"
     ],
     "is.workflow.actions.askllm": [
       "askChatGPT",
@@ -209,6 +229,10 @@
       "date",
       "getHolidayDate"
     ],
+    "is.workflow.actions.dictionary": [
+      "dictionary",
+      "dictionaryValue"
+    ],
     "is.workflow.actions.display.always-on.set": [
       "setAlwaysOnDisplay",
       "toggleAlwaysOnDisplay"
@@ -218,7 +242,8 @@
       "DNDOn",
       "setFocusMode",
       "toggleDND",
-      "toggleFocusMode"
+      "toggleFocusMode",
+      "turnFocusOff"
     ],
     "is.workflow.actions.documentpicker.open": [
       "getFile",
@@ -233,6 +258,15 @@
       "fileRequest",
       "formRequest",
       "jsonRequest"
+    ],
+    "is.workflow.actions.dropbox.appendfile": [
+      "appendDropboxFile",
+      "appendToDropboxFile",
+      "prependDropboxFile"
+    ],
+    "is.workflow.actions.dropbox.open": [
+      "getDropboxFile",
+      "selectDropboxFile"
     ],
     "is.workflow.actions.dropbox.savefile": [
       "saveToDropbox",
@@ -260,6 +294,10 @@
       "filterNotes",
       "filterNotesNative"
     ],
+    "is.workflow.actions.filter.vpns": [
+      "filterVPNs",
+      "findVPNs"
+    ],
     "is.workflow.actions.flashlight": [
       "flashlightOff",
       "flashlightOn",
@@ -275,6 +313,10 @@
       "getBatteryLevel",
       "getChargeLimit",
       "isCharging"
+    ],
+    "is.workflow.actions.getcurrentapp": [
+      "getCurrentApp",
+      "getVisibleApps"
     ],
     "is.workflow.actions.getipaddress": [
       "getExternalIP",
@@ -327,7 +369,9 @@
     ],
     "is.workflow.actions.location": [
       "currentLocation",
-      "location"
+      "homeLocation",
+      "location",
+      "workLocation"
     ],
     "is.workflow.actions.lowpowermode.set": [
       "setLowPowerMode",
@@ -390,9 +434,20 @@
       "run",
       "runSelf"
     ],
+    "is.workflow.actions.scanbarcode": [
+      "scanBarcode",
+      "scanCode",
+      "scanCodeInImage"
+    ],
     "is.workflow.actions.setters.contacts": [
       "removeContactDetail",
       "updateContact"
+    ],
+    "is.workflow.actions.setvolume": [
+      "setAlarmVolume",
+      "setAlertVolume",
+      "setRingtoneVolume",
+      "setVolume"
     ],
     "is.workflow.actions.shownote": [
       "openNote",
@@ -433,6 +488,10 @@
     "is.workflow.actions.urlencode": [
       "urlDecode",
       "urlEncode"
+    ],
+    "is.workflow.actions.vpn.get": [
+      "getCurrentVPN",
+      "getVPN"
     ],
     "is.workflow.actions.wifi.set": [
       "setWifi",

@@ -234,18 +234,19 @@ func TestEditorContractActualProductionEvidence(t *testing.T) {
 	selected.CaseCount = len(selected.Cases)
 	runner := NewRunner()
 	runner.artifactDir = os.Getenv("CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT")
-	var unavailable []string
+	_, swiftErr := exec.LookPath("swiftc")
+	missingSwift := swiftErr != nil && os.Getenv("CHERRI_EDITOR_REQUIRE_SWIFT") != "1"
 	for _, id := range editorContractSortedIDs() {
 		t.Run(id, func(t *testing.T) {
 			before := len(runner.records)
 			runner.runEditorContract(id)
 			result := runner.results[id]
 			if editorContracts.Scenarios[id].SwiftProbe != "" {
-				if _, missing := exec.LookPath("swiftc"); missing != nil && os.Getenv("CHERRI_EDITOR_REQUIRE_SWIFT") != "1" {
-					if result.Status != "NOT_RUN" || len(runner.records) != before {
-						t.Fatal("unavailable Swift produced a local pass")
+				if missingSwift {
+					if result.Status != "NOT_RUN" || len(runner.records) != before ||
+						result.Detail != "actual portable Swift compiler unavailable; no full local editor tier executed" {
+						t.Fatalf("unexpected result without Swift: %+v", result)
 					}
-					unavailable = append(unavailable, id)
 					t.Skip(result.Detail)
 				}
 			}
@@ -395,19 +396,25 @@ func TestEditorContractActualProductionEvidence(t *testing.T) {
 	contracts := &ContractsSet{Acceptance: selected, Repair: &RepairContractFile{}, Gates: &GatesContractFile{}}
 	manifest := &EvidenceManifest{SchemaVersion: "1", ImplementationSHA: runner.implSHA, Records: runner.records}
 	report, err := ValidateEvidenceManifest(manifest, contracts, "local")
-	if len(unavailable) > 0 {
-		if report == nil || err == nil || report.ClosureComplete || report.PassedCases != 0 || report.FailedCases != len(unavailable) || report.SkippedCases != 5-len(unavailable) {
-			t.Fatalf("missing Swift probes must leave only their own local tiers unsatisfied: %+v %v", report, err)
+	if report == nil || report.TotalCases != 5 || report.PassedCases != 0 || report.ClosureComplete {
+		t.Fatalf("editor evidence escaped local scope: %+v %v", report, err)
+	}
+	// Missing local Swift evidence must fail validation for E05 and E06.
+	// Only the other three scenarios are waiting solely for an external tier.
+	if missingSwift {
+		want := []string{"requirement E05 has unsatisfied local tier", "requirement E06 has unsatisfied local tier"}
+		got := append([]string(nil), report.ValidationErrors...)
+		sort.Strings(got)
+		if err == nil || report.FailedCases != 2 || report.SkippedCases != 3 || len(runner.records) != 3 || !reflect.DeepEqual(got, want) {
+			t.Fatalf("missing Swift must fail both local probes: %+v %v", report, err)
 		}
-		for _, id := range unavailable {
+		for _, id := range []string{"E05", "E06"} {
 			if p15VerificationResult(t, report, id).Status != "FAILED" {
 				t.Fatalf("missing Swift probe accepted for %s", id)
 			}
 		}
-		t.Skipf("swiftc unavailable for %v, cannot verify complete local editor manifest", unavailable)
-	}
-	if err != nil || report.PassedCases != 0 || report.FailedCases != 0 || report.SkippedCases != 5 || report.ClosureComplete {
-		t.Fatalf("editor evidence escaped local scope: %+v %v", report, err)
+	} else if err != nil || report.FailedCases != 0 || report.SkippedCases != 5 || len(runner.records) != 5 {
+		t.Fatalf("incomplete local editor evidence: %+v %v", report, err)
 	}
 	auditPath := filepath.Join(t.TempDir(), "audit.json")
 	if err = writeExecutionAudit(runner, all, auditPath); err != nil {

@@ -5,9 +5,36 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 )
+
+func TestApprovedFrontendCombinedBudget(t *testing.T) {
+	var tests = approvedFrontendScenario.TestNames
+	if len(tests) != 23 {
+		t.Fatalf("expected 23 BRG33 tests, got %d", len(tests))
+	}
+	var reordered = slices.Clone(tests)
+	reordered[0], reordered[1] = reordered[1], reordered[0]
+	for _, tc := range []struct {
+		name      string
+		selection []string
+		want      time.Duration
+	}{
+		{"complete", tests, 8 * time.Minute},
+		{"single", tests[:1], 3 * time.Minute},
+		{"prefix", tests[:22], 3 * time.Minute},
+		{"reordered", reordered, 3 * time.Minute},
+		{"extra", append(slices.Clone(tests), f01RequiredTests[0]), 3 * time.Minute},
+		{"unrelated", f01RequiredTests[:2], 3 * time.Minute},
+	} {
+		if got := productionTestTimeout(tc.selection); got != tc.want {
+			t.Errorf("%s selection got %v, want %v", tc.name, got, tc.want)
+		}
+	}
+}
 
 func TestP15BRG33ProductionEvidence(t *testing.T) {
 	all, err := LoadAllContracts("", "", "")

@@ -25,8 +25,10 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
     def test_current_profile_preserves_the_complete_historical_authority_map(self):
         supplement.validate_authority_profile(self.value)
         self.assertEqual(self.value["schema"], "cherri-native-complete-supplement-fixture/2")
-        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-navigation-debug/1")
-        self.assertEqual(supplement.VISUAL_AUTHORITY_PROFILE, "cherri-native-supplement-visual-source-maps/1")
+        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-analysis-warnings/1")
+        self.assertEqual(supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, "cherri-native-supplement-navigation-debug/1")
+        self.assertEqual(supplement.VISUAL_SOURCE_MAPS_AUTHORITY_PROFILE,
+                         "cherri-native-supplement-visual-source-maps/1")
         self.assertEqual(supplement.SOURCE_SYMBOLS_AUTHORITY_PROFILE,
                          "cherri-native-supplement-source-symbols/1")
         self.assertEqual(supplement.TRIGGER_INPUT_AUTHORITY_PROFILE,
@@ -44,10 +46,14 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
         visual = copy.deepcopy(source_symbols)
         visual["build_profile.go"] = "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c"
         visual["language_emit_adapter.go"] = "07e0e167efc2ddebc050b27d5ea328d111301651632eab5da1fbb6271481358d"
-        self.assertEqual(supplement.VISUAL_AUTHORITIES, visual)
-        current = copy.deepcopy(visual)
-        current["build_profile.go"] = "63b692e481464e5957087ccc38ca02e436c7d1aee8895547a407743eaec298be"
-        current["language_emit_adapter.go"] = "433a739e41d252879cb88eb567e280956a0e3b592dedf476a9565b9c634647fc"
+        self.assertEqual(supplement.VISUAL_SOURCE_MAPS_AUTHORITIES, visual)
+        navigation = copy.deepcopy(visual)
+        navigation["build_profile.go"] = "63b692e481464e5957087ccc38ca02e436c7d1aee8895547a407743eaec298be"
+        navigation["language_emit_adapter.go"] = "433a739e41d252879cb88eb567e280956a0e3b592dedf476a9565b9c634647fc"
+        self.assertEqual(supplement.NAVIGATION_DEBUG_AUTHORITIES, navigation)
+        current = copy.deepcopy(navigation)
+        current["build_profile.go"] = "0148383e4ef2c330e3f0ca862b421e0bf8f661c172a91f76cc7fb528590e5f4d"
+        current["language_emit_adapter.go"] = "27b2e6b69c5e120520edf7a7bb371d973a48f0746d17810d6550a2cff6f6a83e"
         self.assertEqual(supplement.AUTHORITIES, current)
         differences = {key for key in supplement.HISTORICAL_AUTHORITIES
                        if supplement.HISTORICAL_AUTHORITIES[key] != supplement.AUTHORITIES[key]}
@@ -101,19 +107,27 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
                     supplement.validate_authority_profile(value)
                 self.assertEqual(json.dumps(value, sort_keys=True), before)
 
-    def test_visual_maps_profile_cannot_be_relabelled(self):
-        for profile, pins in ((supplement.VISUAL_AUTHORITY_PROFILE, supplement.AUTHORITIES),
-                              (supplement.AUTHORITY_PROFILE, supplement.VISUAL_AUTHORITIES)):
-            value = dict(self.value, sourceAuthorityProfile=profile, sourceAuthorities=pins)
-            with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
-                supplement.validate_authority_profile(value)
+    def test_visual_and_navigation_records_cannot_be_relabelled_as_current(self):
+        for profile, sources in (
+            (supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, supplement.NAVIGATION_DEBUG_AUTHORITIES),
+            (supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, supplement.AUTHORITIES),
+            (supplement.AUTHORITY_PROFILE, supplement.NAVIGATION_DEBUG_AUTHORITIES),
+            (supplement.VISUAL_SOURCE_MAPS_AUTHORITY_PROFILE, supplement.VISUAL_SOURCE_MAPS_AUTHORITIES),
+            (supplement.VISUAL_SOURCE_MAPS_AUTHORITY_PROFILE, supplement.AUTHORITIES),
+            (supplement.AUTHORITY_PROFILE, supplement.VISUAL_SOURCE_MAPS_AUTHORITIES),
+        ):
+            with self.subTest(profile=profile):
+                value = dict(self.value, sourceAuthorityProfile=profile, sourceAuthorities=copy.deepcopy(sources))
+                with self.assertRaisesRegex(FixtureRejected, "SUPPLEMENT_SOURCE_AUTHORITY_PROFILE"):
+                    supplement.validate_authority_profile(value)
 
     def test_mixed_reviewed_compiler_revisions_cannot_supply_current_authority(self):
         for path in ("build_profile.go", "language_emit_adapter.go"):
             previous_digests = {supplement.HISTORICAL_AUTHORITIES[path],
                                 supplement.TRIGGER_INPUT_AUTHORITIES[path],
                                 supplement.SOURCE_SYMBOLS_AUTHORITIES[path],
-                                supplement.VISUAL_AUTHORITIES[path]}
+                                supplement.VISUAL_SOURCE_MAPS_AUTHORITIES[path],
+                                supplement.NAVIGATION_DEBUG_AUTHORITIES[path]}
             for digest in sorted(previous_digests):
                 with self.subTest(path=path, previousDigest=digest):
                     value = copy.deepcopy(self.value)

@@ -5,8 +5,12 @@ name: Build & Test
 
 on:
   push:
-    branches: [ "main", "agent/**" ]
+    branches: ["**"]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: build-test-${{ github.ref }}
@@ -42,7 +46,7 @@ jobs:
         python3 -B -m unittest discover -s tools/language-ai-eval -p 'test_*.py' -v
 
     - name: Set up Go
-      uses: actions/setup-go@v3
+      uses: actions/setup-go@v6
       with:
         go-version: '1.24.13'
 
@@ -445,7 +449,7 @@ jobs:
           ${{ runner.temp }}/required-encoding-gate/*.log
 
     - name: Set up Go
-      uses: actions/setup-go@v3
+      uses: actions/setup-go@v6
       with:
         go-version: '1.24.13'
 
@@ -612,7 +616,7 @@ jobs:
         node-version: '22'
 
     - name: Set up Go
-      uses: actions/setup-go@v3
+      uses: actions/setup-go@v6
       with:
         go-version: '1.24.13'
 
@@ -918,6 +922,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
 
     - uses: DeterminateSystems/nix-installer-action@main
     - uses: DeterminateSystems/magic-nix-cache-action@main

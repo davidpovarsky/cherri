@@ -447,6 +447,22 @@ class AcceptancePartitionIntegrityTests(unittest.TestCase):
         self.assertEqual([row["role"] for row in failure["invocations"]], ["ordinary"])
         self.assertEqual(len(failure["discovery_original_streams"]), 2)
 
+    def test_suite_triggers_and_history_for_archived_fixtures(self):
+        workflows = Path(__file__).resolve().parents[2] / ".github/workflows"
+        build = (workflows / "build-test.yml").read_text()
+        triggers = build.split("\non:\n", 1)[1].split("\n\n", 1)[0]
+        self.assertIn('  push:\n    branches: ["**"]\n', triggers)
+        self.assertIn("  pull_request:\n", triggers)
+        self.assertNotIn("paths", triggers)
+        for name in ("build-test", "official-compilers", "openminis-skill", "shortcut-corpus"):
+            with self.subTest(workflow=name):
+                text = (workflows / (name + ".yml")).read_text()
+                checkouts = text.split("uses: actions/checkout@")[1:]
+                self.assertTrue(checkouts)
+                for checkout in checkouts:
+                    options = re.split(r"\n +- ", checkout, maxsplit=1)[0]
+                    self.assertRegex(options, r"(?m)^ +fetch-depth: 0$")
+
     def test_workflow_uses_independent_shards_and_mandatory_exact_aggregate(self):
         workflow = Path(__file__).resolve().parents[2] / ".github/workflows/build-test.yml"
         text = workflow.read_text()
