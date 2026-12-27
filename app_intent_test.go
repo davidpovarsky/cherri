@@ -635,8 +635,8 @@ func TestCuratedMatchingWinsOverRawAction(t *testing.T) {
 // shapes (shortcut-lib dictionary.xml/intelly.xml and batch-001 exports)
 // through decompile -> typed Cherri -> recompile -> structural compare. Each
 // fixture must decompile to its curated wrapper — never rawAction — and the
-// recompiled document must be structurally equal to the observed shape under
-// the corpus comparator (UUIDs canonicalized by first appearance).
+// recompiled document must match the documented semantic encoding under
+// the corpus comparator. Also check the original Books shape losslessly.
 func TestCuratedAppleIntentObservedShapesRoundTrip(t *testing.T) {
 	var r = newRoundTripRunner(t)
 
@@ -669,6 +669,27 @@ func TestCuratedAppleIntentObservedShapesRoundTrip(t *testing.T) {
 			t.Fatal(err)
 		}
 		r.runCherri(label+"/recompile", sourceBPath, "--skip-sign", "--no-ansi")
+		if label == "obs-playaudio" {
+			// Before f4c764c1 the native target had no mode. Check that exact
+			// import still preserves it, then require only the new semantic mode.
+			observed := loadRoundTripDocument(t, fixturePath)
+			exact, err := renderLosslessV2Source(observed)
+			if err != nil {
+				t.Fatal(err)
+			}
+			data, err := CompileSourceToPlist("books.cherri", exact)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := decodeShortcutRawMap(data)
+			if err != nil || !plistValuesStrictlyEqual(observed, got) {
+				t.Fatalf("lossless Books import changed the native graph: %v", err)
+			}
+			actions := observed["WFWorkflowActions"].([]any)
+			book := actions[1].(map[string]any)
+			book["WFWorkflowActionParameters"].(map[string]any)["mode"] = "specific"
+			fixturePath = writeFixture(label+"-specific", []map[string]any{actions[0].(map[string]any), book})
+		}
 		assertStructurallyEqual(t, label, fixturePath,
 			filepath.Join(r.dir, label+"_b_unsigned.shortcut"))
 	}

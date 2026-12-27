@@ -2209,7 +2209,8 @@ func collectDictionary() (dictionary interface{}) {
 	if err != nil {
 		parserError(fmt.Sprintf("JSON error: %s", err))
 	}
-	checkLegacyCollectionReads(dictionary, currentAction.identifier == "rawAction")
+	// Raw reads need the resolved native action before deciding severity.
+	checkLegacyDictionaryReads(dictionary)
 	return
 }
 
@@ -2321,6 +2322,8 @@ func collectAction(identifier *string, until rune, callStart int) (value action)
 				arguments[0] = id
 			}
 		}
+		// Check original literals before resolving dictionary aliases.
+		checkLegacyRawReads(arguments)
 		if len(arguments) > 1 && arguments[1].valueType == Variable {
 			arguments[1] = legacyRawParameters(arguments[1])
 		}

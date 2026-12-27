@@ -471,6 +471,7 @@ func TestP10_IPadAcceptanceKit_CompileAndStructure(t *testing.T) {
 		"07_content_item_filters":        "Read-only filter query restricted to synthetic title substring 'CherriTest' with limit 5.",
 		"08_edit_reminder_and_event":     "Restricted by filter 'Title contains CherriTest' and limit: 1 so real user Reminders/Calendar items are never modified.",
 		"09_app_intents_suite":           "Uses explicit synthetic label 'Cherri P10 Test Alarm' and read-only Spotlight query 'Cherri P10'.",
+		"if_result_comparisons":          "Compares literal text and a local dictionary value, then returns a result without external actions.",
 	}
 
 	type fixtureManifestEntry struct {
@@ -489,6 +490,9 @@ func TestP10_IPadAcceptanceKit_CompileAndStructure(t *testing.T) {
 
 	for _, fpath := range files {
 		base := strings.TrimSuffix(filepath.Base(fpath), ".cherri")
+		if safeguards[base] == "" {
+			t.Fatalf("%s: missing device safeguard", base)
+		}
 		srcBytes, err := os.ReadFile(fpath)
 		if err != nil {
 			t.Fatalf("read %s: %v", fpath, err)

@@ -122,7 +122,8 @@
       ],
       "supersededByUpstream": null,
       "history": [
-        "Follow-up correction: decompiled run() keeps its quoted shortcutName argument; run/runSelf descriptor check no longer leaves a mismatched definition after split matching."
+        "Follow-up correction: decompiled run() keeps its quoted shortcutName argument; run/runSelf descriptor check no longer leaves a mismatched definition after split matching.",
+        "Semantic import in semantic_import_native_operands.go uses runSelf(nil) to preserve a nested self descriptor without WFInput. A flat self flag keeps runSelf()."
       ]
     },
     {
@@ -304,7 +305,8 @@
       "reason": "Real exports carry target as an ActionOutput WFTextTokenAttachment referencing a named producer output; Cherri's existing reference machinery reproduces this exactly (addToBooks precedent).",
       "evidence": "shortcut-lib dictionary.xml x1 each (target attachments pointing at producer outputs named Book)",
       "notes": [
-        "Legacy outer identifier com.apple.iBooks.openin (batch-001, older clients) intentionally left to rawAction fallback; modern iBooksX identifiers curated."
+        "Legacy outer identifier com.apple.iBooks.openin (batch-001, older clients) intentionally left to rawAction fallback; modern iBooksX identifiers curated.",
+        "For a historical target without mode, semantic_import_native_operands.go matches the typed single-argument form. Semantic compilation adds specific per f4c764c1. Exact import preserves the original absence."
       ],
       "supersededByUpstream": null,
       "history": []

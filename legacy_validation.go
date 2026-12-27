@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"strings"
 	"unicode/utf8"
 )
@@ -130,11 +131,15 @@ func checkLegacyListIndex(list, index actionArgument) {
 }
 
 func checkLegacyDeclaredRead(name string) {
+	checkLegacyRead(name, true)
+}
+
+func checkLegacyRead(name string, direct bool) {
 	if !legacyDeclarations[name] || importedSymbolIsVariable[name] {
 		return
 	}
 	if !legacyPathsCovered(tokens, name) {
-		legacyFlowDiagnostic(true, fmt.Sprintf("Variable @%s has no guaranteed value. Assign @%s = ... before reading it.", name, name))
+		legacyFlowDiagnostic(direct, fmt.Sprintf("Variable @%s has no guaranteed value. Assign @%s = ... before reading it.", name, name))
 	}
 }
 
@@ -275,16 +280,45 @@ func rememberLegacyLiteral(name string) {
 	}
 }
 
+func checkLegacyDictionaryReads(value any) {
+	if currentAction.identifier != "rawAction" {
+		checkLegacyCollectionReads(value, false)
+	}
+}
+
+func checkLegacyRawReads(args []actionArgument) {
+	for i, arg := range args {
+		fields, ok := arg.value.(map[string]any)
+		if !ok {
+			continue
+		}
+		// Missing Show Result text can display a blank. Keep all other
+		// checks, including native targets and explicit workflow outputs.
+		if i == 1 && args[0].value == "is.workflow.actions.showresult" {
+			if text, ok := fields["Text"].(string); ok {
+				checkLegacyTextReads(text, false)
+				fields = maps.Clone(fields)
+				delete(fields, "Text")
+			}
+		}
+		checkLegacyCollectionReads(fields, true)
+	}
+}
+
+func checkLegacyTextReads(text string, direct bool) {
+	for _, match := range checkInlineVarRegex.FindAllStringSubmatch(text, -1) {
+		if legacyLiteralBraces(match[1]) {
+			rememberLegacyLiteral(match[1])
+			continue
+		}
+		checkLegacyRead(strings.TrimPrefix(match[1], "@"), direct)
+	}
+}
+
 func checkLegacyCollectionReads(value any, raw bool) {
 	switch v := value.(type) {
 	case string:
-		for _, match := range checkInlineVarRegex.FindAllStringSubmatch(v, -1) {
-			if legacyLiteralBraces(match[1]) {
-				rememberLegacyLiteral(match[1])
-				continue
-			}
-			checkLegacyDeclaredRead(strings.TrimPrefix(match[1], "@"))
-		}
+		checkLegacyTextReads(v, true)
 	case []any:
 		for _, item := range v {
 			checkLegacyCollectionReads(item, false)

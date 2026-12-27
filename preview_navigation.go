@@ -11,6 +11,7 @@ import (
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/source"
+	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
 const previewNavigationMapVersion = 1
@@ -81,13 +82,21 @@ func (s *CanonicalBackendSession) BeginFunctionNavigationBody(origin backend.Fun
 	}
 	s.previewNavigationPrefix = false // one attempt, never a later fallback
 	candidate := &previewNavigationCandidate{origin: origin, active: true, valid: true}
-	for _, action := range s.shortcut.WFWorkflowActions {
+	actions := s.shortcut.WFWorkflowActions
+	types := shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	for index, action := range actions {
 		parameters := action.WFWorkflowActionParameters
 		if parameters == nil {
 			candidate.valid = false
 			break
 		}
-		encoded, err := json.Marshal(parameters)
+		// Pin the finalizer's expected bytes before the body can change the
+		// dispatcher. The original map identity remains independently bound.
+		var expected any = parameters
+		if action.WFWorkflowActionIdentifier == "is.workflow.actions.conditional" && !nativeCondition(actions, s.exactActionParams, index) {
+			expected, _ = convertComparisonCondition(types, parameters, func(string) {})
+		}
+		encoded, err := json.Marshal(expected)
 		if err != nil {
 			candidate.valid = false
 			break

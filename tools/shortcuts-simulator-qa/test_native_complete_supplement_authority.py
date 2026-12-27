@@ -25,7 +25,8 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
     def test_current_profile_preserves_the_complete_historical_authority_map(self):
         supplement.validate_authority_profile(self.value)
         self.assertEqual(self.value["schema"], "cherri-native-complete-supplement-fixture/2")
-        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-typed-fields/1")
+        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-typed-comparisons/1")
+        self.assertEqual(supplement.TYPED_FIELDS_AUTHORITY_PROFILE, "cherri-native-supplement-typed-fields/1")
         self.assertEqual(supplement.ANALYSIS_WARNINGS_AUTHORITY_PROFILE, "cherri-native-supplement-analysis-warnings/1")
         self.assertEqual(supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, "cherri-native-supplement-navigation-debug/1")
         self.assertEqual(supplement.VISUAL_SOURCE_MAPS_AUTHORITY_PROFILE,
@@ -58,10 +59,15 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
         self.assertEqual(supplement.ANALYSIS_WARNINGS_AUTHORITIES, current)
         current = copy.deepcopy(current)
         current["p15_typed_capture_acceptance_test.go"] = "631a531908031bdb6d4fa954a2f8199241e8e5cb0c10892c373420fc32b2fef6"
+        self.assertEqual(supplement.TYPED_FIELDS_AUTHORITIES, current)
+        current["language_emit_adapter.go"] = "ad55fcc92d9c4640e546b9d528188cf702e54171b9ba6ed9169efc8052a56e33"
+        current["p15_combined_value_blocks_test.go"] = "f961a6f6d46a3595bad951a8637574dc7014c1e3f73b2e2b62ca44e3b6033ba9"
+        current["p15_function_transport_strict_oracle_test.go"] = "b52e15d1a82f5a3fe62b9a41743dff874d3a2261edc37e1367e69e88b2a613d7"
         self.assertEqual(supplement.AUTHORITIES, current)
         differences = {key for key in supplement.HISTORICAL_AUTHORITIES
                        if supplement.HISTORICAL_AUTHORITIES[key] != supplement.AUTHORITIES[key]}
-        self.assertEqual(differences, {"build_profile.go", "language_emit_adapter.go", "p15_typed_capture_acceptance_test.go"})
+        self.assertEqual(differences, {"build_profile.go", "language_emit_adapter.go", "p15_typed_capture_acceptance_test.go",
+                                       "p15_combined_value_blocks_test.go", "p15_function_transport_strict_oracle_test.go"})
         self.assertEqual(set(supplement.HISTORICAL_AUTHORITIES), set(supplement.AUTHORITIES))
         self.assertIsNot(supplement.HISTORICAL_AUTHORITIES, supplement.TRIGGER_INPUT_AUTHORITIES)
         self.assertIsNot(supplement.TRIGGER_INPUT_AUTHORITIES, supplement.AUTHORITIES)
@@ -113,6 +119,9 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
 
     def test_visual_and_navigation_records_cannot_be_relabelled_as_current(self):
         for profile, sources in (
+            (supplement.TYPED_FIELDS_AUTHORITY_PROFILE, supplement.TYPED_FIELDS_AUTHORITIES),
+            (supplement.TYPED_FIELDS_AUTHORITY_PROFILE, supplement.AUTHORITIES),
+            (supplement.AUTHORITY_PROFILE, supplement.TYPED_FIELDS_AUTHORITIES),
             (supplement.ANALYSIS_WARNINGS_AUTHORITY_PROFILE, supplement.ANALYSIS_WARNINGS_AUTHORITIES),
             (supplement.ANALYSIS_WARNINGS_AUTHORITY_PROFILE, supplement.AUTHORITIES),
             (supplement.AUTHORITY_PROFILE, supplement.ANALYSIS_WARNINGS_AUTHORITIES),

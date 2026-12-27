@@ -5,6 +5,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 	"unicode/utf8"
 
@@ -12,7 +13,17 @@ import (
 )
 
 func loadMergeInput(path, edition string, data []byte) (map[string]any, error) {
-	if strings.HasSuffix(path, ".cherri") {
+	if !strings.HasSuffix(path, ".cherri") {
+		return decodeMergeInput(data)
+	}
+	// The merge CLI loads one source at a time. Keep parser warnings off
+	// its report stream and let the CLI report a failed input before exiting.
+	stdout, embedded := os.Stdout, embeddedCompilerMode
+	os.Stdout, embeddedCompilerMode = os.Stderr, true
+	defer func() { os.Stdout, embeddedCompilerMode = stdout, embedded }()
+
+	var result map[string]any
+	err := SafeExecute(func() error {
 		var err error
 		switch edition {
 		case "v2":
@@ -20,14 +31,21 @@ func loadMergeInput(path, edition string, data []byte) (map[string]any, error) {
 		case "one":
 			data, _, err = compileOneForDebug(path, BuildProfileRelease)
 		case "legacy":
-			return compileLegacySourceToRawMapInMemoryWithProfile(string(data), BuildProfileRelease)
+			result, err = compileLegacySourceToRawMapInMemoryWithProfile(string(data), BuildProfileRelease)
+			return err
 		default:
-			return nil, fmt.Errorf("unknown source edition")
+			return fmt.Errorf("unknown source edition")
 		}
 		if err != nil {
-			return nil, err
+			return err
 		}
-	}
+		result, err = decodeMergeInput(data)
+		return err
+	})
+	return result, err
+}
+
+func decodeMergeInput(data []byte) (map[string]any, error) {
 	// The map decoder would silently keep only the last duplicate, even
 	// if the discarded field contained the entire action array.
 	var trimmed = bytes.TrimSpace(data)

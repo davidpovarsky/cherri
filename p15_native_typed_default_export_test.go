@@ -15,7 +15,7 @@ import (
 )
 
 const p15NativeTypedCatalogPath = "tests/native-runtime/typed-default-original-cases.json"
-const p15NativeTypedCatalogSHA = "779f34645bb1b1b971901f8d36260303e5cfad4e1eb235bef794a506e14e689e"
+const p15NativeTypedCatalogSHA = "755a1dc65b978bd57ad82804057d77baf2badec409de54caeb34a8e7bd659141"
 
 func p15NativeTypedSHA(raw []byte) string { return fmt.Sprintf("%x", sha256.Sum256(raw)) }
 
