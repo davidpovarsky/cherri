@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -17,6 +18,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/electrikmilk/cherri/internal/language/backend"
+	"github.com/electrikmilk/cherri/internal/language/protocol"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/shortcutcompare"
 )
 
@@ -126,8 +130,31 @@ func p15ExtractedCommit(t *testing.T, root, message string) string {
 	return p15ExtractedRevision(t, root)
 }
 
-// Component tests use the checkout's compiler, while the published Skill stays
-// pinned to its qualified release. Only derive capabilities on disposable copies.
+func p15ManifestForCapabilities(original []byte, caps map[string]any) (map[string]any, error) {
+	var registry = schema.DefaultRegistry()
+	var expected = map[string]string{
+		"languageVersion":      schema.LanguageVersion,
+		"catalogSchemaVersion": schema.CatalogSchemaVersion,
+		"protocolVersion":      protocol.ProtocolVersion,
+		"schemaFingerprint":    registry.Fingerprint(),
+		"codecFingerprint":     backend.CodecFingerprint(),
+		"macroFingerprint":     registry.CompilerMacroFingerprint(),
+	}
+	for key, want := range expected {
+		if got, ok := caps[key].(string); !ok || got == "" || got != want {
+			return nil, fmt.Errorf("actual capabilities %s = %q, want %q", key, got, want)
+		}
+	}
+	var manifest map[string]any
+	if err := json.Unmarshal(original, &manifest); err != nil {
+		return nil, err
+	}
+	// Only the action schema has moved since the release. Keep the wrapper's
+	// protocol 1.0 default and the other published compatibility checks active.
+	manifest["schemaFingerprint"] = registry.Fingerprint()
+	return manifest, nil
+}
+
 func p15ComponentManifest(t *testing.T, binary string, original []byte) (map[string]any, []byte) {
 	t.Helper()
 	out, stderr, err := p15RunCLI(t, binary, t.TempDir(), nil, "--capabilities-json")
@@ -138,18 +165,26 @@ func p15ComponentManifest(t *testing.T, binary string, original []byte) (map[str
 	if !okay {
 		t.Fatal("capabilities must be a JSON object")
 	}
-	var manifest map[string]any
-	if err := json.Unmarshal(original, &manifest); err != nil {
-		t.Fatal(err)
-	}
-	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
-		value, ok := caps[key].(string)
-		if !ok || value == "" {
-			t.Fatalf("actual capabilities missing %s", key)
-		}
-		manifest[key] = value
+	var manifest, checkErr = p15ManifestForCapabilities(original, caps)
+	if checkErr != nil {
+		t.Fatal(checkErr)
 	}
 	return manifest, out
+}
+
+func TestP15ComponentCapabilitiesRejectDrift(t *testing.T) {
+	var original = p15InstallRead(t, "skills/cherri-shortcuts/compatibility-manifest.json")
+	var _, out = p15ComponentManifest(t, roundTripBinary(t), original)
+	var caps = p15DecodeOneJSON(t, out).(map[string]any)
+	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
+		t.Run(key, func(t *testing.T) {
+			var wrong = maps.Clone(caps)
+			wrong[key] = "9.9"
+			if manifest, err := p15ManifestForCapabilities(original, wrong); manifest != nil || err == nil || !strings.Contains(err.Error(), key) {
+				t.Errorf("expected rejection before manifest creation for %s, got %v", key, err)
+			}
+		})
+	}
 }
 
 func p15WriteComponentManifest(t *testing.T, skill, binary string) {

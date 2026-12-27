@@ -1092,10 +1092,15 @@ func TestP10R2_A28_FullReleaseTupleStructure(t *testing.T) {
 
 	// The generated reference follows HEAD. The release manifest follows the
 	// separately qualified compiler commit, even as new actions land.
-	var reference = p15InstallRead(t, "docs/language-v2/actions-reference.md")
-	var expected = "**Schema Fingerprint:** `" + schema.DefaultRegistry().Fingerprint() + "`"
-	if !strings.Contains(string(reference), expected) {
-		t.Fatalf("A28 failure: generated action reference lacks %s", expected)
+	var reference = string(p15InstallRead(t, "docs/language-v2/actions-reference.md"))
+	const label = "**Schema Fingerprint:**"
+	reference = strings.ReplaceAll(reference, "\r\n", "\n")
+	var header = "# Cherri Language v" + schema.LanguageVersion + " — Action Reference\n\n" +
+		"**Language Version:** " + schema.LanguageVersion + "  \n" +
+		"**Catalog Schema:** " + schema.CatalogSchemaVersion + "  \n" +
+		label + " `" + schema.DefaultRegistry().Fingerprint() + "`  \n"
+	if !strings.HasPrefix(reference, header) || strings.Count(reference, label) != 1 {
+		t.Fatal("A28 failure: expected one canonical schema fingerprint in the generated action reference header")
 	}
 
 	// 2. Verify compilerCommit is a valid Git commit object and ancestor of HEAD

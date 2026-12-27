@@ -2,13 +2,18 @@
 
 ## 2026-12-27
 
+- Evernote and Trello tests could pass with damaged checkout files. Compare live receipts byte for byte with their archived originals, verify each member's size and SHA-256, and inspect the verified live output. Only the removed stdout and stderr streams may come from history.
+- A compiler could set its own expected capabilities. Check all six CLI values against the current language, catalog, protocol, registry and codec contracts before preparing a component manifest. Update only its schema fingerprint and preserve the published release pin and protocol default.
+- A28 accepted a stale fingerprint when a comment repeated the expected one. Require one canonical header at the start of the generated reference and retain the separate pinned compiler check.
+- A broad timeout exception could pass the BRG33 budget test. Require three minutes for a prefix, reordered list, extra name and unrelated pair as well as a single test. Keep eight minutes for the full ordered selection and preserve other family budgets.
+- Correct the pagination attribution below. The default graph exercises the original numeric conversion. Test the exact-native exception from 252d8d95 separately so compiler-owned guards keep their conversion and authored inputs stay intact.
 - Build & Test missed pull requests and pushes outside main and agent branches. Cover pull requests and all branch pushes with read-only contents permission. Use setup-go v6 and full checkouts for the suite, including Nix and Official Compilers. Keep the original archived inputs reachable, the guard independent, and CI04 pinned to the reviewed workflow with both Inspector helpers and unchanged runner and verifier checks.
 
 ## 2026-12-26
 
 - Initialize built-in flags before loading the canonical action catalog. A cold platform check must agree with the schema even when no Legacy parse has run.
 - Read removed native samples, snapshots, provenance documents and acceptance receipts from the pre-offload Git tree. Keep original identities, digest checks and corruption tests without restoring evidence files.
-- Apply the five numeric macro guard conversions from 252d8d95 to the pinned pagination expectation after checking its loop corrections. Both dialects must retain the exact graph and numeric comparison inputs.
+- Apply the five Get Variable guard conversions from f612af7b to the pinned pagination expectation after checking its loop corrections. Both dialects must retain the exact graph and numeric comparison inputs.
 - Resolve Python through the existing interpreter lookup. A Python 3 installation must work without a `python` alias.
 - Separate temporary Skill component capabilities from the published compiler tuple. Verify release fingerprints against the pinned compiler and current docs against the current registry. Keep install, rollback, edit and offline rejection checks intact.
 - Check the historical 722-action record and the full current catalog independently. Preserve macro isolation and every recorded identity as the catalog grows.

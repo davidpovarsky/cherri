@@ -13,6 +13,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/testfixture"
 )
 
@@ -380,8 +381,8 @@ func p15PaginateNativeLoopSnapshot(before []byte, legacy bool) ([]byte, error) {
 	if len(after) != afterBytes || fmt.Sprintf("%x", sha256.Sum256(after)) != afterSHA {
 		return nil, fmt.Errorf("pagination snapshot delta changed more than its three native Item ordinals")
 	}
-	// 252d8d95 requires numeric coercion on macro-owned conditions. Without
-	// it Apple's "is not 1" loses the number and reports a missing items key.
+	// These five Get Variable outputs need the numeric conversion from f612af7b.
+	// 252d8d95 later extended it to macro references marked as exact native inputs.
 	for _, at := range []int{18, 29, 57, 96, 98} {
 		params := debugParamMap(rows[at]["WFWorkflowActionParameters"])
 		input := debugParamMap(params["WFInput"])
@@ -398,6 +399,28 @@ func p15PaginateNativeLoopSnapshot(before []byte, legacy bool) ([]byte, error) {
 	}
 	raw, err = json.MarshalIndent(rows, "", "  ")
 	return append(raw, '\n'), err
+}
+
+func TestP15PaginateSelectionExactNativeGuard(t *testing.T) {
+	// The default snapshot does not mark the condition as exact native input.
+	for _, prefix := range []string{"__cherri_paginate_test", "authored"} {
+		var b = paginateExpansion{prefix: prefix}
+		var group = b.begin(b.get("hasItems"), 5, 1, backend.OperandNumber)
+		b.end(group)
+		var exact = map[int]bool{1: true}
+		convertNumericConditions(b.actions, func(index int) bool {
+			return nativeCondition(b.actions, exact, index)
+		})
+		var input = b.actions[1].WFWorkflowActionParameters["WFInput"].(map[string]any)
+		var conversions = input["Variable"].(WFTextTokenAttachment).Value.Aggrandizements
+		if prefix == "authored" {
+			if len(conversions) != 0 {
+				t.Error("authored exact native condition was rewritten")
+			}
+		} else if len(conversions) != 1 || conversions[0].CoercionItemClass != "WFNumberContentItem" {
+			t.Error("exact native pagination guard lost numeric conversion")
+		}
+	}
 }
 
 func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
