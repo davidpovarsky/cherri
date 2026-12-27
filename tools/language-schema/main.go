@@ -400,7 +400,7 @@ func main() {
 			fields := strings.Fields(customCmd)
 			cmd = exec.Command(fields[0], fields[1:]...)
 		} else {
-			cmd = exec.Command("go", "run", ".", "--actions-json")
+			cmd = exec.Command("go", "run", "-trimpath", ".", "--actions-json")
 		}
 		if _, err := os.Stat("main.go"); err != nil {
 			dir, _ := os.Getwd()

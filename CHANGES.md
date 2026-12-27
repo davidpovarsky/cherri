@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Thirteen Go commands embedded isolated build paths. Use -trimpath for schema extraction, propagation and drift checks so copies share cache entries while changed sources still regenerate the registry.
 - Evernote and Trello tests could pass with damaged checkout files. Compare live receipts byte for byte with their archived originals, verify each member's size and SHA-256, and inspect the verified live output. Only the removed stdout and stderr streams may come from history.
 - A compiler could set its own expected capabilities. Check all six CLI values against the current language, catalog, protocol, registry and codec contracts before preparing a component manifest. Update only its schema fingerprint and preserve the published release pin and protocol default.
 - A28 accepted a stale fingerprint when a comment repeated the expected one. Require one canonical header at the start of the generated reference and retain the separate pinned compiler check.
