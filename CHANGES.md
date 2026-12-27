@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The platform parser control could miss an inspector returning its own architecture. Cross-build a foreign Linux compiler and inspect it with the native migrator. Require the target architecture, OS, role, module, clean source and exact digest without executing the foreign file. Keep the parser order control independent.
 - Refreshing live P10 evidence broke the frozen P15 macro comparison. Read the original execution record from Git at ed59e7d5 so later refreshes preserve the historical digest, all 722 identities and the current schema checks.
 - General folding erased timer order, coercion and binding errors. Check the exact start and stop tokens and compare the ordered typed graph before folding. Accept only the reviewed private names, UUID labels, flag encoding and Date forwarding differences.
 - E05 lacked the draft, identity and Undo members now used by the extracted workspace build. Mirror their Swift types and exercise controlled rejection and adoption. Keep the extracted methods intact, verify the expanded source inventory and require all 52 existing publication controls.

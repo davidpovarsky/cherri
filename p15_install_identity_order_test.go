@@ -2,18 +2,51 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
 	"testing"
 )
 
+func p15CheckForeignCompiler(t *testing.T, f *p15ExtractedInstall, migration, arch string) {
+	t.Helper()
+	// Only the native inspector runs. The parser shim alone cannot detect
+	// an inspector reporting its own architecture for every input.
+	path := p15ExtractedBuildWithEnv(t, f.root, f.sourceSHA, ".", map[string]string{
+		"GOOS": "linux", "GOARCH": arch, "CGO_ENABLED": "0",
+	})
+	out, err := exec.CommandContext(t.Context(), migration, "--inspect-build-json", path).CombinedOutput()
+	if err != nil {
+		t.Fatalf("inspect foreign compiler: %v\n%s", err, out)
+	}
+	var identity map[string]string
+	if err := json.Unmarshal(out, &identity); err != nil {
+		t.Fatal(err)
+	}
+	for key, want := range map[string]string{
+		"tool": "cherri", "modulePath": "github.com/electrikmilk/cherri",
+		"sourceCommit": f.sourceSHA, "buildState": "clean",
+		"goos": "linux", "goarch": arch, "sha256": p15ExtractedHash(t, path),
+	} {
+		if identity[key] != want {
+			t.Errorf("foreign compiler %s = %q, want %q", key, identity[key], want)
+		}
+	}
+}
+
 func TestP15RP45IdentityValidationOrder(t *testing.T) {
 	p15FullSuiteSubprocessParallel(t)
 	f := p15ExtractedFixture(t, "RP45", false)
 	migration := p15InstallActualTool(t, f.root, f.sourceSHA, "./cmd/cherri-migrate", "")
+	other := "arm64"
+	if runtime.GOARCH == "arm64" {
+		other = "amd64"
+	}
+	p15CheckForeignCompiler(t, f, migration, other)
 	p15InstallWrite(t, f.migration, p15InstallRead(t, migration))
 	p15InstallWrite(t, f.migration+".commit", []byte(f.sourceSHA+"\n"))
 	p15InstallWrite(t, f.migration+".sha256", []byte(p15ExtractedHash(t, f.migration)+"\n"))
@@ -68,10 +101,6 @@ func TestP15RP45IdentityValidationOrder(t *testing.T) {
 				p15InstallWrite(t, f.migration+".sha256", []byte(p15ExtractedHash(t, f.migration)+"\n"))
 				diagnostic = "tool role"
 			case "different_platform_metadata":
-				other := "arm64"
-				if runtime.GOARCH == "arm64" {
-					other = "amd64"
-				}
 				// Alter only the inspected compiler JSON before the real parser reads it.
 				// Editing an executable invalidates its signature on Apple silicon.
 				shim := t.TempDir()

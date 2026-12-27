@@ -54,6 +54,11 @@ func p15ExtractedRevision(t *testing.T, root string) string {
 
 func p15ExtractedBuild(t *testing.T, root, sourceSHA, packagePath string, extraFlags ...string) string {
 	t.Helper()
+	return p15ExtractedBuildWithEnv(t, root, sourceSHA, packagePath, nil, extraFlags...)
+}
+
+func p15ExtractedBuildWithEnv(t *testing.T, root, sourceSHA, packagePath string, env map[string]string, extraFlags ...string) string {
+	t.Helper()
 	if p15ExtractedRevision(t, root) != sourceSHA || strings.TrimSpace(string(p15ExtractedGit(t, root, "status", "--porcelain"))) != "" {
 		t.Fatal("real component build requires the exact clean source")
 	}
@@ -90,7 +95,7 @@ func p15ExtractedBuild(t *testing.T, root, sourceSHA, packagePath string, extraF
 	args = append(args, "-o", path, packagePath)
 	cmd := exec.CommandContext(ctx, "go", args...)
 	cmd.Dir = buildRoot
-	cmd.Env = append(p15InstallEnv(nil), "GOWORK=off", "GIT_NO_REPLACE_OBJECTS=1")
+	cmd.Env = append(p15InstallEnv(env), "GOWORK=off", "GIT_NO_REPLACE_OBJECTS=1")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("actual clean %s build: %v (context %v)\n%s", packagePath, err, ctx.Err(), out)
 	}
