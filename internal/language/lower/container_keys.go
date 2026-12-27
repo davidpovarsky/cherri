@@ -88,7 +88,16 @@ func (l *Lowerer) containerField(expr syntax.Expression, value backend.SemanticV
 	if value.Kind != backend.ValReference || value.ReferenceFieldKind != backend.ReferenceFieldDefault {
 		return value
 	}
-	value.ReferenceFieldKind = containerFieldKind(l.transportType(expr))
+	logical := l.transportType(expr)
+	if _, checked := l.coalesced[expr]; checked {
+		logical = presentType(logical)
+	}
+	// A computed Bool uses a Number action, unlike a native Boolean literal.
+	if logical != nil && (logical.Equals(types.Number) || logical.Equals(types.Bool)) {
+		value.ReferenceFieldKind = backend.ReferenceFieldNumber
+	} else {
+		value.ReferenceFieldKind = containerFieldKind(logical)
+	}
 	return value
 }
 
@@ -100,6 +109,22 @@ func containerFieldKind(logical types.Type) backend.ReferenceFieldKind {
 		return backend.ReferenceFieldList
 	}
 	return backend.ReferenceFieldDefault
+}
+
+// A single native item in a list field survives Get Dictionary Value
+// without a text round trip, date formatting or a Boolean-to-number cast.
+func (l *Lowerer) optionalPayload(value any, logical ...types.Type) any {
+	field := l.toSemanticValue(value)
+	if field.Kind == backend.ValReference && field.ReferenceFieldKind == backend.ReferenceFieldDefault {
+		for _, candidate := range logical {
+			t := presentType(candidate)
+			if t != nil && (t.Equals(types.Number) || t.Equals(types.Bool) || t.Equals(types.Date)) {
+				field.ReferenceFieldKind = backend.ReferenceFieldList
+				return field
+			}
+		}
+	}
+	return l.carrierContainer(value, logical...)
 }
 
 // carrierContainer does the same for a value that the compiler carries in a

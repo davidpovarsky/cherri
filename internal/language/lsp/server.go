@@ -18,6 +18,7 @@ import (
 
 // Server is a standard JSON-RPC Language Server for Cherri v2.0.
 type Server struct {
+	forceOne bool
 	svc      *service.Service
 	reader   *bufio.Reader
 	writer   io.Writer
@@ -34,6 +35,11 @@ func NewServer(in io.Reader, out io.Writer, registry *schema.Registry) *Server {
 		reader: bufio.NewReader(in),
 		writer: out,
 	}
+}
+
+func (s *Server) ConfigureOne(force bool, check service.OneChecker) {
+	s.forceOne = force
+	s.svc.ConfigureOne(force, check)
 }
 
 type rpcMessage struct {
@@ -200,24 +206,35 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 	case "exit":
 		s.stopped = true
 	case "initialize":
-		s.sendResponse(msg.ID, map[string]interface{}{
-			"capabilities": map[string]interface{}{
-				"positionEncoding": "utf-16",
-				"textDocumentSync": 1, // Full
-				"completionProvider": map[string]interface{}{
-					"triggerCharacters": []string{".", ":", "\""},
-				},
-				"hoverProvider":              true,
-				"documentHighlightProvider":  true,
-				"documentSymbolProvider":     true,
-				"referencesProvider":         true,
-				"definitionProvider":         true,
-				"renameProvider":             true,
-				"documentFormattingProvider": true,
-				"signatureHelpProvider": map[string]interface{}{
-					"triggerCharacters": []string{"(", ","},
-				},
+		capabilities := map[string]any{
+			"positionEncoding": "utf-16",
+			"textDocumentSync": 1, // Full
+			"completionProvider": map[string]interface{}{
+				"triggerCharacters": []string{".", ":", "\""},
 			},
+			"hoverProvider":              true,
+			"documentHighlightProvider":  true,
+			"documentSymbolProvider":     true,
+			"referencesProvider":         true,
+			"definitionProvider":         true,
+			"renameProvider":             true,
+			"documentFormattingProvider": true,
+			"signatureHelpProvider": map[string]interface{}{
+				"triggerCharacters": []string{"(", ","},
+			},
+		}
+		// Preserve the unmarked handshake. A mixed-edition client can also
+		// opt into code actions before the first manifest is resolved.
+		var init struct {
+			Capabilities struct {
+				TextDocument struct{ CodeAction json.RawMessage }
+			}
+		}
+		if s.forceOne || json.Unmarshal(msg.Params, &init) == nil && len(init.Capabilities.TextDocument.CodeAction) > 0 {
+			capabilities["codeActionProvider"] = true
+		}
+		s.sendResponse(msg.ID, map[string]any{
+			"capabilities": capabilities,
 			"serverInfo": map[string]interface{}{
 				"name":    "cherri-lsp",
 				"version": schema.LanguageVersion,
@@ -412,6 +429,8 @@ func (s *Server) handleMessage(msg *rpcMessage) {
 			}
 		}
 
+	case "textDocument/codeAction":
+		s.handleCodeActions(msg)
 	case "textDocument/documentSymbol":
 		s.handleDocumentSymbols(msg)
 

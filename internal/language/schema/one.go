@@ -1,0 +1,146 @@
+package schema
+
+import (
+	_ "embed"
+	"encoding/json"
+	"slices"
+	"strings"
+	"unicode"
+)
+
+// OneAction is a source view. Indices always refer to the original Parameters.
+// Neither wire order nor the registry shared with other editions is mutated.
+type OneAction struct {
+	Structured                     bool
+	Materialize                    []string
+	UnitAliases, Examples          map[string]string
+	Action                         *ActionSchema
+	Name                           string
+	Aliases                        []string
+	Primary                        int
+	Labels                         []string
+	LabelAliases                   map[string]int
+	Required                       []bool
+	Defaults                       map[string]bool
+	OmitDestination, TextFilterKey string
+	Operations                     []string
+}
+type OneCatalog struct {
+	Actions []*OneAction
+	index   map[string]*OneAction
+}
+
+func (c *OneCatalog) Lookup(name string) (*OneAction, bool) {
+	v := c.index[name]
+	return v, v != nil
+}
+
+//go:embed one.json
+var oneData []byte
+
+type oneOverride struct {
+	Structured                                    bool
+	Materialize                                   []string
+	UnitAliases, Examples                         map[string]string
+	Name, Primary, OmitDestination, TextFilterKey string
+	Labels, LabelAliases                          map[string]string
+	Aliases, Required, Operations                 []string
+	Defaults                                      map[string]bool
+}
+
+var oneOverrides = func() map[string]oneOverride {
+	var d map[string]oneOverride
+	if err := json.Unmarshal(oneData, &d); err != nil {
+		panic(err)
+	}
+	return d
+}()
+
+// Title forms use catalog text only. An ambiguous title never shadows an
+// explicit source name or another action's registered spelling.
+func titleName(s string) string {
+	words := strings.FieldsFunc(s, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
+	if len(words) == 0 {
+		return ""
+	}
+	for i, w := range words {
+		r := []rune(w)
+		if i == 0 {
+			if strings.ToUpper(w) == w {
+				words[i] = strings.ToLower(w)
+				continue
+			}
+			r[0] = unicode.ToLower(r[0])
+		} else {
+			r[0] = unicode.ToUpper(r[0])
+		}
+		words[i] = string(r)
+	}
+	return strings.Join(words, "")
+}
+func NewOneCatalog(r *Registry) *OneCatalog {
+	c := &OneCatalog{index: map[string]*OneAction{}}
+	titles := map[string]*OneAction{}
+	for _, a := range append(r.AllActions(), r.CompilerMacros()...) {
+		d := oneOverrides[a.CallableName]
+		v := &OneAction{Structured: d.Structured, Action: a, Materialize: d.Materialize, UnitAliases: d.UnitAliases, Examples: d.Examples, Name: d.Name, Primary: -1, LabelAliases: map[string]int{}, Defaults: d.Defaults, Operations: d.Operations, OmitDestination: d.OmitDestination, TextFilterKey: d.TextFilterKey}
+		if v.Name == "" {
+			v.Name = a.CallableName
+		}
+		primary, _ := a.PrimaryParameter()
+		for i, p := range a.Parameters {
+			label := d.Labels[p.Label]
+			if label == "" {
+				label = p.Label
+			}
+			v.Labels = append(v.Labels, label)
+			v.LabelAliases[label] = i
+			v.LabelAliases[p.Label] = i
+			if d.Primary == p.Label || d.Primary == "" && primary == &a.Parameters[i] {
+				v.Primary = i
+			}
+			_, hasDefault := d.Defaults[p.Label]
+			v.Required = append(v.Required, slices.Contains(d.Required, p.Label) || !hasDefault && !p.Optional && p.DefaultValue == nil)
+		}
+		for alias, label := range d.LabelAliases {
+			if i, ok := v.LabelAliases[label]; ok {
+				v.LabelAliases[alias] = i
+			}
+		}
+		for _, name := range append([]string{v.Name, a.CallableName}, d.Aliases...) {
+			if name == "print" || name == "rawAction" {
+				continue
+			}
+			if name != v.Name {
+				v.Aliases = append(v.Aliases, name)
+			}
+			c.index[name] = v
+		}
+		for _, name := range []string{a.Docs.Title, titleName(a.Docs.Title)} {
+			// An operator between two single identifiers already denotes
+			// an expression. Keep its title for display and the camel form for calls.
+			if strings.Contains(name, "/") && !strings.Contains(name, " ") {
+				continue
+			}
+			if name == "" || name == "print" || name == "rawAction" || a.CallableName == "rawAction" {
+				continue
+			}
+			if old, ok := titles[name]; ok && old != v {
+				titles[name] = nil
+			} else {
+				titles[name] = v
+			}
+		}
+		c.Actions = append(c.Actions, v)
+	}
+	for name, v := range titles {
+		if v != nil && c.index[name] == nil {
+			v.Aliases = append(v.Aliases, name)
+			c.index[name] = v
+		}
+	}
+	for _, v := range c.Actions {
+		slices.Sort(v.Aliases)
+	}
+	return c
+}

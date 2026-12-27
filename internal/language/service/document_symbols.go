@@ -43,6 +43,10 @@ func (s *Service) DocumentSymbols(uri string) ([]DocumentSymbol, bool) {
 		s.mu.RUnlock()
 		return nil, false
 	}
+	if doc.one != nil {
+		s.mu.RUnlock()
+		return doc.one.facts().symbols(), true
+	}
 	file := source.NewFile(doc.File.ID, uri, doc.Version, doc.File.Content)
 	s.mu.RUnlock()
 

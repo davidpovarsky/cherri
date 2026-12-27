@@ -99,6 +99,9 @@ func resetCompilerState() {
 
 	// Variables, questions, menus, functions.
 	variables = map[string]varValue{}
+	legacyDeclarations = nil
+	legacyLiteralUntil = nil
+	legacyEmissionIndex = 0
 	questions = map[string]*question{}
 	menus = map[string][]varValue{}
 	uuids = map[string]string{}

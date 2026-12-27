@@ -101,3 +101,38 @@ func TestAnalyzerRegistryConstructorSnapshot(t *testing.T) {
 		t.Fatalf("later registry mutation changed a constructed analyzer: %v", diags)
 	}
 }
+
+func TestModuleAnalyzerSnapshotOwnership(t *testing.T) {
+	var parent = NewAnalyzer(schema.DefaultRegistry())
+	var first = newAnalyzerFromSnapshot(parent.baseRegistry)
+	var second = newAnalyzerFromSnapshot(parent.baseRegistry)
+	first.Analyze(registryProgram(t, registryCustomSource("url")))
+	second.Analyze(registryProgram(t, "text(\"ok\")"))
+	if first.baseRegistry != parent.baseRegistry || second.baseRegistry != parent.baseRegistry {
+		t.Fatal("module created a redundant base snapshot")
+	}
+	var action, _ = first.Registry().LookupAction("text")
+	action.Parameters[0].Label = "module-local"
+	for _, registry := range []*schema.Registry{second.Registry(), parent.baseRegistry} {
+		var other, _ = registry.LookupAction("text")
+		if other.Parameters[0].Label == "module-local" || len(registry.LookupByIdentifier("com.example.analysis.local")) != 0 {
+			t.Fatal("module metadata or custom actions escaped")
+		}
+	}
+}
+
+func TestSingleProgramSnapshotIsolation(t *testing.T) {
+	var registry = schema.DefaultRegistry().Clone()
+	var first = AnalyzeProgram(registry, nil, registryProgram(t, registryCustomSource("url")))
+	var text, _ = first.Registry().LookupAction("text")
+	text.Parameters[0].Label = "local"
+	var original, _ = registry.LookupAction("text")
+	if original.Parameters[0].Label == "local" || len(registry.LookupByIdentifier("com.example.analysis.local")) != 0 {
+		t.Fatal("single program mutated its input catalog")
+	}
+	registry.RegisterCustomAction(&schema.ActionSchema{CallableName: "extra", AppleIdentifier: "com.example.extra"})
+	var second = AnalyzeProgram(registry, nil, registryProgram(t, "text(\"ok\")"))
+	if _, found := first.Registry().LookupAction("extra"); found || second.Registry().Fingerprint() != registry.Fingerprint() {
+		t.Fatal("single program reused another request's catalog")
+	}
+}

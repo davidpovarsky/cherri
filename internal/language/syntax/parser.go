@@ -717,12 +717,36 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 		retType = p.parseTypeAnnotation()
 	}
 
+	var fixed map[string]string
+	var fixedSpans map[string]source.Span
 	primary := ""
 	if p.curr.Type == TokenLBrace {
 		p.advance()
 		for p.curr.Type != TokenRBrace && p.curr.Type != TokenEOF {
-			if p.curr.Type == TokenIdent {
-				field := p.advance().Text
+			if p.curr.Type == TokenString {
+				key := p.advance()
+				p.expect(TokenColon)
+				if p.curr.Type != TokenString {
+					p.errorAt(p.curr.Span, "use a text literal for a fixed field or use native.action for typed parameters")
+					if p.curr.Type != TokenRBrace && p.curr.Type != TokenEOF {
+						p.advance()
+					}
+					p.match(TokenComma)
+					continue
+				}
+				value := p.advance()
+				if fixed == nil {
+					fixed = make(map[string]string)
+					fixedSpans = make(map[string]source.Span)
+				}
+				if _, exists := fixed[key.Text]; exists {
+					p.errorAt(key.Span, fmt.Sprintf("duplicate fixed field %q; keep one value", key.Text))
+				}
+				fixed[key.Text] = value.Text
+				fixedSpans[key.Text] = key.Span
+			} else if p.curr.Type == TokenIdent {
+				fieldToken := p.advance()
+				field := fieldToken.Text
 				p.expect(TokenColon)
 				if field == "identifier" {
 					idTok, _ := p.expect(TokenString)
@@ -760,6 +784,8 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 								b.WireKey = bVal.Text
 							} else if bField == "codec" {
 								b.Codec = bVal.Text
+							} else {
+								p.errorAt(fieldToken.Span, "unknown action binding field; use key or codec")
 							}
 							p.match(TokenComma)
 						}
@@ -772,8 +798,12 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 						p.match(TokenComma)
 					}
 					p.expect(TokenRBrace)
+				} else {
+					p.errorAt(fieldToken.Span, "unknown action field; use identifier, primary, bindings or a quoted fixed key")
+					p.advance()
 				}
 			} else {
+				p.errorAt(p.curr.Span, "expected an action field or a quoted fixed key")
 				p.advance()
 			}
 			p.match(TokenComma)
@@ -789,6 +819,8 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 		ReturnType:      retType,
 		AppleIdentifier: appleIdent,
 		PrimaryParam:    primary,
+		FixedText:       fixed,
+		FixedKeySpans:   fixedSpans,
 		Bindings:        bindings,
 	}
 }

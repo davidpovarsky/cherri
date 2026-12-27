@@ -180,7 +180,11 @@
       "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
       "upstreamLocation": null,
       "forkLocations": [
-        "actions/calendar.cherri"
+        "actions/calendar.cherri",
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "actions_apple_arguments.go",
+        "shared_apple_review_test.go"
       ],
       "firstForkCommit": "e15eb8a807f7d16edca9c66558802b9fb1ff85ba",
       "change": "New declarative action getUpcomingEvents(number ?count: 'WFGetUpcomingItemCount', text ?dateSpecifier: 'WFDateSpecifier', text ?specifiedDate: 'WFSpecifiedDate'): variable. All parameters optional; omitted keys are not emitted. Output type variable (container reader pattern).",
@@ -192,7 +196,10 @@
         "specifiedDate observed as locale-formatted date string."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        "Apple 27 metadata: Add the calendar reference and native count and date defaults. docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getupcomingevents). TestSharedApple27Wire/getUpcomingEvents",
+        "Apple 27 review. Require the specified date for the Specified Day selector. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
     },
     {
       "name": "setSilentMode",
@@ -240,7 +247,13 @@
       "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
       "upstreamLocation": null,
       "forkLocations": [
-        "actions_std.go"
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "decompile.go",
+        "compat/cherri-3.0/decompile.go",
+        "actions_apple_arguments.go",
+        "shared_apple_review_test.go"
       ],
       "firstForkCommit": "5fecc00cc55b23e0da8733d26eb830aa3a47b970",
       "change": "New zero-parameter builtin createRemindersList() emitting the observed descriptor and per-instance UUID.",
@@ -250,7 +263,11 @@
         "Runtime list-name prompting behavior NOT documented as guaranteed; only the serialized shape is confirmed."
       ],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        "Apple 27 metadata: Expose name, type, group and OpenWhenRun. docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.reminders.TTRCreateListAppIntent). TestSharedApple27Wire/createRemindersList",
+        "Apple 27 review. Keep optional gaps on import. Map alert literals back to booleans and publish the Reminders list result. See docs/apple-runtime/macos-27 and TestSharedApple27Wire.",
+        "Apple 27 review. Match App Intent parameters independently of the generated per-instance UUID during import."
+      ]
     },
     {
       "name": "startStopwatch / stopStopwatch",
@@ -572,7 +589,11 @@
       "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
       "upstreamLocation": "actions/images.cherri",
       "forkLocations": [
-        "actions/images.cherri"
+        "actions/images.cherri",
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
       ],
       "firstForkCommit": "3079a9590d5771e01feaa79014076e7813bae9a0",
       "change": "Added overlayText native image action with 22 parameter surface (position, font, size, percentage coordinates/stroke/width, outline, colors, alignment).",
@@ -580,7 +601,9 @@
       "evidence": "macOS 27 ShortcutKit deep extraction (host macOS 27.0.1, build 26A434, workflow 38710010250)",
       "notes": [],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        "Apple 27 metadata: Align the shared parameters and choices for is.workflow.actions.overlaytext. docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.overlaytext). TestSharedApple27Wire/overlayText"
+      ]
     },
     {
       "name": "moveFile",
@@ -982,7 +1005,9 @@
       "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
       "upstreamLocation": "actions/calendar.cherri",
       "forkLocations": [
-        "actions/calendar.cherri"
+        "actions/calendar.cherri",
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
       ],
       "firstForkCommit": "a824fa784756b99f816b26e321b3327fa13c3166",
       "change": "Added getReminderDetail action and reminderDetail enum for reminder content properties.",
@@ -990,7 +1015,9 @@
       "evidence": "macOS 27 ShortcutKit deep extraction (is.workflow.actions.properties.reminders)",
       "notes": [],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        "Apple 27 metadata: Align the shared parameters and choices for is.workflow.actions.properties.reminders. docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.reminders). TestSharedApple27Wire/getReminderDetail"
+      ]
     },
     {
       "name": "filterEventAttendees",
@@ -1441,7 +1468,8 @@
       "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
       "upstreamLocation": "actions_std.go",
       "forkLocations": [
-        "actions_std.go"
+        "actions_std.go",
+        "shared_apple_metadata_test.go"
       ],
       "firstForkCommit": "bbb83df02e0707a222f49c745dcd04b136df7818",
       "change": "Updated generateImage appendParamsFunc style check from args[2].valueType == String to also accept RawString so style enum mapping runs identically for both Legacy and Cherri v2 lowered string arguments.",
@@ -1449,7 +1477,9 @@
       "evidence": "actions_std.go:2642, EvaluateActionEmission Legacy/V2 lowering parity, and TestP10_ParameterContractMatrix_AllCatalogActions / TestP10_VerifyAndRecord505CatalogExecution.",
       "notes": [],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        "Apple 27 metadata: Bind the existing save option to saveToLibrary. docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.GenerativePlaygroundApp.GenerateImageIntent). TestSharedApple27Wire/generateImage"
+      ]
     },
     {
       "name": "getDeviceUsage",
@@ -10441,6 +10471,1464 @@
       ],
       "supersededByUpstream": null,
       "history": []
+    },
+    {
+      "name": "addReminder",
+      "identifier": "is.workflow.actions.addnewreminder",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/calendar.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go",
+        "decompile.go",
+        "compat/cherri-3.0/decompile.go",
+        "actions_apple_arguments.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Serialize literal alerts with native enumeration IDs and expose both location conditions.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.addnewreminder). TestSharedApple27Wire/addReminder",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Keep optional gaps on import. Map alert literals back to booleans and publish the Reminders list result. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "appendDropboxFile",
+      "identifier": "is.workflow.actions.dropbox.appendfile",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "compat/cherri-3.0/actions/dropbox.cherri",
+      "forkLocations": [
+        "compat/cherri-3.0/actions/dropbox.cherri",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Correct the declared newline default to true in the originating compiler.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.dropbox.appendfile). TestSharedApple27Wire/appendDropboxFile",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "calculate",
+      "identifier": "is.workflow.actions.math",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/math.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.math.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.math). TestSharedApple27Wire/calculate",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "cancelPrintJob",
+      "identifier": "com.apple.printcenter.CancelPrintJob",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.printcenter.CancelPrintJob.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.printcenter.CancelPrintJob). TestSharedApple27Wire/cancelPrintJob",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "ceil",
+      "identifier": "is.workflow.actions.round",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/math.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose native place names and use Ones Place as the declared default.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.round). TestSharedApple27Wire/ceil",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "convertImage",
+      "identifier": "is.workflow.actions.image.convert",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/images.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.image.convert.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.image.convert). TestSharedApple27Wire/convertImage",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "convertMeasurement",
+      "identifier": "is.workflow.actions.measurement.convert",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions_std.go",
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose Electric Resistance with its registered units.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.measurement.convert). TestSharedApple27Wire/convertMeasurement",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Normalize the old resistance family alias before validating the unit. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "deleteConversations",
+      "identifier": "com.apple.MobileSMS.DeleteConversationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.MobileSMS.DeleteConversationIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.DeleteConversationIntent). TestSharedApple27Wire/deleteConversations",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "deleteMessages",
+      "identifier": "com.apple.MobileSMS.DeleteMessageIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.MobileSMS.DeleteMessageIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.DeleteMessageIntent). TestSharedApple27Wire/deleteMessages",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "deletePhotos",
+      "identifier": "is.workflow.actions.deletephotos",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/photos.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "compat/cherri-3.0/action.go",
+        "decompile.go",
+        "compat/cherri-3.0/decompile.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.deletephotos.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.deletephotos). TestSharedApple27Wire/deletePhotos",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Reject explicit nil in required slots. Preserve the absent message confirmation before a prefix. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "editRemindersList",
+      "identifier": "com.apple.reminders.UpdateListAppIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.reminders.UpdateListAppIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.reminders.UpdateListAppIntent). TestSharedApple27Wire/editRemindersList",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "encodeVideo",
+      "identifier": "is.workflow.actions.encodemedia",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/media.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go",
+        "actions_apple_arguments.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Separate preset speed from the numeric custom field and expose the native sizes.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.encodemedia). TestSharedApple27Wire/encodeVideo",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Retain fifth-slot text presets and validate positive numeric Custom speed. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "endWorkout",
+      "identifier": "is.workflow.actions.workout.end",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for is.workflow.actions.workout.end.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json (is.workflow.actions.workout.end). TestSharedApple27Wire/endWorkout",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "extractImageText",
+      "identifier": "is.workflow.actions.extracttextfromimage",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/images.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Use imageFile and expose allText, lists and tables.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.extracttextfromimage). TestSharedApple27Wire/extractImageText",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "fileSize",
+      "identifier": "is.workflow.actions.format.filesize",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.format.filesize.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.format.filesize). TestSharedApple27Wire/fileSize",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "findConversation",
+      "identifier": "com.apple.MobileSMS.ConversationEntity",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/sharing.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "actions_apple_arguments.go",
+        "action.go",
+        "compat/cherri-3.0/shared_support.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the native filter, ordering, input and limit fields.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.ConversationEntity). TestSharedApple27Wire/findConversation",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Use provider-specific Any and All IDs and validate input, sort, filter and limit. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "findMessage",
+      "identifier": "com.apple.MobileSMS.MessageEntity",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/sharing.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "actions_apple_arguments.go",
+        "action.go",
+        "compat/cherri-3.0/shared_support.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the native filter, ordering, input and limit fields.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.MessageEntity). TestSharedApple27Wire/findMessage",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Use provider-specific Any and All IDs and validate input, sort, filter and limit. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "floor",
+      "identifier": "is.workflow.actions.round",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/math.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose native place names and use Ones Place as the declared default.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.round). TestSharedApple27Wire/floor",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "formatNumber",
+      "identifier": "is.workflow.actions.format.number",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/basic.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Return formatted text.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.format.number). TestSharedApple27Wire/formatNumber",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getAlarms",
+      "identifier": "com.apple.mobiletimer-framework.MobileTimerIntents.MTGetAlarmsIntent",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/calendar.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "actions_apple_arguments.go",
+        "action.go",
+        "compat/cherri-3.0/shared_support.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the native filter, ordering, input and limit fields.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.mobiletimer-framework.MobileTimerIntents.MTGetAlarmsIntent). TestSharedApple27Wire/getAlarms",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Use provider-specific Any and All IDs and validate input, sort, filter and limit. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "getDeviceDetail",
+      "identifier": "is.workflow.actions.getdevicedetails",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/device.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.getdevicedetails.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getdevicedetails). TestSharedApple27Wire/getDeviceDetail",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getEthernetDetail",
+      "identifier": "is.workflow.actions.getwifi",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/network.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.getwifi.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getwifi). TestSharedApple27Wire/getEthernetDetail",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getEventDetail",
+      "identifier": "is.workflow.actions.properties.calendarevents",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/calendar.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.properties.calendarevents.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.calendarevents). TestSharedApple27Wire/getEventDetail",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getLocationDetail",
+      "identifier": "is.workflow.actions.properties.locations",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/location.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.properties.locations.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.locations). TestSharedApple27Wire/getLocationDetail",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getMusicDetail",
+      "identifier": "is.workflow.actions.properties.music",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/music.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.properties.music.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.music). TestSharedApple27Wire/getMusicDetail",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getName",
+      "identifier": "is.workflow.actions.getitemname",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/basic.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Report text output and the native title switch default.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.getitemname). TestSharedApple27Wire/getName",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getNumbers",
+      "identifier": "is.workflow.actions.detect.number",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/basic.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Report the collection of detected numbers.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.detect.number). TestSharedApple27Wire/getNumbers",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getShortcutDetail",
+      "identifier": "is.workflow.actions.properties.workflow",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/shortcuts.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.properties.workflow.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.properties.workflow). TestSharedApple27Wire/getShortcutDetail",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "getTextFromImage",
+      "identifier": "is.workflow.actions.extracttextfromimage",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/text.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Use imageFile and expose allText, lists and tables.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.extracttextfromimage). TestSharedApple27Wire/getTextFromImage",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "listen",
+      "identifier": "is.workflow.actions.dictatetext",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/text.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.dictatetext.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.dictatetext). TestSharedApple27Wire/listen",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "makeGIF",
+      "identifier": "is.workflow.actions.makegif",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/images.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Report Apple’s 0.2-second delay.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.makegif). TestSharedApple27Wire/makeGIF",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Derive looping and auto size from explicit counts and dimensions. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "makeQRCode",
+      "identifier": "is.workflow.actions.generatebarcode",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/documents.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Use unit white components for the default background.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.generatebarcode). TestSharedApple27Wire/makeQRCode",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "measurement",
+      "identifier": "is.workflow.actions.measurement.create",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions_std.go",
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose Electric Resistance with its registered units.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.measurement.create). TestSharedApple27Wire/measurement",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Normalize the old resistance family alias before validating the unit. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "newContact",
+      "identifier": "is.workflow.actions.addnewcontact",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions_std.go",
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "compat/cherri-3.0/shared_support.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Correct the default for ShowWhenRun.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.addnewcontact). TestSharedApple27Wire/newContact",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Preserve an absent ShowWhenRun before a photo. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "openBook",
+      "identifier": "com.apple.iBooksX.OpenBookIntent",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions_std.go",
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_arguments.go",
+        "internal/language/analysis/analyzer.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Accept the native mode and allow an omitted target for the most recent item.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.iBooksX.OpenBookIntent). TestSharedApple27Wire/openBook",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Require a mode. The historical target-only form implies specific. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "openMessagesInbox",
+      "identifier": "com.apple.MobileSMS.ChangeFilterModeIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.MobileSMS.ChangeFilterModeIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.ChangeFilterModeIntent). TestSharedApple27Wire/openMessagesInbox",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "openPrintCenter",
+      "identifier": "com.apple.printcenter.LaunchPrintCenterAppIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.printcenter.LaunchPrintCenterAppIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.printcenter.LaunchPrintCenterAppIntent). TestSharedApple27Wire/openPrintCenter",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openRemindersSmartList",
+      "identifier": "com.apple.reminders.TTROpenSmartListAppIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.reminders.TTROpenSmartListAppIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.reminders.TTROpenSmartListAppIntent). TestSharedApple27Wire/openRemindersSmartList",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openTipsCollection",
+      "identifier": "com.apple.helpviewer.CollectionOpenIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.helpviewer.CollectionOpenIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.helpviewer.CollectionOpenIntent). TestSharedApple27Wire/openTipsCollection",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openWeatherAirQuality",
+      "identifier": "com.apple.weather.OpenWeatherAirQualityIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.OpenWeatherAirQualityIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenWeatherAirQualityIntent). TestSharedApple27Wire/openWeatherAirQuality",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openWeatherCondition",
+      "identifier": "com.apple.weather.OpenWeatherSpecificConditionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "decompile.go",
+        "compat/cherri-3.0/decompile.go",
+        "actions_apple_arguments.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.OpenWeatherSpecificConditionIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenWeatherSpecificConditionIntent). TestSharedApple27Wire/openWeatherCondition",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Keep optional gaps on import. Map alert literals back to booleans and publish the Reminders list result. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "openWeatherMoon",
+      "identifier": "com.apple.weather.OpenMoonIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.OpenMoonIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenMoonIntent). TestSharedApple27Wire/openWeatherMoon",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openWeatherNotifications",
+      "identifier": "com.apple.weather.OpenNotificationsConfigurationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "compat/cherri-3.0/action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.OpenNotificationsConfigurationIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenNotificationsConfigurationIntent). TestSharedApple27Wire/openWeatherNotifications",
+      "notes": [
+        "A complete shared App Intent with an override identifier and no arguments is callable without a separate DSL declaration."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openWeatherSunriseSunset",
+      "identifier": "com.apple.weather.OpenSunriseSunsetIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.OpenSunriseSunsetIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenSunriseSunsetIntent). TestSharedApple27Wire/openWeatherSunriseSunset",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "openWeatherUnits",
+      "identifier": "com.apple.weather.OpenUnitsConfigurationIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "compat/cherri-3.0/action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.OpenUnitsConfigurationIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.weather.OpenUnitsConfigurationIntent). TestSharedApple27Wire/openWeatherUnits",
+      "notes": [
+        "A complete shared App Intent with an override identifier and no arguments is callable without a separate DSL declaration."
+      ],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "playAudiobook",
+      "identifier": "com.apple.iBooksX.PlayAudiobookIntent",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions_std.go",
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_arguments.go",
+        "internal/language/analysis/analyzer.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Accept the native mode and allow an omitted target for the most recent item.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.iBooksX.PlayAudiobookIntent). TestSharedApple27Wire/playAudiobook",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Require a mode. The historical target-only form implies specific. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "prependDropboxFile",
+      "identifier": "is.workflow.actions.dropbox.appendfile",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "compat/cherri-3.0/actions/dropbox.cherri",
+      "forkLocations": [
+        "compat/cherri-3.0/actions/dropbox.cherri",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Correct the declared newline default to true in the originating compiler.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.dropbox.appendfile). TestSharedApple27Wire/prependDropboxFile",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "printDocuments",
+      "identifier": "com.apple.printcenter.PrintDocuments",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.printcenter.PrintDocuments.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.printcenter.PrintDocuments). TestSharedApple27Wire/printDocuments",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw pending a native file-array transport witness. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "recognizeMusic",
+      "identifier": "com.apple.musicrecognition.RecognizeMusicIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.musicrecognition.RecognizeMusicIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.musicrecognition.RecognizeMusicIntent). TestSharedApple27Wire/recognizeMusic",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "removeBackground",
+      "identifier": "is.workflow.actions.image.removebackground",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/images.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.image.removebackground.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.image.removebackground). TestSharedApple27Wire/removeBackground",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "round",
+      "identifier": "is.workflow.actions.round",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/math.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose native place names and use Ones Place as the declared default.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.round). TestSharedApple27Wire/round",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "searchInAppStore",
+      "identifier": "com.apple.AppStore.SystemSearchIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Add the App Store SystemSearchIntent with its criteria field.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.AppStore.SystemSearchIntent). TestSharedApple27Wire/searchInAppStore",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "searchMessages",
+      "identifier": "com.apple.MobileSMS.SearchMessagesIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.MobileSMS.SearchMessagesIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.SearchMessagesIntent). TestSharedApple27Wire/searchMessages",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "searchShortcuts",
+      "identifier": "com.apple.shortcuts.SearchShortcutsAction",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/shortcuts.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "compat/cherri-3.0/shared_support.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for com.apple.shortcuts.SearchShortcutsAction.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json, docs/apple-runtime/macos-27/app-provided-actions.json (com.apple.shortcuts.SearchShortcutsAction). TestSharedApple27Wire/searchShortcuts",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Require folder as specified by the registered provider. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "sendMessage",
+      "identifier": "is.workflow.actions.sendmessage",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/sharing.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "compat/cherri-3.0/action.go",
+        "decompile.go",
+        "compat/cherri-3.0/decompile.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Report the native ShowWhenRun default.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.sendmessage). TestSharedApple27Wire/sendMessage",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Reject explicit nil in required slots. Preserve the absent message confirmation before a prefix. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "sendTapback",
+      "identifier": "com.apple.MobileSMS.SendMessageReactionIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.MobileSMS.SendMessageReactionIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.SendMessageReactionIntent). TestSharedApple27Wire/sendTapback",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "setAirdropReceiving",
+      "identifier": "is.workflow.actions.setairdropreceiving",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/sharing.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.setairdropreceiving.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.setairdropreceiving). TestSharedApple27Wire/setAirdropReceiving",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "setBackgroundSoundsTimer",
+      "identifier": "com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "actions_apple_arguments.go",
+        "shared_apple_review_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent). TestSharedApple27Wire/setBackgroundSoundsTimer",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Require references for the duration and end date carriers. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "setConversationRead",
+      "identifier": "com.apple.MobileSMS.MarkConversationAsUnreadIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.MobileSMS.MarkConversationAsUnreadIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.MobileSMS.MarkConversationAsUnreadIntent). TestSharedApple27Wire/setConversationRead",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Withdraw from the active catalog. ToolKit identity alone does not prove the stored descriptor or entity carrier. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "showControlCenter",
+      "identifier": "com.apple.ShortcutsActions.ShowControlCenterAction",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/device.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for com.apple.ShortcutsActions.ShowControlCenterAction.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.ShortcutsActions.ShowControlCenterAction). TestSharedApple27Wire/showControlCenter",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "showNewsToday",
+      "identifier": "com.apple.news.TodayIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.news.TodayIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.news.TodayIntent). TestSharedApple27Wire/showNewsToday",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "showNewsTopic",
+      "identifier": "com.apple.news.TagIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.news.TagIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.news.TagIntent). TestSharedApple27Wire/showNewsTopic",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "showNotesFolder",
+      "identifier": "com.apple.Notes.ICNotesFolderIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.Notes.ICNotesFolderIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.Notes.ICNotesFolderIntent). TestSharedApple27Wire/showNotesFolder",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Publish the registered entity and text result types. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "showWeather",
+      "identifier": "com.apple.weather.WeatherIntent",
+      "changeType": "added-by-fork",
+      "upstreamStatus": "absent-upstream",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": null,
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the registered action for com.apple.weather.WeatherIntent.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (com.apple.weather.WeatherIntent). TestSharedApple27Wire/showWeather",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": [
+        "Apple 27 review. Publish the registered entity and text result types. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
+      ]
+    },
+    {
+      "name": "splitApps",
+      "identifier": "is.workflow.actions.splitscreen",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions_std.go",
+      "forkLocations": [
+        "actions_std.go",
+        "shared_apple_metadata_test.go",
+        "action.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.splitscreen.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.splitscreen). TestSharedApple27Wire/splitApps",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "takeScreenshot",
+      "identifier": "is.workflow.actions.takescreenshot",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/media.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Expose the contextual assistance layer switch.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.takescreenshot). TestSharedApple27Wire/takeScreenshot",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "takeVideo",
+      "identifier": "is.workflow.actions.takevideo",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/media.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Report the back camera as the native default.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.takevideo). TestSharedApple27Wire/takeVideo",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
+    },
+    {
+      "name": "translate",
+      "identifier": "is.workflow.actions.text.translate",
+      "changeType": "modified-by-fork",
+      "upstreamStatus": "present-upstream-corrected",
+      "baselineSha": "951c0bb3c34ef4e3d6cb2ce9a1bff35071c9a7a2",
+      "upstreamLocation": "actions/translation.cherri",
+      "forkLocations": [
+        "standard_action_source_adapter.go",
+        "shared_apple_metadata_test.go",
+        "action.go",
+        "actions_apple_literals.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Align the shared parameters and choices for is.workflow.actions.text.translate.",
+      "reason": "Use the Apple 27 parameter contract in both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/builtin-actions.json, docs/apple-runtime/macos-27/toolkit-registry.json (is.workflow.actions.text.translate). TestSharedApple27Wire/translate",
+      "notes": [],
+      "supersededByUpstream": null,
+      "history": []
     }
   ],
   "infrastructure": [
@@ -14525,6 +16013,33 @@
       "reason": "The next Apple Core build and consumer qualification require one exact source containing the reviewed engine, Actions consumer and acceptance changes. Record the actual integration commit and the later accepted source-control handoffs while preserving the original feature origins and the scope of their results.",
       "evidence": "Actual PR103 component controls are bound to source 71bb2bfb3260e6f6716d15e3e63d6236266ec9ce / tree 0fd4c5a6ce6759dce4f23a05ba47a83bd1d17511: seven Python controls and 60 named Go PASS results including 11 parents and 49 subtests, zero FAIL or SKIP. Original receipt SHA256 75e788caf7543aa8b4b61b5a0e46f9958ff66b23bec5e28b7632d36fb0080e26, 8,859,246 bytes, retains the original commands, streams, 11,014 source pins and owned-process closure. Independent retained-original intake SHA256 36acbed0eac2e8f66ba1ecdb32a0f4dd2bcb92abc8f18d7371b83c886b35c1e1, 22,482 bytes, was accepted by Tamar in this source-control scope. It compared the captured source inventory, rehashed the 11 retained physical source blobs and checked the two original process-closure observations; it did not run tests or make a new host observation. Source handoff: Asana task 1220432417414104 / story 1221443910906907 and shared 1221443674192778; independent intake handoff: the same task / story 1221443821135792. Reader metadata correction SHA256 94d728d59044e337826c9871a9ccb747ae908709504aee8a0ce5161097b0dabc changed only the returned key pass to passed, matching the original producer; its 77 require ASTs, originals and failed reader execution remain preserved. The earlier nine-path source proposal 92ee0b158f7896f927dd98b57e66df365917fd0eb28b8ac9718ec7a599450a77 and independent source review 9201498fc2fb0e15a18b492ab460fbd10e2707e3a60cecade312deb079f7c6f7 remain source-review evidence. Earlier local7 qualification receipt 27f4faea4ebc28e8632eedff8fd649d51c6a64f9c98240ecd721019d52d64c1b remains scoped to source 97672531525c4e10621381274fefeab2d09c7953 and is not reattributed to this integration.",
       "note": "This is a genuine metadata follow-up to the immutable integration commit named by firstForkCommit; it contains no self-reference to its own commit. All 609 Core inputs remain byte-identical to that integration tree; relative to the original 607 inventory the selected set has 603 unchanged original inputs, four changed original inputs and two new non-test Go inputs. The current input policy includes the new inputs and does not impose the historical 607 count. The combined-source registry, actual B01 publication verification, final S/D/K CI04 workflow and RP43 qualification, new Core, BUILD, NATIVE, PHYSICAL and TestFlight gates remain pending. Component controls and retained-original intake do not grant those results. PR98 Apple consumer tests remain NOT_RUN pending new Core/BFT; the separate PR104 diagnostic-only test patch is excluded. Historical Native2 failures on 370 and all original evidence remain unchanged. No tests, compiler, workflow, simulator or release action was invoked to prepare this metadata."
+    },
+    {
+      "name": "Apple 27 trigger field choices",
+      "locations": [
+        "internal/language/schema/trigger_fields.go",
+        "internal/language/schema/trigger_advanced.go",
+        "internal/language/schema/trigger_catalog.go",
+        "shared_apple_metadata_test.go"
+      ],
+      "firstForkCommit": "818fc1c1a9fee2398345ed34ada8aace2b4e31c7",
+      "change": "Publish the screenshot, battery and time offset choices used by the shared trigger codecs.",
+      "evidence": "docs/apple-runtime/triggers-27/native-discovery.json"
+    },
+    {
+      "name": "Required arguments and sparse Apple action import",
+      "locations": [
+        "action.go",
+        "decompile.go",
+        "actions_apple_arguments.go",
+        "compat/cherri-3.0/action.go",
+        "compat/cherri-3.0/decompile.go",
+        "shared_compiler_catalog_test.go",
+        "shared_apple_review_test.go"
+      ],
+      "firstForkCommit": "f4c764c1a164b843c52e2cf52ce37499660ec42a",
+      "change": "Reject required nil arguments and preserve omitted optional values across both compilers.",
+      "evidence": "docs/apple-runtime/macos-27/{toolkit-registry,builtin-actions,parameter-encodings,app-provided-actions}.json and TestSharedApple27Wire/review"
     }
   ]
 }

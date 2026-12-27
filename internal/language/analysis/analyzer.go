@@ -37,6 +37,7 @@ type Symbol struct {
 	optionalPresence      bool
 	knownAbsent           bool
 	dictionaryOrigin      *syntax.MapExpr
+	literalOrigin         syntax.Expression
 	nativeReferenceTarget bool
 	nativeTriggerInput    bool // declaration-owned provenance for editor type facts
 	nativeAppendVariable  bool
@@ -90,6 +91,7 @@ func (s *Scope) LookupLocal(name string) (*Symbol, bool) {
 
 // Analyzer performs semantic analysis on a parsed Program.
 type Analyzer struct {
+	straightLine           bool
 	editorContextsEnabled  bool
 	editorCalls            map[*syntax.CallExpr]*editorCallFacts
 	editorArguments        map[syntax.Expression]editorArgumentOwner
@@ -100,6 +102,9 @@ type Analyzer struct {
 	analyzing              bool
 	diagnostics            []Diagnostic
 	currentFn              *syntax.FunctionDecl
+	scopedResult           syntax.Expression
+	completion             syntax.CompletionFacts
+	outputValues           map[*syntax.CallExpr]syntax.Expression
 	inValueBlk             bool
 	loopResultCountBody    *syntax.BlockStmt
 	loopResultLocalBody    *syntax.BlockStmt
@@ -133,7 +138,7 @@ type Analyzer struct {
 	enumValues             map[syntax.Expression]string
 	enumContexts           map[syntax.Expression]string
 	enumErrors             map[syntax.Expression]bool
-	loopDepth              int
+	loops                  syntax.LoopScope
 	setupUses              map[*syntax.SetupDecl]int
 	allowedSetupExpression syntax.Expression
 	rawNativeDataContext   bool
@@ -150,7 +155,28 @@ func NewAnalyzer(registry *schema.Registry) *Analyzer {
 	if registry == nil {
 		registry = schema.DefaultRegistry()
 	}
-	base := registry.Clone()
+	return newAnalyzerFromSnapshot(registry.Clone())
+}
+
+// AnalyzeProgram runs a single compiler request. With no imports the
+// caller's registry is only read by beginProgram to take the working copy.
+// Modules also use base metadata when exporting names, so keep their snapshot.
+func AnalyzeProgram(registry *schema.Registry, graph *modules.Graph, program *syntax.Program) *Analyzer {
+	if registry == nil {
+		registry = schema.DefaultRegistry()
+	}
+	if graph != nil && modules.HasImports(graph.Root.Program) {
+		registry = registry.Clone()
+	}
+	var analyzer = newAnalyzerFromSnapshot(registry)
+	analyzer.SetModuleGraph(graph)
+	analyzer.Analyze(program)
+	return analyzer
+}
+
+// Child analyzers can borrow their parent's private, read-only base.
+// beginProgram still makes an independent mutable catalog for each module.
+func newAnalyzerFromSnapshot(base *schema.Registry) *Analyzer {
 	return &Analyzer{
 		registry:      base,
 		baseRegistry:  base,
@@ -272,6 +298,16 @@ func (a *Analyzer) error(code string, span source.Span, msg string) {
 		Span:     span,
 		Message:  msg,
 	})
+}
+
+// A path or a tracked value can justify advice, but only a direct fault
+// in the unconditional top-level prefix can stop compilation.
+func (a *Analyzer) flowDiagnostic(direct bool, code string, span source.Span, msg string) {
+	if direct && a.straightLine {
+		a.error(code, span, msg)
+	} else {
+		a.warn(code, span, msg)
+	}
 }
 
 func (a *Analyzer) warn(code string, span source.Span, msg string) {
@@ -418,13 +454,6 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	scope.Define(&Symbol{Name: "Ask", Type: types.Unknown, Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "Device", Type: types.NewMap(types.Text, types.AnyContent), Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "CurrentDate", Type: types.Date, Initialized: true, nativeReferenceTarget: true})
-	scope.Define(&Symbol{Name: "RepeatIndex", Type: types.Number, Initialized: true, nativeReferenceTarget: true})
-	scope.Define(&Symbol{Name: "RepeatItem", Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
-	for i := 2; i <= 10; i++ {
-		scope.Define(&Symbol{Name: fmt.Sprintf("RepeatIndex%d", i), Type: types.Number, Initialized: true, nativeReferenceTarget: true})
-		scope.Define(&Symbol{Name: fmt.Sprintf("RepeatItem%d", i), Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
-	}
-
 	for _, stmt := range prog.Statements {
 		if b, ok := stmt.(*syntax.BindingStmt); ok {
 			a.topLevelVars[b.Name] = b.Span
@@ -472,6 +501,8 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 			}
 		case *syntax.ActionDecl:
 			if !a.validateActionDeclaration(d) {
+				// Keep a failed declaration local so calls do not cascade to unknown actions.
+				scope.Define(&Symbol{Name: d.Name, Type: types.Unknown, Initialized: true, Span: d.Span, invalidValue: true})
 				continue
 			}
 			var actParams []schema.ParameterSchema
@@ -500,7 +531,15 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 				primaryParam = d.Parameters[0].Name
 			}
 			if a.registry != nil {
+				var fixed map[string]any
+				if len(d.FixedText) > 0 {
+					fixed = make(map[string]any, len(d.FixedText))
+					for key, value := range d.FixedText {
+						fixed[key] = value
+					}
+				}
 				a.registry.RegisterCustomAction(&schema.ActionSchema{
+					StaticParameters:   fixed,
 					ID:                 d.Name,
 					CallableName:       d.Name,
 					AppleIdentifier:    d.AppleIdentifier,
@@ -556,6 +595,7 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	}
 
 	// Pass 3: Analyze top-level statements
+	a.straightLine = true
 	a.predefineImportProvenanceSymbols(prog.Statements, scope)
 	for _, stmt := range prog.Statements {
 		a.analyzeStatement(stmt, scope)
@@ -710,6 +750,25 @@ func (a *Analyzer) analyzeShortcutDecl(sd *syntax.ShortcutDecl) {
 	}
 	for _, f := range sd.Metadata.Fields {
 		switch f.Name {
+		case "quickActions", "quickactions":
+			if _, err := schema.QuickActionSurfaces(f.Value); err != nil {
+				a.error(CodeArgumentType, f.Value.NodeSpan(), err.Error())
+			}
+		case "noInput", "noinput":
+			var name string
+			switch x := f.Value.(type) {
+			case *syntax.LiteralExpr:
+				if x.Type != syntax.TokenString && x.Type != syntax.TokenRawString {
+					a.error(CodeArgumentType, x.Span, "noInput requires a text behavior name")
+					continue
+				}
+				name = x.Value
+			case *syntax.IdentExpr:
+				name = x.Name
+			}
+			if _, err := schema.NoInputBehavior(name); err != nil {
+				a.error(CodeArgumentType, f.Value.NodeSpan(), err.Error())
+			}
 		case "mac":
 			if lit, ok := f.Value.(*syntax.LiteralExpr); ok {
 				val := lit.Value == "true"
@@ -800,7 +859,48 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 		a.analyzeStatement(s, fnScope)
 	}
 
+	if fn.ReturnType != nil {
+		expected := a.resolveType(fn.ReturnType)
+		if expected != nil && !isVoidValue(expected) && !types.MayBeAbsent(expected) {
+			facts := a.completion
+			facts.Terminates = func(call *syntax.CallExpr) bool {
+				id, value := syntax.NativeCallField(call, "WFOutput")
+				var fixed bool
+				if action := a.resolvedActions[call]; action != nil {
+					id, value = action.AppleIdentifier, a.outputValues[call]
+					_, fixed = action.StaticParameters["WFOutput"].(string)
+				}
+				switch id {
+				case "is.workflow.actions.output":
+					actual := a.exprTypes[value]
+					if fixed {
+						actual = types.Text
+					}
+					if actual != nil && a.optionalAssignmentHasEvidence(actual, expected, value) {
+						return true
+					}
+				case "is.workflow.actions.exit":
+				default:
+					return false
+				}
+				a.flowDiagnostic(false, CodeReturnType, call.Span, fmt.Sprintf("function %q requires %s on this exit; use return with a compatible value", fn.Name, expected))
+				return true
+			}
+			if facts.MayContinue(fn.Body) {
+				a.flowDiagnostic(false, CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
+			}
+		}
+	}
 	a.currentFn = nil
+}
+
+func (a *Analyzer) defineLoopGlobal(scope *Scope, name string, value types.Type, span source.Span) {
+	if _, bound := scope.Lookup(name); bound {
+		return
+	}
+	if _, available := a.loops.NativeName(name); available {
+		scope.Define(&Symbol{Name: name, Type: value, Initialized: true, nativeReferenceTarget: true, Span: span})
+	}
 }
 
 func isConditionTypeAllowed(t types.Type) bool {
@@ -822,6 +922,12 @@ func isConditionTypeAllowed(t types.Type) bool {
 }
 
 func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
+	switch stmt.(type) {
+	case *syntax.IfStmt, *syntax.RepeatStmt, *syntax.ForStmt, *syntax.MenuStmt:
+		a.straightLine = false
+	case *syntax.ReturnStmt:
+		defer func() { a.straightLine = false }()
+	}
 	switch s := stmt.(type) {
 	case *syntax.BindingStmt:
 		diagnosticStart := len(a.diagnostics)
@@ -898,6 +1004,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		}
 		if !s.Mutable {
 			symbol.dictionaryOrigin = a.dictionaryOrigins[s.Value]
+			symbol.literalOrigin = immutableLiteral(s.Value, scope)
 			symbol.nativeListValue = a.isNativeListElement(s.Value, valType, scope)
 		}
 		narrowAssignedValue(symbol, valType)
@@ -1028,6 +1135,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 
 	case *syntax.IfStmt:
 		condType := a.analyzeExpression(s.Condition, scope)
+		a.completion.Origins[s.Condition] = immutableLiteral(s.Condition, scope)
 		if s.Inline != syntax.CoalesceIf && condType != nil && !isConditionTypeAllowed(condType) {
 			a.error(CodeArgumentType, s.Condition.NodeSpan(), fmt.Sprintf("if condition requires Bool, got %s", condType))
 		}
@@ -1059,6 +1167,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 	case *syntax.ForStmt:
 		forScope := NewScope(scope)
 		iterType := a.analyzeExpression(s.Iterable, scope)
+		a.completion.Origins[s.Iterable] = immutableLiteral(s.Iterable, scope)
 		var elemType types.Type = types.Unknown
 		if listType, ok := iterType.(types.ListType); ok {
 			elemType = listType.Element
@@ -1069,34 +1178,37 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		if s.ItemVar != "" && s.ItemVar != "_" {
 			forScope.Define(&Symbol{Name: s.ItemVar, Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span, optionalPresence: a.loopResultLocalValues[s.Iterable] != nil})
 		}
-		forScope.Define(&Symbol{Name: "RepeatIndex", Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
-		forScope.Define(&Symbol{Name: "RepeatItem", Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		outer := a.loops
+		a.loops = outer.Enter(syntax.EachLoop)
+		a.defineLoopGlobal(forScope, a.loops.Index(), types.Number, s.Span)
+		a.defineLoopGlobal(forScope, a.loops.Item(), elemType, s.Span)
 		entry := captureBindingFlow(scope)
 		invalidateLoopRefinements(s.BodyBlock, forScope)
-		a.loopDepth++
 		for _, bs := range s.BodyBlock.Statements {
 			a.analyzeStatement(bs, forScope)
 		}
-		a.loopDepth--
+		a.loops = outer
 		mergeBindingFlow(entry, entry, captureBindingFlow(scope))
 
 	case *syntax.RepeatStmt:
 		repScope := NewScope(scope)
 		cntType := unwrapOptionalType(a.analyzeExpression(s.Count, scope))
+		a.completion.Origins[s.Count] = immutableLiteral(s.Count, scope)
 		if cntType != nil && !cntType.AssignableTo(types.Number) && cntType.Kind() != types.KindUnknown {
 			a.error(CodeArgumentType, s.Count.NodeSpan(), fmt.Sprintf("repeat count requires Number, got %s", cntType))
 		}
 		if s.IndexVar != "" && s.IndexVar != "_" {
 			repScope.Define(&Symbol{Name: s.IndexVar, Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
 		}
-		repScope.Define(&Symbol{Name: "RepeatIndex", Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		outer := a.loops
+		a.loops = outer.Enter(syntax.CountLoop)
+		a.defineLoopGlobal(repScope, a.loops.Index(), types.Number, s.Span)
 		entry := captureBindingFlow(scope)
 		invalidateLoopRefinements(s.BodyBlock, repScope)
-		a.loopDepth++
 		for _, bs := range s.BodyBlock.Statements {
 			a.analyzeStatement(bs, repScope)
 		}
-		a.loopDepth--
+		a.loops = outer
 		mergeBindingFlow(entry, entry, captureBindingFlow(scope))
 
 	case *syntax.MenuStmt:
@@ -1348,6 +1460,10 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 			if _, isAction := a.registry.LookupAction(e.Name); isAction {
 				return types.Unknown // Callable action
 			}
+			if _, _, native := syntax.ParseLoopGlobal(e.Name); native {
+				a.error(CodeUnknownName, e.Span, fmt.Sprintf("%q is unavailable here; use the index or item bound by the enclosing repeat or for loop", e.Name))
+				return types.Unknown
+			}
 			a.error(CodeUnknownName, e.Span, fmt.Sprintf("unknown identifier %q", e.Name))
 			return types.Unknown
 		}
@@ -1467,6 +1583,8 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		leftType := a.analyzeExpression(e.Left, scope)
 		var rightType types.Type
 		if e.Op == syntax.TokenAnd || e.Op == syntax.TokenOr {
+			a.completion.Origins[e.Left] = immutableLiteral(e.Left, scope)
+			a.straightLine = false
 			rightType = a.analyzeLogicalRight(e, scope)
 		} else {
 			rightType = a.analyzeExpression(e.Right, scope)
@@ -1580,6 +1698,8 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.inValueBlk = oldVal
 		if ifAnyYield(e) {
 			a.requireIfYieldResults(e)
+		} else if e != a.scopedResult {
+			a.checkImplicitResults(e)
 		}
 		return a.controlExpressionResultType(e)
 
@@ -1592,6 +1712,9 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.yieldedTypes = oldYields
 		a.inValueBlk = oldVal
 		a.requireNativeLoopResultShape(e.BodyBlock)
+		if e != a.scopedResult {
+			a.checkImplicitResults(e)
+		}
 		return a.controlExpressionResultType(e)
 
 	case *syntax.ForStmt:
@@ -1603,6 +1726,9 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.yieldedTypes = oldYields
 		a.inValueBlk = oldVal
 		a.requireNativeLoopResultShape(e.BodyBlock)
+		if e != a.scopedResult {
+			a.checkImplicitResults(e)
+		}
 		return a.controlExpressionResultType(e)
 
 	case *syntax.MenuStmt:
@@ -1615,6 +1741,8 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.inValueBlk = oldVal
 		if menuAnyYield(e) {
 			a.requireMenuYieldResults(e)
+		} else if e != a.scopedResult {
+			a.checkImplicitResults(e)
 		}
 		return a.controlExpressionResultType(e)
 	}
@@ -1632,6 +1760,7 @@ func (a *Analyzer) analyzeCall(call *syntax.CallExpr, scope *Scope) types.Type {
 	delete(a.nativeReferenceCalls, call)
 	delete(a.resolvedActions, call)
 	if call.Block != nil {
+		a.straightLine = false
 		return a.analyzeScopedBlockCall(call, scope)
 	}
 	if name, ok := call.Callee.(*syntax.IdentExpr); ok {
@@ -1640,7 +1769,18 @@ func (a *Analyzer) analyzeCall(call *syntax.CallExpr, scope *Scope) types.Type {
 			return types.Unknown
 		}
 	}
-	return a.analyzeCallArguments(call, scope)
+	result := a.analyzeCallArguments(call, scope)
+	id, _ := syntax.NativeCallField(call, "")
+	if action := a.resolvedActions[call]; action != nil {
+		id = action.AppleIdentifier
+	}
+	if name, ok := call.Callee.(*syntax.IdentExpr); ok && a.userFunctions[name.Name] {
+		a.straightLine = false
+	}
+	if id == "is.workflow.actions.output" || id == "is.workflow.actions.exit" || id == "is.workflow.actions.runworkflow" {
+		a.straightLine = false
+	}
+	return result
 }
 
 // Bind the original call identity for both ordinary calls and compiler-owned
@@ -1723,7 +1863,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 
 	// 1. Check user-defined function in scope
 	if sym, found := scope.Lookup(callName); found && sym.Type != nil {
-		if a.loopDepth > 0 && a.userFunctions[callName] {
+		if len(a.loops) > 0 && a.userFunctions[callName] {
 			a.warn("W_PERF", call.Span, fmt.Sprintf("calling user-defined function %q inside a loop incurs 'Run Shortcut' overhead; consider inlining or restructuring if performance is critical", callName))
 		}
 		// Evaluate arguments
@@ -1816,6 +1956,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 
 	// A named variadic list is a source argument pack, not one text value.
 	// Reuse the ordinary per-element type/binding checks on its unchanged nodes.
+	originalCall := call
 	expanded, suppliedEmptyPacks, packError := schema.ExpandNamedVariadicLists(call, actionSchema)
 	if packError != nil {
 		a.error(CodeDuplicateArgument, packError.Span, packError.Message)
@@ -1972,12 +2113,20 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 	// Step 6: Validate requiredness
 	for pIdx, p := range actionSchema.Parameters {
 		if !p.Optional && !boundIndices[pIdx] {
+			// Historical target-only Books calls select the specific title.
+			if p.WireKey == "mode" && boundArguments["target"] != nil &&
+				(actionSchema.AppleIdentifier == "com.apple.iBooksX.OpenBookIntent" || actionSchema.AppleIdentifier == "com.apple.iBooksX.PlayAudiobookIntent") {
+				continue
+			}
 			a.error(CodeMissingArgument, call.Span, fmt.Sprintf("missing required argument %q in call to %q", p.Label, callName))
 		}
 	}
 
 	if output, known := a.variadicListOutputType(actionSchema, call); known {
 		return output
+	}
+	if actionSchema.AppleIdentifier == "is.workflow.actions.output" {
+		a.outputValues[originalCall] = boundArguments["WFOutput"]
 	}
 	if actionSchema.CallableName == "require" && actionSchema.CompilerConstruct {
 		return a.requireOutputType(call, boundArguments)
@@ -1986,6 +2135,9 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		return a.checkPaginateArguments(call, boundArguments)
 	}
 	if kind, inputs, accepted := schema.PaginateSelectorListConsumer(call, actionSchema); accepted {
+		if kind == "item" {
+			a.checkNativeListIndex(inputs, scope)
+		}
 		if list, typed := a.taggedExpressionType(inputs["WFInput"], scope).(types.ListType); typed && list.ExplicitValueCells() {
 			if kind == "range" {
 				return list

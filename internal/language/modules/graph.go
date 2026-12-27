@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/edition"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
@@ -262,6 +263,11 @@ func (r *resolver) resolve(parent *Module, declaration *syntax.ImportDecl) (*Mod
 }
 
 func (r *resolver) parse(key, path, text string, info os.FileInfo, span source.Span) (*Module, *Issue) {
+	if !strings.HasPrefix(key, "builtin:") {
+		if err := edition.CheckModule(r.root, path, edition.V2); err != nil {
+			return nil, &Issue{"E_MODULE_EDITION", fmt.Sprintf("cannot import %q as v2: %v", path, err), span}
+		}
+	}
 	file := source.NewFile(source.DocumentID(path), path, 1, text)
 	parser := syntax.NewParser(file)
 	program := parser.ParseProgram()

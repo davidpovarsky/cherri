@@ -230,7 +230,11 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 			if i > 0 {
 				f.buf.WriteString(", ")
 			}
-			fmt.Fprintf(&f.buf, "%s: %s", p.Name, formatTypeAnnotation(p.TypeExpr))
+			f.buf.WriteString(p.Name)
+			if p.Optional {
+				f.buf.WriteString("?")
+			}
+			fmt.Fprintf(&f.buf, ": %s", formatTypeAnnotation(p.TypeExpr))
 			if p.DefaultExpr != nil {
 				f.buf.WriteString(" = ")
 				f.formatExpression(p.DefaultExpr)
@@ -249,6 +253,15 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 		if d.PrimaryParam != "" {
 			f.writeIndent()
 			fmt.Fprintf(&f.buf, "primary: %s\n", quoteStringLiteral(d.PrimaryParam))
+		}
+		var keys []string
+		for key := range d.FixedText {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			f.writeIndent()
+			fmt.Fprintf(&f.buf, "%s: %s\n", quoteStringLiteral(key), quoteStringLiteral(d.FixedText[key]))
 		}
 		if len(d.Bindings) > 0 {
 			f.writeIndent()

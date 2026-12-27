@@ -4,6 +4,7 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"testing"
+	"unicode/utf16"
 )
 
 func TestCanonicalParameterCodecVocabulary(t *testing.T) {
@@ -31,5 +32,17 @@ func TestCanonicalParameterCodecVocabulary(t *testing.T) {
 		if backend.IsRegisteredParameterCodec(name) {
 			t.Fatal("unregistered codec accepted", name)
 		}
+	}
+}
+
+func TestAttachmentOffsetMatchesCompletePrefixes(t *testing.T) {
+	var cursor backend.AttachmentOffset
+	var text string
+	for _, segment := range []string{"", "", "abc", "🍒שלום", "A\u0301", "\xff", "\r\n🌍", ""} {
+		text += segment
+		if got, want := cursor.UTF16(text), len(utf16.Encode([]rune(text))); got != want {
+			t.Fatalf("offset for %q = %d, want %d", text, got, want)
+		}
+		text += "\uFFFC"
 	}
 }

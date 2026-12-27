@@ -193,7 +193,19 @@ func (e *engine) number(items []Value, what string) (float64, []Value, error) {
 	if !ok {
 		return 0, nil, failure("E_NOT_NUMBER", "%s is %q, which is not a number.", what, truncate(textOf(items[0]), 80))
 	}
+	if text, isText := plain(items[0]).(Text); isText {
+		if trimmed := strings.TrimSpace(string(text)); numberPattern.FindString(trimmed) != trimmed {
+			e.report("W_PARTIAL_NUMBER", SeverityWarning, "%s contains additional text. Only the first number was used.", what)
+		}
+	}
+	e.checkPrecision(number, what)
 	return number, nil, nil
+}
+
+func (e *engine) checkPrecision(number float64, what string) {
+	if math.Abs(number) >= 1<<53 {
+		e.report("W_NUMBER_PRECISION", SeverityWarning, "%s is beyond the safe integer range. The simulated number may be rounded.", what)
+	}
 }
 
 func doNumber(e *engine, a Action, f *frame) ([]Value, error) {
@@ -354,7 +366,7 @@ func doMath(e *engine, a Action, f *frame) ([]Value, error) {
 		operandKey = "WFScientificMathOperand"
 	}
 	if single, ok := unaryMath[operation]; ok {
-		return finiteNumber(single(left))
+		return e.finiteNumber(single(left))
 	}
 	var right, rightDevice, rightErr = e.number(e.eval(a.Params[operandKey], f), "The second value")
 	if rightDevice != nil || rightErr != nil {
@@ -362,31 +374,32 @@ func doMath(e *engine, a Action, f *frame) ([]Value, error) {
 	}
 	switch operation {
 	case "+":
-		return finiteNumber(left + right)
+		return e.finiteNumber(left + right)
 	case "-":
-		return finiteNumber(left - right)
+		return e.finiteNumber(left - right)
 	case "×", "*":
-		return finiteNumber(left * right)
+		return e.finiteNumber(left * right)
 	case "÷", "/":
 		if right == 0 {
 			return nil, failure("E_DIVIDE_BY_ZERO", "Divides %s by zero.", formatNumber(left))
 		}
-		return finiteNumber(left / right)
+		return e.finiteNumber(left / right)
 	case "Modulus":
 		if right == 0 {
 			return nil, failure("E_DIVIDE_BY_ZERO", "Divides %s by zero.", formatNumber(left))
 		}
-		return finiteNumber(math.Mod(left, right))
+		return e.finiteNumber(math.Mod(left, right))
 	case "x^y":
-		return finiteNumber(math.Pow(left, right))
+		return e.finiteNumber(math.Pow(left, right))
 	}
 	return unknown("number", "calculation "+operation), nil
 }
 
-func finiteNumber(number float64) ([]Value, error) {
+func (e *engine) finiteNumber(number float64) ([]Value, error) {
 	if math.IsNaN(number) || math.IsInf(number, 0) {
 		return nil, failure("E_MATH", "This calculation has no finite result.")
 	}
+	e.checkPrecision(number, "The calculation result")
 	return []Value{Number(number)}, nil
 }
 
@@ -410,7 +423,7 @@ func doExpression(e *engine, a Action, f *frame) ([]Value, error) {
 	if err != nil {
 		return nil, failure("E_EXPRESSION", "%q cannot be calculated: %v.", truncate(textOf(items[0]), 100), err)
 	}
-	return finiteNumber(number)
+	return e.finiteNumber(number)
 }
 
 func doRound(e *engine, a Action, f *frame) ([]Value, error) {
@@ -444,9 +457,9 @@ func doRound(e *engine, a Action, f *frame) ([]Value, error) {
 		scaled = math.Round(scaled)
 	}
 	if power > 0 {
-		return finiteNumber(scaled * unit)
+		return e.finiteNumber(scaled * unit)
 	}
-	return finiteNumber(scaled / unit)
+	return e.finiteNumber(scaled / unit)
 }
 
 func doStatistics(e *engine, a Action, f *frame) ([]Value, error) {
@@ -477,21 +490,21 @@ func doStatistics(e *engine, a Action, f *frame) ([]Value, error) {
 	var mean = sum / float64(len(numbers))
 	switch operation := e.setting(a, "WFStatisticsOperation", "Average", f); operation {
 	case "Sum":
-		return finiteNumber(sum)
+		return e.finiteNumber(sum)
 	case "Average":
-		return finiteNumber(mean)
+		return e.finiteNumber(mean)
 	case "Minimum":
-		return finiteNumber(numbers[0])
+		return e.finiteNumber(numbers[0])
 	case "Maximum":
-		return finiteNumber(numbers[len(numbers)-1])
+		return e.finiteNumber(numbers[len(numbers)-1])
 	case "Range":
-		return finiteNumber(numbers[len(numbers)-1] - numbers[0])
+		return e.finiteNumber(numbers[len(numbers)-1] - numbers[0])
 	case "Median":
 		var middle = len(numbers) / 2
 		if len(numbers)%2 == 0 {
-			return finiteNumber((numbers[middle-1] + numbers[middle]) / 2)
+			return e.finiteNumber((numbers[middle-1] + numbers[middle]) / 2)
 		}
-		return finiteNumber(numbers[middle])
+		return e.finiteNumber(numbers[middle])
 	default:
 		return unknown("number", operation), nil
 	}
@@ -1492,7 +1505,12 @@ func doAsk(e *engine, a Action, f *frame) ([]Value, error) {
 			fallback = e.eval(a.Params[key], f)
 		}
 	}
-	var answer = e.ask(textOf(single(e.evalText(a.Params["WFAskActionPrompt"], f))), kind, fallback)
+	var prompt = textOf(single(e.evalText(a.Params["WFAskActionPrompt"], f)))
+	if e.cancel(prompt) {
+		e.shown = append(e.shown, "Ask: "+prompt)
+		return nil, errStop
+	}
+	var answer = e.ask(prompt, kind, fallback)
 	if hasUnknown(answer) || len(answer) == 0 {
 		return answer, nil
 	}

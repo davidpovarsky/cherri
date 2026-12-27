@@ -1,9 +1,12 @@
 package main
 
 import (
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"maps"
 	"os"
+	"slices"
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/schema"
@@ -27,19 +30,13 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 	if err := json.Unmarshal(body, &frozen); err != nil {
 		t.Fatal(err)
 	}
-	// The filename is historical. Original evidence must describe this source's
-	// complete identities before it can establish the compiler macro boundary.
+	// ed59e7d5 covers the original 722 identities. Check every one,
+	// then pin the expanded inventory separately without relabelling evidence.
 	var canonical = p15CurrentNativeCatalogIdentities(t)
+	if frozen.Total != 722 || frozen.Callables+frozen.Constructs != frozen.Total || len(frozen.Entries) != frozen.Total {
+		t.Fatal("historical native catalog partition changed")
+	}
 	var constructs int
-	for _, entry := range canonical {
-		if entry.construct {
-			constructs++
-		}
-	}
-	if frozen.Total != len(canonical) || frozen.Callables != len(canonical)-constructs ||
-		frozen.Constructs != constructs || len(frozen.Entries) != len(canonical) {
-		t.Fatal("recorded native catalog evidence does not match the current canonical partition")
-	}
 	type identity struct {
 		identifier string
 		construct  bool
@@ -53,7 +50,25 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 		if !found || entry.ShortcutIdentifier != want.identifier || entry.CompilerConstruct != want.construct {
 			t.Fatalf("recorded native catalog identity differs from current definitions: %s", entry.Name)
 		}
+		if entry.CompilerConstruct {
+			constructs++
+		}
 		expected[entry.Name] = identity{entry.ShortcutIdentifier, entry.CompilerConstruct}
+	}
+
+	if constructs != frozen.Constructs {
+		t.Fatal("historical construct count changed")
+	}
+	// b7fe2aea records 948 entries and 818fc1c1 adds 26. A new callable,
+	// a changed wire identifier or a construct reclassification requires review.
+	digest := sha256.New()
+	for _, name := range slices.Sorted(maps.Keys(canonical)) {
+		entry := canonical[name]
+		fmt.Fprintf(digest, "%s\t%s\t%t\n", name, entry.identifier, entry.construct)
+		expected[name] = identity{entry.identifier, entry.construct}
+	}
+	if fmt.Sprintf("%x", digest.Sum(nil)) != "a295ff0a5dd55c191cab137fe022e16eefe48f85c0819e3c4c91d40c71787128" {
+		t.Fatalf("native catalog identity digest changed: %x", digest.Sum(nil))
 	}
 
 	// Use the original raw505 initialization so macro registration and repeated

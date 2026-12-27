@@ -109,19 +109,23 @@ func debugSourceClearActions() []ShortcutAction {
 }
 
 // Finalization happens after source lowering, so metadata never becomes the
-// Previous observed by a later source log. It enrolls only an actual export
-// together with a source Bool/List or an explicitly unproven layout. Programs
-// without that consumer keep their original native actions and UUID stream.
+// Previous observed by a later source log. Reindex helpers for empty buffers
+// alongside the existing source-event expansions.
 func finalizeDebugSourceEvents(prior []ShortcutAction) ([]ShortcutAction, map[int]int, error) {
 	hasExport, needsEvents := false, false
 	for _, action := range prior {
 		hasExport = hasExport || action.debugExport != nil
 		needsEvents = needsEvents || (action.debugEvent != nil && action.debugEvent.sourceType.NeedsEvents())
 	}
-	if !hasExport || !needsEvents {
+	events := hasExport && needsEvents
+	emptyReads := emptyDebugBufferReads(prior)
+	if !events && len(emptyReads) == 0 {
 		return prior, nil, nil
 	}
 	for i, action := range prior {
+		if !events {
+			break
+		}
 		name, _ := action.WFWorkflowActionParameters["WFVariableName"].(string)
 		if debugSourceExportVariable(name) {
 			return nil, nil, fmt.Errorf("DEBUG_EXPORT_SOURCE: authored write to reserved source-event buffer")
@@ -174,7 +178,16 @@ func finalizeDebugSourceEvents(prior []ShortcutAction) ([]ShortcutAction, map[in
 	for i := 0; i < len(prior); i++ {
 		action := prior[i]
 		positions[i] = len(result)
-		if marker := action.debugExport; marker != nil {
+		if key, empty := emptyReads[i]; empty {
+			// Nothing supplies zero items without resetting shared state.
+			id := strings.ToUpper(nextGeneratedUUID("debug-empty"))
+			emptyInput := ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.nothing",
+				WFWorkflowActionParameters: map[string]any{"UUID": id}}
+			appendActions([]ShortcutAction{emptyInput}, currentDebugInstrumentation.inlineIndices[i], currentDebugInstrumentation.collectorIdxs[i])
+			positions[i] = len(result)
+			action.WFWorkflowActionParameters[key] = debugOutputRef(id)
+		}
+		if marker := action.debugExport; events && marker != nil {
 			context := marker.export
 			if context == nil || marker.offset != 0 || context.length <= 0 || i+context.length > len(prior) {
 				return nil, nil, fmt.Errorf("DEBUG_EXPORT_SOURCE: invalid export expansion boundary")
@@ -207,14 +220,14 @@ func finalizeDebugSourceEvents(prior []ShortcutAction) ([]ShortcutAction, map[in
 			i += context.length - 1
 			continue
 		}
-		if action.debugEvent != nil {
+		if events && action.debugEvent != nil {
 			expanded, rawOffset := debugSourceEventActions(action)
 			positions[i] = len(result) + rawOffset
 			appendActions(expanded, true, false)
 			continue
 		}
 		appendActions([]ShortcutAction{action}, currentDebugInstrumentation.inlineIndices[i], currentDebugInstrumentation.collectorIdxs[i])
-		if action.debugClear {
+		if events && action.debugClear {
 			appendActions(debugSourceClearActions(), true, false)
 		}
 	}
@@ -234,4 +247,38 @@ func debugReindexExactActions(prior map[int]bool, positions map[int]int) map[int
 		result[positions[index]] = present
 	}
 	return result
+}
+
+// A later append can run before a preview on the next loop iteration.
+// Substitute only compiler-owned reads of buffers with no writer anywhere.
+func emptyDebugBufferReads(actions []ShortcutAction) map[int]string {
+	if len(currentDebugInstrumentation.inlineIndices) == 0 && len(currentDebugInstrumentation.collectorIdxs) == 0 {
+		return nil
+	}
+	written := map[string]bool{}
+	for _, action := range actions {
+		switch action.WFWorkflowActionIdentifier {
+		case "is.workflow.actions.setvariable", "is.workflow.actions.appendvariable":
+			name, _ := action.WFWorkflowActionParameters["WFVariableName"].(string)
+			written[name] = true
+		}
+	}
+	var reads map[int]string
+	for i, action := range actions {
+		if !debugOwnedInlineAction(actions, i) && !currentDebugInstrumentation.collectorIdxs[i] {
+			continue
+		}
+		for _, key := range []string{"WFInput", "Input", "text"} {
+			value := action.WFWorkflowActionParameters[key]
+			for _, name := range []string{debugLogVariableName, debugQATraceVariableName, debugLabelVariableName} {
+				if !written[name] && debugLabelIsVariable(value, name) {
+					if reads == nil {
+						reads = make(map[int]string)
+					}
+					reads[i] = key
+				}
+			}
+		}
+	}
+	return reads
 }

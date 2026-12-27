@@ -79,7 +79,7 @@ func (l *Lowerer) lowerPaginateSelector(call *syntax.CallExpr) (any, error) {
 	prefix := "__cherri_selector_" + strings.ReplaceAll(l.GenerateUUID(), "-", "")
 	parameter := bindings[0].Declaration
 	callback := backend.ScopedPageCallback{
-		InputName: prefix + "_selector_input", RepeatDepth: l.repeatDepth,
+		InputName: prefix + "_selector_input", RepeatDepth: len(l.loops),
 		EmitAction: func(identifier string, parameters map[string]any) error {
 			id, _ := parameters["UUID"].(string)
 			name, _ := parameters["CustomOutputName"].(string)
@@ -110,8 +110,9 @@ func (l *Lowerer) lowerPaginateSelector(call *syntax.CallExpr) (any, error) {
 			l.currentBindingName, l.inExprStmt = "", false
 			// The shared emitter has the original page Repeat and selected-item
 			// Repeat open here. Nested authored loops retain their real depth.
-			l.repeatDepth += 2
-			defer func() { l.currentBindingName, l.inExprStmt = previousName, previousStatement; l.repeatDepth -= 2 }()
+			outer := l.loops
+			l.loops = outer.Enter(syntax.SelectorLoop)
+			defer func() { l.currentBindingName, l.inExprStmt = previousName, previousStatement; l.loops = outer }()
 			for _, statement := range body.Statements[:len(body.Statements)-1] {
 				if err := l.lowerStatement(statement); err != nil {
 					return backend.Reference{}, err

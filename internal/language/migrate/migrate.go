@@ -134,7 +134,22 @@ func MigrateSourceWithDiagnosticsAtPath(input, sourcePath string) (string, []Mig
 }
 
 func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (string, []MigrationDiagnostic, error) {
-	input, lexicalDiags := expandLocalIncludes(input, includeRoot, nil)
+	return adaptSource(input, includeRoot, isEntry, nil)
+}
+
+// ForOne keeps the original line breaks, ordered argument slots and comments
+// before the V2-specific formatter, optional binding and arithmetic rewrites.
+// The caller supplies an already expanded, snapshotted source.
+func ForOne(input string, lines *[]int) (string, []MigrationDiagnostic, error) {
+	return adaptSource(input, "", true, lines)
+}
+
+func adaptSource(input, includeRoot string, isEntry bool, lineMap *[]int) (string, []MigrationDiagnostic, error) {
+	one := lineMap != nil
+	var lexicalDiags []MigrationDiagnostic
+	if !one {
+		input, lexicalDiags = expandLocalIncludes(input, includeRoot, nil)
+	}
 	if len(lexicalDiags) != 0 {
 		for index := range lexicalDiags {
 			lexicalDiags[index].Message = "generated V2 source is not representable: " + lexicalDiags[index].Message
@@ -149,8 +164,13 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 		return "", lexicalDiags, fmt.Errorf("migration produced invalid V2 syntax (Legacy lexical input)")
 	}
 	var comparisonModes []string
-	lexical.text, comparisonModes = prepareMigrationComparisonModes(lexical.text, migrationComparisonCanonicalSource(input))
+	canonical := migrationComparisonCanonicalSource(input)
+	lexical.text, comparisonModes = prepareMigrationComparisonModes(lexical.text, canonical)
 	reg := schema.DefaultRegistry()
+	if one {
+		// 3.0 spells the pair item first, both counters are native one-based.
+		lexical.text = classicPair.ReplaceAllString(lexical.text, "$1($3, $2) in ")
+	}
 	lines := strings.Split(lexical.text, "\n")
 	var diags []MigrationDiagnostic
 
@@ -425,8 +445,11 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 	// 2. Track typed variable declarations: @var: type -> var var: Type
 	typedVarRegex := regexp.MustCompile(`^(\s*)@([a-zA-Z0-9_]+)\s*:\s*([a-zA-Z0-9_]+)\s*$`)
 	typedVars := make(map[string]string)
-	for _, l := range lines {
+	for i, l := range lines {
 		if m := typedVarRegex.FindStringSubmatch(l); m != nil {
+			if one && combineInitializer(lines, i, m[2]) {
+				continue
+			}
 			typedVars[m[2]] = mapLegacyType(m[3])
 		}
 	}
@@ -450,7 +473,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 	}
 
 	// 4. Pre-process menus with Python-style item indentation
-	lines = migrateMenus(lines)
+	lines = migrateMenus(lines, lineMap)
 
 	seenVars := make(map[string]bool)
 	for v := range typedVars {
@@ -494,7 +517,9 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			case "dictionary", "dict", "map":
 				defVal = " = {}"
 			case "array", "list":
-				defVal = ""
+				if one {
+					defVal = " = []"
+				}
 			case "text", "string":
 				defVal = ` = ""`
 			case "number", "int", "float":
@@ -589,7 +614,9 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 		line = stripMigrationAtVariables(line)
 
 		// 11. Label positional arguments for known action schemas
-		line = labelCallArguments(line, reg, lexical)
+		if !one {
+			line = labelCallArguments(line, reg, lexical)
+		}
 
 		outLines = append(outLines, line)
 	}
@@ -601,7 +628,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 
 	if hasHeader {
 		name := shortcutName
-		if name == "" {
+		if name == "" && !one {
 			name = "Shortcut"
 		}
 		outHeader.WriteString(fmt.Sprintf("shortcut %q {\n", name))
@@ -647,7 +674,13 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			}
 			outHeader.WriteString(fmt.Sprintf("    outputs: [%s]\n", strings.Join(mappedOutputs, ", ")))
 		}
-		for k, v := range otherDefines {
+		var keys []string
+		for k := range otherDefines {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			v := otherDefines[k]
 			if strings.Contains(v, ",") {
 				vTrim := strings.TrimSpace(v)
 				if !strings.HasPrefix(vTrim, "[") {
@@ -708,6 +741,11 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 	legacyBindingLines = origins
 	result := outHeader.String() + lexical.restore(body)
 
+	if one {
+		*lineMap = append(headerLines(outHeader.String(), lexical.directives), (*lineMap)...)
+		return result, nil, nil
+	}
+
 	// Try formatting canonically
 	file := source.NewFile("migration", "migration.cherri", 1, result)
 	p := syntax.NewParser(file)
@@ -731,7 +769,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			preserveMainOutputMode(prog)
 		}
 		formatted := syntax.Format(prog)
-		if adapted, program := adaptToV2Rules(formatted, reg); adapted != formatted {
+		if adapted, program := adaptToV2Rules(formatted, reg, !canonical); adapted != formatted {
 			formatted = syntax.Format(program)
 		}
 		return formatted, diags, nil
@@ -767,7 +805,7 @@ func mapLegacyType(t string) string {
 	}
 }
 
-func migrateMenus(lines []string) []string {
+func migrateMenus(lines []string, lineMap *[]int) []string {
 	var out []string
 	type openMenu struct {
 		depth      int // of the braces around its items
@@ -780,7 +818,10 @@ func migrateMenus(lines []string) []string {
 	menuRegex := regexp.MustCompile(`^(\s*)menu\s+("[^"]*"|[a-zA-Z0-9_]+)\s*\{\s*$`)
 	itemRegex := regexp.MustCompile(`^(\s*)item\s+(\S.*?)\s*:\s*$`)
 
-	for _, line := range lines {
+	for i, line := range lines {
+		if lineMap != nil {
+			*lineMap = append(*lineMap, i+1)
+		}
 		trimmed := strings.TrimSpace(line)
 		if m := menuRegex.FindStringSubmatch(line); m != nil {
 			indent := m[1]
@@ -805,6 +846,9 @@ func migrateMenus(lines []string) []string {
 					label = `f"{` + variable + `}"`
 				}
 				if menu.openCase {
+					if lineMap != nil {
+						*lineMap = append(*lineMap, i+1)
+					}
 					out = append(out, menu.caseIndent+"}")
 				}
 				out = append(out, indent+"case "+label+" {")
@@ -815,6 +859,9 @@ func migrateMenus(lines []string) []string {
 
 			if trimmed == "}" {
 				if menu.openCase {
+					if lineMap != nil {
+						*lineMap = append(*lineMap, i+1)
+					}
 					out = append(out, menu.caseIndent+"}")
 				}
 				menus = menus[:len(menus)-1]

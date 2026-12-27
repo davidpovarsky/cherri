@@ -26,6 +26,9 @@ func (s *Service) FormatEdit(uri string) (TextEdit, error) {
 	if !ok || doc.File == nil {
 		return TextEdit{}, fmt.Errorf("document not found: %s", uri)
 	}
+	if doc.one != nil {
+		return doc.one.format()
+	}
 	if len(doc.ParseErrors) != 0 {
 		return TextEdit{}, fmt.Errorf("cannot format document with syntax errors")
 	}

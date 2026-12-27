@@ -8,7 +8,6 @@ package main
 import (
 	"fmt"
 	"strings"
-	"unicode/utf16"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 )
@@ -159,6 +158,7 @@ func ReferenceToDescriptor(ref *backend.Reference) ReferenceDescriptor {
 
 // EncodeTextSegmentsShared encodes text segments with attachments using shared UTF-16 offset logic.
 func EncodeTextSegmentsShared(segments []backend.TextSegment) any {
+	var offset backend.AttachmentOffset
 	var fullText strings.Builder
 	attachmentsByRange := make(map[string]Value)
 
@@ -166,7 +166,7 @@ func EncodeTextSegmentsShared(segments []backend.TextSegment) any {
 		if !seg.IsExpr {
 			fullText.WriteString(seg.Text)
 		} else if seg.Reference != nil {
-			startUTF16 := len(utf16.Encode([]rune(fullText.String())))
+			startUTF16 := offset.UTF16(fullText.String())
 			fullText.WriteString("\uFFFC") // Object replacement char
 			rangeKey := fmt.Sprintf("{%d, 1}", startUTF16)
 

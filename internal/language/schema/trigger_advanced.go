@@ -15,7 +15,7 @@ func triggerScreenshotLocations(v any) (any, error) {
 	}
 	out := []string{}
 	for _, value := range values {
-		v, e := triggerEnum("photos", "files", "clipboard")(value)
+		v, e := triggerEnum(triggerFieldChoices["ScreenshotLocations"]...)(value)
 		if e != nil {
 			return nil, e
 		}

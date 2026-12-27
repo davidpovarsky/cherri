@@ -12,6 +12,9 @@ import (
 // entry workspace as disk reads; unrelated open documents cannot grant access.
 func (s *Service) analyzeDocumentLocked(uri string, version int, text string) *DocumentState {
 	file := source.NewFile(source.DocumentID(uri), uri, version, text)
+	if doc := s.oneDocument(file); doc != nil {
+		return doc
+	}
 	parser := syntax.NewParser(file)
 	program := parser.ParseProgram()
 	analyzer := analysis.NewAnalyzer(s.registry)

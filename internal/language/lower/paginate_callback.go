@@ -54,7 +54,7 @@ func (l *Lowerer) lowerPaginateBlock(call *syntax.CallExpr) (interface{}, error)
 	prefix := "__cherri_page_" + strings.ReplaceAll(l.GenerateUUID(), "-", "")
 	callback := backend.ScopedPageCallback{
 		InputName:   prefix + "_callback_input",
-		RepeatDepth: l.repeatDepth,
+		RepeatDepth: len(l.loops),
 		EmitAction: func(identifier string, parameters map[string]any) error {
 			id, _ := parameters["UUID"].(string)
 			name, _ := parameters["CustomOutputName"].(string)
@@ -89,8 +89,9 @@ func (l *Lowerer) lowerPaginateBlock(call *syntax.CallExpr) (interface{}, error)
 				Type: bindings[0].Type,
 			}
 			// The item loop has closed, but the shared page Repeat remains open.
-			l.repeatDepth++
-			defer func() { l.repeatDepth-- }()
+			outer := l.loops
+			l.loops = outer.Enter(syntax.PageLoop)
+			defer func() { l.loops = outer }()
 			for _, statement := range body.Statements {
 				if err := l.lowerStatement(statement); err != nil {
 					return err

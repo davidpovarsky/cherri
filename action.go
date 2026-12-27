@@ -172,54 +172,64 @@ type actionDefinition struct {
 
 var enumerations = map[string][]string{
 	// Native App Intent case identifiers; observed sources are in testdata/apple-app-intents-native.
-	"appleBookTheme":                {"lightMode", "darkMode", "theme1", "theme2", "theme3", "theme4", "theme5", "theme6"},
-	"appleAppIntentChangeOperation": {"disable", "enable", "toggle"},
-	"appleBooksCollection":          {"libraryAll", "wantToRead", "finished", "books", "audiobooks", "pdfs", "mySamples", "downloaded"},
-	"appleBookPageDirection":        {"next", "previous"},
-	"appleBooksView":                {"home", "library", "bookStore", "audiobookStore", "search", "manga"},
-	"appleNotesEmphasisColor":       {"body", "purple", "pink", "orange", "mint", "blue"},
-	"appleNotesFolderView":          {"galleryView", "listView"},
-	"appleNotesSetting":             {"autoConvertToTag", "autoSortCheckedItems", "localAccount", "mentionNotifications", "resumeLastQuickNote"},
-	"appleNotesView":                {"attachmentBrowser", "folderList"},
-	"appleNotesParagraphStyle":      {"title", "heading", "subheading", "body", "fixedWidth", "caption", "listBullet", "listDash", "listNumbered", "listTodo"},
-	"appleNotesTopLevelFolder":      {"callNotes", "mathNotes", "quickNotes", "sharedWithYou"},
-	"appleCalculatorView":           {"app"},
-	"appleVoiceMemoPlaybackSetting": {"enhanceRecording", "skipSilence", "studioVoice"},
-	"measurementUnitType":           {"Acceleration", "Angle", "Area", "Concentration Mass", "Dispersion", "Duration", "Electric Charge", "Electric Current", "Electric Potential Difference", "V Electric Resistance", "Energy", "Frequency", "Fuel Efficiency", "Illuminance", "Information Storage", "Length", "Mass", "Power", "Pressure", "Speed", "Temperature", "Volume"},
-	"inputType":                     {"Text", "Number", "URL", "Date", "Time", "Date and Time"},
-	"appSplitRatio":                 {"half", "thirdByTwo"},
-	"sortOrder":                     {"asc", "desc"},
-	"windowSorting":                 {"Title", "App Name", "Width", "Height", "X Position", "Y Position", "Window Index", "Name", "Random"},
-	"fileLabel":                     {"none", "red", "orange", "yellow", "green", "blue", "purple", "gray"},
-	"filesSortBy":                   {"File Size", "File Extension", "Creation Date", "File Path", "Last Modified Date", "Name", "Random"},
-	"fileOrderings":                 {"Smallest First", "Biggest First", "Latest First", "Oldest First", "A to Z", "Z to A"},
-	"Acceleration":                  {"m/s²", "g-force"},
-	"Angle":                         {"degrees", "arcminutes", "arcseconds", "radians", "grad", "revolutions"},
-	"Area":                          {"Mm²", "square kilometers", "square meters", "square centimeters", "mm²", "um²", "nm²", "square inches", "square feet", "square yards", "square miles", "acres", "a", "hectares"},
-	"Concentration Mass":            {"g/L", "mg/dL", "µg/m³"},
-	"Dispersion":                    {"ppm"},
-	"Duration":                      {"milliseconds", "microseconds", "nanoseconds", "ps", "seconds", "minutes", "hours"},
-	"Electric Charge":               {"C", "MAh", "kAh", "Ah", "mAh", "µAh"},
-	"Electric Current":              {"MA", "kA", "amp", "mA", "µA"},
-	"Electric Potential Difference": {"MV", "kV", "volt", "mV", "µV"},
-	"Electric Resistance":           {"MΩ", "kΩ", "ohm", "mΩ", "µΩ"},
-	"Energy":                        {"kJ", "joule", "kcal", "cal", "kWh"},
-	"Frequency":                     {"tHz", "GHz", "MHz", "kHz", "Hz", "mHz", "µHz", "nHz", "fps"},
-	"Fuel Efficiency":               {"L/100km", "mpg"},
-	"Illuminance":                   {"lux"},
-	"Information Storage":           {"B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"},
-	"Length":                        {"Mm", "km", "hm", "dam", "m", "dm", "cm", "mm", "µm", "nm", "pm", "in", "ft", "yd", "mi", "smi", "ly", "nmi", "fathom", "furlong", "au", "parsec"},
-	"Mass":                          {"kg", "gram", "dg", "cg", "mg", "µg", "ng", "pg", "oz", "lb", "stone", "t", "ton", "carat", "oz t", "slug"},
-	"Power":                         {"TW", "GW", "MW", "kW", "watt", "mW", "µW", "nW", "pw", "fw", "hp"},
-	"Pressure":                      {"N/m²", "GPa", "MPa", "kPa", "hPa", "\" Hg", "bar", "mbar", "mm Hg", "psi"},
-	"Speed":                         {"m/s", "km/hr", "mi/hr", "kn"},
-	"Temperature":                   {"K", "ºC", "ºF"},
-	"Volume":                        {"ML", "kL", "liter", "dL", "cL", "mL", "km³", "m³", "dm³", "cm³", "mm³", "in³", "ft³", "yd³", "mi³", "acre ft", "bushel", "tsp", "tbsp", "fl oz", "pt", "qt", "Imp gal", "mcup"},
-	"fileOrderBy":                   {"Smallest First", "Biggest First", "Latest First", "Oldest First", "A to Z", "Z to A"},
-	"imagePlaygroundStyle":          {"animation", "illustration", "sketch", "chatgpt", "chatgpt_oil_painting", "chatgpt_watercolor", "chatgpt_vector", "chatgpt_anime", "chatgpt_print"},
-	"saveToPlaygroundBehavior":      {"always", "askWhenRun", "never"},
-	"focusModes":                    {"Do Not Disturb", "Personal", "Work", "Sleep", "Driving"},
-	"focusUntil":                    {"Turned Off", "Time", "I Leave", "Event Ends"},
+	"appleBookTheme":                        {"lightMode", "darkMode", "theme1", "theme2", "theme3", "theme4", "theme5", "theme6"},
+	"appleAppIntentChangeOperation":         {"disable", "enable", "toggle"},
+	"appleBooksCollection":                  {"libraryAll", "wantToRead", "finished", "books", "audiobooks", "pdfs", "mySamples", "downloaded"},
+	"appleBookPageDirection":                {"next", "previous"},
+	"openWeatherAirQualityPosition":         {"details", "top"},
+	"openWeatherConditionSpecificCondition": {"conditions", "humidity", "precipitation", "pressure", "uvi", "visibility", "wind"},
+	"openWeatherConditionTemperatureKind":   {"actual", "apparent"},
+	"openPrintCenterTarget":                 {"launch"},
+	"appleFinderLibrary":                    {"Library"},
+	"messageSortProperty":                   {"Random", "body", "date", "isRead", "subject"},
+	"conversationSortProperty":              {"Random", "dateLastActive", "displayName"},
+	"alarmSortProperty":                     {"Random", "hours", "label"},
+	"bookTargetMode":                        {"mostRecent", "specific"},
+	"remindersListKind":                     {"groceries", "standard"},
+	"appleBooksView":                        {"home", "library", "bookStore", "audiobookStore", "search", "manga"},
+	"appleNotesEmphasisColor":               {"body", "purple", "pink", "orange", "mint", "blue"},
+	"appleNotesFolderView":                  {"galleryView", "listView"},
+	"appleNotesSetting":                     {"autoConvertToTag", "autoSortCheckedItems", "localAccount", "mentionNotifications", "resumeLastQuickNote"},
+	"appleNotesView":                        {"attachmentBrowser", "folderList"},
+	"appleNotesParagraphStyle":              {"title", "heading", "subheading", "body", "fixedWidth", "caption", "listBullet", "listDash", "listNumbered", "listTodo"},
+	"appleNotesTopLevelFolder":              {"callNotes", "mathNotes", "quickNotes", "sharedWithYou"},
+	"appleCalculatorView":                   {"app"},
+	"appleVoiceMemoPlaybackSetting":         {"enhanceRecording", "skipSilence", "studioVoice"},
+	"measurementUnitType":                   {"Acceleration", "Angle", "Area", "Concentration Mass", "Dispersion", "Duration", "Electric Charge", "Electric Current", "Electric Potential Difference", "Electric Resistance", "V Electric Resistance", "Energy", "Frequency", "Fuel Efficiency", "Illuminance", "Information Storage", "Length", "Mass", "Power", "Pressure", "Speed", "Temperature", "Volume"},
+	"inputType":                             {"Text", "Number", "URL", "Date", "Time", "Date and Time"},
+	"appSplitRatio":                         {"half", "thirdByTwo", "½ + ½", "⅔ + ⅓"},
+	"sortOrder":                             {"asc", "desc"},
+	"windowSorting":                         {"Title", "App Name", "Width", "Height", "X Position", "Y Position", "Window Index", "Name", "Random"},
+	"fileLabel":                             {"none", "red", "orange", "yellow", "green", "blue", "purple", "gray"},
+	"filesSortBy":                           {"File Size", "File Extension", "Creation Date", "File Path", "Last Modified Date", "Name", "Random"},
+	"fileOrderings":                         {"Smallest First", "Biggest First", "Latest First", "Oldest First", "A to Z", "Z to A"},
+	"Acceleration":                          {"m/s²", "g-force"},
+	"Angle":                                 {"degrees", "arcminutes", "arcseconds", "radians", "grad", "revolutions"},
+	"Area":                                  {"Mm²", "square kilometers", "square meters", "square centimeters", "mm²", "um²", "nm²", "square inches", "square feet", "square yards", "square miles", "acres", "a", "hectares"},
+	"Concentration Mass":                    {"g/L", "mg/dL", "µg/m³"},
+	"Dispersion":                            {"ppm"},
+	"Duration":                              {"milliseconds", "microseconds", "nanoseconds", "ps", "seconds", "minutes", "hours"},
+	"Electric Charge":                       {"C", "MAh", "kAh", "Ah", "mAh", "µAh"},
+	"Electric Current":                      {"MA", "kA", "amp", "mA", "µA"},
+	"Electric Potential Difference":         {"MV", "kV", "volt", "mV", "µV"},
+	"Electric Resistance":                   {"MΩ", "kΩ", "ohm", "mΩ", "µΩ"},
+	"Energy":                                {"kJ", "joule", "kcal", "cal", "kWh"},
+	"Frequency":                             {"tHz", "GHz", "MHz", "kHz", "Hz", "mHz", "µHz", "nHz", "fps"},
+	"Fuel Efficiency":                       {"L/100km", "mpg"},
+	"Illuminance":                           {"lux"},
+	"Information Storage":                   {"B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"},
+	"Length":                                {"Mm", "km", "hm", "dam", "m", "dm", "cm", "mm", "µm", "nm", "pm", "in", "ft", "yd", "mi", "smi", "ly", "nmi", "fathom", "furlong", "au", "parsec"},
+	"Mass":                                  {"kg", "gram", "dg", "cg", "mg", "µg", "ng", "pg", "oz", "lb", "stone", "t", "ton", "carat", "oz t", "slug"},
+	"Power":                                 {"TW", "GW", "MW", "kW", "watt", "mW", "µW", "nW", "pw", "fw", "hp"},
+	"Pressure":                              {"N/m²", "GPa", "MPa", "kPa", "hPa", "\" Hg", "bar", "mbar", "mm Hg", "psi"},
+	"Speed":                                 {"m/s", "km/hr", "mi/hr", "kn"},
+	"Temperature":                           {"K", "ºC", "ºF"},
+	"Volume":                                {"ML", "kL", "liter", "dL", "cL", "mL", "km³", "m³", "dm³", "cm³", "mm³", "in³", "ft³", "yd³", "mi³", "acre ft", "bushel", "tsp", "tbsp", "fl oz", "pt", "qt", "Imp gal", "mcup"},
+	"fileOrderBy":                           {"Smallest First", "Biggest First", "Latest First", "Oldest First", "A to Z", "Z to A"},
+	"imagePlaygroundStyle":                  {"animation", "illustration", "sketch", "chatgpt", "chatgpt_oil_painting", "chatgpt_watercolor", "chatgpt_vector", "chatgpt_anime", "chatgpt_print"},
+	"saveToPlaygroundBehavior":              {"always", "askWhenRun", "never"},
+	"focusModes":                            {"Do Not Disturb", "Personal", "Work", "Sleep", "Driving"},
+	"focusUntil":                            {"Turned Off", "Time", "I Leave", "Event Ends"},
 }
 
 // forkEnumExtensions augments upstream-declared enums with confirmed Apple
@@ -501,7 +511,15 @@ func makeActionParams(arguments []actionArgument, params map[string]any) {
 }
 
 func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]any, observe func(int, string)) {
+	if expanded := messageSearchArguments(currentAction.identifier, arguments); len(expanded) != len(arguments) {
+		arguments = expanded
+		observe = nil // neither generated parameter represents a direct edit to the query
+	}
 	var argumentsSize = len(arguments)
+	if currentAction.identifier == "makeGIF" {
+		params["WFMakeGIFActionLoopEnabled"] = !appleSupplied(arguments, 2)
+		params["WFMakeGIFActionAutoSize"] = !appleSupplied(arguments, 3) && !appleSupplied(arguments, 4)
+	}
 	for i, param := range currentAction.definition.parameters {
 		if argumentsSize <= i {
 			return
@@ -510,6 +528,14 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 			continue
 		}
 		if !canonicalParameterUsesAutomaticEncoding(currentAction.identifier, param) {
+			continue
+		}
+		if currentAction.identifier == "encodeVideo" && param.key == "WFMediaCustomSpeed" {
+			writeVideoSpeed(arguments, params)
+			continue
+		}
+		if value, handled := appleLiteralValue(getFullActionIdentifier(), param.key, arguments[i]); handled {
+			params[param.key] = value
 			continue
 		}
 		// A translated enum is not a direct source-to-wire preview edit origin.
@@ -548,6 +574,9 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 				}
 			}
 			filt, comp := buildContentItemFilter(val)
+			if appleEntityFinder(currentAction.identifier) {
+				comp = appleFinderCompound(val)
+			}
 			params["WFContentItemFilter"] = filt
 			if comp != "" {
 				params["WFCompoundType"] = comp
@@ -596,6 +625,7 @@ func addAction(identifier string, params map[string]any) {
 // checkAction checks the parsed arguments provided for an action and if it can be used based on definitions set.
 // If an action has a check function defined, this will be called and provided the parsed arguments.
 func checkAction() {
+	checkAppleCall(currentAction.identifier, currentAction.arguments)
 	if len(currentAction.definition.parameters) > 0 {
 		checkRequiredArgs()
 	}
@@ -657,6 +687,9 @@ func checkInfiniteArgs(startIdx int) {
 		if i < startIdx {
 			continue
 		}
+		if arg.valueType == Nil && !currentAction.definition.parameters[startIdx].optional {
+			parserError("Missing required repeated argument")
+		}
 		parameter := &currentAction.definition.parameters[startIdx]
 		// Canonical V2 references already carry the complete producer identity.
 		// Repeated text inputs use the same descriptor-capable token serializer
@@ -678,7 +711,10 @@ func checkRequiredArgs() {
 			checkInfiniteArgs(i)
 			continue
 		}
-		if len(currentAction.arguments) <= i && !param.optional && param.defaultValue == nil {
+		if implicitBookMode(currentAction.identifier, currentAction.arguments) && param.key == "mode" {
+			continue
+		}
+		if !param.optional && param.defaultValue == nil && (len(currentAction.arguments) <= i || currentAction.arguments[i].valueType == Nil) {
 			var argIndex = i + 1
 			var suffix string
 			switch argIndex {
@@ -1046,6 +1082,10 @@ func getArgValue(argument actionArgument) any {
 
 // checkArg checks to ensure the collected argument for the current action is valid.
 func checkArg(param *parameterDefinition, argument *actionArgument) {
+	// Reject scalar literals before Legacy can lift them into references.
+	if currentAction.identifier == "setBackgroundSoundsTimer" && (param.key == "duration" || param.key == "endInterval") {
+		checkTimerReference(*argument)
+	}
 	checkTrelloReferenceArgument(*param, *argument)
 	checkEvernoteReferenceArgument(*param, *argument)
 	checkWordPressReferenceArgument(*param, *argument)
@@ -1104,6 +1144,22 @@ func resolveQuestionArgs(arguments []actionArgument) {
 		if question, found := questions[identifier]; found {
 			question.parameter = currentAction.definition.parameters[i].key
 			question.actionIndex = len(shortcut.WFWorkflowActions)
+			// The selector is fixed to Library. Only a Text producer has an
+			// editable parameter for the query nested inside the predicate.
+			if len(arguments) == 1 && messageSearchProperty(currentAction.identifier) != "" {
+				question.parameter = "WFTextActionText"
+				var salt = "question:" + identifier
+				var id = createUUID(&salt)
+				addStdAction("gettext", map[string]any{"UUID": id, "WFTextActionText": question.defaultValue})
+				actionIndex++
+				arguments[i] = actionArgument{valueType: String, value: WFTextTokenString{
+					WFSerializationType: "WFTextTokenString",
+					Value: WFTextTokenStringValue{String: ObjectReplaceCharStr, AttachmentsByRange: map[string]Value{
+						"{0, 1}": {Type: "ActionOutput", OutputUUID: id, OutputName: "Text"},
+					}},
+				}}
+				continue
+			}
 			if question.defaultValue != "" {
 				arguments[i].value = question.defaultValue
 			} else {
@@ -1492,8 +1548,16 @@ func collectDefinedAction() {
 	lineRef.replaceLines()
 
 	var emittedKeys []string
-	if identifier == "calculate" {
+	switch identifier {
+	case "calculate":
 		emittedKeys = []string{"WFMathOperand"}
+	case "makeGIF":
+		// Both switches depend on the presence of later arguments.
+		delete(setParams, "WFMakeGIFActionLoopEnabled")
+		delete(setParams, "WFMakeGIFActionAutoSize")
+		emittedKeys = []string{"WFMakeGIFActionLoopEnabled", "WFMakeGIFActionAutoSize"}
+	case "findMessage", "findConversation", "getAlarms":
+		emittedKeys = []string{"WFCompoundType", "WFContentItemLimitEnabled"}
 	}
 
 	actions[identifier] = &actionDefinition{

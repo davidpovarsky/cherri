@@ -16,9 +16,8 @@ import (
 //   - A variable belongs to the whole shortcut, also when a block assigns it.
 //     V2 forgets it after the block, so it is declared before that block.
 //   - Math reads a dictionary value or a text as a number. V2 wants .number.
-//
-// It only changes names and operands that V2 would refuse.
-func adaptToV2Rules(text string, registry *schema.Registry) (string, *syntax.Program) {
+//   - Legacy binary + always uses Math, even for two text references.
+func adaptToV2Rules(text string, registry *schema.Registry, legacy bool) (string, *syntax.Program) {
 	program := parseMigrated(text)
 	// Declaring a variable gives it a type, which can show an operand to convert.
 	for range 4 {
@@ -42,7 +41,7 @@ func adaptToV2Rules(text string, registry *schema.Registry) (string, *syntax.Pro
 		}
 
 		edits := declareBlockVariables(program, text, unknown)
-		edits = append(edits, convertOperands(analyzer.ExprTypes(), operands)...)
+		edits = append(edits, convertOperands(text, analyzer.ExprTypes(), operands, legacy)...)
 		changed := applyMigrationEdits(text, edits)
 		next := parseMigrated(changed)
 		if len(edits) == 0 || next == nil {
@@ -163,18 +162,27 @@ func identifierAt(text string, offset int) string {
 	return text[offset:end]
 }
 
-func convertOperands(expressions map[syntax.Expression]types.Type, operands map[source.Span]bool) (edits []migrationEdit) {
-	if len(operands) == 0 {
+func convertOperands(text string, expressions map[syntax.Expression]types.Type, operands map[source.Span]bool, legacy bool) (edits []migrationEdit) {
+	if !legacy && len(operands) == 0 {
 		return nil
 	}
-	for expression := range expressions {
+	for expression, result := range expressions {
 		binary, ok := expression.(*syntax.BinaryExpr)
 		if !ok {
 			continue
 		}
+		// V2 accepts Text + Text as concatenation, so there is no numeric
+		// diagnostic. Preserve Math's implicit conversions and original links.
+		if legacy && binary.Op == syntax.TokenPlus && result != nil && result.Equals(types.Text) &&
+			mathReference(binary.Left) && mathReference(binary.Right) {
+			left, right := binary.Left.NodeSpan(), binary.Right.NodeSpan()
+			call := fmt.Sprintf(`native.action("is.workflow.actions.math", parameters: {"WFMathOperation": "+", "WFInput": %s, "WFMathOperand": %s})`,
+				text[left.Start.ByteOffset:left.End.ByteOffset], text[right.Start.ByteOffset:right.End.ByteOffset])
+			edits = append(edits, migrationEdit{binary.Span.Start.ByteOffset, binary.Span.End.ByteOffset, call})
+			continue
+		}
 		for _, operand := range []syntax.Expression{binary.Left, binary.Right} {
-			switch operand.(type) {
-			case *syntax.IdentExpr, *syntax.IndexExpr, *syntax.MemberExpr:
+			if mathReference(operand) {
 				if span := operand.NodeSpan(); operands[span] {
 					edits = append(edits, migrationEdit{span.End.ByteOffset, span.End.ByteOffset, ".number"})
 				}
@@ -182,4 +190,12 @@ func convertOperands(expressions map[syntax.Expression]types.Type, operands map[
 		}
 	}
 	return edits
+}
+
+func mathReference(operand syntax.Expression) bool {
+	switch operand.(type) {
+	case *syntax.IdentExpr, *syntax.IndexExpr, *syntax.MemberExpr:
+		return true
+	}
+	return false
 }

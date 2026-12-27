@@ -162,6 +162,7 @@ var curatedAppIntentSpecs = []struct {
 			"AppIntentIdentifier": "TTRCreateListAppIntent",
 			"TeamIdentifier":      appleLegacyTeamIdentifier,
 		},
+		declaredParams: []string{"name", "type", "group", "OpenWhenRun"},
 	},
 	{
 		name:            "startStopwatch",
@@ -192,7 +193,7 @@ var curatedAppIntentSpecs = []struct {
 			"AppIntentIdentifier": "PlayAudiobookIntent",
 			"TeamIdentifier":      appleLegacyTeamIdentifier,
 		},
-		declaredParams: []string{"target"},
+		declaredParams: []string{"target", "mode"},
 	},
 	{
 		name:            "openBook",
@@ -203,7 +204,7 @@ var curatedAppIntentSpecs = []struct {
 			"AppIntentIdentifier": "OpenBookIntent",
 			"TeamIdentifier":      appleLegacyTeamIdentifier,
 		},
-		declaredParams: []string{"target"},
+		declaredParams: []string{"target", "mode"},
 	},
 }
 

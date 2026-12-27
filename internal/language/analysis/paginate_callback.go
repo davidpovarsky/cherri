@@ -31,9 +31,10 @@ func (a *Analyzer) analyzePaginateBlock(call *syntax.CallExpr, scope *Scope, con
 	}
 	entry := captureBindingFlow(scope)
 	invalidateLoopRefinements(body, pageScope)
-	a.loopDepth++
+	outer := a.loops
+	a.loops = outer.Enter(syntax.PageLoop)
 	bodyType := a.analyzeScopedValueBodyInScope(body, pageScope)
-	a.loopDepth--
+	a.loops = outer
 	mergeBindingFlow(entry, entry, captureBindingFlow(scope))
 	a.rejectPaginateControlExit(body)
 	if bodyType == nil || bodyType.Kind() != types.KindVoid {

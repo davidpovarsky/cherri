@@ -1389,7 +1389,7 @@ func TestHYB30_IndependentPythonOracleCheckOnHybridOutputs(t *testing.T) {
 	}
 
 	oracleScript := filepath.Join("tools", "p10r7", "independent_fidelity_oracle.py")
-	cmd := exec.Command("python", oracleScript, "--source-plist", origPath, "--compiled-shortcut", rebuiltPath)
+	cmd := exec.Command(testPython(t), oracleScript, "--source-plist", origPath, "--compiled-shortcut", rebuiltPath)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("independent_fidelity_oracle.py failed on hybrid output: %v\n%s", err, string(out))
@@ -1874,11 +1874,11 @@ func runP10R9CorpusHybridAudit(t *testing.T) {
 		_ = os.WriteFile(hybLegPlistPath, hybLegPlistBytes, 0644)
 		_ = os.WriteFile(hybV2PlistPath, hybV2Bytes, 0644)
 
-		outLeg, errLeg := exec.Command("python", oracleScript, "--source-plist", pPath, "--compiled-shortcut", hybLegPlistPath).CombinedOutput()
+		outLeg, errLeg := exec.Command(testPython(t), oracleScript, "--source-plist", pPath, "--compiled-shortcut", hybLegPlistPath).CombinedOutput()
 		verifyOracleOutputForP10R9(t, specID, "hybrid Legacy", doc.ControlFlowValid, outLeg, errLeg)
 		hybridLegacyPass++
 
-		outV2, errV2 := exec.Command("python", oracleScript, "--source-plist", pPath, "--compiled-shortcut", hybV2PlistPath).CombinedOutput()
+		outV2, errV2 := exec.Command(testPython(t), oracleScript, "--source-plist", pPath, "--compiled-shortcut", hybV2PlistPath).CombinedOutput()
 		verifyOracleOutputForP10R9(t, specID, "hybrid V2", doc.ControlFlowValid, outV2, errV2)
 		hybridV2Pass++
 		hybridTreeEqualCount++

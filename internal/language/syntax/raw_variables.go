@@ -26,7 +26,7 @@ func RawVariableNames(program *Program) (names []string) {
 			case *BindingStmt:
 				declared[node.Name] = true
 			case *CallExpr:
-				if name, isWritten := rawVariableName(node); isWritten && !found[name] {
+				if name, isWritten := RawVariableName(node); isWritten && !found[name] {
 					found[name] = true
 					names = append(names, name)
 				}
@@ -58,28 +58,55 @@ func RawVariableNames(program *Program) (names []string) {
 	return undeclared
 }
 
-func rawVariableName(call *CallExpr) (name string, isWritten bool) {
-	var callee, isNamed = call.Callee.(*IdentExpr)
-	if !isNamed || callee.Name != "rawAction" {
-		return "", false
-	}
-	var identifier = literalText(call.PrimaryArg)
-	if identifier != "is.workflow.actions.setvariable" && identifier != "is.workflow.actions.appendvariable" {
-		return "", false
-	}
-	for _, argument := range call.NamedArgs {
-		var parameters, isMap = argument.Value.(*MapExpr)
-		if !isMap {
-			continue
+// NativeCallField reads only statically named native actions and literal parameter maps.
+func NativeCallField(call *CallExpr, key string) (string, Expression) {
+	switch c := call.Callee.(type) {
+	case *IdentExpr:
+		if c.Name != "rawAction" && c.Name != "action" {
+			return "", nil
 		}
-		for _, entry := range parameters.Entries {
-			if literalText(entry.Key) == "WFVariableName" {
-				name = literalText(entry.Value)
-				return name, name != ""
+	case *MemberExpr:
+		target, ok := c.Target.(*IdentExpr)
+		if !ok || target.Name != "native" || c.Property != "action" {
+			return "", nil
+		}
+	default:
+		return "", nil
+	}
+	var id = literalText(call.PrimaryArg)
+	var params Expression
+	for _, arg := range call.NamedArgs {
+		switch arg.Label {
+		case "identifier":
+			id = literalText(arg.Value)
+		case "parameters", "":
+			if params == nil {
+				params = arg.Value
 			}
 		}
 	}
-	return "", false
+	switch value := params.(type) {
+	case *MapExpr:
+		for _, entry := range value.Entries {
+			if literalText(entry.Key) == key {
+				return id, entry.Value
+			}
+		}
+	case *RecordExpr:
+		for _, field := range value.Fields {
+			if field.Name == key {
+				return id, field.Value
+			}
+		}
+	}
+	return id, nil
+}
+
+// RawVariableName identifies the same writes for declaration discovery and snapshots.
+func RawVariableName(call *CallExpr) (string, bool) {
+	var id, value = NativeCallField(call, "WFVariableName")
+	var name = literalText(value)
+	return name, name != "" && (id == "is.workflow.actions.setvariable" || id == "is.workflow.actions.appendvariable")
 }
 
 func literalText(expression Expression) string {

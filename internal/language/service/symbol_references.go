@@ -573,6 +573,30 @@ func (s *Service) findSymbolReferencesLocked(uri string, version, line, column i
 	if !validDocumentPosition(document, line, column) {
 		return result, fmt.Errorf("invalid document position")
 	}
+	if document.one != nil {
+		doc := s.editorDocumentLocked(uri)
+		x := doc.one.facts()
+		_, target, ok := x.target(byteOffsetAtLineCol(doc.File, line, column))
+		if !ok {
+			return result, fmt.Errorf("no proven One symbol at position")
+		}
+		result.Coverage = "current-document"
+		var err error
+		result.Documents, err = s.editorDocumentsLocked(doc)
+		if err != nil {
+			return result, err
+		}
+		for span, t := range x.refs {
+			declaration := span == target.Span
+			if t == target && (includeDeclaration || !declaration) {
+				result.Locations = append(result.Locations, SymbolReference{URI: uri, Span: span, Name: t.Text, Declaration: declaration})
+			}
+		}
+		sort.Slice(result.Locations, func(i, j int) bool {
+			return result.Locations[i].Span.Start.ByteOffset < result.Locations[j].Span.Start.ByteOffset
+		})
+		return result, nil
+	}
 	var index, err = s.referenceSnapshotLocked(uri, version, document.File.Content)
 	if err != nil {
 		return result, err

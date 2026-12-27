@@ -1,6 +1,6 @@
 # Cherri native trigger reference
 
-**Trigger Fingerprint:** 13312a3b8196eb43db186d0ad89b2c66801a9fe0ea1d96e6374d62096f76b1dd
+**Trigger Fingerprint:** 6763c09bd3ba0d91d021641aa08420cbfe7cc50f4856c9a9165c27a0a2ec9145
 
 Generated from the same registry and field codecs used by Legacy, V2 and the compiler capabilities protocol. Registry authoring support does not certify event availability or execution on every Apple platform.
 
@@ -65,7 +65,7 @@ Native identifier: `WFBatteryLevelTrigger`.
 | `uuid` | identity | WFTriggerUUID | WFTriggerUUID |  |
 | `platform` | authoring |  |  | ios, macos |
 | `level` | parameter | WFBatteryLevel | WFBatteryLevel |  |
-| `comparison` | parameter | WFBatteryLevelComparison | WFBatteryLevelComparison |  |
+| `comparison` | parameter | WFBatteryLevelComparison | WFBatteryLevelComparison | equals, rises_above, falls_below |
 
 ## bluetooth
 
@@ -269,7 +269,7 @@ Event input: `ScreenshotInput` (`WFImageContentItem`).
 |---|---|---|---|---|
 | `uuid` | identity | WFTriggerUUID | WFTriggerUUID |  |
 | `platform` | authoring |  |  | ios, macos |
-| `locations` | parameter | ScreenshotLocations | ScreenshotLocations |  |
+| `locations` | parameter | ScreenshotLocations | ScreenshotLocations | photos, files, clipboard |
 
 ## sleep
 
@@ -311,7 +311,7 @@ Native identifier: `WFTimeOfDayTrigger`.
 | `platform` | authoring |  |  | ios, macos |
 | `event` | parameter | WFTimeEvent | WFTimeEvent | time, sunrise, sunset |
 | `time` | parameter | WFTimeComponents | WFTime |  |
-| `offset` | parameter | WFTimeOffset | WFTimeOffset |  |
+| `offset` | parameter | WFTimeOffset | WFTimeOffset | 4_hours_before, 3_hours_before, 2_hours_before, 1_hour_before, 45_mins_before, 30_mins_before, 15_mins_before, at_time, 15_mins_after, 30_mins_after, 45_mins_after, 1_hour_after, 2_hours_after, 3_hours_after, 4_hours_after |
 | `recurrence` | parameter | WFRecurrence | WFRecurrence |  |
 
 ## wallet

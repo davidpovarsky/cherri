@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"reflect"
 	"strings"
@@ -22,7 +23,8 @@ const p15NativeCompleteSupplementHistoricalSchema = "cherri-native-complete-supp
 const p15NativeCompleteSupplementSchema = "cherri-native-complete-supplement-fixture/2"
 const p15NativeCompleteSupplementTriggerInputAuthorityProfile = "cherri-native-supplement-trigger-input/1"
 const p15NativeCompleteSupplementSourceSymbolsAuthorityProfile = "cherri-native-supplement-source-symbols/1"
-const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-visual-source-maps/1"
+const p15NativeCompleteSupplementVisualAuthorityProfile = "cherri-native-supplement-visual-source-maps/1"
+const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-navigation-debug/1"
 const p15NativeCompleteSupplementInputPath = "tests/language-v2/rp26-partial-marker-inputs.json"
 const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1f118b0161e029ab337b6c8dbd8433"
 
@@ -74,13 +76,22 @@ var p15NativeCompleteSupplementSourceSymbolsAuthorities = func() map[string]stri
 // The reviewed nested/function preview maps are opt-in request outputs. Keep the
 // source-symbols profile intact; fresh exports bind the actual later compiler
 // files without changing the original programs, graph oracles or event sets.
-var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+var p15NativeCompleteSupplementVisualAuthorities = func() map[string]string {
 	var current = make(map[string]string, len(p15NativeCompleteSupplementSourceSymbolsAuthorities))
 	for path, digest := range p15NativeCompleteSupplementSourceSymbolsAuthorities {
 		current[path] = digest
 	}
 	current["build_profile.go"] = "a4d1dc041679d9982b60bc05e27ee2f9bb75a6bee2fcfe3dc7b44db666cdda1c"
 	current["language_emit_adapter.go"] = "07e0e167efc2ddebc050b27d5ea328d111301651632eab5da1fbb6271481358d"
+	return current
+}()
+
+// 7ed6f70f and 001d4283 added optional navigation and debug outputs.
+// Keep the prior profile immutable, including all 14 unchanged inputs.
+var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+	current := maps.Clone(p15NativeCompleteSupplementVisualAuthorities)
+	current["build_profile.go"] = "63b692e481464e5957087ccc38ca02e436c7d1aee8895547a407743eaec298be"
+	current["language_emit_adapter.go"] = "433a739e41d252879cb88eb567e280956a0e3b592dedf476a9565b9c634647fc"
 	return current
 }()
 

@@ -65,6 +65,7 @@ func NativeTriggerCatalog() []NativeTriggerCatalogEntry {
 		for _, field := range nativeTriggerFields(family, "ios") {
 			entry.Parameters = append(entry.Parameters, NativeTriggerParameter{
 				Name: field.alias, Scope: "parameter",
+				Choices:    append([]string(nil), triggerFieldChoices[field.wire]...),
 				NativeKeys: map[string]string{"ios": field.wire, "macos": nativeTriggerFieldKey(family, "macos", field.alias)},
 			})
 		}

@@ -864,7 +864,7 @@ func TestIsolatedWorkspaceConsumers(t *testing.T) {
 		t.Fatal(err)
 	}
 	packScript := filepath.Join(repoRoot, "tools", "p10r3", "verify_or_generate_pack.py")
-	packCmd := exec.Command("python", packScript, "--generate", "--out-dir", packOutDir, "--p10-root", ws)
+	packCmd := exec.Command(testPython(t), packScript, "--generate", "--out-dir", packOutDir, "--p10-root", ws)
 	packCmd.Dir = repoRoot
 	if out, err := packCmd.CombinedOutput(); err != nil {
 		t.Fatalf("Stage 17: verify_or_generate_pack.py --generate failed: %v\n%s", err, string(out))
@@ -1155,7 +1155,7 @@ func TestP10_SSoTNegativeDriftDetection(t *testing.T) {
 		packScript := filepath.Join(repoRoot, "tools", "p10r3", "verify_or_generate_pack.py")
 		runPack := func(arguments ...string) []byte {
 			t.Helper()
-			cmd := exec.Command("python", append([]string{packScript}, arguments...)...)
+			cmd := exec.Command(testPython(t), append([]string{packScript}, arguments...)...)
 			cmd.Dir = repoRoot
 			out, err := cmd.CombinedOutput()
 			if err != nil {
@@ -1206,7 +1206,7 @@ assert errors and any("Generated Pack module drift in basic.cherri:" in e for e 
 assert not pack.verify_generated_pack(p10_root=workspace), "restored immutable control failed"
 print("IMMUTABLE_PIN_STABLE; PROSPECTIVE_ACTION_PROPAGATED; MODULE_BYTE_DRIFT_REJECTED; RESTORED_BYTES_MATCH")
 `
-		cmd := exec.Command("python", "-c", program, packScript, ws, before, after, restored)
+		cmd := exec.Command(testPython(t), "-c", program, packScript, ws, before, after, restored)
 		cmd.Dir = repoRoot
 		out, err := cmd.CombinedOutput()
 		if err != nil {
@@ -1214,4 +1214,18 @@ print("IMMUTABLE_PIN_STABLE; PROSPECTIVE_ACTION_PROPAGATED; MODULE_BYTE_DRIFT_RE
 		}
 		t.Log(strings.TrimSpace(string(out)))
 	})
+}
+
+func testPython(t *testing.T) string {
+	t.Helper()
+	if path, err := exec.LookPath("python3"); err == nil {
+		return path
+	}
+	if path, err := exec.LookPath(resolvePythonCommand()); err == nil {
+		if exec.Command(path, "-c", "import sys; sys.exit(sys.version_info.major != 3)").Run() == nil {
+			return path
+		}
+	}
+	t.Skip("Python 3 required for the independent fidelity and action pack checks")
+	return ""
 }

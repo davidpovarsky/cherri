@@ -25,6 +25,7 @@ type varValue struct {
 	coerce       string
 	constant     bool
 	repeatItem   bool
+	loopIndex    bool // resolved at the use site, before the enclosing binding is restored
 	prompt       string
 
 	// Never set here, read by the actions shared with the V2 compiler (shared_support.go).
@@ -120,6 +121,22 @@ func validReference(identifier string) bool {
 
 func validGlobalReference(identifier *string) bool {
 	if _, found := globals[*identifier]; found {
+		if *identifier == "RepeatIndex" || *identifier == "RepeatItem" {
+			// Unnumbered globals refer to the outer loop, after its header.
+			var outer tokenType
+			if loopDepth > 1 {
+				for i := 1; i <= groupingIdx; i++ {
+					var kind = controlFlowGroups[i].groupType
+					if kind == Repeat || kind == RepeatWithEach {
+						outer = kind
+						break
+					}
+				}
+			}
+			if outer == "" || (*identifier == "RepeatItem" && outer != RepeatWithEach) {
+				parserError(fmt.Sprintf("%s is unavailable here. Use a name declared by an enclosing loop, e.g. for item in list(...) or repeat i for 3.", *identifier))
+			}
+		}
 		isInputVariable(*identifier)
 		return true
 	}
@@ -130,13 +147,14 @@ func validGlobalReference(identifier *string) bool {
 // Checks if identifier is a constant or loop variable, which are referenced without @.
 func validActionReference(identifier *string) bool {
 	if v, found := variables[*identifier]; found {
-		if v.repeatItem && !activeLoopVariables[*identifier] {
-			parserError(fmt.Sprintf("Loop variable '%s' can only be used inside its loop.", *identifier))
-		}
 		if !v.constant && !v.repeatItem {
 			return false
 		}
 		return true
+	}
+
+	if _, expired := activeLoopVariables[*identifier]; expired {
+		parserError(fmt.Sprintf("Loop variable '%s' can only be used inside its loop.", *identifier))
 	}
 
 	return false

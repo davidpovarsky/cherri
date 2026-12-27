@@ -193,3 +193,17 @@ func TestLoopResultCellsRequireNormalCompletion(t *testing.T) {
 		}
 	}
 }
+
+func TestOptionalDemandWalkSharedLeavesAndInactiveParts(t *testing.T) {
+	var name = &syntax.IdentExpr{Name: "live"}
+	var literal = &syntax.LiteralExpr{Type: syntax.TokenNumber, Value: "12"}
+	var expr = &syntax.FStringExpr{Parts: []syntax.FStringPart{
+		{IsExpr: true, Expr: name}, {IsExpr: true, Expr: literal},
+		{Expr: &syntax.IdentExpr{Name: "dead"}}, {IsExpr: true, Expr: name},
+	}}
+	var got []syntax.Node
+	optionalDemandWalk(expr, func(node syntax.Node) { got = append(got, node) })
+	if !reflect.DeepEqual(got, []syntax.Node{expr, name, literal}) {
+		t.Fatalf("unexpected syntax visits: %v", got)
+	}
+}

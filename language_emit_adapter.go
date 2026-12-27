@@ -318,9 +318,7 @@ func collectV2CompileErrorLines(filePath string, content string) ([]int, error) 
 	if issue != nil {
 		return []int{issue.Span.Start.Line}, issue
 	}
-	analyzer := analysis.NewAnalyzer(reg)
-	analyzer.SetModuleGraph(graph)
-	analyzer.Analyze(prog)
+	var analyzer = analysis.AnalyzeProgram(reg, graph, prog)
 	var linesOut []int
 	diagnostics := analyzer.Diagnostics()
 	for _, diag := range diagnostics {
@@ -376,9 +374,14 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	if issue != nil {
 		return nil, issue
 	}
-	analyzer := analysis.NewAnalyzer(reg)
-	analyzer.SetModuleGraph(graph)
-	analyzer.Analyze(prog)
+	var analyzer = analysis.AnalyzeProgram(reg, graph, prog)
+	if options.reportWarnings {
+		for _, d := range analyzer.Diagnostics() {
+			if d.Severity == analysis.SeverityWarning {
+				fmt.Fprintf(os.Stderr, "Warning [%s]: %s at %v\n", d.Code, d.Message, d.Span)
+			}
+		}
+	}
 	if err := semanticCompileErrors(analyzer.Diagnostics()); err != nil {
 		return nil, err
 	}
@@ -478,7 +481,7 @@ func CompileFileV2(filePath string, targetOutPath string, skipSign bool) error {
 	if profileErr != nil {
 		return profileErr
 	}
-	plistBytes, err := CompileSourceToPlistWithOptions(filePath, string(content), CompileOptions{BuildProfile: profile, DeriveUUIDs: args.Using("derive-uuids"), RequireAuthoredWorkflow: args.Using("require-authored-workflow")})
+	plistBytes, err := CompileSourceToPlistWithOptions(filePath, string(content), CompileOptions{reportWarnings: true, BuildProfile: profile, DeriveUUIDs: args.Using("derive-uuids"), RequireAuthoredWorkflow: args.Using("require-authored-workflow")})
 	if err != nil {
 		return err
 	}

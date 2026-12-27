@@ -2,6 +2,8 @@ package lower
 
 import (
 	"fmt"
+	"github.com/electrikmilk/cherri/internal/language/backend"
+	"github.com/electrikmilk/cherri/internal/language/ir"
 
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 )
@@ -76,4 +78,24 @@ func (l *Lowerer) finalizeSetupQuestionBindings() error {
 	}
 	l.workflow.ImportQuestions = questions
 	return nil
+}
+
+// A nested predicate cannot be an import-question target. Let the regular
+// session track the Text node through action insertions and renames.
+func (l *Lowerer) materializeSetupQuery(name string, arg backend.CallArgument) (*ir.AttachmentToken, error) {
+	var text, ok = l.registry.LookupAction("text")
+	if !ok {
+		return nil, fmt.Errorf("E_SETUP_BINDING: missing Text producer")
+	}
+	var id = l.GenerateUUID()
+	arg.ParameterID = "WFTextActionText"
+	arg.Position = 0
+	_, err := l.session.EmitResolvedCall(backend.ResolvedCall{
+		DefinitionID: text.ID, AppleIdentifier: text.AppleIdentifier, NodeID: id, OutputUUID: id,
+		Arguments: []backend.CallArgument{arg},
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: id, OutputName: "Text"}, l.bindSetupQuestion(name, arg.ParameterID, id)
 }

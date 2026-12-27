@@ -1371,7 +1371,7 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 
 	if isReferenceValue(itemValueMap["Value"]) {
 		switch dictDataType(item.WFItemType) {
-		case itemTypeDict, itemTypeArray:
+		case itemTypeDict, itemTypeArray, itemTypeNumber:
 			// In quotes, the whole dictionary or list would become text.
 			return bareReference(decompValue(itemValueMap["Value"]))
 		}
@@ -1380,6 +1380,15 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 
 	switch dictDataType(item.WFItemType) {
 	case itemTypeNumber:
+		if isLoneReferenceText(itemValueMap) {
+			var text = itemValueMap["Value"].(map[string]any)
+			var refs, _ = text["attachmentsByRange"].(map[string]any)
+			if ref, ok := refs["{0, 1}"]; ok && len(refs) == 1 {
+				var attachment Value
+				mapToStruct(ref, &attachment)
+				return bareReference(decompReference(attachment))
+			}
+		}
 		if isEmptyText(itemValueMap["Value"]) {
 			return nilItem
 		}
@@ -1479,18 +1488,12 @@ func escapeRawString(value string) string {
 	return strings.ReplaceAll(value, "'", "\\'")
 }
 
-func escapeString(value string) string {
-	var escapes = map[string]string{
-		"\n": "\\n",
-		"\t": "\\t",
-		"\r": "\\r",
-		"\"": `\"`,
-	}
-	for chr, e := range escapes {
-		value = strings.ReplaceAll(value, chr, e)
-	}
+var literalEscapes = strings.NewReplacer(
+	`\`, `\\`, "\n", `\n`, "\t", `\t`, "\r", `\r`, `"`, `\"`, "{", `\{`, "}", `\}`,
+)
 
-	return value
+func escapeString(value string) string {
+	return literalEscapes.Replace(value)
 }
 
 func decompValueObject(value map[string]interface{}) string {
@@ -1635,10 +1638,8 @@ func decompObjectValue(valueObj any) string {
 
 	if _, found := value["string"]; found {
 		attachmentString = value["string"].(string)
-	}
-
-	if attachments, found := value["attachmentsByRange"]; found {
-		decompAttachmentString(&attachmentString, attachments.(map[string]interface{}))
+		attachments, _ := value["attachmentsByRange"].(map[string]any)
+		decompAttachmentString(&attachmentString, attachments)
 	}
 
 	return attachmentString
@@ -1664,19 +1665,27 @@ func decompAttachmentString(attachmentString *string, attachments map[string]int
 		references[position] = fmt.Sprintf("{%s}", decompReference(attachment))
 	}
 
+	// Escape only the literal spans. Insert real references as source syntax.
+	var literal = func(segment []uint16) string {
+		value := string(utf16.Decode(segment))
+		if decompilingDictionary {
+			return value // the JSON encoder quotes dictionary text
+		}
+		return escapeString(value)
+	}
 	var text strings.Builder
 	var start = 0
 	for _, position := range slices.Sorted(maps.Keys(references)) {
-		text.WriteString(string(utf16.Decode(units[start:position])))
+		text.WriteString(literal(units[start:position]))
 		text.WriteString(references[position])
 		start = position + 1
 	}
-	text.WriteString(string(utf16.Decode(units[start:])))
+	text.WriteString(literal(units[start:]))
 
-	*attachmentString = escapeString(text.String())
+	*attachmentString = text.String()
 
 	if !decompilingDictionary && !decompilingText {
-		if originalString == ObjectReplaceCharStr {
+		if originalString == ObjectReplaceCharStr && len(references) == 1 {
 			*attachmentString = strings.Trim(*attachmentString, "{}")
 		} else {
 			*attachmentString = fmt.Sprintf("\"%s\"", *attachmentString)
@@ -1816,6 +1825,11 @@ func makeActionCallCode(action *ShortcutAction) string {
 	defineActionVersion(matchedIdentifier, matchedAction)
 	lastCallName = matchedIdentifier
 
+	if property := messageSearchProperty(matchedIdentifier); property != "" {
+		if query, ok := messageQuery(action.WFWorkflowActionParameters, property); ok {
+			return matchedIdentifier + "(" + decompValue(query) + ")"
+		}
+	}
 	actionCallCode.WriteString(matchedIdentifier + "(")
 
 	if matchedAction.decomp != nil {
@@ -1885,12 +1899,15 @@ func decompActionArguments(actionCallCode *strings.Builder, name string, matched
 	var arguments []string
 	var writtenCount int
 	for _, param := range matchedAction.parameters {
-		var argValue = decompArgumentValue(param, action)
+		var argValue = decompArgumentValue(name, param, action)
 		if argValue != "" || !param.optional {
 			writtenCount = len(arguments) + 1
 		}
 		if argValue == "" {
-			argValue = makeDefaultValue(param)
+			argValue = "nil"
+			if !param.optional && param.defaultValue == nil {
+				argValue = makeDefaultValue(param)
+			}
 			if argValue == "nil" && !param.optional {
 				if reference, found := previousOutputReference(); found {
 					argValue = reference
@@ -1907,7 +1924,17 @@ func decompActionArguments(actionCallCode *strings.Builder, name string, matched
 
 // decompArgumentValue returns the argument the action's parameters hold for param, or an empty string if they
 // hold none.
-func decompArgumentValue(param parameterDefinition, action *ShortcutAction) string {
+func decompArgumentValue(name string, param parameterDefinition, action *ShortcutAction) string {
+	// The optional PDF mode is a Boolean in source, but the writer
+	// stores a named mode instead of a parameter with the same key.
+	if action.WFWorkflowActionIdentifier == "is.workflow.actions.gettextfrompdf" && param.name == "richText" {
+		switch action.WFWorkflowActionParameters["WFGetTextFromPDFTextType"] {
+		case "Rich Text":
+			return "true"
+		case "Text":
+			return "false"
+		}
+	}
 	if param.key == "" {
 		return ""
 	}
@@ -1919,11 +1946,28 @@ func decompArgumentValue(param parameterDefinition, action *ShortcutAction) stri
 		return ""
 	}
 
+	if enabled, mapped := appleAlertSource(action.WFWorkflowActionIdentifier, param.key, value); mapped {
+		value = enabled
+	}
 	// Shortcuts stores the archive format without the dot it is declared with.
 	if format, isText := value.(string); isText && param.key == "WFArchiveFormat" && slices.Contains(getEnum(param.enum), "."+format) {
 		value = "." + format
 	}
 
+	if param.key == "WFContentItemFilter" {
+		if filter, ok := value.(map[string]any); ok && filter["WFSerializationType"] == "WFContentPredicateTableTemplate" {
+			// A serialized filter owns its exact fields. A separate compound mode
+			// belongs to the finder expression, never to the serialized table.
+			_, embedded := filter["WFCompoundType"]
+			if mode, ok := action.WFWorkflowActionParameters["WFCompoundType"]; ok && !embedded && appleEntityFinder(name) {
+				body, _ := filter["Value"].(map[string]any)
+				if predicates, ok := body["WFActionParameterFilterTemplates"].([]any); ok {
+					return decompNativeFilter(map[string]any{"compound": mode, "predicates": predicates})
+				}
+			}
+			return decompNativeFilter(filter)
+		}
+	}
 	var argValue = decompValue(value)
 	if param.validType == Integer && !startsWith(Ask, argValue) {
 		argValue = strings.Trim(argValue, "\"")
@@ -2120,6 +2164,11 @@ func fixedParameters(definition *actionDefinition) map[string]any {
 			fixed = make(map[string]any)
 		}
 		maps.Copy(fixed, definition.appendParamsFunc([]actionArgument{}))
+		// Instance UUIDs change on every invocation. Comparing one to a new
+		// value makes a matching shared intent fall through to rawAction.
+		if definition.shared && slices.Contains(definition.emittedKeys, UUID) {
+			delete(fixed, UUID)
+		}
 	}
 	for key, value := range fixed {
 		var stored any
@@ -2229,4 +2278,55 @@ func decompError(message string, action *ShortcutAction) {
 	fmt.Printf("%s %s\n", ansi(fmt.Sprintf("%d |", linesLen), dim), ansi(lastWrittenLine, red))
 
 	os.Exit(1)
+}
+
+// Use the shorthand only if the forward builder recreates the entire filter.
+func messageQuery(params map[string]any, property string) (string, bool) {
+	if params["WFContentItemInputParameter"] != "Library" || params["WFCompoundType"] != "1" {
+		return "", false
+	}
+	for key := range params {
+		switch key {
+		case "AppIntentDescriptor", "WFContentItemInputParameter", "WFContentItemFilter", "WFCompoundType", UUID, "CustomOutputName":
+		default:
+			return "", false
+		}
+	}
+	var filter, _ = params["WFContentItemFilter"].(map[string]any)
+	var value, _ = filter["Value"].(map[string]any)
+	var templates, _ = value["WFActionParameterFilterTemplates"].([]any)
+	if len(templates) != 1 {
+		return "", false
+	}
+	var item, _ = templates[0].(map[string]any)
+	var values, _ = item["Values"].(map[string]any)
+	query, ok := values["String"].(string)
+	if !ok || query == "Library" {
+		return "", false
+	}
+	var built, _ = buildContentItemFilter(map[string]any{property: map[string]any{"String": query}})
+	var want, _ = json.Marshal(built)
+	var got, _ = json.Marshal(filter)
+	return query, string(want) == string(got)
+}
+
+// A native predicate is metadata. Preserve its nested keys, arrays and
+// scalar kinds instead of treating it as an attachment or dictionary action.
+func decompNativeFilter(value any) string {
+	switch item := value.(type) {
+	case map[string]any:
+		var parts []string
+		for _, key := range slices.Sorted(maps.Keys(item)) {
+			parts = append(parts, decompValue(key)+": "+decompNativeFilter(item[key]))
+		}
+		return "{" + strings.Join(parts, ", ") + "}"
+	case []any:
+		var parts []string
+		for _, v := range item {
+			parts = append(parts, decompNativeFilter(v))
+		}
+		return "[" + strings.Join(parts, ", ") + "]"
+	default:
+		return decompValue(value)
+	}
 }

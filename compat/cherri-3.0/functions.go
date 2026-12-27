@@ -33,10 +33,13 @@ var usingFunctions bool
 
 // function contains the collected declaration of a function.
 type function struct {
-	definition actionDefinition
-	body       string
-	used       bool
-	callCount  int // incremented each call to produce unique _cherri_call variable names
+	definition      actionDefinition
+	body            string
+	declarationLine int
+	bodyLine        int
+	headerLine      int
+	used            bool
+	callCount       int // incremented each call to produce unique _cherri_call variable names
 }
 
 // functions is a map of all the functions that have been defined.
@@ -44,6 +47,7 @@ var functions map[string]*function
 
 // handleFunctions parses defined functions and checks their usage.
 func handleFunctions() {
+	typedFunctionEnds = nil
 	if !regexp.MustCompile(`function (.*?)\((.*?)\)`).MatchString(contents) {
 		return
 	}
@@ -56,12 +60,21 @@ func handleFunctions() {
 		}
 	}
 
+	resetParse()
 	usingFunctions = isUsingFunctions()
 	if usingFunctions {
 		var functionsHeader = generateFunctionsHeader()
 		prependGeneratedLines(functionsHeader)
-
 		resetParse()
+		var offset = strings.Count(functionsHeader, "\n") + 1
+		for _, f := range functions {
+			if !f.used {
+				continue
+			}
+			f.declarationLine += offset
+			var count = strings.Count(f.body, "\n") + 1
+			copy(lineOrigins[f.headerLine:f.headerLine+count], lineOrigins[offset+f.bodyLine:])
+		}
 	}
 
 	if args.Using("debug") {
@@ -105,29 +118,36 @@ func collectFunctionDefinition() {
 	advanceUntilExpect('{', 3)
 	advance()
 
-	var body = strings.TrimSpace(collectObject())
+	var bodyLine = lineIdx
+	// Keep the authored indentation and blank lines, including the column
+	// of a statement written on the same line as the opening brace.
+	var body = strings.Repeat(" ", lineCharIdx) + collectObject()
 
 	lineRef.replaceLines()
 
 	functions[identifier] = &function{
-		definition: definition,
-		body:       body,
+		definition:      definition,
+		body:            body,
+		declarationLine: lineRef.start,
+		bodyLine:        bodyLine,
 	}
 }
 
-var actionUsageRegex = regexp.MustCompile(`([a-zA-Z0-9]+)\(`)
-
+// The pre-parser resets the cursor after scanning the main program and
+// function bodies. A name in a comment or string does not dispatch a call.
 func checkFunctionUsage(content string) {
-	var matches = actionUsageRegex.FindAllStringSubmatch(content, -1)
-	if len(matches) == 0 {
-		return
-	}
-	for _, match := range matches {
-		var ref = strings.TrimSpace(match[1])
-		if function, found := functions[ref]; found {
-			if !function.used {
-				functions[ref].used = true
+	chars = []rune(content)
+	firstChar()
+	for char != -1 {
+		switch {
+		case skipFreeText():
+		case isIdentifierChar(char):
+			var name = collectIdentifier()
+			if f := functions[name]; char == '(' && f != nil {
+				f.used = true
 			}
+		default:
+			advance()
 		}
 	}
 }
@@ -155,8 +175,12 @@ func generateFunctionsHeader() string {
 	return functionsHeader.String()
 }
 
+// The closing brace of each generated dispatch branch delimits its parsed body.
+var typedFunctionEnds map[int]*function
+
 func generateFunctions(functionsHeader *strings.Builder) {
-	var outputActionRegex = regexp.MustCompile(`(?:must)?[o|O]utput(?:OrClipboard)?\((.*?)\)`)
+	typedFunctionEnds = make(map[int]*function)
+
 	for _, identifier := range slices.Sorted(maps.Keys(functions)) {
 		var function = functions[identifier]
 		if !function.used {
@@ -169,22 +193,14 @@ func generateFunctions(functionsHeader *strings.Builder) {
 
 		handleFunctionArguments(functionsHeader, identifier, function)
 
-		for i, line := range strings.Split(function.body, "\n") {
-			if i == 0 {
-				tabLevel = 4
-			} else {
-				tabLevel = 3
-			}
-
-			functionsHeader.WriteString(tabbedLine(line) + "\n")
-		}
-
-		if !outputActionRegex.MatchString(function.body) {
-			functionsHeader.WriteString("\noutput(nil)")
-		}
-
+		function.headerLine = strings.Count(functionsHeader.String(), "\n")
+		functionsHeader.WriteString(function.body)
 		functionsHeader.WriteRune('\n')
-
+		// All dispatch branches share the empty fallback after the last
+		// branch. Check the authored exits before reaching that fallback.
+		if function.definition.outputType != "" && function.definition.outputType != Nil {
+			typedFunctionEnds[strings.Count(functionsHeader.String(), "\n")] = function
+		}
 		functionsHeader.WriteString("            }\n")
 	}
 }
@@ -385,4 +401,19 @@ func printFunctionsDebug() {
 		fmt.Println("(end)")
 		fmt.Print("\n")
 	}
+}
+
+func functionOutputLine() bool {
+	if !usingFunctions {
+		return false
+	}
+	if lineIdx < len(lineOrigins) && lineOrigins[lineIdx].line == 0 {
+		return true
+	}
+	for end, f := range typedFunctionEnds {
+		if lineIdx >= f.headerLine && lineIdx < end {
+			return true
+		}
+	}
+	return false
 }

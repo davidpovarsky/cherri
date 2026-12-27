@@ -55,9 +55,10 @@ func copyAction(a Action) Action {
 	a.Params = slices.Clone(a.Params)
 	for i := range a.Params {
 		p := &a.Params[i]
-		p.Bindings = []string{"previous", "shortcutInput"}
-		if p.Type != "variable" {
-			p.Bindings = append(p.Bindings, "literal", "argument")
+		if p.Type == "variable" {
+			p.Bindings = []string{"previous", "shortcutInput"}
+		} else {
+			p.Bindings = []string{"previous", "shortcutInput", "literal", "argument"}
 		}
 	}
 	return a

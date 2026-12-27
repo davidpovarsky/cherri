@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/edition"
 	"github.com/electrikmilk/cherri/internal/language/modules"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
@@ -22,11 +23,8 @@ type DefinitionResult struct {
 }
 
 type moduleAnalysisIdentity struct {
-	uri      string
-	version  int
-	text     string
+	source   edition.Key
 	registry *schema.Registry
-	catalog  string
 	macros   string
 }
 
@@ -36,8 +34,10 @@ type moduleEditorSnapshot struct {
 }
 
 func (s *Service) editorModuleIdentity(uri string, version int, text string) moduleAnalysisIdentity {
-	return moduleAnalysisIdentity{uri: uri, version: version, text: text, registry: s.registry,
-		catalog: s.registry.Fingerprint(), macros: s.registry.CompilerMacroFingerprint()}
+	return moduleAnalysisIdentity{
+		source:   edition.Key{Edition: edition.V2, URI: uri, Version: version, Content: text, Catalog: s.registry.Fingerprint()},
+		registry: s.registry, macros: s.registry.CompilerMacroFingerprint(),
+	}
 }
 
 // Every imported request reauthorizes and reads current dependencies through
@@ -52,6 +52,12 @@ func (s *Service) editorDocument(uri string) *DocumentState {
 // editorDocumentLocked retains the original resolver/cache path while a versioned request owns s.mu.
 func (s *Service) editorDocumentLocked(uri string) *DocumentState {
 	doc := s.documents[uri]
+	if doc != nil && doc.one != nil && doc.one.imports {
+		// Always reauthorize module reads, even on an unchanged entry snapshot.
+		fresh := *doc
+		fresh.one = &oneDocument{tree: doc.one.tree, imports: true}
+		return &fresh
+	}
 	if doc == nil || doc.File == nil || doc.Program == nil || !modules.HasImports(doc.Program) {
 		return doc
 	}
@@ -382,6 +388,9 @@ func (s *Service) DefinitionLocation(uri string, line, column int) *DefinitionRe
 func (s *Service) definitionLocationDocument(doc *DocumentState, uri string, line, column int) *DefinitionResult {
 	if doc == nil {
 		return nil
+	}
+	if doc.one != nil {
+		return doc.one.facts().definition(byteOffsetAtLineCol(doc.File, line, column))
 	}
 	if target, matched := typeAliasDefinition(doc, line, column); matched {
 		return target

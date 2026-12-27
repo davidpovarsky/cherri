@@ -25,9 +25,10 @@ func (a *Analyzer) analyzePaginateSelector(call *syntax.CallExpr, scope *Scope, 
 	body := call.Block.Body
 	entry := captureBindingFlow(scope)
 	invalidateLoopRefinements(body, bodyScope)
-	a.loopDepth++
+	outer := a.loops
+	a.loops = outer.Enter(syntax.SelectorLoop)
 	result := schema.PaginateSelectorJoinType(a.analyzeScopedValueBodyInScope(body, bodyScope))
-	a.loopDepth--
+	a.loops = outer
 	mergeBindingFlow(entry, entry, captureBindingFlow(scope))
 	// An item selector has one normal result for each admitted item. A return
 	// from its enclosing invocation is not a filtered/missing selected result.

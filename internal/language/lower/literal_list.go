@@ -87,6 +87,9 @@ func (l *Lowerer) lowerInlineNativeData(expr syntax.Expression) (interface{}, er
 // shared value codec. Raw action metadata still uses lowerInlineNativeData and
 // lowerExpression, so reserved native fields remain exact source data there.
 func (l *Lowerer) lowerRuntimeLiteral(expr syntax.Expression) (interface{}, error) {
+	if value, ok := l.coalesced[expr]; ok {
+		return value, nil
+	}
 	if dictionary, ok := expr.(*syntax.MapExpr); ok {
 		var outputName = "Dictionary"
 		// A pending imported binding owns both this producer UUID and its name.

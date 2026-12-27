@@ -128,7 +128,8 @@ func TestDecode(t *testing.T) {
 			results := make(map[int]interface{})
 			for fmt, doc := range test.Documents {
 				if test.SkipDecode[fmt] {
-					return
+					// An unsupported format must not suppress later formats in random map order.
+					continue
 				}
 				subtest(t, FormatNames[fmt], func(t *testing.T) {
 					val := reflect.New(expReflect.Type()).Interface()

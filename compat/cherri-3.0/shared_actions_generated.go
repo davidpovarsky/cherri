@@ -49,7 +49,15 @@ func canonicalParameterUsesAutomaticEncoding(identifier string, parameter parame
 }
 
 func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]any, observe func(int, string)) {
+	if expanded := messageSearchArguments(currentAction.identifier, arguments); len(expanded) != len(arguments) {
+		arguments = expanded
+		observe = nil
+	}
 	var argumentsSize = len(arguments)
+	if currentAction.identifier == "makeGIF" {
+		params["WFMakeGIFActionLoopEnabled"] = !appleSupplied(arguments, 2)
+		params["WFMakeGIFActionAutoSize"] = !appleSupplied(arguments, 3) && !appleSupplied(arguments, 4)
+	}
 	for i, param := range currentAction.definition.parameters {
 		if argumentsSize <= i {
 			return
@@ -58,6 +66,14 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 			continue
 		}
 		if !canonicalParameterUsesAutomaticEncoding(currentAction.identifier, param) {
+			continue
+		}
+		if currentAction.identifier == "encodeVideo" && param.key == "WFMediaCustomSpeed" {
+			writeVideoSpeed(arguments, params)
+			continue
+		}
+		if value, handled := appleLiteralValue(getFullActionIdentifier(), param.key, arguments[i]); handled {
+			params[param.key] = value
 			continue
 		}
 
@@ -96,6 +112,9 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 				}
 			}
 			filt, comp := buildContentItemFilter(val)
+			if appleEntityFinder(currentAction.identifier) {
+				comp = appleFinderCompound(val)
+			}
 			params["WFContentItemFilter"] = filt
 			if comp != "" {
 				params["WFCompoundType"] = comp
@@ -234,6 +253,206 @@ func decompAppleBooksDynamicTarget(action *ShortcutAction) []string {
 		return nil
 	}
 	return []string{decompValue(option)}
+}
+
+func appleSupplied(args []actionArgument, i int) bool {
+	return i < len(args) && args[i].valueType != Nil
+}
+
+func implicitBookMode(name string, args []actionArgument) bool {
+	return (name == "openBook" || name == "playAudiobook") && len(args) == 1 && appleSupplied(args, 0)
+}
+
+func bookModeParameters(args []actionArgument) map[string]any {
+	params := actionInstanceUUID()
+	if len(args) == 1 && appleSupplied(args, 0) {
+		params["mode"] = "specific"
+	}
+	return params
+}
+
+func messageSearchProperty(name string) string {
+	switch name {
+	case "findMessage":
+		return "body"
+	case "findConversation":
+		return "displayName"
+	}
+	return ""
+}
+
+func appleEntityFinder(name string) bool {
+	return messageSearchProperty(name) != "" || name == "getAlarms"
+}
+
+func messageSearchArguments(name string, args []actionArgument) []actionArgument {
+	property := messageSearchProperty(name)
+	if property == "" || len(args) != 1 || !appleSupplied(args, 0) || args[0].value == "Library" {
+		return args
+	}
+	return []actionArgument{
+		{valueType: String, value: "Library"},
+		{valueType: Dict, value: map[string]any{property: map[string]any{"String": sharedParamValue(args[0], String)}}},
+	}
+}
+
+func appleFinderCompound(value any) string {
+	filter, _ := value.(map[string]any)
+	if native, ok := filter["WFCompoundType"]; ok {
+		return fmt.Sprint(native)
+	}
+	if filter["WFSerializationType"] == "WFContentPredicateTableTemplate" {
+		return ""
+	}
+	if mode, ok := filter["compound"]; ok {
+		switch strings.ToLower(fmt.Sprint(mode)) {
+		case "any", "or", "0":
+			return "0"
+		case "all", "and", "1":
+			return "1"
+		default:
+			return ""
+		}
+	}
+	return "1"
+}
+
+func validateAppleFinderFilter(value any) (err error) {
+
+	defer func() {
+		if problem := recover(); problem != nil {
+			err = fmt.Errorf("invalid finder filter: %v", problem)
+		}
+	}()
+	dict, _ := value.(map[string]any)
+	if mode := appleFinderCompound(value); mode != "0" && mode != "1" && !(mode == "" && dict["WFSerializationType"] == "WFContentPredicateTableTemplate") {
+		return fmt.Errorf("finder compound must be Any or All")
+	}
+	filter, _ := buildContentItemFilter(value)
+	data, _ := filter["Value"].(map[string]any)
+	predicates, _ := data["WFActionParameterFilterTemplates"].([]any)
+	if len(predicates) == 0 {
+		return fmt.Errorf("finder requires a nonempty compile-time filter or nil")
+	}
+	return nil
+}
+
+func checkAppleCall(name string, args []actionArgument) {
+	switch {
+	case name == "openBook" || name == "playAudiobook":
+		if appleSupplied(args, 1) {
+			mode, literal := args[1].value.(string)
+			if !literal || (mode == "specific") != appleSupplied(args, 0) {
+				parserError("Books requires a target for specific and no target for mostRecent")
+			}
+		}
+	case name == "encodeVideo":
+		checkVideoSpeed(args)
+	case appleEntityFinder(name):
+		if messageSearchProperty(name) != "" && len(args) > 1 && args[0].value != "Library" {
+			parserError("Use Library as the selector when supplying a Messages filter or sort options")
+		}
+
+		if appleSupplied(args, 3) && strings.TrimSpace(fmt.Sprint(args[3].value)) == "" {
+			parserError("Finder sort order cannot be blank")
+		}
+		if appleSupplied(args, 1) {
+			if args[1].valueType != Dict && args[1].valueType != Arr {
+				parserError("Use a compile-time dictionary or array for the finder filter")
+			}
+			if err := validateAppleFinderFilter(args[1].value); err != nil {
+				parserError(err.Error())
+			}
+		}
+		if appleSupplied(args, 3) && !appleSupplied(args, 2) {
+			parserError("Select a finder sort property before specifying its order")
+		}
+		if appleSupplied(args, 4) && args[4].valueType != Variable {
+			n, err := strconv.ParseInt(fmt.Sprint(args[4].value), 10, 64)
+			if err != nil || n <= 0 {
+				parserError("Finder limit must be a positive integer")
+			}
+		}
+	case name == "setBackgroundSoundsTimer":
+		for _, i := range []int{1, 2} {
+			if appleSupplied(args, i) {
+				checkTimerReference(args[i])
+			}
+		}
+	}
+}
+
+func checkTimerReference(arg actionArgument) {
+	if arg.valueType != Variable {
+		parserError("Use a duration or date reference for the background sounds timer")
+	}
+}
+
+func measurementFamily(arg *actionArgument) string {
+	family, _ := getArgValue(*arg).(string)
+	if family == "V Electric Resistance" {
+		family = "Electric Resistance"
+		*arg = actionArgument{valueType: String, value: family}
+	}
+	return family
+}
+
+func checkVideoSpeed(args []actionArgument) {
+	var speed any
+	if appleSupplied(args, 2) {
+		speed = args[2].value
+	}
+	if !appleSupplied(args, 4) {
+		if speed == "Custom" {
+			parserError("Custom video speed requires a positive number")
+		}
+		return
+	}
+	switch args[4].valueType {
+	case String, RawString:
+		switch args[4].value {
+		case "0.5X", "Normal", "1.5X", "2X":
+			if speed != nil && speed != args[4].value {
+				parserError("Conflicting video speed presets")
+			}
+			return
+		}
+		parserError("Expected a video speed preset or a positive number")
+	case Integer, Float:
+		value, err := strconv.ParseFloat(fmt.Sprint(args[4].value), 64)
+		if err != nil || value <= 0 || math.IsNaN(value) || math.IsInf(value, 0) {
+			parserError("Custom video speed must be greater than zero")
+		}
+	case Variable:
+
+		if speed == nil {
+			return
+		}
+	default:
+		parserError("Expected a video speed preset or a positive number")
+	}
+	if speed != nil && speed != "Custom" {
+		parserError("A numeric video speed requires the Custom preset")
+	}
+}
+
+func writeVideoSpeed(args []actionArgument, params map[string]any) {
+	if args[4].valueType == String || args[4].valueType == RawString || (args[4].valueType == Variable && !appleSupplied(args, 2)) {
+		params["WFMediaSpeed"] = sharedParamValue(args[4], String)
+		return
+	}
+	params["WFMediaSpeed"] = "Custom"
+	params["WFMediaCustomSpeed"] = sharedArgumentValue(args, 4)
+}
+
+func appleAlertSource(identifier, key string, value any) (bool, bool) {
+	if identifier == "is.workflow.actions.addnewreminder" && key == "WFAlertEnabled" {
+		switch value {
+		case "Alert", "No Alert":
+			return value == "Alert", true
+		}
+	}
+	return false, false
 }
 
 type appleBooksWorkflowParameter struct {
@@ -857,6 +1076,41 @@ func checkAppleJournalWorkflowArguments(args []actionArgument, definition *actio
 			}
 		}
 	}
+}
+
+var appleLiteralAliases = map[string]map[string]map[string]string{
+	"is.workflow.actions.math":                      {"WFScientificMathOperation": {"х^3": "x^3", "x^у": "x^y", "In(x)": "ln(x)", "cos(X)": "cos(x)"}},
+	"is.workflow.actions.round":                     {"WFRoundTo": {"Hundreds": "Hundreds Place", "Tens": "Tens Place", "Integer": "Ones Place", "Ten-Thousandths": "Ten Thousandths", "Hundred-Thousandths": "Hundred Thousandths", "Ten-Millionths": "Ten Millionths", "Hundred-Millionths": "Hundred Millionths", "10^": "10 ^"}},
+	"is.workflow.actions.format.filesize":           {"WFFileSizeFormat": {"Closest Unit": "Automatic", "Kilobytes": "KB", "Megabytes": "MB", "Gigabytes": "GB", "Terabytes": "TB", "Petabytes": "PB", "Exabytes": "EB", "Zettabytes": "ZB", "Yottabytes": "YB or Higher"}},
+	"is.workflow.actions.addnewreminder":            {"WFAlertCondition": {"When Arriving": "When I Arrive", "When Leaving": "When I Leave"}},
+	"is.workflow.actions.getwifi":                   {"WFEthernetDetail": {"Router": "Router IP"}},
+	"is.workflow.actions.overlaytext":               {"WFTextPosition": {"Custom": "Custom Position"}},
+	"is.workflow.actions.encodemedia":               {"WFMediaSize": {"640×480": "640x480", "960×540": "960x540", "1280×720": "1280x720", "1920×1080": "1920x1080", "3840×2160": "3840x2160", "HEVC 1920×1080": "HEVC 1920x1080"}},
+	"is.workflow.actions.properties.calendarevents": {"WFContentItemPropertyName": {"Is Canceled": "Canceled"}},
+	"is.workflow.actions.properties.music":          {"WFContentItemPropertyName": {"Track Number": "Album Track #", "Disc Number": "Disc #"}},
+	"is.workflow.actions.setairdropreceiving":       {"WFAirDropState": {"No One": "Off"}},
+	"is.workflow.actions.dictatetext":               {"WFSpeechLanguage": {"jp-JP": "ja-JP", "vn-VN": "vi-VN"}},
+	"is.workflow.actions.text.translate":            {"WFSelectedLanguage": {"jp_JP": "ja_JP", "vn_VN": "vi_VN"}, "WFSelectedFromLanguage": {"jp_JP": "ja_JP", "vn_VN": "vi_VN"}},
+}
+
+func appleLiteralValue(identifier, key string, arg actionArgument) (string, bool) {
+	if identifier == "is.workflow.actions.addnewreminder" && key == "WFAlertEnabled" && arg.valueType == Bool {
+		if enabled, ok := arg.value.(bool); ok {
+			if enabled {
+				return "Alert", true
+			}
+			return "No Alert", true
+		}
+	}
+	if arg.valueType != String && arg.valueType != RawString {
+		return "", false
+	}
+	value, ok := arg.value.(string)
+	if !ok {
+		return "", false
+	}
+	wire, found := appleLiteralAliases[identifier][key][value]
+	return wire, found
 }
 
 type appleMailWorkflowParameter struct {
@@ -4015,6 +4269,93 @@ func actionInstanceUUID() map[string]any {
 
 var sharedActions = map[string]*actionDefinition{
 
+	"openWeatherMoon": {
+		doc:                selfDoc{title: "Open Moon Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenMoonIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenMoonIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+		},
+	},
+	"openWeatherNotifications": {
+		doc:                selfDoc{title: "Open Notifications Configuration", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenNotificationsConfigurationIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenNotificationsConfigurationIntent", requiresAppInstallation: requiresAppInstallation(true)},
+	},
+	"openWeatherSunriseSunset": {
+		doc:                selfDoc{title: "Open Sunrise and Sunset Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenSunriseSunsetIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenSunriseSunsetIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+		},
+	},
+	"openWeatherUnits": {
+		doc:                selfDoc{title: "Open Units Configuration", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenUnitsConfigurationIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenUnitsConfigurationIntent", requiresAppInstallation: requiresAppInstallation(true)},
+	},
+	"openWeatherAirQuality": {
+		doc:                selfDoc{title: "Open Air Quality Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenWeatherAirQualityIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenWeatherAirQualityIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+			{name: "position", key: "position", validType: String, enum: "openWeatherAirQualityPosition"},
+		},
+	},
+	"openWeatherCondition": {
+		doc:                selfDoc{title: "Open Weather Condition Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenWeatherSpecificConditionIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenWeatherSpecificConditionIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+			{name: "specificCondition", key: "specificCondition", validType: String, enum: "openWeatherConditionSpecificCondition"},
+			{name: "temperatureKind", key: "temperatureKind", validType: String, optional: true, enum: "openWeatherConditionTemperatureKind"},
+			{name: "date", key: "date", validType: Variable, optional: true},
+		},
+	},
+	"openRemindersSmartList": {
+		doc:                selfDoc{title: "Open List", category: "calendar"},
+		overrideIdentifier: "com.apple.reminders.TTROpenSmartListAppIntent",
+		appIntent:          appIntent{name: "Reminders", bundleIdentifier: "com.apple.reminders", appIntentIdentifier: "TTROpenSmartListAppIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: Variable},
+		},
+	},
+	"searchInAppStore": {
+		doc:                selfDoc{title: "Search App Store", category: "documents"},
+		overrideIdentifier: "com.apple.AppStore.SystemSearchIntent",
+		appIntent:          appIntent{name: "App Store", bundleIdentifier: "com.apple.AppStore", appIntentIdentifier: "SystemSearchIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "criteria", key: "criteria", validType: String},
+		},
+	},
+	"openTipsCollection": {
+		doc:                selfDoc{title: "Open Collection", category: "documents"},
+		overrideIdentifier: "com.apple.helpviewer.CollectionOpenIntent",
+		appIntent:          appIntent{name: "Tips", bundleIdentifier: "com.apple.helpviewer", appIntentIdentifier: "CollectionOpenIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "collection", key: "collection", validType: Variable},
+		},
+	},
+	"cancelPrintJob": {
+		doc:                selfDoc{title: "Cancel Print Job", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.CancelPrintJob",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "CancelPrintJob", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "jobContextIdentifier", key: "jobContextIdentifier", validType: String, optional: true},
+		},
+	},
+	"openPrintCenter": {
+		doc:                selfDoc{title: "Open Print Center", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.LaunchPrintCenterAppIntent",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "LaunchPrintCenterAppIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: String, enum: "openPrintCenterTarget"},
+		},
+	},
+
 	"addFileToNote":                 newAppleNotesWorkflowAction("AddFileAttachmentLinkAction"),
 	"addLinkToNote":                 newAppleNotesWorkflowAction("AddLinkAttachmentLinkAction"),
 	"changeNoteLock":                newAppleNotesWorkflowAction("AddOrRemoveNoteLockLinkAction"),
@@ -5143,6 +5484,13 @@ var sharedActions = map[string]*actionDefinition{
 		appIdentifier: "com.apple.reminders",
 		identifier:    "TTRCreateListAppIntent",
 		appIntent:     createRemindersListIntent,
+		outputType:    Variable,
+		parameters: []parameterDefinition{
+			{name: "name", key: "name", validType: String, optional: true},
+			{name: "type", key: "type", validType: String, enum: "remindersListKind", optional: true},
+			{name: "group", key: "group", validType: Variable, optional: true},
+			{name: "open", key: "OpenWhenRun", validType: Bool, optional: true},
+		},
 		appendParamsFunc: func([]actionArgument) map[string]any {
 			return actionInstanceUUID()
 		},
@@ -5275,12 +5623,12 @@ var sharedActions = map[string]*actionDefinition{
 				name:      "target",
 				validType: Variable,
 				key:       "target",
+				optional:  true,
 			},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"openBook": {
 		doc: selfDoc{
@@ -5297,12 +5645,12 @@ var sharedActions = map[string]*actionDefinition{
 				name:      "target",
 				validType: Variable,
 				key:       "target",
+				optional:  true,
 			},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"emailAddress": {
 		doc: selfDoc{
@@ -5395,7 +5743,7 @@ var sharedActions = map[string]*actionDefinition{
 				name:         "prompt",
 				validType:    Bool,
 				key:          "ShowWhenRun",
-				defaultValue: false,
+				defaultValue: true,
 				optional:     true,
 			},
 			{
@@ -5448,7 +5796,7 @@ var sharedActions = map[string]*actionDefinition{
 			}
 			if params["WFContactPhoto"] != nil {
 				if params["ShowWhenRun"] == nil {
-					arguments = append(arguments, "false")
+					arguments = append(arguments, "nil")
 				}
 				arguments = append(arguments, decompValue(params["WFContactPhoto"]))
 			}
@@ -6610,6 +6958,8 @@ var sharedActions = map[string]*actionDefinition{
 				var splitRatio = strings.Trim(decompValue(action.WFWorkflowActionParameters["WFAppRatio"]), "\"")
 				var ratio = "half"
 				switch splitRatio {
+				case "⅔ + ⅓":
+					ratio = splitRatio
 				case "Â½ + Â½", "½ + ½", "half":
 					ratio = "half"
 				case "â…“ + â…”", "⅓ + ⅔", "thirdByTwo":
@@ -6670,6 +7020,7 @@ var sharedActions = map[string]*actionDefinition{
 				name:      "output",
 				key:       "WFInput",
 				validType: Variable,
+				optional:  true,
 			},
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
@@ -6911,12 +7262,10 @@ var sharedActions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).Kind() != reflect.String {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: "measurement unit",
 				enum: unitType,
@@ -6977,12 +7326,10 @@ var sharedActions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).String() != "string" {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: fmt.Sprintf("%s unit", unitType),
 				enum: unitType,
@@ -7471,7 +7818,7 @@ var sharedActions = map[string]*actionDefinition{
 			{
 				name:         "saveToPlayground",
 				validType:    String,
-				key:          "saveToPlayground",
+				key:          "saveToLibrary",
 				enum:         "saveToPlaygroundBehavior",
 				defaultValue: "always",
 				optional:     true,
@@ -8261,6 +8608,9 @@ func registerITorahActions() {
 			overrideIdentifier: a.Identifier,
 			appIntent:          appIntent{name: appName, bundleIdentifier: a.Bundle, appIntentIdentifier: a.Intent, teamIdentifier: a.TeamIdentifier, requiresAppInstallation: a.RequiresAppInstallation},
 			outputType:         tokenType(a.Output),
+		}
+		if len(a.Params) != 0 {
+			def.parameters = make([]parameterDefinition, 0, len(a.Params))
 		}
 		for _, p := range a.Params {
 			def.parameters = append(def.parameters, parameterDefinition{

@@ -76,6 +76,94 @@ func actionInstanceUUID() map[string]any {
 // actions is the data structure that determines every action the compiler knows about.
 // The key determines the identifier of the identifier that must be used in the syntax, it's value defines its behavior, etc. using an actionDefinition.
 var actions = map[string]*actionDefinition{
+	// macos-27/app-provided-actions.json and toolkit-registry.json agree on
+	// these identities. The provider's "not set" is not a team identifier.
+	"openWeatherMoon": {
+		doc:                selfDoc{title: "Open Moon Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenMoonIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenMoonIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+		},
+	},
+	"openWeatherNotifications": {
+		doc:                selfDoc{title: "Open Notifications Configuration", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenNotificationsConfigurationIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenNotificationsConfigurationIntent", requiresAppInstallation: requiresAppInstallation(true)},
+	},
+	"openWeatherSunriseSunset": {
+		doc:                selfDoc{title: "Open Sunrise and Sunset Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenSunriseSunsetIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenSunriseSunsetIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+		},
+	},
+	"openWeatherUnits": {
+		doc:                selfDoc{title: "Open Units Configuration", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenUnitsConfigurationIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenUnitsConfigurationIntent", requiresAppInstallation: requiresAppInstallation(true)},
+	},
+	"openWeatherAirQuality": {
+		doc:                selfDoc{title: "Open Air Quality Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenWeatherAirQualityIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenWeatherAirQualityIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+			{name: "position", key: "position", validType: String, enum: "openWeatherAirQualityPosition"},
+		},
+	},
+	"openWeatherCondition": {
+		doc:                selfDoc{title: "Open Weather Condition Details", category: "location"},
+		overrideIdentifier: "com.apple.weather.OpenWeatherSpecificConditionIntent",
+		appIntent:          appIntent{name: "Weather", bundleIdentifier: "com.apple.weather", appIntentIdentifier: "OpenWeatherSpecificConditionIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "location", key: "location", validType: Variable},
+			{name: "specificCondition", key: "specificCondition", validType: String, enum: "openWeatherConditionSpecificCondition"},
+			{name: "temperatureKind", key: "temperatureKind", validType: String, optional: true, enum: "openWeatherConditionTemperatureKind"},
+			{name: "date", key: "date", validType: Variable, optional: true},
+		},
+	},
+	"openRemindersSmartList": {
+		doc:                selfDoc{title: "Open List", category: "calendar"},
+		overrideIdentifier: "com.apple.reminders.TTROpenSmartListAppIntent",
+		appIntent:          appIntent{name: "Reminders", bundleIdentifier: "com.apple.reminders", appIntentIdentifier: "TTROpenSmartListAppIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: Variable},
+		},
+	},
+	"searchInAppStore": {
+		doc:                selfDoc{title: "Search App Store", category: "documents"},
+		overrideIdentifier: "com.apple.AppStore.SystemSearchIntent",
+		appIntent:          appIntent{name: "App Store", bundleIdentifier: "com.apple.AppStore", appIntentIdentifier: "SystemSearchIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "criteria", key: "criteria", validType: String},
+		},
+	},
+	"openTipsCollection": {
+		doc:                selfDoc{title: "Open Collection", category: "documents"},
+		overrideIdentifier: "com.apple.helpviewer.CollectionOpenIntent",
+		appIntent:          appIntent{name: "Tips", bundleIdentifier: "com.apple.helpviewer", appIntentIdentifier: "CollectionOpenIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "collection", key: "collection", validType: Variable},
+		},
+	},
+	"cancelPrintJob": {
+		doc:                selfDoc{title: "Cancel Print Job", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.CancelPrintJob",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "CancelPrintJob", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "jobContextIdentifier", key: "jobContextIdentifier", validType: String, optional: true},
+		},
+	},
+	"openPrintCenter": {
+		doc:                selfDoc{title: "Open Print Center", category: "documents"},
+		overrideIdentifier: "com.apple.printcenter.LaunchPrintCenterAppIntent",
+		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "LaunchPrintCenterAppIntent", requiresAppInstallation: requiresAppInstallation(true)},
+		parameters: []parameterDefinition{
+			{name: "target", key: "target", validType: String, enum: "openPrintCenterTarget"},
+		},
+	},
 	// Original Notes App Intents, with their actual registered outer aliases.
 	"addFileToNote":                 newAppleNotesWorkflowAction("AddFileAttachmentLinkAction"),
 	"addLinkToNote":                 newAppleNotesWorkflowAction("AddLinkAttachmentLinkAction"),
@@ -1205,6 +1293,13 @@ var actions = map[string]*actionDefinition{
 		appIdentifier: "com.apple.reminders",
 		identifier:    "TTRCreateListAppIntent",
 		appIntent:     createRemindersListIntent,
+		outputType:    Variable,
+		parameters: []parameterDefinition{
+			{name: "name", key: "name", validType: String, optional: true},
+			{name: "type", key: "type", validType: String, enum: "remindersListKind", optional: true},
+			{name: "group", key: "group", validType: Variable, optional: true},
+			{name: "open", key: "OpenWhenRun", validType: Bool, optional: true},
+		},
 		appendParamsFunc: func([]actionArgument) map[string]any {
 			return actionInstanceUUID()
 		},
@@ -1337,12 +1432,12 @@ var actions = map[string]*actionDefinition{
 				name:      "target",
 				validType: Variable,
 				key:       "target",
+				optional:  true,
 			},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"openBook": {
 		doc: selfDoc{
@@ -1359,12 +1454,12 @@ var actions = map[string]*actionDefinition{
 				name:      "target",
 				validType: Variable,
 				key:       "target",
+				optional:  true,
 			},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"emailAddress": {
 		doc: selfDoc{
@@ -1457,7 +1552,7 @@ var actions = map[string]*actionDefinition{
 				name:         "prompt",
 				validType:    Bool,
 				key:          "ShowWhenRun",
-				defaultValue: false,
+				defaultValue: true,
 				optional:     true,
 			},
 			{
@@ -1510,7 +1605,7 @@ var actions = map[string]*actionDefinition{
 			}
 			if params["WFContactPhoto"] != nil {
 				if params["ShowWhenRun"] == nil {
-					arguments = append(arguments, "false")
+					arguments = append(arguments, "nil")
 				}
 				arguments = append(arguments, decompValue(params["WFContactPhoto"]))
 			}
@@ -2676,6 +2771,8 @@ var actions = map[string]*actionDefinition{
 				var splitRatio = strings.Trim(decompValue(action.WFWorkflowActionParameters["WFAppRatio"]), "\"")
 				var ratio = "half"
 				switch splitRatio {
+				case "⅔ + ⅓":
+					ratio = splitRatio
 				case "Â½ + Â½", "½ + ½", "half":
 					ratio = "half"
 				case "â…“ + â…”", "⅓ + ⅔", "thirdByTwo":
@@ -2736,6 +2833,7 @@ var actions = map[string]*actionDefinition{
 				name:      "output",
 				key:       "WFInput",
 				validType: Variable,
+				optional:  true,
 			},
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {
@@ -2977,12 +3075,10 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).Kind() != reflect.String {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: "measurement unit",
 				enum: unitType,
@@ -3043,12 +3139,10 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).String() != "string" {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: fmt.Sprintf("%s unit", unitType),
 				enum: unitType,
@@ -3540,7 +3634,7 @@ var actions = map[string]*actionDefinition{
 			{
 				name:         "saveToPlayground",
 				validType:    String,
-				key:          "saveToPlayground",
+				key:          "saveToLibrary",
 				enum:         "saveToPlaygroundBehavior",
 				defaultValue: "always",
 				optional:     true,

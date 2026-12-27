@@ -146,7 +146,9 @@ func generateActions() {
 	if uuids == nil {
 		uuids = make(map[string]string)
 	}
-	for _, t := range tokens {
+	defer func() { legacyEmissionIndex = 0 }()
+	for i, t := range tokens {
+		legacyEmissionIndex = i + 1
 		switch t.typeof {
 		case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
 			makeVariableAction(&t)
@@ -974,44 +976,37 @@ func mapInlineVariables(noVarString *string) {
 	}
 }
 
-var collectInlineVarRegex = regexp.MustCompile(`\{@?([a-zA-Z_][a-zA-Z0-9_]*)(?:\['(.*?)'])?(?:\.(.*?))?}`)
-var replaceVarRegex = regexp.MustCompile(`\{@?[a-zA-Z_][a-zA-Z0-9_]*(?:\['.*?'])?(?:\..*?)?}`)
+var collectInlineVarRegex = regexp.MustCompile(`\{@?(` + legacyInlineIdentifier + `)` + legacyInlineSuffix)
 
 // collectInlineVariables collects inline variables from `str` and adds them to a slice of attachmentVariable.
 // It then replaces all instances of inline variables in `str` with ObjectReplaceChar.
 func collectInlineVariables(str *string) (noVarString string) {
-	var matches = collectInlineVarRegex.FindAllStringSubmatch(*str, -1)
-	if len(matches) > 0 {
-		for _, match := range matches {
-			var attachmentVar attachmentVariable
-			if len(match) < 2 {
-				continue
-			}
-			attachmentVar.identifier = match[1]
-			if len(match) > 2 && len(match[2]) > 0 {
-				attachmentVar.getAs = match[2]
-			}
-			if len(match) > 3 && len(match[3]) > 0 {
-				if match[2] == "" {
-					if dotBracketIdx := strings.Index(match[3], "['"); dotBracketIdx > 0 && strings.HasSuffix(match[3], "']") {
-						attachmentVar.coerce = match[3][:dotBracketIdx]
-						attachmentVar.getAs = match[3][dotBracketIdx+2 : len(match[3])-2]
-						attachmentVar.coerceFirst = true
-					} else {
-						attachmentVar.coerce = match[3]
-					}
+	noVarString = collectInlineVarRegex.ReplaceAllStringFunc(*str, func(hole string) string {
+		var match = collectInlineVarRegex.FindStringSubmatch(hole)
+		if legacyLiteralBraces(match[1]) || legacyEmissionIndex > 0 && legacyEmissionIndex <= legacyLiteralUntil[match[1]] {
+			return hole
+		}
+		var attachmentVar attachmentVariable
+		attachmentVar.identifier = match[1]
+		if len(match) > 2 && len(match[2]) > 0 {
+			attachmentVar.getAs = match[2]
+		}
+		if len(match) > 3 && len(match[3]) > 0 {
+			if match[2] == "" {
+				if dotBracketIdx := strings.Index(match[3], "['"); dotBracketIdx > 0 && strings.HasSuffix(match[3], "']") {
+					attachmentVar.coerce = match[3][:dotBracketIdx]
+					attachmentVar.getAs = match[3][dotBracketIdx+2 : len(match[3])-2]
+					attachmentVar.coerceFirst = true
 				} else {
 					attachmentVar.coerce = match[3]
 				}
+			} else {
+				attachmentVar.coerce = match[3]
 			}
-			varIndex = append(varIndex, attachmentVar)
 		}
-
-		noVarString = replaceVarRegex.ReplaceAllString(*str, ObjectReplaceCharStr)
-	} else {
-		noVarString = *str
-	}
-
+		varIndex = append(varIndex, attachmentVar)
+		return ObjectReplaceCharStr
+	})
 	mapInlineVariables(&noVarString)
 	return
 }

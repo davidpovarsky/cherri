@@ -306,6 +306,7 @@ func addAction(identifier string, params map[string]any) {
 // checkAction checks the parsed arguments provided for an action and if it can be used based on definitions set.
 // If an action has a check function defined, this will be called and provided the parsed arguments.
 func checkAction() {
+	checkAppleCall(currentAction.identifier, currentAction.arguments)
 	if len(currentAction.definition.parameters) > 0 {
 		checkRequiredArgs()
 	}
@@ -320,13 +321,13 @@ func checkAction() {
 func checkActionVersion() {
 	if currentAction.definition.minVersion != 0 && currentAction.definition.minVersion > iosVersion {
 		parserError(
-			fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'", currentAction.identifier, math.Ceil(iosVersion)),
+			fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'", currentAction.identifier, iosVersion),
 		)
 	}
 	if currentAction.definition.maxVersion != 0 {
 		if currentAction.definition.maxVersion < iosVersion {
 			parserError(
-				fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'", currentAction.identifier, math.Ceil(iosVersion)),
+				fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'. Use a compatible action or target version %.1f or earlier.", currentAction.identifier, iosVersion, currentAction.definition.maxVersion),
 			)
 		} else {
 			parserWarning(fmt.Sprintf("Action '%s()' has been deprecated as it was removed or significantly modified.", currentAction.identifier))
@@ -353,6 +354,9 @@ func checkInfiniteArgs(startIdx int) {
 		if i < startIdx {
 			continue
 		}
+		if arg.valueType == Nil && !currentAction.definition.parameters[startIdx].optional {
+			parserError("Missing required repeated argument")
+		}
 		checkArg(&currentAction.definition.parameters[startIdx], &arg)
 	}
 }
@@ -364,7 +368,15 @@ func checkRequiredArgs() {
 			checkInfiniteArgs(i)
 			continue
 		}
-		if len(currentAction.arguments) <= i && !param.optional && param.defaultValue == nil {
+		// The dispatcher ends with an empty return. In a typed body it
+		// is the path checker that must reject a reachable empty exit.
+		if param.key == "WFOutput" && i < len(currentAction.arguments) && currentAction.arguments[i].valueType == Nil && getFullActionIdentifier() == "is.workflow.actions.output" && functionOutputLine() {
+			continue
+		}
+		if implicitBookMode(currentAction.identifier, currentAction.arguments) && param.key == "mode" {
+			continue
+		}
+		if !param.optional && param.defaultValue == nil && (len(currentAction.arguments) <= i || currentAction.arguments[i].valueType == Nil) {
 			var argIndex = i + 1
 			var suffix string
 			switch argIndex {
@@ -584,6 +596,22 @@ func resolveQuestionArgs(arguments []actionArgument) {
 		if question, found := questions[identifier]; found {
 			question.parameter = currentAction.definition.parameters[i].key
 			question.actionIndex = len(shortcut.WFWorkflowActions)
+			// The selector is fixed to Library. Only a Text producer has an
+			// editable parameter for the query nested inside the predicate.
+			if len(arguments) == 1 && messageSearchProperty(currentAction.identifier) != "" {
+				question.parameter = "WFTextActionText"
+				var salt = "question:" + identifier
+				var id = createUUID(&salt)
+				addStdAction("gettext", map[string]any{"UUID": id, "WFTextActionText": question.defaultValue})
+				actionIndex++
+				arguments[i] = actionArgument{valueType: String, value: WFTextTokenString{
+					WFSerializationType: "WFTextTokenString",
+					Value: WFTextTokenStringValue{String: ObjectReplaceCharStr, AttachmentsByRange: map[string]Value{
+						"{0, 1}": {Type: "ActionOutput", OutputUUID: id, OutputName: "Text"},
+					}},
+				}}
+				continue
+			}
 
 			// Shortcuts keeps a dictionary question's default in the action itself, unlike text.
 			if dictionary, isDictionary := question.defaultValue.(map[string]any); isDictionary {
@@ -1062,6 +1090,11 @@ func internalDefinition(name string) *actionDefinition {
 // logicOnly reports whether a compiler-defined entry has no definition of its own, so it only holds the logic that a Cherri
 // declaration attaches to and cannot be called until that declaration is included.
 func logicOnly(definition *actionDefinition) bool {
+	// Shared App Intents may supply only a fully qualified identifier and
+	// descriptor. A zero-argument intent is already callable in that case.
+	if definition.shared && definition.overrideIdentifier != "" && definition.appIntent != emptyAppIntent {
+		return false
+	}
 	return !definition.parsed && definition.identifier == "" && len(definition.parameters) == 0
 }
 
@@ -1128,7 +1161,12 @@ func collectDefinedAction() {
 		definition.identifier = strings.ToLower(identifier)
 	}
 
-	advance()
+	skipInlineWhitespace()
+	// A parameter body may start on the next line. Never erase the
+	// next statement when the declaration has no body.
+	if char == '\n' && next(1) == '{' {
+		advance()
+	}
 
 	definition.appendParams = collectAdditionalParams()
 
@@ -1503,4 +1541,123 @@ func makeQuantityFieldValue(args []actionArgument) WFQuantityFieldValue {
 		},
 		WFSerializationType: "WFQuantityFieldValue",
 	}
+}
+
+// Parentheses alone do not turn a literal into a dynamic operand. The
+// expression parser has already checked balancing and normalized its operands.
+func literalNumber(kind tokenType, value any) (float64, bool) {
+	switch n := value.(type) {
+	case int:
+		return float64(n), true
+	case float64:
+		return n, true
+	case string:
+		if kind == Expression {
+			var scalar, err = strconv.ParseFloat(strings.Trim(n, "()"), 64)
+			return scalar, err == nil
+		}
+	}
+	return 0, false
+}
+
+func checkListIndex(args []actionArgument, operands []sourceOperand) {
+	var params = currentAction.definition.parameters
+	var spec = currentAction.definition.appendParams["WFItemSpecifier"]
+	var start, end float64
+	var last sourceOperand
+	var list any
+	var startDirect, endDirect, inlineList bool
+	for i, p := range params {
+		if p.key == "WFInput" && i < len(args) {
+			list = args[i].value
+			inlineList = i < len(operands) && operands[i].kind != Variable
+		}
+	}
+	for i, p := range params {
+		if i >= len(operands) {
+			break
+		}
+		if !(spec == "Item At Index" && p.key == "WFItemIndex" || spec == "Items in Range" && (p.key == "WFItemRangeStart" || p.key == "WFItemRangeEnd")) {
+			continue
+		}
+		var op = operands[i]
+		var n, known = constantNumber(op.kind, op.value)
+		if !known {
+			continue
+		}
+		if n < 1 {
+			flowDiagnostic(op.kind != Variable, op.line, op.column, "List index starts at 1. Use 1 for the first item.")
+		}
+		// Apple may coerce fractional input. Only compare whole positions.
+		if n != math.Trunc(n) {
+			continue
+		}
+		switch p.key {
+		case "WFItemRangeStart":
+			start = n
+			startDirect = op.kind != Variable
+		case "WFItemRangeEnd":
+			end, last = n, op
+			endDirect = op.kind != Variable
+		}
+		if items, known := literalItems(list); known && n > float64(len(items)) {
+			flowDiagnostic(inlineList && op.kind != Variable, op.line, op.column, fmt.Sprintf("List index %v exceeds the %d available items. Use an existing one-based index or add an item.", n, len(items)))
+		}
+	}
+	if end > 0 && start > end {
+		flowDiagnostic(startDirect && endDirect, last.line, last.column, "List index range ends before it starts.")
+	}
+}
+
+func literalItems(list any) ([]any, bool) {
+	if ref, ok := list.(varValue); ok {
+		if ref.getAs != "" || ref.coerce != "" {
+			return nil, false
+		}
+		var name = ref.value.(string)
+		if !ref.constant {
+			// The initializer cannot establish cardinality across a branch,
+			// another iteration or a native write to this variable.
+			for i := len(tokens) - 1; i >= 0; i-- {
+				t := tokens[i]
+				switch t.typeof {
+				case Conditional, Repeat, RepeatWithEach, Menu, Item:
+					return nil, false
+				case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
+					if t.ident == name {
+						if t.typeof != Variable || t.valueType == Variable {
+							return nil, false
+						}
+						return literalItems(t.value)
+					}
+				}
+				if call, ok := t.value.(action); ok && call.ident == "rawAction" {
+					return nil, false
+				}
+			}
+			return nil, false
+		}
+		list = variables[name].value
+	}
+	switch items := list.(type) {
+	case []any:
+		for _, item := range items {
+			if _, dynamic := item.(varValue); dynamic {
+				return nil, false
+			}
+		}
+		return items, true
+	case action:
+		if items.ident == "list" {
+			var values []any
+			for _, item := range items.args {
+				if item.valueType == Variable {
+					return nil, false
+				}
+				values = append(values, item.value)
+			}
+			return values, true
+		}
+	}
+	return nil, false
 }

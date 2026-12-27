@@ -210,12 +210,11 @@ func OuterAssignedNames(node syntax.Node) map[string]bool {
 			walk(value.Iterable, locals)
 			child := maps.Clone(locals)
 			child[value.ItemVar], child[value.IndexVar] = true, true
-			child["RepeatItem"], child["RepeatIndex"] = true, true
 			walk(value.BodyBlock, child)
 		case *syntax.RepeatStmt:
 			walk(value.Count, locals)
 			child := maps.Clone(locals)
-			child[value.IndexVar], child["RepeatIndex"] = true, true
+			child[value.IndexVar] = true
 			walk(value.BodyBlock, child)
 		case *syntax.MenuStmt:
 			walk(value.Prompt, locals)
@@ -224,6 +223,9 @@ func OuterAssignedNames(node syntax.Node) map[string]bool {
 				walk(item.BodyBlock, maps.Clone(locals))
 			}
 		case *syntax.CallExpr:
+			if name, ok := syntax.RawVariableName(value); ok && !locals[name] {
+				writes[name] = true
+			}
 			walk(value.Callee, locals)
 			walk(value.PrimaryArg, locals)
 			for _, argument := range value.NamedArgs {

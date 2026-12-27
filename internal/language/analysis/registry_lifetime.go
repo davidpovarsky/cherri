@@ -38,12 +38,15 @@ func cloneTargetBool(value *bool) *bool {
 func (a *Analyzer) beginProgram() {
 	a.registry = a.baseRegistry.Clone()
 	a.diagnostics = nil
+	a.straightLine = false
 	a.exprTypes = make(map[syntax.Expression]types.Type)
 	a.resolvedActions = make(map[*syntax.CallExpr]*schema.ActionSchema)
+	a.completion = syntax.CompletionFacts{Origins: make(map[syntax.Expression]syntax.Expression)}
+	a.outputValues = make(map[*syntax.CallExpr]syntax.Expression)
 	a.currentFn = nil
 	a.inValueBlk = false
 	a.yieldedTypes = nil
-	a.loopDepth = 0
+	a.loops = nil
 	a.allowedSetupExpression = nil
 	a.isMacTarget = cloneTargetBool(a.configuredTarget.isMac)
 	a.targets = append([]string(nil), a.configuredTarget.targets...)

@@ -266,13 +266,11 @@ func (l *Lowerer) taggedDictionaryKeyPresence(input *ir.AttachmentToken, key any
 	presenceName := l.freshLexicalName("dictionaryKeyPresent_" + l.GenerateUUID())
 	presence := l.storeOptionalPresence(presenceName, "0")
 	loop := l.GenerateUUID()
-	l.repeatDepth++
-	defer func() { l.repeatDepth-- }()
+	outerLoops := l.loops
+	l.loops = outerLoops.Enter(syntax.EachLoop)
+	defer func() { l.loops = outerLoops }()
 	l.emitRepeatEachStart(loop, &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: keys})
-	item := "Repeat Item"
-	if l.repeatDepth > 1 {
-		item = fmt.Sprintf("Repeat Item %d", l.repeatDepth)
-	}
+	item, _ := l.loops.NativeName(l.loops.Item())
 	leftName, rightName := l.freshLexicalName("dictionaryActualKey_"+l.GenerateUUID()), l.freshLexicalName("dictionaryExpectedKey_"+l.GenerateUUID())
 	l.bindings[leftName] = BindingRef{IsVariable: true, VariableName: item, Type: types.Text}
 	l.bindings[rightName] = BindingRef{OutputUUID: keyID, Type: types.Text}

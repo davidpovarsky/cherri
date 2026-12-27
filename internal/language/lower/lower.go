@@ -9,7 +9,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"unicode/utf16"
 
 	"github.com/electrikmilk/cherri/internal/language/analysis"
 	"github.com/electrikmilk/cherri/internal/language/backend"
@@ -29,6 +28,7 @@ type provenanceOutputNameSpec struct {
 
 // BindingRef represents how a variable is stored and referenced in Shortcuts.
 type BindingRef struct {
+	literalInteger         *int64 // immutable Number literal, scoped with its producer
 	ExplicitNative         bool   // direct explicit native reference, not serialized metadata
 	IsVariable             bool   // true = setvariable/getvariable, false = direct action output token
 	TokenType              string // attachment token type (ActionOutput, DeviceDetails, ExtensionInput, etc.)
@@ -67,6 +67,7 @@ func lookupContentItemClass(prop string) (string, bool) {
 type Lowerer struct {
 	mainOutputMode                 syntax.MainOutputMode
 	lastEmittedIdentifier          string
+	lastEmittedOutputUUID          string
 	taggedNativeOutputs            map[string]bool
 	taggedNativeVariables          map[string]bool
 	registry                       *schema.Registry
@@ -96,7 +97,7 @@ type Lowerer struct {
 	uuidCounter                    int
 	uuidGenerator                  func() string
 	autoNumberProducerCount        int
-	repeatDepth                    int
+	loops                          syntax.LoopScope
 	currentBindingName             string
 	emitErr                        error
 	isMac                          *bool
@@ -118,6 +119,7 @@ type Lowerer struct {
 	optionalPresenceDemand         map[*syntax.BindingStmt]bool
 	importedOptionalPresenceDemand map[string]bool
 	optionalJoinDemand             map[syntax.Expression]bool
+	implicitResults                map[syntax.Statement]bool
 	optionalJoinYields             map[*syntax.YieldStmt]bool
 	selectorCellYields             map[*syntax.YieldStmt]types.Type
 	loopResultFrames               map[syntax.Expression]*loopResultFrame
@@ -253,7 +255,7 @@ func (l *Lowerer) generateControlEndOutputUUID(withOutput bool, bindingName stri
 
 func (l *Lowerer) emitAction(node *ir.NativeActionNode) {
 	l.prepareLiteralContainerParameters(node)
-	l.lastEmittedIdentifier = node.AppleIdentifier
+	l.lastEmittedIdentifier, l.lastEmittedOutputUUID = node.AppleIdentifier, node.OutputUUID
 	if node.ExactRawEnvelope != nil {
 		exactSession, ok := l.session.(interface {
 			EmitExactRawActionEnvelope(string, map[string]any) error
@@ -470,7 +472,7 @@ func (l *Lowerer) LowerProgramToSession(prog *syntax.Program) error {
 		return fmt.Errorf("%s: %s", analysis.CodeMainOutputMode, modeError.Message)
 	}
 	l.mainOutputMode = mode
-	l.lastEmittedIdentifier = ""
+	l.lastEmittedIdentifier, l.lastEmittedOutputUUID = "", ""
 	for _, name := range syntax.RawVariableNames(prog) {
 		l.bindings[name] = BindingRef{IsVariable: true, VariableName: name, Type: types.AnyContent}
 	}
@@ -973,7 +975,9 @@ func (l *Lowerer) lowerShortcutHeader(d *syntax.ShortcutDecl) error {
 						l.workflow.WorkflowTypes = append(l.workflow.WorkflowTypes, "MenuBar")
 					case "quickactions":
 						l.workflow.WorkflowTypes = append(l.workflow.WorkflowTypes, "QuickActions")
-						l.workflow.QuickActionSurfaces = []string{"Finder", "Services"}
+						if l.workflow.QuickActionSurfaces == nil {
+							l.workflow.QuickActionSurfaces = []string{"Finder", "Services"}
+						}
 					case "notifications":
 						l.workflow.WorkflowTypes = append(l.workflow.WorkflowTypes, "NCWidget")
 					case "watch":
@@ -1080,7 +1084,11 @@ func (l *Lowerer) lowerShortcutHeader(d *syntax.ShortcutDecl) error {
 					l.session.SetMetadata("iosVersion", lit.Value)
 				}
 			case "quickActions", "quickactions":
-				l.workflow.QuickActionSurfaces = []string{"Finder", "Services"}
+				surfaces, err := schema.QuickActionSurfaces(f.Value)
+				if err != nil {
+					return err
+				}
+				l.workflow.QuickActionSurfaces = surfaces
 			default:
 				return fmt.Errorf("unknown shortcut metadata field %q", f.Name)
 			}
@@ -1113,7 +1121,11 @@ func (l *Lowerer) lowerShortcutHeader(d *syntax.ShortcutDecl) error {
 			l.session.SetMetadata("iconColor", l.workflow.IconColor)
 		}
 		if l.workflow.NoInputBehavior != "" {
-			l.session.SetMetadata("noInputBehavior", l.workflow.NoInputBehavior)
+			behavior, err := schema.NoInputBehavior(l.workflow.NoInputBehavior)
+			if err != nil {
+				return err
+			}
+			l.session.SetMetadata("noInputBehavior", behavior)
 		}
 		if len(l.workflow.QuickActionSurfaces) > 0 {
 			l.session.SetMetadata("quickActionSurfaces", l.workflow.QuickActionSurfaces)
@@ -1504,28 +1516,8 @@ func (l *Lowerer) materializeYieldValue(val interface{}) {
 		return
 	}
 	if tok, ok := val.(*ir.AttachmentToken); ok {
-		if tok.Type == "Variable" {
-			uuid := l.GenerateUUID()
-			l.emitAction(&ir.NativeActionNode{
-				NodeID:          uuid,
-				AppleIdentifier: "is.workflow.actions.getvariable",
-				OutputUUID:      uuid,
-				Parameters: map[string]interface{}{
-					"WFVariable": tok,
-				},
-			})
-			return
-		}
-		if len(l.workflow.Actions) == 0 || l.workflow.Actions[len(l.workflow.Actions)-1].OutputUUID != tok.OutputUUID {
-			uuid := l.GenerateUUID()
-			l.emitAction(&ir.NativeActionNode{
-				NodeID:          uuid,
-				AppleIdentifier: "is.workflow.actions.getvariable",
-				OutputUUID:      uuid,
-				Parameters: map[string]interface{}{
-					"WFVariable": tok,
-				},
-			})
+		if tok.OutputUUID == "" || len(l.workflow.Actions) == 0 || l.workflow.Actions[len(l.workflow.Actions)-1].OutputUUID != tok.OutputUUID {
+			l.captureCallReference(tok)
 		}
 		return
 	}
@@ -1562,13 +1554,21 @@ func (l *Lowerer) lowerStatement(stmt syntax.Statement) error {
 	// Some resolved/macro routes emit directly to the canonical session. If a
 	// statement does not identify its final native action, require the ordinary
 	// Void boundary instead of trusting an older action in the IR collection.
-	l.lastEmittedIdentifier = ""
+	l.lastEmittedIdentifier, l.lastEmittedOutputUUID = "", ""
 	switch s := stmt.(type) {
 	case *syntax.BindingStmt:
 		return l.lowerLexicalBinding(s)
 	case *syntax.AssignStmt:
 		return l.lowerAssign(s)
 	case *syntax.ExprStmt:
+		if l.implicitResults[s] {
+			// Folding can leave the preceding action as the last native output.
+			value, err := l.lowerRuntimeLiteral(s.Expr)
+			if err == nil {
+				l.materializeYieldValue(value)
+			}
+			return err
+		}
 		prev := l.inExprStmt
 		l.inExprStmt = true
 		_, err := l.lowerExpression(s.Expr)
@@ -1620,7 +1620,11 @@ func (l *Lowerer) lowerStatement(stmt syntax.Statement) error {
 				l.emitNoContentReturn()
 				return nil
 			}
-			val = l.materializeToAttachment(val)
+			if l.directTextOutput(s.Value, val) {
+				l.GenerateUUID() // Preserve the deterministic sequence after the removed Text.
+			} else {
+				val = l.materializeToAttachment(val)
+			}
 			// Emit output action: is.workflow.actions.output
 			node := &ir.NativeActionNode{
 				NodeID:          l.GenerateUUID(),
@@ -1848,6 +1852,17 @@ func (l *Lowerer) lowerBindingNamed(source *syntax.BindingStmt, name string) err
 			OptionalPresenceUnused: !trackOptionalPresence,
 		}
 	} else {
+		// A final alias can reuse an older action or a global without emitting
+		// an action of its own. Make the selected value the block output.
+		if token, ok := val.(*ir.AttachmentToken); ok && l.implicitResults[source] &&
+			(token.Type != "Variable" && token.Type != "Clipboard" || len(token.Aggrandizements) != 0) &&
+			(token.OutputUUID == "" || token.OutputUUID != l.lastEmittedOutputUUID || len(token.Aggrandizements) != 0) {
+			if token.Type == "Clipboard" {
+				captured := l.captureClipboardBinding(b.Name, token)
+				token = &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: captured.OutputUUID, Aggrandizements: token.Aggrandizements}
+			}
+			val = l.captureCallReference(token)
+		}
 		effOutName := l.effectiveOutputName(b.Name)
 		// let captures the value at this source point.
 		// If val is already an action output reference from the last action
@@ -2039,6 +2054,11 @@ func (l *Lowerer) lowerBindingNamed(source *syntax.BindingStmt, name string) err
 	}
 	if ref, ok := l.bindings[b.Name]; ok {
 		ref.Type = varType
+		if literal, ok := b.Value.(*syntax.LiteralExpr); ok && !b.Mutable && literal.Type == syntax.TokenNumber {
+			if integer, ok := val.(int64); ok {
+				ref.literalInteger = &integer
+			}
+		}
 		ref.OptionalPresence = optionalPresence
 		ref.OptionalPresenceUnused = !trackOptionalPresence
 		ref.LoopResultElement = loopResultElement
@@ -2070,6 +2090,16 @@ func (l *Lowerer) lowerAssign(a *syntax.AssignStmt) error {
 	binding, isBound := l.bindings[a.Name]
 	if isBound && binding.TaggedTransport == nil && types.PrivateValueTransport(l.transportType(a.Value)) && binding.LoopResultElement == nil {
 		return fmt.Errorf("E_TARGET_VALUE_SHAPE: assignment cannot change a native storage slot into private cells without an explicit conversion at %s", a.Span)
+	}
+	wfVarName := l.effectiveVariableName(a.Name)
+	if isBound && binding.VariableName != "" {
+		wfVarName = binding.VariableName
+	}
+
+	textUpdate := a.Op == syntax.TokenPlusAssign && isBound && !binding.AppendVariable && binding.Type != nil && binding.Type.Equals(types.Text)
+	var left any
+	if a.Op != syntax.TokenAssign && !binding.AppendVariable && (binding.Type == nil || binding.Type.Kind() != types.KindList) {
+		left = l.captureCallValue(&ir.AttachmentToken{Type: "Variable", OutputName: wfVarName}, l.writtenVariables(a.Value))
 	}
 	val, err := l.lowerTypedRuntimeValue(a.Value, binding.TaggedTransport)
 	if err != nil {
@@ -2106,12 +2136,7 @@ func (l *Lowerer) lowerAssign(a *syntax.AssignStmt) error {
 		}
 	}
 
-	wfVarName := l.effectiveVariableName(a.Name)
-	if isBound && binding.VariableName != "" {
-		wfVarName = binding.VariableName
-	}
-
-	if a.Op == syntax.TokenPlusAssign && isList {
+	if a.Op == syntax.TokenPlusAssign && isList && !textUpdate {
 		node := &ir.NativeActionNode{
 			NodeID:          l.GenerateUUID(),
 			AppleIdentifier: "is.workflow.actions.appendvariable",
@@ -2144,7 +2169,9 @@ func (l *Lowerer) lowerAssign(a *syntax.AssignStmt) error {
 	}
 
 	finalVal := val
-	if a.Op != syntax.TokenAssign {
+	if textUpdate {
+		finalVal = l.concatText(left, val)
+	} else if a.Op != syntax.TokenAssign {
 		// Compound assignment: +=, -=, *=, /=
 		var mathOp string
 		switch a.Op {
@@ -2158,17 +2185,13 @@ func (l *Lowerer) lowerAssign(a *syntax.AssignStmt) error {
 			mathOp = "÷"
 		}
 		mathUUID := l.GenerateUUID()
-		leftToken := &ir.AttachmentToken{
-			Type:       "Variable",
-			OutputName: wfVarName,
-		}
 		mathNode := &ir.NativeActionNode{
 			NodeID:          mathUUID,
 			AppleIdentifier: "is.workflow.actions.math",
 			OutputUUID:      mathUUID,
 			Parameters: map[string]interface{}{
 				"WFMathOperation": mathOp,
-				"WFInput":         leftToken,
+				"WFInput":         left,
 				"WFMathOperand":   val,
 			},
 		}
@@ -2371,7 +2394,7 @@ func (l *Lowerer) formatWFListItems(items []interface{}) []interface{} {
 		// Raw numeric plist scalars in those rows become empty native values.
 		// Reuse the ordinary Number producer, retaining type, order and precision.
 		switch it.(type) {
-		case float64, int, int64, int32, int16, int8, uint, uint64, uint32, uint16, uint8:
+		case bool, float64, int, int64, int32, int16, int8, uint, uint64, uint32, uint16, uint8:
 			it = l.materializeToAttachment(it)
 		}
 		if m, ok := it.(map[string]interface{}); ok {
@@ -2843,7 +2866,7 @@ func (l *Lowerer) lowerConditionClause(expr syntax.Expression, allowUnaryAnyValu
 			}
 			_ = negOp
 			if isNegComp {
-				leftVal, err := l.lowerExpression(binExpr.Left)
+				leftVal, err := l.lowerLeftOperand(binExpr)
 				if err != nil {
 					return nil, err
 				}
@@ -2990,7 +3013,7 @@ func (l *Lowerer) lowerConditionClause(expr syntax.Expression, allowUnaryAnyValu
 			return nil, fmt.Errorf("Invalid type 'array' for conditional '%s'", opStr)
 		}
 
-		leftVal, err := l.lowerExpression(binExpr.Left)
+		leftVal, err := l.lowerLeftOperand(binExpr)
 		if err != nil {
 			return nil, err
 		}
@@ -3110,6 +3133,16 @@ func (l *Lowerer) lowerIf(stmt *syntax.IfStmt) error {
 // an empty text too. The comparison reads it as text, because Apple stops with
 // "Please choose a value" when it compares an empty list or dictionary.
 func (l *Lowerer) emitCoalesceStart(groupUUID string, input *ir.AttachmentToken, value syntax.Expression) {
+	// A Dictionary is one content item even when it has no keys. Test
+	// the key sequence, keeping the original token for the selected arm.
+	switch presentType(l.exprTypes[value]).(type) {
+	case types.MapType, types.RecordType:
+		keys := l.GenerateUUID()
+		l.emitAction(&ir.NativeActionNode{NodeID: keys, OutputUUID: keys, AppleIdentifier: "is.workflow.actions.getvalueforkey",
+			Parameters: map[string]any{"WFInput": input, "WFGetDictionaryValueType": "All Keys"}})
+		l.emitIfStart(groupUUID, &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: keys}, 100, nil, true)
+		return
+	}
 	if !l.mayBeText(value) {
 		l.emitIfStartTyped(groupUUID, input, 100, nil, nil, backend.OperandDefault, true)
 		return
@@ -3172,11 +3205,22 @@ func readAsText(reference *ir.AttachmentToken) *ir.AttachmentToken {
 // that checks whether it has any value, and the first branch outputs that
 // result. A Boolean is not compared as in an if, because false is a value.
 func (l *Lowerer) lowerCoalesce(stmt *syntax.IfStmt, groupUUID string, withOutput bool, bindingName string) (*ir.AttachmentToken, error) {
-	var value, err = l.lowerExpression(stmt.Condition)
+	var value, err = l.lowerRuntimeLiteral(stmt.Condition)
 	if err != nil {
 		return nil, err
 	}
 	var input = l.materializeToAttachment(value)
+	if input == nil {
+		// Nothing is a real producer for the missing branch and its reuse.
+		id := l.GenerateUUID()
+		l.emitAction(&ir.NativeActionNode{NodeID: id, OutputUUID: id, AppleIdentifier: "is.workflow.actions.nothing"})
+		input = &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: id}
+	}
+	// A global attachment is a read, not a producer. Both predicates
+	// and the selected arm must refer to the same observation.
+	if input.OutputUUID == "" && input.Type != "Variable" {
+		input = l.captureCallReference(input)
+	}
 	if l.coalesced == nil {
 		l.coalesced = map[syntax.Expression]interface{}{}
 	}
@@ -3334,7 +3378,7 @@ func (l *Lowerer) lowerIfWithOutput(stmt *syntax.IfStmt, withOutput bool) (*ir.A
 				return nil, fmt.Errorf("Invalid type 'array' for conditional '%s'", opStr)
 			}
 
-			leftVal, err := l.lowerExpression(binExpr.Left)
+			leftVal, err := l.lowerLeftOperand(binExpr)
 			if err != nil {
 				return nil, err
 			}
@@ -3467,7 +3511,7 @@ func (l *Lowerer) lowerIfWithOutput(stmt *syntax.IfStmt, withOutput bool) (*ir.A
 					return nil, fmt.Errorf("Invalid type 'array' for conditional '%s'", opStr)
 				}
 
-				leftVal, err := l.lowerExpression(binExpr.Left)
+				leftVal, err := l.lowerLeftOperand(binExpr)
 				if err != nil {
 					return nil, err
 				}
@@ -3592,17 +3636,14 @@ func (l *Lowerer) lowerRepeatWithOutput(stmt *syntax.RepeatStmt, withOutput bool
 
 	l.initializeLoopResultCells(stmt)
 
-	l.repeatDepth++
-	defer func() { l.repeatDepth-- }()
+	outerLoops := l.loops
+	l.loops = outerLoops.Enter(syntax.CountLoop)
+	defer func() { l.loops = outerLoops }()
 	l.emitRepeatCountStart(groupUUID, countVal)
 	restoreScope := l.beginLexicalScope()
 	defer restoreScope()
 
-	repeatIndexName := "Repeat Index"
-	if l.repeatDepth > 1 {
-		repeatIndexName = fmt.Sprintf("Repeat Index %d", l.repeatDepth)
-	}
-
+	repeatIndexName, _ := l.loops.NativeName(l.loops.Index())
 	var prevBinding BindingRef
 	var hadBinding bool
 	if stmt.IndexVar != "" && stmt.IndexVar != "_" {
@@ -3670,19 +3711,15 @@ func (l *Lowerer) lowerForWithOutput(stmt *syntax.ForStmt, withOutput bool) (*ir
 
 	l.initializeLoopResultCells(stmt)
 
-	l.repeatDepth++
-	defer func() { l.repeatDepth-- }()
+	outerLoops := l.loops
+	l.loops = outerLoops.Enter(syntax.EachLoop)
+	defer func() { l.loops = outerLoops }()
 	l.emitRepeatEachStart(groupUUID, iterToken)
 	restoreScope := l.beginLexicalScope()
 	defer restoreScope()
 
-	repeatItemName := "Repeat Item"
-	repeatIndexName := "Repeat Index"
-	if l.repeatDepth > 1 {
-		repeatItemName = fmt.Sprintf("Repeat Item %d", l.repeatDepth)
-		repeatIndexName = fmt.Sprintf("Repeat Index %d", l.repeatDepth)
-	}
-
+	repeatIndexName, _ := l.loops.NativeName(l.loops.Index())
+	repeatItemName, _ := l.loops.NativeName(l.loops.Item())
 	var prevItemBinding BindingRef
 	var hadItemBinding bool
 	if stmt.ItemVar != "" && stmt.ItemVar != "_" {
@@ -3921,6 +3958,27 @@ func (l *Lowerer) lowerMenuWithOutput(stmt *syntax.MenuStmt, withOutput bool) (*
 	return nil, nil
 }
 
+func (l *Lowerer) markImplicitResults(control syntax.Statement) {
+	syntax.CompletionFacts{}.VisitResultArms(control, func(_ syntax.Node, tail syntax.Statement, _ bool) {
+		switch result := tail.(type) {
+		case *syntax.ExprStmt:
+			if _, call := result.Expr.(*syntax.CallExpr); call {
+				return
+			}
+		case *syntax.BindingStmt:
+			if result.Mutable {
+				return
+			}
+		default:
+			return
+		}
+		if l.implicitResults == nil {
+			l.implicitResults = map[syntax.Statement]bool{}
+		}
+		l.implicitResults[tail] = true
+	})
+}
+
 func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, err error) {
 	defer func() {
 		if err == nil && expr != nil {
@@ -3955,21 +4013,25 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 
 	switch e := expr.(type) {
 	case *syntax.IfStmt:
+		l.markImplicitResults(e)
 		if l.optionalJoinNeeded(e) {
 			return l.lowerOptionalControlValue(e)
 		}
 		return l.lowerIfWithOutput(e, true)
 	case *syntax.RepeatStmt:
+		l.markImplicitResults(e)
 		if l.loopResultNeedsCells(e) && l.loopResultFrames[e] == nil {
 			return nil, fmt.Errorf("E_TARGET_VALUE_SHAPE: List/Optional loop result requires its closed Items Count consumer at %s", e.NodeSpan())
 		}
 		return l.lowerRepeatWithOutput(e, true)
 	case *syntax.ForStmt:
+		l.markImplicitResults(e)
 		if l.loopResultNeedsCells(e) && l.loopResultFrames[e] == nil {
 			return nil, fmt.Errorf("E_TARGET_VALUE_SHAPE: List/Optional loop result requires its closed Items Count consumer at %s", e.NodeSpan())
 		}
 		return l.lowerForWithOutput(e, true)
 	case *syntax.MenuStmt:
+		l.markImplicitResults(e)
 		if l.optionalJoinNeeded(e) {
 			return l.lowerOptionalControlValue(e)
 		}
@@ -4053,21 +4115,8 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 		if e.Name == "Device" {
 			return &ir.AttachmentToken{Type: "DeviceDetails"}, nil
 		}
-		if e.Name == "RepeatIndex" {
-			return &ir.AttachmentToken{Type: "Variable", OutputName: "Repeat Index"}, nil
-		}
-		if e.Name == "RepeatItem" {
-			return &ir.AttachmentToken{Type: "Variable", OutputName: "Repeat Item"}, nil
-		}
-		if strings.HasPrefix(e.Name, "RepeatIndex") {
-			if n, err := strconv.Atoi(strings.TrimPrefix(e.Name, "RepeatIndex")); err == nil && n >= 2 && n <= 10 {
-				return &ir.AttachmentToken{Type: "Variable", OutputName: fmt.Sprintf("Repeat Index %d", n)}, nil
-			}
-		}
-		if strings.HasPrefix(e.Name, "RepeatItem") {
-			if n, err := strconv.Atoi(strings.TrimPrefix(e.Name, "RepeatItem")); err == nil && n >= 2 && n <= 10 {
-				return &ir.AttachmentToken{Type: "Variable", OutputName: fmt.Sprintf("Repeat Item %d", n)}, nil
-			}
+		if name, ok := l.loops.NativeName(e.Name); ok {
+			return &ir.AttachmentToken{Type: "Variable", OutputName: name}, nil
 		}
 		if e.Name == "ShortcutInput" {
 			l.workflow.HasShortcutInputVariables = true
@@ -4630,7 +4679,10 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 		if l.exactTextComparison(e) {
 			return l.lowerExactTextComparison(e)
 		}
-		left, err := l.lowerExpression(e.Left)
+		if folded := l.exactIntegerChain(e); folded != nil {
+			return folded, nil
+		}
+		left, err := l.lowerLeftOperand(e)
 		if err != nil {
 			return nil, err
 		}
@@ -4758,6 +4810,10 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 					return lStr != rStr, nil
 				}
 			}
+		}
+
+		if e.Op == syntax.TokenPlus && l.exprTypes[e] != nil && l.exprTypes[e].Equals(types.Text) {
+			return l.concatText(left, right), nil
 		}
 
 		// Dynamic comparison operations
@@ -4896,17 +4952,37 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 // actions. Pure literal carriers are emitted only after these values are lowered,
 // so they cannot become an interpolated action's implicit Previous input.
 func (l *Lowerer) lowerFStringValues(f *syntax.FStringExpr) ([]interface{}, error) {
-	values := make([]interface{}, 0, len(f.Parts))
-	for _, part := range f.Parts {
+	var parts []syntax.FStringPart
+	var flatten func(*syntax.FStringExpr)
+	flatten = func(text *syntax.FStringExpr) {
+		for _, part := range text.Parts {
+			if nested, ok := part.Expr.(*syntax.FStringExpr); ok {
+				flatten(nested)
+			} else {
+				parts = append(parts, part)
+			}
+		}
+	}
+	flatten(f)
+	exprs := make([]syntax.Expression, len(parts))
+	for i, part := range parts {
+		exprs[i] = part.Expr
+	}
+	later := l.semanticSiblingWrites(exprs)
+	values := make([]any, len(parts))
+	for i, part := range parts {
 		if !part.IsExpr {
-			values = append(values, part.Text)
+			values[i] = part.Text
 			continue
 		}
 		value, err := l.lowerExpression(part.Expr)
 		if err != nil {
 			return nil, err
 		}
-		values = append(values, value)
+		values[i], err = l.captureCallArgumentValue(part.Expr, value, later[i])
+		if err != nil {
+			return nil, err
+		}
 	}
 	return values, nil
 }
@@ -4916,7 +4992,24 @@ func (l *Lowerer) lowerFString(f *syntax.FStringExpr) (interface{}, error) {
 	if err != nil {
 		return nil, err
 	}
+	return l.textTemplate(values), nil
+}
+
+func (l *Lowerer) concatText(left, right any) *ir.AttachmentToken {
+	values := []any{left, right}
+	for i, v := range values {
+		if _, template := v.(map[string]any); template {
+			values[i] = l.materializeToAttachment(v)
+		}
+	}
+	// An enclosing interpolation or dictionary needs a typed producer,
+	// not a raw token template that would be treated as opaque native data.
+	return l.materializeToAttachment(l.textTemplate(values))
+}
+
+func (l *Lowerer) textTemplate(values []any) any {
 	hasReference := fStringValuesHaveReference(values)
+	var offset backend.AttachmentOffset
 	var fullText strings.Builder
 	attachmentsByRange := make(map[string]interface{})
 	for _, val := range values {
@@ -4927,7 +5020,7 @@ func (l *Lowerer) lowerFString(f *syntax.FStringExpr) (interface{}, error) {
 		}
 
 		if tok, ok := val.(*ir.AttachmentToken); ok {
-			startUTF16 := len(utf16.Encode([]rune(fullText.String())))
+			startUTF16 := offset.UTF16(fullText.String())
 			fullText.WriteString("\uFFFC") // Object replacement char
 
 			rangeKey := fmt.Sprintf("{%d, 1}", startUTF16)
@@ -4973,7 +5066,7 @@ func (l *Lowerer) lowerFString(f *syntax.FStringExpr) (interface{}, error) {
 	}
 
 	if len(attachmentsByRange) == 0 {
-		return fullText.String(), nil
+		return fullText.String()
 	}
 
 	return map[string]interface{}{
@@ -4982,7 +5075,7 @@ func (l *Lowerer) lowerFString(f *syntax.FStringExpr) (interface{}, error) {
 			"string":             fullText.String(),
 			"attachmentsByRange": attachmentsByRange,
 		},
-	}, nil
+	}
 }
 
 func (l *Lowerer) lowerSemanticValue(expr syntax.Expression) (backend.SemanticValue, error) {
@@ -5730,6 +5823,9 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 			outputUUID = uuid
 		}
 		params := make(map[string]interface{})
+		for key, value := range actDecl.FixedText {
+			params[key] = value
+		}
 
 		getWireKey := func(param syntax.ParameterDecl) string {
 			if b, hasB := actDecl.Bindings[param.Name]; hasB && b.WireKey != "" {
@@ -6123,6 +6219,14 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 			}
 		}
 
+		if len(setupArguments) == 1 && len(callArgs) == 1 && (actionName == "findMessage" || actionName == "findConversation") {
+			var ref, err = l.materializeSetupQuery(setupArguments[0].name, callArgs[0])
+			if err != nil {
+				return nil, err
+			}
+			callArgs[0].Value = l.toSemanticValue(ref)
+			setupArguments = nil
+		}
 		outputName := l.currentBindingName
 		var outputUUID string
 		if outputName != "" || (!prevInExprStmt && actionSchema.OutputTypeName != "" && actionSchema.OutputTypeName != "Void") {
@@ -6161,7 +6265,7 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 		if err := emitError; err != nil {
 			return nil, err
 		}
-		l.lastEmittedIdentifier = resolvedCall.AppleIdentifier
+		l.lastEmittedIdentifier, l.lastEmittedOutputUUID = resolvedCall.AppleIdentifier, outUUID
 		for _, argument := range setupArguments {
 			if err := l.bindSetupQuestion(argument.name, argument.wireKey, uuid); err != nil {
 				return nil, err
@@ -6375,6 +6479,7 @@ func (l *Lowerer) normalizeRawActionParamValue(v any) any {
 			return resolveVar(varName)
 		}
 		if strings.Contains(typed, "{") && strings.Contains(typed, "}") {
+			var offset backend.AttachmentOffset
 			var fullText strings.Builder
 			attachmentsByRange := make(map[string]interface{})
 			lastIdx := 0
@@ -6385,7 +6490,7 @@ func (l *Lowerer) normalizeRawActionParamValue(v any) any {
 					fullText.WriteString(prefixText)
 					varName := typed[loc[2]:loc[3]]
 					tok := resolveVar(varName)
-					startUTF16 := len(utf16.Encode([]rune(fullText.String())))
+					startUTF16 := offset.UTF16(fullText.String())
 					fullText.WriteString("\uFFFC")
 					rangeKey := fmt.Sprintf("{%d, 1}", startUTF16)
 					att := map[string]interface{}{

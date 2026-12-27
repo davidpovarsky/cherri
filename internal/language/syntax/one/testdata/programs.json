@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "H001",
+    "stage": "ok",
+    "source": "const שם = \"רות\"\nshow(\"🧭 {שם}!\")",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL ID ( OPEN CHUNK HOLE ID END CHUNK CLOSE )"
+  },
+  {
+    "id": "H002",
+    "stage": "ok",
+    "source": "const עיר = 'יְרוּשָׁלַיִם'\nshow(עיר)",
+    "tokens": "const ID = RAW NL ID ( ID )"
+  },
+  {
+    "id": "H003",
+    "stage": "scope",
+    "source": "const שם = \"רות\"\nshow(\"{שמ}\")",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL ID ( OPEN HOLE ID END CLOSE )"
+  },
+  {
+    "id": "H004",
+    "stage": "lex",
+    "source": "const é = 1"
+  },
+  {
+    "id": "H005",
+    "stage": "ok",
+    "source": "show(\"é\")",
+    "tokens": "ID ( OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H006",
+    "stage": "lex",
+    "source": "show(\"A‮B\")"
+  },
+  {
+    "id": "H007",
+    "stage": "scope",
+    "source": "const שם = 1\nconst שם = 2",
+    "tokens": "const ID = NUM NL const ID = NUM"
+  },
+  {
+    "id": "H008",
+    "stage": "scope",
+    "source": "const x = 1\nif true { const x = 2 }",
+    "tokens": "const ID = NUM NL if true { const ID = NUM }"
+  },
+  {
+    "id": "H009",
+    "stage": "scope",
+    "source": "repeat i for 2 { repeat i for 2 { show(i) } }",
+    "tokens": "repeat ID for NUM { repeat ID for NUM { ID ( ID ) } }"
+  },
+  {
+    "id": "H010",
+    "stage": "ok",
+    "source": "repeat i for 2 { show(i) }\nrepeat i for 3 { show(i) }",
+    "tokens": "repeat ID for NUM { ID ( ID ) } NL repeat ID for NUM { ID ( ID ) }"
+  },
+  {
+    "id": "H011",
+    "stage": "ok",
+    "source": "show('{\"x\":{\"n\":1}}')",
+    "tokens": "ID ( RAW )"
+  },
+  {
+    "id": "H012",
+    "stage": "ok",
+    "source": "show('\\p{L}{2,4}\\s+')",
+    "tokens": "ID ( RAW )"
+  },
+  {
+    "id": "H013",
+    "stage": "ok",
+    "source": "show('don''t {panic}')",
+    "tokens": "ID ( RAW )"
+  },
+  {
+    "id": "H014",
+    "stage": "ok",
+    "source": "show(\"\\{name\\}\")",
+    "tokens": "ID ( OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H015",
+    "stage": "lex",
+    "source": "show(\"Hi \\(x)\")"
+  },
+  {
+    "id": "H016",
+    "stage": "lex",
+    "source": "const x = 1\nshow(\"Hi ${x}\")"
+  },
+  {
+    "id": "H017",
+    "stage": "ok",
+    "source": "const x = 1\nshow(\"\\${x}\")",
+    "tokens": "const ID = NUM NL ID ( OPEN CHUNK HOLE ID END CLOSE )"
+  },
+  {
+    "id": "H018",
+    "stage": "lex",
+    "source": "show(\"a}\")"
+  },
+  {
+    "id": "H019",
+    "stage": "lex",
+    "source": "show(\"Ready)"
+  },
+  {
+    "id": "H020",
+    "stage": "lex",
+    "source": "show('x)"
+  },
+  {
+    "id": "H021",
+    "stage": "lex",
+    "source": "show(\"a{x\")"
+  },
+  {
+    "id": "H022",
+    "stage": "parse",
+    "source": "show(\"{}\")",
+    "tokens": "ID ( OPEN HOLE END CLOSE )"
+  },
+  {
+    "id": "H023",
+    "stage": "ok",
+    "source": "show(\"x{{\"a\": 1}[\"a\"]}\")",
+    "tokens": "ID ( OPEN CHUNK HOLE { OPEN CHUNK CLOSE : NUM } [ OPEN CHUNK CLOSE ] END CLOSE )"
+  },
+  {
+    "id": "H024",
+    "stage": "ok",
+    "source": "const x = \"aa\"\nshow(\"x{\"v{x}\"}!\")",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL ID ( OPEN CHUNK HOLE OPEN CHUNK HOLE ID END CLOSE END CHUNK CLOSE )"
+  },
+  {
+    "id": "H025",
+    "stage": "ok",
+    "source": "show(\"{1 /* } */ + 2}\")",
+    "tokens": "ID ( OPEN HOLE NUM + NUM END CLOSE )"
+  },
+  {
+    "id": "H026",
+    "stage": "lex",
+    "source": "show(\"\\q\")"
+  },
+  {
+    "id": "H027",
+    "stage": "ok",
+    "source": "show(\"א\nב\")",
+    "tokens": "ID ( OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H028",
+    "stage": "parse",
+    "source": "show(f\"{x}\")",
+    "tokens": "ID ( ID OPEN HOLE ID END CLOSE )"
+  },
+  {
+    "id": "H029",
+    "stage": "lex",
+    "source": "/* a /* b */ */ show(1)"
+  },
+  {
+    "id": "H030",
+    "stage": "lex",
+    "source": "show(1) /* tail"
+  },
+  {
+    "id": "H031",
+    "stage": "ok",
+    "source": "const n: Number? = 0\nshow(n ?? 9)",
+    "tokens": "const ID : ID ? = NUM NL ID ( ID ?? NUM )"
+  },
+  {
+    "id": "H032",
+    "stage": "ok",
+    "source": "const b: Bool? = false\nshow(b ?? true)",
+    "tokens": "const ID : ID ? = false NL ID ( ID ?? true )"
+  },
+  {
+    "id": "H033",
+    "stage": "ok",
+    "source": "const s: Text? = \"\"\nshow(s ?? \"guest\")",
+    "tokens": "const ID : ID ? = OPEN CLOSE NL ID ( ID ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H034",
+    "stage": "ok",
+    "source": "const xs: List<Text> = []\nshow(empty(xs))",
+    "tokens": "const ID : ID < ID > = [ ] NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "H035",
+    "stage": "ok",
+    "source": "const d: Map<Text, Number> = {}\nshow(empty(d))",
+    "tokens": "const ID : ID < ID , ID > = { } NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "H036",
+    "stage": "ok",
+    "source": "show(\"\" ?? \"guest\")",
+    "tokens": "ID ( OPEN CLOSE ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H037",
+    "stage": "ok",
+    "source": "show(none ?? \"guest\")",
+    "tokens": "ID ( none ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H038",
+    "stage": "type",
+    "source": "const x = none",
+    "tokens": "const ID = none"
+  },
+  {
+    "id": "H039",
+    "stage": "type",
+    "source": "const x: Text? = none\nshow(\"{x}\")",
+    "tokens": "const ID : ID ? = none NL ID ( OPEN HOLE ID END CLOSE )"
+  },
+  {
+    "id": "H040",
+    "stage": "type",
+    "source": "show(null)",
+    "tokens": "ID ( null )"
+  },
+  {
+    "id": "H041",
+    "stage": "ok",
+    "source": "const n: Number? = 0\nif present(n) { show(n + 1) }",
+    "tokens": "const ID : ID ? = NUM NL if ID ( ID ) { ID ( ID + NUM ) }"
+  },
+  {
+    "id": "H042",
+    "stage": "type",
+    "source": "if \"false\" { show(1) }",
+    "tokens": "if OPEN CHUNK CLOSE { ID ( NUM ) }"
+  },
+  {
+    "id": "H043",
+    "stage": "type",
+    "source": "if !0 { show(1) }",
+    "tokens": "if ! NUM { ID ( NUM ) }"
+  },
+  {
+    "id": "H044",
+    "stage": "ok",
+    "source": "const x: Number? = none\nif present(x) && x > 0 { show(x) }",
+    "tokens": "const ID : ID ? = none NL if ID ( ID ) && ID > NUM { ID ( ID ) }"
+  },
+  {
+    "id": "H045",
+    "stage": "type",
+    "source": "var x: Number? = 1\nif present(x) { x = none\nshow(x + 1) }",
+    "tokens": "var ID : ID ? = NUM NL if ID ( ID ) { ID = none NL ID ( ID + NUM ) }"
+  },
+  {
+    "id": "H046",
+    "stage": "type",
+    "source": "const a = if true { yield 1 }",
+    "tokens": "const ID = if true { yield NUM }"
+  },
+  {
+    "id": "H047",
+    "stage": "ok",
+    "source": "const a = if true { yield 1 } else { yield 2 }\nshow(a)",
+    "tokens": "const ID = if true { yield NUM } else { yield NUM } NL ID ( ID )"
+  },
+  {
+    "id": "H048",
+    "stage": "type",
+    "source": "yield 1",
+    "tokens": "yield NUM"
+  },
+  {
+    "id": "H049",
+    "stage": "type",
+    "source": "output(1)\nshow(2)",
+    "tokens": "ID ( NUM ) NL ID ( NUM )"
+  },
+  {
+    "id": "H050",
+    "stage": "parse",
+    "source": "if 1 < 2 < 3 { show(1) }",
+    "tokens": "if NUM < NUM < NUM { ID ( NUM ) }"
+  },
+  {
+    "id": "H051",
+    "stage": "ok",
+    "source": "show([\"a\", \"b\"][1])",
+    "tokens": "ID ( [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] [ NUM ] )"
+  },
+  {
+    "id": "H052",
+    "stage": "range",
+    "source": "show([\"a\"][0])",
+    "tokens": "ID ( [ OPEN CHUNK CLOSE ] [ NUM ] )"
+  },
+  {
+    "id": "H053",
+    "stage": "range",
+    "source": "show([\"a\"][-1])",
+    "tokens": "ID ( [ OPEN CHUNK CLOSE ] [ - NUM ] )"
+  },
+  {
+    "id": "H054",
+    "stage": "range",
+    "source": "show([\"a\"][2])",
+    "tokens": "ID ( [ OPEN CHUNK CLOSE ] [ NUM ] )"
+  },
+  {
+    "id": "H055",
+    "stage": "range",
+    "source": "show([\"a\"][1.5])",
+    "tokens": "ID ( [ OPEN CHUNK CLOSE ] [ NUM ] )"
+  },
+  {
+    "id": "H056",
+    "stage": "type",
+    "source": "const a = splitText(\"x\", separator: \",\")\nshow(a[2])",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL ID ( ID [ NUM ] )"
+  },
+  {
+    "id": "H057",
+    "stage": "ok",
+    "source": "const a = splitText(\"x\", separator: \",\")\nshow(a[2] ?? \"missing\")",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL ID ( ID [ NUM ] ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H058",
+    "stage": "type",
+    "source": "const d = {\"a\": 1, 'a': 2}",
+    "tokens": "const ID = { OPEN CHUNK CLOSE : NUM , RAW : NUM }"
+  },
+  {
+    "id": "H059",
+    "stage": "ok",
+    "source": "show({\"a.b\": \"c\"}[\"a.b\"])",
+    "tokens": "ID ( { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } [ OPEN CHUNK CLOSE ] )"
+  },
+  {
+    "id": "H060",
+    "stage": "type",
+    "source": "show({\"a\": 1}[\"b\"])",
+    "tokens": "ID ( { OPEN CHUNK CLOSE : NUM } [ OPEN CHUNK CLOSE ] )"
+  },
+  {
+    "id": "H061",
+    "stage": "ok",
+    "source": "show([[7]][1][1])",
+    "tokens": "ID ( [ [ NUM ] ] [ NUM ] [ NUM ] )"
+  },
+  {
+    "id": "H062",
+    "stage": "ok",
+    "source": "const a = [1]\nshow({\"a\": a}[\"a\"][1])",
+    "tokens": "const ID = [ NUM ] NL ID ( { OPEN CHUNK CLOSE : ID } [ OPEN CHUNK CLOSE ] [ NUM ] )"
+  },
+  {
+    "id": "H063",
+    "stage": "type",
+    "source": "const a = [true, \"true\"]",
+    "tokens": "const ID = [ true , OPEN CHUNK CLOSE ]"
+  },
+  {
+    "id": "H064",
+    "stage": "type",
+    "source": "const a = []",
+    "tokens": "const ID = [ ]"
+  },
+  {
+    "id": "H065",
+    "stage": "parse",
+    "source": "const d = {a: 1}",
+    "tokens": "const ID = { ID : NUM }"
+  },
+  {
+    "id": "H066",
+    "stage": "ok",
+    "source": "const a = [\n1,\n2,\n] // keep\nshow(a[2])",
+    "tokens": "const ID = [ NUM , NUM , ] NL ID ( ID [ NUM ] )"
+  },
+  {
+    "id": "H067",
+    "stage": "lex",
+    "source": "for x in 1...3 { show(x) }"
+  },
+  {
+    "id": "H068",
+    "stage": "range",
+    "source": "show(9007199254740993)",
+    "tokens": "ID ( NUM )"
+  },
+  {
+    "id": "H069",
+    "stage": "range",
+    "source": "show(1 / 0)",
+    "tokens": "ID ( NUM / NUM )"
+  },
+  {
+    "id": "H070",
+    "stage": "ok",
+    "source": "show(8-3-2*2)",
+    "tokens": "ID ( NUM - NUM - NUM * NUM )"
+  },
+  {
+    "id": "H071",
+    "stage": "type",
+    "source": "var x = \"a\"\nx += \"b\"",
+    "tokens": "var ID = OPEN CHUNK CLOSE NL ID += OPEN CHUNK CLOSE"
+  },
+  {
+    "id": "H072",
+    "stage": "scope",
+    "source": "const x = 1\nx = 2",
+    "tokens": "const ID = NUM NL ID = NUM"
+  },
+  {
+    "id": "H073",
+    "stage": "scope",
+    "source": "total = 3",
+    "tokens": "ID = NUM"
+  },
+  {
+    "id": "H074",
+    "stage": "scope",
+    "source": "repeat i for 2 { show(i) }\nshow(i)",
+    "tokens": "repeat ID for NUM { ID ( ID ) } NL ID ( ID )"
+  },
+  {
+    "id": "H075",
+    "stage": "scope",
+    "source": "show(\"{RepeatIndex}\")",
+    "tokens": "ID ( OPEN HOLE ID END CLOSE )"
+  },
+  {
+    "id": "H076",
+    "stage": "scope",
+    "source": "repeat i for 1 { show(RepeatItem) }",
+    "tokens": "repeat ID for NUM { ID ( ID ) }"
+  },
+  {
+    "id": "H077",
+    "stage": "range",
+    "source": "repeat i for -1 { show(i) }",
+    "tokens": "repeat ID for - NUM { ID ( ID ) }"
+  },
+  {
+    "id": "H078",
+    "stage": "ok",
+    "source": "repeat i for 0 { show(i) }",
+    "tokens": "repeat ID for NUM { ID ( ID ) }"
+  },
+  {
+    "id": "H079",
+    "stage": "ok",
+    "source": "const a = repeat i for 2 { yield [i] }\nshow(count(a))",
+    "tokens": "const ID = repeat ID for NUM { yield [ ID ] } NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "H080",
+    "stage": "ok",
+    "source": "for x, i in [\"a\"] { show(\"{i}:{x}\") }",
+    "tokens": "for ID , ID in [ OPEN CHUNK CLOSE ] { ID ( OPEN HOLE ID END CHUNK HOLE ID END CLOSE ) }"
+  },
+  {
+    "id": "H081",
+    "stage": "ok",
+    "source": "menu \"A\" { item \"א\": menu \"B\" { item \"ב\": show(1) } }",
+    "tokens": "menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : ID ( NUM ) } }"
+  },
+  {
+    "id": "H082",
+    "stage": "type",
+    "source": "menu \"M\" { item \"A\": show(1)\nitem \"A\": show(2) }",
+    "tokens": "menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : ID ( NUM ) NL item OPEN CHUNK CLOSE : ID ( NUM ) }"
+  },
+  {
+    "id": "H083",
+    "stage": "parse",
+    "source": "menu \"M\" { item \"A\": }",
+    "tokens": "menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : }"
+  },
+  {
+    "id": "H084",
+    "stage": "ok",
+    "source": "const x = menu \"M\" { item \"A\": yield 1\nitem \"B\": yield 2 }\nshow(x)",
+    "tokens": "const ID = menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : yield NUM NL item OPEN CHUNK CLOSE : yield NUM } NL ID ( ID )"
+  },
+  {
+    "id": "H085",
+    "stage": "type",
+    "source": "function f(x: Text) -> Text { show(x) }",
+    "tokens": "function ID ( ID : ID ) -> ID { ID ( ID ) }"
+  },
+  {
+    "id": "H086",
+    "stage": "ok",
+    "source": "function f(n: Number = 7) -> Number { return n }\nshow(f(0))",
+    "tokens": "function ID ( ID : ID = NUM ) -> ID { return ID } NL ID ( ID ( NUM ) )"
+  },
+  {
+    "id": "H087",
+    "stage": "type",
+    "source": "function f() -> Number { return f() }",
+    "tokens": "function ID ( ) -> ID { return ID ( ) }"
+  },
+  {
+    "id": "H088",
+    "stage": "type",
+    "source": "alert(\"x\", title: \"y\", title: \"z\")",
+    "tokens": "ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H089",
+    "stage": "type",
+    "source": "alert(\"x\", \"y\")",
+    "tokens": "ID ( OPEN CHUNK CLOSE , OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "H090",
+    "stage": "type",
+    "source": "startTimer(qty(1, \"kg\"))",
+    "tokens": "ID ( ID ( NUM , OPEN CHUNK CLOSE ) )"
+  },
+  {
+    "id": "H091",
+    "stage": "ok",
+    "source": "startTimer(qty(5, \"min\"))",
+    "tokens": "ID ( ID ( NUM , OPEN CHUNK CLOSE ) )"
+  },
+  {
+    "id": "H092",
+    "stage": "type",
+    "source": "show(date(\"2026-02-29 12:00\"))",
+    "tokens": "ID ( ID ( OPEN CHUNK CLOSE ) )"
+  },
+  {
+    "id": "H093",
+    "stage": "type",
+    "source": "setup x: Text { prompt: \"?\" }\ntext(x)\ntext(x)",
+    "tokens": "setup ID : ID { ID : OPEN CHUNK CLOSE } NL ID ( ID ) NL ID ( ID )"
+  },
+  {
+    "id": "H094",
+    "stage": "type",
+    "source": "shortcut \"X\" { trigger charging(even: .connect) }\nshow(1)",
+    "tokens": "shortcut OPEN CHUNK CLOSE { trigger ID ( ID : . ID ) } NL ID ( NUM )"
+  },
+  {
+    "id": "H095",
+    "stage": "type",
+    "source": "native.action(\"com.example.x\", parameters: none)",
+    "tokens": "ID . action ( OPEN CHUNK CLOSE , ID : none )"
+  },
+  {
+    "id": "H096",
+    "stage": "ok",
+    "source": "const x: List<List<Text>> = [[\"א\"]]\nshow(count(x))",
+    "tokens": "const ID : ID < ID < ID > > = [ [ OPEN CHUNK CLOSE ] ] NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "H097",
+    "stage": "parse",
+    "source": "const x: List<Text>=[\"x\"]",
+    "tokens": "const ID : ID < ID >= [ OPEN CHUNK CLOSE ]"
+  },
+  {
+    "id": "H098",
+    "stage": "parse",
+    "source": "show(1) show(2)",
+    "tokens": "ID ( NUM ) ID ( NUM )"
+  },
+  {
+    "id": "H099",
+    "stage": "ok",
+    "source": "if false { show(1) }\nelse { show(2) }",
+    "tokens": "if false { ID ( NUM ) } else { ID ( NUM ) }"
+  },
+  {
+    "id": "H100",
+    "stage": "ok",
+    "source": "show(((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))",
+    "tokens": "ID ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( NUM ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) )"
+  },
+  {
+    "id": "E06",
+    "stage": "ok",
+    "source": "const colors = [\"red\", \"green\", \"blue\"]\nshow(count(colors))\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "E07",
+    "stage": "ok",
+    "source": "const trees = [\"oak\", \"pine\", \"ash\"]\nshow(trees[2])\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL ID ( ID [ NUM ] )"
+  },
+  {
+    "id": "E08",
+    "stage": "ok",
+    "source": "const numbers = [12, 34, 56]\nshow(getLastItem(numbers))\n",
+    "tokens": "const ID = [ NUM , NUM , NUM ] NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "E10",
+    "stage": "ok",
+    "source": "const matches = matchText('[0-9]+', text: \"order 123 shipped\")\nshow(require(matches[1]))\n",
+    "tokens": "const ID = ID ( RAW , ID : OPEN CHUNK CLOSE ) NL ID ( ID ( ID [ NUM ] ) )"
+  },
+  {
+    "id": "E14",
+    "stage": "ok",
+    "source": "const score = 72\nif score >= 90 {\n    show(\"A\")\n} else if score >= 70 {\n    show(\"B\")\n} else {\n    show(\"C\")\n}\n",
+    "tokens": "const ID = NUM NL if ID >= NUM { ID ( OPEN CHUNK CLOSE ) } else if ID >= NUM { ID ( OPEN CHUNK CLOSE ) } else { ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "E16",
+    "stage": "ok",
+    "source": "repeat i for 3 {\n    show(\"Page {i}\")\n}\n",
+    "tokens": "repeat ID for NUM { ID ( OPEN CHUNK HOLE ID END CLOSE ) }"
+  },
+  {
+    "id": "E18",
+    "stage": "ok",
+    "source": "const numbers = [2, 3, 5]\nvar total = 0\nfor n in numbers {\n    total += n\n}\nshow(total)\n",
+    "tokens": "const ID = [ NUM , NUM , NUM ] NL var ID = NUM NL for ID in ID { ID += ID } NL ID ( ID )"
+  },
+  {
+    "id": "E19",
+    "stage": "ok",
+    "source": "const letters = [\"a\", \"b\", \"a\"]\nfor letter in letters {\n    if letter == \"a\" {\n        show(\"hit\")\n    }\n}\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL for ID in ID { if ID == OPEN CHUNK CLOSE { ID ( OPEN CHUNK CLOSE ) } }"
+  },
+  {
+    "id": "E20",
+    "stage": "ok",
+    "source": "repeat row for 2 {\n    repeat column for 2 {\n        show(\"{row}-{column}\")\n    }\n}\n",
+    "tokens": "repeat ID for NUM { repeat ID for NUM { ID ( OPEN HOLE ID END CHUNK HOLE ID END CLOSE ) } }"
+  },
+  {
+    "id": "E22",
+    "stage": "ok",
+    "source": "const data = {\"user\": {\"name\": \"Lia\"}}\nshow(data[\"user\"][\"name\"])\n",
+    "tokens": "const ID = { OPEN CHUNK CLOSE : { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } } NL ID ( ID [ OPEN CHUNK CLOSE ] [ OPEN CHUNK CLOSE ] )"
+  },
+  {
+    "id": "E23",
+    "stage": "ok",
+    "source": "const data = {\"tags\": [\"red\", \"blue\"]}\nshow(data[\"tags\"][1])\n",
+    "tokens": "const ID = { OPEN CHUNK CLOSE : [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] } NL ID ( ID [ OPEN CHUNK CLOSE ] [ NUM ] )"
+  },
+  {
+    "id": "E24",
+    "stage": "ok",
+    "source": "const data = getDictionary('{\"n\":7,\"unit\":\"kg\"}')\nshow(require(data[\"n\"]))\n",
+    "tokens": "const ID = ID ( RAW ) NL ID ( ID ( ID [ OPEN CHUNK CLOSE ] ) )"
+  },
+  {
+    "id": "E25",
+    "stage": "ok",
+    "source": "const title = \"Plan\"\nconst data = {\"title\": title, \"revision\": 2}\nshow(data[\"title\"])\n",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL const ID = { OPEN CHUNK CLOSE : ID , OPEN CHUNK CLOSE : NUM } NL ID ( ID [ OPEN CHUNK CLOSE ] )"
+  },
+  {
+    "id": "E26",
+    "stage": "ok",
+    "source": "const nickname = \"\"\nshow(nickname ?? \"Guest\")\n",
+    "tokens": "const ID = OPEN CLOSE NL ID ( ID ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "E27",
+    "stage": "ok",
+    "source": "const denominator = 0\nif denominator == 0 {\n    show(\"Cannot divide\")\n} else {\n    show(24 / denominator)\n}\n",
+    "tokens": "const ID = NUM NL if ID == NUM { ID ( OPEN CHUNK CLOSE ) } else { ID ( NUM / ID ) }"
+  },
+  {
+    "id": "E28",
+    "stage": "ok",
+    "source": "const fields = splitText(\"solo\", separator: \",\")\nconst second = fields[2]\nshow(present(second) ? second : \"Missing\")\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL const ID = ID [ NUM ] NL ID ( ID ( ID ) ? ID : OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "E29",
+    "stage": "ok",
+    "source": "const matches = matchText('^[0-9]+$', text: \"abc\")\nshow(count(matches) > 0 ? \"Valid\" : \"Invalid\")\n",
+    "tokens": "const ID = ID ( RAW , ID : OPEN CHUNK CLOSE ) NL ID ( ID ( ID ) > NUM ? OPEN CHUNK CLOSE : OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "E33",
+    "stage": "ok",
+    "source": "function remaining(budget: Number, cost: Number) -> Number {\n    return budget - cost\n}\nshow(remaining(50, cost: 12))\n",
+    "tokens": "function ID ( ID : ID , ID : ID ) -> ID { return ID - ID } NL ID ( ID ( NUM , ID : NUM ) )"
+  },
+  {
+    "id": "E35",
+    "stage": "ok",
+    "source": "function positive(n: Number) -> Text {\n    return n > 0 ? \"yes\" : \"no\"\n}\nshow(positive(0))\n",
+    "tokens": "function ID ( ID : ID ) -> ID { return ID > NUM ? OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } NL ID ( ID ( NUM ) )"
+  },
+  {
+    "id": "E37",
+    "stage": "ok",
+    "source": "menu \"Mode\" {\n    item \"Work\":\n        repeat i for 2 {\n            show(\"Go\")\n        }\n    item \"Rest\":\n        show(\"Pause\")\n}\n",
+    "tokens": "menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : repeat ID for NUM { ID ( OPEN CHUNK CLOSE ) } NL item OPEN CHUNK CLOSE : ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "E40",
+    "stage": "ok",
+    "source": "const start = date(\"2026-12-26 12:00\")\nconst later = adjustDate(start, operation: .add, unit: qty(7, \"days\"))\nshow(formatDate(later, dateFormat: .custom, customDateFormat: \"yyyy-MM-dd\"))\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE ) NL const ID = ID ( ID , ID : . ID , ID : ID ( NUM , OPEN CHUNK CLOSE ) ) NL ID ( ID ( ID , ID : . ID , ID : OPEN CHUNK CLOSE ) )"
+  },
+  {
+    "id": "E44",
+    "stage": "ok",
+    "source": "const response = downloadURL(\"https://example.invalid/data\", headers: {\"X-Demo\": \"yes\"})\nconst data = getDictionary(response)\nconst entry = getDictionary(require(data[\"item\"]))\nshow(require(entry[\"id\"]))\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } ) NL const ID = ID ( ID ) NL const ID = ID ( ID ( ID [ OPEN CHUNK CLOSE ] ) ) NL ID ( ID ( ID [ OPEN CHUNK CLOSE ] ) )"
+  },
+  {
+    "id": "E53",
+    "stage": "ok",
+    "source": "const now = currentDate()\nconst end = adjustDate(now, operation: .add, unit: qty(1, \"hr\"))\naddEvent(\"Review\", startDate: now, endDate: end, showWhenRun: false)\n",
+    "tokens": "const ID = ID ( ) NL const ID = ID ( ID , ID : . ID , ID : ID ( NUM , OPEN CHUNK CLOSE ) ) NL ID ( OPEN CHUNK CLOSE , ID : ID , ID : ID , ID : false )"
+  },
+  {
+    "id": "E57",
+    "stage": "ok",
+    "source": "shortcut \"Low Battery\" {\n    trigger battery(comparison: .falls_below, level: 20)\n}\nsetLowPowerMode(true)\n",
+    "tokens": "shortcut OPEN CHUNK CLOSE { trigger ID ( ID : . ID , ID : NUM ) } NL ID ( true )"
+  },
+  {
+    "id": "E60",
+    "stage": "ok",
+    "source": "function shout(name: Text) -> Text {\n    return uppercase(name)\n}\nconst names = splitText(\"Ada,Bo,Cy\", separator: \",\")\nfor name in names {\n    show(shout(name))\n}\n",
+    "tokens": "function ID ( ID : ID ) -> ID { return ID ( ID ) } NL const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL for ID in ID { ID ( ID ( ID ) ) }"
+  },
+  {
+    "id": "original26",
+    "stage": "ok",
+    "source": "const nickname = \"\"\nshow(empty(nickname) ? \"Guest\" : nickname)\n",
+    "tokens": "const ID = OPEN CLOSE NL ID ( ID ( ID ) ? OPEN CHUNK CLOSE : ID )"
+  },
+  {
+    "id": "original28",
+    "stage": "ok",
+    "source": "const fields = splitText(\"solo\", separator: \",\")\nshow(fields[2] ?? \"Missing\")\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL ID ( ID [ NUM ] ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "previous1",
+    "stage": "ok",
+    "source": "const שם = \"רות\"\nconst packet = '{\"from\":\"{literal}\"}'\nshow(\"🧭 {שם} · {packet}\")\n",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL const ID = RAW NL ID ( OPEN CHUNK HOLE ID END CHUNK HOLE ID END CLOSE )"
+  },
+  {
+    "id": "previous2",
+    "stage": "ok",
+    "source": "const labels = for name, i in [\"Ada\", \"Bo\"] {\n    yield \"{i}. {name}\"\n}\nshow(labels[2] ?? \"Missing\")\n",
+    "tokens": "const ID = for ID , ID in [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] { yield OPEN HOLE ID END CHUNK HOLE ID END CLOSE } NL ID ( ID [ NUM ] ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "previous3",
+    "stage": "ok",
+    "source": "function greet(name: Text? = none) -> Text {\n    return \"Hello, {name ?? \"Guest\"}\"\n}\nshow(greet())\n",
+    "tokens": "function ID ( ID : ID ? = none ) -> ID { return OPEN CHUNK HOLE ID ?? OPEN CHUNK CLOSE END CLOSE } NL ID ( ID ( ) )"
+  },
+  {
+    "id": "previous4",
+    "stage": "ok",
+    "source": "shortcut \"Charging\" {\n    trigger charging(event: .connect)\n}\nshowNotification(\"Charging\")\n",
+    "tokens": "shortcut OPEN CHUNK CLOSE { trigger ID ( ID : . ID ) } NL ID ( OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "previous5",
+    "stage": "ok",
+    "source": "action note() -> Text {\n    \"identifier\": \"is.workflow.actions.gettext\",\n    \"bindings\": {},\n    \"fixed\": {\"WFTextActionText\": \"ok\"}\n}\nshow(note())\n",
+    "tokens": "action ID ( ) -> ID { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE , OPEN CHUNK CLOSE : { } , OPEN CHUNK CLOSE : { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } } NL ID ( ID ( ) )"
+  },
+  {
+    "id": "D1",
+    "stage": "ok",
+    "source": "const who = \"Ada\"\nshow(\"Hi {who}\")\nshow('{\"name\":\"{who}\"}')\n",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL ID ( OPEN CHUNK HOLE ID END CLOSE ) NL ID ( RAW )"
+  },
+  {
+    "id": "D2",
+    "stage": "ok",
+    "source": "var total = 0\ntotal += 3\nshow(total)\n",
+    "tokens": "var ID = NUM NL ID += NUM NL ID ( ID )"
+  },
+  {
+    "id": "D3",
+    "stage": "ok",
+    "source": "const xs = [\"a\", \"b\"]\nrepeat i for 2 {\n    show(xs[i] ?? \"missing\") }\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL repeat ID for NUM { ID ( ID [ ID ] ?? OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "D4",
+    "stage": "ok",
+    "source": "function remaining(budget: Number, cost: Number) -> Number {\n    return budget - cost }\nshow(remaining(50, cost: 12))\n",
+    "tokens": "function ID ( ID : ID , ID : ID ) -> ID { return ID - ID } NL ID ( ID ( NUM , ID : NUM ) )"
+  },
+  {
+    "id": "D5",
+    "stage": "ok",
+    "source": "const nick: Text? = \"\"\nconst answer = nick ?? \"Guest\"\nshow(empty(answer) ? \"Guest\" : answer)\n",
+    "tokens": "const ID : ID ? = OPEN CLOSE NL const ID = ID ?? OPEN CHUNK CLOSE NL ID ( ID ( ID ) ? OPEN CHUNK CLOSE : ID )"
+  },
+  {
+    "id": "S1",
+    "stage": "ok",
+    "source": "const שם = \"רות\"\nconst packet = '{\"from\":\"{literal}\"}'\nshow(\"🧭 {שם} · {packet}\")\n",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL const ID = RAW NL ID ( OPEN CHUNK HOLE ID END CHUNK HOLE ID END CLOSE )"
+  },
+  {
+    "id": "S2",
+    "stage": "ok",
+    "source": "const nickname = \"\"\nshow(nickname ?? \"Guest\")\n",
+    "tokens": "const ID = OPEN CLOSE NL ID ( ID ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "S3",
+    "stage": "ok",
+    "source": "const fields = splitText(\"solo\", separator: \",\")\nconst second = fields[2]\nshow(present(second) ? second : \"Missing\")\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL const ID = ID [ NUM ] NL ID ( ID ( ID ) ? ID : OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "S4",
+    "stage": "ok",
+    "source": "const labels = for name, i in [\"Ada\", \"Bo\"] {\n    yield \"{i}. {name}\"\n}\nshow(labels[2] ?? \"Missing\")\n",
+    "tokens": "const ID = for ID , ID in [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] { yield OPEN HOLE ID END CHUNK HOLE ID END CLOSE } NL ID ( ID [ NUM ] ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "S5",
+    "stage": "ok",
+    "source": "function greet(name: Text? = none) -> Text {\n    return \"Hello, {name ?? \"Guest\"}\"\n}\nshow(greet())\n",
+    "tokens": "function ID ( ID : ID ? = none ) -> ID { return OPEN CHUNK HOLE ID ?? OPEN CHUNK CLOSE END CLOSE } NL ID ( ID ( ) )"
+  },
+  {
+    "id": "S6",
+    "stage": "ok",
+    "source": "shortcut \"Charging\" {\n    trigger charging(event: .connect)\n}\nshowNotification(\"Charging\")\n",
+    "tokens": "shortcut OPEN CHUNK CLOSE { trigger ID ( ID : . ID ) } NL ID ( OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "S7",
+    "stage": "ok",
+    "source": "action note() -> Text {\n    \"identifier\": \"is.workflow.actions.gettext\",\n    \"bindings\": {},\n    \"fixed\": {\"WFTextActionText\": \"ok\"}\n}\nshow(note())\n",
+    "tokens": "action ID ( ) -> ID { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE , OPEN CHUNK CLOSE : { } , OPEN CHUNK CLOSE : { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } } NL ID ( ID ( ) )"
+  },
+  {
+    "id": "W01",
+    "stage": "ok",
+    "source": "const supplies = [\"Passport\", \"Charger\"]\nfor supply, i in supplies {\n    show(\"{i}. {supply}\")\n}\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL for ID , ID in ID { ID ( OPEN HOLE ID END CHUNK HOLE ID END CLOSE ) }"
+  },
+  {
+    "id": "W02",
+    "stage": "ok",
+    "source": "const clinics = [\"North\", \"South\"]\nshow(clinics[1])\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL ID ( ID [ NUM ] )"
+  },
+  {
+    "id": "W03",
+    "stage": "ok",
+    "source": "const bill = 84\nconst diners = 4\nshow(bill / diners)\n",
+    "tokens": "const ID = NUM NL const ID = NUM NL ID ( ID / ID )"
+  },
+  {
+    "id": "W04",
+    "stage": "ok",
+    "source": "const record = splitText(\"AC24|blue\", separator: \"|\")\nshow(record[2] ?? \"unassigned\")\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL ID ( ID [ NUM ] ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "W05",
+    "stage": "ok",
+    "source": "const hits = matchText('[0-9]+', text: \"Parcel 781\")\nshow(require(hits[1]))\n",
+    "tokens": "const ID = ID ( RAW , ID : OPEN CHUNK CLOSE ) NL ID ( ID ( ID [ NUM ] ) )"
+  },
+  {
+    "id": "W06",
+    "stage": "ok",
+    "source": "const nick = \"Sam\"\nshow(\"Hello, {nick}\")\n",
+    "tokens": "const ID = OPEN CHUNK CLOSE NL ID ( OPEN CHUNK HOLE ID END CLOSE )"
+  },
+  {
+    "id": "W07",
+    "stage": "ok",
+    "source": "const contact = {\"first\": \"Mira\", \"city\": \"Lima\"}\nshow(contact[\"first\"])\n",
+    "tokens": "const ID = { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE , OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } NL ID ( ID [ OPEN CHUNK CLOSE ] )"
+  },
+  {
+    "id": "W08",
+    "stage": "ok",
+    "source": "const overdue = true\nif overdue {\n    show(\"late\")\n}\n",
+    "tokens": "const ID = true NL if ID { ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "W09",
+    "stage": "ok",
+    "source": "const sizes = [12, 3, 12, 12]\nvar full = 0\nfor size in sizes {\n    if size == 12 { full += 1 }\n}\nshow(full)\n",
+    "tokens": "const ID = [ NUM , NUM , NUM , NUM ] NL var ID = NUM NL for ID in ID { if ID == NUM { ID += NUM } } NL ID ( ID )"
+  },
+  {
+    "id": "W10",
+    "stage": "ok",
+    "source": "const codes = [\"SFO\", \"LAX\"]\nrepeat i for count(codes) {\n    show(require(codes[i]))\n}\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] NL repeat ID for ID ( ID ) { ID ( ID ( ID [ ID ] ) ) }"
+  },
+  {
+    "id": "W11",
+    "stage": "ok",
+    "source": "const pupil = \"\"\nshow(pupil ?? \"Guest\")\n",
+    "tokens": "const ID = OPEN CLOSE NL ID ( ID ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "W12",
+    "stage": "ok",
+    "source": "const feedback = \"\"\nif empty(feedback) { show(\"empty\") }\n",
+    "tokens": "const ID = OPEN CLOSE NL if ID ( ID ) { ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "W13",
+    "stage": "ok",
+    "source": "const stock = 0\nconst badge = stock > 0 ? \"Available\" : \"Out\"\nshow(badge)\n",
+    "tokens": "const ID = NUM NL const ID = ID > NUM ? OPEN CHUNK CLOSE : OPEN CHUNK CLOSE NL ID ( ID )"
+  },
+  {
+    "id": "W14",
+    "stage": "ok",
+    "source": "const names = splitText(\"box,crate\", separator: \",\")\nfor name in names { show(uppercase(name)) }\n",
+    "tokens": "const ID = ID ( OPEN CHUNK CLOSE , ID : OPEN CHUNK CLOSE ) NL for ID in ID { ID ( ID ( ID ) ) }"
+  },
+  {
+    "id": "W15",
+    "stage": "ok",
+    "source": "function elapsed(start: Number, end: Number) -> Number {\n    return end - start\n}\nshow(elapsed(10, end: 55))\n",
+    "tokens": "function ID ( ID : ID , ID : ID ) -> ID { return ID - ID } NL ID ( ID ( NUM , ID : NUM ) )"
+  },
+  {
+    "id": "W16",
+    "stage": "ok",
+    "source": "function fee(base: Number, extra: Number = 5) -> Number {\n    return base + extra\n}\nshow(fee(10))\n",
+    "tokens": "function ID ( ID : ID , ID : ID = NUM ) -> ID { return ID + ID } NL ID ( ID ( NUM ) )"
+  },
+  {
+    "id": "W17",
+    "stage": "ok",
+    "source": "menu \"Route\" {\n    item \"Bus\": show(\"Stop B\")\n    item \"Train\": show(\"Platform 3\")\n}\n",
+    "tokens": "menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : ID ( OPEN CHUNK CLOSE ) NL item OPEN CHUNK CLOSE : ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "W18",
+    "stage": "ok",
+    "source": "const folder = menu \"Receipt\" {\n    item \"Work\": yield \"Expenses\"\n    item \"Home\": yield \"Household\"\n}\nshow(folder)\n",
+    "tokens": "const ID = menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : yield OPEN CHUNK CLOSE NL item OPEN CHUNK CLOSE : yield OPEN CHUNK CLOSE } NL ID ( ID )"
+  },
+  {
+    "id": "W19",
+    "stage": "ok",
+    "source": "const data = getDictionary('{\"lead\":\"Noa\"}')\nshow(require(data[\"lead\"]))\n",
+    "tokens": "const ID = ID ( RAW ) NL ID ( ID ( ID [ OPEN CHUNK CLOSE ] ) )"
+  },
+  {
+    "id": "W20",
+    "stage": "ok",
+    "source": "output('{\"status\":\"ready\"}')\n",
+    "tokens": "ID ( RAW )"
+  },
+  {
+    "id": "W21",
+    "stage": "ok",
+    "source": "const amount = 48\nshow(\"Due \\${amount}\")\n",
+    "tokens": "const ID = NUM NL ID ( OPEN CHUNK HOLE ID END CLOSE )"
+  },
+  {
+    "id": "W22",
+    "stage": "ok",
+    "source": "const flags = {\"he\": \"עברית\", \"en\": \"English\"}\nvar code = \"he\"\nshow(flags[code] ?? \"Unknown\")\n",
+    "tokens": "const ID = { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE , OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } NL var ID = OPEN CHUNK CLOSE NL ID ( ID [ ID ] ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "W23",
+    "stage": "ok",
+    "source": "const backup: List<Text> = []\nshow(count(backup))\n",
+    "tokens": "const ID : ID < ID > = [ ] NL ID ( ID ( ID ) )"
+  },
+  {
+    "id": "W24",
+    "stage": "ok",
+    "source": "const labels = repeat i for 3 {\n    yield \"Seat {i}\"\n}\nfor label in labels { show(label) }\n",
+    "tokens": "const ID = repeat ID for NUM { yield OPEN CHUNK HOLE ID END CLOSE } NL for ID in ID { ID ( ID ) }"
+  },
+  {
+    "id": "W25",
+    "stage": "ok",
+    "source": "const hour = 23\nif hour >= 22 || hour < 7 {\n    show(\"Quiet hours\")\n}\n",
+    "tokens": "const ID = NUM NL if ID >= NUM || ID < NUM { ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "W26",
+    "stage": "ok",
+    "source": "const answers = [\"OK\", \"\", \" \"]\nvar gaps = 0\nfor answer in answers {\n    if empty(answer) { gaps += 1 }\n}\nshow(gaps)\n",
+    "tokens": "const ID = [ OPEN CHUNK CLOSE , OPEN CLOSE , OPEN CHUNK CLOSE ] NL var ID = NUM NL for ID in ID { if ID ( ID ) { ID += NUM } } NL ID ( ID )"
+  },
+  {
+    "id": "W27",
+    "stage": "ok",
+    "source": "for room in [\"A\", \"B\"] {\n    for person in [\"Lee\", \"Jo\"] {\n        show(\"{room} / {person}\")\n    }\n}\n",
+    "tokens": "for ID in [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] { for ID in [ OPEN CHUNK CLOSE , OPEN CHUNK CLOSE ] { ID ( OPEN HOLE ID END CHUNK HOLE ID END CLOSE ) } }"
+  },
+  {
+    "id": "W28",
+    "stage": "ok",
+    "source": "const manifest = {\"ship\": {\"to\": \"Dock 2\"}}\nshow(manifest[\"ship\"][\"to\"])\n",
+    "tokens": "const ID = { OPEN CHUNK CLOSE : { OPEN CHUNK CLOSE : OPEN CHUNK CLOSE } } NL ID ( ID [ OPEN CHUNK CLOSE ] [ OPEN CHUNK CLOSE ] )"
+  },
+  {
+    "id": "W29",
+    "stage": "ok",
+    "source": "var minutes = 30\nminutes -= 10\nshow(minutes)\n",
+    "tokens": "var ID = NUM NL ID -= NUM NL ID ( ID )"
+  },
+  {
+    "id": "W30",
+    "stage": "ok",
+    "source": "const sender: Text? = \"\"\nif present(sender) {\n    output(sender)\n} else {\n    output(\"Unknown\")\n}\n",
+    "tokens": "const ID : ID ? = OPEN CLOSE NL if ID ( ID ) { ID ( ID ) } else { ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "review-arm",
+    "stage": "ok",
+    "source": "menu \"Which\" { item \"A\": item(\"x\")\nitem \"B\": show(2) }",
+    "tokens": "menu OPEN CHUNK CLOSE { item OPEN CHUNK CLOSE : item ( OPEN CHUNK CLOSE ) NL item OPEN CHUNK CLOSE : ID ( NUM ) }"
+  },
+  {
+    "id": "review-binder",
+    "stage": "ok",
+    "source": "for item in [\"a\"] { show(item) }",
+    "tokens": "for item in [ OPEN CHUNK CLOSE ] { ID ( item ) }"
+  },
+  {
+    "id": "review-mark",
+    "stage": "ok",
+    "source": "const item = 1\nshow(\"{item}\")",
+    "tokens": "const item = NUM NL ID ( OPEN HOLE item END CLOSE )"
+  },
+  {
+    "id": "review-raw",
+    "stage": "ok",
+    "source": "show('can''t')",
+    "tokens": "ID ( RAW )"
+  },
+  {
+    "id": "review-offset",
+    "stage": "ok",
+    "source": "show(xs[1])",
+    "tokens": "ID ( ID [ NUM ] )"
+  },
+  {
+    "id": "review-zero",
+    "stage": "ok",
+    "source": "show(xs[0])",
+    "tokens": "ID ( ID [ NUM ] )"
+  },
+  {
+    "id": "review-alias",
+    "stage": "ok",
+    "source": "show(getListItem(xs, index: 1))",
+    "tokens": "ID ( ID ( ID , ID : NUM ) )"
+  },
+  {
+    "id": "review-coalesce",
+    "stage": "ok",
+    "source": "show(\"\" ?? \"G\")",
+    "tokens": "ID ( OPEN CLOSE ?? OPEN CHUNK CLOSE )"
+  },
+  {
+    "id": "review-hole",
+    "stage": "ok",
+    "source": "show(\"{x}\")",
+    "tokens": "ID ( OPEN HOLE ID END CLOSE )"
+  },
+  {
+    "id": "review-noelse",
+    "stage": "ok",
+    "source": "if true { show(\"ok\") }",
+    "tokens": "if true { ID ( OPEN CHUNK CLOSE ) }"
+  },
+  {
+    "id": "review-adjacent",
+    "stage": "parse",
+    "source": "show(1) show(2)",
+    "tokens": "ID ( NUM ) ID ( NUM )"
+  },
+  {
+    "id": "review-double",
+    "stage": "parse",
+    "source": "show(1 2)",
+    "tokens": "ID ( NUM NUM )"
+  },
+  {
+    "id": "review-fall",
+    "stage": "ok",
+    "source": "show(a ?? b ?? c)",
+    "tokens": "ID ( ID ?? ID ?? ID )"
+  },
+  {
+    "id": "review-neq",
+    "stage": "ok",
+    "source": "if a != b { show(1) }",
+    "tokens": "if ID != ID { ID ( NUM ) }"
+  },
+  {
+    "id": "review-generic",
+    "stage": "parse",
+    "source": "const a: List<Text>=[]",
+    "tokens": "const ID : ID < ID >= [ ]"
+  },
+  {
+    "id": "review-conditional",
+    "stage": "ok",
+    "source": "show(present(x) ? x : \"u\")",
+    "tokens": "ID ( ID ( ID ) ? ID : OPEN CHUNK CLOSE )"
+  }
+]

@@ -353,7 +353,7 @@ func p15C03SnapshotOracle(actions []ShortcutAction, mainLegacy bool) error {
 }
 
 func TestP15C03PackElementSnapshot(t *testing.T) {
-	source := "var snapshot = \"BEFORE\"\nurl(url: [snapshot, if true { snapshot = \"AFTER\"\n\"TAIL\" } else { \"SKIPPED\" }])\n"
+	source := "var snapshot = \"BEFORE\"\nurl(url: [snapshot, if true { snapshot = \"AFTER\"\nyield \"TAIL\" } else { yield \"SKIPPED\" }])\n"
 	actions, err := p15C03Actions(source, false)
 	if err != nil {
 		t.Fatal(err)

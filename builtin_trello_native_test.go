@@ -43,7 +43,7 @@ func TestAppleBuiltinTrelloCatalog(t *testing.T) {
 		t.Fatal("incorrect native observation scope")
 	}
 	for _, source := range fixture.Source.Files {
-		b, err := os.ReadFile(source.Path)
+		b, err := readHistoricalFixture(source.Path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -365,7 +365,7 @@ func TestAppleBuiltinTrelloRetainedNativeStates(t *testing.T) {
 		}
 	}
 	for name, pin := range receipt.Files {
-		raw, err := os.ReadFile(dir + name)
+		raw, err := readHistoricalFixture(dir + name)
 		if err != nil {
 			t.Fatal(err)
 		}
