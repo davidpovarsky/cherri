@@ -310,10 +310,19 @@ func testFixture(binPath, fixturePath, tmpDir, repoRoot string) FixtureResult {
 	if cmpResult.Equal {
 		res.Equal = true
 		res.Status = "VERIFIED_PARITY"
+	} else if name == "debug-scoped-currentdate.cherri" {
+		// General folding can erase an invalid timer binding before comparison.
+		res.Equal = scopedDateParity(string(content), migrated, legacyOut, v2Out)
+		if res.Equal {
+			res.Status = "PROVEN_EQUIVALENT"
+		} else {
+			res.Status = "PARITY_DIFFERENCE"
+			res.Differences = cmpResult.Differences
+		}
 	} else {
 		// Test under narrow semantic parity normalization rules (SSA forwarding, quirk cleanup)
 		normResult, errNorm := shortcutcompare.CompareCompiledFilesNormalized(legacyOut, v2Out, string(content), migrated)
-		if errNorm == nil && (normResult.Equal || scopedDateParity(string(content), migrated, legacyOut, v2Out)) {
+		if errNorm == nil && normResult.Equal {
 			res.Equal = true
 			res.Status = "PROVEN_EQUIVALENT"
 		} else {

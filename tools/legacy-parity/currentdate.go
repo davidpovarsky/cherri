@@ -26,6 +26,7 @@ func scopedDateParity(legacy, migrated, leftPath, rightPath string) bool {
 	}
 	right, err := shortcutcompare.LoadShortcutDocument(rightPath)
 	return err == nil && scopedDateGraph(left, true) && scopedDateGraph(right, false) &&
+		shortcutcompare.CompareDocumentsStrict(left, right).Equal &&
 		shortcutcompare.CompareDocumentsNormalized(left, right).Equal
 }
 
@@ -68,6 +69,24 @@ func scopedDateGraph(doc map[string]any, legacy bool) bool {
 	if !reflect.DeepEqual(snapshot["WFVariable"], token(map[string]any{"Type": "CurrentDate"})) {
 		return false
 	}
+	// The stop must read the exact timer set before the snapshot, without a coercion.
+	timer := binding(14)
+	start, stop := params(14, "setvariable"), params(17, "gettimebetweendates")
+	textToken := func(value map[string]any) map[string]any {
+		return map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{
+			"string": "\ufffc", "attachmentsByRange": map[string]any{"{0, 1}": value},
+		}}
+	}
+	if !regexp.MustCompile(`^__cherri_debug_timer_[a-f0-9]{16}$`).MatchString(timer) ||
+		len(start) != 2 || !reflect.DeepEqual(start["WFInput"], token(map[string]any{"Type": "CurrentDate"})) ||
+		len(stop) != 4 || stop["WFTimeUntilUnit"] != "Seconds" ||
+		!reflect.DeepEqual(stop["WFInput"], textToken(map[string]any{"Type": "CurrentDate"})) ||
+		!reflect.DeepEqual(stop["WFTimeUntilFromDate"], textToken(map[string]any{"Type": "Variable", "VariableName": timer})) {
+		return false
+	}
+	start["WFVariableName"] = "timer.start"
+	stop["WFTimeUntilFromDate"] = textToken(map[string]any{"Type": "Variable", "VariableName": "timer.start"})
+
 	from := map[string]any{"Type": "ActionOutput", "OutputUUID": id}
 	target := id
 	if legacy {
@@ -85,12 +104,42 @@ func scopedDateGraph(doc map[string]any, legacy bool) bool {
 	}
 	read["WFVariable"] = token(map[string]any{"Type": "ActionOutput", "OutputUUID": id, "OutputName": "captured"})
 
+	// Only the two debug consumers name the forwarding output differently.
+	label := "getvariable"
+	if legacy {
+		label = "captured"
+	}
+	for _, site := range []struct {
+		index     int
+		kind, key string
+	}{{28, "appendvariable", "WFInput"}, {30, "count", "Input"}} {
+		p := params(site.index, site.kind)
+		ref := map[string]any{"Type": "ActionOutput", "OutputUUID": alias, "OutputName": label}
+		if !reflect.DeepEqual(p[site.key], token(ref)) {
+			return false
+		}
+		ref["OutputName"] = "captured"
+		p[site.key] = token(ref)
+	}
+	snapshot["CustomOutputName"] = "captured"
+	delete(forward, "CustomOutputName")
+	forward["WFVariable"] = token(map[string]any{"Type": "ActionOutput", "OutputUUID": id})
+
+	// The authored true literal is emitted as a decimal string by Legacy and a real by V2.
+	flag := params(5, "number")
+	if flag["CustomOutputName"] != "flag" || (legacy && flag["WFNumberActionNumber"] != "1") ||
+		(!legacy && flag["WFNumberActionNumber"] != float64(1)) {
+		return false
+	}
+	flag["WFNumberActionNumber"] = float64(1)
+
 	names := map[string]string{input: "block.input"}
 	for _, role := range []string{"previous", "errors", "valid", "layout"} {
 		names[event+role] = "export." + role
 	}
 	// Require every expected write and read, including repeated writes in export branches.
 	uses := map[string]int{}
+	labels := 0
 	producers := map[string]bool{}
 	for _, raw := range actions {
 		action, _ := raw.(map[string]any)
@@ -112,6 +161,17 @@ func scopedDateGraph(doc map[string]any, legacy bool) bool {
 		for _, value := range p {
 			attachment, _ := value.(map[string]any)
 			node, _ := attachment["Value"].(map[string]any)
+			if attachment["WFSerializationType"] == "WFTextTokenString" {
+				ranges, _ := node["attachmentsByRange"].(map[string]any)
+				for _, raw := range ranges {
+					ref, _ := raw.(map[string]any)
+					uuid, _ := ref["OutputUUID"].(string)
+					if ref["Type"] == "ActionOutput" && producers[uuid] && ref["OutputName"] == uuid {
+						ref["OutputName"] = "generated.uuid"
+						labels++
+					}
+				}
+			}
 			if attachment["WFSerializationType"] == "WFTextTokenAttachment" && node["Type"] == "Variable" {
 				variable, _ := node["VariableName"].(string)
 				if name, ok := names[variable]; ok {
@@ -121,7 +181,7 @@ func scopedDateGraph(doc map[string]any, legacy bool) bool {
 			}
 		}
 	}
-	return reflect.DeepEqual(uses, map[string]int{
+	return labels == 36 && reflect.DeepEqual(uses, map[string]int{
 		"block.input": 2, "export.previous": 4, "export.errors": 5, "export.valid": 24, "export.layout": 22,
 	})
 }

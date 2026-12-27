@@ -2,9 +2,10 @@
 
 ## 2026-12-27
 
+- General folding erased timer order, coercion and binding errors. Check the exact start and stop tokens and compare the ordered typed graph before folding. Accept only the reviewed private names, UUID labels, flag encoding and Date forwarding differences.
 - E05 lacked the draft, identity and Undo members now used by the extracted workspace build. Mirror their Swift types and exercise controlled rejection and adoption. Keep the extracted methods intact, verify the expanded source inventory and require all 52 existing publication controls.
 - The wrong-platform control edited a signed executable and macOS stopped it. Inject the architecture mismatch only into the inspected compiler JSON and trace the real parser field order. Preserve tool bytes, receipt checks, role and source validation, and refresh P10 digests and gate results for the changed root test.
-- Legacy parity misread private debug variables and one forwarded CurrentDate snapshot as different results. For the exact scoped sources prove the pre-timer-stop Date and forwarding chain and compare all actions after pairing the generated names. Keep unrelated sources, changed edges and export roles fail-closed.
+- Legacy parity misread private debug variables and one forwarded CurrentDate snapshot as different results. The first comparison paired generated names and checked the Date forwarder, but general folding could hide an invalid timer. Keep the exact source and export role checks.
 - The P10 summaries stopped at 722 entries and missed embedded declarations. Resolve their exact JSON lines, fingerprint both sources and regenerate the execution, parameter, ledger, mutation and gate summaries. Keep historical counts distinct and never infer Apple execution from compiler coverage.
 - The Skill still required the older schema and rejected both compiler pairs. Bind the manifest to the clean 21140335 Linux amd64 build and compare all six shipped capabilities with the current CLI. Preserve the separate pinned-compiler check, protocol default and historical docs pin.
 - The synthetic propagation test could leave an extra callable in the canonical snapshot. Run its scenarios in a child process and check propagation followed by core parity in that order. Keep the exact ID comparison on all surfaces.
