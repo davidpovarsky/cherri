@@ -19,6 +19,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/shortcutmerge"
 	"howett.net/plist"
 )
 
@@ -59,6 +60,9 @@ func compileLegacyCLIFile(path string) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "merge" {
+		os.Exit(shortcutmerge.CLI(os.Args[2:], loadMergeInput, os.Stdout, os.Stderr))
+	}
 	if len(os.Args) > 1 && os.Args[1] == "convert" {
 		os.Exit(convertCLI(os.Args[2:]))
 	}
@@ -102,6 +106,7 @@ func main() {
 
 	if args.Using("help") {
 		args.PrintUsage()
+		fmt.Println("  cherri merge menu|embed --help    Combine unsigned shortcuts or sources.")
 		os.Exit(0)
 	}
 
@@ -207,6 +212,7 @@ func main() {
 	printVersion()
 	fmt.Print("\n")
 	args.PrintUsage()
+	fmt.Println("  cherri merge menu|embed --help    Combine unsigned shortcuts or sources.")
 	os.Exit(1)
 }
 

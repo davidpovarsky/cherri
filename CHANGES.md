@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-27 — Join unsigned shortcuts
+
+- Combining workflows by concatenation captured variables, broke references and let a child stop its caller. Add `cherri merge menu|embed` and an in-memory linker with check-only and privacy reports. Preserve native fields, app descriptors, setup defaults and result types. Keep unsafe calls fail-closed and covered by simulator comparisons.
+
 ## 2026-12-27 — Join One authoring, editor and conversion
 
 - Spaced display titles competed with identifiers and operators. Remove title
