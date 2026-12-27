@@ -42,6 +42,8 @@ DEPENDENCY_GLOBS = [
     "tools/p10r3/protected_ios.py",
     "docs/apple-runtime/p10/r23-protected-ios-review.json",
     "actions/*.cherri",
+    "official_actions.json",
+    "internal/shortcuttemplates/catalog.json",
     "actions_std.go",
     "actions_catalog.go",
     "action.go",
@@ -229,6 +231,24 @@ def locate_exact_action_sources():
         m = re.match(r'^\t\tName:\s*"([^"]+)",', line)
         if m:
             source_map[m.group(1)] = ("actions_catalog.go", idx)
+
+    # These registrations come from embedded JSON. Nested parameters also have names,
+    # so require the source lines to agree exactly with the decoded top-level entries.
+    for relative, pattern in (
+        ("official_actions.json", r'^    "([^"]+)": \{$'),
+        ("internal/shortcuttemplates/catalog.json", r'^    "name": "([^"]+)",$'),
+    ):
+        text = (REPO_ROOT / relative).read_text(encoding="utf-8")
+        data = json.loads(text)
+        expected = list(data["actions"]) if isinstance(data, dict) else [item["name"] for item in data]
+        locations = [(match[1], number) for number, line in enumerate(text.splitlines(), 1)
+                     if (match := re.fullmatch(pattern, line))]
+        if [name for name, _ in locations] != expected or len(set(expected)) != len(expected):
+            raise ValueError(f"ambiguous catalog source lines in {relative}")
+        for name, number in locations:
+            if name in source_map:
+                raise ValueError(f"duplicate action source for {name}")
+            source_map[name] = (relative, number)
 
     return source_map
 
@@ -1436,6 +1456,24 @@ def build_crosswalk_and_reports(matrix_505, pack_15, p10_ledger, head_sha, dep_f
     )
 
 
+def update_task_matrix(path, matrix):
+    # Retained qualifications describe earlier runs and must keep their original counts.
+    text = path.read_text(encoding="utf-8")
+    begin, end = "<!-- current-catalog -->", "<!-- /current-catalog -->"
+    if text.count(begin) != 1 or text.count(end) != 1 or text.index(begin) >= text.index(end):
+        raise ValueError("expected one current catalog section in the task matrix")
+    counts = matrix["summary"]
+    section = (
+        "## Current catalog execution\n\n"
+        f"The [execution report](p10-505-execution-evidence.json) covers `{counts['totalEntries']}` entries "
+        f"(`{counts['callableActions']}` callable actions and `{counts['compilerConstructs']}` compiler constructs). "
+        f"Structural round trips passed for `{counts['structuralRoundTripVerifiedCount']}` entries. "
+        f"Native specimen parity passed for `{counts['nativeSpecimenParityCount']}`. "
+        f"Apple runtime executions totaled `{counts['appleRuntimeExecutedCount']}`.\n"
+    )
+    path.write_text(text[:text.index(begin) + len(begin)] + "\n" + section + text[text.index(end):], encoding="utf-8")
+
+
 def main():
     out_dir = REPO_ROOT / "docs" / "apple-runtime" / "p10"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1445,6 +1483,7 @@ def main():
         matrix_505, pack_15, p10_ledger, head_sha, dep_fp, pure_names, pack_added, pack_aliases
     )
 
+    update_task_matrix(out_dir / "task-evidence-matrix.md", matrix_505)
     matrix_path = out_dir / "p10-505-catalog-coverage-matrix.json"
     matrix_path.write_text(json.dumps(matrix_505, indent=2, sort_keys=False) + "\n", encoding="utf-8")
     print(f"Wrote {matrix_path} (validated against coverage-evidence.schema.json)")
