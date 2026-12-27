@@ -224,7 +224,7 @@ func TestNegativeMalformedLegacyConditional(t *testing.T) {
 
 func TestNegativeGetUpcomingEventsTooManyArguments(t *testing.T) {
 	expectCompileError(t, "upcoming-extra-arg",
-		"const events = getUpcomingEvents(5, \"Today\", \"May 20, 2025\", \"extra\")\n",
+		"const events = getUpcomingEvents(5, \"Today\", \"May 20, 2025\", \"Calendar\", \"extra\")\n",
 		"Too many arguments")
 }
 

@@ -268,7 +268,7 @@ const p15RP52ApprovedSwiftRequestCompile = `static func compile(request: CherriE
         try Task.checkCancellation()
         // The selected file's existing security scope lives across the native
         // call. This neither grants sibling access nor changes the resolver root.
-        let fileURL = request.document?.fileURL
+        let fileURL = request.mode == "upstream-2.4" ? nil : request.document?.fileURL
         let accessed = fileURL?.startAccessingSecurityScopedResource() ?? false
         defer { if accessed { fileURL?.stopAccessingSecurityScopedResource() } }
         let result = try await Task.detached(priority: .userInitiated) {
@@ -316,6 +316,7 @@ const p15RP52ApprovedSwiftDocumentRequest = `private struct DocumentCompileReque
         let signed: Bool
         let document: CherriDocumentCompileContext?
         let previewSourceMapVersion: Int?
+        let previewNavigationMapVersion: Int?
         let deriveUUIDs: Bool?
     }`
 
@@ -329,6 +330,7 @@ const p15RP52ApprovedSwiftDocumentBridge = `private static func callDocumentComp
                                              mode: request.mode, buildProfile: request.buildProfile.rawValue,
                                              signed: signed, document: request.document,
                                              previewSourceMapVersion: previewVersion,
+                                             previewNavigationMapVersion: request.mode == "v2" && previewVersion == 3 ? 1 : nil,
                                              deriveUUIDs: previewVersion == 3 ? true : nil)
         let json = String(decoding: try JSONEncoder().encode(payload), as: UTF8.self)
         let pointer = json.withCString { CherriCompileDocument(UnsafeMutablePointer(mutating: $0)) }
@@ -345,7 +347,10 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
             throw CompilationDiagnostic(message: "Compiler response did not contain plist data.", line: 1, column: 1)
         }
 
-        guard let actualMode = response.mode, actualMode == "v2" || actualMode == "legacy" else {
+        guard let actualMode = response.mode,
+              request.mode == "upstream-2.4"
+                ? actualMode == "upstream-2.4"
+                : (actualMode == "v2" || actualMode == "legacy") else {
             throw CompilationDiagnostic(message: "Compiler response did not identify its selected language mode.", line: 1, column: 1)
         }
         if let requestedVersion = CherriPreviewSourceMap.requestedVersion(for: request.mode),
@@ -365,7 +370,8 @@ const p15RP52ApprovedSwiftCompiledShortcut = `private static func compiledShortc
             signedShortcut: signedData,
             sourceRequest: request,
             previewSourceMap: response.previewSourceMap,
-            sourceSymbols: response.sourceSymbols
+            sourceSymbols: response.sourceSymbols,
+            previewNavigationMap: response.previewNavigationMap?.value
         )
     }`
 
@@ -761,6 +767,29 @@ func TestP15RP52EntrypointSourceBoundaries(t *testing.T) {
 		t.Run(prefix.name, func(t *testing.T) {
 			if err := p15RP52SwiftEntryError(append([]byte(prefix.value), swiftSource...)); err != nil {
 				t.Fatal(err)
+			}
+		})
+	}
+}
+
+func TestCompilerBridgeOfficialModeAndNavigation(t *testing.T) {
+	src, err := os.ReadFile("ios/CherriApp/Compiler/CherriCompiler.swift")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := p15RP52SwiftEntryError(src); err != nil {
+		t.Fatal(err)
+	}
+	for _, fault := range []struct{ name, before, after string }{
+		{"official_document_scope_leak", "request.mode == \"upstream-2.4\" ? nil : request.document?.fileURL", "request.document?.fileURL"},
+		{"official_mode_substitution", "? actualMode == \"upstream-2.4\"", "? actualMode == \"legacy\""},
+		{"navigation_unconditional", "previewNavigationMapVersion: request.mode == \"v2\" && previewVersion == 3 ? 1 : nil", "previewNavigationMapVersion: 1"},
+		{"navigation_forwarding_dropped", "previewNavigationMap: response.previewNavigationMap?.value", "previewNavigationMap: nil"},
+	} {
+		t.Run(fault.name, func(t *testing.T) {
+			changed := strings.Replace(string(src), fault.before, fault.after, 1)
+			if changed == string(src) || p15RP52SwiftEntryError([]byte(changed)) == nil {
+				t.Fatal("bridge mutation missing or accepted")
 			}
 		})
 	}

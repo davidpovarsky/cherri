@@ -355,7 +355,7 @@ func TestP15ContentInputWrittenOrder(t *testing.T) {
 	for _, legacy := range []bool{false, true} {
 		t.Run(fmt.Sprintf("legacy=%t", legacy), func(t *testing.T) {
 			var source = "action p15Pair(first:AnyContent,second:AnyContent)->Void {\nidentifier: \"com.example.p15.pair\"\nbindings: {first: {key: \"WFInput\",codec: \"token\"},second: {key: \"Second\",codec: \"token\"}}\n}\n" +
-				"var snapshot=\"BEFORE\"\np15Pair(f\"{snapshot}\", if true { snapshot=\"AFTER\"\n\"TAIL\" } else { \"SKIPPED\" })\n"
+				"var snapshot=\"BEFORE\"\np15Pair(f\"{snapshot}\", if true { snapshot=\"AFTER\"\nyield \"TAIL\" } else { yield \"SKIPPED\" })\n"
 			if legacy {
 				source = "action 'com.example.p15.pair' p15Pair(variable first: 'WFInput', variable second: 'Second')\n" +
 					"@snapshot = \"BEFORE\"\np15Pair(\"{@snapshot}\", measure(\"later\") {\n@snapshot = \"AFTER\"\ntext(\"TAIL\")\n})\n"

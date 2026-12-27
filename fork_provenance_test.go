@@ -99,6 +99,9 @@ func TestForkActionProvenanceRegistry(t *testing.T) {
 		}
 		for _, location := range entry.ForkLocations {
 			if _, statErr := os.Stat(location); statErr != nil {
+				if _, err := readHistoricalFixture(location); err == nil {
+					continue
+				}
 				t.Errorf("%s: fork location does not exist: %s", entry.Name, location)
 			}
 		}
@@ -158,4 +161,20 @@ func assertRecordedCommit(t *testing.T, field string, sha string) {
 	if !gitArgs("merge-base", "--is-ancestor", sha, "HEAD") {
 		t.Errorf("%s: commit %s exists but is not an ancestor of HEAD", field, sha)
 	}
+}
+
+// Only paths actually removed by the offload may use the last pre-offload
+// blob. A missing live fixture or an unreadable working file must still fail.
+func readHistoricalFixture(path string) ([]byte, error) {
+	data, err := os.ReadFile(path)
+	if !os.IsNotExist(err) {
+		return data, err
+	}
+	const offload = "34982cc07535cd628d019d638d72de5d32dcaa26"
+	name := filepath.ToSlash(path)
+	deleted, diffErr := exec.Command("git", "--no-replace-objects", "diff", "--no-renames", "--name-only", "-z", "--diff-filter=D", offload+"^", offload, "--", ":(literal)"+name).Output()
+	if diffErr != nil || string(deleted) != name+"\x00" {
+		return nil, err
+	}
+	return exec.Command("git", "--no-replace-objects", "cat-file", "blob", offload+"^:"+name).Output()
 }

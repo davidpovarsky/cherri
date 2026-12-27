@@ -17,10 +17,12 @@ import (
 // bytes to a temporary directory does not establish a new production execution.
 func editorArchivedActualRecord(t *testing.T, id string) EvidenceRecord {
 	t.Helper()
-	var filename = filepath.Join(resolveRepoRoot(), "docs", "language-v2", "evidence", "p15-formal-local-e61-20261119", "p10r15-local-acceptance-44621856878.zip")
-	var raw, err = os.ReadFile(filename)
+	// EVIDENCE_ARCHIVE.md identifies this exact pre-offload tree. The
+	// original ZIP and all member digests below remain independently pinned.
+	const artifact = "3f1ab99d3e1291fb825bf3fabd53b12051ada921:docs/language-v2/evidence/p15-formal-local-e61-20261119/p10r15-local-acceptance-44621856878.zip"
+	raw, err := exec.Command("git", "--no-replace-objects", "-C", resolveRepoRoot(), "cat-file", "blob", artifact).Output()
 	if err != nil {
-		t.Fatal(err)
+		t.Fatalf("read archived Linux receipt from Git history %s: %v", artifact, err)
 	}
 	if editorSHA(raw) != "af9408fc41f90248ccbec2bff05ff32846f3c41f5a08ef22ea37edbaa4d81cfa" {
 		t.Fatal("actual historical artifact changed")

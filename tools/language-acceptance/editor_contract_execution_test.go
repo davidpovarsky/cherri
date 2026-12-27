@@ -234,6 +234,7 @@ func TestEditorContractActualProductionEvidence(t *testing.T) {
 	selected.CaseCount = len(selected.Cases)
 	runner := NewRunner()
 	runner.artifactDir = os.Getenv("CHERRI_EDITOR_CONTRACT_EVIDENCE_OUTPUT")
+	var unavailable []string
 	for _, id := range editorContractSortedIDs() {
 		t.Run(id, func(t *testing.T) {
 			before := len(runner.records)
@@ -244,8 +245,8 @@ func TestEditorContractActualProductionEvidence(t *testing.T) {
 					if result.Status != "NOT_RUN" || len(runner.records) != before {
 						t.Fatal("unavailable Swift produced a local pass")
 					}
-					t.Log(result.Detail)
-					return
+					unavailable = append(unavailable, id)
+					t.Skip(result.Detail)
 				}
 			}
 			if result.Status != "PENDING_EXTERNAL" || result.Passed || len(runner.records) != before+1 {
@@ -394,6 +395,17 @@ func TestEditorContractActualProductionEvidence(t *testing.T) {
 	contracts := &ContractsSet{Acceptance: selected, Repair: &RepairContractFile{}, Gates: &GatesContractFile{}}
 	manifest := &EvidenceManifest{SchemaVersion: "1", ImplementationSHA: runner.implSHA, Records: runner.records}
 	report, err := ValidateEvidenceManifest(manifest, contracts, "local")
+	if len(unavailable) > 0 {
+		if report == nil || err == nil || report.ClosureComplete || report.PassedCases != 0 || report.FailedCases != len(unavailable) || report.SkippedCases != 5-len(unavailable) {
+			t.Fatalf("missing Swift probes must leave only their own local tiers unsatisfied: %+v %v", report, err)
+		}
+		for _, id := range unavailable {
+			if p15VerificationResult(t, report, id).Status != "FAILED" {
+				t.Fatalf("missing Swift probe accepted for %s", id)
+			}
+		}
+		t.Skipf("swiftc unavailable for %v, cannot verify complete local editor manifest", unavailable)
+	}
 	if err != nil || report.PassedCases != 0 || report.FailedCases != 0 || report.SkippedCases != 5 || report.ClosureComplete {
 		t.Fatalf("editor evidence escaped local scope: %+v %v", report, err)
 	}

@@ -116,7 +116,7 @@ func TestAppleBuiltinEvernoteCatalog(t *testing.T) {
 		t.Fatal("native evidence scope changed")
 	}
 	for _, pin := range fixture.Source.Files {
-		b, err := os.ReadFile(pin.Path)
+		b, err := readHistoricalFixture(pin.Path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -453,7 +453,7 @@ func TestAppleBuiltinEvernoteRetainedNativeStates(t *testing.T) {
 		}
 	}
 	for name, pin := range receipt.Files {
-		b, err := os.ReadFile(dir + name)
+		b, err := readHistoricalFixture(dir + name)
 		if err != nil {
 			t.Fatal(err)
 		}
