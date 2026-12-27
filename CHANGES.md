@@ -10,6 +10,19 @@
 - One lacked a concise authoring guide and action lookup. Compile and simulate
   the guide examples and share catalog signatures with docs, hover and help.
   Keep positional arguments, omission, enum spelling and result types aligned.
+## 2026-12-27 — Verified conversion to One
+
+- Classic and V2 authors lacked a checked path to readable One. Add
+  `cherri convert FILE`, a classic migration adapter and one syntax writer
+  using shared signatures. Keep modern zero-based counters distinct from
+  native positions, preserve lazy fallback and keep file properties separate
+  from dictionary reads.
+- Build both sides unsigned and report graph differences, including producer,
+  metadata and setup changes. Preserve strict native scalar types and explicit
+  trigger identities. Keep archival export opt-in with typed round-trip and
+  a private source bundle that survives re-export. Scope inferred file and
+  position facts to their own branches. Never overwrite an existing path or publish a
+  partial candidate on failure.
 
 ## 2026-12-27 — V2 loop context and Legacy migration
 
