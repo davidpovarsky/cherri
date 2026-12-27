@@ -256,6 +256,12 @@ func getActionParameters(arguments []actionArgument) map[string]any {
 			return params
 		}
 		makeActionParams(arguments, params)
+		// The exact-filter carrier transports compound mode as a sibling.
+		if filter, ok := params["WFContentItemFilter"].(map[string]any); ok && filter["WFCompoundType"] != nil {
+			filter = maps.Clone(filter)
+			delete(filter, "WFCompoundType")
+			params["WFContentItemFilter"] = filter
+		}
 	}
 
 	return params
@@ -596,6 +602,22 @@ func resolveQuestionArgs(arguments []actionArgument) {
 		if question, found := questions[identifier]; found {
 			question.parameter = currentAction.definition.parameters[i].key
 			question.actionIndex = len(shortcut.WFWorkflowActions)
+			// The selector is fixed to Library. Only a Text producer has an
+			// editable parameter for the query nested inside the predicate.
+			if len(arguments) == 1 && messageSearchProperty(currentAction.identifier) != "" {
+				question.parameter = "WFTextActionText"
+				var salt = "question:" + identifier
+				var id = createUUID(&salt)
+				addStdAction("gettext", map[string]any{"UUID": id, "WFTextActionText": question.defaultValue})
+				actionIndex++
+				arguments[i] = actionArgument{valueType: String, value: WFTextTokenString{
+					WFSerializationType: "WFTextTokenString",
+					Value: WFTextTokenStringValue{String: ObjectReplaceCharStr, AttachmentsByRange: map[string]Value{
+						"{0, 1}": {Type: "ActionOutput", OutputUUID: id, OutputName: "Text"},
+					}},
+				}}
+				continue
+			}
 
 			// Shortcuts keeps a dictionary question's default in the action itself, unlike text.
 			if dictionary, isDictionary := question.defaultValue.(map[string]any); isDictionary {
@@ -1550,12 +1572,11 @@ func checkListIndex(args []actionArgument, operands []sourceOperand) {
 	var start, end float64
 	var last sourceOperand
 	var list any
-	if !indexPathKnown() {
-		return
-	}
+	var startDirect, endDirect, inlineList bool
 	for i, p := range params {
 		if p.key == "WFInput" && i < len(args) {
 			list = args[i].value
+			inlineList = i < len(operands) && operands[i].kind != Variable
 		}
 	}
 	for i, p := range params {
@@ -1571,8 +1592,7 @@ func checkListIndex(args []actionArgument, operands []sourceOperand) {
 			continue
 		}
 		if n < 1 {
-			lineIdx, lineCharIdx = op.line, op.column
-			parserError("List index starts at 1. Use 1 for the first item.")
+			flowDiagnostic(op.kind != Variable, op.line, op.column, "List index starts at 1. Use 1 for the first item.")
 		}
 		// Apple may coerce fractional input. Only compare whole positions.
 		if n != math.Trunc(n) {
@@ -1581,49 +1601,18 @@ func checkListIndex(args []actionArgument, operands []sourceOperand) {
 		switch p.key {
 		case "WFItemRangeStart":
 			start = n
+			startDirect = op.kind != Variable
 		case "WFItemRangeEnd":
 			end, last = n, op
+			endDirect = op.kind != Variable
 		}
 		if items, known := literalItems(list); known && n > float64(len(items)) {
-			lineIdx, lineCharIdx = op.line, op.column
-			parserError(fmt.Sprintf("List index %v exceeds the %d available items. Use an existing one-based index or add an item.", n, len(items)))
+			flowDiagnostic(inlineList && op.kind != Variable, op.line, op.column, fmt.Sprintf("List index %v exceeds the %d available items. Use an existing one-based index or add an item.", n, len(items)))
 		}
 	}
 	if end > 0 && start > end {
-		lineIdx, lineCharIdx = last.line, last.column
-		parserError("List index range ends before it starts.")
+		flowDiagnostic(startDirect && endDirect, last.line, last.column, "List index range ends before it starts.")
 	}
-}
-
-// A known invalid position is an error only on a proven branch.
-func indexPathKnown() bool {
-	for i := groupingIdx; i > 0; i-- {
-		var group = controlFlowGroups[i]
-		if group.groupType != Conditional {
-			continue
-		}
-		var tests []WFConditions
-		var otherwise bool
-		for _, t := range tokens[group.ifIndex:] {
-			if t.typeof != Conditional || t.ident != group.uuid {
-				continue
-			}
-			if c, ok := t.value.(WFConditions); ok {
-				tests = append(tests, c)
-			} else {
-				otherwise = true
-			}
-		}
-		for j, test := range tests {
-			// Earlier tests must be false to reach this branch. The last
-			// one must be true unless we are in the final Otherwise.
-			result, known := numericCondition(test)
-			if !known || result != (!otherwise && j == len(tests)-1) {
-				return false
-			}
-		}
-	}
-	return true
 }
 
 func literalItems(list any) ([]any, bool) {
@@ -1633,21 +1622,26 @@ func literalItems(list any) ([]any, bool) {
 		}
 		var name = ref.value.(string)
 		if !ref.constant {
-			if loopDepth > 1 {
-				return nil, false
-			}
-			var writes int
-			for _, t := range tokens {
-				if t.ident == name {
-					switch t.typeof {
-					case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
-						writes++
+			// The initializer cannot establish cardinality across a branch,
+			// another iteration or a native write to this variable.
+			for i := len(tokens) - 1; i >= 0; i-- {
+				t := tokens[i]
+				switch t.typeof {
+				case Conditional, Repeat, RepeatWithEach, Menu, Item:
+					return nil, false
+				case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
+					if t.ident == name {
+						if t.typeof != Variable || t.valueType == Variable {
+							return nil, false
+						}
+						return literalItems(t.value)
 					}
 				}
+				if call, ok := t.value.(action); ok && call.ident == "rawAction" {
+					return nil, false
+				}
 			}
-			if writes != 1 {
-				return nil, false
-			}
+			return nil, false
 		}
 		list = variables[name].value
 	}

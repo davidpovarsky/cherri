@@ -315,3 +315,31 @@ func (facts numericFacts) apply(t token) {
 		delete(facts, t.ident)
 	}
 }
+
+// Only unconditional, direct operands can justify a refusal. Keep the
+// operand's original location without moving the continuing parser.
+func flowDiagnostic(direct bool, line, column int, message string) {
+	var oldLine, oldColumn = lineIdx, lineCharIdx
+	lineIdx, lineCharIdx = line, column
+	defer func() { lineIdx, lineCharIdx = oldLine, oldColumn }()
+	if direct && groupingIdx == 0 {
+		for _, t := range tokens {
+			switch t.typeof {
+			case Conditional, Repeat, RepeatWithEach, Menu:
+				direct = false
+			}
+			if call, ok := t.value.(action); ok {
+				if terminal, _ := functionExit(call); terminal || call.ident == "runSelf" {
+					direct = false
+				}
+			}
+			if !direct {
+				break
+			}
+		}
+		if direct {
+			parserError(message)
+		}
+	}
+	parserWarning(message)
+}

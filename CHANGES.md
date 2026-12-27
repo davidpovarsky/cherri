@@ -289,3 +289,27 @@
   maps, literal zero divisors, provably invalid one-based list positions and
   duplicate decoded keys before emission. Preserve exact raw envelopes,
   numeric kinds, guarded division and list mutations.
+
+## 2026-12-27 — Third review of Legacy, V2 and Cherri 3.0
+
+- Flow checks could reject programs that return a valid value. Keep the
+  diagnostic and location as a warning when an exit, branch result,
+  declaration read, position or divisor depends on control flow or an
+  alias. Preserve direct top-level faults, structural errors and One's
+  independent rules. Keep included-file locations on 3.0 warnings.
+- Legacy now preserves Unicode braces before a name is bound, checks
+  declaration reads in decoded collections, follows immutable Boolean
+  aliases and recognizes grouped zero divisors. Preserve quoted literals,
+  native predicates and nonzero expressions. Resolve exits by native ID.
+- Raw parameters could replay an obsolete map. Use the current literal,
+  clone it before normalization and project known keys from runtime
+  replacements with a warning. Preserve exact native envelopes.
+- V2 now materializes projected implicit results and captures prior reads
+  across raw variable writes. Check statically named native exits and
+  decisive Boolean operands. Keep Math for products that can format as
+  negative zero. Preserve direct producers and evaluation order.
+- Cherri 3.0 no longer assumes a mutable list retains its initial length.
+  Preserve native writes and loop arithmetic. Keep Messages predicates
+  through import, including explicit filters. All three compilers bind
+  query questions to a Text action linked to the predicate so the Library
+  selector remains intact.

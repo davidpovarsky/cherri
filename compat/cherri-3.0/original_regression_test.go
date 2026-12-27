@@ -238,7 +238,7 @@ func TestRequiredReturnAllPaths(t *testing.T) {
 	var head = "function greet(text a = \"guest\"): text {\n"
 	var tail = "\n}\nconst x = greet()\noutput(\"{x}\")\n"
 	for _, body := range []string{`text("ignored")`, "if @a {\noutput(@a)\n}", `output(nil)`, `text("output(fake)")`, "repeat i for 0 {\noutput(@a)\n}"} {
-		rejectSource(t, head+body+tail, "output(value)")
+		warnAt(t, head+body+tail, "output(value)", "1:1")
 	}
 	for _, body := range []string{`output(@a)`, "if @a {\noutput(@a)\n}\noutput(\"no\")", "if @a {\noutput(@a)\n} else {\noutput(\"no\")\n}"} {
 		compiledActions(t, head+body+tail)
@@ -256,12 +256,17 @@ func TestProvablyInvalidOperands(t *testing.T) {
 }
 
 func TestNativeIndexRange(t *testing.T) {
-	rejectSource(t, "const pos = 0\nconst x = getListItem(list(\"a\"), pos)", "index")
+	warnAt(t, "const pos = 0\nconst x = getListItem(list(\"a\"), pos)", "index", "2:34")
 	rejectSource(t, "const x = getListItem(list(\"a\"), 2)", "index")
 	compiledActions(t, "const x = getListItem(list(\"a\"), 1)\n")
 	var source = "@a = [\"a\",\"b\"]\n"
 	for _, n := range []string{"0", "3", "-1"} {
-		rejectSource(t, source+"const x = getListItem(@a, "+n+")", "index")
+		src := source + "const x = getListItem(@a, " + n + ")"
+		if n == "3" {
+			warnAt(t, src, "index", "2:27")
+		} else {
+			rejectSource(t, src, "index")
+		}
 	}
 	compiledActions(t, source+"const a2 = getListItem(@a, 2)\n@a += \"c\"\nconst a3 = getListItem(@a, 3)\n")
 }
@@ -292,4 +297,19 @@ func checkNilFixture(t *testing.T) {
 	var source = strings.Replace(string(fixture), "getFile(nil)", `getFile("example")`, 1)
 	rejectAt(t, source, "A repeat count cannot be nil", "7:18")
 	compiledActions(t, strings.Replace(source, "repeat n for nil", "repeat n for 0", 1))
+}
+
+func warnAt(t *testing.T, src, message, location string) {
+	t.Helper()
+	var file = filepath.Join(t.TempDir(), "warning.cherri")
+	if err := os.WriteFile(file, []byte(src+"\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	var text = compileInSubprocess(t, file)
+	if !regexp.MustCompile("Warning: [^\n]*"+regexp.QuoteMeta(message)+"[^\n]*"+regexp.QuoteMeta(" ("+location+")")).MatchString(text) || strings.Contains(text, "Error: ") || strings.Contains(text, "panic:") {
+		t.Fatalf("expected warning %q at %s, got %s", message, location, text)
+	}
+	if info, err := os.Stat(strings.TrimSuffix(file, ".cherri") + unsignedEnd); err != nil || info.Size() == 0 {
+		t.Fatalf("no workflow: %v", err)
+	}
 }

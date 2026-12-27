@@ -223,6 +223,9 @@ func OuterAssignedNames(node syntax.Node) map[string]bool {
 				walk(item.BodyBlock, maps.Clone(locals))
 			}
 		case *syntax.CallExpr:
+			if name, ok := syntax.RawVariableName(value); ok && !locals[name] {
+				writes[name] = true
+			}
 			walk(value.Callee, locals)
 			walk(value.PrimaryArg, locals)
 			for _, argument := range value.NamedArgs {

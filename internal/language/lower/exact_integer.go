@@ -72,6 +72,10 @@ func (l *Lowerer) exactInteger(expr syntax.Expression, depth int) (int64, int, b
 		case syntax.TokenMinus:
 			value = left - right
 		case syntax.TokenStar:
+			// Native Math preserves negative zero when formatted as text.
+			if left == 0 && right < 0 || right == 0 && left < 0 {
+				return 0, 0, false
+			}
 			value = left * right
 		}
 	default:

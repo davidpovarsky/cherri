@@ -70,7 +70,7 @@ func (a *Analyzer) checkImplicitResults(control syntax.Statement) {
 		}
 		result, _ := tail.(*syntax.ExprStmt)
 		if result == nil {
-			a.error(CodeYieldContext, site.NodeSpan(), "each normal branch requires a result; use yield or a value-producing action")
+			a.flowDiagnostic(false, CodeYieldContext, site.NodeSpan(), "each normal branch requires a result; use yield or a value-producing action")
 			return
 		}
 		switch value := result.Expr.(type) {
@@ -78,10 +78,10 @@ func (a *Analyzer) checkImplicitResults(control syntax.Statement) {
 			if inLoop {
 				return
 			}
-			a.error(CodeYieldContext, value.NodeSpan(), "a bare value does not produce a branch result; write yield before the value")
+			a.flowDiagnostic(false, CodeYieldContext, value.NodeSpan(), "a bare value does not produce a branch result; write yield before the value")
 		case *syntax.CallExpr:
 			if action := a.resolvedActions[value]; isVoidValue(a.exprTypes[value]) && (action == nil || action.AppleIdentifier != "is.workflow.actions.output" && action.AppleIdentifier != "is.workflow.actions.exit") {
-				a.error(CodeYieldContext, value.NodeSpan(), "a Void action has no branch result; use yield with a value")
+				a.flowDiagnostic(false, CodeYieldContext, value.NodeSpan(), "a Void action has no branch result; use yield with a value")
 			}
 		}
 	})

@@ -95,15 +95,20 @@ func constantPosition(expr syntax.Expression, scope *Scope) (float64, bool) {
 
 func (a *Analyzer) checkNativeListIndex(inputs map[string]syntax.Expression, scope *Scope) {
 	index := inputs["WFItemIndex"]
+	operand := index
+	if unary, ok := operand.(*syntax.UnaryExpr); ok {
+		operand = unary.Operand
+	}
+	_, direct := operand.(*syntax.LiteralExpr)
 	n, known := constantPosition(index, scope)
 	if !known {
 		return
 	}
 	if n < 1 || n != math.Trunc(n) {
-		a.error(CodeArgumentType, index.NodeSpan(), "getListItem uses whole positions starting at 1; use list[0] for the first item by subscript")
+		a.flowDiagnostic(direct, CodeArgumentType, index.NodeSpan(), "getListItem uses whole positions starting at 1; use list[0] for the first item by subscript")
 		return
 	}
 	if list, ok := immutableLiteral(inputs["WFInput"], scope).(*syntax.ListExpr); ok && n > float64(len(list.Elements)) {
-		a.error(CodeArgumentType, index.NodeSpan(), fmt.Sprintf("getListItem starts at 1 and this list has %d items; use a subscript with ?? for a missing item", len(list.Elements)))
+		a.flowDiagnostic(direct && inputs["WFInput"] == list, CodeArgumentType, index.NodeSpan(), fmt.Sprintf("getListItem starts at 1 and this list has %d items; use a subscript with ?? for a missing item", len(list.Elements)))
 	}
 }

@@ -581,6 +581,9 @@ func argumentValue(args []actionArgument, idx int) any {
 }
 
 func paramValue(arg actionArgument, handleAs tokenType) any {
+	if text, ok := arg.value.(WFTextTokenString); ok {
+		return text
+	}
 	if arg.valueType == Nil || arg.value == nil {
 		return map[string]any{}
 	}

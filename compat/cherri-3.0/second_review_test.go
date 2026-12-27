@@ -120,7 +120,7 @@ func TestGuardedListRead(t *testing.T) {
 	const head = "const n = 0\nif "
 	const read = " {\ngetListItem(list(\"x\"),n)\n}\n"
 	for _, expr := range []string{"n == 0 && n < 1", "n > 0 || n == 0", "n == 0 || ShortcutInput"} {
-		rejectAt(t, head+expr+read, "List index starts at 1", "3:23")
+		warnAt(t, head+expr+read, "List index starts at 1", "3:23")
 	}
 	for _, expr := range []string{"n != 0 && n < 1", "n > 0 || n != 0", "n == 0 && ShortcutInput", "ShortcutInput"} {
 		a := compiledActions(t, head+expr+read)
@@ -147,7 +147,7 @@ func TestLiteralEachExit(t *testing.T) {
 	loop := requireAction(t, body[1], "repeat.each")
 	requireLink(t, list, loop["WFInput"].(plistMap)["Value"].(plistMap))
 	requireVariable(t, textRef(requireAction(t, body[2], "output")["WFOutput"], 0), "Repeat Item")
-	rejectAt(t, strings.Replace(src, `list("ok")`, "ShortcutInput", 1), "output(value)", "1:1")
+	warnAt(t, strings.Replace(src, `list("ok")`, "ShortcutInput", 1), "output(value)", "1:1")
 }
 
 func TestRunSelfOptionalInput(t *testing.T) {
@@ -219,5 +219,28 @@ output(nil)
 	if _, has := requireAction(t, a[2], "output")["WFOutput"]; has {
 		t.Fatal(a[2])
 	}
-	rejectSource(t, "function f(): text {\noutput(nil)\n}\nconst r = f()\n", "output(value)")
+	warnAt(t, "function f(): text {\noutput(nil)\n}\nconst r = f()\n", "output(value)", "1:1")
+}
+
+func TestFinderFilterRoundTrip(t *testing.T) {
+	const src = `findMessage("cat")
+findConversation("cat")
+findMessage("Library", {"compound":"any","predicates":[{"property":"subject","operator":99,"value":"cat"}]})
+`
+	var before, after = compiledActions(t, src), recompiledActions(t, src)
+	if len(before) != 3 || !reflect.DeepEqual(before, after) {
+		t.Fatalf("search changed on import: %#v -> %#v", before, after)
+	}
+}
+
+func TestFinderSetupReference(t *testing.T) {
+	for _, name := range []string{"findMessage", "findConversation"} {
+		a := compiledActions(t, "#question q \"Q\" \"test\"\n"+name+"(q)\n")
+		p := requireAction(t, a[0], "gettext")
+		if p["WFTextActionText"] != "test" || paramsOf(a[1])["WFContentItemInputParameter"] != "Library" {
+			t.Fatal(a)
+		}
+		pred := paramsOf(a[1])["WFContentItemFilter"].(plistMap)["Value"].(plistMap)["WFActionParameterFilterTemplates"].([]any)[0].(plistMap)
+		requireLink(t, p, textRef(pred["Values"].(plistMap)["String"], 0))
+	}
 }

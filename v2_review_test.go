@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/electrikmilk/cherri/internal/language/analysis"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
@@ -31,7 +32,7 @@ func reviewError(t *testing.T, src, code, fragment string) {
 
 func TestV2ReviewFunctionExit(t *testing.T) {
 	t.Run("shadowedOutput", func(t *testing.T) {
-		reviewError(t, `function output(x: Text)->Text {return x}
+		reviewWarning(t, `function output(x: Text)->Text {return x}
 function f()->Text {output("no")}
 return f()`, "E_RETURN_TYPE", "finish without a value")
 	})
@@ -50,7 +51,7 @@ return f()`, "E_RETURN_TYPE", "finish without a value")
 		t.Run(test.body, func(t *testing.T) {
 			src := "function f(n: Number) -> Text { " + test.body + " }\nreturn f(1)"
 			if test.want == "" {
-				reviewError(t, src, "E_RETURN_TYPE", "finish without a value")
+				reviewWarning(t, src, "E_RETURN_TYPE", "finish without a value")
 			} else {
 				reviewValue(t, src, test.want, "text")
 			}
@@ -228,7 +229,7 @@ return a`, tc.want, tc.kind)
 		})
 	}
 	for _, src := range []string{`let a=if true {} else { text("other") }`, `let a=if false { text("other") }`, `let a=if true { wait(1) } else { text("other") }`} {
-		t.Run(src, func(t *testing.T) { reviewError(t, src, "E_YIELD_CONTEXT", "yield") })
+		t.Run(src, func(t *testing.T) { reviewWarning(t, src, "E_YIELD_CONTEXT", "yield") })
 	}
 }
 
@@ -262,7 +263,7 @@ func TestV2ReviewIndex(t *testing.T) {
 			prefix := "return getListItem([1,2],index:"
 			src := "let i=1\nlet z=0\nlet bad=1-1\n" + prefix + index + ")"
 			start := len(prefix) + 1
-			reviewError(t, src, "E_ARGUMENT_TYPE", fmt.Sprintf(":4:%d-4:%d", start, start+len(index)))
+			reviewWarning(t, src, "E_ARGUMENT_TYPE", fmt.Sprintf(":4:%d-4:%d", start, start+len(index)))
 		})
 	}
 	reviewValue(t, `let i=1
@@ -386,7 +387,7 @@ return f()`,
 		`function f(b: Bool)->Text {if b {stop()} else {return "ok"}}
 return f(true)`,
 	} {
-		t.Run(src, func(t *testing.T) { reviewError(t, src, "E_RETURN_TYPE", "requires") })
+		t.Run(src, func(t *testing.T) { reviewWarning(t, src, "E_RETURN_TYPE", "requires") })
 	}
 	reviewValue(t, `function f()->Text {if false {stop()};output("yes")}
 return f()`, "yes", "text")
@@ -425,9 +426,9 @@ return x`, "right"},
 	} {
 		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, "text") })
 	}
-	reviewError(t, `let x=if false {text("yes")} else {}
+	reviewWarning(t, `let x=if false {text("yes")} else {}
 return x`, "E_YIELD_CONTEXT", "yield")
-	reviewError(t, `function f(b: Bool)->Text {if !b {return "ok"}}
+	reviewWarning(t, `function f(b: Bool)->Text {if !b {return "ok"}}
 return f(true)`, "E_RETURN_TYPE", "finish without a value")
 }
 func TestV2ReviewComputedLoops(t *testing.T) {
@@ -501,7 +502,9 @@ if z!=none {return z}`, "7", "number"},
 		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, tc.kind) })
 	}
 	for _, body := range []string{`text("X");wait(1)`, `text("X");if false {text("y")}`} {
-		t.Run(body, func(t *testing.T) { reviewError(t, "let a=repeat 1 {"+body+"}\nreturn a", "E_YIELD_CONTEXT", "yield") })
+		t.Run(body, func(t *testing.T) {
+			reviewWarning(t, "let a=repeat 1 {"+body+"}\nreturn a", "E_YIELD_CONTEXT", "yield")
+		})
 	}
 }
 
@@ -551,9 +554,62 @@ func TestV2ReviewExitInExpression(t *testing.T) {
 		`let x=if b {output("oops")} else {text("ok")}`,
 	} {
 		t.Run(stmt, func(t *testing.T) {
-			reviewError(t, "function f(b: Bool)->Number {"+stmt+";return 1}\nreturn f(true)", "E_RETURN_TYPE", "requires Number")
+			reviewWarning(t, "function f(b: Bool)->Number {"+stmt+";return 1}\nreturn f(true)", "E_RETURN_TYPE", "requires Number")
 		})
 	}
 	reviewValue(t, `function f()->Text {let x=if false {stop()} else {text("ok")};return "here"}
 return f()`, "here", "text")
+}
+
+func reviewWarning(t *testing.T, src, code, fragment string) {
+	t.Helper()
+	var data, err = CompileSourceToPlist("review.cherri", src+"\n")
+	if err != nil || len(data) == 0 {
+		t.Fatalf("expected a compiled workflow, got %v", err)
+	}
+	var parser = syntax.NewParser(source.NewFile("review.cherri", "review.cherri", 1, src+"\n"))
+	var analyzer = analysis.AnalyzeProgram(nil, nil, parser.ParseProgram())
+	for _, diag := range analyzer.Diagnostics() {
+		if diag.Severity == analysis.SeverityWarning && diag.Code == code && diag.Span.Start.Line > 0 && strings.Contains(fmt.Sprint(diag.Message, " ", diag.Span), fragment) {
+			return
+		}
+	}
+	t.Fatalf("missing warning %s (%s) in %v", code, fragment, analyzer.Diagnostics())
+}
+
+func TestV2ReviewThreeValues(t *testing.T) {
+	for _, tc := range []struct{ src, want, kind string }{
+		{`var d={"k":"yes"}
+let a=if true {let x=d["k"]} else {text("no")}
+return a`, "yes", "text"},
+		{`var d={"k":"yes"}
+let a=repeat 1 {let x=d["k"]}
+return a`, "yes", "text"},
+		{`var n=4
+return n+(if true {rawAction("is.workflow.actions.setvariable",{"WFVariableName":"n","WFInput":9});yield 1} else {yield 0})`, "5", "number"},
+		{`var s="A"
+return f"{s}{if true {rawAction('is.workflow.actions.setvariable', {'WFVariableName':'s','WFInput':'X'});yield "B"} else {yield "C"}}"`, "AB", "text"},
+		{`var n=4
+return n+(if true {native.action(identifier:"is.workflow.actions.setvariable",parameters:{"WFVariableName":"n","WFInput":9});yield 1} else {yield 0})`, "5", "number"},
+		{`function f(b: Bool)->Text {if true || b {return "ok"}}
+return f(false)`, "ok", "text"},
+	} {
+		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, tc.kind) })
+	}
+	for _, expr := range []string{"(1-2)*0", "0*(1-2)"} {
+		src := `return f"v={` + expr + `}"`
+		reviewValue(t, src, "v=-0", "text")
+		var math int
+		for _, act := range compileDebugFixture(t, src+"\n", false) {
+			if act.WFWorkflowActionIdentifier == "is.workflow.actions.math" {
+				math++
+			}
+		}
+		if math != 2 {
+			t.Fatalf("signed zero requires both Math actions, got %d", math)
+		}
+	}
+	for _, call := range []string{`rawAction("is.workflow.actions.output",{"WFOutput":"bad"})`, `native.action(identifier:"is.workflow.actions.output",parameters:{"WFOutput":"bad"})`} {
+		reviewWarning(t, "function f()->Number {"+call+";return 3}\nreturn f()+1", "E_RETURN_TYPE", "requires Number")
+	}
 }

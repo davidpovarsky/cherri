@@ -1144,6 +1144,22 @@ func resolveQuestionArgs(arguments []actionArgument) {
 		if question, found := questions[identifier]; found {
 			question.parameter = currentAction.definition.parameters[i].key
 			question.actionIndex = len(shortcut.WFWorkflowActions)
+			// The selector is fixed to Library. Only a Text producer has an
+			// editable parameter for the query nested inside the predicate.
+			if len(arguments) == 1 && messageSearchProperty(currentAction.identifier) != "" {
+				question.parameter = "WFTextActionText"
+				var salt = "question:" + identifier
+				var id = createUUID(&salt)
+				addStdAction("gettext", map[string]any{"UUID": id, "WFTextActionText": question.defaultValue})
+				actionIndex++
+				arguments[i] = actionArgument{valueType: String, value: WFTextTokenString{
+					WFSerializationType: "WFTextTokenString",
+					Value: WFTextTokenStringValue{String: ObjectReplaceCharStr, AttachmentsByRange: map[string]Value{
+						"{0, 1}": {Type: "ActionOutput", OutputUUID: id, OutputName: "Text"},
+					}},
+				}}
+				continue
+			}
 			if question.defaultValue != "" {
 				arguments[i].value = question.defaultValue
 			} else {

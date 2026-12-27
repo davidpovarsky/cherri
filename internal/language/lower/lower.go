@@ -1855,9 +1855,13 @@ func (l *Lowerer) lowerBindingNamed(source *syntax.BindingStmt, name string) err
 		// A final alias can reuse an older action or a global without emitting
 		// an action of its own. Make the selected value the block output.
 		if token, ok := val.(*ir.AttachmentToken); ok && l.implicitResults[source] &&
-			token.Type != "Variable" && token.Type != "Clipboard" &&
+			(token.Type != "Variable" && token.Type != "Clipboard" || len(token.Aggrandizements) != 0) &&
 			(token.OutputUUID == "" || token.OutputUUID != l.lastEmittedOutputUUID || len(token.Aggrandizements) != 0) {
-			l.captureCallReference(token)
+			if token.Type == "Clipboard" {
+				captured := l.captureClipboardBinding(b.Name, token)
+				token = &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: captured.OutputUUID, Aggrandizements: token.Aggrandizements}
+			}
+			val = l.captureCallReference(token)
 		}
 		effOutName := l.effectiveOutputName(b.Name)
 		// let captures the value at this source point.
@@ -6215,6 +6219,14 @@ func (l *Lowerer) lowerCallArguments(call *syntax.CallExpr, pageCallback *backen
 			}
 		}
 
+		if len(setupArguments) == 1 && len(callArgs) == 1 && (actionName == "findMessage" || actionName == "findConversation") {
+			var ref, err = l.materializeSetupQuery(setupArguments[0].name, callArgs[0])
+			if err != nil {
+				return nil, err
+			}
+			callArgs[0].Value = l.toSemanticValue(ref)
+			setupArguments = nil
+		}
 		outputName := l.currentBindingName
 		var outputUUID string
 		if outputName != "" || (!prevInExprStmt && actionSchema.OutputTypeName != "" && actionSchema.OutputTypeName != "Void") {

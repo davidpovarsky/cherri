@@ -143,7 +143,9 @@ func generateActions() {
 	if uuids == nil {
 		uuids = make(map[string]string)
 	}
-	for _, t := range tokens {
+	defer func() { legacyEmissionIndex = 0 }()
+	for i, t := range tokens {
+		legacyEmissionIndex = i + 1
 		switch t.typeof {
 		case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
 			makeVariableAction(&t)
@@ -978,7 +980,7 @@ var collectInlineVarRegex = regexp.MustCompile(`\{@?(` + legacyInlineIdentifier 
 func collectInlineVariables(str *string) (noVarString string) {
 	noVarString = collectInlineVarRegex.ReplaceAllStringFunc(*str, func(hole string) string {
 		var match = collectInlineVarRegex.FindStringSubmatch(hole)
-		if legacyLiteralBraces(match[1]) {
+		if legacyLiteralBraces(match[1]) || legacyEmissionIndex > 0 && legacyEmissionIndex <= legacyLiteralUntil[match[1]] {
 			return hole
 		}
 		var attachmentVar attachmentVariable

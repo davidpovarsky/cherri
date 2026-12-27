@@ -48,6 +48,7 @@ func defineRawAction() {
 			if !ok {
 				exit("rawAction parameters must be a dictionary. Use {} or omit the second argument.")
 			}
+			params = deepClonePlistMap(params)
 			handleRawParams(params)
 
 			return params
@@ -139,6 +140,8 @@ func normalizeRawActionParamValue(value any) any {
 	}
 
 	switch v := value.(type) {
+	case varValue:
+		return variableValue(v)
 	case string:
 		if !strings.ContainsAny(v, "{}") {
 			return value
@@ -277,4 +280,25 @@ func rawActionJSONNumbers(value any) any {
 	default:
 		return value
 	}
+}
+
+// Raw action keys are compile-time metadata. Snapshot the current literal,
+// or read the declared fields from the actual runtime dictionary after a write.
+func legacyRawParameters(arg actionArgument) actionArgument {
+	var ref, _ = argAsVarValue(arg)
+	var name, _ = ref.value.(string)
+	var known = legacyKnownArgument(arg)
+	if _, ok := known.value.(map[string]any); ok {
+		return known
+	}
+	var fields, _ = getArgValue(arg).(map[string]any)
+	if fields == nil || ref.getAs != "" || ref.coerce != "" {
+		parserError("rawAction parameters need a literal dictionary. Use {} or omit the second argument.")
+	}
+	var params = make(map[string]any, len(fields))
+	for key := range fields {
+		params[key] = varValue{value: name, valueType: Dict, getAs: key}
+	}
+	legacyFlowDiagnostic(false, "rawAction parameters need a literal dictionary. Use {} or omit the second argument.")
+	return actionArgument{valueType: Dict, value: params}
 }

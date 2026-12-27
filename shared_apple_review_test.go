@@ -329,3 +329,37 @@ func appleReviewExamples() []appleReviewCase {
 	}
 	return cases
 }
+
+func TestFinderSetupQuestionTarget(t *testing.T) {
+	for _, name := range []string{"findMessage", "findConversation"} {
+		for mode, header := range map[string]string{
+			"legacy": "#include 'actions/sharing'\n#question q \"Q\" \"test\"\n",
+			"v2":     "setup q: Text {prompt:\"Q\" default:\"test\"}\n",
+		} {
+			var result = compileForMobileMode(header+name+"(q)\n", "Search", mode, false)
+			if !result.OK {
+				t.Fatal(name, mode, result.Error)
+			}
+			var raw, err = base64.StdEncoding.DecodeString(result.PlistBase64)
+			if err != nil {
+				t.Fatal(err)
+			}
+			workflow, err := decodeShortcutRawMap(raw)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = p15SetupQuestionError(workflow, "Q", "is.workflow.actions.gettext", "WFTextActionText", "test"); err != nil {
+				t.Fatal(name, mode, err)
+			}
+			var actions = workflow["WFWorkflowActions"].([]any)
+			var params = actions[1].(map[string]any)["WFWorkflowActionParameters"].(map[string]any)
+			var pred = params["WFContentItemFilter"].(map[string]any)["Value"].(map[string]any)["WFActionParameterFilterTemplates"].([]any)[0].(map[string]any)
+			var text = pred["Values"].(map[string]any)["String"].(map[string]any)["Value"].(map[string]any)
+			var link = text["attachmentsByRange"].(map[string]any)["{0, 1}"].(map[string]any)
+			var id = actions[0].(map[string]any)["WFWorkflowActionParameters"].(map[string]any)["UUID"]
+			if params["WFContentItemInputParameter"] != "Library" || text["string"] != "\uFFFC" || id == nil || link["OutputUUID"] != id {
+				t.Fatal(actions)
+			}
+		}
+	}
+}
