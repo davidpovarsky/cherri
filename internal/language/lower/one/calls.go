@@ -140,12 +140,17 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 			}
 			continue
 		}
-		if !filter && (slices.Contains(r.View.Materialize, p.Label) || b.ParameterRequiresReference(p.Codec, p.WireKey, p.AcceptedForms, v.Kind == b.ValTextSegments) || v.Kind == b.ValList || v.Kind == b.ValDict && p.TypeName == "AnyContent") {
+		if !filter && !(p.RawType == "color" && v.Kind == b.ValRawNative) && (slices.Contains(r.View.Materialize, p.Label) || b.ParameterRequiresReference(p.Codec, p.WireKey, p.AcceptedForms, v.Kind == b.ValTextSegments) || v.Kind == b.ValList || v.Kind == b.ValDict && p.TypeName == "AnyContent") {
 			v = l.material(v)
 		}
 		call.Arguments = append(call.Arguments, b.CallArgument{StaticType: l.Types[n].Name, ParameterID: p.ID, Position: k, Value: v})
 	}
 	for k, p := range r.Action.Parameters {
+		// The native travel action represents an omitted start explicitly.
+		// Keep the 3.0 marker without evaluating a second location action.
+		if r.Name == "getTravelTime" && p.WireKey == "WFGetDirectionsCustomLocation" && !slices.Contains(r.Slots, k) {
+			call.Arguments = append(call.Arguments, b.CallArgument{ParameterID: p.ID, Position: k, StaticType: p.TypeName, Value: val{Kind: b.ValRawNative, RawNativeVal: params{"isCurrentLocation": true}}})
+		}
 		if def, ok := r.View.Defaults[p.Label]; ok && !slices.Contains(r.Slots, k) {
 			call.Arguments = append(call.Arguments, b.CallArgument{ParameterID: p.ID, Position: k, StaticType: p.TypeName, Value: boolean(def)})
 		}

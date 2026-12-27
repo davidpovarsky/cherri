@@ -49,7 +49,9 @@ type Mock struct {
 }
 
 func (m Mock) matches(action Action, name string, line int) bool {
-	return m.Action == name || m.Action == action.Identifier || m.Action == action.short() ||
+	// Native short identifiers also appear as camelCase in older scenarios
+	// (downloadURL for downloadurl). Keep variant names exact.
+	return m.Action == name || m.Action == action.Identifier || strings.EqualFold(m.Action, action.short()) ||
 		m.Action == strconv.Itoa(action.Index+1) || line > 0 && m.Action == "line:"+strconv.Itoa(line) ||
 		action.name() != "" && m.Action == action.name()
 }
@@ -246,8 +248,8 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 		if len(run.Shown) > 60 {
 			run.Shown = append(run.Shown[:60:60], fmt.Sprintf("… and %d more", len(e.shown)-60))
 		}
-		if len(e.output) > 0 {
-			run.OutputType = kindOf(e.output)
+		if len(e.output) > 0 || e.outputList {
+			run.Output, run.OutputType = describeOutput(e.output, e.outputList)
 		}
 		for index := range run.Effects {
 			run.Effects[index].Line = options.Lines[run.Effects[index].Action]

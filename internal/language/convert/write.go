@@ -40,6 +40,9 @@ func (d Draft) Original(line int) int {
 type writer struct {
 	Draft
 	input              string
+	original3          bool
+	fields             map[string]string
+	setterModes        map[string]string
 	copies             map[string]*s.CopyBlockStmt
 	outer              *s.CallExpr
 	serial             int
@@ -72,7 +75,10 @@ func Write(path, text string, id edition.ID, doc map[string]any) (d Draft, err e
 		}
 	}()
 	w := writer{input: text, legacy: id != edition.V2, reg: schema.DefaultRegistry(), facts: map[source.Span]types.Type{}, functions: map[string]*s.FunctionDecl{}, names: map[string]string{}, zero: map[string]bool{}}
+	w.original3 = id == edition.Original
 	if w.legacy {
+		w.fields = classicFields(doc)
+		w.setterModes = classicModes(doc)
 		adapted, diags, e := migrate.ForOne(text, &w.origins)
 		if e != nil {
 			return d, Problem{diags[0].Line, diags[0].Message}

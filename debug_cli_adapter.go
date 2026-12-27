@@ -285,7 +285,14 @@ func compileLegacyForDebug(path string, profile BuildProfile) ([]byte, error) {
 	return data, nil
 }
 
-type debugCatalogEntry struct{ name, outputType string }
+type debugVariant struct {
+	name, outputType string
+	fixed            map[string]any
+}
+type debugCatalogEntry struct {
+	name, outputType string
+	variants         []debugVariant
+}
 
 // debugCatalog reads the compiler's own action definitions, so a new action is
 // known to the debugger as soon as it is added to the shared catalog.
@@ -307,14 +314,10 @@ func newDebugCatalog() debugCatalog {
 			continue
 		}
 		var identifier = catalogShortcutIdentifier(name, definition)
-		var current, exists = catalog[identifier]
-		// Several definitions share one native action; the shortest name is the
-		// general one (text over textFromFile), and ties stay alphabetical.
-		if !exists || len(name) < len(current.name) || len(name) == len(current.name) && name < current.name {
-			current.name = name
-		}
-		if current.outputType == "" {
-			current.outputType = string(definition.outputType)
+		current := catalog[identifier]
+		current.variants = append(current.variants, debugVariant{name, string(definition.outputType), definition.appendParams})
+		if len(definition.appendParams) == 0 && (current.name == "" || len(name) < len(current.name)) {
+			current.name, current.outputType = name, string(definition.outputType)
 		}
 		catalog[identifier] = current
 	}
@@ -338,3 +341,27 @@ var debugStructuralNames = map[string]string{"conditional": "if", "repeat.count"
 func (c debugCatalog) Known(identifier string) bool        { _, ok := c[identifier]; return ok }
 func (c debugCatalog) Name(identifier string) string       { return c[identifier].name }
 func (c debugCatalog) OutputType(identifier string) string { return c[identifier].outputType }
+
+// Prefer the most specific matching fixed parameters. Variants arrive in
+// name order, so equal specificity and length have deterministic ties.
+func (c debugCatalog) Variant(id string, params map[string]any) (string, string) {
+	entry := c[id]
+	if _, structural := debugStructuralNames[strings.TrimPrefix(id, "is.workflow.actions.")]; structural {
+		return entry.name, entry.outputType
+	}
+	var best debugVariant
+	for _, v := range entry.variants {
+		ok := true
+		for k, val := range v.fixed {
+			actual, present := params[k]
+			if !present || !plistCanonicalEqual(val, actual) {
+				ok = false
+				break
+			}
+		}
+		if ok && (best.name == "" || len(best.fixed) < len(v.fixed) || len(best.fixed) == len(v.fixed) && len(best.name) > len(v.name)) {
+			best = v
+		}
+	}
+	return best.name, best.outputType
+}

@@ -25,6 +25,9 @@ func member(value string) string {
 
 func (c *check) argument(n s.Node, p schema.ParameterSchema) Type {
 	w := typ(p.TypeName)
+	if p.RawType == "color" {
+		w = typ("Color")
+	}
 	if p.Variadic {
 		w = list(w, -1)
 	}
@@ -100,7 +103,7 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 			}
 			return t.Present()
 		}
-		if name == "empty" && (t.Optional || !slices.Contains([]string{"Text", "List", "Map", "Record"}, t.Name)) {
+		if name == "empty" && (t.Optional || !slices.Contains([]string{"Text", "List", "Map", "Record"}, t.PayloadName())) {
 			fail(arg(0), "EMPTY", "Use empty on present text, lists or objects.")
 		}
 		return typ("Bool")
@@ -225,6 +228,20 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 			first = t
 		}
 	}
+	if item, slot := r.View.PickerItem(); slot >= 0 {
+		for i, k := range r.Slots {
+			if k == slot {
+				multiple, known := c.Literals[arg(i)].(bool)
+				if !known {
+					return typ("AnyContent")
+				}
+				if multiple {
+					return list(typ(item), -1)
+				}
+			}
+		}
+		return typ(item)
+	}
 	var pageResult Type
 	if name == "paginate" || name == "cache" {
 		options := map[string]any{}
@@ -338,6 +355,14 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		if name == "getFirstItem" || name == "getLastItem" || name == "getRandomItem" {
 			if first.Name != "List" {
 				fail(x, "TYPE", "Pass a list.")
+			}
+			if len(first.Rows) > 0 {
+				if name == "getFirstItem" {
+					return first.Rows[0]
+				}
+				if name == "getLastItem" {
+					return first.Rows[len(first.Rows)-1]
+				}
 			}
 			if first.Length > 0 {
 				return *first.Elem

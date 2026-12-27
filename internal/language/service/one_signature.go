@@ -105,6 +105,12 @@ func oneCatalogSignature(reg *schema.Registry, name string) (oneSignature, bool)
 	}
 	sig.operations = view.Operations
 	sig.result = act.OutputTypeName
+	if item, _ := view.PickerItem(); item != "" {
+		sig.result = item + " | List<" + item + "> with selectMultiple: true"
+	}
+	if view.OmitDestination != "" {
+		sig.description = "Omit the destination to prompt when run."
+	}
 	switch act.AppleIdentifier {
 	case "is.workflow.actions.text.split", "is.workflow.actions.text.match":
 		sig.result = "List<Text>"
@@ -116,12 +122,18 @@ func oneCatalogSignature(reg *schema.Registry, name string) (oneSignature, bool)
 	if name == "output" || name == "stop" {
 		sig.result = "Void"
 	}
-	sig.description = act.Docs.Description
+	sig.description = strings.TrimSpace(sig.description + " " + act.Docs.Description)
 	if len(view.Operations) > 0 {
 		sig.description = "Use adjustDate(date, add: 1, unit: .days) or adjustDate(date, subtract: qty(1, \"hr\")).\n" + sig.description
 	}
 	for i, p := range act.Parameters {
 		param := oneParam{label: view.Labels[i], typ: p.TypeName, optional: !view.Required[i], positional: i == view.Primary}
+		if view.OmitDestination != "" && param.label == "to" {
+			param.optional = true
+		}
+		if p.RawType == "color" {
+			param.typ = "Color"
+		}
 		if p.Label == "operation" && len(view.Operations) > 0 {
 			for _, op := range view.Operations {
 				sig.aliases[op] = param.label

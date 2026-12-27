@@ -98,6 +98,13 @@ func (l *lowerer) optionalText(v val) condition {
 // A Repeat result flattens lists. A dictionary cell retains the boundary of
 // each produced list, including a single item and an empty sequence.
 func (l *lowerer) cell(v val) val {
+	// A raw array inside a dictionary would bypass the row encoder.
+	for _, item := range v.ListVal {
+		if item.Kind == b.ValList {
+			v = l.material(v)
+			break
+		}
+	}
 	if v.Ref != nil {
 		v.ReferenceFieldKind = b.ReferenceFieldList
 	}
@@ -158,4 +165,37 @@ func simpleSplitSize(text, sep string) int {
 		return 0
 	}
 	return strings.Count(text, sep) + 1
+}
+
+func (l *lowerer) emptyFallback(x *s.Binding) bool {
+	if x.Kind.Text != "const" {
+		return false
+	}
+	switch v := x.Value.(type) {
+	case *s.List:
+		if len(v.Elements) != 0 {
+			return false
+		}
+	case *s.Map:
+		if len(v.Pairs) != 0 {
+			return false
+		}
+	default:
+		return false
+	}
+	uses := 0
+	for _, key := range l.Symbols {
+		if key == x.Name {
+			uses++
+		}
+	}
+	if uses != 1 {
+		return false
+	}
+	for n := range l.Types {
+		if op, ok := n.(*s.Binary); ok && op.Op.Text == "??" && l.Symbols[op.Left] == x.Name {
+			return true
+		}
+	}
+	return false
 }
