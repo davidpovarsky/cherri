@@ -78,6 +78,7 @@ func initParse() {
 		fmt.Printf("Parsing %s...\n", filename)
 	}
 	variables = make(map[string]varValue)
+	legacyDeclarations = make(map[string]bool)
 	questions = make(map[string]*question)
 	controlFlowGroups = make(map[int]controlFlowGroup)
 	definitions = make(map[string]any)
@@ -101,6 +102,7 @@ func initParse() {
 	for char != -1 {
 		parse()
 	}
+	checkLegacyFunctionOutputs()
 	if args.Using("debug") {
 		printParsingDebug()
 	}
@@ -347,6 +349,13 @@ func collectVariableValue(constant bool, valueType *tokenType, value *any) {
 		parserError(fmt.Sprintf("Illegal reference to import question '%s'. Shortcuts does not support import questions as variable values.", *value))
 	}
 
+	if constant && *valueType == Nil {
+		parserError("A constant needs a value. Use @name = nil to clear a variable, or assign the fallback value directly.")
+	}
+	if constant && *valueType == Arr {
+		parserError("Type array values cannot be constants. Use @name = [...] or const name = list(...).")
+	}
+
 	var aheadOfValue = lookAheadUntil('\n')
 	if strings.Contains(aheadOfValue, "//") || strings.Contains(aheadOfValue, "/*") {
 		return
@@ -354,9 +363,6 @@ func collectVariableValue(constant bool, valueType *tokenType, value *any) {
 	if containsExpressionTokens(aheadOfValue) {
 		collectExpression(valueType, value)
 		return
-	}
-	if constant && *valueType == Arr {
-		parserError(fmt.Sprintf("Type %v values cannot be constants.", *valueType))
 	}
 }
 
@@ -377,23 +383,14 @@ func collectExpression(valueType *tokenType, value *any) {
 	}
 }
 
+var legacyZeroDivisor = regexp.MustCompile(`^/[ \t]*[+-]?(?:0+(?:\.0*)?|\.0+)(?:[ \t)]|[-+*/%]|$)`)
+
 func collectExpressionValue(value *any) {
 	switch char {
-	case ' ':
-		fallthrough
-	case '+':
-		fallthrough
-	case '-':
-		fallthrough
-	case '*':
-		fallthrough
-	case '/':
-		fallthrough
-	case '%':
-		fallthrough
-	case '(':
-		fallthrough
-	case ')':
+	case ' ', '+', '-', '*', '/', '%', '(', ')':
+		if char == '/' && legacyZeroDivisor.MatchString(lookAheadUntil('\n')) {
+			parserError("Division by zero. Use a nonzero divisor or guard the calculation with if.")
+		}
 		*value = fmt.Sprintf("%s%c", *value, char)
 		advance()
 		return
@@ -589,7 +586,21 @@ func collectActionValue(valueType *tokenType, value *any, until rune) {
 	*value = collectAction(&identifier, until, callStart)
 }
 
-var checkInlineVarRegex = regexp.MustCompile(`\{(@?[a-zA-Z_][a-zA-Z0-9_]*)(?:\['(.*?)'])?(?:\.(.*?))?}`)
+const legacyInlineIdentifier = `[\p{L}_][\p{L}\p{Nd}_]*`
+const legacyInlineSuffix = `(?:\['(.*?)'])?(?:\.(.*?))?}`
+
+var checkInlineVarRegex = regexp.MustCompile(`\{(@?` + legacyInlineIdentifier + `)` + legacyInlineSuffix)
+
+// Unbound non-ASCII braces were literal text before Unicode references.
+// A known name is required before giving that text interpolation semantics.
+func legacyLiteralBraces(name string) bool {
+	if len(name) == utf8.RuneCountInString(name) {
+		return false
+	}
+	name = strings.TrimPrefix(name, "@")
+	_, bound := variables[name]
+	return !bound && uuids[name] == "" && !importedSymbolIsVariable[name]
+}
 
 func checkInlineVars(value *string) {
 	var matches = checkInlineVarRegex.FindAllStringSubmatch(*value, -1)
@@ -602,6 +613,10 @@ func checkInlineVars(value *string) {
 			continue
 		}
 		var identifier = match[1]
+		if legacyLiteralBraces(identifier) {
+			continue
+		}
+		checkLegacyDeclaredRead(strings.TrimPrefix(identifier, "@"))
 
 		if startsWith(Ask, identifier) {
 			identifier = Ask
@@ -670,6 +685,7 @@ func collectReference(valueType *tokenType, value *any, until *rune, variable bo
 		}
 	} else {
 		reference = strings.TrimPrefix(reference, "@")
+		checkLegacyDeclaredRead(reference)
 		if !validVariableReference(&reference) {
 			parserError(fmt.Sprintf("Undefined variable reference '%s'", reference))
 		}
@@ -906,6 +922,9 @@ func collectMultilineComment(comment *strings.Builder) {
 func collectVariable(constant bool) {
 	reachable()
 
+	if unicode.IsDigit(char) {
+		parserError("Start an identifier with a letter or underscore, for example x2.")
+	}
 	var identifier = collectIdentifier()
 	availableIdentifierWithShadow(&identifier, legacyScopedMayShadow(identifier, constant))
 
@@ -921,6 +940,9 @@ func collectVariable(constant bool) {
 		}
 
 		collectVariableValue(constant, &valueType, &value)
+		if varType == DivideBy && (value == 0 || value == float64(0)) {
+			parserError("Division by zero. Use a nonzero divisor or guard the calculation with if.")
+		}
 
 		if valueType == Variable && value.(varValue).value == "Ask" {
 			parserError("Ask global cannot be used as a variable value.")
@@ -1543,29 +1565,25 @@ func convertFilterPrefix(filterPrefix int) string {
 }
 
 func collectConditional() (conditional condition) {
-	defer func() { conditional = normalizeLegacySelectedCondition(conditional) }()
-	if consumeFuncPrefix("isTrue") {
-		conditional.condition = conditions[Is]
-		for char == ' ' || char == '\t' {
-			advance()
+	var booleanHelper bool
+	defer func() {
+		if booleanHelper && len(conditional.arguments) == 1 {
+			// Literal Bool bindings are Number actions. Native Boolean outputs
+			// and explicit Boolean coercions use operand-free predicates.
+			var ref = legacyConditionalReference(conditional.arguments)
+			if ref.coerce == "" && ref.getAs == "" && variables[fmt.Sprint(ref.value)].valueType == Bool {
+				conditional.arguments = append(conditional.arguments, actionArgument{valueType: Bool, value: true})
+			}
 		}
-		var variableOneType tokenType
-		var variableOneValue any
-		collectLegacyConditionalValue(&variableOneType, &variableOneValue, ')')
-		for char == ' ' || char == '\t' {
-			advance()
-		}
-		advanceUntil(')')
-		advance()
-		skipWhitespace()
-		conditional.arguments = append(conditional.arguments, materializeLegacyConditionalInput(actionArgument{
-			valueType: variableOneType,
-			value:     variableOneValue,
-		}))
-		return
-	}
-	if consumeFuncPrefix("isFalse") {
+		conditional = normalizeLegacySelectedCondition(conditional)
+	}()
+	var positive = consumeFuncPrefix("isTrue")
+	if positive || consumeFuncPrefix("isFalse") {
+		booleanHelper = true
 		conditional.condition = conditions[Not]
+		if positive {
+			conditional.condition = conditions[Is]
+		}
 		for char == ' ' || char == '\t' {
 			advance()
 		}
@@ -1612,8 +1630,10 @@ func collectConditional() (conditional condition) {
 		if condition, found := conditions[collectConditionalToken]; found {
 			conditional.condition = condition
 		} else if collectConditionalToken == IsTrue {
+			booleanHelper = true
 			conditional.condition = conditions[Is]
 		} else if collectConditionalToken == IsFalse {
+			booleanHelper = true
 			conditional.condition = conditions[Not]
 		} else {
 			parserError(fmt.Sprintf("Invalid conditional '%s'", collectConditional))
@@ -2149,6 +2169,7 @@ func collectArray() (array interface{}) {
 	if char == -1 {
 		parserError("JSON array error: unterminated array literal")
 	}
+	checkLegacyLiteralKeys("["+contents.String()+"]", idx+1)
 	var rawJSON = "{\"array\":[" + contents.String() + "]}"
 	if err := json.Unmarshal([]byte(rawJSON), &array); err != nil {
 		if args.Using("debug") {
@@ -2169,6 +2190,7 @@ func collectDictionary() (dictionary interface{}) {
 		return map[string]interface{}{}
 	}
 	var rawJSON = "{" + collectObject() + "}"
+	checkLegacyLiteralKeys(rawJSON, idx)
 	if args.Using("debug") {
 		fmt.Println(ansi("\n\n### COLLECTED DICTIONARY ###", bold))
 		fmt.Println(rawJSON)
@@ -2290,6 +2312,11 @@ func collectAction(identifier *string, until rune, callStart int) (value action)
 	currentAction.arguments = arguments
 
 	if *identifier == "rawAction" {
+		if len(arguments) > 1 && arguments[1].valueType == Variable {
+			if _, ok := getArgValue(arguments[1]).(map[string]any); !ok {
+				parserError("rawAction parameters need a literal dictionary. Use {} or omit the second argument.")
+			}
+		}
 		for _, arg := range arguments {
 			var dict map[string]interface{}
 			switch v := arg.value.(type) {
@@ -2324,6 +2351,9 @@ func collectAction(identifier *string, until rune, callStart int) (value action)
 	arguments, selected := prepareLegacySelectedCall(*identifier, arguments)
 	currentAction.arguments = arguments
 	checkAction()
+	if *identifier == "getListItem" && len(arguments) == 2 {
+		checkLegacyListIndex(arguments[0], arguments[1])
+	}
 	value = makeActionValue(*identifier, arguments)
 	if capturePreview && selected == nil {
 		value.previewSourceOrigin = legacyPreviewParsedCall(callStart, callEnd, argumentSpans)

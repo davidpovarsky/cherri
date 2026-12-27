@@ -183,10 +183,13 @@ func makeVariableReferenceString(value varValue) string {
 	var identifier strings.Builder
 	identifier.WriteString(value.value.(string))
 
+	if value.coerceFirst && value.coerce != "" {
+		identifier.WriteString("." + value.coerce)
+	}
 	if value.getAs != "" {
 		identifier.WriteString(fmt.Sprintf("['%s']", value.getAs))
 	}
-	if value.coerce != "" {
+	if !value.coerceFirst && value.coerce != "" {
 		identifier.WriteString(fmt.Sprintf(".%s", value.coerce))
 	}
 
