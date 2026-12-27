@@ -18,6 +18,7 @@ const (
 
 // CompileOptions is explicit per compilation so library clients do not inherit CLI state.
 type CompileOptions struct {
+	reportWarnings bool
 	// DeriveUUIDs makes generated identities reproducible within this workflow.
 	// Imported explicit identities are preserved in either mode.
 	DeriveUUIDs    bool

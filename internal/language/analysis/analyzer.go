@@ -91,6 +91,7 @@ func (s *Scope) LookupLocal(name string) (*Symbol, bool) {
 
 // Analyzer performs semantic analysis on a parsed Program.
 type Analyzer struct {
+	straightLine           bool
 	editorContextsEnabled  bool
 	editorCalls            map[*syntax.CallExpr]*editorCallFacts
 	editorArguments        map[syntax.Expression]editorArgumentOwner
@@ -297,6 +298,16 @@ func (a *Analyzer) error(code string, span source.Span, msg string) {
 		Span:     span,
 		Message:  msg,
 	})
+}
+
+// A path or a tracked value can justify advice, but only a direct fault
+// in the unconditional top-level prefix can stop compilation.
+func (a *Analyzer) flowDiagnostic(direct bool, code string, span source.Span, msg string) {
+	if direct && a.straightLine {
+		a.error(code, span, msg)
+	} else {
+		a.warn(code, span, msg)
+	}
 }
 
 func (a *Analyzer) warn(code string, span source.Span, msg string) {
@@ -584,6 +595,7 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	}
 
 	// Pass 3: Analyze top-level statements
+	a.straightLine = true
 	a.predefineImportProvenanceSymbols(prog.Statements, scope)
 	for _, stmt := range prog.Statements {
 		a.analyzeStatement(stmt, scope)
@@ -852,15 +864,16 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 		if expected != nil && !isVoidValue(expected) && !types.MayBeAbsent(expected) {
 			facts := a.completion
 			facts.Terminates = func(call *syntax.CallExpr) bool {
-				action := a.resolvedActions[call]
-				if action == nil {
-					return false
+				id, value := syntax.NativeCallField(call, "WFOutput")
+				var fixed bool
+				if action := a.resolvedActions[call]; action != nil {
+					id, value = action.AppleIdentifier, a.outputValues[call]
+					_, fixed = action.StaticParameters["WFOutput"].(string)
 				}
-				switch action.AppleIdentifier {
+				switch id {
 				case "is.workflow.actions.output":
-					value := a.outputValues[call]
 					actual := a.exprTypes[value]
-					if _, fixed := action.StaticParameters["WFOutput"].(string); fixed {
+					if fixed {
 						actual = types.Text
 					}
 					if actual != nil && a.optionalAssignmentHasEvidence(actual, expected, value) {
@@ -870,11 +883,11 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 				default:
 					return false
 				}
-				a.error(CodeReturnType, call.Span, fmt.Sprintf("function %q requires %s on this exit; use return with a compatible value", fn.Name, expected))
+				a.flowDiagnostic(false, CodeReturnType, call.Span, fmt.Sprintf("function %q requires %s on this exit; use return with a compatible value", fn.Name, expected))
 				return true
 			}
 			if facts.MayContinue(fn.Body) {
-				a.error(CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
+				a.flowDiagnostic(false, CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
 			}
 		}
 	}
@@ -909,6 +922,12 @@ func isConditionTypeAllowed(t types.Type) bool {
 }
 
 func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
+	switch stmt.(type) {
+	case *syntax.IfStmt, *syntax.RepeatStmt, *syntax.ForStmt, *syntax.MenuStmt:
+		a.straightLine = false
+	case *syntax.ReturnStmt:
+		defer func() { a.straightLine = false }()
+	}
 	switch s := stmt.(type) {
 	case *syntax.BindingStmt:
 		diagnosticStart := len(a.diagnostics)
@@ -1565,6 +1584,7 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		var rightType types.Type
 		if e.Op == syntax.TokenAnd || e.Op == syntax.TokenOr {
 			a.completion.Origins[e.Left] = immutableLiteral(e.Left, scope)
+			a.straightLine = false
 			rightType = a.analyzeLogicalRight(e, scope)
 		} else {
 			rightType = a.analyzeExpression(e.Right, scope)
@@ -1740,6 +1760,7 @@ func (a *Analyzer) analyzeCall(call *syntax.CallExpr, scope *Scope) types.Type {
 	delete(a.nativeReferenceCalls, call)
 	delete(a.resolvedActions, call)
 	if call.Block != nil {
+		a.straightLine = false
 		return a.analyzeScopedBlockCall(call, scope)
 	}
 	if name, ok := call.Callee.(*syntax.IdentExpr); ok {
@@ -1748,7 +1769,18 @@ func (a *Analyzer) analyzeCall(call *syntax.CallExpr, scope *Scope) types.Type {
 			return types.Unknown
 		}
 	}
-	return a.analyzeCallArguments(call, scope)
+	result := a.analyzeCallArguments(call, scope)
+	id, _ := syntax.NativeCallField(call, "")
+	if action := a.resolvedActions[call]; action != nil {
+		id = action.AppleIdentifier
+	}
+	if name, ok := call.Callee.(*syntax.IdentExpr); ok && a.userFunctions[name.Name] {
+		a.straightLine = false
+	}
+	if id == "is.workflow.actions.output" || id == "is.workflow.actions.exit" || id == "is.workflow.actions.runworkflow" {
+		a.straightLine = false
+	}
+	return result
 }
 
 // Bind the original call identity for both ordinary calls and compiler-owned

@@ -175,7 +175,7 @@ show("{r}")
 	}
 	compiledActions(t, "function unused(): text {\ntext(\"hey\")\n}\nshow(\"unused()\")\n")
 	for _, bad := range []string{"if @arg {\nstop()\n}\noutput(\"yes\")", "halt()\noutput(\"yes\")", "repeat i for ShortcutInput {\nfinish(\"yes\")\n}", "// output(fake)\ntext(\"hi\")", "comment('x')\nif @arg {\noutput(@arg)\n}"} {
-		rejectAt(t, alias+head+bad+tail, "output(value)", "3:1")
+		warnAt(t, alias+head+bad+tail, "output(value)", "3:1")
 	}
 }
 
@@ -206,7 +206,13 @@ const r = readItem(list("x"), 0)`, "List index", "5:31"},
 		"body":        {"function g(): text {\nconst x = 3 / 0\noutput(\"{x}\")\n}\nconst v = g()", "Division by zero", "2:15"},
 		"nested hole": {"show(\"a {\n{Clipboard}\")", "Unclosed interpolation", "1:9"},
 	} {
-		t.Run(name, func(t *testing.T) { rejectAt(t, test[0], test[1], test[2]) })
+		t.Run(name, func(t *testing.T) {
+			if name == "body" || name == "reachable" || name == "end" {
+				warnAt(t, test[0], test[1], test[2])
+			} else {
+				rejectAt(t, test[0], test[1], test[2])
+			}
+		})
 	}
 	compiledActions(t, "@a = 5\n@a /= (0 + 2)\nconst b = 1 / (0 + 2)\n")
 	compiledActions(t, "const idx = 0\nif idx == 0 {\nshow(\"cancel\")\n} else {\nconst v = getListItem(list(\"a\"),idx)\nshow(\"{v}\")\n}\n")
@@ -335,7 +341,9 @@ func TestIncludedFunctionLocation(t *testing.T) {
 		if err := os.WriteFile(helper, []byte("// start\nfunction f(): text {\n"+tc[0]+"\n}\n"), 0600); err != nil {
 			t.Fatal(err)
 		}
-		if msg := compileInSubprocess(t, main); !strings.Contains(msg, " ("+tc[1]+")\nFile: "+filepath.ToSlash(helper)+"\n") {
+		// Continuing beyond the warning also exposes the existing duplicate
+		// constant in the second input. That independent error must remain.
+		if msg := compileInSubprocess(t, main); strings.Contains(msg, "Cannot redefine constant 'x'") != (tc[1] == "3:19") || !strings.Contains(msg, "Warning:") || !strings.Contains(msg, " ("+tc[1]+")\nFile: "+filepath.ToSlash(helper)+"\n") {
 			t.Fatal(msg)
 		}
 	}

@@ -428,13 +428,15 @@ func checkLegacyFunctionOutputs() {
 		var body = tokens[i+1:]
 		var end = slices.IndexFunc(body, func(next token) bool { return next.ident == t.ident && next.valueType == EndClosure })
 		if end >= 0 && !legacyPathsCovered(body[:end], "") {
+			oldContents, oldLines, oldIncludes, oldLine, oldColumn := contents, lines, includes, lineIdx, lineCharIdx
 			if fn.sourceLine > 0 {
 				contents = originalContents
 				lines = strings.Split(contents, "\n")
 				includes = nil
 				lineIdx, lineCharIdx = fn.sourceLine-1, 0
 			}
-			parserError(fmt.Sprintf("Function %s promises %s. Use output(value) on every path or remove the return type.", name, fn.definition.outputType))
+			legacyFlowDiagnostic(false, fmt.Sprintf("Function %s promises %s. Use output(value) on every path or remove the return type.", name, fn.definition.outputType))
+			contents, lines, includes, lineIdx, lineCharIdx = oldContents, oldLines, oldIncludes, oldLine, oldColumn
 		}
 	}
 }

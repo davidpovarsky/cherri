@@ -168,6 +168,9 @@ func knownBool(expr syntax.Expression, scope *Scope) (bool, bool) {
 			return false, false
 		}
 		left, lok := knownBool(e.Left, scope)
+		if lok && (e.Op == syntax.TokenOr && left || e.Op == syntax.TokenAnd && !left) {
+			return left, true
+		}
 		right, rok := knownBool(e.Right, scope)
 		if !lok || !rok {
 			return false, false

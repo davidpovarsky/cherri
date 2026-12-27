@@ -407,8 +407,7 @@ func collectOperations(expression *strings.Builder) {
 		skipInlineWhitespace()
 		var line, column = lineIdx, lineCharIdx
 		if collectOperand(expression) && operator == '/' {
-			lineIdx, lineCharIdx = line, column
-			parserError("Division by zero. Use a nonzero divisor.")
+			flowDiagnostic(true, line, column, "Division by zero. Use a nonzero divisor.")
 		}
 	}
 }
@@ -1116,8 +1115,7 @@ func collectVariable(constant bool) {
 
 		if varType != Variable {
 			if divisor, known := literalNumber(valueType, value); varType == DivideBy && known && divisor == 0 {
-				lineIdx, lineCharIdx = operandLine, operandColumn
-				parserError("Division by zero. Use a nonzero divisor.")
+				flowDiagnostic(true, operandLine, operandColumn, "Division by zero. Use a nonzero divisor.")
 			}
 			switch valueType {
 			case Action:
@@ -2261,8 +2259,7 @@ func collectEndStatement() {
 	if f := typedFunctionEnds[lineIdx]; f != nil {
 		var group = controlFlowGroups[groupingIdx]
 		if !returnsValue(tokens[group.ifIndex+1:]) {
-			lineIdx, lineCharIdx = f.declarationLine, 0
-			parserError("A typed function must call output(value) on every path. Add a final output or remove the result type.")
+			flowDiagnostic(false, f.declarationLine, 0, "A typed function must call output(value) on every path. Add a final output or remove the result type.")
 		}
 	}
 	advance()
@@ -2996,6 +2993,9 @@ func parserWarning(message string) {
 		warning += fmt.Sprintf(" %s:%d:%d", errorFilename, errorLine, errorCol)
 	} else {
 		warning += fmt.Sprintf(" (%d:%d)", errorLine, errorCol)
+		if errorFilename != filePath {
+			warning += "\nFile: " + filepath.ToSlash(errorFilename)
+		}
 	}
 
 	// Embedded compilation reserves stdout for the serialized Shortcut.

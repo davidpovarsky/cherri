@@ -1825,6 +1825,11 @@ func makeActionCallCode(action *ShortcutAction) string {
 	defineActionVersion(matchedIdentifier, matchedAction)
 	lastCallName = matchedIdentifier
 
+	if property := messageSearchProperty(matchedIdentifier); property != "" {
+		if query, ok := messageQuery(action.WFWorkflowActionParameters, property); ok {
+			return matchedIdentifier + "(" + decompValue(query) + ")"
+		}
+	}
 	actionCallCode.WriteString(matchedIdentifier + "(")
 
 	if matchedAction.decomp != nil {
@@ -1949,6 +1954,15 @@ func decompArgumentValue(param parameterDefinition, action *ShortcutAction) stri
 		value = "." + format
 	}
 
+	if param.key == "WFContentItemFilter" {
+		if filter, ok := value.(map[string]any); ok && filter["WFSerializationType"] == "WFContentPredicateTableTemplate" {
+			var exact = maps.Clone(filter)
+			if compound, exists := action.WFWorkflowActionParameters["WFCompoundType"]; exists {
+				exact["WFCompoundType"] = compound
+			}
+			return decompNativeFilter(exact)
+		}
+	}
 	var argValue = decompValue(value)
 	if param.validType == Integer && !startsWith(Ask, argValue) {
 		argValue = strings.Trim(argValue, "\"")
@@ -2259,4 +2273,55 @@ func decompError(message string, action *ShortcutAction) {
 	fmt.Printf("%s %s\n", ansi(fmt.Sprintf("%d |", linesLen), dim), ansi(lastWrittenLine, red))
 
 	os.Exit(1)
+}
+
+// Use the shorthand only if the forward builder recreates the entire filter.
+func messageQuery(params map[string]any, property string) (string, bool) {
+	if params["WFContentItemInputParameter"] != "Library" || params["WFCompoundType"] != "1" {
+		return "", false
+	}
+	for key := range params {
+		switch key {
+		case "AppIntentDescriptor", "WFContentItemInputParameter", "WFContentItemFilter", "WFCompoundType", UUID, "CustomOutputName":
+		default:
+			return "", false
+		}
+	}
+	var filter, _ = params["WFContentItemFilter"].(map[string]any)
+	var value, _ = filter["Value"].(map[string]any)
+	var templates, _ = value["WFActionParameterFilterTemplates"].([]any)
+	if len(templates) != 1 {
+		return "", false
+	}
+	var item, _ = templates[0].(map[string]any)
+	var values, _ = item["Values"].(map[string]any)
+	query, ok := values["String"].(string)
+	if !ok || query == "Library" {
+		return "", false
+	}
+	var built, _ = buildContentItemFilter(map[string]any{property: map[string]any{"String": query}})
+	var want, _ = json.Marshal(built)
+	var got, _ = json.Marshal(filter)
+	return query, string(want) == string(got)
+}
+
+// A native predicate is metadata. Preserve its nested keys, arrays and
+// scalar kinds instead of treating it as an attachment or dictionary action.
+func decompNativeFilter(value any) string {
+	switch item := value.(type) {
+	case map[string]any:
+		var parts []string
+		for _, key := range slices.Sorted(maps.Keys(item)) {
+			parts = append(parts, decompValue(key)+": "+decompNativeFilter(item[key]))
+		}
+		return "{" + strings.Join(parts, ", ") + "}"
+	case []any:
+		var parts []string
+		for _, v := range item {
+			parts = append(parts, decompNativeFilter(v))
+		}
+		return "[" + strings.Join(parts, ", ") + "]"
+	default:
+		return decompValue(value)
+	}
 }

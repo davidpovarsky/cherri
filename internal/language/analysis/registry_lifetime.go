@@ -38,6 +38,7 @@ func cloneTargetBool(value *bool) *bool {
 func (a *Analyzer) beginProgram() {
 	a.registry = a.baseRegistry.Clone()
 	a.diagnostics = nil
+	a.straightLine = false
 	a.exprTypes = make(map[syntax.Expression]types.Type)
 	a.resolvedActions = make(map[*syntax.CallExpr]*schema.ActionSchema)
 	a.completion = syntax.CompletionFacts{Origins: make(map[syntax.Expression]syntax.Expression)}

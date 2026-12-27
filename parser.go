@@ -79,6 +79,7 @@ func initParse() {
 	}
 	variables = make(map[string]varValue)
 	legacyDeclarations = make(map[string]bool)
+	legacyLiteralUntil = make(map[string]int)
 	questions = make(map[string]*question)
 	controlFlowGroups = make(map[int]controlFlowGroup)
 	definitions = make(map[string]any)
@@ -383,13 +384,13 @@ func collectExpression(valueType *tokenType, value *any) {
 	}
 }
 
-var legacyZeroDivisor = regexp.MustCompile(`^/[ \t]*[+-]?(?:0+(?:\.0*)?|\.0+)(?:[ \t)]|[-+*/%]|$)`)
+var legacyZeroOperand = regexp.MustCompile(`^[+-]?(?:0+(?:\.0*)?|\.0+)`)
 
 func collectExpressionValue(value *any) {
 	switch char {
 	case ' ', '+', '-', '*', '/', '%', '(', ')':
-		if char == '/' && legacyZeroDivisor.MatchString(lookAheadUntil('\n')) {
-			parserError("Division by zero. Use a nonzero divisor or guard the calculation with if.")
+		if char == '/' && legacyZeroExpression(lookAheadUntil('\n')[1:], false) {
+			legacyFlowDiagnostic(true, "Division by zero. Use a nonzero divisor or guard the calculation with if.")
 		}
 		*value = fmt.Sprintf("%s%c", *value, char)
 		advance()
@@ -614,6 +615,7 @@ func checkInlineVars(value *string) {
 		}
 		var identifier = match[1]
 		if legacyLiteralBraces(identifier) {
+			rememberLegacyLiteral(identifier)
 			continue
 		}
 		checkLegacyDeclaredRead(strings.TrimPrefix(identifier, "@"))
@@ -940,8 +942,8 @@ func collectVariable(constant bool) {
 		}
 
 		collectVariableValue(constant, &valueType, &value)
-		if varType == DivideBy && (value == 0 || value == float64(0)) {
-			parserError("Division by zero. Use a nonzero divisor or guard the calculation with if.")
+		if varType == DivideBy && (value == 0 || value == float64(0) || valueType == Expression && legacyZeroExpression(value.(string), true)) {
+			legacyFlowDiagnostic(true, "Division by zero. Use a nonzero divisor or guard the calculation with if.")
 		}
 
 		if valueType == Variable && value.(varValue).value == "Ask" {
@@ -1571,7 +1573,7 @@ func collectConditional() (conditional condition) {
 			// Literal Bool bindings are Number actions. Native Boolean outputs
 			// and explicit Boolean coercions use operand-free predicates.
 			var ref = legacyConditionalReference(conditional.arguments)
-			if ref.coerce == "" && ref.getAs == "" && variables[fmt.Sprint(ref.value)].valueType == Bool {
+			if legacyBooleanLiteral(ref) {
 				conditional.arguments = append(conditional.arguments, actionArgument{valueType: Bool, value: true})
 			}
 		}
@@ -2180,6 +2182,7 @@ func collectArray() (array interface{}) {
 		parserError(fmt.Sprintf("JSON array error: %s", err))
 	}
 	array = array.(map[string]interface{})["array"]
+	checkLegacyCollectionReads(array, false)
 	advance()
 	return
 }
@@ -2206,6 +2209,7 @@ func collectDictionary() (dictionary interface{}) {
 	if err != nil {
 		parserError(fmt.Sprintf("JSON error: %s", err))
 	}
+	checkLegacyCollectionReads(dictionary, currentAction.identifier == "rawAction")
 	return
 }
 
@@ -2312,10 +2316,13 @@ func collectAction(identifier *string, until rune, callStart int) (value action)
 	currentAction.arguments = arguments
 
 	if *identifier == "rawAction" {
-		if len(arguments) > 1 && arguments[1].valueType == Variable {
-			if _, ok := getArgValue(arguments[1]).(map[string]any); !ok {
-				parserError("rawAction parameters need a literal dictionary. Use {} or omit the second argument.")
+		if len(arguments) > 0 && arguments[0].valueType == Variable {
+			if id := legacyKnownArgument(arguments[0]); id.valueType == String || id.valueType == RawString {
+				arguments[0] = id
 			}
+		}
+		if len(arguments) > 1 && arguments[1].valueType == Variable {
+			arguments[1] = legacyRawParameters(arguments[1])
 		}
 		for _, arg := range arguments {
 			var dict map[string]interface{}

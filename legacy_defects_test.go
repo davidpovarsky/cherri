@@ -39,6 +39,16 @@ func TestLegacyInvalidSource(t *testing.T) {
 		{"B28/raw", `rawAction("test", {"k":1,"k":2})`, "duplicate"},
 	} {
 		t.Run(tc.id, func(t *testing.T) {
+			switch tc.id {
+			case "B19/fallthrough", "B19/partial", "B19/loop", "B19/fake", "B19/nil", "B22/past", "B22/constant", "B22/call", "B22/position", "B23/partial":
+				read := captureStdout(t)
+				workflow, err := compileLegacySourceToRawMapInMemory(tc.src + "\n")
+				msg := read()
+				if err != nil || len(workflow) == 0 || !strings.Contains(msg, "Warning:") || !strings.Contains(strings.ToLower(msg), tc.want) {
+					t.Fatalf("expected workflow and %q warning, got %v %q", tc.want, err, msg)
+				}
+				return
+			}
 			_, err := compileLegacySourceToRawMapInMemory(tc.src + "\n")
 			if err == nil || !strings.Contains(strings.ToLower(err.Error()), tc.want) || strings.Contains(err.Error(), "interface conversion") {
 				t.Fatalf("expected %q diagnostic, got %v", tc.want, err)
@@ -156,6 +166,43 @@ func TestLegacyCaseByProducer(t *testing.T) {
 			want = g
 		} else if !reflect.DeepEqual(g, want) {
 			t.Errorf("got %v want %v", g, want)
+		}
+	}
+}
+
+func TestLegacyReviewThree(t *testing.T) {
+	for _, decl := range []string{`@猫 = "later"`, `const 猫 = "later"`} {
+		actions := compileDebugFixture(t, "show(\"{猫}\")\n"+decl+"\nshow(\"{猫}\")\n", true)
+		if actions[0].WFWorkflowActionParameters["Text"] != "{猫}" {
+			t.Fatal(actions[0])
+		}
+		if !strings.Contains(fmt.Sprint(actions[len(actions)-1].WFWorkflowActionParameters), "attachmentsByRange") {
+			t.Fatal(actions)
+		}
+	}
+	actions := compileDebugFixture(t, `@p = {"WFOutput":"old"}
+@p = {"WFOutput":"new"}
+rawAction("is.workflow.actions.output", @p)
+`, true)
+	if actions[len(actions)-1].WFWorkflowActionParameters["WFOutput"] != "new" {
+		t.Fatal(actions)
+	}
+	for _, src := range []string{`const d={"k":"{x}"}`, `@a=["{x}"]`, `rawAction("is.workflow.actions.output",{"WFOutput":"{x}"})`, `const d={"outer":[{"{x}":"value"}]}`} {
+		if _, err := compileLegacySourceToRawMapInMemory("#declare x\n" + src + "\n"); err == nil || !strings.Contains(err.Error(), "Assign @x") {
+			t.Fatalf("%s: %v", src, err)
+		}
+	}
+	for _, expr := range []string{"(0)", "((0.0))"} {
+		if _, err := compileLegacySourceToRawMapInMemory("const n = 5 / " + expr + "\n"); err == nil || !strings.Contains(err.Error(), "Division by zero") {
+			t.Fatal(err)
+		}
+	}
+	compileDebugFixture(t, "const n = 5 / (0 + 2)\n", true)
+	for _, helper := range []string{"isTrue", "isFalse"} {
+		actions := compileDebugFixture(t, "const b = true\nconst c = b\nconst d = c\nif "+helper+"(d) {\noutput(\"yes\")\n}\n", true)
+		graph, err := p15ConditionGraphIdentity(actions)
+		if err != nil || !strings.Contains(fmt.Sprint(graph), "WFNumberValue:1") {
+			t.Fatalf("missing Boolean operand: %v %v", graph, err)
 		}
 	}
 }
