@@ -76,3 +76,19 @@ because another Shortcut may call the function too.
 - **If undone:** nothing else changes; the launch screen is as it was.
 - **Where:** `ios/CherriApp/App/AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Cherri.swift`, two
   lines in `CherriApp`.
+
+## 2026-12-27 — Scope simulator predictions to measured Shortcuts operations
+
+The macOS 27.3.1 runner observed different outcomes for explicit decoding
+and implicit conversion, and for an absent item and one blank Text. Model
+the producer, field encoding and stop location separately. Keep localization
+and precision caveats visible. Preserve static diagnostics even when a
+native action can continue with no items. See [engine facts](apple-runtime/engine-facts.md).
+
+We rejected using terminal output as the sole oracle. In m1-025 the dictionary
+already had valid JSON at Get Text, then a bare WFOutput returned a blank.
+The paired m2-002 and compiled m2-003 delivered JSON with a single text token.
+Use synthetic inputs and compare fresh simulator results with the engine
+through `scripts/apple-check`. Do not store raw executions in the repository.
+The comparison rules have a separate owner. Changes to authored One semantics
+remain an OWNER DECISION.

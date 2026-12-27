@@ -144,6 +144,9 @@ func hasUnknown(items []Value) bool {
 }
 
 func formatNumber(n float64) string {
+	if n == 0 {
+		return "0"
+	}
 	if n == math.Trunc(n) && !math.IsInf(n, 0) {
 		return strconv.FormatFloat(n, 'f', 0, 64)
 	}
@@ -166,6 +169,8 @@ func textOf(value Value) string {
 		return ""
 	case Text:
 		return string(typed)
+	case wideInteger:
+		return strconv.FormatInt(int64(typed), 10)
 	case Number:
 		return formatNumber(float64(typed))
 	case Bool:
@@ -215,6 +220,8 @@ func writeJSON(builder *strings.Builder, value Value) {
 	switch typed := value.(type) {
 	case nil:
 		builder.WriteString("null")
+	case wideInteger:
+		builder.WriteString(textOf(typed))
 	case Number:
 		builder.WriteString(formatNumber(float64(typed)))
 	case Bool:
@@ -265,6 +272,8 @@ func parseNumber(text string) (float64, bool) {
 
 func numberOf(value Value) (float64, bool) {
 	switch typed := plain(value).(type) {
+	case wideInteger:
+		return float64(typed), true
 	case Number:
 		return float64(typed), true
 	case Bool:
@@ -296,6 +305,15 @@ func dateOf(value Value, zone *time.Location) (time.Time, bool) {
 	case Text:
 		for _, layout := range dateLayouts {
 			if parsed, err := time.ParseInLocation(layout, strings.TrimSpace(string(typed)), zone); err == nil {
+				if layout == "2006-01-02 15:04" || layout == "2006-01-02 15:04:05" || layout == "2006-01-02T15:04" || layout == "2006-01-02T15:04:05" {
+					// A nonexistent wall time advances through the DST gap (M2 030).
+					wall, _ := time.Parse(layout, strings.TrimSpace(string(typed)))
+					_, offset := parsed.Zone()
+					delta := wall.Sub(parsed.Add(time.Duration(offset) * time.Second))
+					if delta > 0 {
+						parsed = parsed.Add(delta)
+					}
+				}
 				if !strings.Contains(layout, "15") && !strings.Contains(layout, "3:04") {
 					parsed = parsed.Add(12 * time.Hour) // Apple reads a date without a time as noon
 				}
@@ -364,7 +382,9 @@ func decodeJSONValue(decoder *json.Decoder) (Value, error) {
 			if itemErr != nil {
 				return nil, itemErr
 			}
-			dict.set(key.(string), item)
+			if _, ok := dict.values[key.(string)]; !ok {
+				dict.set(key.(string), item)
+			}
 		}
 		_, err = decoder.Token()
 		return dict, err

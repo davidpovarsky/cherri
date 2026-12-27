@@ -1,5 +1,18 @@
 # Changes
 
+## 2026-12-27 — Measured Shortcuts simulation and replay
+
+- Simulator predictions disagreed with macOS 27.3.1 on missing and invalid
+  inputs, dictionary decoding, array transport, numbers, dates, match types
+  and bare Output attachments. Follow the measured producer and parameter
+  forms. Keep typed single-token output, cardinality, static checks, precision
+  warnings and localized behavior visible. Preserve direct key access errors
+  separately from zero-item explicit decodes.
+- A blank final Output hid successful JSON reports. Compare the Get Text
+  steps, explicit output and stop positions with scripts/apple-check and
+  synthetic inputs. Keep inputs independent of recorded replies, preserve
+  the runner sandbox and avoid imports or calls to saved workflows.
+
 ## 2026-12-27 — Tested One recipes and authoring skill
 
 - The guide left common goals, share-sheet inputs and setup wiring to inference.

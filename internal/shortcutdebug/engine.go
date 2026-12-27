@@ -277,7 +277,7 @@ func (e *engine) record(action Action, output []Value, f *frame) {
 	}
 	text, kind := preview(output), kindOf(output)
 	if action.short() == "output" {
-		text, kind = describeOutput(output, f.listInput(action.Params["WFOutput"]))
+		text, kind = describeOutput(output, !bareAttachment(action.Params["WFOutput"]) && f.listInput(action.Params["WFOutput"]))
 	}
 	if step := e.stepByID[action.Index]; step != nil {
 		step.Times = max(step.Times, 1) + 1
@@ -598,7 +598,11 @@ func (e *engine) aggrandize(items []Value, extra map[string]any) []Value {
 	switch extra["Type"] {
 	case "WFDictionaryValueVariableAggrandizement":
 		var key, _ = extra["DictionaryKey"].(string)
-		return e.dictionaryValue(items, key)
+		values, err := e.dictionaryValue(items, key)
+		if problem, ok := err.(runError); ok {
+			e.report(problem.code, SeverityError, "%s", problem.message)
+		}
+		return values
 	case "WFCoercionVariableAggrandizement":
 		var class, _ = extra["CoercionItemClass"].(string)
 		return e.coerce(items, class)
@@ -633,7 +637,7 @@ func (e *engine) aggrandize(items []Value, extra map[string]any) []Value {
 	return items
 }
 
-func (e *engine) dictionaryValue(items []Value, key string) []Value {
+func (e *engine) dictionaryValue(items []Value, key string) ([]Value, error) {
 	var out []Value
 	for _, item := range items {
 		if unknown, ok := item.(Unknown); ok {
@@ -642,18 +646,22 @@ func (e *engine) dictionaryValue(items []Value, key string) []Value {
 		}
 		var dict, ok = dictOf(item)
 		if !ok {
-			e.report("E_NOT_DICTIONARY", SeverityError, "Reads key %q from a %s, which has no keys: %s", key, item.kind(), truncate(textOf(item), 80))
-			continue
+			return nil, failure("E_NOT_DICTIONARY", "Reads key %q from a %s, which has no keys: %s", key, item.kind(), truncate(textOf(item), 80))
 		}
 		var value, found = dict.lookup(key)
 		if !found {
+			if head, _, nested := strings.Cut(key, "."); nested {
+				if _, exists := dict.values[head]; !exists {
+					return nil, failure("E_KEY_PATH", "No value for the first component %q of key path %q.", head, key)
+				}
+			}
 			// Optional keys are ordinary, so a missing one is a warning only.
 			e.report("W_MISSING_KEY", SeverityWarning, "Key %q is not in the dictionary. Its keys: %s.", key, truncate(strings.Join(dict.keys, ", "), 160))
 			continue
 		}
 		out = append(out, collection(value)...)
 	}
-	return out
+	return out, nil
 }
 
 func (e *engine) coerce(items []Value, class string) []Value {
@@ -808,7 +816,12 @@ func (e *engine) interpolate(parts []tokenPart, f *frame) []Value {
 			e.report("W_EMPTY_VALUE", SeverityWarning, "%s is empty here, so the text has a gap: %s", e.referenceName(part.ref), e.gapPreview(parts))
 		}
 		unknown = unknown || hasUnknown(items)
-		builder.WriteString(joinText(items, "\n"))
+		for i, item := range items {
+			if i > 0 {
+				builder.WriteByte('\n')
+			}
+			builder.WriteString(e.tokenText(item))
+		}
 		if builder.Len() > maxTextSize {
 			e.report("E_RUN_LIMIT", SeverityError, "The text grew past the debug limit of %d bytes.", maxTextSize)
 			break
@@ -981,7 +994,14 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 		return single(e.eval(raw, f))
 	case 2:
 		if reference, ok := substituted(raw); ok {
-			return List(e.eval(reference, f))
+			items := append(List(nil), e.eval(reference, f)...)
+			for i, item := range items {
+				if date, ok := item.(Date); ok {
+					e.approximate("Array fields render dates as localized text (macOS 27.3.1, en_US).")
+					items[i] = Text(date.Format("Jan 2, 2006 at 3:04\u202fPM"))
+				}
+			}
+			return items
 		}
 		if e.dropsVariable(raw, f, "list") {
 			return List{}
@@ -994,6 +1014,9 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 		}
 		if number, ok := numberOf(single(items)); ok {
 			e.checkPrecision(number, "The numeric field")
+			if !bareAttachment(raw) && loneAttachment(raw) != nil {
+				number = e.tokenNumber(number)
+			}
 			return Number(number)
 		}
 		e.report("W_NOT_NUMBER", SeverityWarning, "A number field holds %q, which is not a number.", preview(items))

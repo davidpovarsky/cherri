@@ -95,7 +95,7 @@ func TestVariablesFillWholeFields(t *testing.T) {
 		"list as a dictionary": {list, field(1, "WFDictionarySubstitutableParameterState", ref("A")), `{"k":{}}`},
 		"bare list":            {list, map[string]any{"WFItemType": 2, "WFKey": "k", "WFValue": ref("A")}, `{"k":[]}`},
 	} {
-		var report = debug(t, Options{}, row.source, dictionary("B", row.item), act("output", map[string]any{"WFOutput": ref("B")}))
+		var report = debug(t, Options{}, row.source, dictionary("B", row.item), act("output", map[string]any{"WFOutput": outputToken(ref("B"))}))
 		if got := report.Runs[0].Output; got != row.want {
 			t.Errorf("%s: %s, want %s", name, got, row.want)
 		}
