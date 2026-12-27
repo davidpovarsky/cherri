@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The native runner left the simulator appearance changed and lacked exact control over runner overrides. Validate the booted device, language, selectors and build runfile, including the exact parameter reentry method. Restore and verify the previous appearance even after setup or test failure.
 - XCTest summaries did not associate exports with individual cases. Index pinned screenshots and accessibility dumps by test, stage, device and configuration. Reject ambiguous or changed inputs and grant no visual or runtime acceptance.
 - Lumen lacked an offline check for exact import and response choice. Require a synthetic Add Shortcut tap in Shortcuts and sheet dismissal. Simulate the unsigned upstream fixture so tool calls win, main text survives, and only nonempty fallback parts are joined.
 - The URL setter README still called the follow-up pending. Link the public two-producer qualification and record its outcomes. Preserve the failed ARM64 batch, the historical checkpoint and outstanding device checks.
