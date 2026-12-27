@@ -33,10 +33,11 @@ var usingFunctions bool
 
 // function contains the collected declaration of a function.
 type function struct {
-	definition actionDefinition
-	body       string
-	used       bool
-	callCount  int // incremented each call to produce unique _cherri_call variable names
+	definition      actionDefinition
+	body            string
+	declarationLine int
+	used            bool
+	callCount       int // incremented each call to produce unique _cherri_call variable names
 }
 
 // functions is a map of all the functions that have been defined.
@@ -44,6 +45,7 @@ var functions map[string]*function
 
 // handleFunctions parses defined functions and checks their usage.
 func handleFunctions() {
+	typedFunctionEnds = nil
 	if !regexp.MustCompile(`function (.*?)\((.*?)\)`).MatchString(contents) {
 		return
 	}
@@ -60,6 +62,9 @@ func handleFunctions() {
 	if usingFunctions {
 		var functionsHeader = generateFunctionsHeader()
 		prependGeneratedLines(functionsHeader)
+		for _, f := range typedFunctionEnds {
+			f.declarationLine += strings.Count(functionsHeader, "\n") + 1
+		}
 
 		resetParse()
 	}
@@ -110,8 +115,9 @@ func collectFunctionDefinition() {
 	lineRef.replaceLines()
 
 	functions[identifier] = &function{
-		definition: definition,
-		body:       body,
+		definition:      definition,
+		body:            body,
+		declarationLine: lineRef.start,
 	}
 }
 
@@ -155,7 +161,11 @@ func generateFunctionsHeader() string {
 	return functionsHeader.String()
 }
 
+// The closing brace of each generated dispatch branch delimits its parsed body.
+var typedFunctionEnds map[int]*function
+
 func generateFunctions(functionsHeader *strings.Builder) {
+	typedFunctionEnds = make(map[int]*function)
 	var outputActionRegex = regexp.MustCompile(`(?:must)?[o|O]utput(?:OrClipboard)?\((.*?)\)`)
 	for _, identifier := range slices.Sorted(maps.Keys(functions)) {
 		var function = functions[identifier]
@@ -185,6 +195,9 @@ func generateFunctions(functionsHeader *strings.Builder) {
 
 		functionsHeader.WriteRune('\n')
 
+		if function.definition.outputType != "" && function.definition.outputType != Nil {
+			typedFunctionEnds[strings.Count(functionsHeader.String(), "\n")] = function
+		}
 		functionsHeader.WriteString("            }\n")
 	}
 }
@@ -385,4 +398,42 @@ func printFunctionsDebug() {
 		fmt.Println("(end)")
 		fmt.Print("\n")
 	}
+}
+
+// A loop can run zero times. A conditional needs a final else, and a
+// menu needs an output in every item. An output after either covers fallthrough.
+func returnsValue(body []token) bool {
+	type branch struct {
+		all, exhaustive, returned bool
+	}
+	var stack = []branch{{}}
+	for _, t := range body {
+		var current = &stack[len(stack)-1]
+		switch {
+		case t.typeof == Action:
+			switch t.ident {
+			case "output", "mustOutput", "outputOrClipboard":
+				var args = t.value.(action).args
+				if len(args) == 0 || args[0].valueType == Nil {
+					return false
+				}
+				current.returned = true
+			}
+		case t.typeof == Item || t.typeof == Conditional && t.valueType == Else:
+			if t.typeof != Item || current.exhaustive {
+				current.all = current.all && current.returned
+			}
+			current.exhaustive = t.typeof == Item || t.value == nil
+			current.returned = false
+		case t.valueType == EndClosure:
+			var complete = current.all && current.exhaustive && current.returned
+			stack = stack[:len(stack)-1]
+			if complete {
+				stack[len(stack)-1].returned = true
+			}
+		case t.typeof == Conditional || t.typeof == Menu || t.typeof == Repeat || t.typeof == RepeatWithEach:
+			stack = append(stack, branch{all: true})
+		}
+	}
+	return stack[0].returned
 }

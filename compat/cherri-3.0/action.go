@@ -326,7 +326,7 @@ func checkActionVersion() {
 	if currentAction.definition.maxVersion != 0 {
 		if currentAction.definition.maxVersion < iosVersion {
 			parserError(
-				fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'", currentAction.identifier, math.Ceil(iosVersion)),
+				fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'. Use a compatible action or target version %.1f or earlier.", currentAction.identifier, math.Ceil(iosVersion), currentAction.definition.maxVersion),
 			)
 		} else {
 			parserWarning(fmt.Sprintf("Action '%s()' has been deprecated as it was removed or significantly modified.", currentAction.identifier))
@@ -1133,7 +1133,12 @@ func collectDefinedAction() {
 		definition.identifier = strings.ToLower(identifier)
 	}
 
-	advance()
+	skipInlineWhitespace()
+	// A parameter body may start on the next line. Never erase the
+	// next statement when the declaration has no body.
+	if char == '\n' && next(1) == '{' {
+		advance()
+	}
 
 	definition.appendParams = collectAdditionalParams()
 
@@ -1508,4 +1513,79 @@ func makeQuantityFieldValue(args []actionArgument) WFQuantityFieldValue {
 		},
 		WFSerializationType: "WFQuantityFieldValue",
 	}
+}
+
+// Prove only bounds that cannot change between declaration and use.
+// A previous append, reassignment or another loop iteration can change the length.
+func checkListIndex(args []actionArgument) {
+	if len(args) != 2 {
+		return
+	}
+	var index = args[1].value
+	if ref, ok := index.(varValue); ok && ref.constant && ref.getAs == "" && ref.coerce == "" {
+		index = variables[ref.value.(string)].value
+	}
+	var n float64
+	switch number := index.(type) {
+	case int:
+		n = float64(number)
+	case float64:
+		n = number
+	default:
+		return
+	}
+	if n < 1 {
+		parserError("List index starts at 1. Use 1 for the first item.")
+	}
+	if items, known := literalItems(args[0].value); known && n > float64(len(items)) {
+		parserError(fmt.Sprintf("List index %v exceeds the %d available items. Use an existing one-based index or add an item.", n, len(items)))
+	}
+}
+
+func literalItems(list any) ([]any, bool) {
+	if ref, ok := list.(varValue); ok {
+		if ref.getAs != "" || ref.coerce != "" {
+			return nil, false
+		}
+		var name = ref.value.(string)
+		if !ref.constant {
+			if loopDepth > 1 {
+				return nil, false
+			}
+			var writes int
+			for _, t := range tokens {
+				if t.ident == name {
+					switch t.typeof {
+					case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
+						writes++
+					}
+				}
+			}
+			if writes != 1 {
+				return nil, false
+			}
+		}
+		list = variables[name].value
+	}
+	switch items := list.(type) {
+	case []any:
+		for _, item := range items {
+			if _, dynamic := item.(varValue); dynamic {
+				return nil, false
+			}
+		}
+		return items, true
+	case action:
+		if items.ident == "list" {
+			var values []any
+			for _, item := range items.args {
+				if item.valueType == Variable {
+					return nil, false
+				}
+				values = append(values, item.value)
+			}
+			return values, true
+		}
+	}
+	return nil, false
 }

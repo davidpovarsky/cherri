@@ -17,6 +17,7 @@ var tokens []token
 
 /* Keywords */
 const (
+	loopBinding    tokenType = "loop binding"
 	Constant       tokenType = "const"
 	If             tokenType = "if"
 	Else           tokenType = "else"

@@ -120,6 +120,22 @@ func validReference(identifier string) bool {
 
 func validGlobalReference(identifier *string) bool {
 	if _, found := globals[*identifier]; found {
+		if *identifier == "RepeatIndex" || *identifier == "RepeatItem" {
+			// Unnumbered globals refer to the outer loop, after its header.
+			var outer tokenType
+			if loopDepth > 1 {
+				for i := 1; i <= groupingIdx; i++ {
+					var kind = controlFlowGroups[i].groupType
+					if kind == Repeat || kind == RepeatWithEach {
+						outer = kind
+						break
+					}
+				}
+			}
+			if outer == "" || (*identifier == "RepeatItem" && outer != RepeatWithEach) {
+				parserError(fmt.Sprintf("%s is unavailable here. Use a name declared by an enclosing loop, e.g. for item in list(...) or repeat i for 3.", *identifier))
+			}
+		}
 		isInputVariable(*identifier)
 		return true
 	}
