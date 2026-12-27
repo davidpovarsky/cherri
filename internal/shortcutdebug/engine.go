@@ -962,6 +962,7 @@ func (e *engine) listItem(raw any, f *frame) []Value {
 
 func (e *engine) dictionaryField(raw any, f *frame) *Dict {
 	var dict = newDict()
+	var payload any
 	var outer, _ = raw.(map[string]any)
 	var fields, _ = outer["WFDictionaryFieldValueItems"].([]any)
 	for _, rawField := range fields {
@@ -974,7 +975,11 @@ func (e *engine) dictionaryField(raw any, f *frame) *Dict {
 			e.report("W_DUPLICATE_KEY", SeverityWarning, "Key %q appears twice in this dictionary; only one value is kept.", key)
 		}
 		dict.set(key, e.fieldValue(field, f))
+		if key == "value" {
+			payload = field["WFValue"]
+		}
 	}
+	dict.scalarPayload = f.optionalScalar(dict, payload)
 	return dict
 }
 

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 	"howett.net/plist"
 )
 
@@ -157,7 +158,7 @@ func TestImportComparisonJoinResultWarnings(t *testing.T) {
 			}
 			delete(p, "WFConditionalActionString")
 			p["WFNumberValue"] = 1
-			if nativeTextControl(actions, 2, p) {
+			if !shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference).LosesNumber(variable) {
 				t.Fatal("exemption leaked into a numeric comparison")
 			}
 		})

@@ -59,6 +59,12 @@ func encodeTypedLiteralItem(value backend.SemanticValue) WFDictionaryFieldValueI
 	if value.Kind != backend.ValReference || value.Ref == nil {
 		panic("typed field intent requires a compiler-owned reference")
 	}
+	// M1-026/030: type 4 substitutes the attachment directly. A token
+	// string here would turn false into text at the JSON boundary.
+	if value.ReferenceFieldKind == backend.ReferenceFieldBoolean {
+		item.WFItemType = int(itemTypeBool)
+		item.WFValue = map[string]any{"WFSerializationType": "WFNumberSubstitutableState", "Value": encodeTypedLiteralParam(value)}
+	}
 	if value.ReferenceFieldKind == backend.ReferenceFieldNumber {
 		item.WFItemType = int(itemTypeNumber)
 		item.WFValue = EncodeTextSegmentsShared([]backend.TextSegment{{IsExpr: true, Reference: value.Ref}})

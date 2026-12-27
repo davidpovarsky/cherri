@@ -372,7 +372,11 @@ func doOutput(e *engine, a Action, f *frame) ([]Value, error) {
 	}
 	if raw, ok := a.Params["WFOutput"].(map[string]any); ok && raw["WFSerializationType"] == "WFTextTokenString" {
 		var token, _ = raw["Value"].(map[string]any)
-		if parts, err := tokenParts(token); err == nil && len(parts) > 1 {
+		// M3-080: an empty literal token returns zero items. A token
+		// referencing a Text action containing "" still passes one item.
+		if token["string"] == "" {
+			items = nil
+		} else if parts, err := tokenParts(token); err == nil && len(parts) > 1 {
 			items = e.interpolate(parts, f)
 		}
 	}
@@ -766,8 +770,12 @@ func doGetValue(e *engine, a Action, f *frame) ([]Value, error) {
 		// Preserve a field's outer type before dictionaryValue flattens the sequence.
 		if len(items) == 1 {
 			if dict, ok := dictOf(items[0]); ok {
-				value, _ := dict.lookup(textOf(single(key)))
+				field := textOf(single(key))
+				value, _ := dict.lookup(field)
 				_, f.fieldList = value.(List)
+				if field == "value" && dict.scalarPayload {
+					f.fieldList = false
+				}
 			}
 		}
 		return e.dictionaryValue(items, textOf(single(key)))

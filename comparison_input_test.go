@@ -128,12 +128,13 @@ func TestComparisonInputNative(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			checkNativeComparison(t, native, actions, index)
+			// Only the numeric variant is a proven engine stop for this producer.
+			checkNativeComparison(t, native, actions, index, kind == "number")
 		})
 	}
 }
 
-func checkNativeComparison(t *testing.T, data []byte, actions []any, index int) {
+func checkNativeComparison(t *testing.T, data []byte, actions []any, index int, wantWarning bool) {
 	t.Helper()
 	for _, path := range []string{"v2/semantic", "legacy/semantic", "v2/hybrid", "legacy/hybrid", "v2/lossless", "legacy/lossless", "one/archive", "v2/convert"} {
 		t.Run(path, func(t *testing.T) {
@@ -184,7 +185,7 @@ func checkNativeComparison(t *testing.T, data []byte, actions []any, index int) 
 			if beforeErr != nil || afterErr != nil || !bytes.Equal(actual, want) {
 				t.Fatalf("native If bytes changed: %v %v", beforeErr, afterErr)
 			}
-			if !strings.Contains(warning, "W_NATIVE_CONDITION") || !strings.Contains(warning, fmt.Sprintf("If (action %d)", index+1)) {
+			if strings.Contains(warning, "W_NATIVE_CONDITION") != wantWarning || wantWarning && !strings.Contains(warning, fmt.Sprintf("If (action %d)", index+1)) {
 				t.Errorf("warning: %q", warning)
 			}
 		})
@@ -327,7 +328,7 @@ func comparisonHasCoercion(p map[string]any, class string) bool {
 	})
 }
 
-func TestComparisonInputPredicateWarnings(t *testing.T) {
+func TestComparisonInputPredicateClasses(t *testing.T) {
 	const lookup = "@d = {\"n\":1}\n@v = getValue(@d, \"n\")\n"
 	const run = "let value = run(\"Other\", input: true)\n"
 	for _, tc := range []struct {
@@ -363,12 +364,19 @@ if d["day"] == date("2026-12-27T12:00:00Z") {show("yes")}`, 4},
 				if p15Int(p["WFCondition"]) != tc.code || p["WFConditionalActionString"] != nil {
 					continue
 				}
-				if !strings.Contains(warning, fmt.Sprintf("W_CONDITION_INPUT]: If (action %d)", i+1)) {
-					t.Fatalf("missing warning for %v: %q", p, warning)
+				if strings.Contains(warning, "W_CONDITION_INPUT") {
+					t.Fatalf("unexpected warning at predicate %d: %q", i+1, warning)
 				}
 				ref := pro01RequireNumberInput(p)
-				if ref == nil || ref["Aggrandizements"] != nil || p["WFNumberValue"] != nil || (p["WFDate"] != nil) != (strings.Contains(tc.program, "==") || tc.code == 2) {
-					t.Fatalf("predicate was rewritten: %v", p)
+				// M3-019 and M3-036 stop without a Date or Boolean input.
+				dateOperand := strings.Contains(tc.program, "==") || tc.code == 2
+				class := "WFBooleanContentItem"
+				if dateOperand || tc.code == 1002 {
+					class = "WFDateContentItem"
+				}
+				want := []any{map[string]any{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": class}}
+				if !reflect.DeepEqual(ref["Aggrandizements"], want) || p["WFNumberValue"] != nil || (p["WFDate"] != nil) != dateOperand {
+					t.Fatalf("expected one %s on predicate input: %v", class, p)
 				}
 				return
 			}

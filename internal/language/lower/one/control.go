@@ -71,11 +71,6 @@ func (l *lowerer) predicate(n s.Node) condition {
 			case "Number", "Bool":
 			case "Date":
 				kind = b.OperandDate
-				if code == 0 {
-					code = 1001
-				} else if code == 2 {
-					code = 1000
-				}
 			default:
 				kind = b.OperandString
 			}
@@ -208,6 +203,10 @@ func (l *lowerer) control(n s.Node, result bool) val {
 		v := l.seq(body, result)
 		if result {
 			if _, loop := n.(*s.Loop); loop && l.Types[n].Elem != nil && l.Types[n].Elem.Name == "List" {
+				// A nested loop result requires the same array field as a dictionary.
+				if l.Types[n].Elem.IsDateList() {
+					l.fail(n, a.DateArrayMessage)
+				}
 				v = l.cell(v)
 			}
 			l.forward(v)

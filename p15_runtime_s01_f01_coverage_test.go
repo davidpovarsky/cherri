@@ -201,7 +201,7 @@ func p15CoverageRefError(value any, want map[string]any) error {
 		return fmt.Errorf("missing native source identity")
 	}
 	for key, value := range want {
-		if actual[key] != value {
+		if !reflect.DeepEqual(actual[key], value) {
 			return fmt.Errorf("native reference changed %s", key)
 		}
 	}
@@ -261,6 +261,15 @@ func p15CoveragePredicate(node *p15CoverageNode, input map[string]any) error {
 	return p15CoverageAttachmentError(outer["Variable"], input)
 }
 
+// If Results lack a native number type, including the flag and truth
+// variables assigned from them. The two direct Number seeds stay uncast.
+func p15CoverageResultPredicate(node *p15CoverageNode, input map[string]any) error {
+	input["Aggrandizements"] = []any{map[string]any{
+		"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFNumberContentItem",
+	}}
+	return p15CoveragePredicate(node, input)
+}
+
 func p15CoverageNumber(nodes []*p15CoverageNode, want int) error {
 	if len(nodes) != 1 || nodes[0].kind() != "number" || !p15CoverageInteger(nodes[0].params()["WFNumberActionNumber"], want) {
 		return fmt.Errorf("native Boolean yield changed")
@@ -292,7 +301,7 @@ func p15CoverageMatch(expr *p15CoverageExpr, nodes []*p15CoverageNode) ([]*p15Co
 			return nil, nil, fmt.Errorf("missing effect %s", expr.marker)
 		}
 		var node = nodes[0]
-		if err := p15CoveragePredicate(node, map[string]any{"Type": "Variable", "VariableName": expr.name}); err != nil {
+		if err := p15CoverageResultPredicate(node, map[string]any{"Type": "Variable", "VariableName": expr.name}); err != nil {
 			return nil, nil, err
 		}
 		if err := p15CoverageEffectBranch(node.then, expr.marker, 1); err != nil {
@@ -308,7 +317,7 @@ func p15CoverageMatch(expr *p15CoverageExpr, nodes []*p15CoverageNode) ([]*p15Co
 		return nil, nil, fmt.Errorf("missing lazy logical group: %v", err)
 	}
 	var node = remaining[0]
-	if err := p15CoveragePredicate(node, left); err != nil {
+	if err := p15CoverageResultPredicate(node, left); err != nil {
 		return nil, nil, err
 	}
 	var rightNodes = node.then
@@ -490,7 +499,7 @@ func p15CoverageGraphError(actions []map[string]any) error {
 	var offset int
 	for index, scenario := range scenarios {
 		var node = resultNodes[index]
-		if err := p15CoveragePredicate(node, outputs[scenario.name]); err != nil {
+		if err := p15CoverageResultPredicate(node, outputs[scenario.name]); err != nil {
 			return err
 		}
 		if len(node.then) != 1 || len(node.otherwise) != 1 || node.then[0].kind() != "gettext" || node.otherwise[0].kind() != "gettext" ||
@@ -597,7 +606,7 @@ func TestP15S01F01CoverageGraphRejectsCausalMutations(t *testing.T) {
 	if err := p15CoverageGraphError(actions); err != nil {
 		t.Fatal("healthy unchanged coverage fixture", err)
 	}
-	for _, fault := range []string{"rune_offset", "normalized_combining", "wrong_unicode_source", "hardcoded_unicode", "eager_effect", "wrong_bool_test", "fractional_bool", "missing_native_wrapper", "false_or_dropped", "nested_branch_swap", "crosswired_store", "hidden_trace", "hardcoded_results", "wrong_clipboard_source", "external_dependency"} {
+	for _, fault := range []string{"rune_offset", "normalized_combining", "wrong_unicode_source", "hardcoded_unicode", "eager_effect", "wrong_bool_test", "missing_number_cast", "fractional_bool", "missing_native_wrapper", "false_or_dropped", "nested_branch_swap", "crosswired_store", "hidden_trace", "hardcoded_results", "wrong_clipboard_source", "external_dependency"} {
 		t.Run(fault, func(t *testing.T) {
 			var broken = p15C01Clone(t, actions)
 			var changed bool
@@ -625,6 +634,12 @@ func TestP15S01F01CoverageGraphRejectsCausalMutations(t *testing.T) {
 				case fault == "wrong_bool_test" && action["WFWorkflowActionIdentifier"] == "is.workflow.actions.conditional" && p15Int(p["WFControlFlowMode"]) == 0:
 					p["WFCondition"] = 100
 					changed = true
+				case fault == "missing_number_cast" && p["WFNumberValue"] != nil:
+					value := debugParamMap(debugParamMap(debugParamMap(p["WFInput"])["Variable"])["Value"])
+					if value["VariableName"] == "flag" && value["Aggrandizements"] != nil {
+						delete(value, "Aggrandizements")
+						changed = true
+					}
 				case fault == "fractional_bool" && action["WFWorkflowActionIdentifier"] == "is.workflow.actions.conditional" && p15Int(p["WFControlFlowMode"]) == 0:
 					p["WFNumberValue"] = 1.5
 					changed = true

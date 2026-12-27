@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"maps"
 
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
@@ -29,6 +30,7 @@ func (layout *oneLayout) finishComparisons(rows []any) error {
 		actions[i].WFWorkflowActionParameters = oneMap(m["WFWorkflowActionParameters"])
 	}
 	types := shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	var check nativeCheck
 	for i, a := range actions {
 		if a.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
 			continue
@@ -40,7 +42,7 @@ func (layout *oneLayout) finishComparisons(rows []any) error {
 			native := !layout.edited || row.Exact && len(row.PredicateHashes) == 0
 			if j < len(row.PredicateHashes) {
 				want := row.PredicateHashes[j]
-				if want == deterministicSemanticActionHash(row.Identifier, test) {
+				if want == deterministicSemanticActionHash(row.Identifier, test) || !row.Exact && restoreDateOrdinal(row.Identifier, test, want) {
 					native = true
 				} else if !row.Exact {
 					// A typed table and its untyped counterpart can have the
@@ -57,10 +59,45 @@ func (layout *oneLayout) finishComparisons(rows []any) error {
 			if layout.verifying && native {
 				continue
 			}
-			if err := finishComparison(types, actions, test, i, native); err != nil {
+			if native && check == nil {
+				check = nativeChecks(actions)
+			}
+			if !native && test["WFDate"] != nil && test["WFDuration"] == nil {
+				// The old absolute-Date encoding is provenance, never the
+				// spelling of a newly edited before/after predicate.
+				switch fmt.Sprint(test["WFCondition"]) {
+				case "1000":
+					test["WFCondition"] = 2
+				case "1001":
+					test["WFCondition"] = 0
+				}
+			}
+			if err := finishComparison(types, check, test, i, native); err != nil {
 				return err
 			}
 		}
 	}
 	return nil
+}
+
+// A predicate table has no single date code. Restore each old absolute
+// comparison only when the entire original clause, including its inputs, matches.
+func restoreDateOrdinal(id string, test map[string]any, want string) bool {
+	if test["WFDate"] == nil || test["WFDuration"] != nil {
+		return false
+	}
+	old := test["WFCondition"]
+	switch fmt.Sprint(old) {
+	case "0":
+		test["WFCondition"] = 1001
+	case "2":
+		test["WFCondition"] = 1000
+	default:
+		return false
+	}
+	if deterministicSemanticActionHash(id, test) == want {
+		return true
+	}
+	test["WFCondition"] = old
+	return false
 }

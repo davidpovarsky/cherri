@@ -432,18 +432,22 @@ return x`, "E_YIELD_CONTEXT", "yield")
 return f(true)`, "E_RETURN_TYPE", "finish without a value")
 }
 func TestV2ReviewComputedLoops(t *testing.T) {
+	// Repeat Results preserve the collection even for a single iteration.
 	for _, tc := range []struct{ src, want, kind string }{
 		{`let z=repeat 1 {text("X");-3}
-return z`, "-3", "number"},
+return z`, "[-3]", "list of 1"},
 		{`let z=if true {repeat 1 {text("stale");"A"+"B"}} else {text("x")}
-return z`, "AB", "text"},
+return z`, `["AB"]`, "list of 1"},
 		{`let z=for v in [2] {text("X");2+3}
-return z`, "5", "number"},
+return z`, "[5]", "list of 1"},
 	} {
 		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, tc.kind) })
 	}
 }
 func TestV2ReviewOptionalPayloads(t *testing.T) {
+	reviewValue(t, `let a=[7]
+let z=if true {yield a} else {yield none}
+if z!=none {return z}`, "[7]", "list of 1")
 	for _, tc := range []struct{ src, want string }{
 		{`let z=none ?? (7 ?? none)`, "7"},
 		{`function f()->Number? {return 7 ?? none}
@@ -486,7 +490,7 @@ func TestV2ReviewReachableTails(t *testing.T) {
 let y=if true {text("bad");let z=x} else {text("unused")}
 return y`, "right", "text"},
 		{`let z=if true {repeat 1 {text("X");"right"}} else {text("other")}
-return z`, "right", "text"},
+return z`, `["right"]`, "list of 1"},
 		{`function f()->Text {if !false && true {return "yes"}}
 return f()`, "yes", "text"},
 		{`let b=true
@@ -584,7 +588,7 @@ let a=if true {let x=d["k"]} else {text("no")}
 return a`, "yes", "text"},
 		{`var d={"k":"yes"}
 let a=repeat 1 {let x=d["k"]}
-return a`, "yes", "text"},
+return a`, `["yes"]`, "list of 1"},
 		{`var n=4
 return n+(if true {rawAction("is.workflow.actions.setvariable",{"WFVariableName":"n","WFInput":9});yield 1} else {yield 0})`, "5", "number"},
 		{`var s="A"

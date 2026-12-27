@@ -242,7 +242,7 @@ func (l *lowerer) field(n, parent s.Node) val {
 		case "Map", "Record":
 			v.ReferenceFieldKind = b.ReferenceFieldDictionary
 		case "Bool":
-			l.fail(n, "Dynamic Boolean dictionary fields need a verified codec.")
+			v.ReferenceFieldKind = b.ReferenceFieldBoolean
 		}
 	}
 	return v

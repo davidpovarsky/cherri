@@ -2495,6 +2495,8 @@ func makeActionCallCode(action *ShortcutAction) string {
 		matchedIdentifier, matchedAction = matchAction(action)
 	}
 
+	// Match historical argument shapes before checking required fields.
+	matchImportedArguments(matchedIdentifier, action.WFWorkflowActionParameters, &matchedAction)
 	if !isActionRepresentable(action, &matchedAction) {
 		actionCallCode.WriteString(makeRawAction(action))
 		return actionCallCode.String()
@@ -2973,6 +2975,8 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 						}
 					}
 				}
+				// Keep plain token arguments on the quoted literal path.
+				value = semanticPlainTextArgument(value)
 				if literal, previewDimension := applePreviewDimensionSourceLiteral(action.WFWorkflowActionIdentifier, param.key, value); previewDimension {
 					argValue = literal
 				} else if native, isMap := value.(map[string]any); isMap && len(native) != 0 &&

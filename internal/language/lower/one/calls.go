@@ -242,6 +242,23 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 			l.must(l.session.BindImportQuestion(q.Name.Text, r.Action.Parameters[k].WireKey, call.NodeID))
 		}
 	}
+	// M2-032..036: this exact pattern must yield a nonempty first match
+	// if the literal subject has an ASCII digit. Keep the Text Match itself.
+	if out && r.Name == "matchText" && len(x.Args) == 2 {
+		var pattern, subject string
+		for i, k := range r.Slots {
+			text, _ := l.Literals[x.Args[i].Value].(string)
+			switch r.Action.Parameters[k].WireKey {
+			case "WFMatchTextPattern":
+				pattern = text
+			case "text", "WFInput":
+				subject = text
+			}
+		}
+		if pattern == "[0-9]+" && strings.ContainsAny(subject, "0123456789") {
+			l.splitSizes[id] = 1
+		}
+	}
 	if out && r.Name == "splitText" && len(x.Args) == 2 {
 		text, _ := l.Literals[x.Args[0].Value].(string)
 		sep, _ := l.Literals[x.Args[1].Value].(string)

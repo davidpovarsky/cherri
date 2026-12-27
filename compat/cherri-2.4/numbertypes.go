@@ -26,6 +26,7 @@ const (
 	typeBoolean
 	typeLater    // its content is known only when the Shortcut runs
 	typeText     // Apple compares it as text
+	typeResult   // If and Repeat can compare as text without promising a numeric result
 	typeVariable // Get Variable can compare as Text even when its value is a Number
 	typeMixed    // no reliable scalar type for the comparison editor
 )
@@ -115,9 +116,12 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 				if loop {
 					loops = max(0, loops-1)
 				}
-				// Treat If Result as untyped, even when both arms
-				// end in Number (notably the case-sensitive Text helper).
+				// M3-022/023: text If and Repeat results compare directly.
+				// Keep Number casts even for branches ending in Number.
 				result = typeMixed
+				if action.Name != "choosefrommenu" {
+					result = typeResult
+				}
 			default:
 				continue
 			}
@@ -147,14 +151,14 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 		return typeNone
 	case name == "getvariable":
 		switch kind := t.typeOf(action.Params["WFVariable"]); kind {
-		case typeMixed, typeText:
+		case typeText:
 			return kind
 		}
 		return typeVariable
 	case name == "runworkflow":
 		target, _ := action.Params["WFWorkflow"].(map[string]any)
-		if t.simulate && target["isSelf"] == true {
-			return typeLater
+		if target["isSelf"] == true {
+			return typeVariable
 		}
 		return typeMixed
 	case name == "getitemfromlist":
@@ -176,7 +180,9 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 		case "", "Text":
 			return typeLater
 		}
-	case name == "choosefromlist", name == "base64encode",
+	case name == "base64encode":
+		return typeText
+	case name == "choosefromlist",
 		name == "dictionary", name == "detect.dictionary", name == "com.Scripting.Lumen.GetStoredValueIntent":
 		return typeMixed
 	case name == "date", name == "adjustdate", name == "detect.date":
@@ -224,7 +230,9 @@ func (t *NumberTypes) typeOf(raw any) numberType {
 	switch {
 	case reference.Special == "CurrentDate":
 		return typeDate
-	case reference.Special == "ExtensionInput" || reference.Special == "Clipboard":
+	case reference.Special == "ExtensionInput":
+		return typeMixed
+	case reference.Special == "Clipboard":
 		return typeLater
 	case reference.Special != "":
 		return typeOther
@@ -236,7 +244,8 @@ func (t *NumberTypes) typeOf(raw any) numberType {
 
 // LosesNumber says that Apple may not compare this value as a number.
 func (t *NumberTypes) LosesNumber(raw any) bool {
-	return t.ComparesText(raw) || t.StopsComparison(raw) || t.typeOf(raw) == typeLater
+	kind := t.typeOf(raw)
+	return t.ComparesText(raw) || t.StopsComparison(raw) || kind == typeLater
 }
 
 // ComparesText says that "is" and "is not" compare this value as text.
@@ -249,7 +258,8 @@ func (t *NumberTypes) ComparesText(raw any) bool {
 func (t *NumberTypes) NeedsText(input, code any) bool {
 	switch fmt.Sprint(code) {
 	case "4", "5", "8", "9", "99", "999":
-		return t.typeOf(input) == typeMixed
+		kind := t.typeOf(input)
+		return kind == typeMixed || !t.simulate && (kind == typeResult || kind == typeVariable)
 	}
 	return false
 }
@@ -261,7 +271,7 @@ func (t *NumberTypes) NumberWarning(input any) string {
 	return ""
 }
 
-// StopsComparison flags inputs the simulator treats as unsafe. An
+// StopsComparison flags unsafe numeric inputs. An
 // output with no value is left alone: nothing in this Shortcut fills it.
 func (t *NumberTypes) StopsComparison(raw any) bool {
 	var found = t.typeOf(raw)
@@ -269,11 +279,25 @@ func (t *NumberTypes) StopsComparison(raw any) bool {
 		var reference, _ = t.read(raw)
 		return reference.Variable
 	}
-	return found == typeMixed || found == typeDate
+	return found == typeMixed || found == typeDate || found == typeResult
 }
 
-// An untyped date-after stopped on macOS, but the operand format is
-// unverified. Unary Boolean tests also lack conclusive evidence.
+// PredicateClass applies only to generated conditions. Exact imports
+// retain their original fields, including untyped native predicates.
+func (t *NumberTypes) PredicateClass(input, code any, date, operand bool) string {
+	switch t.typeOf(input) {
+	case typeMixed, typeLater, typeVariable, typeResult:
+		op := fmt.Sprint(code)
+		if date || op == "1002" {
+			return "WFDateContentItem"
+		}
+		if !operand && (op == "4" || op == "5") {
+			return "WFBooleanContentItem"
+		}
+	}
+	return ""
+}
+
 func (t *NumberTypes) PredicateWarning(input any, code int, hasDate, hasOperand bool) string {
 	kind := t.typeOf(input)
 	switch {

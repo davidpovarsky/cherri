@@ -351,6 +351,14 @@ func (c *check) index(n, base, key s.Node, t Type) Type {
 	return v.Maybe()
 }
 
+// M1-040/M2-022: only a native array field loses the Date type.
+// An ordinary list, including a direct indexed read, remains legal.
+const DateArrayMessage = "An array field turns Dates into localized text. Keep dates as formatted text with formatDate, or index the list directly."
+
+func (t Type) IsDateList() bool {
+	return t.Name == "List" && t.Elem != nil && t.Elem.Name == "Date"
+}
+
 func (c *check) mapType(x *s.Map, w Type) Type {
 	t := typ("Record")
 	t.Fields = map[string]Type{}
@@ -371,6 +379,9 @@ func (c *check) mapType(x *s.Map, w Type) Type {
 			v = w
 		}
 		t.Fields[k] = c.expr(p.Value, v)
+		if t.Fields[k].IsDateList() {
+			fail(p.Value, "DATE_ARRAY", DateArrayMessage)
+		}
 	}
 	if w.Name == "Map" {
 		w.Length = t.Length
@@ -529,6 +540,9 @@ func (c *check) infer(n s.Node, w Type) Type {
 		var rows []Type
 		for _, v := range x.Elements {
 			a := c.expr(v, forget(el))
+			if a.IsDateList() {
+				fail(v, "DATE_ARRAY", DateArrayMessage)
+			}
 			if inferElements || el.Name == "List" {
 				rows = append(rows, a)
 			}

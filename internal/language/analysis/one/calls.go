@@ -66,6 +66,14 @@ func (c *check) argument(n s.Node, p schema.ParameterSchema) Type {
 		}
 	}
 	if p.Literal {
+		// WFJSONValues requires a literal object, but its Boolean fields
+		// can substitute a value at runtime. Keep other literal slots strict.
+		if obj, ok := n.(*s.Map); ok && p.WireKey == "WFJSONValues" {
+			c.direct[n] = true
+			t := c.expr(n, w)
+			c.jsonFields(obj)
+			return t
+		}
 		constant(n)
 	}
 	if p.Reference {
@@ -77,6 +85,16 @@ func (c *check) argument(n s.Node, p schema.ParameterSchema) Type {
 	}
 	c.direct[n] = true
 	return c.expr(n, w)
+}
+
+func (c *check) jsonFields(obj *s.Map) {
+	for _, pair := range obj.Pairs {
+		if nested, ok := pair.Value.(*s.Map); ok {
+			c.jsonFields(nested)
+		} else if t := c.Types[pair.Value]; t.Name != "Bool" || t.Optional {
+			constant(pair.Value)
+		}
+	}
 }
 
 func (c *check) call(x *s.Call, w Type, statement bool) Type {

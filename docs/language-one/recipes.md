@@ -16,6 +16,11 @@ The examples use synthetic data. Change sample dates, names and paths before run
 Use a JSON endpoint you control in place of example.org. The status example handles an
 error field in a returned object. Transport errors and malformed JSON can still stop the workflow.
 
+When adapting a recipe, compare a Date directly with another Date. Index a Date list
+directly or call `formatDate` on each element before storing the list in an object.
+Keep a JSON Boolean unquoted, as in `{"ready": flag}`. Select the first split item
+explicitly with `parts[1]` when only that item should decide a comparison.
+
 Check existing Notes destinations, choose recipients and review actions that write, share or send.
 A simulated action can confirm the requested operation and its inputs. Check permissions,
 device-specific conversions and trigger installation on the target. Health routines use workout

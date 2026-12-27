@@ -109,6 +109,7 @@ const (
 	ReferenceFieldDictionary
 	ReferenceFieldList
 	ReferenceFieldNumber
+	ReferenceFieldBoolean
 )
 
 // DictEntry represents a key-value pair in a semantic dictionary.

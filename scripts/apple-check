@@ -15,7 +15,8 @@ PACK = Path(__file__).resolve().parents[1] / "tools/shortcut-apple-run/probes/in
 SAFE = set("""adjustdate appendvariable conditional count date detect.dictionary detect.number
 detect.text dictionary exit format.date format.number getitemfromlist getitemtype gettext
 getvalueforkey getvariable list math nothing number output repeat.count round runworkflow
-setvariable text.match""".split())
+setvariable text.match base64encode gettimebetweendates repeat.each text.changecase
+text.combine text.replace text.split text.trimwhitespace""".split())
 
 
 def encode(value):
@@ -27,11 +28,15 @@ def operations(workflow):
     ops = {}
     for i, action in enumerate(workflow["WFWorkflowActions"], 1):
         op = action["WFWorkflowActionIdentifier"].split("is.workflow.actions.")[-1]
-        params = action["WFWorkflowActionParameters"]
+        params = action.get("WFWorkflowActionParameters", {})
         if op not in SAFE or action["WFWorkflowActionIdentifier"] != "is.workflow.actions." + op:
             raise ValueError("unexpected probe action " + op)
-        if op == "runworkflow" and params.get("WFWorkflow") != {"isSelf": True}:
-            raise ValueError("external workflow")
+        if op == "runworkflow":
+            # Compiled self-calls also carry a display name and sometimes a UUID.
+            target = params.get("WFWorkflow")
+            if not isinstance(target, dict) or target.get("isSelf") is not True or (
+                    target.keys() - {"isSelf", "workflowName", "workflowIdentifier"}):
+                raise ValueError("external workflow")
         if op == "date" and params.get("WFDateActionMode") != "Specified Date":
             raise ValueError("live date")
         ops[i] = op
@@ -77,7 +82,19 @@ def decoded(text):
     return obj
 
 
-def result(run, ops, apple):
+def scalar(run, kind, field):
+    if not run.get(kind):
+        return []
+    value = run.get(field, "")
+    if run[kind] == "number":
+        # Debug prints a preview even when the actual output is numeric.
+        value = json.loads(value)
+        if type(value) not in (int, float):
+            raise ValueError("invalid numeric preview")
+    return [value]
+
+
+def result(run, ops, apple, group, name):
     steps = [s for s in run["steps"] if s.get("level", 1) == 1]
     if apple:
         failed = next((s for s in steps if s.get("error")), None)
@@ -87,6 +104,14 @@ def result(run, ops, apple):
             raise ValueError(str(run["error"]))
     elif not run["ok"] and ops[steps[-1]["action"]] != "output":
         return {"stop": steps[-1]["action"]}
+    if group == "pack3" and name not in ("00-self", "json", "body-projection"):
+        answer = {"output": run["output"] if apple else scalar(run, "outputType", "output")}
+        if name in ("function-v2", "function-3"):
+            answer["childResults"] = [
+                s["out"] if apple else scalar(s, "type", "out")
+                for s in steps if ops[s["action"]] == "runworkflow"
+            ]
+        return answer
     facts = []
     for step in steps:
         if ops[step["action"]] == "detect.text":
@@ -103,7 +128,7 @@ def result(run, ops, apple):
         if apple:
             terminal = run["output"]
         else:
-            terminal = [run.get("output", "")] if run.get("outputType") else []
+            terminal = scalar(run, "outputType", "output")
         if facts and terminal and len(terminal) == 1 and terminal[0]:
             terminal = [decoded(terminal[0])]
         answer["output"] = terminal
@@ -123,7 +148,9 @@ def main():
         parser.error("set CHERRI_APPLE_RUNNER to the runner command")
     status = count = 0
     with tempfile.TemporaryDirectory() as tmp:
-        for group, workflow, rows in json.loads(gzip.decompress(PACK.read_bytes())):
+        packs = (PACK, PACK.with_name("comparisons.json.gz"))
+        probes = (entry for path in packs for entry in json.loads(gzip.decompress(path.read_bytes())))
+        for group, workflow, rows in probes:
             rows = [r for r in rows if not args.only or group.startswith(args.only) or r[0].startswith(args.only)]
             if not rows:
                 continue
@@ -137,16 +164,16 @@ def main():
             for key, name, items, zone in rows:
                 try:
                     reply = engine(runner, workflow, ops, key, items, zone)
-                    sim = result(sims[key], ops, False)
-                    mac = result(reply, ops, True)
+                    sim = result(sims[key], ops, False, group, name)
+                    mac = result(reply, ops, True, group, name)
                     if encode(sim) != encode(mac):
                         print(key, group, name, encode(sim), encode(mac), sep="\t", flush=True)
                         status = max(status, 1)
-                    if key == "m2-001" and encode(mac) != encode({"facts": [{"literal": False, "numeric": 0, "quoted": "0"}]}):
+                    if key in ("m2-001", "m3-001") and encode(mac) != encode({"facts": [{"literal": False, "numeric": 0, "quoted": "0"}]}):
                         raise ValueError("reporter self-test failed")
                 except (ValueError, KeyError, TypeError, IndexError, RuntimeError, subprocess.TimeoutExpired) as exc:
                     print(key, exc, file=sys.stderr)
-                    if key == "m2-001":
+                    if key in ("m2-001", "m3-001"):
                         return 2
                     status = 2
     if not count:

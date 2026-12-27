@@ -1,5 +1,27 @@
 # Changes
 
+## 2026-12-27 — Join engine controls, import diagnostics and One lowering
+
+- Import used the compiler's conservative conversion policy to warn about
+  saved Ifs. Use the simulator's measured subject and loop rules instead.
+  Preserve native rows and warn at engine stops, including aliases, mixed
+  assignments, appended keys, dictionary subjects and untyped Boolean keys.
+  Keep valid result comparisons quiet and protective casts on new code.
+- Preserve both Legacy validation fixes. Reads after #declare may be empty
+  and must remain warnings. Keep the index diagnostics and raw read checks.
+- One used duration codes for absolute dates. Emit 0 and 2 with WFDate.
+  Preserve saved 1001 and 1000 predicates individually through unrelated
+  edits, including predicate tables. Retype a changed comparison only.
+- A dynamic Bool in a JSON field now uses the native Boolean substitution.
+  Allow that field in a literal jsonRequest body too. Keep headers literal
+  and preserve false separately from numeric zero and quoted zero. One rejects
+  a Date list where an array field would lose its type. Keep direct indexing
+  and the older languages working. The guide, recipes, spec and skill explain
+  the boundary and the explicit formatting alternative.
+- Keep Match Text and item selection for A10, E10 and W05. Omit the count
+  guard only for the proven first match of [0-9]+ in a literal with an ASCII
+  digit. A dynamic subject, another pattern or later index still needs it.
+
 ## 2026-12-27 — Join readable imports with typed If comparisons
 
 - The repair checker and import binder had competing program state. Keep
@@ -159,6 +181,83 @@ original action survives and surrounding source remains editable.
   steps, explicit output and stop positions with scripts/apple-check and
   synthetic inputs. Keep inputs independent of recorded replies, preserve
   the runner sandbox and avoid imports or calls to saved workflows.
+## 2026-12-27 — Check the typed dispatcher and keep source anchors
+
+- Function navigation lost its anchor when the finalizer typed dispatcher
+  inputs. Predict those bytes with the same conversion when capturing the
+  prefix. Keep map identity, order, source range and full byte checks.
+- Require Text on the standard library's function-name lookup, including a
+  negative control deleting the conversion. Keep singleton fallback Lists
+  typed as Lists in the V2 defect test.
+
+## 2026-12-27 — Keep empty display values and nested self calls
+
+- A declared display value can be blank. Warn on the native Show Result
+  Text field. Preserve the link without a synthetic write, all other raw
+  reads, explicit workflow output checks and send or delete protections.
+  Upstream parser.go has to defer raw dictionary checks until the identifier
+  is resolved. Recheck these paths after any argument collector update.
+- The upstream decompile.go import hook also distinguishes nested self calls
+  with omitted WFInput from flat self flags. Recheck the official shortcuts
+  fixture after upstream updates. Keep runSelf(nil) distinct from runSelf().
+- Record the self and Books import rules in docs/fork-action-provenance.json.
+
+## 2026-12-27 — Bind QA to the joined declarations and graph checks
+
+- Six effective declaration hashes described the pre-review adapter. Pin
+  the optional output and index, finder enums, media speed, Notes and
+  Weather results. Preserve all original source hashes and mutation tests.
+- The native fixtures still pinned pre-comparison graph oracles. Update the
+  typed-default oracle digest and add a distinct supplement profile for
+  typed dispatcher comparisons and installed-name reporting. Keep previous
+  profiles, full source cases, strict receipts and rejection of relabeling.
+
+## 2026-12-27 — Preserve literal output and historical Books imports
+
+- The comparison fixture's literal FAIL token became an identifier. Pass
+  attachment-free text arguments through ordinary string quoting. Keep
+  attached tokens intact. Include the new iPad fixture's safeguard and
+  reject future omissions in the kit test.
+- Older native Books targets without mode fell back to rawAction. Match
+  the historical single argument on a local definition. Check the original
+  document losslessly and require exactly the documented specific mode
+  addition on semantic recompile. Keep authored mode checks unchanged.
+- Upstream decompile.go owns the two unavoidable hooks before required
+  parameter checks and argument rendering. After upstream updates recheck
+  typed Books imports, token quoting and the entire iPad fixture round trip.
+
+## 2026-12-27 — Distinguish V2 optional payloads from loop lists
+
+- Debug interpreted the internal array wrapping one Number, Bool or Date
+  as an authored list. Retain the source shape in marked V2 carriers. Keep
+  the native field intact, preserve real singleton lists and assert the
+  exact list and element type for single-iteration Repeat Results.
+
+## 2026-12-27 — Check numeric conversions in the lazy Boolean fixture
+
+- The S01/F01 graph oracle rejected typed If Result comparisons. Require
+  exactly one Number conversion for results and their variable aliases,
+  leave Number seeds uncast and reject a mutation removing the conversion.
+
+## 2026-12-27 — Preserve merge reports across compiler diagnostics
+
+- The merge command mixed source warnings into JSON and could exit on a
+  missing delete target before identifying the failed input. Route source
+  diagnostics to stderr during CLI loading and recover compiler errors at
+  the loader boundary. Keep the deletion refusal, the warning on explicit
+  nil and one complete report on stdout. Check both Legacy and V2 in child
+  processes, including their status codes.
+
+## 2026-12-27 — Exercise pagination through the shared If finalizer
+
+- The frozen pagination expectations predated typed text comparisons.
+  Derive the thirteen nextURL text conversions from the dictionary lookup
+  and the guards in paginate_macro.go. Preserve every earlier digest and
+  require byte equality for both new graphs without rewriting actual output.
+- The exact-native pagination test called the removed numeric-only pass,
+  blocking root vet and test builds after the comparison merge. Invoke the
+  production finalizer and require success. Keep the single Number conversion
+  on macro guards, untouched authored inputs and both pinned graphs.
 
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
@@ -739,3 +838,25 @@ original action survives and surrounding source remains editable.
   pagination guard test. Share the same pass with finalizeComparisons in
   numeric_conditions.go. Keep compiler-generated guards eligible for casts
   while preserving authored native conditions and matching import hashes.
+
+## 2026-12-27 — Correct the comparison advice against Pack 3
+
+- The earlier per-item negation predicted Yes for ["ab","cd"] lacking "a".
+  Compare the collection as text, preserving NFC, case and marks. Distinguish
+  a direct key with legacy numeric equality from modern If. A literal text
+  loop item and a self-call returning "4" compared to Number 4 give No.
+- In internal/shortcutdebug/numbertypes.go and the two fork-owned compat
+  copies, classify Shortcut Input as ambiguous and allow measured Text
+  comparisons on If and Repeat results, Base64, Get Variable and self-calls.
+  Keep the numeric safeguards. The three numeric_conditions.go adapters
+  type ambiguous generated Date and unary Boolean predicates instead of
+  only warning. Preserve existing casts, presence, durations, native imports
+  and the two-bound form. Keep the copies in sync after an upstream update.
+- Absolute Date bounds use 0/2 and 1003, today uses 1002. The simulator
+  warns on absolute dates with 1001/1000 and models the date-only token
+  limitation separately. One lowering changes remain separate proposals.
+- W30 returned zero items for an empty literal Output token. Preserve the
+  distinct bare attachment and wrapped reference behavior. scripts/apple-check
+  uses the numeric output type alongside the preview, checks child results,
+  and replays the new synthetic fixtures under tools/shortcut-apple-run/probes.
+  No original upstream files, action catalog or One lowering files changed.

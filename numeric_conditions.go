@@ -41,6 +41,7 @@ func convertNumericConditions(actions []ShortcutAction, preserve func(int) bool)
 
 func applyComparisons(actions []ShortcutAction, preserve func(int) bool, verifying bool) error {
 	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	var check nativeCheck
 	for index, action := range actions {
 		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
 			continue
@@ -49,31 +50,34 @@ func applyComparisons(actions []ShortcutAction, preserve func(int) bool, verifyi
 		if native && verifying {
 			continue
 		}
-		if err := finishComparison(types, actions, actions[index].WFWorkflowActionParameters, index, native); err != nil {
+		if native && check == nil {
+			check = nativeChecks(actions)
+		}
+		if err := finishComparison(types, check, actions[index].WFWorkflowActionParameters, index, native); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func finishComparison(types *shortcutdebug.NumberTypes, actions []ShortcutAction, params map[string]any, index int, native bool) error {
-	if !native {
-		warn := func(message string) {
-			fmt.Fprintf(os.Stderr, "Warning [W_TEXT_NUMBER]: If (action %d): %s\n", index+1, message)
+func finishComparison(types *shortcutdebug.NumberTypes, check nativeCheck, params map[string]any, index int, native bool) error {
+	if native {
+		if problem := check(index, params); problem != "" {
+			warnNativeComparison(index, problem)
 		}
-		if converted, changed := convertComparisonCondition(types, params, warn); changed {
-			// statementLines uses the top-level map identity.
-			maps.Copy(params, converted.(map[string]any))
-		}
+		return nil
+	}
+	warn := func(message string) {
+		fmt.Fprintf(os.Stderr, "Warning [W_TEXT_NUMBER]: If (action %d): %s\n", index+1, message)
+	}
+	if converted, changed := convertComparisonCondition(types, params, warn); changed {
+		// statementLines uses the top-level map identity.
+		maps.Copy(params, converted.(map[string]any))
 	}
 	issue := comparisonProblem(types, params)
 	switch {
 	case issue.Message == "":
 		return nil
-	case native:
-		if !nativeTextControl(actions, index, params) {
-			warnNativeComparison(index, issue.Message)
-		}
 	case issue.Warning:
 		fmt.Fprintf(os.Stderr, "Warning [W_CONDITION_INPUT]: If (action %d): %s\n", index+1, issue.Message)
 	default:
@@ -94,13 +98,19 @@ func nativeComparisonProblems(doc *NativeShortcutDocument, warn bool) bool {
 		actions[i] = ShortcutAction{WFWorkflowActionIdentifier: record.Identifier, WFWorkflowActionParameters: record.Parameters}
 	}
 	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	var check nativeCheck
+	if warn {
+		check = nativeChecks(actions)
+	}
 	var found bool
 	for i, action := range actions {
 		if action.WFWorkflowActionIdentifier == "is.workflow.actions.conditional" {
 			if issue := comparisonProblem(types, action.WFWorkflowActionParameters); issue.Message != "" {
 				found = true
-				if warn && !nativeTextControl(actions, i, action.WFWorkflowActionParameters) {
-					warnNativeComparison(i, issue.Message)
+			}
+			if warn {
+				if problem := check(i, action.WFWorkflowActionParameters); problem != "" {
+					warnNativeComparison(i, problem)
 				}
 			}
 		}
@@ -110,9 +120,6 @@ func nativeComparisonProblems(doc *NativeShortcutDocument, warn bool) bool {
 
 func comparisonProblem(types *shortcutdebug.NumberTypes, params map[string]any) shortcutdebug.ComparisonIssue {
 	check := func(input any, fields map[string]any) shortcutdebug.ComparisonIssue {
-		if fields["WFConditionalActionString"] != nil && fields["WFDate"] == nil && shortcutInputNeedsText(input, fields["WFCondition"]) {
-			return shortcutdebug.ComparisonIssue{Message: "Apple stopped on untyped Shortcut Input. Convert the If input to Text."}
-		}
 		if issue := types.ComparisonProblem(input, fields); issue.Message != "" {
 			return issue
 		}
@@ -298,8 +305,8 @@ func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn 
 			copied[key] = item
 		}
 		var changed bool
-		if value["WFDate"] == nil && value["WFDuration"] == nil && value["WFInput"] != nil {
-			copied["WFInput"], changed = convertComparisonInput(types, value["WFInput"], value["WFCondition"], value["WFNumberValue"], value["WFConditionalActionString"], warn)
+		if value["WFInput"] != nil && value["WFCondition"] != nil {
+			copied["WFInput"], changed = convertComparisonInput(types, value["WFInput"], value["WFCondition"], value["WFNumberValue"], value["WFConditionalActionString"], value["WFDate"] != nil || value["WFDuration"] != nil, value["WFEnumeration"] != nil, warn)
 		}
 		for _, key := range []string{"WFConditions", "Value", "WFActionParameterFilterTemplates"} {
 			if child, found := convertComparisonCondition(types, value[key], warn); found {
@@ -329,10 +336,8 @@ func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn 
 		var copied = append([]WFConditionParam(nil), value.WFActionParameterFilterTemplates...)
 		var changed bool
 		for index, row := range copied {
-			if row.WFDuration != nil || row.WFDate != nil {
-				continue
-			}
-			if input, found := convertComparisonInput(types, row.WFInput, row.WFCondition, row.WFNumberValue, row.WFConditionalActionString, warn); found {
+
+			if input, found := convertComparisonInput(types, row.WFInput, row.WFCondition, row.WFNumberValue, row.WFConditionalActionString, row.WFDate != nil || row.WFDuration != nil, row.WFEnumeration != nil, warn); found {
 				copied[index].WFInput, changed = input.(WFInputVariable), true
 			}
 		}
@@ -344,29 +349,18 @@ func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn 
 	return raw, false
 }
 
-// macOS 27.3.1 stopped even with a single Text item in Shortcut Input.
-// Presence is independent of content class. Never replace an explicit cast.
-func shortcutInputNeedsText(input, code any) bool {
-	ref, ok := readNumberReference(input)
-	if !ok || ref.Special != "ExtensionInput" || ref.Last != "" {
-		return false
-	}
-	switch fmt.Sprint(code) {
-	case "4", "5", "8", "9", "99", "999":
-		return true
-	}
-	return false
-}
-
-func convertComparisonInput(types *shortcutdebug.NumberTypes, raw, code, number, text any, warn func(string)) (any, bool) {
+func convertComparisonInput(types *shortcutdebug.NumberTypes, raw, code, number, text any, date, enum bool, warn func(string)) (any, bool) {
 	class := func(token any) string {
+		if date || number == nil && text == nil {
+			return types.PredicateClass(token, code, date, number != nil || text != nil || enum)
+		}
 		switch {
 		case number != nil && text == nil && types.LosesNumber(token):
 			if message := types.NumberWarning(token); message != "" {
 				warn(message)
 			}
 			return "WFNumberContentItem"
-		case text != nil && number == nil && (types.NeedsText(token, code) || shortcutInputNeedsText(token, code)):
+		case text != nil && number == nil && types.NeedsText(token, code):
 			return "WFStringContentItem"
 		}
 		return ""

@@ -19,6 +19,11 @@ Copy the shape, including any imports. Replace example data with the caller’s 
    Check any suggested repair against the request. For uppercase, use `uppercase(line)`.
    Related signatures and syntax examples can have different meanings. For dates verify
    the scale too. One hour uses `.hr` and one day uses `.days`.
+   Compare Dates directly. Index Date lists directly or format each date with
+   `formatDate` before storing the list inside an object or another list.
+   Pass a JSON Boolean as `{"ok": flag}`. Quoted interpolation produces text.
+   Compare `parts[1]` for the first split item. Check both branches of an imported
+   If with a native warning. Editing the test lets One type the subject.
    A full Legacy catalog means the executable lacks this lookup. Use a One build.
 2. Write a UTF-8 file. Select One explicitly on every command or set
    `{"*":"one"}` in the nearest `cherri.editions.json`. Flags must agree.

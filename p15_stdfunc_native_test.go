@@ -255,7 +255,8 @@ func p15StdfuncNativeError(actions []map[string]any) error {
 			return fmt.Errorf("wrong or duplicate stdfunc dispatch")
 		}
 		var input, _ = p["WFInput"].(map[string]any)
-		if err := p15StdfuncAttachmentError(input["Variable"], p15StdfuncEdge{uuid: functionGetter}); err != nil {
+		// The untyped dictionary lookup is compared with a function name.
+		if err := p15StdfuncAttachmentError(input["Variable"], p15StdfuncEdge{uuid: functionGetter, coercion: "WFStringContentItem"}); err != nil {
 			return err
 		}
 		var end = index + 1
@@ -468,7 +469,7 @@ func TestP15IM03StandardFunctionNativeBehavior(t *testing.T) {
 			if err := p15StdfuncNativeError(actions); err != nil {
 				t.Fatal(err)
 			}
-			for _, mutation := range []string{"replacement", "replacement_unicode_reinterpretation", "html", "decode", "richtext", "filename", "contact", "prompt_edge", "parameter_slot", "call_target", "call_value", "return_edge", "drop_operation", "duplicate_uuid", "unknown_parameter"} {
+			for _, mutation := range []string{"dispatch_cast", "replacement", "replacement_unicode_reinterpretation", "html", "decode", "richtext", "filename", "contact", "prompt_edge", "parameter_slot", "call_target", "call_value", "return_edge", "drop_operation", "duplicate_uuid", "unknown_parameter"} {
 				t.Run(mutation, func(t *testing.T) {
 					var broken = p15C01Clone(t, actions)
 					var changed bool
@@ -476,6 +477,10 @@ func TestP15IM03StandardFunctionNativeBehavior(t *testing.T) {
 						var p = p15C01Params(action)
 						var name, _ = p["CustomOutputName"].(string)
 						switch {
+						case mutation == "dispatch_cast" && strings.HasPrefix(fmt.Sprint(p["WFConditionalActionString"]), "module:builtin:stdfunc::"):
+							input := p["WFInput"].(map[string]any)["Variable"].(map[string]any)
+							delete(input["Value"].(map[string]any), "Aggrandizements")
+							changed = true
 						case mutation == "replacement" && name == "_ios17bug":
 							p["WFReplaceTextReplace"] = "changed"
 							changed = true

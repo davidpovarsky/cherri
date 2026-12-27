@@ -7,7 +7,10 @@ Unknown actions return `AnyContent`. Check warns and the simulator marks these s
 Add `--exact` for an identical typed tree. For a single-file archive, add `--fidelity=lossless` to the import command.
 
 Compare unknown input directly, as in `if ShortcutInput > 3 { show("Got {ShortcutInput}") }`.
-Shortcuts compares and displays the value. Use `present(ShortcutInput)` to check for input first.
+One uses the other operand to type an ambiguous comparison in the native If.
+Use `present(ShortcutInput)` to test for input. Compare `parts[1]` to test the first split item.
+An imported If keeps its original encoding until you edit that test. A native warning
+identifies an If that can stop in Shortcuts. Check both answers after editing.
 In imported files, declare `var names: AnyContent? = none` before a branch and use `append("Ada", to: names)` inside it.
 Read the variable by name. Keep `getVariable(names)` when the next action reads the preceding result.
 An imported menu can use `item "Version {Device["OS"]}":` to show the device’s system version.
@@ -95,6 +98,12 @@ const start = date("2026-12-27T12:00:00Z")
 const later = adjustDate(start, add: 1, unit: .days)
 show(formatDate(later, dateFormat: .short))
 ```
+
+Compare Dates with `<`, `>`, `between(day, low: start, high: end)` or `isToday(day)`.
+Index a Date list directly. Before storing it in a dictionary or nested list, format each
+date with `formatDate` because an array field would turn it into localized text.
+For a JSON Boolean use `{"ok": flag}`. This also works inside the literal body of
+`jsonRequest`. Quoting `"{flag}"` asks for text.
 
 Double quotes interpolate expressions. Single quotes keep braces and backslashes literal.
 Use `const` for fixed values, `var` for changes, and numbers for arithmetic.

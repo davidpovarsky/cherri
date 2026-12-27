@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"strings"
 	"unicode/utf8"
 )
@@ -129,6 +130,7 @@ func checkLegacyListIndex(list, index actionArgument) {
 	}
 }
 
+// A declared slot may be empty even when the read certainly runs.
 func checkLegacyDeclaredRead(name string) {
 	if !legacyDeclarations[name] || importedSymbolIsVariable[name] {
 		return
@@ -275,16 +277,45 @@ func rememberLegacyLiteral(name string) {
 	}
 }
 
+func checkLegacyDictionaryReads(value any) {
+	if currentAction.identifier != "rawAction" {
+		checkLegacyCollectionReads(value, false)
+	}
+}
+
+func checkLegacyRawReads(args []actionArgument) {
+	for i, arg := range args {
+		fields, ok := arg.value.(map[string]any)
+		if !ok {
+			continue
+		}
+		// Missing Show Result text can display a blank. Keep all other
+		// checks, including native targets and explicit workflow outputs.
+		if i == 1 && args[0].value == "is.workflow.actions.showresult" {
+			if text, ok := fields["Text"].(string); ok {
+				checkLegacyTextReads(text)
+				fields = maps.Clone(fields)
+				delete(fields, "Text")
+			}
+		}
+		checkLegacyCollectionReads(fields, true)
+	}
+}
+
+func checkLegacyTextReads(text string) {
+	for _, match := range checkInlineVarRegex.FindAllStringSubmatch(text, -1) {
+		if legacyLiteralBraces(match[1]) {
+			rememberLegacyLiteral(match[1])
+			continue
+		}
+		checkLegacyDeclaredRead(strings.TrimPrefix(match[1], "@"))
+	}
+}
+
 func checkLegacyCollectionReads(value any, raw bool) {
 	switch v := value.(type) {
 	case string:
-		for _, match := range checkInlineVarRegex.FindAllStringSubmatch(v, -1) {
-			if legacyLiteralBraces(match[1]) {
-				rememberLegacyLiteral(match[1])
-				continue
-			}
-			checkLegacyDeclaredRead(strings.TrimPrefix(match[1], "@"))
-		}
+		checkLegacyTextReads(v)
 	case []any:
 		for _, item := range v {
 			checkLegacyCollectionReads(item, false)
