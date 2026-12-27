@@ -28,6 +28,9 @@ checks the upstream `tests/nil.cherri` verbatim as an expected rejection.
 With standard actions loaded, the required `getFile` path fails first. A
 control with a path checks the literal nil repeat count separately, then
 uses zero to exercise the remaining nil forms. List reads start at one.
+The upstream sharing and shortcuts fixtures also run verbatim. Single
+Messages queries use Library predicates, and Search Shortcuts accepts
+an omitted folder. The explicit forms remain available.
 
 The tagged release is not
 used because it writes five actions wrongly: setFocusMode, openRemindersList,

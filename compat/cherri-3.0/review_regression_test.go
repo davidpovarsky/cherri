@@ -139,6 +139,15 @@ func TestLoopResultBinding(t *testing.T) {
 }
 
 func TestFunctionExits(t *testing.T) {
+	var dispatch = requireDispatch(t, compiledActions(t, `function f(): text {
+output("expected")
+}
+const r = f()
+show("{r}")
+`), "f")
+	if requireAction(t, dispatch[0], "output")["WFOutput"] != "expected" {
+		t.Fatal(dispatch)
+	}
 	const alias = "action 'output' finish(text x: 'WFOutput')\naction 'exit' halt()\n"
 	const head = "function f(text arg): text {\n"
 	const tail = "\n}\nconst r = f(\"hello\")\nshow(\"{r}\")\n"
@@ -155,7 +164,7 @@ func TestFunctionExits(t *testing.T) {
 		"menu":        "menu \"pick\" {\nitem \"a\":\nfinish(\"yes\")\nitem \"b\":\noutput(\"yes\")\n}",
 	} {
 		t.Run(name, func(t *testing.T) {
-			var a = compiledActions(t, alias+head+body+tail)
+			var a = requireDispatch(t, compiledActions(t, alias+head+body+tail), "f")
 			for _, x := range a {
 				if x["WFWorkflowActionIdentifier"] == "is.workflow.actions.output" && paramsOf(x)["WFOutput"] == "yes" {
 					return

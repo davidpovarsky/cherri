@@ -801,12 +801,17 @@ func collectReference(valueType *tokenType, value *any, variable bool) {
 
 	isInputVariable(reference)
 	checkKey(reference, getAs, coerce)
+	binding, global := globals[reference]
+	if !global {
+		binding = variables[reference]
+	}
 
 	*valueType = Variable
 	*value = varValue{
 		variableType: "Variable",
 		valueType:    Variable,
 		value:        reference,
+		loopIndex:    getAs == "" && coerce == "" && (binding.repeatItem || global) && binding.valueType == Integer,
 		coerce:       coerce,
 		getAs:        getAs,
 		prompt:       prompt,
@@ -1670,6 +1675,8 @@ func collectRepeatEach(identifier string) {
 	var iterableValue any
 	collectValue(&iterableType, &iterableValue, '{')
 	collectConditionalAfterValue(&iterableType, &iterableValue, '{', "")
+	// Capture literal cardinality before lifting a list call and shadowing its name.
+	var items, known = literalItems(iterableValue)
 	if iterableType == Action {
 		actionCallToReference(&iterableType, &iterableValue)
 	}
@@ -1677,10 +1684,12 @@ func collectRepeatEach(identifier string) {
 	advance()
 
 	tokens = append(tokens, token{
-		typeof:    RepeatWithEach,
-		ident:     group.uuid,
-		valueType: iterableType,
-		value:     iterableValue,
+		typeof:     RepeatWithEach,
+		ident:      group.uuid,
+		valueType:  iterableType,
+		value:      iterableValue,
+		itemCount:  len(items),
+		knownCount: known,
 	})
 	declareLoopVariable(repeatItemIdentifier, String, loopDepth)
 	if repeatIndexIdentifier != "" {
@@ -2975,7 +2984,7 @@ func printTokens(tokens []token) {
 	for i, token := range tokens {
 		var idx = i + 1
 		var spaces = pad - len(fmt.Sprintf("%d", idx))
-		fmt.Printf("%s%d | %s\n", strings.Repeat(" ", spaces), idx, token)
+		fmt.Printf("%s%d | %v\n", strings.Repeat(" ", spaces), idx, token)
 	}
 }
 

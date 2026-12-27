@@ -95,12 +95,12 @@ func checkAppleReview(t *testing.T, official string, categories map[string]strin
 			for _, source := range []string{
 				`deletePhotos(nil)`, `sendMessage(nil, "hello", false)`, `sendMessage(ShortcutInput, nil, false)`, `sendMessage(nil, nil, false)`,
 				`openBook()`, `openBook(nil, "specific")`, `openBook(ShortcutInput, nil)`, `playAudiobook()`, `playAudiobook(nil, "specific")`,
-				`searchShortcuts("A")`, `searchShortcuts("A", nil)`,
+				`searchShortcuts()`, `searchShortcuts(nil, ShortcutInput)`,
 				`encodeVideo(ShortcutInput, nil, nil, false, 0)`, `encodeVideo(ShortcutInput, nil, "Custom")`,
 				`encodeVideo(ShortcutInput, nil, "2X", false, 0.5)`,
-				`findMessage("not a predicate")`, `findMessage("Library", ShortcutInput)`, `findMessage("Library", {"compound":"bad","subject":"x"})`,
+				`findMessage("not a predicate", {"body":"test"})`, `findConversation("bad", nil, "displayName")`, `findMessage("Library", ShortcutInput)`, `findMessage("Library", {"compound":"bad","subject":"x"})`,
 				`findConversation("Library",nil,"body")`, `getAlarms("Library", nil, "hours", "Ascending", 0)`,
-				`getUpcomingEvents(2, "Specified Day")`, `setBackgroundSoundsTimer("duration", 15)`, `setBackgroundSoundsTimer("endInterval", nil, "tomorrow")`,
+				`getUpcomingEvents("two", "Specified Day")`, `setBackgroundSoundsTimer("duration", 15)`, `setBackgroundSoundsTimer("endInterval", nil, "tomorrow")`,
 				`deleteMessages(nil, ShortcutInput)`, `deleteConversations(nil)`, `sendTapback(ShortcutInput, nil)`,
 				`sendTapback(ShortcutInput, ShortcutInput, ShortcutInput)`, `deleteMessages(ShortcutInput)`, `deleteConversations(ShortcutInput)`,
 				`editRemindersList(ShortcutInput, "color", nil, nil, ShortcutInput)`, `openMessagesInbox("8")`,
@@ -110,6 +110,87 @@ func checkAppleReview(t *testing.T, official string, categories map[string]strin
 				if _, err := compile(header(name) + source + "\n"); err == nil || strings.Contains(strings.ToLower(err.Error()), "panic:") {
 					t.Errorf("expected diagnostic for %s, got %v", source, err)
 				}
+			}
+			t.Run("omitted native fields", func(t *testing.T) {
+				data, err := compile(header("runSelf") + "runSelf(nil)\ngetListItem(list(\"a\"), nil)\noutput(nil)\n")
+				if err != nil {
+					t.Fatal(err)
+				}
+				var w map[string]any
+				if _, err := plist.Unmarshal(data, &w); err != nil {
+					t.Fatal(err)
+				}
+				rows := w["WFWorkflowActions"].([]any)
+				if len(rows) != 4 {
+					t.Fatal(rows)
+				}
+				params := func(i int, action string) map[string]any {
+					row := rows[i].(map[string]any)
+					if row["WFWorkflowActionIdentifier"] != "is.workflow.actions."+action {
+						t.Fatal(row)
+					}
+					p, _ := row["WFWorkflowActionParameters"].(map[string]any)
+					return p
+				}
+				self := params(0, "runworkflow")
+				if _, ok := self["WFInput"]; ok || self["WFWorkflow"].(map[string]any)["isSelf"] != true {
+					t.Fatal(self)
+				}
+				list := params(1, "list")
+				read := params(2, "getitemfromlist")
+				assertAppleKeys(t, read, "WFInput WFItemSpecifier")
+				ref := read["WFInput"].(map[string]any)["Value"].(map[string]any)
+				if read["WFItemSpecifier"] != "Item At Index" || list["UUID"] == nil || ref["OutputUUID"] != list["UUID"] {
+					t.Fatal(list, read)
+				}
+				if out := params(3, "output"); len(out) != 0 {
+					t.Fatal(out)
+				}
+			})
+			// A query must produce exactly the same Library predicate as its
+			// explicit form, including its provider-specific compound setting.
+			for _, tc := range []struct{ name, property, query string }{
+				{"findMessage", "body", "Cherri"}, {"findMessage", "body", "not a predicate"},
+				{"findConversation", "displayName", "Cherri"},
+			} {
+				t.Run(tc.name+" query", func(t *testing.T) {
+					decode := func(call string) map[string]any {
+						data, err := compile(header(tc.name) + tc.name + call + "\n")
+						if err != nil {
+							t.Fatal(err)
+						}
+						var w map[string]any
+						if _, err := plist.Unmarshal(data, &w); err != nil {
+							t.Fatal(err)
+						}
+						rows := w["WFWorkflowActions"].([]any)
+						if len(rows) != 1 {
+							t.Fatal(rows)
+						}
+						row := rows[0].(map[string]any)
+						if row["WFWorkflowActionIdentifier"] != ids[tc.name] {
+							t.Fatal(row)
+						}
+						return row["WFWorkflowActionParameters"].(map[string]any)
+					}
+					plain := decode(fmt.Sprintf("(%q)", tc.query))
+					explicit := decode(fmt.Sprintf(`("Library", {%q:%q})`, tc.property, tc.query))
+					if !reflect.DeepEqual(plain, explicit) {
+						t.Fatalf("query %v differs from explicit %v", plain, explicit)
+					}
+					assertAppleKeys(t, plain, "AppIntentDescriptor WFContentItemInputParameter WFContentItemFilter WFCompoundType")
+					if plain["WFContentItemInputParameter"] != "Library" || plain["WFCompoundType"] != "1" {
+						t.Fatal(plain)
+					}
+					predicates := plain["WFContentItemFilter"].(map[string]any)["Value"].(map[string]any)["WFActionParameterFilterTemplates"].([]any)
+					if len(predicates) != 1 {
+						t.Fatal(predicates)
+					}
+					pred := predicates[0].(map[string]any)
+					if pred["Property"] != tc.property || pred["Operator"] != uint64(4) || pred["Values"].(map[string]any)["String"] != tc.query {
+						t.Fatal(pred)
+					}
+				})
 			}
 			for _, tc := range appleReviewExamples() {
 				name, _, _ := strings.Cut(tc.source, "(")
@@ -213,6 +294,10 @@ type appleReviewCase struct {
 
 func appleReviewExamples() []appleReviewCase {
 	cases := []appleReviewCase{
+		{source: `searchShortcuts("A")`, keys: "AppIntentDescriptor searchPhrase", values: map[string]any{"searchPhrase": "A"}, roundTrip: true},
+		{source: `searchShortcuts("A", nil)`, keys: "AppIntentDescriptor searchPhrase", values: map[string]any{"searchPhrase": "A"}},
+		{source: `getUpcomingEvents(2, "Specified Day")`, keys: "WFGetUpcomingItemCount WFDateSpecifier", values: map[string]any{"WFGetUpcomingItemCount": uint64(2), "WFDateSpecifier": "Specified Day"}},
+		{source: `findMessage("Library")`, keys: "AppIntentDescriptor WFContentItemInputParameter", values: map[string]any{"WFContentItemInputParameter": "Library"}},
 		{source: `findMessage("Library",{"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"0","Value":{"WFActionParameterFilterPrefix":1,"WFActionParameterFilterTemplates":[{"Property":"subject"},{"Property":"body"}]}})`, keys: "AppIntentDescriptor WFContentItemInputParameter WFContentItemFilter WFCompoundType", values: map[string]any{"WFContentItemFilter.WFSerializationType": "WFContentPredicateTableTemplate", "WFContentItemFilter.WFCompoundType": "0"}, compound: "Any"},
 		{source: `encodeVideo(ShortcutInput, "Passthrough", nil, false, "2X")`, keys: "WFMedia WFMediaSize WFMediaSpeed WFMediaPreserveTransparency", values: map[string]any{"WFMediaSpeed": "2X", "WFMediaPreserveTransparency": false}},
 		{source: `encodeVideo(ShortcutInput, nil, nil, false, 0.5)`, keys: "WFMedia WFMediaSpeed WFMediaCustomSpeed WFMediaPreserveTransparency", values: map[string]any{"WFMediaSpeed": "Custom", "WFMediaCustomSpeed": 0.5}},

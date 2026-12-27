@@ -98,14 +98,14 @@ enum weatherDetail {`},
 `},
 		{before: `bool ?prompt: 'ShowWhenRun' = true,`, after: `bool ?prompt: 'ShowWhenRun' = false,`},
 		{before: `findMessage(text search: 'WFContentItemInputParameter')`, after: `findMessage(
-    appleFinderLibrary search: 'WFContentItemInputParameter',
+    text search: 'WFContentItemInputParameter',
     variable ?filter: 'WFContentItemFilter',
     messageSortProperty ?sortBy: 'WFContentItemSortProperty',
     text ?sortOrder: 'WFContentItemSortOrder',
     number ?limit: 'WFContentItemLimitNumber'
 ): array`},
 		{before: `findConversation(text search: 'WFContentItemInputParameter')`, after: `findConversation(
-    appleFinderLibrary search: 'WFContentItemInputParameter',
+    text search: 'WFContentItemInputParameter',
     variable ?filter: 'WFContentItemFilter',
     conversationSortProperty ?sortBy: 'WFContentItemSortProperty',
     text ?sortOrder: 'WFContentItemSortOrder',
@@ -187,6 +187,8 @@ action 'workout.end' endWorkout() {
 enum deviceDetail {`},
 	},
 	"actions/basic.cherri": {
+		{before: `output(text output: 'WFOutput')`, after: `output(text ?output: 'WFOutput')`},
+		{before: `getListItem(variable list: 'WFInput', number index: 'WFItemIndex')`, after: `getListItem(variable list: 'WFInput', number ?index: 'WFItemIndex')`},
 		{before: `enum language {
 `, after: `enum language {
 	'ar-SA',
@@ -543,7 +545,7 @@ action toggleSet !mac 'display.always-on.set' AlwaysOnDisplay 'OnValue'(bool ?sh
 	'Creation Date',
 	'File Extension',
 `},
-		{before: `searchShortcuts(text query: 'searchPhrase')`, after: `searchShortcuts(text query: 'searchPhrase', variable folder: 'folder')`},
+		{before: `searchShortcuts(text query: 'searchPhrase')`, after: `searchShortcuts(text query: 'searchPhrase', variable ?folder: 'folder')`},
 		// retain the reviewed Go App Intent definition instead of shadowing it.
 		{
 			before: `// [Doc]: Make Shortcut: Create a shortcut.
