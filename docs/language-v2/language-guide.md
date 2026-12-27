@@ -120,6 +120,26 @@ Native Apple Shortcuts content items:
 
 ---
 
+### Absence, null and present empty values
+
+`Optional<T>` and `T?` express the same optional type. `none` means absence;
+it is distinct from present `false`, zero, empty text, empty List/Map, and JSON
+`null`. The compiler preserves those distinctions in supported typed local
+containers, without inventing a native plist null:
+
+```cherri
+let values: List<List<Optional<Bool>>> = [[false, none], [], [true]]
+let snapshot = values
+return count(snapshot)
+```
+
+Use typed operations to access these values. Private container storage is not an
+arbitrary native action input or a persistence format. A diagnostic at such a
+boundary must be resolved without flattening the value or replacing absence
+with a sentinel.
+
+---
+
 ## 5. Functions & Actions
 
 ### Calling Actions
@@ -208,6 +228,57 @@ for (index, item) in names {
 }
 ```
 
+### Local list-valued loop results
+
+V2 preserves supported local nested List and Optional loop results through typed
+storage and consumers such as `count`, checked indexing and `for`. Immutable
+bindings retain their source-point snapshot:
+
+```cherri
+let first = repeat 2 { yield ["first", "second"] }
+let replacement = repeat 1 { yield ["replacement"] }
+var current: List<List<Text>> = first
+let snapshot = current
+current = replacement
+return count(snapshot) * 10 + count(current)
+```
+
+Mutable declarations also support branch and loop writes, matching mutable
+right-hand-side values, direct loop producers and `+=`. The compiler tracks the
+actual lexical declaration, including zero-iteration paths and shadowing.
+Inference uses agreeing concrete sources; it does not invent an element type for
+an otherwise unknown empty result.
+
+```cherri
+var current = repeat 1 { yield ["initial"] }
+let snapshot = current
+if true {
+    current = repeat 1 { yield ["replacement"] }
+}
+repeat 2 {
+    current += snapshot
+}
+return count(snapshot) * 10 + count(current)
+```
+
+A later write changes `current`, while `snapshot` retains the earlier sequence.
+No artificial consumer is needed merely to justify an overwritten mutable
+version. Ordinary native values and private structured-value storage still need
+a supported representation at every boundary.
+
+The following source retains an unsupported mixed payload shape:
+
+<!-- cherri-test: diagnostic E_TARGET_VALUE_SHAPE -->
+```cherri
+let values = for item in [1, 2] { yield [item, "tail"] }
+```
+
+Private container carriers are not a public Dictionary format. Passing them to
+an arbitrary native action, through implicit Previous, or through an unsupported
+function/import boundary must remain an error. Widening to `AnyContent` does
+not prove preservation. Native Repeat Results can flatten nested Lists; these
+source and native-graph checks remain separate from signed Apple execution.
+
 ### Menus (`menu`)
 ```cherri
 menu("Select an action") {
@@ -231,6 +302,114 @@ shortcut "Network Routine" {
     trigger wifi(event: .joined)
 }
 ```
+
+### Native automation triggers
+
+The [generated Trigger Reference](triggers-reference.md)
+lists the same families and typed options exposed by the compiler's
+`--capabilities-json` response. Both dialects use the shared trigger codecs.
+Authoring support describes the generated workflow; Apple controls which events
+are available, how automations are installed, and when they may run.
+
+An app-close automation can call an installed shortcut by its name:
+
+```cherri
+shortcut "Notes closed" {
+    trigger app(event: .closed, apps: ["com.apple.mobilenotes"])
+}
+run("Notebook Notes Sync")
+```
+
+Apps may be specified as bundle identifiers or typed records containing
+`bundleIdentifier`, optional `name` and optional `teamIdentifier`. Use the
+identifier of the installed app; a display name alone does not identify it.
+
+A notification automation receives a native notification object. Its
+**Associated Content** property carries the original request or entity:
+
+```cherri
+shortcut "Notebook notification continuation" {
+    trigger notification(apps: ["com.davidpovarsky.NotebookHebrew"])
+}
+run("Notebook Notes Resume", input: NotificationInput["Associated Content"])
+```
+
+Do not substitute notification title/body text or `ShortcutInput` for that
+native property. `NotificationInput` is supplied by a matching notification
+automation, not by an ordinary manual run. Install the named receiving shortcut,
+configure the personal automation in Apple Shortcuts and grant the requested
+permissions before testing it on the target device. The Notebook dispatcher
+owns the request/acknowledgment protocol; the automation forwards the original
+value without converting it to text or JSON.
+
+The equivalent Legacy source uses one JSON trigger directive per line and the
+existing positional action arguments:
+
+```cherri-legacy-run
+#trigger notification {"apps":["com.davidpovarsky.NotebookHebrew"]}
+run("Notebook Notes Resume", NotificationInput['Associated Content'])
+```
+
+Compile that example with `cherri compile example.cherri --mode=legacy`.
+Executable Legacy fences in this guide are compiled through the Legacy
+compiler; historical `cherri-legacy` fragments elsewhere remain reference-only.
+
+#### Platform clocks and stable identities
+
+The default `platform: "ios"` emits Apple's hour/minute component values.
+Select `platform: "macos"` explicitly when authoring native macOS Date
+parameters. The choice depends on the intended workflow, not the machine that
+runs the compiler.
+
+```cherri
+shortcut "Morning automation" {
+    trigger timeOfDay(time: "08:30")
+}
+text("Morning automation")
+```
+
+For macOS, `"08:30"` denotes the explicit 2001-01-01 08:30 UTC reference
+instant. A full RFC3339 date preserves a native imported date, including
+subsecond precision:
+
+```cherri
+shortcut "Imported Mac time" {
+    trigger timeOfDay(
+        platform: "macos",
+        time: "2026-11-30T08:30:15.25Z",
+        uuid: "12345678-1234-4234-8234-123456789abc"
+    )
+}
+text("Imported Mac time")
+```
+
+Apple applies its own timezone and event rules. An absolute date is not a
+promise of a recurring local wall-clock schedule. Use the recurrence options in
+the generated reference for the selected family and verify the automation in
+Apple Shortcuts. An optional `uuid` preserves an imported trigger identity;
+each trigger in one workflow must have a distinct valid UUID.
+
+File, folder and disk-mount selectors require `configureOnDevice: true`.
+Choose the local resource and authorize access on that device. Portable source
+does not grant filesystem permissions or supply a transferable security-scoped
+bookmark.
+
+#### Importing triggers as editable source
+
+Use semantic import for natural typed declarations in either dialect:
+
+```bash
+cherri import automation.shortcut --fidelity=semantic --mode=v2 --output automation.cherri
+cherri import automation.shortcut --fidelity=semantic --mode=legacy --output automation-legacy.cherri
+```
+
+A natural import retains the trigger UUIDs and accepts only parameters that the
+shared codec can reproduce exactly. Unknown fields or unsupported native
+variants cause semantic import to fail. Hybrid and lossless imports preserve
+unsupported data in their separate compatibility representation; preserved
+payloads are not evidence of natural trigger support. Compile and sign an
+edited workflow with the existing Cherri signing service, then verify import
+and event execution separately in Apple Shortcuts.
 
 ### Setup Questions
 ```cherri
@@ -317,7 +496,7 @@ cherri-migrate legacy.cherri --write
 
 The migration tool:
 1. Converts `@variable = ...` to `let` or `var` based on reassignment analysis
-2. Strips legacy `#include` statements
+2. Removes built-in action includes and converts module includes such as `stdfunc` to V2 imports
 3. Converts string interpolation `"Count {count}"` to `f"Count {count}"`
 4. Formats code canonically.
 
@@ -345,3 +524,254 @@ cherri import MyShortcut.plist --fidelity=semantic --mode=v2
 | `hybrid` | Exact recursive typed plist tree equality (the file encoding may differ) (`NATURAL_VERIFIED` semantic calls, control-flow regions & `#workflowheader` provenance + fail-closed `EXACT_NATIVE` escape) | Reading and editing real-world Shortcuts in natural Cherri syntax (`Legacy` or `V2`) while preserving exact wire fidelity |
 | `semantic` (default for `--import=...`) | Best-effort readable decompilation (`MigrateSemanticLegacySourceToV2Strict` in v2 mode; fails closed if invalid) | Inspecting or refactoring simple Shortcuts where strict wire-level UUID/header preservation is not required |
 
+
+## 12. Scoped macros and build profiles
+
+The generated Actions Reference gives the canonical signatures. The examples
+below describe the supported source behavior; compilation does not execute a
+network request, a cache operation or Apple's Shortcuts runtime.
+
+### Boolean conditions and presence guards
+
+With no `type` or `nonEmpty` guard, `require` expects an actual Bool,
+evaluates it once, and emits Alert followed by Stop This Shortcut on false.
+Success preserves the value. Release keeps this semantic check.
+
+```cherri
+let ready = true
+let checked = require(ready, message: "The operation is not ready")
+return checked
+```
+
+This condition form differs from a presence guard:
+`require(false, nonEmpty: true)` preserves present false, while
+`require(false)` takes the failure path. Number, Text, Optional and AnyContent
+do not acquire Boolean truthiness.
+
+### Measuring values and effects
+
+`measure` runs its body once. Debug emits timing diagnostics; Release retains
+the authored body and its effects. Value bodies preserve their actual result,
+and Void bodies cannot be used as a value.
+
+```cherri
+measure("preparation") {
+    wait(0)
+}
+let answer = measure("calculation") {
+    6 * 7
+}
+return answer
+```
+
+A native stop or error may prevent timer completion. This construct does not
+provide try/finally or cancellation cleanup.
+
+### Typed cache values and TTL
+
+The cache supports present Text, Number, Bool and Date in both dialects.
+V2 also supports source-proven recursive Lists and Maps with Text keys,
+`Optional<T>`, and JSON null. Supported recursive leaves are Text, Number,
+Bool and JsonNull. The complete type and storage layout must be known;
+an annotation does not grant an arbitrary native value a cache codec.
+
+The literal TTL is a finite nonnegative number of seconds. A hit skips the
+body; a miss runs it once. TTL zero bypasses storage and clocks. Existing
+scalar/Date and structural archive versions keep their original identities.
+
+```cherri
+shortcut "Scalar cache" { version: "27" }
+let cached = cache(key: "docs.scalar", ttl: 60) {
+    yield "example"
+}
+return cached
+```
+
+Optional presence is independent of its payload: present false, zero, empty
+Text, an empty List or Map, and JSON null are distinct from `none`. An
+explicit Optional type gives an absent value its persistent type:
+
+```cherri
+shortcut "Optional cache" { version: "27" }
+let cached = cache(key: "docs.optional", ttl: 60) {
+    let value: Optional<Bool> = none
+    yield value
+}
+var present = 0
+if cached != none { present = 1 }
+return present
+```
+
+Supported V2 recursive shapes include `List<Optional<Bool>>`,
+`Map<Text, Optional<List<Number>>>`, and `List<List<Map<Text, Number>>>`.
+Declared contracts and captured aliases retain their type and presence across
+later writes. Use typed consumers; private storage cells are not a public
+Dictionary format or permission to pass the result to an arbitrary native action.
+
+Legacy uses positional cache arguments. It admits homogeneous literal
+containers whose complete element types follow from their immutable source.
+An empty child can inherit a concrete sibling's type:
+
+```cherri-legacy-run
+#define name Literal cache
+#define version 27
+const cached = cache("docs.literal", 60) {
+    yield {"empty": [], "values": [0]}
+}
+```
+
+Legacy also accepts source-owned `paginateSelect` results with their proven
+recursive layout. Coarse `array` or `dictionary` types alone do not establish
+that layout, and Legacy does not acquire V2 Optional annotations.
+
+Positive TTL uses version-27 Stored Content actions. Missing-key,
+persistence, clock and device behavior require native qualification. Date
+archives retain their exact conversion guards. Structural archives validate
+the complete recursive type, layout and reconstruction before reuse. Map keys
+must be nonempty, path-free text; Unicode keys are supported. If a runtime key
+or leaf cannot be represented, the body value is returned without persisting
+an altered value.
+
+File, Date collection or Optional leaves, untyped None, Record, untagged
+unions, unknown native values and arbitrary JsonValue remain outside the
+cache contract. Native parser/conversion/storage errors and atomic concurrent
+updates are separate limitations. Sensitive values require explicit author
+marking and opt-in; the compiler does not discover secrets automatically.
+
+### Bounded pagination and a page callback
+
+`paginate` supports URL, cursor, page and offset next markers, request headers,
+page/item limits and origin/cycle checks. Its optional trailing body receives
+one immutable validated page as `Map<Text, AnyContent>`. It executes once per
+validated page, after item validation and before next-marker processing.
+The page is also Previous on entry; an authored action inside the body can
+supply a later Previous.
+
+```cherri
+var pageCount = 0
+let rows = paginate(
+    "https://example.invalid/items.json", "items", "next", 3, 20, {}, "cursor"
+) { page in
+    pageCount += 1
+    getVariable(page)
+    wait(0)
+}
+return count(rows)
+```
+
+Replace the illustrative endpoint and field names with the real API before
+execution. The callback is Void; yielded, returned or implicit final values are
+rejected instead of silently discarded. Its parameter is lexical, captured
+writes retain zero-or-many behavior, and zero budgets execute no callback.
+
+### Explicit types on inline block parameters
+
+A page header may state its supplied type explicitly:
+`{ page: Map<Text, AnyContent> in ... }`. A V2 type alias that resolves to that
+same type is accepted as well:
+
+```cherri
+type Page = Map<Text, AnyContent>
+var validatedPages = 0
+paginate("https://example.invalid/items.json") { page: Page in
+    validatedPages += 1
+    getVariable(page)
+    wait(0)
+}
+return validatedPages
+```
+
+The annotation checks the actual page input; it does not convert it. The
+parameter is immutable and local to the body. An outer binding with the same
+name remains a separate binding. Legacy spells the corresponding native type
+`dictionary`: `{ page: dictionary in ... }`.
+
+These inputs are always supplied when their body executes. An optional
+parameter marker, a default value, an Optional page type, or an annotation such
+as `Text`, `AnyContent` or `Map<Text, Number>` does not match the page contract.
+The optional trailing body on `paginate` means the entire body may be omitted;
+it does not make its page input optional.
+
+| Construct | Inputs to its body | When its body runs | Normal completion |
+|-----------|--------------------|--------------------|-------------------|
+| `measure` | None | Once | The body value, or Void for effects only |
+| `cache` | None | Once on a miss; skipped on a hit | One supported cache value |
+| `paginate` | One immutable page | Once per validated page; possibly never | Void |
+| `paginateSelect` | One immutable validated item | Once per admitted item; possibly never | One typed result per item |
+
+A `measure` or `cache` header cannot invent an input parameter. These are
+inline lexical bodies tied to their compiler construct. The parameter syntax
+does not create a callable value, an escaping closure, or a guarantee of cleanup
+after a native stop or error. Named-function defaults retain their separate
+function-call contract.
+
+### Selecting a typed field from each item
+
+The optional literal `itemKey` selects a required Dictionary field from each
+validated item. `itemType` accepts `"dictionary"` (the default), `"text"`,
+`"number"` or `"bool"`. Selected values retain their original native references:
+
+```cherri
+let titles = paginate(
+    "https://example.invalid/items.json",
+    itemKey: "title",
+    itemType: "text"
+)
+return count(titles)
+```
+
+This selection is separate from the page callback, which still receives the
+whole page and returns Void. Empty or absent selected values and standalone
+nested Lists are not declared lossless result shapes. Number and Boolean modes
+stop before the first GET if the native runtime cannot distinguish the required
+Boolean and Number witnesses.
+
+### Selecting one typed result per item
+
+Use `paginateSelect` when each validated item must produce one logical
+result. It shares the bounded traversal and URL, cursor, page and offset modes
+with `paginate`, but requires an item selector instead of the Void page
+callback. The result is `List<T>`, where the authored selector determines
+`T`.
+
+```cherri
+let rows = paginateSelect(
+    "https://example.invalid/pages/one.json", maxPages: 3, maxItems: 20
+) { item in
+    yield [false]
+}
+return count(rows)
+```
+
+Each admitted item evaluates the selector once. A selected false, zero, empty
+Text, None or nested empty List still occupies one logical result position.
+This example selects one List per item, so `count(rows)` counts selected
+items rather than flattened Boolean elements.
+
+Legacy uses its positional arguments and `nil` spelling for absence.
+Nested literal Lists retain their recursive shape:
+
+```cherri-legacy-run
+const rows = paginateSelect(
+    "https://example.invalid/pages/one.json", "items", "next", 3, 20
+) { item in
+    yield [[], [0, 2], []]
+}
+const selectedCount = count(rows)
+getVariable(selectedCount)
+```
+
+The item parameter is immutable and local. Every normal selector path must
+yield a compatible result; an enclosing return, or break/continue that would
+escape the selector, is rejected. Nested authored loops retain their own
+control flow and effects. Zero budgets issue no request and execute no
+selector. Source-owned layouts remain attached through supported List
+consumers and cache operations; a type annotation cannot erase conflicting
+layouts or authenticate an opaque native value.
+
+The optional page callback remains available only on `paginate` and stays
+Void. Link/response-status recovery, redirect policy, transport timeout and
+generic cancellation remain separate work. General `retry` is not an
+implemented exception handler for arbitrary native actions. Arbitrary native
+or File conversion needs its own contract. These source examples and unsigned
+output do not establish signed Apple runtime acceptance.

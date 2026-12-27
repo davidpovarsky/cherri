@@ -5413,7 +5413,7 @@
       "parameterContractVerified": true,
       "decompileSupported": true,
       "decompileMode": "native_cherri_call",
-      "decompiledSource": "#include 'actions/shortcuts'\n#define from watch, search\n\nconst __cherri_inline_0228e65b278a47feb7e924f394879cd0 = getShortcuts()\ndeleteShortcuts(__cherri_inline_0228e65b278a47feb7e924f394879cd0)",
+      "decompiledSource": "#include 'actions/shortcuts'\n#define from watch, search\n\nconst __cherri_inline_458b6e2a0d7046c9a381d9aa6229ac80 = getShortcuts()\ndeleteShortcuts(__cherri_inline_458b6e2a0d7046c9a381d9aa6229ac80)",
       "roundTripVerified": true,
       "structuralRoundTripPass": true,
       "comparisonModeUsed": "FULL_WORKFLOW_SEMANTIC_COMPARISON",

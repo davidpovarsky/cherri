@@ -531,7 +531,7 @@ final class CherriEditorUITests: XCTestCase {
         let search = app.searchFields.firstMatch
         let migration = app.switches["docsMigrationToggle"]
         let resultPredicate = NSPredicate(format: "identifier BEGINSWITH %@",
-                                          "docsResult_fork-language/migration.md:")
+                                          "docsResult_docs/language-v2/migration.md:")
         let switchValue = migration.exists ? migration.value as? String : nil
         let state: [String: Any] = [
             "schemaVersion": "1.0",
@@ -609,7 +609,7 @@ final class CherriEditorUITests: XCTestCase {
         replaceDocumentationSearchQuery("@count")
         XCTAssertTrue(noResults.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons.matching(
-            NSPredicate(format: "identifier BEGINSWITH %@", "docsResult_fork-language/migration.md:")
+            NSPredicate(format: "identifier BEGINSWITH %@", "docsResult_docs/language-v2/migration.md:")
         ).firstMatch.exists, "Historical examples must be excluded by default")
         recordDocumentationMigrationState(stage: "before-toggle")
         XCTAssertEqual(migration.value as? String, "0")
@@ -623,7 +623,7 @@ final class CherriEditorUITests: XCTestCase {
         recordDocumentationMigrationState(stage: "after-toggle")
         XCTAssertTrue(toggleObserved, "The explicit toggle must turn on while preserving the exact search query")
         let migrationResult = app.buttons.matching(
-            NSPredicate(format: "identifier BEGINSWITH %@", "docsResult_fork-language/migration.md:")
+            NSPredicate(format: "identifier BEGINSWITH %@", "docsResult_docs/language-v2/migration.md:")
         ).firstMatch
         let migrationResultObserved = migrationResult.waitForExistence(timeout: 5)
         recordDocumentationMigrationState(stage: "result-wait")
