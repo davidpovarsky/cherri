@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"testing"
@@ -35,7 +36,8 @@ func TestScopedDateParity(t *testing.T) {
 		scopedDateParity(string(source), string(migrated)+"\nrawAction()", leftPath, rightPath) {
 		t.Fatal("accepted altered source")
 	}
-	for _, fault := range []string{"late_start", "coerced_start", "unbound_start", "moved_nothing", "wrong_label"} {
+	for _, fault := range []string{"late_start", "coerced_start", "unbound_start", "moved_nothing", "wrong_label",
+		"blank_repeat_group", "blank_condition_group", "malformed_uuid"} {
 		t.Run(fault, func(t *testing.T) {
 			right, err := shortcutcompare.LoadShortcutDocument(rightPath)
 			if err != nil {
@@ -59,10 +61,28 @@ func TestScopedDateParity(t *testing.T) {
 				actions[163], actions[164] = actions[164], actions[163]
 			case "wrong_label":
 				value(28, "WFInput")["OutputName"] = "unrelated"
+			case "blank_repeat_group", "blank_condition_group":
+				group := params(149)["GroupingIdentifier"]
+				if fault == "blank_condition_group" {
+					group = params(152)["GroupingIdentifier"]
+				}
+				cleared := 0
+				for i := range actions {
+					if p, _ := actions[i].(map[string]any)["WFWorkflowActionParameters"].(map[string]any); group != nil && p["GroupingIdentifier"] == group {
+						p["GroupingIdentifier"] = ""
+						cleared++
+					}
+				}
+				if cleared < 2 {
+					t.Fatal("expected a complete control-flow group")
+				}
 			}
 			raw, err := plist.Marshal(right, plist.XMLFormat)
 			if err != nil {
 				t.Fatal(err)
+			}
+			if fault == "malformed_uuid" {
+				raw = bytes.ReplaceAll(raw, []byte(params(16)["UUID"].(string)), []byte("invalid"))
 			}
 			bad := filepath.Join(dir, fault+".shortcut")
 			if err := os.WriteFile(bad, raw, 0600); err != nil {

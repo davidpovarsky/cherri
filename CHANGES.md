@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The scoped CurrentDate comparison accepted blank control-flow groups and malformed producer UUIDs, because the shared comparator treats any consistent identity as a rename. Require well-formed nonzero identities on both sides before comparing. Keep producer uniqueness and allow the actions of one group to share its ID.
 - The joined editor and preview evidence inventories omitted six files from three existing icon sets. Bind their Contents.json and icon.svg paths in both Go and Python so all 108 icon files are checked. Preserve exact reader agreement and resource coverage.
 - Shared Products cleanup could delete another build's files through name collisions or linked directories. Have Xcode build and test one new private .xctestproducts bundle per run. Install its app, preserve relative links, and recheck the index, runfile and parent identities through result collection. Never clean shared Products.
 - The platform parser control could miss an inspector returning its own architecture. Cross-build a foreign Linux compiler and inspect it with the native migrator. Require the target architecture, OS, role, module, clean source and exact digest without executing the foreign file. Keep the parser order control independent.

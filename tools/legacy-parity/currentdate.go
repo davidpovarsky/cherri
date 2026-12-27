@@ -10,6 +10,8 @@ import (
 	"github.com/electrikmilk/cherri/internal/shortcutcompare"
 )
 
+var wellFormedUUID = regexp.MustCompile(`^[A-Fa-f0-9]{8}(-[A-Fa-f0-9]{4}){3}-[A-Fa-f0-9]{12}$`)
+
 // The authored sources rule out raw actions and user bindings in the private namespaces.
 // Changes to either source require reviewing the emitted action positions again.
 func scopedDateParity(legacy, migrated, leftPath, rightPath string) bool {
@@ -141,15 +143,23 @@ func scopedDateGraph(doc map[string]any, legacy bool) bool {
 	uses := map[string]int{}
 	labels := 0
 	producers := map[string]bool{}
+	// The shared comparison treats any consistent identity as a rename, even a blank or malformed one.
+	identity := func(value any) bool {
+		text, _ := value.(string)
+		return wellFormedUUID.MatchString(text) && strings.Trim(text, "0-") != ""
+	}
 	for _, raw := range actions {
 		action, _ := raw.(map[string]any)
 		p, _ := action["WFWorkflowActionParameters"].(map[string]any)
 		if uuid, declared := p["UUID"]; declared {
 			key, _ := uuid.(string)
-			if key == "" || producers[key] {
+			if !identity(key) || producers[key] {
 				return false
 			}
 			producers[key] = true
+		}
+		if group, declared := p["GroupingIdentifier"]; declared && !identity(group) {
+			return false
 		}
 		if action["WFWorkflowActionIdentifier"] == "is.workflow.actions.setvariable" {
 			variable, _ := p["WFVariableName"].(string)
