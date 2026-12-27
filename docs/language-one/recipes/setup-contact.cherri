@@ -1,0 +1,7 @@
+// Configure a reusable check-in recipient at install.
+setup recipient: Text {
+    prompt: "Check-in contact"
+    default: "Team"
+}
+const contact = text(recipient)
+sendMessage("On site", to: contact)

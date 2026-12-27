@@ -1,0 +1,5 @@
+// Preview each file in a multiple selection.
+const files = selectFile(selectMultiple: true)
+for file in files {
+    quickLook(file)
+}

@@ -1,0 +1,5 @@
+// Turn a comma-separated line into a row of hashtags.
+const tags = for tag in splitText(Ask("Topics"), separator: ",") {
+    yield "#{trimWhitespace(tag)}"
+}
+output(combineText(tags, separator: " "))

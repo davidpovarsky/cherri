@@ -1,0 +1,6 @@
+// Choose a tip rate and calculate a total for a bill of 80.
+const rate = menu "Tip" {
+    item "10%": yield 10
+    item "15%": yield 15
+}
+output(80 + 80 * rate / 100)

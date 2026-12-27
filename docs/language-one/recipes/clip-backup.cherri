@@ -1,0 +1,6 @@
+// Save nonempty clipboard text to a chosen file.
+const clip = getText(getClipboard())
+if empty(clip) {
+    stop()
+}
+saveFile(clip)

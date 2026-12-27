@@ -1,0 +1,6 @@
+// Build inventory labels with an imported function.
+import "lib/labels.cherri" as labels
+const codes = repeat i for 3 {
+    yield labels.label("bay", number: i)
+}
+output(combineText(codes, separator: ", "))

@@ -1,0 +1,6 @@
+// Read a literal template from JSON without interpolating braces.
+const payload = '{"template":"Welcome {guest}"}'
+const fields = getDictionary(payload)
+const template = getText(require(fields["template"]))
+copyToClipboard(template)
+output(template)

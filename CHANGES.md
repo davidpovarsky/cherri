@@ -27,6 +27,15 @@
   pagination graph digests and the parser coverage boundaries. Bind new
   native exports to the shared analyzer and warning sources without
   relabelling earlier profiles or relaxing their graph checks.
+## 2026-12-27 — Tested One recipes and authoring skill
+
+- The guide left common goals, share-sheet inputs and setup wiring to inference.
+  Add a goal index, 100 complete workflows, a shared library and an agent skill.
+  Track only their source directories under the existing Cherri ignore rule.
+- Keep the recipe and skill checks on the release compiler and plist simulator.
+  Preserve real import paths, expected results, effect inputs, cancellation,
+  trigger identifiers and setup slots. Mocks cannot establish device behavior.
+
 ## 2026-12-27 — One collection proofs, source slots and simulation
 
 - Nested joins kept the first row’s length and keys. Intersect facts through

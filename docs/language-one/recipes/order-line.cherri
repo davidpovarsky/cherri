@@ -1,0 +1,5 @@
+// Calculate the price of the second line in an order.
+const cart = [{"price": 3, "qty": 2}, {"price": 7, "qty": 4}]
+const line = cart[2]
+const cost = line["price"] * line["qty"]
+output("Line 2 costs {cost}")

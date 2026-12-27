@@ -1,0 +1,5 @@
+// Combine selected photos into a vertical strip.
+const photos = selectPhotos(selectMultiple: true)
+const strip = combineImages(photos, spacing: 8)
+quickLook(strip)
+savePhoto(strip)

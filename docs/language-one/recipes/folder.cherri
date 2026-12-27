@@ -1,0 +1,5 @@
+// Create a project folder inside a selected parent.
+const parent = selectFolder()
+const name = Ask("Project") ?? "New project"
+createFolder(name, folder: parent)
+show(name)

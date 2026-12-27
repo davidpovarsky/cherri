@@ -1,0 +1,5 @@
+// Wrap copied text in typographic quotes.
+const clip = getText(getClipboard())
+const quote = "“{clip}”"
+copyToClipboard(quote)
+output(quote)

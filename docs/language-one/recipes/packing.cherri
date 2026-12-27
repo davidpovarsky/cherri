@@ -1,0 +1,5 @@
+// Turn a packing list into a checklist for Notes.
+const rows = for gear in ["Tent", "Mat", "Torch"] {
+    yield "☐ {gear}"
+}
+copyToClipboard(combineText(rows, separator: "\n"))

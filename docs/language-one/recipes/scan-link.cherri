@@ -1,0 +1,8 @@
+// Preview an HTTPS address before opening it.
+const link = Ask("Address")
+if beginsWith(link, text: "https://") {
+    show(link)
+    openURL(link)
+} else {
+    show("Expected https://")
+}

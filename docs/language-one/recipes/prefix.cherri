@@ -1,0 +1,5 @@
+// Build two ticket identifiers with a reusable prefix function.
+function ticket(id: Number, prefix: Text = "Help") -> Text {
+    return "{prefix}-{id}"
+}
+output("{ticket(42)} / {ticket(7, prefix: "IT")}")

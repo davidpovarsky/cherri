@@ -1,0 +1,6 @@
+// Look up a Hebrew day name by abbreviation.
+const days: Map<Text, Text> = {"א": "ראשון", "ב": "שני", "ג": "שלישי"}
+const key = Ask("אות")
+const day = days[key] ?? "לא נמצא"
+speakText(day)
+output(day)

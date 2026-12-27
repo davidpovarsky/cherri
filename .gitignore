@@ -15,6 +15,8 @@
 # Tests
 *.cherri
 !/actions/*.cherri
+!/docs/language-one/recipes/*.cherri
+!/docs/language-one/recipes/lib/*.cherri
 !/tests/*.cherri
 !/tests/runtime_poc/CherriDictionaryRuntimePOC.cherri
 !/tests/runtime_poc/CherriMenuRuntimePOC.cherri

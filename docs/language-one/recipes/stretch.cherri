@@ -1,0 +1,6 @@
+// Start a stretch break on a morning schedule.
+shortcut "Stretch" {
+    trigger timeOfDay(event: .time, time: "10:30")
+}
+showNotification("Stretch break")
+startTimer(qty(2, "min"))

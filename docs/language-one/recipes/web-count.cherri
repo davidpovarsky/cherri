@@ -1,0 +1,5 @@
+// Count fields in a downloaded settings object.
+const response = getContentsOfURL("https://example.org/settings.json")
+const settings = getDictionary(response)
+const keys = getKeys(settings)
+output(count(keys))

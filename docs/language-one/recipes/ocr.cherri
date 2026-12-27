@@ -1,0 +1,5 @@
+// Copy the text from a photographed sign.
+const photo = selectPhotos()
+const words = extractImageText(photo)
+copyToClipboard(words)
+show(words)

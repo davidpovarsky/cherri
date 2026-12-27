@@ -1,0 +1,5 @@
+// Collapse runs of spaces in copied text.
+const pasted = getText(getClipboard())
+const tidy = replaceText(pasted, find: ' +', with: " ", regExp: true)
+copyToClipboard(tidy)
+output(tidy)

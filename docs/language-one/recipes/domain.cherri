@@ -1,0 +1,5 @@
+// Extract the first HTTPS host from the clipboard.
+const urls = matchText(getText(getClipboard()), pattern: 'https://[^/\s]+')
+const site = urls[1] ?? "No secure link"
+show(site)
+output(site)

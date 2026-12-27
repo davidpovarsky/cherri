@@ -1,0 +1,8 @@
+// Save a share-sheet selection to a reading note.
+shortcut "Reading notes" {
+    from: ["sharesheet"]
+    inputs: ["text"]
+}
+if present(ShortcutInput) {
+    appendNote(getText(ShortcutInput), to: "Reading")
+}

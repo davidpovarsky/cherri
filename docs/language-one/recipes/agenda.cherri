@@ -1,0 +1,5 @@
+// Preview the next three calendar entries.
+const events = getUpcomingEvents(3)
+show("Upcoming events")
+quickLook(events)
+output(events)

@@ -1,0 +1,8 @@
+// Preview and save a file passed by another app.
+shortcut "Keep file" {
+    from: ["sharesheet"]
+    inputs: ["file"]
+}
+const file = require(ShortcutInput)
+quickLook(file)
+saveFile(file)

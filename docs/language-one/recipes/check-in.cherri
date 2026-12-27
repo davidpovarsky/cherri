@@ -1,0 +1,5 @@
+// Ask for a location only if the clipboard is empty.
+const place = getText(getClipboard()) ?? Ask("Location")
+const update = "Arrived at {place}"
+show(update)
+output(update)

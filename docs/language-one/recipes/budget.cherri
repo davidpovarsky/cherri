@@ -1,0 +1,9 @@
+// Stop a shopping plan when the fixed basket exceeds its limit.
+var spent = 0
+for price in [12, 7, 16] {
+    spent += price
+}
+if spent > 30 {
+    output("Over by {spent - 30}")
+}
+output("Within budget")

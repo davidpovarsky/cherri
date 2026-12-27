@@ -1,0 +1,5 @@
+// Speak a confirmation when power connects.
+shortcut "Power check" {
+    trigger charging(event: .connect)
+}
+speakText("Power connected")
