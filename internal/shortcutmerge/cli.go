@@ -11,8 +11,12 @@ import (
 	"strings"
 )
 
-const usage = `cherri merge menu|embed [flags] [Name=]FILE ...
-  menu uses the input order and names as titles. embed takes main first.
+const usage = `cherri merge menu|embed|insert [flags] [Name=]FILE ...
+cherri merge compare [--json] A B
+  menu uses input order and titles. embed and insert take the main first.
+  insert --at start|end|after "exact comment"   run modules in order, no input
+  --if has-input|no-input|input-is=TEXT        guard the inserted batch
+  compare reports actions only in A/B, changed and moved, ignoring ID renames.
   --name NAME       installed shortcut name (default Merged)
   --output FILE     new unsigned file (default NAME.shortcut)
   --edition v2|one|legacy   compiler for local .cherri files
@@ -38,6 +42,8 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 	var out = fs.String("output", "", "")
 	var edition = fs.String("edition", "v2", "")
 	var check = fs.Bool("check", false, "")
+	var at = fs.String("at", "", "")
+	var guard = fs.String("if", "", "")
 	var machine = fs.Bool("json", false, "")
 	if err := fs.Parse(argv[1:]); err != nil {
 		if err == flag.ErrHelp {
@@ -47,12 +53,29 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 		fmt.Fprint(stderr, usage)
 		return 2
 	}
-	var req = Request{Mode: argv[0], Name: *name}
+	var marker string
+	if *at == "after" && fs.NArg() > 0 {
+		marker = fs.Arg(0)
+		// The marker is the second argument of --at after. Continue parsing
+		// options on either side of it, stopping at the first input file.
+		if err := fs.Parse(fs.Args()[1:]); err != nil || *at != "after" {
+			fmt.Fprint(stderr, usage)
+			return 2
+		}
+	}
+	var req = Request{Mode: argv[0], Name: *name, Insert: Insertion{At: *at, If: *guard, Marker: marker}}
+	var files = fs.Args()
 	var report = Report{Mode: req.Mode, Name: redact(*name)}
 	var data []byte
-	if req.Mode != "menu" && req.Mode != "embed" {
+	if req.Mode != "menu" && req.Mode != "embed" && req.Mode != "insert" && req.Mode != "compare" {
 		fmt.Fprint(stderr, usage)
 		return 2
+	}
+	if req.Mode == "compare" && (*at != "" || *guard != "" || *out != "" || len(files) != 2) {
+		report.Error = "compare requires exactly two inputs and no placement or output"
+	}
+	if *at == "after" && len(files) < 2 {
+		report.Error = "--at after requires comment text, a main and at least one module"
 	}
 	if *out == "" {
 		if filepath.Base(*name) != *name {
@@ -60,7 +83,10 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 		}
 		*out = *name + ".shortcut"
 	}
-	for i, arg := range fs.Args() {
+	for i, arg := range files {
+		if report.Error != "" {
+			break
+		}
 		var label, path, explicit = strings.Cut(arg, "=")
 		if !explicit {
 			path = arg
@@ -83,10 +109,22 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 			}
 			break
 		}
-		if !explicit && req.Mode == "embed" && str(root["WFWorkflowName"]) != "" {
+		if !explicit && req.Mode != "menu" && str(root["WFWorkflowName"]) != "" {
 			label = str(root["WFWorkflowName"])
 		}
 		req.Inputs = append(req.Inputs, Input{Name: label, Root: root, Bytes: len(raw)})
+	}
+	if report.Error == "" && req.Mode == "compare" {
+		var c, err = Compare(req.Inputs[0].Root, req.Inputs[1].Root)
+		if err == nil {
+			if *machine {
+				_ = json.NewEncoder(stdout).Encode(c)
+			} else {
+				fmt.Fprint(stdout, c.String())
+			}
+			return 0
+		}
+		report.Error = err.Error()
 	}
 	if report.Error == "" {
 		data, report, _ = Merge(req)

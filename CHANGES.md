@@ -9,6 +9,11 @@
 
 - Shortcuts names an imported shortcut after its file, because the workflow format has no name field. A build could silently write a file under another name than the source declares, and calls by the declared name then failed on the device. Print a note on stderr with both names and the right file name after compiling in every edition, and after `sign` with `--source-file`. Keep output paths, exit codes and stdout unchanged. Never drop the note for the default path, which follows the source file.
 
+## 2026-12-27 — Insert and compare shortcuts
+
+- Direct insertion can lose setup defaults, capture caller state and replace the main result. Add ordered start, end and exact Comment placement with an optional input guard. Preserve both question sets, Stop scope and the original result.
+- Missing source entries could go unnoticed. Reconcile every action, question, trigger and header against the decoded merge, and refuse incomplete output. Compare aligned actions through the shared strict comparator so ID renames stay harmless while rewired references, moves and duplicates remain visible.
+
 ## 2026-12-27 — Join unsigned shortcuts
 
 - Combining workflows by concatenation captured variables, broke references and let a child stop its caller. Add `cherri merge menu|embed` and an in-memory linker with check-only and privacy reports. Preserve native fields, app descriptors, setup defaults and result types. Keep unsafe calls fail-closed and covered by simulator comparisons.

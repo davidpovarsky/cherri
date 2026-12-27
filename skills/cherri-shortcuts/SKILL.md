@@ -14,10 +14,12 @@ Use a compiler with `merge --help`. Check each input alone, then check the compl
 ```sh
 "$CHERRI_BIN" merge menu --check --json One=one.cherri Two=two.plist
 "$CHERRI_BIN" merge embed --check --json --name Library Main=main.cherri Child=child.json
+"$CHERRI_BIN" merge insert --check --json --at start --if has-input Main=one.cherri Extra=two.plist
+"$CHERRI_BIN" merge compare --json one.cherri two.plist
 "$CHERRI_BIN" merge embed --name Library --output Library.shortcut Main=main.cherri Child=child.json
 ```
 
-Review the JSON for refusals, external calls, sensitive actions and possible keys. SELF-CALL needs a stable installed name and transports only absent input or scalar text. Untrusted shared input can forge dispatch. Run `debug` on the unsigned result. See `docs/shortcut-merge.md`.
+Check the completeness line and each input’s origins. INSERT runs the ordered batch with no input and restores the main result. For a marker use `--at after "exact comment"`. Review the JSON for refusals, external calls, sensitive actions and possible keys. SELF-CALL needs a stable installed name and transports only absent input or scalar text. Untrusted shared input can forge dispatch. Run `debug` on the unsigned result. See `docs/shortcut-merge.md`.
 
 ## Bootstrap
 
