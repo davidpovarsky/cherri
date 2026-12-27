@@ -2,6 +2,7 @@ package source
 
 import (
 	"fmt"
+	"sort"
 	"unicode/utf16"
 	"unicode/utf8"
 )
@@ -130,11 +131,13 @@ type LineInfo struct {
 
 // File represents a source file in memory with full bidirectional offset mappings.
 type File struct {
-	ID      DocumentID
-	URI     string
-	Version int
-	Content string
-	lines   []LineInfo
+	ID             DocumentID
+	URI            string
+	Version        int
+	Content        string
+	lines          []LineInfo
+	checkpoints    []lineCheckpoint
+	indexedContent string
 }
 
 // NewFile constructs a new SourceFile and pre-computes line and UTF-16 offset tables.
@@ -149,7 +152,18 @@ func NewFile(id DocumentID, uri string, version int, content string) *File {
 	return f
 }
 
+// Only long lines need intermediate rune boundaries. Interpolations can
+// request thousands of positions on one line during lexing.
+const checkpointStride = 128
+
+type lineCheckpoint struct {
+	offset, column, utf16Offset int
+}
+
 func (f *File) indexLines() {
+	f.checkpoints = nil
+	f.indexedContent = f.Content
+	var last, column = 0, 1
 	f.lines = nil
 	byteOffset := 0
 	utf16Offset := 0
@@ -180,9 +194,15 @@ func (f *File) indexLines() {
 			utf16Offset += rUTF16Len
 			lineByteStart = byteOffset
 			lineUTF16Start = utf16Offset
+			last, column = byteOffset, 1
 		} else {
 			byteOffset += size
 			utf16Offset += rUTF16Len
+			column++
+			if byteOffset-last >= checkpointStride {
+				f.checkpoints = append(f.checkpoints, lineCheckpoint{byteOffset, column, utf16Offset})
+				last = byteOffset
+			}
 		}
 	}
 
@@ -221,8 +241,15 @@ func (f *File) PositionFromByteOffset(offset int) Position {
 	col := 1
 	utf16Off := lineInfo.UTF16Start
 
-	// Scan from lineByteStart to offset
-	sub := f.Content[lineInfo.ByteStart:offset]
+	var start = lineInfo.ByteStart
+	if offset-start >= checkpointStride && f.Content == f.indexedContent {
+		var i = sort.Search(len(f.checkpoints), func(i int) bool { return f.checkpoints[i].offset > offset })
+		if i > 0 && f.checkpoints[i-1].offset > start {
+			var point = f.checkpoints[i-1]
+			start, col, utf16Off = point.offset, point.column, point.utf16Offset
+		}
+	}
+	sub := f.Content[start:offset]
 	for len(sub) > 0 {
 		r, size := utf8.DecodeRuneInString(sub)
 		sub = sub[size:]

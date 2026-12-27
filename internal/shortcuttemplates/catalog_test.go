@@ -48,3 +48,14 @@ func TestCatalogCopies(t *testing.T) {
 		t.Fatal("catalog was mutated")
 	}
 }
+
+func TestCopyActionAllocatesBindingsOncePerParameter(t *testing.T) {
+	var action = Action{Params: []Param{{Type: "text"}, {Type: "variable"}}}
+	var got Action
+	var allocs = testing.AllocsPerRun(10, func() { got = copyAction(action) })
+	// The detached parameter slice and each binding list need one allocation.
+	if allocs > 3 || !slices.Equal(got.Params[0].Bindings, []string{"previous", "shortcutInput", "literal", "argument"}) ||
+		!slices.Equal(got.Params[1].Bindings, []string{"previous", "shortcutInput"}) {
+		t.Fatalf("got %v allocations for %+v", allocs, got.Params)
+	}
+}

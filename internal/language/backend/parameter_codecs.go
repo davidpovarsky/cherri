@@ -38,3 +38,20 @@ func ParameterRequiresReference(codec, wireKey string, acceptedForms []string, c
 	}
 	return codec == CodecToken || wireKey == "WFInput"
 }
+
+// AttachmentOffset tracks one append-only text template. Each call precedes
+// a U+FFFC placeholder, so the next scan starts at a known rune boundary.
+type AttachmentOffset struct {
+	bytes, units int
+}
+
+func (o *AttachmentOffset) UTF16(prefix string) int {
+	for _, r := range prefix[o.bytes:] {
+		o.units++
+		if r > 0xFFFF {
+			o.units++
+		}
+	}
+	o.bytes = len(prefix)
+	return o.units
+}

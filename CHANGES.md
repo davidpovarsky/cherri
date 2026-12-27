@@ -49,3 +49,27 @@
   writes the buffer. Never clear shared logs on export or change later loop
   reads. Warn when simulated number conversion uses a substring or exceeds
   safe integer precision, and avoid rounding integer display to 15 digits.
+
+## 2026-12-27 — Compiler startup, V2 analysis and shorter workflows
+
+- Startup grew temporary binding and parameter slices while registering
+  templates. Allocate each at its known size. Keep binding order, nil empty
+  signatures, independent consumer copies and complete builtin snapshots.
+- V2 cloned and hashed a full base catalog again for single-file compilation
+  and for each module. Keep one working copy per analysis, share the private
+  base across module analyzers and quote printable ASCII directly. Preserve
+  constructor isolation, full fingerprint bytes and custom-action scope.
+- Optional presence analysis walked every join separately and boxed unrelated
+  syntax records. Gather joins with function names and avoid boxing non-parts.
+  Keep inactive interpolation parts out and retain all real presence consumers.
+- Long interpolations rescanned entire line and template prefixes. Index long
+  lines at rune boundaries and count only newly appended UTF-16 units when
+  placing attachments. Preserve diagnostic spans, partial offsets, raw action
+  references and non-BMP text.
+- Integer chains emitted intermediate Math actions even for known operands.
+  Emit one Number for checked, exact integer chains. Leave dynamic inputs,
+  effects, division, overflow and text conversion on their existing paths.
+- Migrated nonempty text returns added a Text producer before Output. Use the
+  native text slot in legacy output mode. Keep explicit main and function
+  return graphs, empty values, solitary references, lists, source origins
+  and the deterministic identities of surviving producers intact.

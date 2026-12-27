@@ -30,7 +30,7 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 		line = appendFingerprintBool(line, a.NonMacOnly)
 		line = append(strconv.AppendFloat(line, a.MinVersion, 'g', -1, 64), ':')
 		line = append(strconv.AppendFloat(line, a.MaxVersion, 'g', -1, 64), ':')
-		line = append(strconv.AppendQuote(line, string(a.EvidenceStatus)), '\n')
+		line = append(appendFingerprintQuote(line, string(a.EvidenceStatus)), '\n')
 		h.Write(line)
 		if a.ScopedBlock || a.ScopedBlockOptional || a.BlockSignature != nil {
 			line = append(line[:0], "  BLOCK:"...)
@@ -49,14 +49,14 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 				bounds := a.PlatformVersions[platform]
 				line = append(line[:0], "  PLATFORM:"...)
 				line = appendFingerprintStrings(line, platform, bounds.MinVersion)
-				line = append(strconv.AppendQuote(line, bounds.MaxVersion), '\n')
+				line = append(appendFingerprintQuote(line, bounds.MaxVersion), '\n')
 				h.Write(line)
 			}
 		}
 		if a.AppIntent != nil {
 			line = append(line[:0], "  INTENT:"...)
 			line = appendFingerprintStrings(line, a.AppIntent.Name, a.AppIntent.BundleIdentifier, a.AppIntent.AppIntentIdentifier)
-			line = append(strconv.AppendQuote(line, a.AppIntent.TeamIdentifier), '\n')
+			line = append(appendFingerprintQuote(line, a.AppIntent.TeamIdentifier), '\n')
 			h.Write(line)
 		}
 		if len(a.StaticParameters) > 0 {
@@ -67,7 +67,7 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 			sort.Strings(keys)
 			for _, key := range keys {
 				line = append(line[:0], "  STAT:"...)
-				line = append(strconv.AppendQuote(line, key), '=')
+				line = append(appendFingerprintQuote(line, key), '=')
 				line = append(line, fingerprintJSON(a.StaticParameters[key])...)
 				h.Write(append(line, '\n'))
 			}
@@ -81,7 +81,7 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 			line = append(line, ':')
 			line = appendFingerprintBool(line, parameter.Variadic)
 			line = appendFingerprintStrings(line, string(parameter.OmissionPolicy), parameter.EnumName)
-			line = append(strconv.AppendQuote(line, string(parameter.EvidenceStatus)), '\n')
+			line = append(appendFingerprintQuote(line, string(parameter.EvidenceStatus)), '\n')
 			h.Write(line)
 			if len(parameter.AcceptedForms) > 0 {
 				forms := append([]string(nil), parameter.AcceptedForms...)
@@ -91,14 +91,14 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 					if index > 0 {
 						line = append(line, ' ')
 					}
-					line = strconv.AppendQuote(line, form)
+					line = appendFingerprintQuote(line, form)
 				}
 				line = append(line, ']', '\n')
 				h.Write(line)
 			}
 			for _, value := range parameter.EnumValues {
 				line = append(line[:0], "    E:"...)
-				line = append(strconv.AppendQuote(line, value), '\n')
+				line = append(appendFingerprintQuote(line, value), '\n')
 				h.Write(line)
 			}
 		}
@@ -108,11 +108,24 @@ func (r *Registry) computeFingerprint(actions []*ActionSchema) string {
 
 func appendFingerprintStrings(buffer []byte, values ...string) []byte {
 	for _, value := range values {
-		buffer = append(strconv.AppendQuote(buffer, value), ':')
+		buffer = append(appendFingerprintQuote(buffer, value), ':')
 	}
 	return buffer
 }
 
 func appendFingerprintBool(buffer []byte, value bool) []byte {
 	return append(strconv.AppendBool(buffer, value), ':')
+}
+
+// Most schema fields are printable ASCII identifiers. Keep Go's full quoting
+// semantics for escapes, Unicode and malformed UTF-8.
+func appendFingerprintQuote(dst []byte, value string) []byte {
+	for i := 0; i < len(value); i++ {
+		if c := value[i]; c < ' ' || c > '~' || c == '"' || c == '\\' {
+			return strconv.AppendQuote(dst, value)
+		}
+	}
+	dst = append(dst, '"')
+	dst = append(dst, value...)
+	return append(dst, '"')
 }

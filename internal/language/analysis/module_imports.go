@@ -34,7 +34,7 @@ func (a *Analyzer) analyzeModuleDependencies() {
 		return
 	}
 	a.moduleAnalyses = map[*modules.Module]*Analyzer{}
-	target := NewAnalyzer(a.baseRegistry)
+	target := newAnalyzerFromSnapshot(a.baseRegistry)
 	target.configuredTarget = a.configuredTarget
 	target.beginProgram()
 	for _, declaration := range a.moduleGraph.Root.Program.Declarations {
@@ -51,7 +51,7 @@ func (a *Analyzer) analyzeModuleDependencies() {
 		if module == a.moduleGraph.Root || module.Builtin != "" {
 			continue
 		}
-		child := NewAnalyzer(a.baseRegistry)
+		child := newAnalyzerFromSnapshot(a.baseRegistry)
 		child.configuredTarget = config
 		child.moduleGraph, child.moduleNode = a.moduleGraph, module
 		child.moduleAnalyses = a.moduleAnalyses

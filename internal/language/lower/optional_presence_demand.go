@@ -21,7 +21,14 @@ func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
 		roots = append(roots, function)
 	}
 	functions := map[string]bool{}
+	l.optionalJoinDemand = map[syntax.Expression]bool{}
 	optionalDemandWalk(roots, func(node syntax.Node) {
+		switch value := node.(type) {
+		case *syntax.IfStmt:
+			l.optionalJoinDemand[value] = false
+		case *syntax.MenuStmt:
+			l.optionalJoinDemand[value] = false
+		}
 		if function, ok := node.(*syntax.FunctionDecl); ok {
 			functions[function.Name] = true
 			if separator := strings.LastIndex(function.Name, "."); separator >= 0 {
@@ -32,15 +39,6 @@ func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
 	bindings := map[*syntax.BindingStmt]string{}
 	dependencies := map[string]map[string]bool{}
 	dependencyExpressions := map[string][]syntax.Expression{}
-	l.optionalJoinDemand = map[syntax.Expression]bool{}
-	optionalDemandWalk(roots, func(node syntax.Node) {
-		switch value := node.(type) {
-		case *syntax.IfStmt:
-			l.optionalJoinDemand[value] = false
-		case *syntax.MenuStmt:
-			l.optionalJoinDemand[value] = false
-		}
-	})
 	needed := map[string]bool{}
 	addNames := func(target map[string]bool, expression syntax.Expression) {
 		optionalDemandWalk(expression, func(node syntax.Node) {
@@ -270,13 +268,19 @@ func optionalDemandWalk(root any, visit func(syntax.Node)) {
 			seen[value.Pointer()] = true
 			if node, ok := value.Interface().(syntax.Node); ok {
 				visit(node)
+				// These leaves have no syntax children. Avoid walking their
+				// spans and boxing the enclosing struct on every demand pass.
+				switch node.(type) {
+				case *syntax.IdentExpr, *syntax.LiteralExpr:
+					return
+				}
 			}
 			walk(value.Elem())
 		case reflect.Struct:
 			if value.Type().PkgPath() != reflect.TypeOf(syntax.Program{}).PkgPath() {
 				return
 			}
-			if part, ok := value.Interface().(syntax.FStringPart); ok && !part.IsExpr {
+			if value.Type() == reflect.TypeFor[syntax.FStringPart]() && !value.Interface().(syntax.FStringPart).IsExpr {
 				return
 			}
 			for i := 0; i < value.NumField(); i++ {

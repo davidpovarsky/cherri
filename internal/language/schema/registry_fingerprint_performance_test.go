@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"strconv"
 	"testing"
 )
 
@@ -153,4 +154,14 @@ func TestP15FingerprintCloneObservesChangedMetadata(t *testing.T) {
 		}
 	}()
 	base.Clone()
+}
+
+func TestFingerprintQuoteBytes(t *testing.T) {
+	for i := 0; i <= 255; i++ {
+		var value = "prefix" + string([]byte{byte(i)}) + "suffix"
+		var got = appendFingerprintQuote([]byte("field:"), value)
+		if string(got) != "field:"+strconv.Quote(value) {
+			t.Fatalf("bad wire encoding for byte %d: %q", i, got)
+		}
+	}
 }

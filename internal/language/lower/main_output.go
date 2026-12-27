@@ -1,6 +1,8 @@
 package lower
 
 import (
+	"strings"
+
 	"github.com/electrikmilk/cherri/internal/language/ir"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 )
@@ -65,4 +67,27 @@ func (l *Lowerer) emitNoContentReturn() {
 		NodeID:          l.GenerateUUID(),
 		AppleIdentifier: "is.workflow.actions.exit",
 	})
+}
+
+// Keep the explicit main return graph intact. Migrated output() uses
+// the native text slot directly. A solitary attachment can instead
+// pass through a Number or List, and empty Text must stay distinct from None.
+func (l *Lowerer) directTextOutput(expr syntax.Expression, value any) bool {
+	if l.mainOutputMode != syntax.MainOutputLegacy || l.hasImportProvenance || l.functionValueReturnType != nil || l.optionalFunctionReturn {
+		return false
+	}
+	switch expr.(type) {
+	case *syntax.LiteralExpr, *syntax.FStringExpr:
+	default:
+		return false
+	}
+	switch v := value.(type) {
+	case string:
+		return v != "" && !strings.ContainsRune(v, '\uFFFC')
+	case map[string]any:
+		var body, _ = v["Value"].(map[string]any)
+		var text, _ = body["string"].(string)
+		return v["WFSerializationType"] == "WFTextTokenString" && strings.Trim(text, "\uFFFC") != ""
+	}
+	return false
 }

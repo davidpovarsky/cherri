@@ -151,7 +151,28 @@ func NewAnalyzer(registry *schema.Registry) *Analyzer {
 	if registry == nil {
 		registry = schema.DefaultRegistry()
 	}
-	base := registry.Clone()
+	return newAnalyzerFromSnapshot(registry.Clone())
+}
+
+// AnalyzeProgram runs a single compiler request. With no imports the
+// caller's registry is only read by beginProgram to take the working copy.
+// Modules also use base metadata when exporting names, so keep their snapshot.
+func AnalyzeProgram(registry *schema.Registry, graph *modules.Graph, program *syntax.Program) *Analyzer {
+	if registry == nil {
+		registry = schema.DefaultRegistry()
+	}
+	if graph != nil && modules.HasImports(graph.Root.Program) {
+		registry = registry.Clone()
+	}
+	var analyzer = newAnalyzerFromSnapshot(registry)
+	analyzer.SetModuleGraph(graph)
+	analyzer.Analyze(program)
+	return analyzer
+}
+
+// Child analyzers can borrow their parent's private, read-only base.
+// beginProgram still makes an independent mutable catalog for each module.
+func newAnalyzerFromSnapshot(base *schema.Registry) *Analyzer {
 	return &Analyzer{
 		registry:      base,
 		baseRegistry:  base,

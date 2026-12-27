@@ -9,7 +9,6 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"unicode/utf16"
 
 	"github.com/electrikmilk/cherri/internal/language/analysis"
 	"github.com/electrikmilk/cherri/internal/language/backend"
@@ -29,6 +28,7 @@ type provenanceOutputNameSpec struct {
 
 // BindingRef represents how a variable is stored and referenced in Shortcuts.
 type BindingRef struct {
+	literalInteger         *int64 // immutable Number literal, scoped with its producer
 	ExplicitNative         bool   // direct explicit native reference, not serialized metadata
 	IsVariable             bool   // true = setvariable/getvariable, false = direct action output token
 	TokenType              string // attachment token type (ActionOutput, DeviceDetails, ExtensionInput, etc.)
@@ -1630,7 +1630,11 @@ func (l *Lowerer) lowerStatement(stmt syntax.Statement) error {
 				l.emitNoContentReturn()
 				return nil
 			}
-			val = l.materializeToAttachment(val)
+			if l.directTextOutput(s.Value, val) {
+				l.GenerateUUID() // Preserve the deterministic sequence after the removed Text.
+			} else {
+				val = l.materializeToAttachment(val)
+			}
 			// Emit output action: is.workflow.actions.output
 			node := &ir.NativeActionNode{
 				NodeID:          l.GenerateUUID(),
@@ -2049,6 +2053,11 @@ func (l *Lowerer) lowerBindingNamed(source *syntax.BindingStmt, name string) err
 	}
 	if ref, ok := l.bindings[b.Name]; ok {
 		ref.Type = varType
+		if literal, ok := b.Value.(*syntax.LiteralExpr); ok && !b.Mutable && literal.Type == syntax.TokenNumber {
+			if integer, ok := val.(int64); ok {
+				ref.literalInteger = &integer
+			}
+		}
 		ref.OptionalPresence = optionalPresence
 		ref.OptionalPresenceUnused = !trackOptionalPresence
 		ref.LoopResultElement = loopResultElement
@@ -4659,6 +4668,9 @@ func (l *Lowerer) lowerExpression(expr syntax.Expression) (value interface{}, er
 		if l.exactTextComparison(e) {
 			return l.lowerExactTextComparison(e)
 		}
+		if folded := l.exactIntegerChain(e); folded != nil {
+			return folded, nil
+		}
 		left, err := l.lowerExpression(e.Left)
 		if err != nil {
 			return nil, err
@@ -4974,6 +4986,7 @@ func (l *Lowerer) concatText(left, right any) *ir.AttachmentToken {
 
 func (l *Lowerer) textTemplate(values []any) any {
 	hasReference := fStringValuesHaveReference(values)
+	var offset backend.AttachmentOffset
 	var fullText strings.Builder
 	attachmentsByRange := make(map[string]interface{})
 	for _, val := range values {
@@ -4984,7 +4997,7 @@ func (l *Lowerer) textTemplate(values []any) any {
 		}
 
 		if tok, ok := val.(*ir.AttachmentToken); ok {
-			startUTF16 := len(utf16.Encode([]rune(fullText.String())))
+			startUTF16 := offset.UTF16(fullText.String())
 			fullText.WriteString("\uFFFC") // Object replacement char
 
 			rangeKey := fmt.Sprintf("{%d, 1}", startUTF16)
@@ -6435,6 +6448,7 @@ func (l *Lowerer) normalizeRawActionParamValue(v any) any {
 			return resolveVar(varName)
 		}
 		if strings.Contains(typed, "{") && strings.Contains(typed, "}") {
+			var offset backend.AttachmentOffset
 			var fullText strings.Builder
 			attachmentsByRange := make(map[string]interface{})
 			lastIdx := 0
@@ -6445,7 +6459,7 @@ func (l *Lowerer) normalizeRawActionParamValue(v any) any {
 					fullText.WriteString(prefixText)
 					varName := typed[loc[2]:loc[3]]
 					tok := resolveVar(varName)
-					startUTF16 := len(utf16.Encode([]rune(fullText.String())))
+					startUTF16 := offset.UTF16(fullText.String())
 					fullText.WriteString("\uFFFC")
 					rangeKey := fmt.Sprintf("{%d, 1}", startUTF16)
 					att := map[string]interface{}{

@@ -318,9 +318,7 @@ func collectV2CompileErrorLines(filePath string, content string) ([]int, error) 
 	if issue != nil {
 		return []int{issue.Span.Start.Line}, issue
 	}
-	analyzer := analysis.NewAnalyzer(reg)
-	analyzer.SetModuleGraph(graph)
-	analyzer.Analyze(prog)
+	var analyzer = analysis.AnalyzeProgram(reg, graph, prog)
 	var linesOut []int
 	diagnostics := analyzer.Diagnostics()
 	for _, diag := range diagnostics {
@@ -376,9 +374,7 @@ func compileSourceToPlistWithSession(filePath string, content string, options Co
 	if issue != nil {
 		return nil, issue
 	}
-	analyzer := analysis.NewAnalyzer(reg)
-	analyzer.SetModuleGraph(graph)
-	analyzer.Analyze(prog)
+	var analyzer = analysis.AnalyzeProgram(reg, graph, prog)
 	if err := semanticCompileErrors(analyzer.Diagnostics()); err != nil {
 		return nil, err
 	}
