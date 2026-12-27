@@ -47,6 +47,7 @@ type writer struct {
 	resultType         string
 	shapes, namedFiles map[string]bool
 	positions          map[string]bool
+	catalog            *schema.OneCatalog
 	reg                *schema.Registry
 	facts              map[source.Span]types.Type
 	functions          map[string]*s.FunctionDecl
@@ -95,6 +96,7 @@ func Write(path, text string, id edition.ID, doc map[string]any) (d Draft, err e
 	}
 	// Analysis can rewrite its input. Keep the syntax tree with the authored
 	// order and the original labels separate from the type evidence.
+	w.catalog = schema.DefaultOneCatalog()
 	checker := analysis.NewAnalyzer(w.reg)
 	checker.Analyze(s.NewParser(f).ParseProgram())
 	for expr, t := range checker.ExprTypes() {
@@ -157,6 +159,15 @@ func Write(path, text string, id edition.ID, doc map[string]any) (d Draft, err e
 	}
 	mode, _ := s.ResolveMainOutputMode(program)
 	for i, stmt := range program.Statements {
+		// A final Nothing suppresses implicit output. One emits its own
+		// barrier on fallthrough. Keep the preceding statement non-implicit.
+		if i > 0 && i == len(program.Statements)-1 {
+			if st, ok := stmt.(*s.ExprStmt); ok {
+				if call, ok := st.Expr.(*s.CallExpr); ok && w.raw(call.Callee) == "nothing" && call.PrimaryArg == nil && len(call.NamedArgs) == 0 && call.Block == nil && w.functions["nothing"] == nil {
+					continue
+				}
+			}
+		}
 		w.statement(stmt, false, i == len(program.Statements)-1 && (w.legacy || mode == s.MainOutputLegacy))
 	}
 	w.trivia(len(w.input) + 1)

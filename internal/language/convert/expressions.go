@@ -248,6 +248,7 @@ func (w *writer) call(x *s.CallExpr) string {
 	}
 	params := []schema.ParameterSchema{}
 	primary := 0
+	var view *schema.OneAction
 	if f := w.functions[name]; f != nil {
 		for _, p := range f.Parameters {
 			params = append(params, schema.ParameterSchema{Label: p.Name})
@@ -258,7 +259,23 @@ func (w *writer) call(x *s.CallExpr) string {
 	} else if name == "native.action" {
 		params = []schema.ParameterSchema{{Label: "identifier"}, {Label: "parameters"}}
 	} else if a, ok := w.reg.LookupAction(name); ok && name != "qty" && name != "color" {
-		name = a.CallableName
+		view, _ = w.catalog.Lookup(a.CallableName)
+		// CompilerMacros returns copies. Match the stable record ID, including
+		// when a reserved spelling prevents a direct lookup.
+		if view == nil || view.Action.ID != a.ID {
+			view = nil
+			// The physical print action has no unqualified One spelling.
+			for _, candidate := range w.catalog.Actions {
+				if candidate.Action.ID == a.ID {
+					view = candidate
+					break
+				}
+			}
+		}
+		if view == nil || view.Structured {
+			w.fail(x, "no callable One projection for "+name)
+		}
+		name = view.Name
 		params = a.Parameters
 		primary = -1
 		p, _ := a.PrimaryParameter()
@@ -323,11 +340,23 @@ func (w *writer) call(x *s.CallExpr) string {
 				continue
 			}
 			label = params[slot].Label
-			if slot == primary {
+			positional := primary
+			if view != nil {
+				label = view.Labels[slot]
+				positional = view.Primary
+			}
+			if slot == positional {
 				if len(values) > 0 && !params[slot].Variadic {
 					// A literal primary has no effects. Otherwise snapshot earlier
 					// arguments only when this call starts its statement.
-					if _, literal := arg.Value.(*s.LiteralExpr); !literal || prompt {
+					_, literal := arg.Value.(*s.LiteralExpr)
+					_, identifier := arg.Value.(*s.IdentExpr)
+					for _, earlier := range args[:i] {
+						if _, safe := earlier.Value.(*s.LiteralExpr); !safe || earlier.Label == "Ask" {
+							identifier = false
+						}
+					}
+					if !literal && !identifier || prompt || w.raw(arg.Value) == "Ask" {
 						if w.outer != x {
 							w.fail(arg.Value, "nested primary would change evaluation order")
 						}
@@ -359,6 +388,22 @@ func (w *writer) call(x *s.CallExpr) string {
 		first := values[move]
 		copy(values[1:move+1], values[:move])
 		values[0] = first
+	}
+	// Fold only an exact operation literal paired with a quantity. A
+	// dynamic operation or a different quantity must retain its source slots.
+	if view != nil && len(view.Operations) > 0 && len(values) == 3 {
+		for _, op := range view.Operations {
+			for i := 1; i < 3; i++ {
+				j := 3 - i
+				if strings.EqualFold(values[i], "operation: "+quote(op)) && strings.HasPrefix(values[j], "unit: qty(") {
+					values = []string{values[0], op + ": " + strings.TrimPrefix(values[j], "unit: ")}
+					break
+				}
+			}
+			if len(values) == 2 {
+				break
+			}
+		}
 	}
 	if len(params) == 1 && params[0].Variadic {
 		if len(args) != 1 || args[0].Label == "" || !strings.HasPrefix(values[0], "[") {

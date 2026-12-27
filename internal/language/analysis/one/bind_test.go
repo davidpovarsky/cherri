@@ -82,7 +82,13 @@ func TestOneFormatting(t *testing.T) {
 		{`sendMessage("body", recipients: "Ada")`, `sendMessage("body", to: "Ada")`},
 		{`selectFiles(selectMultiple: true)`, `selectFile(selectMultiple: true)`},
 	} {
-		tree := parse("m", tc.input)
+		tree := Parse(source.NewFile("m", "m", 1, tc.input))
+		if tc.input == `Quick Look("hello")` {
+			if len(tree.Diagnostics) == 0 || tree.Diagnostics[0].Code != "E_ONE_TITLE" {
+				t.Fatal("accepted a display title")
+			}
+			tree = parse("m", strings.Replace(tc.input, "Quick Look", strings.TrimPrefix(tree.Diagnostics[0].Message, "Use the action identifier "), 1))
+		}
 		out, err := Format(tree)
 		if err != nil || strings.TrimSpace(out) != tc.want {
 			t.Errorf("%s -> %s %v", tc.input, out, err)

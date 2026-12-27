@@ -1,7 +1,6 @@
 package one
 
 import (
-	"regexp"
 	"sort"
 	"strings"
 	"unicode"
@@ -21,11 +20,6 @@ var assigned = rangetable.Assigned("15.0.0")
 func start(r rune) bool  { return r == '_' || unicode.IsLetter(r) && unicode.Is(assigned, r) }
 func digit(r rune) bool  { return '0' <= r && r <= '9' }
 func word(k string) bool { return k == "ID" || strings.Contains(keywords, " "+k+" ") }
-
-// A second capitalized word distinguishes a punctuated title from
-// arithmetic, a raw string, and the "in" of a loop. Binding still requires
-// an exact catalog spelling. Limit lookahead on malformed input.
-var titleTail = regexp.MustCompile(`^ [A-Z][a-zA-Z0-9]*(?:[-/'+ ][a-zA-Z0-9]+| & [a-zA-Z0-9]+)*(?: \([a-zA-Z0-9]+\))?\(`)
 
 type scanner struct {
 	*Program
@@ -162,14 +156,6 @@ func (s *scanner) code(hole *source.Position, depth int) {
 				}
 				s.advance()
 			}
-			if r >= 'A' && r <= 'Z' && s.peek() == ' ' {
-				rest := s.rest()
-				if tail := titleTail.FindString(rest[:min(256, len(rest))]); len(tail) > 0 && strings.ContainsAny(tail[:len(tail)-1], "-/&'+(") {
-					for range len(tail) - 1 {
-						s.advance()
-					}
-				}
-			}
 			var name = s.File.Content[a.ByteOffset:s.pos.ByteOffset]
 			if !norm.NFC.IsNormalString(name) {
 				s.errorAt(a, "NFC", "Use the NFC spelling "+norm.NFC.String(name)+".")
@@ -203,15 +189,13 @@ func (s *scanner) code(hole *source.Position, depth int) {
 			}
 			if len(input) >= 2 && strings.Contains(" -> ?? || && == != <= >= += -= *= /= %= ", " "+input[:2]+" ") {
 				s.advance()
-			} else if !strings.ContainsRune("()[]{}.,:=<>|?!+-*/%", r) {
+			} else if !strings.ContainsRune("()[]{}.,;:=<>|?!+-*/%", r) {
 				var hint = "Remove this character."
 				switch r {
 				case '@':
 					hint = "Read a bare name. Declare it with const or var."
 				case '#':
 					hint = "Use import for modules, shortcut for metadata or // for comments."
-				case ';':
-					hint = "Start the next statement on a new line."
 				case '&':
 					hint = "Write && between conditions."
 				case '`':

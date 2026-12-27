@@ -22,10 +22,14 @@ import (
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax/one"
 	"github.com/electrikmilk/cherri/internal/shortcutcompare"
+	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 	"howett.net/plist"
 )
 
 type conversion struct {
+	Class      string                              `json:"class,omitempty"`
+	Simulation *shortcutdebug.SimulationComparison `json:"simulation,omitempty"`
+
 	Status      string                       `json:"status"`
 	Edition     edition.ID                   `json:"edition"`
 	Preview     string                       `json:"preview,omitempty"`
@@ -38,17 +42,18 @@ type conversion struct {
 
 func convertCLI(args []string) int {
 	flags := flag.NewFlagSet("convert", flag.ContinueOnError)
-	var path, out string
+	var path, out, scenarioPath string
 	var selections []edition.ID
 	for _, name := range []string{"from", "edition"} {
 		flags.Func(name, "source edition (original-3, legacy, v2, one)", func(v string) error { selections = append(selections, edition.ID(v)); return nil })
 	}
+	flags.StringVar(&scenarioPath, "scenarios", "", "compare both workflows on additional local debug scenarios")
 	flags.StringVar(&out, "output", "", "create a new .cherri file")
 	write := flags.Bool("write", false, "create FILE.one.cherri")
 	archive := flags.Bool("archive", false, "export an exact One archive with the source bundle")
 	machine := flags.Bool("json", false, "print a JSON report")
 	flags.Usage = func() {
-		fmt.Fprintln(os.Stderr, "Usage: cherri convert FILE [--from=original-3|legacy|v2|one] [--write | --output=PATH] [--archive] [--json]")
+		fmt.Fprintln(os.Stderr, "Usage: cherri convert FILE [--from=original-3|legacy|v2|one] [--write | --output=PATH] [--archive] [--scenarios=FILE] [--json]")
 	}
 	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
 		path = args[0]
@@ -73,7 +78,16 @@ func convertCLI(args []string) int {
 	if *write {
 		out = strings.TrimSuffix(path, ".cherri") + ".one.cherri"
 	}
-	r := runConversion(path, selections, out, *archive)
+	var scenarios []shortcutdebug.Scenario
+	if scenarioPath != "" {
+		var err error
+		scenarios, err = readDebugScenarios(scenarioPath)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			return 2
+		}
+	}
+	r := runConversionScenarios(path, selections, out, *archive, scenarios)
 	if *machine {
 		if json.NewEncoder(os.Stdout).Encode(r) != nil {
 			return 2
@@ -82,7 +96,10 @@ func convertCLI(args []string) int {
 		if r.Line > 0 {
 			fmt.Fprintf(os.Stderr, "%s:%d: %s: %s\n", path, r.Line, r.Status, r.Reason)
 		} else {
-			fmt.Fprintf(os.Stderr, "%s: %s\n", path, r.Status)
+			fmt.Fprintf(os.Stderr, "%s: %s (%s)\n", path, r.Status, r.Class)
+			if r.Simulation != nil && !r.Simulation.Equal {
+				fmt.Fprintln(os.Stderr, r.Simulation.Reason)
+			}
 		}
 		for _, d := range r.Differences {
 			fmt.Fprintf(os.Stderr, "%s (%s): %v → %v\n", d.Path, d.Kind, d.A, d.B)
@@ -96,6 +113,10 @@ func convertCLI(args []string) int {
 }
 
 func runConversion(path string, selections []edition.ID, out string, archive bool) (r conversion) {
+	return runConversionScenarios(path, selections, out, archive, nil)
+}
+
+func runConversionScenarios(path string, selections []edition.ID, out string, archive bool, scenarios []shortcutdebug.Scenario) (r conversion) {
 	r.Status = "not convertible here"
 	r.Line = 1
 	defer func() {
@@ -121,7 +142,7 @@ func runConversion(path string, selections []edition.ID, out string, archive boo
 		}
 	}
 	if err == nil {
-		err = r.convert(path, out, archive)
+		err = r.convert(path, out, archive, scenarios)
 	}
 	if err != nil {
 		p := convert.Problem{Line: 1, Reason: err.Error()}
@@ -145,7 +166,7 @@ func diagnosticLine(msg string) int {
 	return 1
 }
 
-func (r *conversion) convert(path, out string, archive bool) error {
+func (r *conversion) convert(path, out string, archive bool, scenarios []shortcutdebug.Scenario) error {
 	snap := newSnapshot(r.Edition)
 	text, err := snap.readSource(path)
 	if err != nil {
@@ -224,7 +245,17 @@ func (r *conversion) convert(path, out string, archive bool) error {
 	if r.Archive && !reflect.DeepEqual(old, next) {
 		return errors.New("exact archive changed the typed workflow")
 	}
-	r.Differences = append(r.Differences, shortcutcompare.CompareConversion(old, next, d.GeneratedTriggers).Differences...)
+	graph := shortcutcompare.CompareOneGraph(old, next)
+	r.Class = "same graph"
+	if !graph.Equal {
+		r.Differences = append(r.Differences, graph.Differences...)
+		sim := shortcutdebug.CompareSimulation(raw, data, newDebugCatalog(), append([]shortcutdebug.Scenario{{}}, scenarios...))
+		r.Simulation = &sim
+		r.Class = "different"
+		if sim.Equal {
+			r.Class = "same behaviour in simulation"
+		}
+	}
 	r.Preview = formatted
 	r.Lines = d.Lines
 	if origins := snap.origins[path]; len(origins) > 0 {
@@ -256,7 +287,7 @@ func compileOld(path, text string, id edition.ID) ([]byte, error) {
 		return CompileSourceToPlistWithOptions(path, text, CompileOptions{BuildProfile: BuildProfileRelease, DeriveUUIDs: true})
 	}
 	if id == edition.One {
-		data, _, issues := compileOne(one.Parse(source.NewFile(source.DocumentID(path), path, 1, text)), BuildProfileRelease)
+		data, _, issues := compileOne(analysisOne.Parse(source.NewFile(source.DocumentID(path), path, 1, text)), BuildProfileRelease)
 		if len(issues) > 0 {
 			return nil, convert.Problem{Line: issues[0].Span.Start.Line, Reason: issues[0].Message}
 		}
@@ -295,15 +326,15 @@ func compileOld(path, text string, id edition.ID) ([]byte, error) {
 // effect, invent a fallback, or insert a check around the left side of ??.
 func (r *conversion) compileDraft(target string, d convert.Draft) ([]byte, string, error) {
 	for {
-		tree := one.Parse(source.NewFile(source.DocumentID(target), target, 1, d.Text))
+		tree := analysisOne.Parse(source.NewFile(source.DocumentID(target), target, 1, d.Text))
 		data, _, issues := compileOne(tree, BuildProfileRelease)
 		if len(issues) == 0 {
-			formatted, err := one.Format(tree)
+			formatted, err := analysisOne.Format(tree)
 			if err != nil {
 				return nil, "", err
 			}
 			if formatted != d.Text {
-				data, _, issues = compileOne(one.Parse(source.NewFile(source.DocumentID(target), target, 1, formatted)), BuildProfileRelease)
+				data, _, issues = compileOne(analysisOne.Parse(source.NewFile(source.DocumentID(target), target, 1, formatted)), BuildProfileRelease)
 				if len(issues) != 0 {
 					return nil, "", fmt.Errorf("formatted One: %s", issues[0].Message)
 				}
@@ -341,7 +372,7 @@ func (r *conversion) compileDraft(target string, d convert.Draft) ([]byte, strin
 }
 
 func isConversionArchive(path, text string) bool {
-	tree := one.Parse(source.NewFile(source.DocumentID(path), path, 1, text))
+	tree := analysisOne.Parse(source.NewFile(source.DocumentID(path), path, 1, text))
 	if len(tree.Body) != 1 {
 		return false
 	}

@@ -89,9 +89,6 @@ func (p *parser) primary() Node {
 		var name = p.take()
 		return &EnumValue{p.span(a), name}
 	case "ID", "item":
-		if title := p.titlePath(); title != nil {
-			return p.call(a, title)
-		}
 		var path = p.path()
 		if p.at("(") {
 			return p.call(a, path)

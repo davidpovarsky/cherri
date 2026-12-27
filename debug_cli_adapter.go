@@ -293,7 +293,16 @@ type debugCatalog map[string]debugCatalogEntry
 
 func newDebugCatalog() debugCatalog {
 	var catalog = debugCatalog{}
-	for name, definition := range EnsureCanonicalStandardActions() {
+	// An identifier can have several typed variants. Resolve their
+	// placeholder type in stable order for paired simulator runs.
+	actions := EnsureCanonicalStandardActions()
+	names := make([]string, 0, len(actions))
+	for name := range actions {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		definition := actions[name]
 		if definition == nil || isDebugStdlibMacro(name) {
 			continue
 		}

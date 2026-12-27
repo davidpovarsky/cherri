@@ -72,6 +72,8 @@ type decision struct {
 }
 
 type engine struct {
+	comparison *conversionTrace
+
 	program   *program
 	catalog   Catalog
 	scenario  Scenario
@@ -352,6 +354,9 @@ func (e *engine) functionCall(action Action, f *frame) string {
 }
 
 func (e *engine) effect(action Action, f *frame) {
+	if e.comparison != nil {
+		e.recordEffect(action, f)
+	}
 	if e.effectIDs[action.Index] {
 		return
 	}
@@ -362,6 +367,9 @@ func (e *engine) effect(action Action, f *frame) {
 // decide records a choice that only a person or a device could make. The first
 // option is taken unless this run explores another one.
 func (e *engine) decide(action Action, options []string) int {
+	if t := e.comparison; t != nil {
+		return t.choose(action.Identifier, len(options), 0)
+	}
 	var chosen = e.forced[action.Index]
 	if chosen >= len(options) {
 		chosen = 0
@@ -382,6 +390,12 @@ func (e *engine) branch(marker Action, f *frame) bool {
 	if !known {
 		met = e.decide(marker, options) == 0
 		e.source, e.note = sourceDevice, "This depends on a device value, so each answer gets its own run."
+	} else if e.comparison != nil {
+		chosen := 1
+		if met {
+			chosen = 0
+		}
+		met = e.comparison.choose(marker.Identifier, len(options), chosen) == 0
 	} else if choice, forced := e.forced[marker.Index]; forced {
 		met = choice == 0
 		e.source, e.note = sourceForced, "The values said otherwise; this run checks the other branch."
@@ -506,6 +520,8 @@ func (e *engine) runMenu(current node, f *frame) (signal, []Value) {
 	}
 	if chosen < 0 {
 		chosen = e.decide(current.action, titles)
+	} else if t := e.comparison; t != nil {
+		chosen = t.choose(current.action.Identifier, len(titles), chosen)
 	}
 	if e.menuChoices[current.action.Index] == nil {
 		e.menuChoices[current.action.Index] = map[int]bool{}
@@ -858,7 +874,10 @@ func (e *engine) peek(raw any, f *frame) []Value {
 
 func (e *engine) evalQuiet(raw any, f *frame) []Value {
 	var shown = len(e.shown)
+	comparison := e.comparison
+	e.comparison = nil
 	var out = e.eval(raw, f)
+	e.comparison = comparison
 	e.shown = e.shown[:shown]
 	return out
 }
@@ -1004,6 +1023,9 @@ func (e *engine) input(action Action, key string, f *frame) []Value {
 }
 
 func (e *engine) ask(prompt, inputType string, fallback []Value) []Value {
+	if t := e.comparison; t != nil {
+		t.prompts = append(t.prompts, conversionPrompt{len(e.shown), inputType, fallback})
+	}
 	e.shown = append(e.shown, "Ask: "+prompt)
 	if raw, ok := e.scenario.Answers[prompt]; ok {
 		var value, err = sampleValue(raw, e.zone)
@@ -1022,7 +1044,15 @@ func (e *engine) ask(prompt, inputType string, fallback []Value) []Value {
 }
 
 func (e *engine) cancel(prompt string) bool {
-	if prompt == "" || e.scenario.CancelAt != prompt {
+	cancelled := prompt != "" && e.scenario.CancelAt == prompt
+	if t := e.comparison; t != nil {
+		natural := 0
+		if cancelled {
+			natural = 1
+		}
+		cancelled = t.choose("cancel", 2, natural) == 1
+	}
+	if !cancelled {
 		return false
 	}
 	e.cancelled = true

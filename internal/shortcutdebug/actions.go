@@ -1554,11 +1554,18 @@ func doChoose(e *engine, a Action, f *frame) ([]Value, error) {
 		if wanted, ok := e.scenario.Choices[key]; ok {
 			for index, item := range items {
 				if textOf(item) == wanted {
+					if t := e.comparison; t != nil {
+						index = t.choose(a.Identifier, len(items), index)
+					}
 					return items[index : index+1], nil
 				}
 			}
 			return nil, failure("E_SCENARIO_CHOICE", "The scenario chooses %q, which is not in the list.", wanted)
 		}
+	}
+	if t := e.comparison; t != nil {
+		i := t.choose(a.Identifier, len(items), 0)
+		return items[i : i+1], nil
 	}
 	e.note = "No choice was given, so the first item was used."
 	return items[:1], nil

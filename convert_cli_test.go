@@ -24,7 +24,9 @@ func TestConvertPreviewAndExclusiveExport(t *testing.T) {
 	path := conversionFixture(t, text)
 	dest := filepath.Join(filepath.Dir(path), "new.cherri")
 	r := runConversion(path, []edition.ID{edition.V2}, "", false)
-	if r.Status != "converted and verified equal" || !strings.Contains(r.Preview, "// greeting\nconst who = \"Ada\"\n\nshow(\"🧭 {who}\")") {
+	// The source materializes a literal that the preview inlines.
+	// Record that graph change and still require equivalent execution.
+	if r.Class != "same behaviour in simulation" || r.Simulation == nil || !r.Simulation.Equal || r.Simulation.Runs != 1 || len(r.Differences) == 0 || r.Differences[0].Path != "WFWorkflowActions.length" || r.Differences[0].A != 3 || r.Differences[0].B != 2 || r.Status != "converted, with a listed difference" || !strings.Contains(r.Preview, "// greeting\nconst who = \"Ada\"\n\nshow(\"🧭 {who}\")") {
 		t.Fatalf("%+v", r)
 	}
 	if _, err := os.Stat(dest); !os.IsNotExist(err) {
@@ -44,7 +46,7 @@ func TestConvertPreviewAndExclusiveExport(t *testing.T) {
 		t.Fatal("changed source", err)
 	}
 	again := runConversion(dest, []edition.ID{edition.One}, "", false)
-	if again.Status != r.Status || again.Preview != r.Preview {
+	if again.Class != "same graph" || again.Status != "converted and verified equal" || len(again.Differences) != 0 || again.Preview != r.Preview {
 		t.Fatalf("not idempotent: %+v", again)
 	}
 }
@@ -218,5 +220,35 @@ func TestConvertArchiveReexport(t *testing.T) {
 	c := runConversion(second, []edition.ID{edition.One}, "", false)
 	if !strings.Contains(c.Reason, "hash mismatch") || c.Preview != "" {
 		t.Fatalf("accepted corrupt hash: %+v", c)
+	}
+}
+
+func TestConvertJoinedSlots(t *testing.T) {
+	path := conversionFixture(t, `let matches = matchText(r"abc", text: "alpha")
+let later = adjustDate(currentDate(), operation: "Add", unit: qty(2, "days"))
+show(later)
+nothing()
+`)
+	r := runConversion(path, []edition.ID{edition.V2}, "", false)
+	for i, want := range []string{`matchText("alpha", pattern: 'abc')`, `adjustDate(currentDate(), add: qty(2, "days"))`, "show(later)"} {
+		pos := strings.Index(r.Preview, want)
+		if pos < 0 {
+			t.Fatal(want, r)
+		}
+		line := strings.Count(r.Preview[:pos], "\n")
+		if line >= len(r.Lines) || r.Lines[line] != i+1 {
+			t.Fatal("source position", want, r.Lines)
+		}
+	}
+	if strings.Contains(r.Preview, "nothing()") || strings.Contains(r.Preview, "require(") {
+		t.Fatal(r.Preview)
+	}
+}
+
+func TestConvertMacroProjection(t *testing.T) {
+	path := "internal/shortcutcompare/testdata/compiled-cache-scopes/v2.cherri"
+	r := runConversion(path, []edition.ID{edition.V2}, "", false)
+	if !strings.Contains(r.Preview, `cache("binding-scalar", ttl: 300, global: false) do`) || !strings.Contains(r.Preview, "yield 0") {
+		t.Fatalf("macro copy lost its One view: %+v", r)
 	}
 }

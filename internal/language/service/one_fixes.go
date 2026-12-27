@@ -51,6 +51,9 @@ func (svc *Service) QuickFixes(uri string) []QuickFix {
 		}
 		word := f.Slice(issue.Span)
 		switch issue.Code {
+		case "E_ONE_TITLE":
+			name := strings.TrimPrefix(issue.Message, "Use the action identifier ")
+			offer("Use "+name, issue.Span, name)
 		case "E_ONE_POSITION", "E_ONE_LABEL":
 			if site := d.facts().callSite(start); site != nil {
 				for _, p := range site.sig.params {
@@ -101,6 +104,32 @@ func (svc *Service) QuickFixes(uri string) []QuickFix {
 			if word == "\"" && start > 0 && f.Content[start-1] == 'f' {
 				if first, _ := onePrefix(f.Content, start); first == start-1 {
 					offer("Remove the interpolation prefix", f.SpanForOffsets(start-1, start), "")
+				}
+			}
+		}
+		// Reuse the checker's full, case-specific repair. Never substitute
+		// a call outside its original parentheses or publish an unchecked fix.
+		if _, call, ok := strings.Cut(issue.Message, "\nTry "); ok {
+			ts := d.tree.Tokens
+			for i := len(ts) - 2; i >= 0; i-- {
+				if ts[i].Kind != "ID" || ts[i+1].Kind != "(" || ts[i].Span.Start.ByteOffset > start {
+					continue
+				}
+				depth := 0
+				for _, t := range ts[i+1:] {
+					if t.Kind == "(" {
+						depth++
+					}
+					if t.Kind == ")" {
+						depth--
+					}
+					if depth == 0 {
+						if t.Span.End.ByteOffset >= end {
+							offer("Use "+call, f.SpanForOffsets(ts[i].Span.Start.ByteOffset, t.Span.End.ByteOffset), call)
+							i = 0
+						}
+						break
+					}
 				}
 			}
 		}
