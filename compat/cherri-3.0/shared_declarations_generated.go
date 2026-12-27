@@ -1744,7 +1744,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			optional:     true,
 		}, parameterDefinition{
 			name:      "mediaSpeed",
-			validType: tokenType("number"),
+			validType: tokenType("variable"),
 			key:       "WFMediaCustomSpeed",
 			optional:  true,
 		}},
@@ -2343,6 +2343,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "search",
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
+			enum:      "appleFinderLibrary",
 		}, parameterDefinition{
 			name:      "filter",
 			validType: tokenType("variable"),
@@ -2352,6 +2353,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "sortBy",
 			validType: tokenType("text"),
 			key:       "WFContentItemSortProperty",
+			enum:      "conversationSortProperty",
 			optional:  true,
 		}, parameterDefinition{
 			name:      "sortOrder",
@@ -2364,6 +2366,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			key:       "WFContentItemLimitNumber",
 			optional:  true,
 		}},
+		emittedKeys: []string{"WFCompoundType", "WFContentItemLimitEnabled"},
 		appIntent: appIntent{
 			name:                      "Messages",
 			bundleIdentifier:          "com.apple.MobileSMS",
@@ -2402,6 +2405,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "search",
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
+			enum:      "appleFinderLibrary",
 		}, parameterDefinition{
 			name:      "filter",
 			validType: tokenType("variable"),
@@ -2411,6 +2415,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "sortBy",
 			validType: tokenType("text"),
 			key:       "WFContentItemSortProperty",
+			enum:      "messageSortProperty",
 			optional:  true,
 		}, parameterDefinition{
 			name:      "sortOrder",
@@ -2423,6 +2428,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			key:       "WFContentItemLimitNumber",
 			optional:  true,
 		}},
+		emittedKeys: []string{"WFCompoundType", "WFContentItemLimitEnabled"},
 		appIntent: appIntent{
 			name:                      "Messages",
 			bundleIdentifier:          "com.apple.MobileSMS",
@@ -2832,6 +2838,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "input",
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
+			enum:      "appleFinderLibrary",
 			optional:  true,
 		}, parameterDefinition{
 			name:      "filter",
@@ -2842,6 +2849,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "sortBy",
 			validType: tokenType("text"),
 			key:       "WFContentItemSortProperty",
+			enum:      "alarmSortProperty",
 			optional:  true,
 		}, parameterDefinition{
 			name:      "sortOrder",
@@ -2854,6 +2862,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			key:       "WFContentItemLimitNumber",
 			optional:  true,
 		}},
+		emittedKeys: []string{"WFCompoundType", "WFContentItemLimitEnabled"},
 		appIntent: appIntent{
 			name:                      "Clock",
 			bundleIdentifier:          "com.apple.clock",
@@ -5233,10 +5242,8 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			key:       "WFMakeGIFActionManualSizeHeight",
 			optional:  true,
 		}},
-		appendParams: map[string]any{
-			"WFMakeGIFActionAutoSize":    true,
-			"WFMakeGIFActionLoopEnabled": true,
-		},
+		appendParams:    map[string]any{},
+		emittedKeys:     []string{"WFMakeGIFActionLoopEnabled", "WFMakeGIFActionAutoSize"},
 		includeCategory: "images",
 	},
 	"makeHTML": {
@@ -7160,7 +7167,6 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "folder",
 			validType: tokenType("variable"),
 			key:       "folder",
-			optional:  true,
 		}},
 		appIntent: appIntent{
 			name:                      "Shortcuts",
@@ -8562,6 +8568,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			defaultValue: true,
 			optional:     true,
 		}},
+		outputType:      tokenType("variable"),
 		includeCategory: "documents",
 	},
 	"showNotification": {
@@ -8622,6 +8629,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			defaultValue: true,
 			optional:     true,
 		}},
+		outputType:      tokenType("text"),
 		includeCategory: "location",
 	},
 	"showWebpage": {
@@ -9783,6 +9791,7 @@ var sharedEnumerations = map[string][]string{
 	"Volume":                                []string{"ML", "kL", "liter", "dL", "cL", "mL", "km³", "m³", "dm³", "cm³", "mm³", "in³", "ft³", "yd³", "mi³", "acre ft", "bushel", "tsp", "tbsp", "fl oz", "pt", "qt", "Imp gal", "mcup"},
 	"abcSortOrder":                          []string{"A to Z", "Z to A"},
 	"airdropReceivingStates":                []string{"Off", "No One", "Contacts Only", "Everyone"},
+	"alarmSortProperty":                     []string{"Random", "hours", "label"},
 	"alertCondition":                        []string{"When I Arrive", "When I Leave", "At Time", "When Arriving", "When Leaving", "When Messaging"},
 	"appSplitRatio":                         []string{"half", "thirdByTwo", "½ + ½", "⅔ + ⅓"},
 	"appleAppIntentChangeOperation":         []string{"disable", "enable", "toggle"},
@@ -9794,6 +9803,7 @@ var sharedEnumerations = map[string][]string{
 	"appleBooksTextSizeChange":              []string{"increase", "decrease"},
 	"appleBooksView":                        []string{"home", "library", "bookStore", "audiobookStore", "search", "manga"},
 	"appleCalculatorView":                   []string{"app"},
+	"appleFinderLibrary":                    []string{"Library"},
 	"appleFreeformCanvasItemType":           []string{"circle", "line", "roundedRectangle", "square", "stickyNote", "star", "textBox", "triangle", "url", "media"},
 	"appleFreeformFavoriteOperation":        []string{"favorite", "unfavorite", "toggle"},
 	"appleFreeformShapeType":                []string{"circle", "line", "roundedRectangle", "square", "star", "triangle"},
@@ -9837,6 +9847,7 @@ var sharedEnumerations = map[string][]string{
 	"colorSpace":                            []string{"RGB", "Gray"},
 	"contactDetail":                         []string{"First Name", "Middle Name", "Last Name", "Birthday", "Prefix", "Suffix", "Nickname", "Phonetic First Name", "Phonetic Last Name", "Phonetic Middle Name", "Company", "Job Title", "Department", "File Extension", "Creation Date", "File Path", "Last Modified Date", "Name", "Random", "Phone Numbers", "Phone Number", "Email Addresses", "Email Address", "Street Addresses", "URLs", "Notes", "Relationship to Me", "Contact Photo", "File Size"},
 	"controlCenterOperation":                []string{"hide", "show", "toggle"},
+	"conversationSortProperty":              []string{"Random", "dateLastActive", "displayName"},
 	"convertImageFormats":                   []string{"JPEG", "Match Input", "TIFF", "GIF", "PNG", "BMP", "PDF", "HEIF"},
 	"countType":                             []string{"Items", "Characters", "Words", "Sentences", "Lines"},
 	"cropImagePosition":                     []string{"Center", "Top Left", "Top Right", "Bottom Left", "Bottom Right", "Custom"},
@@ -9849,7 +9860,6 @@ var sharedEnumerations = map[string][]string{
 	"dropboxFileWriteMode":                  []string{"Append", "Prepend"},
 	"editEventDetail":                       []string{"Start Date", "End Date", "Is All Day", "Location", "Duration", "My Status", "Attendees", "URL", "Title", "Notes", "Attachments"},
 	"editReminderDetail":                    []string{"Title", "List", "Due Date", "Priority", "Is Completed", "Notes", "URL", "Is Flagged", "Images", "Parent Reminder", "Tags", "When Messaging", "Subtasks"},
-	"editRemindersListPropertyToUpdate":     []string{"badge", "color", "name", "parent", "type"},
 	"encodeVideoSizes":                      []string{"1280x720", "1920x1080", "3840x2160", "640x480", "960x540", "HEVC 1920x1080", "Passthrough", "640×480", "960×540", "1280×720", "1920×1080", "3840×2160", "HEVC 1920×1080", "HEVC 3840x2160", "ProRes 422"},
 	"encodeVideoSpeeds":                     []string{"1.5X", "Custom", "0.5X", "Normal", "2X"},
 	"ethernetDetail":                        []string{"Ethernet Standard", "Hardware MAC Address", "Interface Name", "Is Connected", "Link Speed", "Router IP", "Network Name", "BSSID", "IPv4 Address", "IPv6 Address", "Subnet Mask", "Router"},
@@ -9889,6 +9899,7 @@ var sharedEnumerations = map[string][]string{
 	"macAccessibilityOperation":             []string{"turn", "toggle"},
 	"maskImageType":                         []string{"Rounded Rectangle", "Ellipse", "Icon"},
 	"measurementUnitType":                   []string{"Acceleration", "Angle", "Area", "Concentration Mass", "Dispersion", "Duration", "Electric Charge", "Electric Current", "Electric Potential Difference", "Electric Resistance", "V Electric Resistance", "Energy", "Frequency", "Fuel Efficiency", "Illuminance", "Information Storage", "Length", "Mass", "Power", "Pressure", "Speed", "Temperature", "Volume"},
+	"messageSortProperty":                   []string{"Random", "body", "date", "isRead", "subject"},
 	"musicDetail":                           []string{"Album Track #", "Disc #", "Title", "Album", "Artist", "Album Artist", "Genre", "Composer", "Date Added", "Media Kind", "Duration", "Play Count", "Track Number", "Disc Number", "Album Artwork", "Is Explicit", "Lyrics", "Release Date", "Comments", "Is Cloud Item", "Skip Count", "Last Played Date", "Rating", "File Path", "Name"},
 	"musicImportEncoder":                    []string{"Default", "AAC", "AIFF", "Lossless", "MP3", "WAV"},
 	"notesOrderings":                        []string{"Latest First", "Oldest First", "A to Z", "Z to A", "Ascending", "Descending"},
@@ -9896,7 +9907,6 @@ var sharedEnumerations = map[string][]string{
 	"onScreenContextScope":                  []string{"All Visible", "Focused App Only"},
 	"onScreenContextType":                   []string{"Calendar Events", "Contacts", "Email Addresses", "Files", "Images", "Mail", "Messages", "Notes", "Phone Numbers", "Postal Addresses", "Reminders", "Text", "URLs", "Voice Memos", "Web Pages"},
 	"openAppWindowingFormat":                []string{"Full Screen", "Left", "Right", "Top", "Bottom", "Top Leading", "Top Trailing", "Bottom Leading", "Bottom Trailing", "Left Third", "Middle Third", "Right Third"},
-	"openMessagesInboxFilterMode":           []string{"1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "21", "22", "23", "24", "25", "26", "3", "4", "5", "6", "7", "8", "9"},
 	"openPrintCenterTarget":                 []string{"launch"},
 	"openWeatherAirQualityPosition":         []string{"details", "top"},
 	"openWeatherConditionSpecificCondition": []string{"conditions", "humidity", "precipitation", "pressure", "uvi", "visibility", "wind"},
@@ -9917,7 +9927,6 @@ var sharedEnumerations = map[string][]string{
 	"screenshotSelection":                   []string{"Window", "Custom"},
 	"searchEngine":                          []string{"Amazon", "Bing", "DuckDuckGo", "eBay", "Google", "Reddit", "Twitter", "Yahoo!", "YouTube"},
 	"seekBehavior":                          []string{"To Time", "Forward By", "Backward By"},
-	"setConversationReadOperation":          []string{"mark", "toggle"},
 	"setterMode":                            []string{"Set", "Remove"},
 	"shazamDetail":                          []string{"Apple Music ID", "Artist", "Title", "Is Explicit", "Lyrics Snippet", "Lyric Snippet Synced", "Artwork", "Video URL", "Shazam URL", "Apple Music URL", "Name"},
 	"shortcutDetail":                        []string{"Creation Date", "File Extension", "Folder", "Icon", "Action Count", "File Size", "File Extension Creation Date", "File Path", "Last Modified Date", "Name"},

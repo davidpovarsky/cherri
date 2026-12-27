@@ -1890,7 +1890,10 @@ func decompActionArguments(actionCallCode *strings.Builder, name string, matched
 			writtenCount = len(arguments) + 1
 		}
 		if argValue == "" {
-			argValue = makeDefaultValue(param)
+			argValue = "nil"
+			if !param.optional && param.defaultValue == nil {
+				argValue = makeDefaultValue(param)
+			}
 			if argValue == "nil" && !param.optional {
 				if reference, found := previousOutputReference(); found {
 					argValue = reference
@@ -1919,6 +1922,9 @@ func decompArgumentValue(param parameterDefinition, action *ShortcutAction) stri
 		return ""
 	}
 
+	if enabled, mapped := appleAlertSource(action.WFWorkflowActionIdentifier, param.key, value); mapped {
+		value = enabled
+	}
 	// Shortcuts stores the archive format without the dot it is declared with.
 	if format, isText := value.(string); isText && param.key == "WFArchiveFormat" && slices.Contains(getEnum(param.enum), "."+format) {
 		value = "." + format
@@ -2120,6 +2126,11 @@ func fixedParameters(definition *actionDefinition) map[string]any {
 			fixed = make(map[string]any)
 		}
 		maps.Copy(fixed, definition.appendParamsFunc([]actionArgument{}))
+		// Instance UUIDs change on every invocation. Comparing one to a new
+		// value makes a matching shared intent fall through to rawAction.
+		if definition.shared && slices.Contains(definition.emittedKeys, UUID) {
+			delete(fixed, UUID)
+		}
 	}
 	for key, value := range fixed {
 		var stored any

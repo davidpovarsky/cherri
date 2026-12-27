@@ -50,6 +50,10 @@ func canonicalParameterUsesAutomaticEncoding(identifier string, parameter parame
 
 func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]any, observe func(int, string)) {
 	var argumentsSize = len(arguments)
+	if currentAction.identifier == "makeGIF" {
+		params["WFMakeGIFActionLoopEnabled"] = !appleSupplied(arguments, 2)
+		params["WFMakeGIFActionAutoSize"] = !appleSupplied(arguments, 3) && !appleSupplied(arguments, 4)
+	}
 	for i, param := range currentAction.definition.parameters {
 		if argumentsSize <= i {
 			return
@@ -58,6 +62,10 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 			continue
 		}
 		if !canonicalParameterUsesAutomaticEncoding(currentAction.identifier, param) {
+			continue
+		}
+		if currentAction.identifier == "encodeVideo" && param.key == "WFMediaCustomSpeed" {
+			writeVideoSpeed(arguments, params)
 			continue
 		}
 		if value, handled := appleLiteralValue(getFullActionIdentifier(), param.key, arguments[i]); handled {
@@ -100,6 +108,9 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 				}
 			}
 			filt, comp := buildContentItemFilter(val)
+			if appleEntityFinder(currentAction.identifier) {
+				comp = appleFinderCompound(val)
+			}
 			params["WFContentItemFilter"] = filt
 			if comp != "" {
 				params["WFCompoundType"] = comp
@@ -238,6 +249,184 @@ func decompAppleBooksDynamicTarget(action *ShortcutAction) []string {
 		return nil
 	}
 	return []string{decompValue(option)}
+}
+
+func appleSupplied(args []actionArgument, i int) bool {
+	return i < len(args) && args[i].valueType != Nil
+}
+
+func implicitBookMode(name string, args []actionArgument) bool {
+	return (name == "openBook" || name == "playAudiobook") && len(args) == 1 && appleSupplied(args, 0)
+}
+
+func bookModeParameters(args []actionArgument) map[string]any {
+	params := actionInstanceUUID()
+	if len(args) == 1 && appleSupplied(args, 0) {
+		params["mode"] = "specific"
+	}
+	return params
+}
+
+func appleEntityFinder(name string) bool {
+	return name == "findMessage" || name == "findConversation" || name == "getAlarms"
+}
+
+func appleFinderCompound(value any) string {
+	filter, _ := value.(map[string]any)
+	if native, ok := filter["WFCompoundType"]; ok {
+		return fmt.Sprint(native)
+	}
+	if filter["WFSerializationType"] == "WFContentPredicateTableTemplate" {
+		return ""
+	}
+	if mode, ok := filter["compound"]; ok {
+		switch strings.ToLower(fmt.Sprint(mode)) {
+		case "any", "or", "0":
+			return "0"
+		case "all", "and", "1":
+			return "1"
+		default:
+			return ""
+		}
+	}
+	return "1"
+}
+
+func validateAppleFinderFilter(value any) (err error) {
+
+	defer func() {
+		if problem := recover(); problem != nil {
+			err = fmt.Errorf("invalid finder filter: %v", problem)
+		}
+	}()
+	dict, _ := value.(map[string]any)
+	if mode := appleFinderCompound(value); mode != "0" && mode != "1" && !(mode == "" && dict["WFSerializationType"] == "WFContentPredicateTableTemplate") {
+		return fmt.Errorf("finder compound must be Any or All")
+	}
+	filter, _ := buildContentItemFilter(value)
+	data, _ := filter["Value"].(map[string]any)
+	predicates, _ := data["WFActionParameterFilterTemplates"].([]any)
+	if len(predicates) == 0 {
+		return fmt.Errorf("finder requires a nonempty compile-time filter or nil")
+	}
+	return nil
+}
+
+func checkAppleCall(name string, args []actionArgument) {
+	switch {
+	case name == "openBook" || name == "playAudiobook":
+		if appleSupplied(args, 1) {
+			mode, literal := args[1].value.(string)
+			if !literal || (mode == "specific") != appleSupplied(args, 0) {
+				parserError("Books requires a target for specific and no target for mostRecent")
+			}
+		}
+	case name == "encodeVideo":
+		checkVideoSpeed(args)
+	case appleEntityFinder(name):
+
+		if appleSupplied(args, 3) && strings.TrimSpace(fmt.Sprint(args[3].value)) == "" {
+			parserError("Finder sort order cannot be blank")
+		}
+		if appleSupplied(args, 1) {
+			if args[1].valueType != Dict && args[1].valueType != Arr {
+				parserError("Use a compile-time dictionary or array for the finder filter")
+			}
+			if err := validateAppleFinderFilter(args[1].value); err != nil {
+				parserError(err.Error())
+			}
+		}
+		if appleSupplied(args, 3) && !appleSupplied(args, 2) {
+			parserError("Select a finder sort property before specifying its order")
+		}
+		if appleSupplied(args, 4) && args[4].valueType != Variable {
+			n, err := strconv.ParseInt(fmt.Sprint(args[4].value), 10, 64)
+			if err != nil || n <= 0 {
+				parserError("Finder limit must be a positive integer")
+			}
+		}
+	case name == "getUpcomingEvents" && appleSupplied(args, 1) && args[1].value == "Specified Day" && !appleSupplied(args, 2):
+		parserError("Specified Day requires a date")
+	case name == "setBackgroundSoundsTimer":
+		for _, i := range []int{1, 2} {
+			if appleSupplied(args, i) {
+				checkTimerReference(args[i])
+			}
+		}
+	}
+}
+
+func checkTimerReference(arg actionArgument) {
+	if arg.valueType != Variable {
+		parserError("Use a duration or date reference for the background sounds timer")
+	}
+}
+
+func measurementFamily(arg *actionArgument) string {
+	family, _ := getArgValue(*arg).(string)
+	if family == "V Electric Resistance" {
+		family = "Electric Resistance"
+		*arg = actionArgument{valueType: String, value: family}
+	}
+	return family
+}
+
+func checkVideoSpeed(args []actionArgument) {
+	var speed any
+	if appleSupplied(args, 2) {
+		speed = args[2].value
+	}
+	if !appleSupplied(args, 4) {
+		if speed == "Custom" {
+			parserError("Custom video speed requires a positive number")
+		}
+		return
+	}
+	switch args[4].valueType {
+	case String, RawString:
+		switch args[4].value {
+		case "0.5X", "Normal", "1.5X", "2X":
+			if speed != nil && speed != args[4].value {
+				parserError("Conflicting video speed presets")
+			}
+			return
+		}
+		parserError("Expected a video speed preset or a positive number")
+	case Integer, Float:
+		value, err := strconv.ParseFloat(fmt.Sprint(args[4].value), 64)
+		if err != nil || value <= 0 || math.IsNaN(value) || math.IsInf(value, 0) {
+			parserError("Custom video speed must be greater than zero")
+		}
+	case Variable:
+
+		if speed == nil {
+			return
+		}
+	default:
+		parserError("Expected a video speed preset or a positive number")
+	}
+	if speed != nil && speed != "Custom" {
+		parserError("A numeric video speed requires the Custom preset")
+	}
+}
+
+func writeVideoSpeed(args []actionArgument, params map[string]any) {
+	if args[4].valueType == String || args[4].valueType == RawString || (args[4].valueType == Variable && !appleSupplied(args, 2)) {
+		params["WFMediaSpeed"] = sharedParamValue(args[4], String)
+		return
+	}
+	params["WFMediaSpeed"] = "Custom"
+	params["WFMediaCustomSpeed"] = sharedArgumentValue(args, 4)
+}
+
+func appleAlertSource(identifier, key string, value any) (bool, bool) {
+	if identifier == "is.workflow.actions.addnewreminder" && key == "WFAlertEnabled" {
+		switch value {
+		case "Alert", "No Alert":
+			return value == "Alert", true
+		}
+	}
+	return false, false
 }
 
 type appleBooksWorkflowParameter struct {
@@ -4140,86 +4329,6 @@ var sharedActions = map[string]*actionDefinition{
 			{name: "target", key: "target", validType: String, enum: "openPrintCenterTarget"},
 		},
 	},
-	"printDocuments": {
-		doc:                selfDoc{title: "Print Documents", category: "documents"},
-		overrideIdentifier: "com.apple.printcenter.PrintDocuments",
-		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "PrintDocuments", requiresAppInstallation: requiresAppInstallation(true)},
-		parameters: []parameterDefinition{
-			{name: "printer", key: "printer", validType: Variable},
-			{name: "documents", key: "documents", validType: Variable, optional: true},
-		},
-	},
-
-	"openMessagesInbox": {
-		doc:                selfDoc{title: "Open Inbox", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.ChangeFilterModeIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "ChangeFilterModeIntent"),
-		parameters: []parameterDefinition{
-			{name: "filterMode", key: "filterMode", validType: String, enum: "openMessagesInboxFilterMode"},
-		},
-	},
-	"deleteConversations": {
-		doc:                selfDoc{title: "Delete Conversations", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.DeleteConversationIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "DeleteConversationIntent"),
-		parameters: []parameterDefinition{
-			{name: "entities", key: "entities", validType: Variable},
-		},
-	},
-	"deleteMessages": {
-		doc:                selfDoc{title: "Delete Messages", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.DeleteMessageIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "DeleteMessageIntent"),
-		parameters: []parameterDefinition{
-			{name: "entities", key: "entities", validType: Variable},
-			{name: "picker", key: "WFLinkMessagesEntityVariablePickerKey", validType: Variable, optional: true},
-		},
-	},
-	"setConversationRead": {
-		doc:                selfDoc{title: "Mark as Read", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.MarkConversationAsUnreadIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "MarkConversationAsUnreadIntent"),
-		parameters: []parameterDefinition{
-			{name: "conversation", key: "conversation", validType: Variable},
-			{name: "operation", key: "operation", validType: String, enum: "setConversationReadOperation"},
-			{name: "unreadState", key: "unreadState", validType: Bool, optional: true},
-			{name: "open", key: "OpenWhenRun", validType: Bool, optional: true},
-		},
-	},
-	"searchMessages": {
-		doc:                selfDoc{title: "Search in Messages", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.SearchMessagesIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "SearchMessagesIntent"),
-		parameters: []parameterDefinition{
-			{name: "criteria", key: "criteria", validType: String},
-		},
-	},
-	"sendTapback": {
-		doc:                selfDoc{title: "Send Tapback", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.SendMessageReactionIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "SendMessageReactionIntent"),
-		parameters: []parameterDefinition{
-			{name: "message", key: "message", validType: Variable},
-			{name: "reaction", key: "reaction", validType: Variable},
-			{name: "picker", key: "WFLinkMessagesEntityVariablePickerKey", validType: Variable, optional: true},
-		},
-		outputType: Variable,
-	},
-	"editRemindersList": {
-		doc:                selfDoc{title: "Edit List", category: "calendar"},
-		overrideIdentifier: "com.apple.reminders.UpdateListAppIntent",
-		appIntent:          appleAppIntent("Reminders", "com.apple.reminders", "UpdateListAppIntent"),
-		parameters: []parameterDefinition{
-			{name: "target", key: "target", validType: Variable},
-			{name: "propertyToUpdate", key: "propertyToUpdate", validType: String, enum: "editRemindersListPropertyToUpdate"},
-			{name: "name", key: "name", validType: String, optional: true},
-			{name: "type", key: "type", validType: String, optional: true, enum: "remindersListKind"},
-			{name: "color", key: "color", validType: Variable, optional: true},
-			{name: "badge", key: "badge", validType: Variable, optional: true},
-			{name: "parent", key: "parent", validType: Variable, optional: true},
-		},
-		outputType: Variable,
-	},
 
 	"addFileToNote":                 newAppleNotesWorkflowAction("AddFileAttachmentLinkAction"),
 	"addLinkToNote":                 newAppleNotesWorkflowAction("AddLinkAttachmentLinkAction"),
@@ -5349,6 +5458,7 @@ var sharedActions = map[string]*actionDefinition{
 		appIdentifier: "com.apple.reminders",
 		identifier:    "TTRCreateListAppIntent",
 		appIntent:     createRemindersListIntent,
+		outputType:    Variable,
 		parameters: []parameterDefinition{
 			{name: "name", key: "name", validType: String, optional: true},
 			{name: "type", key: "type", validType: String, enum: "remindersListKind", optional: true},
@@ -5489,12 +5599,10 @@ var sharedActions = map[string]*actionDefinition{
 				key:       "target",
 				optional:  true,
 			},
-			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode", optional: true},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"openBook": {
 		doc: selfDoc{
@@ -5513,12 +5621,10 @@ var sharedActions = map[string]*actionDefinition{
 				key:       "target",
 				optional:  true,
 			},
-			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode", optional: true},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"emailAddress": {
 		doc: selfDoc{
@@ -5664,7 +5770,7 @@ var sharedActions = map[string]*actionDefinition{
 			}
 			if params["WFContactPhoto"] != nil {
 				if params["ShowWhenRun"] == nil {
-					arguments = append(arguments, "false")
+					arguments = append(arguments, "nil")
 				}
 				arguments = append(arguments, decompValue(params["WFContactPhoto"]))
 			}
@@ -7129,12 +7235,10 @@ var sharedActions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).Kind() != reflect.String {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: "measurement unit",
 				enum: unitType,
@@ -7195,12 +7299,10 @@ var sharedActions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).String() != "string" {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: fmt.Sprintf("%s unit", unitType),
 				enum: unitType,

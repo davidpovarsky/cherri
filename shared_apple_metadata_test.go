@@ -80,14 +80,6 @@ var apple27Actions = []struct{ source, identifier, keys, values string }{
 	{`openTipsCollection(ShortcutInput)`, "com.apple.helpviewer.CollectionOpenIntent", "AppIntentDescriptor collection", ""},
 	{`cancelPrintJob("synthetic")`, "com.apple.printcenter.CancelPrintJob", "AppIntentDescriptor jobContextIdentifier", ""},
 	{`openPrintCenter("launch")`, "com.apple.printcenter.LaunchPrintCenterAppIntent", "AppIntentDescriptor target", ""},
-	{`printDocuments(ShortcutInput, ShortcutInput)`, "com.apple.printcenter.PrintDocuments", "AppIntentDescriptor printer documents", ""},
-	{`openMessagesInbox("8")`, "com.apple.MobileSMS.ChangeFilterModeIntent", "AppIntentDescriptor filterMode", ""},
-	{`deleteConversations(ShortcutInput)`, "com.apple.MobileSMS.DeleteConversationIntent", "AppIntentDescriptor entities", ""},
-	{`deleteMessages(ShortcutInput, ShortcutInput)`, "com.apple.MobileSMS.DeleteMessageIntent", "AppIntentDescriptor entities WFLinkMessagesEntityVariablePickerKey", ""},
-	{`setConversationRead(ShortcutInput, "mark", false, false)`, "com.apple.MobileSMS.MarkConversationAsUnreadIntent", "AppIntentDescriptor conversation operation unreadState OpenWhenRun", ""},
-	{`searchMessages("sample")`, "com.apple.MobileSMS.SearchMessagesIntent", "AppIntentDescriptor criteria", ""},
-	{`sendTapback(ShortcutInput, ShortcutInput, ShortcutInput)`, "com.apple.MobileSMS.SendMessageReactionIntent", "AppIntentDescriptor message reaction WFLinkMessagesEntityVariablePickerKey", ""},
-	{`editRemindersList(ShortcutInput, "name", "Demo", "standard", ShortcutInput, ShortcutInput, ShortcutInput)`, "com.apple.reminders.UpdateListAppIntent", "AppIntentDescriptor target propertyToUpdate name type color badge parent", ""},
 }
 
 // Use the first source in sharedTriggerSources for each family. The three
@@ -148,8 +140,13 @@ func checkApple27Catalog(t *testing.T) {
 	for _, entry := range buildActionCatalog() {
 		entries[entry.Name] = entry
 	}
+	for _, name := range []string{"sendTapback", "editRemindersList", "openMessagesInbox", "deleteConversations", "deleteMessages", "setConversationRead", "searchMessages", "printDocuments"} {
+		if _, exists := entries[name]; exists {
+			t.Errorf("unproven binding %s advertised", name)
+		}
+	}
 	for name, want := range map[string]string{
-		"getNumbers": "array", "getUpcomingEvents": "array", "formatNumber": "text", "getName": "text",
+		"getNumbers": "array", "getUpcomingEvents": "array", "formatNumber": "text", "getName": "text", "showWeather": "text", "showNotesFolder": "variable", "createRemindersList": "variable",
 		"findMessage": "array", "findConversation": "array", "getAlarms": "array",
 	} {
 		if got := entries[name].OutputType; got != want {
@@ -189,6 +186,7 @@ func TestSharedApple27Wire(t *testing.T) {
 	checkApple27Catalog(t)
 	var official = buildOfficialCompiler(t)
 	var categories = buildActionIncludeCategoryMap()
+	t.Run("review", func(t *testing.T) { checkAppleReview(t, official, categories) })
 	var check = func(t *testing.T, source string, verify func(*testing.T, map[string]any)) {
 		t.Helper()
 		for _, compiler := range []string{"legacy", "official"} {

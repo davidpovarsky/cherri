@@ -164,87 +164,6 @@ var actions = map[string]*actionDefinition{
 			{name: "target", key: "target", validType: String, enum: "openPrintCenterTarget"},
 		},
 	},
-	"printDocuments": {
-		doc:                selfDoc{title: "Print Documents", category: "documents"},
-		overrideIdentifier: "com.apple.printcenter.PrintDocuments",
-		appIntent:          appIntent{name: "Print Center", bundleIdentifier: "com.apple.printcenter", appIntentIdentifier: "PrintDocuments", requiresAppInstallation: requiresAppInstallation(true)},
-		parameters: []parameterDefinition{
-			{name: "printer", key: "printer", validType: Variable},
-			{name: "documents", key: "documents", validType: Variable, optional: true},
-		},
-	},
-	// Apple lists these Messages and Reminders actions in its 27 release
-	// notes. ToolKit supplies their action IDs, intent IDs and parameter keys.
-	"openMessagesInbox": {
-		doc:                selfDoc{title: "Open Inbox", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.ChangeFilterModeIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "ChangeFilterModeIntent"),
-		parameters: []parameterDefinition{
-			{name: "filterMode", key: "filterMode", validType: String, enum: "openMessagesInboxFilterMode"},
-		},
-	},
-	"deleteConversations": {
-		doc:                selfDoc{title: "Delete Conversations", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.DeleteConversationIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "DeleteConversationIntent"),
-		parameters: []parameterDefinition{
-			{name: "entities", key: "entities", validType: Variable},
-		},
-	},
-	"deleteMessages": {
-		doc:                selfDoc{title: "Delete Messages", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.DeleteMessageIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "DeleteMessageIntent"),
-		parameters: []parameterDefinition{
-			{name: "entities", key: "entities", validType: Variable},
-			{name: "picker", key: "WFLinkMessagesEntityVariablePickerKey", validType: Variable, optional: true},
-		},
-	},
-	"setConversationRead": {
-		doc:                selfDoc{title: "Mark as Read", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.MarkConversationAsUnreadIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "MarkConversationAsUnreadIntent"),
-		parameters: []parameterDefinition{
-			{name: "conversation", key: "conversation", validType: Variable},
-			{name: "operation", key: "operation", validType: String, enum: "setConversationReadOperation"},
-			{name: "unreadState", key: "unreadState", validType: Bool, optional: true},
-			{name: "open", key: "OpenWhenRun", validType: Bool, optional: true},
-		},
-	},
-	"searchMessages": {
-		doc:                selfDoc{title: "Search in Messages", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.SearchMessagesIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "SearchMessagesIntent"),
-		parameters: []parameterDefinition{
-			{name: "criteria", key: "criteria", validType: String},
-		},
-	},
-	"sendTapback": {
-		doc:                selfDoc{title: "Send Tapback", category: "sharing"},
-		overrideIdentifier: "com.apple.MobileSMS.SendMessageReactionIntent",
-		appIntent:          appleAppIntent("Messages", "com.apple.MobileSMS", "SendMessageReactionIntent"),
-		parameters: []parameterDefinition{
-			{name: "message", key: "message", validType: Variable},
-			{name: "reaction", key: "reaction", validType: Variable},
-			{name: "picker", key: "WFLinkMessagesEntityVariablePickerKey", validType: Variable, optional: true},
-		},
-		outputType: Variable,
-	},
-	"editRemindersList": {
-		doc:                selfDoc{title: "Edit List", category: "calendar"},
-		overrideIdentifier: "com.apple.reminders.UpdateListAppIntent",
-		appIntent:          appleAppIntent("Reminders", "com.apple.reminders", "UpdateListAppIntent"),
-		parameters: []parameterDefinition{
-			{name: "target", key: "target", validType: Variable},
-			{name: "propertyToUpdate", key: "propertyToUpdate", validType: String, enum: "editRemindersListPropertyToUpdate"},
-			{name: "name", key: "name", validType: String, optional: true},
-			{name: "type", key: "type", validType: String, optional: true, enum: "remindersListKind"},
-			{name: "color", key: "color", validType: Variable, optional: true},
-			{name: "badge", key: "badge", validType: Variable, optional: true},
-			{name: "parent", key: "parent", validType: Variable, optional: true},
-		},
-		outputType: Variable,
-	},
 	// Original Notes App Intents, with their actual registered outer aliases.
 	"addFileToNote":                 newAppleNotesWorkflowAction("AddFileAttachmentLinkAction"),
 	"addLinkToNote":                 newAppleNotesWorkflowAction("AddLinkAttachmentLinkAction"),
@@ -1374,6 +1293,7 @@ var actions = map[string]*actionDefinition{
 		appIdentifier: "com.apple.reminders",
 		identifier:    "TTRCreateListAppIntent",
 		appIntent:     createRemindersListIntent,
+		outputType:    Variable,
 		parameters: []parameterDefinition{
 			{name: "name", key: "name", validType: String, optional: true},
 			{name: "type", key: "type", validType: String, enum: "remindersListKind", optional: true},
@@ -1514,12 +1434,10 @@ var actions = map[string]*actionDefinition{
 				key:       "target",
 				optional:  true,
 			},
-			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode", optional: true},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"openBook": {
 		doc: selfDoc{
@@ -1538,12 +1456,10 @@ var actions = map[string]*actionDefinition{
 				key:       "target",
 				optional:  true,
 			},
-			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode", optional: true},
+			{name: "mode", key: "mode", validType: String, enum: "bookTargetMode"},
 		},
-		appendParamsFunc: func([]actionArgument) map[string]any {
-			return actionInstanceUUID()
-		},
-		emittedKeys: []string{"UUID"},
+		appendParamsFunc: bookModeParameters,
+		emittedKeys:      []string{"UUID"},
 	},
 	"emailAddress": {
 		doc: selfDoc{
@@ -1689,7 +1605,7 @@ var actions = map[string]*actionDefinition{
 			}
 			if params["WFContactPhoto"] != nil {
 				if params["ShowWhenRun"] == nil {
-					arguments = append(arguments, "false")
+					arguments = append(arguments, "nil")
 				}
 				arguments = append(arguments, decompValue(params["WFContactPhoto"]))
 			}
@@ -3158,12 +3074,10 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).Kind() != reflect.String {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: "measurement unit",
 				enum: unitType,
@@ -3224,12 +3138,10 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var value = getArgValue(args[1])
-			if reflect.TypeOf(value).String() != "string" {
+			var unitType = measurementFamily(&args[1])
+			if unitType == "" {
 				return
 			}
-
-			var unitType = value.(string)
 			checkEnum(&parameterDefinition{
 				name: fmt.Sprintf("%s unit", unitType),
 				enum: unitType,

@@ -39,7 +39,7 @@ var sharedSupportDeclarations = []string{
 
 // sharedArgumentDeclarations encode arguments. Both compilers have their own, so
 // ours are copied by name for the shared actions to be written the same way.
-var sharedArgumentDeclarations = []string{"argumentValue", "appIntentDescriptor", "makeActionParamsWithOrigins"}
+var sharedArgumentDeclarations = []string{"argumentValue", "appIntentDescriptor", "makeActionParamsWithOrigins", "checkAppleCall", "appleAlertSource", "implicitBookMode"}
 
 // sharedTriggerFiles hold the pure trigger codecs and their registry.
 const sharedTriggerFiles = "internal/language/schema/trigger_*.go"

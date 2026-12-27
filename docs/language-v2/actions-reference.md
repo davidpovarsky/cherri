@@ -2,8 +2,8 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `94c12f0a251417933b24a2d2fdc8e7b770bcfb15f118e0703969e4f6c2a0c72a`  
-**Total Actions:** 974  
+**Schema Fingerprint:** `d023c033a5208c1f29f3fff77c30e367553650126465120f467ead11152390a8`  
+**Total Actions:** 966  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
 
@@ -11,11 +11,11 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 
 - [Basic](#module-basic) (2 actions)
 - [Builtin](#module-builtin) (2 actions)
-- [Calendar](#module-calendar) (12 actions)
+- [Calendar](#module-calendar) (11 actions)
 - [Contacts](#module-contacts) (4 actions)
 - [Controlflow](#module-controlflow) (7 actions)
 - [Device](#module-device) (45 actions)
-- [Documents](#module-documents) (59 actions)
+- [Documents](#module-documents) (58 actions)
 - [General](#module-general) (497 actions)
 - [Intelligence](#module-intelligence) (1 actions)
 - [Itorah](#module-itorah) (181 actions)
@@ -27,7 +27,7 @@ This documentation is generated automatically from the canonical Cherri v2 Actio
 - [Productivity](#module-productivity) (53 actions)
 - [Scripting](#module-scripting) (10 actions)
 - [Settings](#module-settings) (6 actions)
-- [Sharing](#module-sharing) (28 actions)
+- [Sharing](#module-sharing) (22 actions)
 - [Shortcuts](#module-shortcuts) (6 actions)
 - [Text](#module-text) (4 actions)
 - [Web](#module-web) (29 actions)
@@ -138,11 +138,12 @@ createAlarm(name: Text, time: Text, allowsSnooze?: Bool = true, repeatWeekdays?:
 
 **Title:** Create Reminders List  
 **Apple Identifier:** `com.apple.reminders.TTRCreateListAppIntent`  
+**Returns:** `AnyContent`  
 
 Creates a new list in Reminders.
 
 ```cherri
-createRemindersList(name?: Text, type?: Text, group?: AnyContent, open?: Bool)
+createRemindersList(name?: Text, type?: Text, group?: AnyContent, open?: Bool) -> AnyContent
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -212,29 +213,6 @@ editReminder(reminder: AnyContent, detail: Text, newValue?: AnyContent, mode?: T
 | `detail` | `Text` | Yes | - | `WFContentItemPropertyName` | Title, List, Due Date, Priority, Is Completed, Notes, URL, Is Flagged, Images, Parent Reminder, Tags, When Messaging, Subtasks |
 | `newValue` | `AnyContent` | No | - | `WFReminderContentItemTitle` | - |
 | `mode` | `Text` | No | - | `Mode` | Set, Remove |
-
----
-
-### `editRemindersList`
-
-**Title:** Edit List  
-**Apple Identifier:** `com.apple.reminders.UpdateListAppIntent`  
-**Returns:** `AnyContent`  
-```cherri
-editRemindersList(target: AnyContent, propertyToUpdate: Text, name?: Text, type?: Text, color?: AnyContent, badge?: AnyContent, parent?: AnyContent) -> AnyContent
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `target` | `AnyContent` | Yes | - | `target` | - |
-| `propertyToUpdate` | `Text` | Yes | - | `propertyToUpdate` | badge, color, name, parent, type |
-| `name` | `Text` | No | - | `name` | - |
-| `type` | `Text` | No | - | `type` | groceries, standard |
-| `color` | `AnyContent` | No | - | `color` | - |
-| `badge` | `AnyContent` | No | - | `badge` | - |
-| `parent` | `AnyContent` | No | - | `parent` | - |
-
-**App Intent:** `UpdateListAppIntent` (Bundle: `com.apple.reminders`)
 
 ---
 
@@ -1993,13 +1971,13 @@ labelFile(file: AnyContent, color: Text)
 Opens a book in Books. `target` is expected to be a book reference.
 
 ```cherri
-openBook(target?: AnyContent, mode?: Text)
+openBook(target?: AnyContent, mode: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `target` | `AnyContent` | No | - | `target` | - |
-| `mode` | `Text` | No | - | `mode` | mostRecent, specific |
+| `mode` | `Text` | Yes | - | `mode` | mostRecent, specific |
 
 **App Intent:** `OpenBookIntent` (Bundle: `com.apple.iBooksX`)
 
@@ -2179,32 +2157,15 @@ openTipsCollection(collection: AnyContent)
 Plays an audiobook in Books. `target` is expected to be a book or audiobook reference.
 
 ```cherri
-playAudiobook(target?: AnyContent, mode?: Text)
+playAudiobook(target?: AnyContent, mode: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `target` | `AnyContent` | No | - | `target` | - |
-| `mode` | `Text` | No | - | `mode` | mostRecent, specific |
+| `mode` | `Text` | Yes | - | `mode` | mostRecent, specific |
 
 **App Intent:** `PlayAudiobookIntent` (Bundle: `com.apple.iBooksX`)
-
----
-
-### `printDocuments`
-
-**Title:** Print Documents  
-**Apple Identifier:** `com.apple.printcenter.PrintDocuments`  
-```cherri
-printDocuments(printer: AnyContent, documents?: AnyContent)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `printer` | `AnyContent` | Yes | - | `printer` | - |
-| `documents` | `AnyContent` | No | - | `documents` | - |
-
-**App Intent:** `PrintDocuments` (Bundle: `com.apple.printcenter`)
 
 ---
 
@@ -3868,7 +3829,7 @@ encodeAudio(audio: AnyContent, format?: Text = "M4A", speed?: Text = "Normal")
 Encode a video to a different format, size and/or speed.
 
 ```cherri
-encodeVideo(video: AnyContent, size?: Text = "Passthrough", speed?: Text = "Normal", preserveTransparency?: Bool = false, mediaSpeed?: Number)
+encodeVideo(video: AnyContent, size?: Text = "Passthrough", speed?: Text = "Normal", preserveTransparency?: Bool = false, mediaSpeed?: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -3877,7 +3838,7 @@ encodeVideo(video: AnyContent, size?: Text = "Passthrough", speed?: Text = "Norm
 | `size` | `Text` | No | `Passthrough` | `WFMediaSize` | 1280x720, 1920x1080, 3840x2160, 640x480, 960x540, HEVC 1920x1080, Passthrough, 640×480, 960×540, 1280×720, 1920×1080, 3840×2160, HEVC 1920×1080, HEVC 3840x2160, ProRes 422 |
 | `speed` | `Text` | No | `Normal` | `WFMediaSpeed` | 1.5X, Custom, 0.5X, Normal, 2X |
 | `preserveTransparency` | `Bool` | No | `false` | `WFMediaPreserveTransparency` | - |
-| `mediaSpeed` | `Number` | No | - | `WFMediaCustomSpeed` | - |
+| `mediaSpeed` | `AnyContent` | No | - | `WFMediaCustomSpeed` | - |
 
 ---
 
@@ -4326,9 +4287,9 @@ findConversation(search: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: T
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
+| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | Library |
 | `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
-| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Random, dateLastActive, displayName |
 | `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
@@ -4367,9 +4328,9 @@ findMessage(search: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: Text, 
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
+| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | Library |
 | `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
-| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Random, body, date, isRead, subject |
 | `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
@@ -4721,9 +4682,9 @@ getAlarms(input?: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: Text, li
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `input` | `Text` | No | - | `WFContentItemInputParameter` | - |
+| `input` | `Text` | No | - | `WFContentItemInputParameter` | Library |
 | `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
-| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | - |
+| `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Random, hours, label |
 | `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
 | `limit` | `Number` | No | - | `WFContentItemLimitNumber` | - |
 
@@ -8669,13 +8630,13 @@ searchPodcasts(query: Text, country?: Text, attribute?: Text, entity?: Text, lim
 Search the users Shortcuts.
 
 ```cherri
-searchShortcuts(query: Text, folder?: AnyContent)
+searchShortcuts(query: Text, folder: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `query` | `Text` | Yes | - | `searchPhrase` | - |
-| `folder` | `AnyContent` | No | - | `folder` | - |
+| `folder` | `AnyContent` | Yes | - | `folder` | - |
 
 **App Intent:** `SearchShortcutsAction` (Bundle: `com.apple.shortcuts`)
 
@@ -9865,8 +9826,9 @@ showNewsTopic(tag: AnyContent, showWhenRun?: Bool = true)
 
 **Title:** Show Notes Folder  
 **Apple Identifier:** `com.apple.Notes.ICNotesFolderIntent`  
+**Returns:** `AnyContent`  
 ```cherri
-showNotesFolder(folder: AnyContent, showWhenRun?: Bool = true)
+showNotesFolder(folder: AnyContent, showWhenRun?: Bool = true) -> AnyContent
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -9913,8 +9875,9 @@ showQuickNote()
 
 **Title:** Show Weather  
 **Apple Identifier:** `com.apple.weather.WeatherIntent`  
+**Returns:** `Text`  
 ```cherri
-showWeather(location: AnyContent, showWhenRun?: Bool = true)
+showWeather(location: AnyContent, showWhenRun?: Bool = true) -> Text
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
@@ -16227,22 +16190,6 @@ createTrelloList(name: Text, board: AnyContent, position?: Text) -> AnyContent
 
 ---
 
-### `deleteConversations`
-
-**Title:** Delete Conversations  
-**Apple Identifier:** `com.apple.MobileSMS.DeleteConversationIntent`  
-```cherri
-deleteConversations(entities: AnyContent)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `entities` | `AnyContent` | Yes | - | `entities` | - |
-
-**App Intent:** `DeleteConversationIntent` (Bundle: `com.apple.MobileSMS`)
-
----
-
 ### `deleteMailDrafts`
 
 **Title:** Delete Mail Drafts  
@@ -16279,23 +16226,6 @@ deleteMailMessages(messages: List<AnyContent>) -> AnyContent
 | `messages` | `List<AnyContent>` | Yes | - | `entities` | - |
 
 **App Intent:** `DeleteMessageIntent` (Bundle: `com.apple.mail`)
-
----
-
-### `deleteMessages`
-
-**Title:** Delete Messages  
-**Apple Identifier:** `com.apple.MobileSMS.DeleteMessageIntent`  
-```cherri
-deleteMessages(entities: AnyContent, picker?: AnyContent)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `entities` | `AnyContent` | Yes | - | `entities` | - |
-| `picker` | `AnyContent` | No | - | `WFLinkMessagesEntityVariablePickerKey` | - |
-
-**App Intent:** `DeleteMessageIntent` (Bundle: `com.apple.MobileSMS`)
 
 ---
 
@@ -16362,22 +16292,6 @@ getTrelloItems(itemType?: Text, board?: AnyContent, list?: AnyContent) -> AnyCon
 | `itemType` | `Text` | No | - | `WFTrelloItemType` | Boards, Lists, Cards |
 | `board` | `AnyContent` | No | - | `WFTrelloBoard` | - |
 | `list` | `AnyContent` | No | - | `WFTrelloList` | - |
-
----
-
-### `openMessagesInbox`
-
-**Title:** Open Inbox  
-**Apple Identifier:** `com.apple.MobileSMS.ChangeFilterModeIntent`  
-```cherri
-openMessagesInbox(filterMode: Text)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `filterMode` | `Text` | Yes | - | `filterMode` | 1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 2, 20, 21, 22, 23, 24, 25, 26, 3, 4, 5, 6, 7, 8, 9 |
-
-**App Intent:** `ChangeFilterModeIntent` (Bundle: `com.apple.MobileSMS`)
 
 ---
 
@@ -16491,22 +16405,6 @@ saveMailDraft(draft: AnyContent) -> AnyContent
 
 ---
 
-### `searchMessages`
-
-**Title:** Search in Messages  
-**Apple Identifier:** `com.apple.MobileSMS.SearchMessagesIntent`  
-```cherri
-searchMessages(criteria: Text)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `criteria` | `Text` | Yes | - | `criteria` | - |
-
-**App Intent:** `SearchMessagesIntent` (Bundle: `com.apple.MobileSMS`)
-
----
-
 ### `sendMailDraft`
 
 **Title:** Send Mail Draft  
@@ -16550,44 +16448,6 @@ sendMailMessage(to: List<AnyContent>, cc: List<AnyContent>, bcc: List<AnyContent
 | `inReplyTo` | `AnyContent` | No | - | `inReplyTo` | - |
 
 **App Intent:** `SendMail` (Bundle: `com.apple.mail`)
-
----
-
-### `sendTapback`
-
-**Title:** Send Tapback  
-**Apple Identifier:** `com.apple.MobileSMS.SendMessageReactionIntent`  
-**Returns:** `AnyContent`  
-```cherri
-sendTapback(message: AnyContent, reaction: AnyContent, picker?: AnyContent) -> AnyContent
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `message` | `AnyContent` | Yes | - | `message` | - |
-| `reaction` | `AnyContent` | Yes | - | `reaction` | - |
-| `picker` | `AnyContent` | No | - | `WFLinkMessagesEntityVariablePickerKey` | - |
-
-**App Intent:** `SendMessageReactionIntent` (Bundle: `com.apple.MobileSMS`)
-
----
-
-### `setConversationRead`
-
-**Title:** Mark as Read  
-**Apple Identifier:** `com.apple.MobileSMS.MarkConversationAsUnreadIntent`  
-```cherri
-setConversationRead(conversation: AnyContent, operation: Text, unreadState?: Bool, open?: Bool)
-```
-
-| Parameter | Type | Required | Default | Wire Key | Choices |
-|-----------|------|----------|---------|----------|---------|
-| `conversation` | `AnyContent` | Yes | - | `conversation` | - |
-| `operation` | `Text` | Yes | - | `operation` | mark, toggle |
-| `unreadState` | `Bool` | No | - | `unreadState` | - |
-| `open` | `Bool` | No | - | `OpenWhenRun` | - |
-
-**App Intent:** `MarkConversationAsUnreadIntent` (Bundle: `com.apple.MobileSMS`)
 
 ---
 
