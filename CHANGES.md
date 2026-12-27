@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- The native runner could launch a stale or substituted test bundle. Require a new or rewritten runfile at build completion and verify its path and digest through launch and return. Keep exact selectors, language defaults, override checks and appearance restoration.
+- The workspace test alias omitted the Swift file defining CherriNativeUICell. Include it in the alias so the workspace tests resolve the same language and appearance helper as the ordinary test target.
 - Bridge tests left group duplication and nested parameter editing untested in the app. Add English duplication and Hebrew reopen and edit scenarios to CherriUITests. Create a fresh document, preserve exact source through Undo and Redo, and rebuild the native preview.
 - The native runner left the simulator appearance changed and lacked exact control over runner overrides. Validate the booted device, language, selectors and build runfile, including the exact parameter reentry method. Restore and verify the previous appearance even after setup or test failure.
 - XCTest summaries did not associate exports with individual cases. Index pinned screenshots and accessibility dumps by test, stage, device and configuration. Reject ambiguous or changed inputs and grant no visual or runtime acceptance.

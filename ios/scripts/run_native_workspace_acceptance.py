@@ -28,6 +28,11 @@ from urllib.parse import urlsplit
 import native_ui_cell
 
 
+def runfile_version(path: Path) -> tuple[int, int, int, int]:
+    info = path.lstat()
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True)
@@ -148,8 +153,19 @@ def main() -> int:
                    "-configuration", "Debug"]
         common = ["-destination", "platform=iOS Simulator,id=" + args.device,
                   "-parallel-testing-enabled", "NO", "-jobs", str(args.jobs), "CODE_SIGNING_ALLOWED=NO"]
+        products = Path(plan["derived"]) / "Build/Products"
+        pattern = manifest["scheme"] + "_*.xctestrun"
+        # The storage profile reuses Products, so a successful command alone cannot identify its output.
+        previous = {path: runfile_version(path) for path in products.glob(pattern)}
         run("build-for-testing", [*managed, "build-for-testing", *project, *common])
-        candidate = Path(plan["derived"]) / "Build/Products/Debug-iphonesimulator/Cherri.app"
+        runfiles = list(products.glob(pattern))
+        if len(runfiles) != 1:
+            raise ValueError("Expected one build-for-testing runfile for this scheme")
+        runfile = runfiles[0]
+        if runfile in previous and previous[runfile] == runfile_version(runfile):
+            raise ValueError("Build left a stale test runfile")
+        native_ui_cell.bind_runfile(runfile, receipt)
+        candidate = products / "Debug-iphonesimulator/Cherri.app"
         receipt["buildAppBinariesSHA256"] = app_binaries(candidate)
         run("install-candidate", ["xcrun", "simctl", "install", args.device, str(candidate)], timeout=60)
         run("language", ["xcrun", "simctl", "spawn", args.device, "defaults", "write", "NSGlobalDomain",
@@ -164,10 +180,6 @@ def main() -> int:
         original_source = fixture.read_bytes()
         receipt["fixtureSHA256"] = hashlib.sha256(original_source).hexdigest()
         result_bundle = output / "acceptance.xcresult"
-        runfiles = list(candidate.parent.parent.glob(manifest["scheme"] + "_*.xctestrun"))
-        if len(runfiles) != 1:
-            raise ValueError("Expected one build-for-testing runfile for this scheme")
-        runfile = runfiles[0]
         with native_ui_cell.test_environment(run, args.device, lane, environment, runfile, receipt) as test_env:
             run("selected-product-tests", [*managed, "test-without-building", "-xctestrun", str(runfile), *common,
                 "-testLanguage", lane["language"], "-testRegion", lane["region"],

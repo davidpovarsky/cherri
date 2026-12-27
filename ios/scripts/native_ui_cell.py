@@ -90,11 +90,26 @@ def runner_environment(base, lane, runfile):
                 TEST_RUNNER_CHERRI_UI_APPEARANCE=lane["appearance"])
 
 
+def runfile_bytes(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("Expected a regular test runfile")
+    return path.read_bytes()
+
+
+def bind_runfile(path, receipt):
+    receipt["runfilePath"] = str(path)
+    receipt["runfileSHA256"] = hashlib.sha256(runfile_bytes(path)).hexdigest()
+
+
 @contextmanager
 def test_environment(run, device, lane, base, runfile, receipt):
-    raw = runfile.read_bytes()
-    env = runner_environment(base, lane, raw)
-    receipt["runfileSHA256"] = hashlib.sha256(raw).hexdigest()
+    def verified_runfile():
+        raw = runfile_bytes(runfile)
+        if str(runfile) != receipt["runfilePath"] or hashlib.sha256(raw).hexdigest() != receipt["runfileSHA256"]:
+            raise ValueError("Test runfile changed since build")
+        return raw
+
+    env = runner_environment(base, lane, verified_runfile())
     command = ["xcrun", "simctl", "ui", device, "appearance"]
 
     def observe(stage, expected=None):
@@ -108,10 +123,12 @@ def test_environment(run, device, lane, base, runfile, receipt):
     try:
         run("appearance-set", [*command, lane["appearance"]], timeout=30)
         observe("start", lane["appearance"])
-        yield env
+        verified_runfile()
+        try:
+            yield env
+        finally:
+            verified_runfile()
         observe("end", lane["appearance"])
-        if runfile.read_bytes() != raw:
-            raise ValueError("Test runfile changed")
     finally:
         run("appearance-restore", [*command, previous], timeout=30)
         observe("restored", previous)

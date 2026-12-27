@@ -26,6 +26,7 @@ class NativeCellTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.runfile = Path(folder.name) / "Synthetic.xctestrun"
         self.runfile.write_bytes(plistlib.dumps({"TestConfigurations": []}))
+        cell.bind_runfile(self.runfile, self.receipt)
 
     def validate(self, **changes):
         cell.validate_lane(dict(self.lane, **changes), DEVICE, simulator("iPad"), "Cherri", IOS / "CherriUITests")
