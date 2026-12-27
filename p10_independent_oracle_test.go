@@ -782,19 +782,18 @@ func TestP10_IsolatedCompilerMutationGate(t *testing.T) {
 	mutateAndVerifyFailure(
 		"mutation-3a-parser-greedy-inline-var-regex-on-json-braces",
 		"parser.go",
-		"var checkInlineVarRegex = regexp.MustCompile(`\\{(@?[a-zA-Z_][a-zA-Z0-9_]*)(?:\\['(.*?)'])?(?:\\.(.*?))?}`)",
+		"var checkInlineVarRegex = regexp.MustCompile(`\\{(@?` + legacyInlineIdentifier + `)` + legacyInlineSuffix)",
 		"var checkInlineVarRegex = regexp.MustCompile(`\\{(.*?)(?:\\['(.*?)'])?(?:\\.(.*?))?}`)",
 		"^TestP10_JSONBracesInStringNotParsedAsInlineVars$",
 		"Undefined inline reference",
 	)
 
-	// 3b. Real Compiler Mutation 3b: Revert `collectInlineVarRegex` and `replaceVarRegex` in shortcutgen.go
-	// so regex quantifiers `{8}` are replaced with ObjectReplaceChar (\uFFFC).
+	// 3b. Make collection and replacement greedy so regex quantifiers `{8}` are replaced with ObjectReplaceChar (\uFFFC).
 	mutateAndVerifyFailure(
 		"mutation-3b-shortcutgen-greedy-inline-var-regex-on-quantifiers",
 		"shortcutgen.go",
-		"var collectInlineVarRegex = regexp.MustCompile(`\\{@?([a-zA-Z_][a-zA-Z0-9_]*)(?:\\['(.*?)'])?(?:\\.(.*?))?}`)\nvar replaceVarRegex = regexp.MustCompile(`\\{@?[a-zA-Z_][a-zA-Z0-9_]*(?:\\['.*?'])?(?:\\..*?)?}`)",
-		"var collectInlineVarRegex = regexp.MustCompile(`\\{@?(.*?)(?:\\['(.*?)'])?(?:\\.(.*?))?}`)\nvar replaceVarRegex = regexp.MustCompile(`(\\{@?.*?})`)",
+		"var collectInlineVarRegex = regexp.MustCompile(`\\{@?(` + legacyInlineIdentifier + `)` + legacyInlineSuffix)",
+		"var collectInlineVarRegex = regexp.MustCompile(`\\{@?(.*?)(?:\\['(.*?)'])?(?:\\.(.*?))?}`)",
 		"^TestP10_RegexQuantifiersPreserved$",
 		"regex WFTextTokenString corrupted",
 	)

@@ -37,14 +37,17 @@ func defineRawAction() {
 				}
 				return map[string]any{}
 			}
-			if len(args) == 1 {
+			if len(args) == 1 || args[1].valueType == Nil {
 				return map[string]any{}
 			}
 			if raw, ok := args[1].value.(rawPlistDict); ok {
 				return deepClonePlistMap(raw.Data)
 			}
 
-			var params = getArgValue(args[1]).(map[string]interface{})
+			var params, ok = getArgValue(args[1]).(map[string]any)
+			if !ok {
+				exit("rawAction parameters must be a dictionary. Use {} or omit the second argument.")
+			}
 			handleRawParams(params)
 
 			return params

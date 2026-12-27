@@ -1157,6 +1157,10 @@ func collectWorkflowHeaderDirective() {
 	applyLegacyHeaderImportProvenance(hdr)
 }
 
+// Keep declaration tracking out of varValue. Legacy menu titles can
+// serialize a formatted reference, including every field of that struct.
+var legacyDeclarations map[string]bool
+
 func collectDeclareDirective() {
 	skipWhitespace()
 	ident := collectIdentifier()
@@ -1164,6 +1168,7 @@ func collectDeclareDirective() {
 		parserError("Expected identifier after #declare")
 	}
 	if _, found := variables[ident]; !found {
+		legacyDeclarations[ident] = true
 		variables[ident] = varValue{
 			variableType: "Variable",
 			value:        ident,

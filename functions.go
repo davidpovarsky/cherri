@@ -37,6 +37,7 @@ type function struct {
 	definition    actionDefinition
 	body          string
 	nativeOrigins []string
+	sourceLine    int
 	used          bool
 	callCount     int // incremented each call to produce unique _cherri_call variable names
 }
@@ -103,6 +104,7 @@ func isUsingFunctions() bool {
 
 func collectFunctionDefinition() {
 	var lineRef = newLineReference()
+	var sourceLine = resolveLegacyErrorSourceLine(originalContents)
 	var identifier, arguments, outputType = collectActionDefinition('{')
 
 	advanceUntilExpect('{', 3)
@@ -120,6 +122,7 @@ func collectFunctionDefinition() {
 			parameters: arguments,
 			outputType: outputType,
 		},
+		sourceLine:    sourceLine,
 		body:          body,
 		nativeOrigins: origins,
 	}
@@ -395,5 +398,43 @@ func printFunctionsDebug() {
 		fmt.Println(function.body)
 		fmt.Println("(end)")
 		fmt.Print("\n")
+	}
+}
+
+// Inspect the parsed dispatcher, not the spelling of calls in body text.
+// The generated output(nil) for an empty function is not a typed return.
+func checkLegacyFunctionOutputs() {
+	if !usingFunctions {
+		return
+	}
+	for i, t := range tokens {
+		if t.typeof != Conditional || t.valueType != If {
+			continue
+		}
+		var predicates = t.value.(WFConditions).conditions
+		if len(predicates) != 1 || len(predicates[0].arguments) != 2 {
+			continue
+		}
+		var operands = predicates[0].arguments
+		var ref, ok = argAsVarValue(operands[0])
+		if !ok || ref.value != "_cherri_function_name" {
+			continue
+		}
+		var name, _ = operands[1].value.(string)
+		var fn = functions[name]
+		if fn == nil || fn.definition.outputType == "" || fn.definition.outputType == Nil {
+			continue
+		}
+		var body = tokens[i+1:]
+		var end = slices.IndexFunc(body, func(next token) bool { return next.ident == t.ident && next.valueType == EndClosure })
+		if end >= 0 && !legacyPathsCovered(body[:end], "") {
+			if fn.sourceLine > 0 {
+				contents = originalContents
+				lines = strings.Split(contents, "\n")
+				includes = nil
+				lineIdx, lineCharIdx = fn.sourceLine-1, 0
+			}
+			parserError(fmt.Sprintf("Function %s promises %s. Use output(value) on every path or remove the return type.", name, fn.definition.outputType))
+		}
 	}
 }

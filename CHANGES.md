@@ -49,3 +49,21 @@
   writes the buffer. Never clear shared logs on export or change later loop
   reads. Warn when simulated number conversion uses a substring or exceeds
   safe integer precision, and avoid rounding integer display to 15 digits.
+
+## 2026-12-27 — Legacy references, controls and literal validation
+
+- Legacy could print a Unicode reference as braces or swap a coercion and
+  a key lookup. Share the identifier grammar and retain the written order.
+  Preserve UTF-16 attachment offsets, unbound Unicode text and raw strings.
+- Prevent producerless constants even before trailing comments. Reject
+  digit-leading bindings and require writes on paths reaching authored
+  reads of declared variables. Preserve mutable nil resets, native writes
+  and imported variable links.
+- Boolean helpers on number-backed Boolean literals lacked their comparison
+  operand. Match explicit comparisons to true and keep native Boolean
+  predicates intact. Check parsed function branches for a promised output
+  so an implicit empty result cannot satisfy a typed call.
+- Treat omitted and nil raw parameters alike. Diagnose unsupported dynamic
+  maps, literal zero divisors, provably invalid one-based list positions and
+  duplicate decoded keys before emission. Preserve exact raw envelopes,
+  numeric kinds, guarded division and list mutations.
