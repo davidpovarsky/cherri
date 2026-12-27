@@ -274,6 +274,13 @@
   The original nil-count fixture now has a rejection test. Its positive
   counterpart uses zero and still exercises the other nil forms.
 
+## 2026-12-27 — Run the pagination guard against the current compiler
+
+- The merged test called the removed convertNumericConditions helper,
+  blocking all root tests. In p15_paginate_selection_test.go call
+  finalizeComparisons and check its error. Preserve the assertions for
+  both the generated numeric guard and the unchanged authored input.
+
 ## 2026-12-27 — Date references in Legacy and V2
 
 - Nine fields wrote a bare attachment where the macOS 27 parameter states
