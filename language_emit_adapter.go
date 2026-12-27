@@ -487,10 +487,15 @@ func CompileFileV2(filePath string, targetOutPath string, skipSign bool) error {
 	}
 
 	base := strings.TrimSuffix(filePath, ".cherri")
+	declared := declaredShortcutName(filePath, string(content))
 	// An explicit unsigned destination is the complete output contract. Do not
 	// overwrite a sibling source artifact while callers stage a verified build.
 	if skipSign && targetOutPath != "" {
-		return atomicWriteFile(targetOutPath, plistBytes, 0644)
+		if err := atomicWriteFile(targetOutPath, plistBytes, 0644); err != nil {
+			return err
+		}
+		reportInstalledName(declared, targetOutPath)
+		return nil
 	}
 	if targetOutPath == "" {
 		targetOutPath = base + ".shortcut"
@@ -501,8 +506,11 @@ func CompileFileV2(filePath string, targetOutPath string, skipSign bool) error {
 			return err
 		}
 		if targetOutPath != unsignedPath {
-			return atomicWriteFile(targetOutPath, plistBytes, 0644)
+			if err := atomicWriteFile(targetOutPath, plistBytes, 0644); err != nil {
+				return err
+			}
 		}
+		reportInstalledName(declared, targetOutPath)
 		return nil
 	}
 
@@ -530,5 +538,6 @@ func CompileFileV2(filePath string, targetOutPath string, skipSign bool) error {
 	if err := SignShortcut(unsignedPath, targetOutPath, signingMode); err != nil {
 		return fmt.Errorf("signing failed: %w", err)
 	}
+	reportInstalledName(declared, targetOutPath)
 	return nil
 }

@@ -85,7 +85,9 @@ corpus-acquisition-state*.json
 /.cloud-relay-evidence/
 /output/
 
-# Generated from the immutable shared documentation manifest.
+# Generated from the compiler commit for offline documentation.
+/ios/.build/documentation-metadata.json
+/ios/.build/documentation-receipt.json
 ios/CherriApp/Resources/Documentation/documentation-index.json
 
 # --- iTorah repository hygiene (2026-12-15) ---

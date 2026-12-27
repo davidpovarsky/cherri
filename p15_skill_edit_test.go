@@ -25,7 +25,9 @@ type p15EditFixture struct {
 
 func p15NewEditFixture(t *testing.T) p15EditFixture {
 	t.Helper()
-	return p15NewEditFixtureWithBinary(t, roundTripBinary(t))
+	var f = p15NewEditFixtureWithBinary(t, roundTripBinary(t))
+	p15WriteComponentManifest(t, f.skill, f.binary)
+	return f
 }
 
 func p15NewEditFixtureWithBinary(t *testing.T, binary string) p15EditFixture {
@@ -37,7 +39,6 @@ func p15NewEditFixtureWithBinary(t *testing.T, binary string) p15EditFixture {
 		p15InstallWrite(t, filepath.Join(skill, relative),
 			p15InstallRead(t, filepath.Join("skills/cherri-shortcuts", relative)))
 	}
-	p15PinSourceSkill(t, skill)
 	f := p15EditFixture{root: root, skill: skill, home: filepath.Join(root, "empty-home"), binary: binary}
 	f.env = map[string]string{"SKILL_DIR": filepath.ToSlash(skill), "CHERRI_HOME": filepath.ToSlash(f.home),
 		"CHERRI_BIN": filepath.ToSlash(f.binary)}

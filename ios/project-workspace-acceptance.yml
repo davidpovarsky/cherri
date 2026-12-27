@@ -10,6 +10,7 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: CherriUITests/NativeWorkspaceLayoutUITests.swift
+      - path: CherriUITests/NativeSourceParameterUITests.swift
       - path: CherriUITests/LocalDocumentBrowserStartup.swift
     settings:
       base:

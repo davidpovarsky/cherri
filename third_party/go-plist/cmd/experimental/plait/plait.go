@@ -1,3 +1,6 @@
+//go:build js && wasm
+// +build js,wasm
+
 package main
 
 import (
@@ -31,9 +34,9 @@ func main() {
 	jsConverter := js.Global().Get("ply")
 	jsDocumentLength := jsConverter.Call("readDocument").Int()
 	document := make([]byte, jsDocumentLength)
-	jsDocumentTemp := js.TypedArrayOf(document)
+	jsDocumentTemp := js.Global().Get("Uint8Array").New(jsDocumentLength)
 	jsConverter.Call("readDocument", jsDocumentTemp, jsDocumentLength)
-	jsDocumentTemp.Release()
+	js.CopyBytesToGo(document, jsDocumentTemp)
 
 	file := bytes.NewReader(document)
 	outfile := &bytes.Buffer{}
@@ -60,9 +63,9 @@ func main() {
 		bail(err)
 	}
 
-	a := js.TypedArrayOf(outfile.Bytes())
+	a := js.Global().Get("Uint8Array").New(outfile.Len())
+	js.CopyBytesToJS(a, outfile.Bytes())
 	jsConverter.Call("writeDocument", a)
-	a.Release()
 }
 
 func bail(err error) {

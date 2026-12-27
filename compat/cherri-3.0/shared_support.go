@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -45,6 +46,19 @@ func getVariableValue(identifier string) (*varValue, bool) {
 		return &value, true
 	}
 	return nil, false
+}
+
+// The shared updateContact check historically formatted unresolved detail
+// references. Keep the ad6e2605 representation independent of parser-only
+// state such as loopIndex. Literal details still use their original text.
+func contactDetailText(arg actionArgument) string {
+	value := getArgValue(arg)
+	if v, ok := value.(varValue); ok {
+		return fmt.Sprintf("{%v %v %v %v %v %v %v %v %v %v %v}",
+			v.variableType, v.valueType, v.value, v.getAs, v.coerce, v.constant,
+			v.repeatItem, v.prompt, v.coerceFirst, v.descriptor, v.selected)
+	}
+	return fmt.Sprint(value)
 }
 
 // sharedParamValue is the name the copied actions use for paramValue, which some of them have as a variable.

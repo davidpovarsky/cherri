@@ -191,7 +191,7 @@ func p15N03ExactResultGuard(actions []map[string]any, region p15N03ExactNativeRe
 		return "", fmt.Errorf("invalid authored exact Text Boolean guard")
 	}
 	cursor := p15N03Cursor{actions: p15DiagnosticGraph(actions), index: index, groups: map[string]bool{}}
-	observed := cursor.start(region.Result, 4, "WFNumberValue", float64(1))
+	observed := cursor.start(expectedIfNumber(region.Result), 4, "WFNumberValue", float64(1))
 	if cursor.err != nil {
 		return "", cursor.err
 	}

@@ -89,6 +89,7 @@ func p15NewInstallFixture(t *testing.T) p15InstallFixture {
 	}
 	skillRoot := p15CopySkillOracle(t)
 	skill := filepath.Join(skillRoot, "skills", "cherri-shortcuts")
+	p15WriteComponentManifest(t, skill, p15InstallActualCompiler(t))
 	tmp := t.TempDir()
 	docsRepo := filepath.Join(tmp, "canonical-docs")
 	p15InstallWrite(t, filepath.Join(docsRepo, "fork-language", "actions.md"),

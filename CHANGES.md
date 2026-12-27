@@ -13,6 +13,33 @@
   synthetic inputs. Keep inputs independent of recorded replies, preserve
   the runner sandbox and avoid imports or calls to saved workflows.
 
+## 2026-12-27 — Keep accepted inputs and check typed native fields
+
+- Required-input checks had turned older explicit nils into errors. Warn
+  and leave those fields unset, including the original Books target and
+  3.0 repeat count. Preserve missing-argument errors, send and delete
+  safeguards and the original fields of conflicting text video presets.
+  Diagnose unusable compile-time inputs and empty 3.0 contact calls before
+  an unchecked string conversion or slice access can panic. Keep parser-only
+  loop tracking out of the historical 3.0 contact detail representation.
+- Exercise valid Books modes, Library filters, dynamic alarm limits and
+  Custom speeds in catalog checks. Keep invalid combinations covered.
+  Compile optional migration evidence through embedded error recovery.
+- Check separate Number outputs for zero and false in lists, numeric
+  dictionary references, whole containers and the native Ones Place alias.
+  Keep historical fixture authorities, source programs and event inventories.
+- Remove unreachable comparator code. Build the experimental plist bridge
+  on js/wasm with the supported byte-copy API, preserving native Date handling.
+
+## 2026-12-27 — Join the repaired base with One
+
+- Overlapping repairs applied two Skill fixture pins and confused historical
+  inputs with live files. Use the checked component manifest once, require
+  live provenance paths and keep the Git-backed evidence checks. Preserve
+  the 722 recorded identities, the 966 reviewed catalog entries, both
+  pagination graph digests and the parser coverage boundaries. Bind new
+  native exports to the shared analyzer and warning sources without
+  relabelling earlier profiles or relaxing their graph checks.
 ## 2026-12-27 — Tested One recipes and authoring skill
 
 - The guide left common goals, share-sheet inputs and setup wiring to inference.
@@ -52,6 +79,33 @@
 - Document the save prompt without losing named-path validation. Check call
   repairs in context, suppress failing advice and give a valid clock trigger.
   Keep editor and CLI diagnostics aligned. Update the spec and tested guide.
+## 2026-12-27 — Give If a typed comparison input
+
+- **Observed on one iPad.** Action 25 compared the untyped Get Dictionary Value output `ok` with 1 (`WFCondition` 4, `WFNumberValue` 1). The editor showed an empty comparison value and the run stopped asking for a value for each parameter. It never reached action 27 (`toolCount > 0`).
+- **Observed in Apple’s macOS 27.3.1 engine.** Untyped dictionary reads and list items stopped on the tested comparisons (is, is not, contains, begins with, greater than, between and date after). Both presence tests worked. `WFStringContentItem` and `WFNumberContentItem` fixed the tested Text and Number comparisons. Get Text compared with a number silently returned No for `"1" == 1`. Warn about this mismatch.
+- **Inferred coverage.** Apply the matching Text or Number coercion to the consuming reference, including Choose from List, Repeat Item, Run Shortcut, aliases and the exact Text helper’s If Result. Extend Text handling to does not contain and ends with. These extensions and the iPad fixes still need verification. Keep case sensitivity, evaluation order, presence tests and typed inputs intact.
+- Warn and preserve untyped Date comparisons and unary Boolean tests. The Mac Date test stopped, but the operand format and result remain unverified. Unary Boolean failures are unproven. Preserve native imports and conversions byte-for-byte at the comparison and warn about risks. The simulator stops at unsafe untyped Text and Number comparisons, missing bounds and missing required text operands.
+- Legacy wraps Text function returns in Get Text. V2 converts Run Shortcut on the If reference. When normalizing a function call, keep the Get Text conversion on that edge so a missing V2 coercion remains detectable. Preserve the strict comparator and the function-body mutation checks.
+- Pass simulator warnings as data to the diagnostic formatter so vet accepts the package and percent signs remain literal.
+
+## 2026-12-27 — Say when the file name differs from the shortcut name
+
+- Shortcuts names an imported shortcut after its file, because the workflow format has no name field. A build could silently write a file under another name than the source declares, and calls by the declared name then failed on the device. Print a note on stderr with both names and the right file name after compiling in every edition, and after `sign` with `--source-file`. Keep output paths, exit codes and stdout unchanged. Never drop the note for the default path, which follows the source file.
+
+## 2026-12-27 — Review shortcut merging and shared input
+
+- A forged self-call could skip the menu or insertion guard even for a child with no arguments. Require exact per-module approval for self-call dispatch, warn on approval and stop unapproved menu entries on shared input. Preserve ordinary runs without input and the main shortcut’s input contract.
+- Warn by input and action number for untyped Text comparisons as well as numeric and Boolean operands. Apple’s macOS engine stopped on untyped text comparisons. Preserve the original If, leave presence tests and typed Text comparisons silent, and keep generated guards limited to presence and text.
+- Refuse duplicate JSON and XML fields before decoding can lose actions, invalid text tokens, null app metadata and broken menu or Else branches. Bound CLI input size and preserve opaque app fields, local identities, setup questions and results.
+
+## 2026-12-27 — Insert and compare shortcuts
+
+- Direct insertion can lose setup defaults, capture caller state and replace the main result. Add ordered start, end and exact Comment placement with an optional input guard. Preserve both question sets, Stop scope and the original result.
+- Missing source entries could go unnoticed. Reconcile every action, question, trigger and header against the decoded merge, and refuse incomplete output. Compare aligned actions through the shared strict comparator so ID renames stay harmless while rewired references, moves and duplicates remain visible.
+
+## 2026-12-27 — Join unsigned shortcuts
+
+- Combining workflows by concatenation captured variables, broke references and let a child stop its caller. Add `cherri merge menu|embed` and an in-memory linker with check-only and privacy reports. Preserve native fields, app descriptors, setup defaults and result types. Keep unsafe calls fail-closed and covered by simulator comparisons.
 
 ## 2026-12-27 — Join One authoring, editor and conversion
 
@@ -464,3 +518,56 @@
   filters and keep generated tables free of an extra nested field.
 - Check both modes through compilation, import and recompilation in Legacy,
   V2 and 3.0. Keep the original query shorthand and operator round trips.
+
+## 2026-12-27
+
+- R23 still pinned the editor before the D03 migration path moved. Record the independent technical review at 5ea3303a, with exactly three selector substitutions. Keep the original baseline, both path snapshots, all method identities and the separate native execution requirement.
+- The iOS workflow installed Go 1.24 and the external simulator launcher forced it, blocking the Go 1.27.0 guest. Use Go 1.27.0 in both workflow jobs and verify the launcher's selected toolchain before bootstrap. Check each setup step against the guest module.
+- The presentation control expected a main-only trigger after eea0dc21 added the native integration branch. Assert both exact branches in order and retain the dispatch, permissions and evidence checks.
+- Documentation generation rejected the compiler's SSH URL and trailing slash. Accept the exact HTTPS, scp-style and SSH origins with optional .git and one optional trailing slash. Preserve rejection of unrelated hosts, repositories and malformed suffixes.
+- Simulator retries collided with previous native dependencies and result directories. The external driver now prepares a fresh detached worktree and a new output directory per run. Require a clean checkout at the requested revision and leave prior results and unrelated files intact.
+- The iOS build stopped when the Skill's website pin described an older compiler. Bundle the three local V2 pages and generate actions and triggers from the app commit. Keep source links and receipts bound to that commit, reject dirty inputs and stale output, and replay the compiler generation at formal intake. Preserve explicit migration search and the separate Skill and publication checks.
+- The scoped CurrentDate comparison accepted blank control-flow groups and malformed producer UUIDs, because the shared comparator treats any consistent identity as a rename. Require well-formed nonzero identities on both sides before comparing. Keep producer uniqueness and allow the actions of one group to share its ID.
+- The joined editor and preview evidence inventories omitted six files from three existing icon sets. Bind their Contents.json and icon.svg paths in both Go and Python so all 108 icon files are checked. Preserve exact reader agreement and resource coverage.
+- Shared Products cleanup could delete another build's files through name collisions or linked directories. Have Xcode build and test one new private .xctestproducts bundle per run. Install its app, preserve relative links, and recheck the index, runfile and parent identities through result collection. Never clean shared Products.
+- The platform parser control could miss an inspector returning its own architecture. Cross-build a foreign Linux compiler and inspect it with the native migrator. Require the target architecture, OS, role, module, clean source and exact digest without executing the foreign file. Keep the parser order control independent.
+- Refreshing live P10 evidence broke the frozen P15 macro comparison. Read the original execution record from Git at ed59e7d5 so later refreshes preserve the historical digest, all 722 identities and the current schema checks.
+- General folding erased timer order, coercion and binding errors. Check the exact start and stop tokens and compare the ordered typed graph before folding. Accept only the reviewed private names, UUID labels, flag encoding and Date forwarding differences.
+- E05 lacked the draft, identity and Undo members now used by the extracted workspace build. Mirror their Swift types and exercise controlled rejection and adoption. Keep the extracted methods intact, verify the expanded source inventory and require all 52 existing publication controls.
+- The wrong-platform control edited a signed executable and macOS stopped it. Inject the architecture mismatch only into the inspected compiler JSON and trace the real parser field order. Preserve tool bytes, receipt checks, role and source validation, and refresh P10 digests and gate results for the changed root test.
+- Legacy parity misread private debug variables and one forwarded CurrentDate snapshot as different results. The first comparison paired generated names and checked the Date forwarder, but general folding could hide an invalid timer. Keep the exact source and export role checks.
+- The P10 execution report covered 722 entries and the parameter report covered 505. Both missed embedded declarations. Resolve their exact JSON lines, fingerprint both sources and regenerate the execution, parameter, ledger, mutation and gate summaries. Keep historical counts distinct and never infer Apple execution from compiler coverage.
+- The Skill still required the older schema and rejected both compiler pairs. Bind the manifest to a clean Linux amd64 build (now 517e575b) and compare all six shipped capabilities with the current CLI. Preserve the separate pinned-compiler check, protocol default and historical docs pin.
+- The synthetic propagation test could leave an extra callable in the canonical snapshot. Run its scenarios in a child process and check propagation followed by core parity in that order. Keep the exact ID comparison on all surfaces.
+- SEM23 lost its Legacy actions when the reverse registry initialized on first use. Initialize the registry before loading the test catalog and verify SEM23 in a fresh process so the test stays independent of SEM22.
+- A touched old runfile could pass and older SDK outputs could mask a fresh build. The original cleanup selected a shared scheme prefix, which could include another scheme's files. Keep exact selectors, language defaults, override checks and appearance restoration.
+- Rechecking the runfile path, SHA-256, device, inode and ctime can detect replacements and restored writes. A leaf check alone missed parent directory substitutions. Snapshots cannot prove which bytes Xcode read if a swap leaves no observable change.
+- The workspace test alias omitted the Swift file defining CherriNativeUICell. Include it in the alias and check the members used by the workspace tests so a renamed language or appearance helper fails the source check.
+- Bridge tests left group duplication and nested parameter editing untested in the app. Add English duplication and Hebrew reopen and edit scenarios to CherriUITests. Create a fresh document, preserve exact source through Undo and Redo, and rebuild the native preview.
+- The native runner left the simulator appearance changed and lacked exact control over runner overrides. Validate the booted device, language, selectors and build runfile, including the exact parameter reentry method. Restore and verify the previous appearance even after setup or test failure.
+- XCTest summaries did not associate exports with individual cases. Index pinned screenshots and accessibility dumps by test, stage, device and configuration. Reject ambiguous or changed inputs and grant no visual or runtime acceptance.
+- Lumen lacked an offline check for exact import and response choice. Require a synthetic Add Shortcut tap in Shortcuts and sheet dismissal. Simulate the unsigned upstream fixture so tool calls win, main text survives, and only nonempty fallback parts are joined.
+- The URL setter README still called the follow-up pending. Link the public two-producer qualification and record its outcomes. Preserve the failed ARM64 batch, the historical checkpoint and outstanding device checks.
+- F01 stored shorthand tiers and three local producers lacked original-result checks. Use canonical F01 levels, retain F01 and BRG25/27 reports with native tiers pending, and offer a seven-case dispatch that checks four parents, six children and eight records. Use setup-go v6 because v3 fails actionlint. Keep all 179 as the default and preserve failure logging.
+- Thirteen Go commands embedded isolated build paths. Use -trimpath for schema extraction, propagation and drift checks so copies share cache entries while changed sources still regenerate the registry.
+- Evernote and Trello tests could pass with damaged checkout files. Compare live receipts byte for byte with their archived originals, verify each member's size and SHA-256, and inspect the verified live output. Only the removed stdout and stderr streams may come from history.
+- A compiler could set its own expected capabilities. Check all six CLI values against the current language, catalog, protocol, registry and codec contracts before preparing a component manifest. Update only its schema fingerprint and preserve the published release pin and protocol default.
+- A28 accepted a stale fingerprint when a comment repeated the expected one. Require one canonical header at the start of the generated reference and retain the separate pinned compiler check.
+- A broad timeout exception could pass the BRG33 budget test. Require three minutes for a prefix, reordered list, extra name and unrelated pair as well as a single test. Keep eight minutes for the full ordered selection and preserve other family budgets.
+- Correct the pagination attribution below. The default graph exercises the original numeric conversion. Test the exact-native exception from 252d8d95 separately so compiler-owned guards keep their conversion and authored inputs stay intact.
+- Build & Test missed pull requests and pushes outside main and agent branches. Cover pull requests and all branch pushes with read-only contents permission. Use setup-go v6 and full checkouts for the suite, including Nix and Official Compilers. Keep the original archived inputs reachable, the guard independent, and CI04 pinned to the reviewed workflow with both Inspector helpers and unchanged runner and verifier checks.
+
+## 2026-12-26
+
+- Initialize built-in flags before loading the canonical action catalog. A cold platform check must agree with the schema even when no Legacy parse has run.
+- Read removed native samples, snapshots, provenance documents and acceptance receipts from the pre-offload Git tree. Keep original identities, digest checks and corruption tests without restoring evidence files.
+- Apply the five Get Variable guard conversions from f612af7b to the pinned pagination expectation after checking its loop corrections. Both dialects must retain the exact graph and numeric comparison inputs.
+- Resolve Python through the existing interpreter lookup. A Python 3 installation must work without a `python` alias.
+- Separate temporary Skill component capabilities from the published compiler tuple. Verify release fingerprints against the pinned compiler and current docs against the current registry. Keep install, rollback, edit and offline rejection checks intact.
+- Check the historical 722-action record and the full current catalog independently. Preserve macro isolation and every recorded identity as the catalog grows.
+- Locate the Legacy parser coverage block by its AST coordinates across Go versions. Continue rejecting missing or ambiguous entry counts.
+- Track the opt-in navigation and debugging sources under a new native supplement profile. Keep older profiles distinct and require all four new Swift bridge mode, access and navigation controls in the RP52 event inventory.
+- When optional Swift is unavailable, assert that the editor validator fails exactly the two unsatisfied local tiers. Required Swift runs still need all five local records and cannot grant UI acceptance.
+- Bind CI04 to the workflow that fingerprints both Inspector helpers. Reject the predecessor while keeping the same exact Go runner, verifier, job and report checks.
+- Build CI identity fixtures with the installed Go toolchain so inherited toolchain selection cannot trigger a module lookup. Keep network access disabled and check real compiler and migrator identities.
+- Give the combined BRG33 producer the existing eight-minute schema budget. The complete catalog plus 22 other checks exhausted three minutes even in isolation. Preserve every scenario and the shorter budget for individual checks.

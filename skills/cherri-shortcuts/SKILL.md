@@ -7,6 +7,20 @@ description: Create, inspect, compile, sign, import, decompile and repair Apple 
 
 Use the real Cherri CLI as the source of truth. Do not hand-author Shortcut plist when Cherri can express the requested workflow.
 
+## Merge unsigned shortcuts
+
+Use a compiler with `merge --help`. Check each input alone, then check the complete set. Use a fresh output path. The examples assume explicit approval for the named modules. Omit `--allow-shared-input NAME` unless the user approved that module. Never infer approval from a refusal. Every SELF-CALL needs approval. Unapproved menu entries stop on shared input.
+
+```sh
+"$CHERRI_BIN" merge menu --check --json One=one.cherri Two=two.plist
+"$CHERRI_BIN" merge embed --check --json --allow-shared-input Child --name Library Main=main.cherri Child=child.json
+"$CHERRI_BIN" merge insert --check --json --allow-shared-input Extra --at start --if has-input Main=one.cherri Extra=two.plist
+"$CHERRI_BIN" merge compare --json one.cherri two.plist
+"$CHERRI_BIN" merge embed --allow-shared-input Child --name Library --output Library.shortcut Main=main.cherri Child=child.json
+```
+
+Check the completeness line and each input’s origins. INSERT runs the ordered batch with no input and restores the main result. For a marker use `--at after "exact comment"`. Review the JSON for refusals, external calls, sensitive actions and possible keys. SELF-CALL needs a stable installed name and transports only absent input or scalar text. Untrusted shared input can forge dispatch. Run `debug` on the unsigned result. See `docs/shortcut-merge.md`.
+
 ## Bootstrap
 
 Resolve the skill directory, then run setup when Cherri is unavailable:

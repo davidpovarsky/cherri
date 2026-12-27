@@ -50,6 +50,15 @@ class TestP10CoverageAndGates(unittest.TestCase):
         cls.baseline = json.loads((cls.p10_dir / "baseline-state.json").read_text(encoding="utf-8"))
 
     # --- PART A & B: Matrix Schema & Anti-Tautology ---
+    def test_embedded_catalog_sources_match_execution(self):
+        sources = gen.locate_exact_action_sources()
+        for row in self.matrix["entries"]:
+            self.assertEqual(sources[row["cherriName"]], (row["sourceFile"], row["sourceLine"]))
+        for name, path in (("addListItem", "official_actions.json"),
+                           ("gsdCompleteTask", "internal/shortcuttemplates/catalog.json")):
+            self.assertEqual(path, sources[name][0])
+            self.assertIn('"' + name + '"', (gen.REPO_ROOT / path).read_text().splitlines()[sources[name][1] - 1])
+
     def test_f01_matrix_passes_schema_and_has_real_execution_refs(self):
         gen.validate_against_schema(self.matrix, self.schema, self.expected_catalog)
         self.assertEqual(len(self.matrix["entries"]), len(self.expected_catalog))
@@ -483,7 +492,8 @@ class TestP10CoverageAndGates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = pathlib.Path(directory)
             before = gen.compute_input_dependency_fingerprint(root)
-            for relative in ("build_profile.go", "internal/language/lower/short_circuit.go",
+            for relative in ("official_actions.json", "internal/shortcuttemplates/catalog.json",
+                             "build_profile.go", "internal/language/lower/short_circuit.go",
                              "internal/language/analysis/new_guard.go", "go.sum",
                              "tools/p10r3/run_release_gates.py",
                              "third_party/go-plist/bplist_generator.go",

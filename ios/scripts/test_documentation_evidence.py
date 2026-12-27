@@ -22,9 +22,9 @@ class DocumentationEvidenceTests(unittest.TestCase):
         self.serial = 0
         self.manifest = {
             "languageVersion": "2.0",
-            "docsRepo": "https://github.com/davidpovarsky/cherrilang.org.git",
+            "docsRepo": "https://github.com/davidpovarsky/cherri.git",
             "compilerRepo": "https://github.com/davidpovarsky/cherri.git",
-            "docsCommit": "b" * 40, "compilerCommit": "c" * 40,
+            "docsCommit": "a" * 40, "compilerCommit": "a" * 40,
             "schemaFingerprint": "d" * 64, "macroFingerprint": "e" * 64,
         }
         paths = sorted(docs.SOURCE_PATHS)
@@ -37,7 +37,7 @@ class DocumentationEvidenceTests(unittest.TestCase):
                 self.index["sections"].append({
                     "id": path + ":" + str(line), "sourcePath": path, "sourceLine": line,
                     "documentTitle": "Current documentation",
-                    "title": "show" if path.endswith("/actions.md") and line == 1 else "Section " + str(line),
+                    "title": "show" if path.endswith("/actions-reference.md") and line == 1 else "Section " + str(line),
                     "migrationOnly": path.endswith("/migration.md"),
                     "blocks": [{"kind": "code", "language": "cherri", "text": 'show("public synthetic")'}],
                 })
@@ -114,7 +114,8 @@ class DocumentationEvidenceTests(unittest.TestCase):
         self.assertEqual(record["tier"], "integration")
         self.assertEqual(record["test_id"], "CherriUITests/testD03CurrentDocumentationSearchUI")
         self.assertEqual(record["implementation_sha"], "a" * 40)
-        self.assertNotEqual(record["implementation_sha"], self.index["compilerCommit"])
+        self.assertEqual(record["implementation_sha"], self.index["compilerCommit"])
+        self.assert_rejected(self.collect(implementation="b" * 40))
         self.assertEqual(record["assertions"], {"current_docs_bundle": "true",
                                               "historical_docs_rejected": "true",
                                               "current_docs_ui_search": "true"})

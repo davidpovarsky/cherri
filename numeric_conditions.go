@@ -1,58 +1,155 @@
 package main
 
 import (
+	"fmt"
 	"maps"
+	"os"
 	"strings"
 
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
-// convertNumericConditions gives every numeric condition a value that Apple
-// reads as a number. Without the conversion, "x != 4" is true for x = 4 when x
-// came through Get Variable, and "x > 4" stops the Shortcut. An action that the
-// author wrote natively, or a value already converted, stays as it is.
-func convertNumericConditions(actions []ShortcutAction, native func(int) bool) {
-	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
-	for index := range actions {
-		var action = &actions[index]
-		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" || native(index) {
-			continue
-		}
-		if converted, changed := convertNumericCondition(types, action.WFWorkflowActionParameters); changed {
-			// Keep the top-level map identity used by statementLines. Conversion
-			// only replaces existing fields and still copies the nested tokens.
-			maps.Copy(action.WFWorkflowActionParameters, converted.(map[string]any))
+// Finalize after all three frontends have emitted their actions. A source
+// annotation (or two Number branches) cannot give an If Result a native type.
+func finalizeComparisons(actions []ShortcutAction, exact map[int]bool, header map[string]any) error {
+	// Hybrid imports can express a native If as source. Only preserve a
+	// comparison whose semantic fields still match its import provenance.
+	provenance, _ := header[importProvenanceKey].(map[string]any)
+	entries, _ := provenance["Actions"].([]any)
+	original := map[int]string{}
+	for _, raw := range entries {
+		entry, _ := raw.(map[string]any)
+		if index, ok := provInt(entry["Index"]); ok && entry["Identifier"] == "is.workflow.actions.conditional" {
+			original[index], _ = entry["SemanticHash"].(string)
 		}
 	}
+	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	for index, action := range actions {
+		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
+			continue
+		}
+		var params = action.WFWorkflowActionParameters
+		var native = nativeCondition(actions, exact, index)
+		if hash := original[index]; !native && hash != "" {
+			native = hash == deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, params)
+		}
+		if !native {
+			warn := func(message string) {
+				fmt.Fprintf(os.Stderr, "Warning [W_TEXT_NUMBER]: If (action %d): %s\n", index+1, message)
+			}
+			if converted, changed := convertComparisonCondition(types, params, warn); changed {
+				// statementLines uses the top-level map identity.
+				maps.Copy(params, converted.(map[string]any))
+			}
+		}
+		issue := comparisonProblem(types, params)
+		switch {
+		case issue.Message == "":
+			continue
+		case native:
+			warnNativeComparison(index, issue.Message)
+		case issue.Warning:
+			fmt.Fprintf(os.Stderr, "Warning [W_CONDITION_INPUT]: If (action %d): %s\n", index+1, issue.Message)
+		default:
+			return fmt.Errorf("E_CONDITION_INPUT: If (action %d): %s", index+1, issue.Message)
+		}
+	}
+	return nil
+}
+
+func warnNativeComparison(index int, issue string) {
+	fmt.Fprintf(os.Stderr, "Warning [W_NATIVE_CONDITION]: If (action %d): %s Native action preserved.\n", index+1, issue)
+}
+
+// Semantic import must keep the original graph, including the producer UUIDs,
+// when recompiling an ordinary expression would silently repair a native If.
+func nativeComparisonProblems(doc *NativeShortcutDocument, warn bool) bool {
+	var actions = make([]ShortcutAction, len(doc.Actions))
+	for i, record := range doc.Actions {
+		actions[i] = ShortcutAction{WFWorkflowActionIdentifier: record.Identifier, WFWorkflowActionParameters: record.Parameters}
+	}
+	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	var found bool
+	for i, action := range actions {
+		if action.WFWorkflowActionIdentifier == "is.workflow.actions.conditional" {
+			if issue := comparisonProblem(types, action.WFWorkflowActionParameters); issue.Message != "" {
+				found = true
+				if warn {
+					warnNativeComparison(i, issue.Message)
+				}
+			}
+		}
+	}
+	return found
+}
+
+func comparisonProblem(types *shortcutdebug.NumberTypes, params map[string]any) shortcutdebug.ComparisonIssue {
+	check := func(input any, fields map[string]any) shortcutdebug.ComparisonIssue {
+		if issue := types.ComparisonProblem(input, fields); issue.Message != "" {
+			return issue
+		}
+		// On a Text input the native engine can silently ignore the number.
+		if fields["WFNumberValue"] != nil && fields["WFConditionalActionString"] == nil && types.ComparesText(input) {
+			if warning := types.NumberWarning(input); warning != "" {
+				return shortcutdebug.ComparisonIssue{Message: warning, Warning: true}
+			}
+			return shortcutdebug.ComparisonIssue{Message: "Convert the If input to Number first with number(value)."}
+		}
+		return shortcutdebug.ComparisonIssue{}
+	}
+	var warning shortcutdebug.ComparisonIssue
+	switch table := params["WFConditions"].(type) {
+	case WFContentPredicateTableTemplate:
+		for _, row := range table.Value.WFActionParameterFilterTemplates {
+			if problem := check(row.WFInput.Variable, map[string]any{
+				"WFCondition": row.WFCondition, "WFConditionalActionString": row.WFConditionalActionString,
+				"WFNumberValue": row.WFNumberValue, "WFAnotherNumber": row.WFAnotherNumber,
+				"WFDate": row.WFDate, "WFAnotherDate": row.WFAnotherDate,
+				"WFDuration": row.WFDuration, "WFEnumeration": row.WFEnumeration,
+			}); problem.Message != "" {
+				if !problem.Warning {
+					return problem
+				}
+				warning = problem
+			}
+		}
+	case map[string]any:
+		var value, _ = table["Value"].(map[string]any)
+		var rows, _ = value["WFActionParameterFilterTemplates"].([]any)
+		for _, item := range rows {
+			var row, _ = item.(map[string]any)
+			if problem := comparisonProblem(types, row); problem.Message != "" {
+				if !problem.Warning {
+					return problem
+				}
+				warning = problem
+			}
+		}
+	}
+	switch input := params["WFInput"].(type) {
+	case WFInputVariable:
+		return check(input.Variable, params)
+	case map[string]any:
+		return check(input["Variable"], params)
+	}
+	return warning
 }
 
 // nativeCondition says that the author gave the exact native form.
 func nativeCondition(actions []ShortcutAction, exact map[int]bool, index int) bool {
+	var action = actions[index]
+	if action.rawNativeEnvelope != nil {
+		return true
+	}
+	// The paginator emits exact actions too, but supplies compiler tokens.
+	// Imported references are raw plist maps, even with a __cherri_ name.
+	var input, _ = action.WFWorkflowActionParameters["WFInput"].(map[string]any)
+	if token, ok := input["Variable"].(WFTextTokenAttachment); ok &&
+		strings.HasPrefix(token.Value.OutputName+token.Value.VariableName, "__cherri_") {
+		return false
+	}
 	var _, given = exact[index]
-	return (given || actions[index].rawNativeEnvelope != nil || actions[index].requireNumberOpaque) &&
-		!readsMacroValue(actions[index].WFWorkflowActionParameters["WFInput"])
-}
-
-// readsMacroValue recognizes the macros' own values. They use native references
-// too, and no author wrote those. Without it, paginateSelect reads no page.
-func readsMacroValue(raw any) bool {
-	var token any
-	switch input := raw.(type) {
-	case WFInputVariable:
-		token = input.Variable
-	case map[string]any:
-		token = input["Variable"]
-	}
-	switch token := token.(type) {
-	case WFTextTokenAttachment:
-		return strings.HasPrefix(token.Value.OutputName+token.Value.VariableName, "__cherri_")
-	case map[string]any:
-		var body, _ = token["Value"].(map[string]any)
-		var output, _ = body["OutputName"].(string)
-		var variable, _ = body["VariableName"].(string)
-		return strings.HasPrefix(output+variable, "__cherri_")
-	}
-	return false
+	return given || action.requireNumberOpaque
 }
 
 func typedActions(actions []ShortcutAction) []shortcutdebug.TypedAction {
@@ -163,9 +260,9 @@ func conversionName(kind, class string) string {
 	return "property"
 }
 
-// convertNumericCondition copies what it changes, because the same parameters
+// convertComparisonCondition copies what it changes, because the same parameters
 // can belong to more than one action.
-func convertNumericCondition(types *shortcutdebug.NumberTypes, raw any) (any, bool) {
+func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn func(string)) (any, bool) {
 	switch value := raw.(type) {
 	case map[string]any:
 		var copied = make(map[string]any, len(value))
@@ -173,11 +270,11 @@ func convertNumericCondition(types *shortcutdebug.NumberTypes, raw any) (any, bo
 			copied[key] = item
 		}
 		var changed bool
-		if value["WFNumberValue"] != nil && value["WFConditionalActionString"] == nil && value["WFDate"] == nil {
-			copied["WFInput"], changed = convertNumericInput(types, value["WFInput"])
+		if value["WFDate"] == nil && value["WFDuration"] == nil && value["WFInput"] != nil {
+			copied["WFInput"], changed = convertComparisonInput(types, value["WFInput"], value["WFCondition"], value["WFNumberValue"], value["WFConditionalActionString"], warn)
 		}
 		for _, key := range []string{"WFConditions", "Value", "WFActionParameterFilterTemplates"} {
-			if child, found := convertNumericCondition(types, value[key]); found {
+			if child, found := convertComparisonCondition(types, value[key], warn); found {
 				copied[key], changed = child, true
 			}
 		}
@@ -188,7 +285,7 @@ func convertNumericCondition(types *shortcutdebug.NumberTypes, raw any) (any, bo
 		var copied = append([]any(nil), value...)
 		var changed bool
 		for index, item := range value {
-			if child, found := convertNumericCondition(types, item); found {
+			if child, found := convertComparisonCondition(types, item, warn); found {
 				copied[index], changed = child, true
 			}
 		}
@@ -196,7 +293,7 @@ func convertNumericCondition(types *shortcutdebug.NumberTypes, raw any) (any, bo
 			return copied, true
 		}
 	case WFContentPredicateTableTemplate:
-		if child, found := convertNumericCondition(types, value.Value); found {
+		if child, found := convertComparisonCondition(types, value.Value, warn); found {
 			value.Value = child.(WFConditionValue)
 			return value, true
 		}
@@ -204,10 +301,10 @@ func convertNumericCondition(types *shortcutdebug.NumberTypes, raw any) (any, bo
 		var copied = append([]WFConditionParam(nil), value.WFActionParameterFilterTemplates...)
 		var changed bool
 		for index, row := range copied {
-			if row.WFNumberValue == nil || row.WFConditionalActionString != nil || row.WFDate != nil {
+			if row.WFDuration != nil || row.WFDate != nil {
 				continue
 			}
-			if input, found := convertNumericInput(types, row.WFInput); found {
+			if input, found := convertComparisonInput(types, row.WFInput, row.WFCondition, row.WFNumberValue, row.WFConditionalActionString, warn); found {
 				copied[index].WFInput, changed = input.(WFInputVariable), true
 			}
 		}
@@ -219,44 +316,58 @@ func convertNumericCondition(types *shortcutdebug.NumberTypes, raw any) (any, bo
 	return raw, false
 }
 
-func convertNumericInput(types *shortcutdebug.NumberTypes, raw any) (any, bool) {
+func convertComparisonInput(types *shortcutdebug.NumberTypes, raw, code, number, text any, warn func(string)) (any, bool) {
+	class := func(token any) string {
+		switch {
+		case number != nil && text == nil && types.LosesNumber(token):
+			if message := types.NumberWarning(token); message != "" {
+				warn(message)
+			}
+			return "WFNumberContentItem"
+		case text != nil && number == nil && types.NeedsText(token, code):
+			return "WFStringContentItem"
+		}
+		return ""
+	}
 	switch input := raw.(type) {
 	case WFInputVariable:
-		if types.LosesNumber(input.Variable) {
-			input.Variable = convertToNumber(input.Variable).(WFTextTokenAttachment)
+		if target := class(input.Variable); target != "" {
+			input.Variable = coerceComparisonInput(input.Variable, target).(WFTextTokenAttachment)
 			return input, true
 		}
 	case map[string]any:
-		if input["Type"] == "Variable" && types.LosesNumber(input["Variable"]) {
-			return map[string]any{"Type": "Variable", "Variable": convertToNumber(input["Variable"])}, true
+		if input["Type"] == "Variable" {
+			if target := class(input["Variable"]); target != "" {
+				return map[string]any{"Type": "Variable", "Variable": coerceComparisonInput(input["Variable"], target)}, true
+			}
 		}
 	}
 	return raw, false
 }
 
-func convertToNumber(raw any) any {
-	var number = Aggrandizement{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: "WFNumberContentItem"}
+func coerceComparisonInput(raw any, class string) any {
+	var cast = Aggrandizement{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: class}
 	switch token := raw.(type) {
 	case WFTextTokenAttachment:
-		token.Value.Aggrandizements = append(append([]Aggrandizement(nil), token.Value.Aggrandizements...), number)
+		token.Value.Aggrandizements = append(append([]Aggrandizement(nil), token.Value.Aggrandizements...), cast)
 		return token
 	case *WFTextTokenAttachment:
-		var copied = convertToNumber(*token).(WFTextTokenAttachment)
+		var copied = coerceComparisonInput(*token, class).(WFTextTokenAttachment)
 		return &copied
 	case map[string]any:
 		var copied = map[string]any{"WFSerializationType": token["WFSerializationType"]}
 		if value, isValue := token["Value"].(Value); isValue {
-			copied["Value"] = convertToNumber(WFTextTokenAttachment{Value: value}).(WFTextTokenAttachment).Value
+			copied["Value"] = coerceComparisonInput(WFTextTokenAttachment{Value: value}, class).(WFTextTokenAttachment).Value
 			return copied
 		}
 		var body = map[string]any{}
 		for key, item := range token["Value"].(map[string]any) {
 			body[key] = item
 		}
-		var native = map[string]any{"Type": number.Type, "CoercionItemClass": number.CoercionItemClass}
+		var native = map[string]any{"Type": cast.Type, "CoercionItemClass": cast.CoercionItemClass}
 		switch list := body["Aggrandizements"].(type) {
 		case []Aggrandizement:
-			body["Aggrandizements"] = append(append([]Aggrandizement(nil), list...), number)
+			body["Aggrandizements"] = append(append([]Aggrandizement(nil), list...), cast)
 		case []map[string]any:
 			body["Aggrandizements"] = append(append([]map[string]any(nil), list...), native)
 		case []any:

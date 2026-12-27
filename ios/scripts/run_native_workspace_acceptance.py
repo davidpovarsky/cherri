@@ -25,6 +25,8 @@ import sys
 import time
 from urllib.parse import urlsplit
 
+import native_ui_cell
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -71,11 +73,11 @@ def main() -> int:
     }
 
     def run(name: str, command: list[str], *, cwd: Path = root, timeout: int = 600,
-            check: bool = True) -> str:
+            check: bool = True, env: dict[str, str] | None = None) -> str:
         log = output / (name + ".log")
         began = time.monotonic()
         with log.open("x") as stream:
-            with subprocess.Popen(command, cwd=cwd, env=environment, stdout=stream,
+            with subprocess.Popen(command, cwd=cwd, env=environment if env is None else env, stdout=stream,
                                   stderr=subprocess.STDOUT, start_new_session=True) as process:
                 try:
                     code = process.wait(timeout=timeout)
@@ -116,6 +118,7 @@ def main() -> int:
         if (len(matches) != 1 or not matches[0]["name"].startswith(manifest["deviceNamePrefix"])
                 or lane["family"] not in matches[0].get("deviceTypeIdentifier", "")):
             raise ValueError("Use the explicitly dedicated, booted simulator for this device family")
+        native_ui_cell.validate_lane(lane, args.device, matches[0], manifest["scheme"], test_source)
         receipt["simulator"] = matches[0]
         receipt["sourceCommit"] = run("source-commit", ["git", "rev-parse", "HEAD"], timeout=15).strip()
         receipt["sourceStatus"] = run("source-status", ["git", "status", "--short"], timeout=15)
@@ -123,7 +126,7 @@ def main() -> int:
                         | set((ios / "CherriApp/Resources").rglob("*.strings"))
                         | set(test_source.rglob("*")) | set(ios.glob("project*.yml"))
                         | {manifest_path, ios / "project.yml", ios / manifest["projectSpec"], Path(__file__).resolve(),
-                           ios / "CherriTests/CherriWorkspaceLayoutTests.swift"})
+                           Path(native_ui_cell.__file__), ios / "CherriTests/CherriWorkspaceLayoutTests.swift"})
         source_hashes = {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
                          for path in inputs if path.is_file()}
         receipt["sourceInputsSHA256"] = source_hashes
@@ -141,14 +144,23 @@ def main() -> int:
             "--check-only", "--checkouts", str(Path(plan["sources"]) / "checkouts")], timeout=30)
         run("generate-opt-in-project", ["xcodegen", "generate", "--spec", manifest["projectSpec"]], cwd=ios, timeout=30)
         managed = [storage, "build", *owner, "--need-gib", "2", "--margin-gib", "8", "--", "xcodebuild"]
-        common = ["-project", str(ios / manifest["project"]), "-scheme", manifest["scheme"],
-                  "-configuration", "Debug", "-destination", "platform=iOS Simulator,id=" + args.device,
+        project = ["-project", str(ios / manifest["project"]), "-scheme", manifest["scheme"],
+                   "-configuration", "Debug"]
+        common = ["-destination", "platform=iOS Simulator,id=" + args.device,
                   "-parallel-testing-enabled", "NO", "-jobs", str(args.jobs), "CODE_SIGNING_ALLOWED=NO"]
-        run("build-for-testing", [*managed, "build-for-testing", *common])
-        candidate = Path(plan["derived"]) / "Build/Products/Debug-iphonesimulator/Cherri.app"
+        # Xcode packages the runfile and its relative products together, outside shared DerivedData.
+        bundle = output / "acceptance.xctestproducts"
+        if bundle.exists() or bundle.is_symlink():
+            raise ValueError("Expected a new test products bundle")
+        common.extend(["-testProductsPath", str(bundle)])
+        run("build-for-testing", [*managed, "build-for-testing", *project, *common])
+        native_ui_cell.bind_runfile(bundle, receipt)
+        candidates = list((bundle / "Binaries").rglob("Cherri.app"))
+        if len(candidates) != 1 or not candidates[0].is_dir() or candidates[0].resolve() != candidates[0]:
+            raise ValueError("Expected one built Cherri.app inside the test products bundle")
+        candidate = candidates[0]
         receipt["buildAppBinariesSHA256"] = app_binaries(candidate)
         run("install-candidate", ["xcrun", "simctl", "install", args.device, str(candidate)], timeout=60)
-        run("appearance", ["xcrun", "simctl", "ui", args.device, "appearance", lane["appearance"]], timeout=30)
         run("language", ["xcrun", "simctl", "spawn", args.device, "defaults", "write", "NSGlobalDomain",
                          "AppleLanguages", "-array", lane["language"],
                          *(["en"] if lane["language"] != "en" else [])], timeout=30)
@@ -161,9 +173,11 @@ def main() -> int:
         original_source = fixture.read_bytes()
         receipt["fixtureSHA256"] = hashlib.sha256(original_source).hexdigest()
         result_bundle = output / "acceptance.xcresult"
-        run("selected-product-tests", [*managed, "test-without-building", *common,
-            "-testLanguage", lane["language"], "-testRegion", lane["region"],
-            "-resultBundlePath", str(result_bundle), *["-only-testing:" + test for test in lane["tests"]]], check=False)
+        with native_ui_cell.test_environment(run, args.device, lane, environment, bundle, receipt) as test_env:
+            run("selected-product-tests", [*managed, "test-without-building", *common,
+                "-testLanguage", lane["language"], "-testRegion", lane["region"],
+                "-resultBundlePath", str(result_bundle), *["-only-testing:" + test for test in lane["tests"]]],
+                check=False, env=test_env)
         installed_app = Path(run("installed-app", ["xcrun", "simctl", "get_app_container", args.device,
                             "org.cherrilang.Cherri", "app"], timeout=30).strip())
         receipt["installedAppPath"] = str(installed_app)
@@ -196,6 +210,7 @@ def main() -> int:
         if any(hashlib.sha256((root / name).read_bytes()).hexdigest() != digest
                for name, digest in source_hashes.items()):
             raise ValueError("An acceptance source input changed during this run")
+        native_ui_cell.verified_runfile(bundle, receipt)
         receipt["status"] = "PASS"
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:

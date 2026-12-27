@@ -284,8 +284,8 @@ func p15FEHealthyGraph(actions []map[string]any, kind string) (*p15FEHealthyCurs
 		possible := c.take("detect.dictionary", "", map[string]any{"WFInput": p15SCAttachment(input)}, true)
 		marker := c.field("cherri_functions", possible, "")
 		magic := c.field("_cherri_magic", possible, "")
-		valid := c.start(magic, 4, "WFConditionalActionString", "__cherri_fn_envelope_v2__")
-		marked := c.start(marker, 4, "WFConditionalActionString", "1")
+		valid := c.start(expectedIfText(magic), 4, "WFConditionalActionString", "__cherri_fn_envelope_v2__")
+		marked := c.start(expectedIfText(marker), 4, "WFConditionalActionString", "1")
 		one := c.take("gettext", "", map[string]any{"WFTextActionText": "1"}, true)
 		c.store("_cherri_is_fn", one)
 		c.mark("restore_read"); callerValue := c.field("_cherri_caller_input", possible, "")
@@ -295,7 +295,7 @@ func p15FEHealthyGraph(actions []map[string]any, kind string) (*p15FEHealthyCurs
 		envelope := c.take("detect.dictionary", "", map[string]any{"WFInput": p15SCAttachment(input)}, true)
 		function := c.field("function", envelope, "")
 		c.field("arguments", envelope, "")
-		body := c.start(function, 4, "WFConditionalActionString", "inspect")
+		body := c.start(expectedIfText(function), 4, "WFConditionalActionString", "inspect")
 		c.mark("argument"); value := c.field("arg_0", envelope, "value")
 		caller := p15SCVariable("_cherri_caller_input")
 		c.mark("body")
@@ -304,7 +304,7 @@ func p15FEHealthyGraph(actions []map[string]any, kind string) (*p15FEHealthyCurs
 		c.end(body, "", false)
 		callee := "inspect"
 		if kind == "nested" {
-			body = c.start(function, 4, "WFConditionalActionString", "outer")
+			body = c.start(expectedIfText(function), 4, "WFConditionalActionString", "outer")
 			argument := c.field("arg_0", envelope, "value")
 			c.mark("nested_payload"); payload := c.payload("inspect", p15ContainerReference(argument))
 			inner := c.call(payload, "inner")

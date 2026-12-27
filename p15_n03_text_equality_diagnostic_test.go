@@ -229,7 +229,7 @@ func (c *p15N03Cursor) exactFlag(name string, left map[string]any, code float64,
 	var no = c.take("gettext", "Text", map[string]any{"WFTextActionText": "N"}, true)
 	c.take("setvariable", "", map[string]any{"WFVariableName": name, "WFInput": p15N03Attachment(no)}, false)
 	var result = c.exactValueComparison("", left, code, right)
-	var group = c.start(result, 4, "WFNumberValue", float64(1))
+	var group = c.start(expectedIfNumber(result), 4, "WFNumberValue", float64(1))
 	var yes = c.take("gettext", "Text", map[string]any{"WFTextActionText": "Y"}, true)
 	c.take("setvariable", "", map[string]any{"WFVariableName": name, "WFInput": p15N03Attachment(yes)}, false)
 	c.take("conditional", "", map[string]any{"GroupingIdentifier": group, "WFControlFlowMode": float64(2)}, false)
@@ -307,7 +307,7 @@ func p15N03ValidateGraph(actions p15DiagnosticGraph) error {
 					}
 					value = c.take("number", stem+"Value", map[string]any{"WFNumberActionNumber": result}, true)
 				} else {
-					value = c.exactValueComparison(stem+"Value", refs["n03Left"], op.code, refs[pair.rhs])
+					value = expectedIfNumber(c.exactValueComparison(stem+"Value", refs["n03Left"], op.code, refs[pair.rhs]))
 				}
 				observations = append(observations, c.flag(stem+"Flag", value, 4, "WFNumberValue", float64(1)))
 			}

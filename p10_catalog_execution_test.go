@@ -496,6 +496,9 @@ func buildLegacySourceForEntry(entry catalogActionInfo, actionCategoryMap map[st
 	}
 
 	switch entry.Name {
+	case "openBook", "playAudiobook":
+		fmt.Fprintf(&b, "%s(nil, \"mostRecent\")\n", entry.Name)
+		return b.String()
 	case "deleteShortcuts":
 		b.WriteString("#include 'actions/shortcuts'\ndeleteShortcuts(getShortcuts())\n")
 		return b.String()
@@ -560,6 +563,9 @@ func buildV2SourceForEntry(entry catalogActionInfo, reg *schema.Registry) string
 	}
 
 	switch entry.Name {
+	case "openBook", "playAudiobook":
+		fmt.Fprintf(&b, "%s(mode: \"mostRecent\")\n", entry.Name)
+		return b.String()
 	case "deleteShortcuts":
 		b.WriteString("deleteShortcuts(getShortcuts())\n")
 		return b.String()

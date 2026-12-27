@@ -536,3 +536,11 @@ Current 2026-12-08 reviewed successor 15520f5a7121c5681f36e0fcfdd479fe8e29314b p
 Original provenance recovery receipt: `native-r23-provenance-recovery01/receipt.json`, SHA-256 `ee6b3a9fc82aa51e44aa372a3b2ff24eeec11e52d210dab7d5496af3cc80c6c4`, retained under `/mnt/development/projects/agent-evidence/cherri-release-first-56e4fbd8/`. All nine listed original receipts were independently rehashed during this review. Their original outcomes remain: UI08 Enum PASS on c50f08f3/Core4939; UI09 FAIL before Rename; UI10 FAIL; UI11 zero-test routing FAIL; UI12 original E03 and four selection unit methods PASS on 3a7f4747/Core4939. These are historical results, not current722 runtime evidence.
 
 This metadata review grants source-preservation acceptance only. The unchanged R23 gate must still verify committed review bytes, ancestry, both complete snapshots and a clean protected working tree. Because the review JSON is a genuine raw/C2 dependency, its new bytes require the original raw505 → C0 → C1 → C2 producers before canonical artifact acceptance. No old fingerprint, source SHA, test result or gate report is restamped. Full56/179, native/device execution and release acceptance remain separate.
+
+## 2026-12-27 — D03 migration selectors
+
+The independent technical review in `REPORT-5.md` (SHA-256 `507378710066e8de16667b88cb069a20d7cc516083e3fd0aa5d96954bba2e353`) covers `5ea3303a70b7c83212bbd7e72bd0d138b4c6b00c`. This entry records source preservation only. It makes no claim about simulator execution or release readiness.
+
+In `CherriEditorUITests.swift`, lines 534, 612 and 626 now match `docsResult_docs/language-v2/migration.md:`. The identifier combines the Swift result prefix and the index section ID. The diagnostic observation, default exclusion and explicit migration lookup use the same path. Replacing those three prefixes with `docsResult_fork-language/migration.md:` restores the exact editor blob at `15520f5a7121c5681f36e0fcfdd479fe8e29314b`.
+
+The new blob is `840ddac431ddb344128f189a7331c2dbb67fbe53` (SHA-256 `3fcb9e3aca46cb79f586dbf83d755f0b1c6e104fa73d25bca0a89119601ad9b7`). All nine baseline methods and fourteen reviewed methods remain. The other protected path, `ios/CherriApp/Views/CodeEditorView.swift`, remains absent. The baseline and prior review history are unchanged.

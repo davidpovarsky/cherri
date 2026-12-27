@@ -113,7 +113,16 @@ func p15BRG11Graph(actions []map[string]any) (*p15FTCursor, error) {
 		if index < 2 {
 			value = c.numberCast(value, name)
 		}
-		values[name] = p15ContainerReference(value)
+		switch name {
+		case "flag", "count":
+			values[name] = p15ContainerNumberReference(value)
+		case "items":
+			values[name] = p15ContainerWhole{kind: 2, reference: value}
+		case "mapping":
+			values[name] = p15ContainerWhole{kind: 1, reference: value}
+		default:
+			values[name] = p15ContainerReference(value)
+		}
 	}
 	c.mark("child_result")
 	var returned = c.dictionary("Dictionary", values)
@@ -130,7 +139,7 @@ func p15BRG11Graph(actions []map[string]any) (*p15FTCursor, error) {
 		c.mark(name + "_payload")
 		var payload = c.payload("forms", args...)
 		c.mark(name + "_call")
-		observed[name] = p15ContainerReference(c.call(payload, name))
+		observed[name] = p15ContainerWhole{kind: 1, reference: c.call(payload, name)}
 	}
 	c.mark("literal")
 	p15BRG11ExternalAction(c, "Ocean")
@@ -145,16 +154,16 @@ func p15BRG11Graph(actions []map[string]any) (*p15FTCursor, error) {
 	observed["reference"] = p15ContainerReference(c.take("detect.text", "reference", map[string]any{"WFInput": p15SCAttachment(source)}, true))
 	c.mark("numeric_text")
 	var converted = c.take("number", "converted", map[string]any{"WFNumberActionNumber": "-5.125"}, true)
-	observed["converted"] = p15ContainerReference(converted)
+	observed["converted"] = p15ContainerNumberReference(converted)
 	c.mark("numeric_consumer")
-	observed["rounded"] = p15ContainerReference(c.take("round", "rounded", map[string]any{"WFInput": p15SCAttachment(converted), "WFRoundTo": "Integer", "WFRoundMode": "Normal"}, true))
+	observed["rounded"] = p15ContainerNumberReference(c.take("round", "rounded", map[string]any{"WFInput": p15SCAttachment(converted), "WFRoundTo": "Ones Place", "WFRoundMode": "Normal"}, true))
 	var dynamic = c.take("gettext", "dynamic", map[string]any{"WFTextActionText": "DYNAMIC"}, true)
 	c.mark("variadic")
-	observed["packed"] = p15ContainerReference(c.take("list", "packed", map[string]any{"WFItems": []any{
+	observed["packed"] = p15ContainerWhole{kind: 2, reference: c.take("list", "packed", map[string]any{"WFItems": []any{
 		map[string]any{"WFItemType": uint64(0), "WFValue": "FIRST"},
 		map[string]any{"WFItemType": uint64(0), "WFValue": p15SCRefToken(dynamic)},
 		map[string]any{"WFItemType": uint64(0), "WFValue": "LAST"},
-	}}, true))
+	}}, true)}
 	c.mark("observation")
 	var result = c.dictionary("Dictionary", observed)
 	c.mark("final_return")

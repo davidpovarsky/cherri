@@ -260,7 +260,7 @@ func appleSupplied(args []actionArgument, i int) bool {
 }
 
 func implicitBookMode(name string, args []actionArgument) bool {
-	return (name == "openBook" || name == "playAudiobook") && len(args) == 1 && appleSupplied(args, 0)
+	return (name == "openBook" || name == "playAudiobook") && len(args) == 1
 }
 
 func bookModeParameters(args []actionArgument) map[string]any {
@@ -337,15 +337,75 @@ func validateAppleFinderFilter(value any) (err error) {
 	return nil
 }
 
+func checkNilInput(name, missing string) {
+	if strings.HasPrefix(name, "send") || strings.HasPrefix(name, "delete") ||
+		strings.HasPrefix(name, "lorvexDelete") || strings.HasPrefix(name, "lorvexRemove") {
+		parserError(missing)
+	}
+	switch name {
+	case "removeEvents", "removeReminders", "removeFromAlbum", "removeContactDetail",
+		"removeWeatherLocation", "removeWorldClock", "removeTagsFromNotes",
+		"postToTumblr", "postToWordPress", "postToSharedAlbum", "uploadToImgur",
+		"forwardMailMessage", "replyToMailMessage", "requestPayment":
+		parserError(missing)
+	default:
+		parserWarning(name + ": " + missing + " Explicit nil leaves the input unset.")
+	}
+}
+
+func checkCompileTimeInputs(name string, args []actionArgument) {
+	requireText := func(i int) {
+		if i < len(args) && (args[i].valueType == Nil || isBundledSharingAsk(args[i])) {
+			parserError(fmt.Sprintf("%s needs compile-time text for argument %d", name, i+1))
+		}
+	}
+	switch name {
+	case "getFileFromFolder", "embedFile":
+		requireText(0)
+	case "labelFile":
+		requireText(1)
+	case "editEvent", "editReminder":
+		if appleSupplied(args, 1) {
+			requireText(1)
+		}
+	case "filterNotesNative":
+		if appleSupplied(args, 0) && isBundledSharingAsk(args[0]) {
+			if args[0].value.(varValue).descriptor != nil {
+				parserError("filterNotesNative filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported")
+			}
+			parserError("filterNotesNative filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported")
+		}
+	case "splitApps":
+
+		for i := 0; i < 2 && i < len(args); i++ {
+			if args[i].valueType == Nil {
+				parserError("splitApps requires two app identifiers")
+			}
+		}
+	}
+}
+
 func checkAppleCall(name string, args []actionArgument) {
+	checkCompileTimeInputs(name, args)
 	switch {
 	case name == "openBook" || name == "playAudiobook":
+		if len(args) == 0 {
+			parserError("Missing required 1st argument 'target'. Supply a target or select mostRecent.")
+		}
+		if len(args) == 1 && !appleSupplied(args, 0) {
+			checkNilInput(name, "Missing required 1st argument 'target'.")
+		}
+		if len(args) > 1 && !appleSupplied(args, 1) {
+			parserError("Books mode must be specific or mostRecent")
+		}
 		if appleSupplied(args, 1) {
 			mode, literal := args[1].value.(string)
 			if !literal || (mode == "specific") != appleSupplied(args, 0) {
 				parserError("Books requires a target for specific and no target for mostRecent")
 			}
 		}
+	case name == "searchShortcuts" && len(args) > 1 && !appleSupplied(args, 0):
+		parserError("Missing required 1st argument 'query' when specifying a folder.")
 	case name == "encodeVideo":
 		checkVideoSpeed(args)
 	case appleEntityFinder(name):
@@ -397,7 +457,32 @@ func measurementFamily(arg *actionArgument) string {
 	return family
 }
 
+func legacyVideoSpeed(args []actionArgument) bool {
+	if !appleSupplied(args, 4) {
+		return false
+	}
+	hasPreset := appleSupplied(args, 2)
+	if hasPreset && (args[2].value == "Custom" || args[2].value == "1.5X") {
+		return false
+	}
+	switch args[4].valueType {
+	case Variable:
+		return hasPreset
+	case String, RawString:
+		switch args[4].value {
+		case "0.5X", "Normal", "1.5X", "2X":
+			return hasPreset && args[2].value != args[4].value
+		}
+		return true
+	}
+	return false
+}
+
 func checkVideoSpeed(args []actionArgument) {
+	if legacyVideoSpeed(args) {
+		parserWarning("encodeVideo: preserving the original speed fields. Use a single preset or Custom with a positive number.")
+		return
+	}
 	var speed any
 	if appleSupplied(args, 2) {
 		speed = args[2].value
@@ -437,6 +522,16 @@ func checkVideoSpeed(args []actionArgument) {
 }
 
 func writeVideoSpeed(args []actionArgument, params map[string]any) {
+	if legacyVideoSpeed(args) {
+		if appleSupplied(args, 1) {
+			params["WFMediaSize"] = sharedParamValue(args[1], String)
+		}
+		if appleSupplied(args, 2) {
+			params["WFMediaCustomSpeed"] = sharedParamValue(args[2], String)
+		}
+		params["WFMediaSpeed"] = sharedParamValue(args[4], String)
+		return
+	}
 	if args[4].valueType == String || args[4].valueType == RawString || (args[4].valueType == Variable && !appleSupplied(args, 2)) {
 		params["WFMediaSpeed"] = sharedParamValue(args[4], String)
 		return
@@ -7594,7 +7689,7 @@ var sharedActions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var contactDetail = fmt.Sprint(getArgValue(args[1]))
+			var contactDetail = contactDetailText(args[1])
 			var contactDetailKey = strings.ReplaceAll(contactDetail, " ", "")
 			currentAction.definition.parameters = slices.Clone(currentAction.definition.parameters)
 			currentAction.definition.parameters[2].key = "WFContactContentItem" + contactDetailKey
@@ -7604,7 +7699,7 @@ var sharedActions = map[string]*actionDefinition{
 				"Mode": "Set",
 			}
 			if len(args) >= 3 {
-				contactDetail := fmt.Sprint(getArgValue(args[1]))
+				contactDetail := contactDetailText(args[1])
 				contactDetailKey := strings.ReplaceAll(contactDetail, " ", "")
 				if contactDetailKey != "" {
 					if args[2].valueType == Variable {

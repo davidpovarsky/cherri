@@ -16,7 +16,7 @@ The existing five positional collector arguments remain unchanged. Full
 documentation verification also supplies these explicit build artifacts:
 
     --documentation-index CherriApp/Resources/Documentation/documentation-index.json
-    --documentation-manifest ../skills/cherri-shortcuts/compatibility-manifest.json
+    --documentation-manifest .build/documentation-metadata.json
     --documentation-receipt .build/documentation-receipt.json
 
 The flags remain optional for unrelated runs. All three inputs are required
@@ -25,18 +25,18 @@ documentation-index.json, documentation-compatibility-manifest.json, and
 documentation-receipt.json. The record includes those three digests plus the
 bounded Xcode log and diagnostics digest, all with the same run ID.
 
-The receipt pins, four unique source path/hash pairs, bundle SHA256, section
+The receipt pins, five unique source path/hash pairs, bundle SHA256, section
 count, and migration count must agree with the actual bundle. The generator
 stdout receipt independently binds the source-file count, section count,
-byte length, and bundle SHA256. The manifest's compiler source commit may differ
-from the app implementation commit.
+byte length, and bundle SHA256. The metadata supplied under the existing manifest flag
+is generated from the compiler. Both commit fields must match the app checkout.
 
 ## Scope
 
 This adapter validates observed data and cannot establish Apple execution by
 itself. Formal intake additionally verifies the successful iOS Build run and
-checkout, and compares the supplied manifest bytes to the immutable Git object
-at that implementation commit. Website and installed Skill evidence remain
+checkout. It regenerates both references and the entire index from the Git
+objects at that commit, checking the metadata, page hashes and bundle bytes. Website and installed Skill evidence remain
 separate D03 obligations.
 
 The local Python tests deliberately use synthetic XCTest logs. They establish

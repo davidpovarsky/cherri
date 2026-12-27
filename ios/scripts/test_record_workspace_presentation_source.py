@@ -370,7 +370,8 @@ class WorkspacePresentationSourceTests(unittest.TestCase):
         # Derived job state is not a new dispatch choice or a new trigger.
         triggers = workflow.split("\nconcurrency:", 1)[0]
         self.assertNotIn("full_suite_verified_git:", triggers)
-        self.assertIn("on:\n  push:\n    branches:\n      - main\n  workflow_dispatch:", triggers)
+        self.assertIn("on:\n  push:\n    branches:\n      - main\n"
+                      "      - agent/cherri-p10r15-native-integrated-20261204\n  workflow_dispatch:", triggers)
         self.assertIn("group: ios-build-${{ github.event.pull_request.number || github.ref }}", workflow)
         self.assertIn("cancel-in-progress: true", workflow)
         self.assertIn("permissions:\n  actions: read\n  contents: read", workflow)
