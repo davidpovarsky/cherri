@@ -1501,7 +1501,6 @@ func parseFunctionsLegacy(actions []any) (map[string]*CanonicalFunction, []any) 
 				} else {
 					break
 				}
-				m++
 			}
 
 			paramUUID := fmt.Sprintf("PARAM-%s-%s", fnName, cleanParamName)

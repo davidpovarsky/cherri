@@ -1,5 +1,23 @@
 # Changes
 
+## 2026-12-27 — Keep accepted inputs and check typed native fields
+
+- Required-input checks had turned older explicit nils into errors. Warn
+  and leave those fields unset, including the original Books target and
+  3.0 repeat count. Preserve missing-argument errors, send and delete
+  safeguards and the original fields of conflicting text video presets.
+  Diagnose unusable compile-time inputs and empty 3.0 contact calls before
+  an unchecked string conversion or slice access can panic. Keep parser-only
+  loop tracking out of the historical 3.0 contact detail representation.
+- Exercise valid Books modes, Library filters, dynamic alarm limits and
+  Custom speeds in catalog checks. Keep invalid combinations covered.
+  Compile optional migration evidence through embedded error recovery.
+- Check separate Number outputs for zero and false in lists, numeric
+  dictionary references, whole containers and the native Ones Place alias.
+  Keep historical fixture authorities, source programs and event inventories.
+- Remove unreachable comparator code. Build the experimental plist bridge
+  on js/wasm with the supported byte-copy API, preserving native Date handling.
+
 ## 2026-12-27 — Join the repaired base with One
 
 - Overlapping repairs applied two Skill fixture pins and confused historical

@@ -14,6 +14,7 @@ import (
 // do not call production codecs or run a replacement Apple interpreter.
 type p15ContainerNumber string
 type p15ContainerReference map[string]any
+type p15ContainerNumberReference map[string]any
 
 func p15ContainerText(value string) map[string]any {
 	return map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{"string": value}}
@@ -33,6 +34,8 @@ func p15ContainerFieldValue(value any) (uint64, any) {
 		return 3, p15ContainerText(string(value))
 	case bool:
 		return 4, map[string]any{"WFSerializationType": "WFNumberSubstitutableState", "Value": value}
+	case p15ContainerNumberReference:
+		return 3, p15SCRefToken(value)
 	case p15ContainerReference:
 		return 0, map[string]any{"WFSerializationType": "WFTextTokenAttachment", "Value": map[string]any(value)}
 	case p15ContainerWhole:

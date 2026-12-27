@@ -3410,7 +3410,7 @@ var actions = map[string]*actionDefinition{
 			},
 		},
 		check: func(args []actionArgument, _ *actionDefinition) {
-			var contactDetail = fmt.Sprint(getArgValue(args[1]))
+			var contactDetail = contactDetailText(args[1])
 			var contactDetailKey = strings.ReplaceAll(contactDetail, " ", "")
 			currentAction.definition.parameters = slices.Clone(currentAction.definition.parameters)
 			currentAction.definition.parameters[2].key = "WFContactContentItem" + contactDetailKey
@@ -3420,7 +3420,7 @@ var actions = map[string]*actionDefinition{
 				"Mode": "Set",
 			}
 			if len(args) >= 3 {
-				contactDetail := fmt.Sprint(getArgValue(args[1]))
+				contactDetail := contactDetailText(args[1])
 				contactDetailKey := strings.ReplaceAll(contactDetail, " ", "")
 				if contactDetailKey != "" {
 					if args[2].valueType == Variable {

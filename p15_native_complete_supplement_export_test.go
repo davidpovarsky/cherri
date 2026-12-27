@@ -25,7 +25,8 @@ const p15NativeCompleteSupplementTriggerInputAuthorityProfile = "cherri-native-s
 const p15NativeCompleteSupplementSourceSymbolsAuthorityProfile = "cherri-native-supplement-source-symbols/1"
 const p15NativeCompleteSupplementVisualSourceMapsAuthorityProfile = "cherri-native-supplement-visual-source-maps/1"
 const p15NativeCompleteSupplementNavigationDebugAuthorityProfile = "cherri-native-supplement-navigation-debug/1"
-const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-analysis-warnings/1"
+const p15NativeCompleteSupplementAnalysisWarningsAuthorityProfile = "cherri-native-supplement-analysis-warnings/1"
+const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-typed-fields/1"
 const p15NativeCompleteSupplementInputPath = "tests/language-v2/rp26-partial-marker-inputs.json"
 const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1f118b0161e029ab337b6c8dbd8433"
 
@@ -98,10 +99,17 @@ var p15NativeCompleteSupplementNavigationDebugAuthorities = func() map[string]st
 
 // 489b9074 and 0670ec7b share analysis and report CLI warnings. Keep
 // navigation-era records separate from exports made with these sources.
-var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+var p15NativeCompleteSupplementAnalysisWarningsAuthorities = func() map[string]string {
 	var current = maps.Clone(p15NativeCompleteSupplementNavigationDebugAuthorities)
 	current["build_profile.go"] = "0148383e4ef2c330e3f0ca862b421e0bf8f661c172a91f76cc7fb528590e5f4d"
 	current["language_emit_adapter.go"] = "27b2e6b69c5e120520edf7a7bb371d973a48f0746d17810d6550a2cff6f6a83e"
+	return current
+}()
+
+// Keep the old literal-false oracle distinct from the Number-backed List.
+var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+	current := maps.Clone(p15NativeCompleteSupplementAnalysisWarningsAuthorities)
+	current["p15_typed_capture_acceptance_test.go"] = "631a531908031bdb6d4fa954a2f8199241e8e5cb0c10892c373420fc32b2fef6"
 	return current
 }()
 

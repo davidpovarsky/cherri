@@ -175,7 +175,11 @@ func generateActions() {
 				currentAction.embeddedAsset = tokenAction.embeddedAsset
 			}
 			if tokenAction.ident == "rawAction" && len(tokenAction.args) > 0 {
-				currentAction.definition.overrideIdentifier = getArgValue(tokenAction.args[0]).(string)
+				id, ok := getArgValue(tokenAction.args[0]).(string)
+				if !ok {
+					parserError("rawAction needs a compile-time action identifier")
+				}
+				currentAction.definition.overrideIdentifier = id
 			}
 			makeAction(tokenAction.args, &WFActionReference{})
 		case Repeat:

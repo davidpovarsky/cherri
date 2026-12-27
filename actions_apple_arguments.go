@@ -11,10 +11,10 @@ func appleSupplied(args []actionArgument, i int) bool {
 	return i < len(args) && args[i].valueType != Nil
 }
 
-// A pre-mode Books call with a target is the specific-target form. An
-// explicitly empty mode never selects the most recently opened item.
+// Only the one-argument spelling predates mode. A nil target leaves both
+// fields absent, and a supplied target selects specific.
 func implicitBookMode(name string, args []actionArgument) bool {
-	return (name == "openBook" || name == "playAudiobook") && len(args) == 1 && appleSupplied(args, 0)
+	return (name == "openBook" || name == "playAudiobook") && len(args) == 1
 }
 
 func bookModeParameters(args []actionArgument) map[string]any {
@@ -96,15 +96,80 @@ func validateAppleFinderFilter(value any) (err error) {
 	return nil
 }
 
+// Older programs use explicit nil to leave an input out of the plist.
+// Keep send and delete inputs mandatory, including provider-specific names.
+// Image background removal, for example, is a transform, not a deletion.
+func checkNilInput(name, missing string) {
+	if strings.HasPrefix(name, "send") || strings.HasPrefix(name, "delete") ||
+		strings.HasPrefix(name, "lorvexDelete") || strings.HasPrefix(name, "lorvexRemove") {
+		parserError(missing)
+	}
+	switch name {
+	case "removeEvents", "removeReminders", "removeFromAlbum", "removeContactDetail",
+		"removeWeatherLocation", "removeWorldClock", "removeTagsFromNotes",
+		"postToTumblr", "postToWordPress", "postToSharedAlbum", "uploadToImgur",
+		"forwardMailMessage", "replyToMailMessage", "requestPayment":
+		parserError(missing)
+	default:
+		parserWarning(name + ": " + missing + " Explicit nil leaves the input unset.")
+	}
+}
+
+// These encoders consume a concrete value during compilation. They cannot
+// defer that work to a prompt, and used to panic on nil or Ask.
+func checkCompileTimeInputs(name string, args []actionArgument) {
+	requireText := func(i int) {
+		if i < len(args) && (args[i].valueType == Nil || isBundledSharingAsk(args[i])) {
+			parserError(fmt.Sprintf("%s needs compile-time text for argument %d", name, i+1))
+		}
+	}
+	switch name {
+	case "getFileFromFolder", "embedFile":
+		requireText(0)
+	case "labelFile":
+		requireText(1)
+	case "editEvent", "editReminder":
+		if appleSupplied(args, 1) {
+			requireText(1)
+		}
+	case "filterNotesNative":
+		if appleSupplied(args, 0) && isBundledSharingAsk(args[0]) {
+			if args[0].value.(varValue).descriptor != nil {
+				parserError("filterNotesNative filter requires literal or directly bound immutable predicate metadata; runtime references and Ask are unsupported")
+			}
+			parserError("filterNotesNative filter requires literal or directly bound immutable predicate metadata; aliases and runtime values are unsupported")
+		}
+	case "splitApps":
+		// App references are supported, but nil is not an app identifier.
+		for i := 0; i < 2 && i < len(args); i++ {
+			if args[i].valueType == Nil {
+				parserError("splitApps requires two app identifiers")
+			}
+		}
+	}
+}
+
 func checkAppleCall(name string, args []actionArgument) {
+	checkCompileTimeInputs(name, args)
 	switch {
 	case name == "openBook" || name == "playAudiobook":
+		if len(args) == 0 {
+			parserError("Missing required 1st argument 'target'. Supply a target or select mostRecent.")
+		}
+		if len(args) == 1 && !appleSupplied(args, 0) {
+			checkNilInput(name, "Missing required 1st argument 'target'.")
+		}
+		if len(args) > 1 && !appleSupplied(args, 1) {
+			parserError("Books mode must be specific or mostRecent")
+		}
 		if appleSupplied(args, 1) {
 			mode, literal := args[1].value.(string)
 			if !literal || (mode == "specific") != appleSupplied(args, 0) {
 				parserError("Books requires a target for specific and no target for mostRecent")
 			}
 		}
+	case name == "searchShortcuts" && len(args) > 1 && !appleSupplied(args, 0):
+		parserError("Missing required 1st argument 'query' when specifying a folder.")
 	case name == "encodeVideo":
 		checkVideoSpeed(args)
 	case appleEntityFinder(name):
@@ -147,6 +212,11 @@ func checkTimerReference(arg actionArgument) {
 	}
 }
 
+// Both the argument check and the parameter builder must see the same detail.
+func contactDetailText(arg actionArgument) string {
+	return fmt.Sprint(getArgValue(arg))
+}
+
 func measurementFamily(arg *actionArgument) string {
 	family, _ := getArgValue(*arg).(string)
 	if family == "V Electric Resistance" {
@@ -156,7 +226,34 @@ func measurementFamily(arg *actionArgument) string {
 	return family
 }
 
+// Before Custom, slot three and the text in slot five were independent.
+// Retain both fields for older calls that cannot use the new single preset.
+func legacyVideoSpeed(args []actionArgument) bool {
+	if !appleSupplied(args, 4) {
+		return false
+	}
+	hasPreset := appleSupplied(args, 2)
+	if hasPreset && (args[2].value == "Custom" || args[2].value == "1.5X") {
+		return false
+	}
+	switch args[4].valueType {
+	case Variable:
+		return hasPreset
+	case String, RawString:
+		switch args[4].value {
+		case "0.5X", "Normal", "1.5X", "2X":
+			return hasPreset && args[2].value != args[4].value
+		}
+		return true
+	}
+	return false
+}
+
 func checkVideoSpeed(args []actionArgument) {
+	if legacyVideoSpeed(args) {
+		parserWarning("encodeVideo: preserving the original speed fields. Use a single preset or Custom with a positive number.")
+		return
+	}
 	var speed any
 	if appleSupplied(args, 2) {
 		speed = args[2].value
@@ -196,6 +293,16 @@ func checkVideoSpeed(args []actionArgument) {
 }
 
 func writeVideoSpeed(args []actionArgument, params map[string]any) {
+	if legacyVideoSpeed(args) {
+		if appleSupplied(args, 1) {
+			params["WFMediaSize"] = paramValue(args[1], String)
+		}
+		if appleSupplied(args, 2) {
+			params["WFMediaCustomSpeed"] = paramValue(args[2], String)
+		}
+		params["WFMediaSpeed"] = paramValue(args[4], String)
+		return
+	}
 	if args[4].valueType == String || args[4].valueType == RawString || (args[4].valueType == Variable && !appleSupplied(args, 2)) {
 		params["WFMediaSpeed"] = paramValue(args[4], String)
 		return

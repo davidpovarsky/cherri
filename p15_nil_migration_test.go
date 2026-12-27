@@ -125,7 +125,8 @@ func TestP15NilMigrationOptionalEvidence(t *testing.T) {
 					t.Fatal(diagnostic)
 				}
 			}
-			actions := compileDebugFixture(t, migrated, false)
+			// Embedded compilation converts parser exits into subtest failures.
+			actions := rp41MobilePreviewActions(t, migrated)
 			if err := p15NilClearOracle(actions, tc.binding); err != nil {
 				t.Fatal(err)
 			}

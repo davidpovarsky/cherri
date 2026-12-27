@@ -94,6 +94,9 @@ func checkAppleReview(t *testing.T, official string, categories map[string]strin
 			}
 			for _, source := range []string{
 				`deletePhotos(nil)`, `sendMessage(nil, "hello", false)`, `sendMessage(ShortcutInput, nil, false)`, `sendMessage(nil, nil, false)`,
+				`embedFile(nil)`, `rawAction(nil)`, `getFileFromFolder(nil, Ask)`, `labelFile(Ask, nil)`, `splitApps(nil, Ask)`,
+				`editEvent(nil, Ask)`, `editReminder(nil, Ask)`,
+				`openBook(Ask, "mostRecent")`, `playAudiobook(Ask, "mostRecent")`, `getAlarms("Library", Ask)`,
 				`openBook()`, `openBook(nil, "specific")`, `openBook(ShortcutInput, nil)`, `playAudiobook()`, `playAudiobook(nil, "specific")`,
 				`searchShortcuts()`, `searchShortcuts(nil, ShortcutInput)`,
 				`encodeVideo(ShortcutInput, nil, nil, false, 0)`, `encodeVideo(ShortcutInput, nil, "Custom")`,
@@ -111,6 +114,14 @@ func checkAppleReview(t *testing.T, official string, categories map[string]strin
 					t.Errorf("expected diagnostic for %s, got %v", source, err)
 				}
 			}
+			t.Run("dynamic alarm filter", func(t *testing.T) {
+				source := header("getAlarms") + `@dynVar = {"k":"v"}
+getAlarms("Library", @dynVar)
+`
+				if _, err := compile(source); err == nil || !strings.Contains(err.Error(), "compile-time dictionary or array") {
+					t.Errorf("expected finder predicate diagnostic, got %v", err)
+				}
+			})
 			t.Run("omitted native fields", func(t *testing.T) {
 				data, err := compile(header("runSelf") + "runSelf(nil)\ngetListItem(list(\"a\"), nil)\noutput(nil)\n")
 				if err != nil {
@@ -294,6 +305,10 @@ type appleReviewCase struct {
 
 func appleReviewExamples() []appleReviewCase {
 	cases := []appleReviewCase{
+		{source: `openBook(nil)`, keys: "AppIntentDescriptor UUID"},
+		{source: `playAudiobook(nil)`, keys: "AppIntentDescriptor UUID"},
+		{source: `encodeVideo(ShortcutInput, "640×480", "Normal", false, "2X")`, keys: "WFMedia WFMediaSize WFMediaSpeed WFMediaCustomSpeed WFMediaPreserveTransparency", values: map[string]any{"WFMediaSize": "640×480", "WFMediaSpeed": "2X", "WFMediaCustomSpeed": "Normal"}},
+		{source: `encodeVideo(ShortcutInput, nil, "2X", false, Ask)`, keys: "WFMedia WFMediaSpeed WFMediaCustomSpeed WFMediaPreserveTransparency", values: map[string]any{"WFMediaSpeed.WFSerializationType": "WFTextTokenString", "WFMediaCustomSpeed": "2X"}},
 		{source: `searchShortcuts("A")`, keys: "AppIntentDescriptor searchPhrase", values: map[string]any{"searchPhrase": "A"}, roundTrip: true},
 		{source: `searchShortcuts("A", nil)`, keys: "AppIntentDescriptor searchPhrase", values: map[string]any{"searchPhrase": "A"}},
 		{source: `getUpcomingEvents(2, "Specified Day")`, keys: "WFGetUpcomingItemCount WFDateSpecifier", values: map[string]any{"WFGetUpcomingItemCount": uint64(2), "WFDateSpecifier": "Specified Day"}},

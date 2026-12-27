@@ -143,7 +143,11 @@ func generateActions() {
 func setCurrentActionFromCall(call action) {
 	setCurrentAction(call.ident, actions[call.ident])
 	if call.ident == "rawAction" {
-		currentAction.definition.overrideIdentifier = call.args[0].value.(string)
+		id, ok := call.args[0].value.(string)
+		if !ok {
+			parserError("rawAction needs a compile-time action identifier")
+		}
+		currentAction.definition.overrideIdentifier = id
 	}
 }
 

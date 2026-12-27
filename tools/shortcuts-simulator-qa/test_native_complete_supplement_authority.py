@@ -25,7 +25,8 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
     def test_current_profile_preserves_the_complete_historical_authority_map(self):
         supplement.validate_authority_profile(self.value)
         self.assertEqual(self.value["schema"], "cherri-native-complete-supplement-fixture/2")
-        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-analysis-warnings/1")
+        self.assertEqual(self.value["sourceAuthorityProfile"], "cherri-native-supplement-typed-fields/1")
+        self.assertEqual(supplement.ANALYSIS_WARNINGS_AUTHORITY_PROFILE, "cherri-native-supplement-analysis-warnings/1")
         self.assertEqual(supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, "cherri-native-supplement-navigation-debug/1")
         self.assertEqual(supplement.VISUAL_SOURCE_MAPS_AUTHORITY_PROFILE,
                          "cherri-native-supplement-visual-source-maps/1")
@@ -54,17 +55,20 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
         current = copy.deepcopy(navigation)
         current["build_profile.go"] = "0148383e4ef2c330e3f0ca862b421e0bf8f661c172a91f76cc7fb528590e5f4d"
         current["language_emit_adapter.go"] = "27b2e6b69c5e120520edf7a7bb371d973a48f0746d17810d6550a2cff6f6a83e"
+        self.assertEqual(supplement.ANALYSIS_WARNINGS_AUTHORITIES, current)
+        current = copy.deepcopy(current)
+        current["p15_typed_capture_acceptance_test.go"] = "631a531908031bdb6d4fa954a2f8199241e8e5cb0c10892c373420fc32b2fef6"
         self.assertEqual(supplement.AUTHORITIES, current)
         differences = {key for key in supplement.HISTORICAL_AUTHORITIES
                        if supplement.HISTORICAL_AUTHORITIES[key] != supplement.AUTHORITIES[key]}
-        self.assertEqual(differences, {"build_profile.go", "language_emit_adapter.go"})
+        self.assertEqual(differences, {"build_profile.go", "language_emit_adapter.go", "p15_typed_capture_acceptance_test.go"})
         self.assertEqual(set(supplement.HISTORICAL_AUTHORITIES), set(supplement.AUTHORITIES))
         self.assertIsNot(supplement.HISTORICAL_AUTHORITIES, supplement.TRIGGER_INPUT_AUTHORITIES)
         self.assertIsNot(supplement.TRIGGER_INPUT_AUTHORITIES, supplement.AUTHORITIES)
         self.assertIsNot(supplement.HISTORICAL_AUTHORITIES, supplement.AUTHORITIES)
         self.assertIsNot(supplement.TRIGGER_INPUT_AUTHORITIES, supplement.SOURCE_SYMBOLS_AUTHORITIES)
         self.assertIsNot(supplement.SOURCE_SYMBOLS_AUTHORITIES, supplement.AUTHORITIES)
-        self.assertEqual({path for path in source_symbols if source_symbols[path] != current[path]},
+        self.assertEqual({path for path in source_symbols if source_symbols[path] != supplement.ANALYSIS_WARNINGS_AUTHORITIES[path]},
                          {"build_profile.go", "language_emit_adapter.go"})
 
     def test_previous_trigger_input_records_cannot_be_relabelled_as_current(self):
@@ -109,6 +113,9 @@ class SupplementAuthorityProfileTests(unittest.TestCase):
 
     def test_visual_and_navigation_records_cannot_be_relabelled_as_current(self):
         for profile, sources in (
+            (supplement.ANALYSIS_WARNINGS_AUTHORITY_PROFILE, supplement.ANALYSIS_WARNINGS_AUTHORITIES),
+            (supplement.ANALYSIS_WARNINGS_AUTHORITY_PROFILE, supplement.AUTHORITIES),
+            (supplement.AUTHORITY_PROFILE, supplement.ANALYSIS_WARNINGS_AUTHORITIES),
             (supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, supplement.NAVIGATION_DEBUG_AUTHORITIES),
             (supplement.NAVIGATION_DEBUG_AUTHORITY_PROFILE, supplement.AUTHORITIES),
             (supplement.AUTHORITY_PROFILE, supplement.NAVIGATION_DEBUG_AUTHORITIES),

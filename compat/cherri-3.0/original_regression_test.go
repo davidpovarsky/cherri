@@ -251,7 +251,7 @@ func TestProvablyInvalidOperands(t *testing.T) {
 	for _, s := range []string{"const x = 1 / 0", "const x = 2 / 0.0", "@x = 2\n@x /= 0", "const x = 2 / (0)"} {
 		rejectSource(t, s, "zero")
 	}
-	rejectSource(t, "repeat _ for nil {\noutput(\"ok\")\n}", "count")
+	warnAt(t, "repeat _ for nil {\noutput(\"ok\")\n}", "nil repeat count", "1:18")
 	compiledActions(t, "const denominator = 0\nif denominator == 0 {\nshow(\"Cannot divide\")\n} else {\nconst x = 24 / denominator\noutput(\"{x}\")\n}\n")
 }
 
@@ -285,17 +285,16 @@ func TestDuplicateLiteralKeys(t *testing.T) {
 `)
 }
 
-// The upstream fixture also omits the required getFile path. Exercise both
-// errors independently and keep the other nil forms in the zero-trip control.
+// Check both warnings at their original positions and retain the zero-trip control.
 func checkNilFixture(t *testing.T) {
 	t.Helper()
 	var fixture, err = os.ReadFile("tests/nil.cherri")
 	if err != nil {
 		t.Fatal(err)
 	}
-	rejectAt(t, string(fixture), "Missing required 1st argument 'path'", "3:21")
+	warnAt(t, string(fixture), "Missing required 1st argument 'path'", "3:21")
 	var source = strings.Replace(string(fixture), "getFile(nil)", `getFile("example")`, 1)
-	rejectAt(t, source, "A repeat count cannot be nil", "7:18")
+	warnAt(t, source, "nil repeat count", "7:18")
 	compiledActions(t, strings.Replace(source, "repeat n for nil", "repeat n for 0", 1))
 }
 
@@ -311,5 +310,25 @@ func warnAt(t *testing.T, src, message, location string) {
 	}
 	if info, err := os.Stat(strings.TrimSuffix(file, ".cherri") + unsignedEnd); err != nil || info.Size() == 0 {
 		t.Fatalf("no workflow: %v", err)
+	}
+}
+
+func TestNilCompatibilityCompileTimeInputs(t *testing.T) {
+	for _, name := range []string{"emailAddress", "phoneNumber"} {
+		rejectSource(t, name+"()", "requires at least one value")
+		compiledActions(t, name+"(Ask)\n")
+	}
+	for _, name := range []string{"hideApp", "hideAllApps", "killApp", "killAllApps", "quitApp", "quitAllApps"} {
+		rejectSource(t, name+"(nil)", "app identifier")
+		compiledActions(t, name+"(Ask)\n")
+	}
+}
+
+func TestNilCompatibilityContactDetail(t *testing.T) {
+	// Parser bookkeeping must not appear in the original unresolved detail.
+	arg := actionArgument{valueType: Variable, value: varValue{variableType: "Variable", valueType: Variable, value: Ask}}
+	want := "{VariablevariableAskfalsefalsefalse<nil><nil>}"
+	if got := strings.ReplaceAll(contactDetailText(arg), " ", ""); got != want {
+		t.Fatalf("contact detail %q, want %q", got, want)
 	}
 }
