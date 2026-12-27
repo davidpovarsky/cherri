@@ -409,6 +409,46 @@ func p15PaginateNativeLoopSnapshot(before []byte, legacy bool) ([]byte, error) {
 	if fmt.Sprintf("%x", sha256.Sum256(after)) != want {
 		return nil, fmt.Errorf("pagination numeric comparison delta changed")
 	}
+	// nextURL compares the untyped Get Dictionary Value result as text.
+	// Apply the typed If rule (6873bf7c) only to the frozen URL guards.
+	if rows[99]["WFWorkflowActionIdentifier"] != "is.workflow.actions.getvalueforkey" {
+		return nil, fmt.Errorf("historical next URL producer changed")
+	}
+	for _, guard := range []struct {
+		at, condition int
+		text          string
+	}{
+		{114, 99, " "}, {118, 99, "\t"}, {122, 99, "\n"}, {126, 99, "\r"},
+		{130, 99, "\\"}, {134, 99, "#"}, {138, 8, "https://example.invalid/"},
+		{141, 99, ":"}, {145, 99, "/"}, {149, 99, "?"}, {153, 99, "%"},
+		{157, 4, "."}, {161, 4, ".."},
+	} {
+		row := rows[guard.at]
+		params := debugParamMap(row["WFWorkflowActionParameters"])
+		input := debugParamMap(params["WFInput"])
+		token := debugParamMap(input["Variable"])
+		value := debugParamMap(token["Value"])
+		if row["WFWorkflowActionIdentifier"] != "is.workflow.actions.conditional" ||
+			params["WFCondition"] != float64(guard.condition) || params["WFConditionalActionString"] != guard.text ||
+			value["OutputUUID"] != "producer-99" || value["Aggrandizements"] != nil {
+			return nil, fmt.Errorf("historical URL guard changed at %d", guard.at)
+		}
+		value["Aggrandizements"] = []map[string]any{{
+			"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFStringContentItem",
+		}}
+	}
+	raw, err = json.MarshalIndent(rows, "", "  ")
+	if err != nil {
+		return nil, err
+	}
+	after = append(raw, '\n')
+	want = "0517991ade211fb1a60ab5c41e4ee72dfc9515e61becf6eca478331d878a950d"
+	if legacy {
+		want = "619934e9034de2bbfaa24b1f404686752594d1ece36c5052deef697516339272"
+	}
+	if fmt.Sprintf("%x", sha256.Sum256(after)) != want {
+		return nil, fmt.Errorf("pagination text comparison delta changed")
+	}
 	return after, nil
 }
 
@@ -419,9 +459,9 @@ func TestP15PaginateSelectionExactNativeGuard(t *testing.T) {
 		var group = b.begin(b.get("hasItems"), 5, 1, backend.OperandNumber)
 		b.end(group)
 		var exact = map[int]bool{1: true}
-		convertNumericConditions(b.actions, func(index int) bool {
-			return nativeCondition(b.actions, exact, index)
-		})
+		if err := finalizeComparisons(b.actions, exact, nil); err != nil {
+			t.Fatalf("%s comparison finalization: %v", prefix, err)
+		}
 		var input = b.actions[1].WFWorkflowActionParameters["WFInput"].(map[string]any)
 		var conversions = input["Variable"].(WFTextTokenAttachment).Value.Aggrandizements
 		if prefix == "authored" {
@@ -466,7 +506,7 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 			before, e = os.ReadFile(path)
 		} else {
 			frozen = true
-			// Apply the reviewed loop and numeric changes to the frozen graph.
+			// Apply the reviewed loop and typed comparison changes to the frozen graph.
 			// Capture writes still require an explicit external override.
 			var name = "default-v2-before.original.json.gz"
 			if legacy {
@@ -493,7 +533,7 @@ func TestP15PaginateSelectionDefaultSnapshot(t *testing.T) {
 			}
 		}
 		if !reflect.DeepEqual(append(raw, '\n'), before) {
-			t.Fatal("default native graph differs from the frozen source and reviewed loop and numeric changes")
+			t.Fatal("default native graph differs from the frozen source and reviewed loop and typed comparison changes")
 		}
 	}
 }

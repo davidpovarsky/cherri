@@ -31,8 +31,9 @@ type (
 type Date struct{ time.Time }
 
 type Dict struct {
-	keys   []string
-	values map[string]Value
+	keys          []string
+	values        map[string]Value
+	scalarPayload bool
 }
 
 type Quantity struct {

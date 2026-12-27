@@ -5,6 +5,28 @@ import (
 	"strings"
 )
 
+// V2 optionalPayload carries a scalar Number, Bool or Date through an
+// array field to avoid text conversion. A real list in the same slot keeps
+// its producer shape. Leave the native field and its contents unchanged.
+func (f *frame) optionalScalar(dict *Dict, raw any) bool {
+	items, ok := dict.values["value"].(List)
+	if !ok || len(items) != 1 || len(dict.keys) != 3 || dict.values["has_value"] != Text("1") {
+		return false
+	}
+	switch items[0].(type) {
+	case Number, Bool, Date:
+	default:
+		return false
+	}
+	for _, marker := range []string{"_cherri_optional_join_v1", "_cherri_optional_argument_v1", "_cherri_optional_result_v1", "_cherri_loop_result_cell_v1"} {
+		if dict.values[marker] == Text("1") {
+			ref, ok := substituted(raw)
+			return ok && !f.listInput(ref)
+		}
+	}
+	return false
+}
+
 // A native output token carries a sequence even for a scalar. Keep the
 // producer's collection boundary alongside that sequence through forwarding.
 func (f *frame) listInput(raw any) bool {

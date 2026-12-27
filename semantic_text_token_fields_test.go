@@ -9,6 +9,19 @@ import (
 	"howett.net/plist"
 )
 
+func TestSemanticTextTokenLiteralArgument(t *testing.T) {
+	def := actionDefinition{parameters: []parameterDefinition{{key: "WFOutput", validType: String}}}
+	for _, text := range []string{"FAIL", "", "a\n\"quoted\"\\", "123"} {
+		token := map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{"string": text}}
+		action := ShortcutAction{WFWorkflowActionIdentifier: "is.workflow.actions.output", WFWorkflowActionParameters: map[string]any{"WFOutput": token}}
+		var got strings.Builder
+		decompActionArguments(&got, &def, &action)
+		if got.String() != formatCherriDoubleQuotedString(text) {
+			t.Fatalf("literal %q became %q", text, got.String())
+		}
+	}
+}
+
 // Future keys are synthetic preservation boundaries, not claimed Apple-native
 // fields. A readable import must not discard them merely because known fields
 // in the same carrier can be rendered.

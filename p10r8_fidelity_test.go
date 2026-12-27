@@ -302,6 +302,8 @@ func TestP10R8_GlobalCompilerFixesAndDefaultsPreserved(t *testing.T) {
 	declSc := filepath.Join(dir, "declare_legacy.shortcut")
 	if out, err := exec.Command(bin, declSrc, "--legacy", "--skip-sign", "-o", declSc).CombinedOutput(); err != nil {
 		t.Fatalf("declare legacy compile failed: %v\n%s", err, string(out))
+	} else if !bytes.Contains(out, []byte("Assign @futureVar")) {
+		t.Fatalf("missing warning about the unassigned display value: %s", out)
 	}
 	declDoc, err := decodeShortcutRawMap(mustReadFile(t, declSc))
 	if err != nil {

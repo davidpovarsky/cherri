@@ -1,5 +1,83 @@
 # Changes
 
+## 2026-12-27 — Check the typed dispatcher and keep source anchors
+
+- Function navigation lost its anchor when the finalizer typed dispatcher
+  inputs. Predict those bytes with the same conversion when capturing the
+  prefix. Keep map identity, order, source range and full byte checks.
+- Require Text on the standard library's function-name lookup, including a
+  negative control deleting the conversion. Keep singleton fallback Lists
+  typed as Lists in the V2 defect test.
+
+## 2026-12-27 — Keep empty display values and nested self calls
+
+- A declared display value can be blank. Warn on the native Show Result
+  Text field. Preserve the link without a synthetic write, all other raw
+  reads, explicit workflow output checks and send or delete protections.
+  Upstream parser.go has to defer raw dictionary checks until the identifier
+  is resolved. Recheck these paths after any argument collector update.
+- The upstream decompile.go import hook also distinguishes nested self calls
+  with omitted WFInput from flat self flags. Recheck the official shortcuts
+  fixture after upstream updates. Keep runSelf(nil) distinct from runSelf().
+- Record the self and Books import rules in docs/fork-action-provenance.json.
+
+## 2026-12-27 — Bind QA to the joined declarations and graph checks
+
+- Six effective declaration hashes described the pre-review adapter. Pin
+  the optional output and index, finder enums, media speed, Notes and
+  Weather results. Preserve all original source hashes and mutation tests.
+- The native fixtures still pinned pre-comparison graph oracles. Update the
+  typed-default oracle digest and add a distinct supplement profile for
+  typed dispatcher comparisons and installed-name reporting. Keep previous
+  profiles, full source cases, strict receipts and rejection of relabeling.
+
+## 2026-12-27 — Preserve literal output and historical Books imports
+
+- The comparison fixture's literal FAIL token became an identifier. Pass
+  attachment-free text arguments through ordinary string quoting. Keep
+  attached tokens intact. Include the new iPad fixture's safeguard and
+  reject future omissions in the kit test.
+- Older native Books targets without mode fell back to rawAction. Match
+  the historical single argument on a local definition. Check the original
+  document losslessly and require exactly the documented specific mode
+  addition on semantic recompile. Keep authored mode checks unchanged.
+- Upstream decompile.go owns the two unavoidable hooks before required
+  parameter checks and argument rendering. After upstream updates recheck
+  typed Books imports, token quoting and the entire iPad fixture round trip.
+
+## 2026-12-27 — Distinguish V2 optional payloads from loop lists
+
+- Debug interpreted the internal array wrapping one Number, Bool or Date
+  as an authored list. Retain the source shape in marked V2 carriers. Keep
+  the native field intact, preserve real singleton lists and assert the
+  exact list and element type for single-iteration Repeat Results.
+
+## 2026-12-27 — Check numeric conversions in the lazy Boolean fixture
+
+- The S01/F01 graph oracle rejected typed If Result comparisons. Require
+  exactly one Number conversion for results and their variable aliases,
+  leave Number seeds uncast and reject a mutation removing the conversion.
+
+## 2026-12-27 — Preserve merge reports across compiler diagnostics
+
+- The merge command mixed source warnings into JSON and could exit on a
+  missing delete target before identifying the failed input. Route source
+  diagnostics to stderr during CLI loading and recover compiler errors at
+  the loader boundary. Keep the deletion refusal, the warning on explicit
+  nil and one complete report on stdout. Check both Legacy and V2 in child
+  processes, including their status codes.
+
+## 2026-12-27 — Exercise pagination through the shared If finalizer
+
+- The frozen pagination expectations predated typed text comparisons.
+  Derive the thirteen nextURL text conversions from the dictionary lookup
+  and the guards in paginate_macro.go. Preserve every earlier digest and
+  require byte equality for both new graphs without rewriting actual output.
+- The exact-native pagination test called the removed numeric-only pass,
+  blocking root vet and test builds after the comparison merge. Invoke the
+  production finalizer and require success. Keep the single Number conversion
+  on macro guards, untouched authored inputs and both pinned graphs.
+
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn

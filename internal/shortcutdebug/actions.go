@@ -703,8 +703,12 @@ func doGetValue(e *engine, a Action, f *frame) ([]Value, error) {
 		// Preserve a field's outer type before dictionaryValue flattens the sequence.
 		if len(items) == 1 {
 			if dict, ok := dictOf(items[0]); ok {
-				value, _ := dict.lookup(textOf(single(key)))
+				field := textOf(single(key))
+				value, _ := dict.lookup(field)
 				_, f.fieldList = value.(List)
+				if field == "value" && dict.scalarPayload {
+					f.fieldList = false
+				}
 			}
 		}
 		return e.dictionaryValue(items, textOf(single(key))), nil

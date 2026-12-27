@@ -26,7 +26,8 @@ const p15NativeCompleteSupplementSourceSymbolsAuthorityProfile = "cherri-native-
 const p15NativeCompleteSupplementVisualSourceMapsAuthorityProfile = "cherri-native-supplement-visual-source-maps/1"
 const p15NativeCompleteSupplementNavigationDebugAuthorityProfile = "cherri-native-supplement-navigation-debug/1"
 const p15NativeCompleteSupplementAnalysisWarningsAuthorityProfile = "cherri-native-supplement-analysis-warnings/1"
-const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-typed-fields/1"
+const p15NativeCompleteSupplementTypedFieldsAuthorityProfile = "cherri-native-supplement-typed-fields/1"
+const p15NativeCompleteSupplementAuthorityProfile = "cherri-native-supplement-typed-comparisons/1"
 const p15NativeCompleteSupplementInputPath = "tests/language-v2/rp26-partial-marker-inputs.json"
 const p15NativeCompleteSupplementInputSHA = "daaf59cfe0961598548c8d6f7756cd9adb1f118b0161e029ab337b6c8dbd8433"
 
@@ -107,9 +108,19 @@ var p15NativeCompleteSupplementAnalysisWarningsAuthorities = func() map[string]s
 }()
 
 // Keep the old literal-false oracle distinct from the Number-backed List.
-var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+var p15NativeCompleteSupplementTypedFieldsAuthorities = func() map[string]string {
 	current := maps.Clone(p15NativeCompleteSupplementAnalysisWarningsAuthorities)
 	current["p15_typed_capture_acceptance_test.go"] = "631a531908031bdb6d4fa954a2f8199241e8e5cb0c10892c373420fc32b2fef6"
+	return current
+}()
+
+// Typed dispatcher guards change both graph oracles. The emitter now
+// reports the installed filename. Bind all three changes to fresh exports.
+var p15NativeCompleteSupplementAuthorities = func() map[string]string {
+	current := maps.Clone(p15NativeCompleteSupplementTypedFieldsAuthorities)
+	current["language_emit_adapter.go"] = "ad55fcc92d9c4640e546b9d528188cf702e54171b9ba6ed9169efc8052a56e33"
+	current["p15_combined_value_blocks_test.go"] = "f961a6f6d46a3595bad951a8637574dc7014c1e3f73b2e2b62ca44e3b6033ba9"
+	current["p15_function_transport_strict_oracle_test.go"] = "b52e15d1a82f5a3fe62b9a41743dff874d3a2261edc37e1367e69e88b2a613d7"
 	return current
 }()
 
