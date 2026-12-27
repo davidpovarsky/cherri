@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- The synthetic propagation test could leave an extra callable in the canonical snapshot. Run its scenarios in a child process and check propagation followed by core parity in that order. Keep the exact ID comparison on all surfaces.
+- SEM23 lost its Legacy actions when the reverse registry initialized on first use. Initialize the registry before loading the test catalog and verify SEM23 in a fresh process so the test stays independent of SEM22.
 - The native runner could launch a stale or substituted test bundle. Require a new or rewritten runfile at build completion and verify its path and digest through launch and return. Keep exact selectors, language defaults, override checks and appearance restoration.
 - The workspace test alias omitted the Swift file defining CherriNativeUICell. Include it in the alias so the workspace tests resolve the same language and appearance helper as the ordinary test target.
 - Bridge tests left group duplication and nested parameter editing untested in the app. Add English duplication and Hebrew reopen and edit scenarios to CherriUITests. Create a fresh document, preserve exact source through Undo and Redo, and rebuild the native preview.

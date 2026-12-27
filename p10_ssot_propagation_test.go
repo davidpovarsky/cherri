@@ -178,12 +178,45 @@ func TestP10_ActionEmitterOwnershipAndQuarantine(t *testing.T) {
 	}
 }
 
+func runRegistryTestsInOrder(t *testing.T, names ...string) {
+	t.Helper()
+	var binary, err = os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cmd = exec.Command(binary, "-test.v", "-test.run=^("+strings.Join(names, "|")+")$")
+	cmd.Env = append(os.Environ(), "CHERRI_REGISTRY_TEST_CHILD="+strings.Join(names, ","))
+	var out, runErr = cmd.CombinedOutput()
+	if runErr != nil {
+		t.Fatalf("cold registry tests: %v\n%s", runErr, out)
+	}
+	var remaining = string(out)
+	for _, name := range names {
+		var _, after, found = strings.Cut(remaining, "--- PASS: "+name+" ")
+		if !found {
+			t.Fatalf("expected %v to pass in order:\n%s", names, out)
+		}
+		remaining = after
+	}
+}
+
+func TestP10PropagationThenCoreParity(t *testing.T) {
+	runRegistryTestsInOrder(t, "TestP10_AutomaticActionPropagation_Scenarios1To4", "TestP10R9_CoreParityAcrossAllSurfaces")
+}
+
 // TestP10_AutomaticActionPropagation_Scenarios1To4 verifies end-to-end propagation across:
 // - Scenario 1: Synthetic declarative action -> CLI catalog, Schema Registry, Mobile Bridge, Legacy compile, V2 compile, Decompiler round-trip.
 // - Scenario 2: Modified optional parameter propagation across Legacy and V2.
 // - Scenario 3: Shared custom handler action in actions_std.go style invoked identically by Legacy and V2.
 // - Scenario 4: Negative tests (unknown action in V2 fails closed, invalid enum fails closed).
 func TestP10_AutomaticActionPropagation_Scenarios1To4(t *testing.T) {
+	// First use can snapshot the synthetic baseline into both process-wide registries.
+	// Removing the temporary definitions afterwards cannot undo those snapshots.
+	if os.Getenv("CHERRI_REGISTRY_TEST_CHILD") != t.Name() {
+		runRegistryTestsInOrder(t, t.Name())
+		return
+	}
+
 	resetParser()
 	markBuiltins()
 	defineRawAction()
