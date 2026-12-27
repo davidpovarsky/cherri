@@ -87,3 +87,14 @@ A presence test would treat zero as present and lose the false branch. Changing 
 to native text equality would lose case sensitivity. For untyped Date inputs require a
 conversion in source because the Number evidence does not establish a Date wire format.
 Keep native imports intact and warn about the affected If.
+
+## 2026-12-27 — Comparison evidence and source compatibility
+
+The iPad stopped on dictionary equality against 1 before it reached greater than.
+Apple’s macOS 27.3.1 engine stopped on untyped dictionary and list reads with
+Text and Number operands. Matching reference coercions worked there. Extend
+them to other untyped producers while preserving raw imports. These extensions
+and the iPad result with coercion are unverified. Supersede the Date requirement
+above with a warning. The Mac date-after test stopped, but its operand format
+and answer are unverified. Unary Boolean tests also stay advisory to preserve
+programs accepted by the live compiler.

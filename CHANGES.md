@@ -2,8 +2,10 @@
 
 ## 2026-12-27 — Give If a typed comparison input
 
-- An iPad stopped at a numeric If on an untyped dictionary value. Guard both comparison modes. The exact Text helper returned 1 or 0 through If Result, which lost the native Number type. Coerce the consuming reference in the shared compiler pass, including Boolean comparisons, list reads, loop items and aliases. Preserve case sensitivity, evaluation order, direct Number inputs and the original native graph on import. Warn about unsafe native conditions.
-- Reject untyped Date and unary Boolean tests with a conversion hint. The simulator now stops at the offending If for untyped operands, missing bounds and missing text values. Keep presence checks and unary native Boolean predicates valid.
+- **Observed on one iPad.** Action 25 compared the untyped Get Dictionary Value output `ok` with 1 (`WFCondition` 4, `WFNumberValue` 1). The editor showed an empty comparison value and the run stopped asking for a value for each parameter. It never reached action 27 (`toolCount > 0`).
+- **Observed in Apple’s macOS 27.3.1 engine.** Untyped dictionary reads and list items stopped on the tested comparisons (is, is not, contains, begins with, greater than, between and date after). Both presence tests worked. `WFStringContentItem` and `WFNumberContentItem` fixed the tested Text and Number comparisons. Get Text compared with a number silently returned No for `"1" == 1`. Warn about this mismatch.
+- **Inferred coverage.** Apply the matching Text or Number coercion to the consuming reference, including Choose from List, Repeat Item, Run Shortcut, aliases and the exact Text helper’s If Result. Extend Text handling to does not contain and ends with. These extensions and the iPad fixes still need verification. Keep case sensitivity, evaluation order, presence tests and typed inputs intact.
+- Warn and preserve untyped Date comparisons and unary Boolean tests. The Mac Date test stopped, but the operand format and result remain unverified. Unary Boolean failures are unproven. Preserve native imports and conversions byte-for-byte at the comparison and warn about risks. The simulator stops at unsafe untyped Text and Number comparisons, missing bounds and missing required text operands.
 
 ## 2026-12-27 — Say when the file name differs from the shortcut name
 

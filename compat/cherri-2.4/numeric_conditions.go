@@ -1,11 +1,12 @@
 package main
 
-import "strings"
+import (
+	"fmt"
+	"os"
+	"strings"
+)
 
-// convertNumericConditions gives every numeric condition a value that Apple
-// reads as a number. Without the conversion, "x != 4" is true for x = 4 when x
-// came through Get Variable, and "x > 4" stops the Shortcut. A value that is
-// already converted stays as it is.
+// Apply the same input conversions as the current compiler.
 func convertNumericConditions(actions []ShortcutAction) {
 	var types = FindNumberTypes(typedActions(actions), readNumberReference)
 	for index := range actions {
@@ -13,7 +14,27 @@ func convertNumericConditions(actions []ShortcutAction) {
 		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
 			continue
 		}
-		if converted, changed := convertNumericCondition(types, action.WFWorkflowActionParameters); changed {
+		params := action.WFWorkflowActionParameters
+		check := func(input any, code int, date, other bool) {
+			if warning := types.PredicateWarning(input, code, date, other); warning != "" {
+				fmt.Fprintf(os.Stderr, "Warning [W_CONDITION_INPUT]: If (action %d): %s\n", index+1, warning)
+			}
+		}
+		if input, ok := params["WFInput"].(WFInputVariable); ok {
+			code, _ := params["WFCondition"].(int)
+			check(input.Variable, code, params["WFDate"] != nil || params["WFDuration"] != nil,
+				params["WFNumberValue"] != nil || params["WFConditionalActionString"] != nil)
+		}
+		if table, ok := params["WFConditions"].(WFContentPredicateTableTemplate); ok {
+			for _, row := range table.Value.WFActionParameterFilterTemplates {
+				check(row.WFInput.Variable, row.WFCondition, row.WFDate != nil || row.WFDuration != nil,
+					row.WFNumberValue != nil || row.WFConditionalActionString != nil)
+			}
+		}
+		warn := func(message string) {
+			fmt.Fprintf(os.Stderr, "Warning [W_TEXT_NUMBER]: If (action %d): %s\n", index+1, message)
+		}
+		if converted, changed := convertComparisonCondition(types, params, warn); changed {
 			action.WFWorkflowActionParameters = converted.(map[string]any)
 		}
 	}
@@ -127,9 +148,9 @@ func conversionName(kind, class string) string {
 	return "property"
 }
 
-// convertNumericCondition copies what it changes, because the same parameters
+// convertComparisonCondition copies what it changes, because the same parameters
 // can belong to more than one action.
-func convertNumericCondition(types *NumberTypes, raw any) (any, bool) {
+func convertComparisonCondition(types *NumberTypes, raw any, warn func(string)) (any, bool) {
 	switch value := raw.(type) {
 	case map[string]any:
 		var copied = make(map[string]any, len(value))
@@ -137,11 +158,11 @@ func convertNumericCondition(types *NumberTypes, raw any) (any, bool) {
 			copied[key] = item
 		}
 		var changed bool
-		if value["WFNumberValue"] != nil && value["WFConditionalActionString"] == nil && value["WFDate"] == nil {
-			copied["WFInput"], changed = convertNumericInput(types, value["WFInput"])
+		if value["WFDate"] == nil && value["WFDuration"] == nil && value["WFInput"] != nil {
+			copied["WFInput"], changed = convertComparisonInput(types, value["WFInput"], value["WFCondition"], value["WFNumberValue"], value["WFConditionalActionString"], warn)
 		}
 		for _, key := range []string{"WFConditions", "Value", "WFActionParameterFilterTemplates"} {
-			if child, found := convertNumericCondition(types, value[key]); found {
+			if child, found := convertComparisonCondition(types, value[key], warn); found {
 				copied[key], changed = child, true
 			}
 		}
@@ -152,7 +173,7 @@ func convertNumericCondition(types *NumberTypes, raw any) (any, bool) {
 		var copied = append([]any(nil), value...)
 		var changed bool
 		for index, item := range value {
-			if child, found := convertNumericCondition(types, item); found {
+			if child, found := convertComparisonCondition(types, item, warn); found {
 				copied[index], changed = child, true
 			}
 		}
@@ -160,7 +181,7 @@ func convertNumericCondition(types *NumberTypes, raw any) (any, bool) {
 			return copied, true
 		}
 	case WFContentPredicateTableTemplate:
-		if child, found := convertNumericCondition(types, value.Value); found {
+		if child, found := convertComparisonCondition(types, value.Value, warn); found {
 			value.Value = child.(WFConditionValue)
 			return value, true
 		}
@@ -168,10 +189,10 @@ func convertNumericCondition(types *NumberTypes, raw any) (any, bool) {
 		var copied = append([]WFConditionParam(nil), value.WFActionParameterFilterTemplates...)
 		var changed bool
 		for index, row := range copied {
-			if row.WFNumberValue == nil || row.WFConditionalActionString != nil || row.WFDate != nil {
+			if row.WFDuration != nil || row.WFDate != nil {
 				continue
 			}
-			if input, found := convertNumericInput(types, row.WFInput); found {
+			if input, found := convertComparisonInput(types, row.WFInput, row.WFCondition, row.WFNumberValue, row.WFConditionalActionString, warn); found {
 				copied[index].WFInput, changed = input.(WFInputVariable), true
 			}
 		}
@@ -183,44 +204,58 @@ func convertNumericCondition(types *NumberTypes, raw any) (any, bool) {
 	return raw, false
 }
 
-func convertNumericInput(types *NumberTypes, raw any) (any, bool) {
+func convertComparisonInput(types *NumberTypes, raw, code, number, text any, warn func(string)) (any, bool) {
+	class := func(token any) string {
+		switch {
+		case number != nil && text == nil && types.LosesNumber(token):
+			if message := types.NumberWarning(token); message != "" {
+				warn(message)
+			}
+			return "WFNumberContentItem"
+		case text != nil && number == nil && types.NeedsText(token, code):
+			return "WFStringContentItem"
+		}
+		return ""
+	}
 	switch input := raw.(type) {
 	case WFInputVariable:
-		if types.LosesNumber(input.Variable) {
-			input.Variable = convertToNumber(input.Variable).(WFTextTokenAttachment)
+		if target := class(input.Variable); target != "" {
+			input.Variable = coerceComparisonInput(input.Variable, target).(WFTextTokenAttachment)
 			return input, true
 		}
 	case map[string]any:
-		if input["Type"] == "Variable" && types.LosesNumber(input["Variable"]) {
-			return map[string]any{"Type": "Variable", "Variable": convertToNumber(input["Variable"])}, true
+		if input["Type"] == "Variable" {
+			if target := class(input["Variable"]); target != "" {
+				return map[string]any{"Type": "Variable", "Variable": coerceComparisonInput(input["Variable"], target)}, true
+			}
 		}
 	}
 	return raw, false
 }
 
-func convertToNumber(raw any) any {
-	var number = Aggrandizement{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: "WFNumberContentItem"}
+func coerceComparisonInput(raw any, class string) any {
+	var cast = Aggrandizement{Type: "WFCoercionVariableAggrandizement", CoercionItemClass: class}
 	switch token := raw.(type) {
 	case WFTextTokenAttachment:
-		token.Value.Aggrandizements = append(append([]Aggrandizement(nil), token.Value.Aggrandizements...), number)
+		token.Value.Aggrandizements = append(append([]Aggrandizement(nil), token.Value.Aggrandizements...), cast)
 		return token
 	case *WFTextTokenAttachment:
-		var copied = convertToNumber(*token).(WFTextTokenAttachment)
+		var copied = coerceComparisonInput(*token, class).(WFTextTokenAttachment)
 		return &copied
 	case map[string]any:
 		var copied = map[string]any{"WFSerializationType": token["WFSerializationType"]}
 		if value, isValue := token["Value"].(Value); isValue {
-			copied["Value"] = convertToNumber(WFTextTokenAttachment{Value: value}).(WFTextTokenAttachment).Value
+			copied["Value"] = coerceComparisonInput(WFTextTokenAttachment{Value: value}, class).(WFTextTokenAttachment).Value
 			return copied
 		}
 		var body = map[string]any{}
 		for key, item := range token["Value"].(map[string]any) {
 			body[key] = item
 		}
-		var native = map[string]any{"Type": number.Type, "CoercionItemClass": number.CoercionItemClass}
+		var native = map[string]any{"Type": cast.Type, "CoercionItemClass": cast.CoercionItemClass}
 		switch list := body["Aggrandizements"].(type) {
 		case []Aggrandizement:
-			body["Aggrandizements"] = append(append([]Aggrandizement(nil), list...), number)
+			body["Aggrandizements"] = append(append([]Aggrandizement(nil), list...), cast)
 		case []map[string]any:
 			body["Aggrandizements"] = append(append([]map[string]any(nil), list...), native)
 		case []any:

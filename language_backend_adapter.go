@@ -1191,7 +1191,7 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	s.shortcut.WFWorkflowActions = withEvents
 	s.exactActionParams = debugReindexExactActions(s.exactActionParams, positions)
 	// After the debug events, whose own conditions need the same conversion.
-	if err := finalizeComparisons(s.shortcut.WFWorkflowActions, s.exactActionParams); err != nil {
+	if err := finalizeComparisons(s.shortcut.WFWorkflowActions, s.exactActionParams, s.rawWorkflow); err != nil {
 		return nil, err
 	}
 	if err := s.finalizeImportQuestions(); err != nil {

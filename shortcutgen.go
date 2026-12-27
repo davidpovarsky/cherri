@@ -94,7 +94,7 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	shortcut.WFWorkflowActions = withEvents
 	exactActionParamsPresence = debugReindexExactActions(exactActionParamsPresence, positions)
 	// After the debug events, which check their own actions and need the same conversion.
-	if err := finalizeComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence); err != nil {
+	if err := finalizeComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence, importedWorkflowHeader); err != nil {
 		exit(err.Error())
 	}
 	if positions != nil {
