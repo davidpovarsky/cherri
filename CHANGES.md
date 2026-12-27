@@ -28,6 +28,18 @@
   Test the required path, nil count and zero-trip control separately. Keep
   regression assertions on field types, keys, values, UUIDs and positions.
 
+## 2026-12-27 — One syntax and explicit edition selection
+
+- Identical Cherri text can have different meanings across editions. Resolve
+  file and project entries and --edition before dispatch. Preserve unmarked
+  commands, reject conflicts and include the edition in module analysis keys.
+- Add the One specification, scanner, recovering syntax tree and formatter.
+  Preserve original spans, comments, decoded strings and argument order.
+  Keep syntax-only checks distinct from semantic validation. Compiling or
+  debugging One must fail before writing a Shortcut until lowering is ready.
+- Exercise the grammar, hostile cases and workflows with independent syntax
+  expectations. Keep the shared catalog and compatibility parsers intact.
+
 ## 2026-12-27 — Original Cherri 3.0 compiler
 
 - Action declarations could erase the next line. Stop at the declaration

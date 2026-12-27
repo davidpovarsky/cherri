@@ -1,0 +1,252 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"slices"
+	"strings"
+
+	"github.com/electrikmilk/args-parser"
+	"github.com/electrikmilk/cherri/internal/language/edition"
+	"github.com/electrikmilk/cherri/internal/language/source"
+	"github.com/electrikmilk/cherri/internal/language/syntax/one"
+)
+
+func init() {
+	args.Register(args.Argument{Name: "edition", ExpectsValue: true, Description: "Select one, original-3, legacy or v2 for a source file."})
+}
+
+type editionRequest struct {
+	command, path string
+	argv          []string
+	id            edition.ID
+}
+
+func selectEdition(argv []string) (editionRequest, error) {
+	var r editionRequest
+	var flags, modes []edition.ID
+	for i := 0; i < len(argv); i++ {
+		var arg = argv[i]
+		key, v, has := strings.Cut(arg, "=")
+		if key == "--edition" {
+			if !has && i+1 < len(argv) && !strings.HasPrefix(argv[i+1], "--") {
+				i++
+				v = argv[i]
+			}
+			flags = append(flags, edition.ID(v))
+			continue
+		}
+		switch key {
+		case "--legacy", "-legacy":
+			modes = append(modes, edition.Legacy)
+		case "--mode", "-mode":
+			if !has && i+1 < len(argv) && !strings.HasPrefix(argv[i+1], "--") {
+				i++
+				v = argv[i]
+			}
+			v = strings.ToLower(strings.TrimSpace(v))
+			if v != "v2" && v != "legacy" {
+				v = "--mode=" + v
+			}
+			modes = append(modes, edition.ID(v))
+			continue
+		case "--compiler":
+			switch v {
+			case "upstream-3.0":
+				modes = append(modes, edition.Original)
+			case "v2":
+				modes = append(modes, edition.V2)
+			default:
+				modes = append(modes, edition.ID("--compiler="+v))
+			}
+			continue
+		case "--format", "--check", "-format", "-check":
+			if has && v != "" && r.command == "" {
+				r.command = strings.TrimLeft(key, "-")
+				r.path = v
+			}
+		case "--output", "-o", "--signing-server":
+			if !has && i+1 < len(argv) && !strings.HasPrefix(argv[i+1], "--") {
+				r.argv = append(r.argv, arg, argv[i+1])
+				i++
+				continue
+			}
+		}
+		if !strings.HasPrefix(arg, "-") && r.path == "" {
+			if r.command == "" {
+				switch arg {
+				case "check", "format", "fmt", "debug", "compile", "build", "migrate":
+					r.command = arg
+				default:
+					if strings.HasSuffix(arg, ".cherri") {
+						r.command = "compile"
+						r.path = arg
+					} else {
+						r.command = "unsupported"
+					}
+				}
+			} else if r.command != "unsupported" {
+				r.path = arg
+			}
+		}
+		r.argv = append(r.argv, arg)
+	}
+	if !strings.HasSuffix(r.path, ".cherri") && len(flags) == 0 {
+		return r, nil
+	}
+	id, err := edition.Resolve(r.path, flags...)
+	if err != nil || id == "" {
+		return r, err
+	}
+	if r.path == "" || !strings.HasSuffix(r.path, ".cherri") {
+		return r, fmt.Errorf("--edition requires a .cherri source file")
+	}
+	for _, mode := range modes {
+		if _, err = id.With(mode); err != nil {
+			return r, err
+		}
+	}
+	r.id = id
+	return r, nil
+}
+
+func handleEditionCLI() bool {
+	var argv = os.Args[1:]
+	var preflight = len(argv) > 0 && argv[0] == "--check-edition"
+	if preflight {
+		argv = argv[1:]
+	}
+	r, err := selectEdition(argv)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "Edition:", err)
+		os.Exit(2)
+	}
+	if preflight {
+		return true
+	}
+	if r.id == "" {
+		return false
+	}
+	if r.id == edition.One {
+		if err := r.runOne(); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return true
+	}
+	if args.Using("mode") {
+		args.Args["mode"] = string(r.id)
+	}
+	if r.command == "build" {
+		r.argv[slices.Index(r.argv, "build")] = "compile"
+	}
+	switch r.id {
+	case edition.Original:
+		if r.command != "compile" && r.command != "build" || args.Using("require-authored-workflow") {
+			fmt.Fprintln(os.Stderr, "original-3 supports direct compilation without V2 verification only")
+			os.Exit(2)
+		}
+		return runOriginal(r)
+	case edition.Legacy:
+		if r.command != "compile" && r.command != "build" && r.command != "debug" {
+			fmt.Fprintln(os.Stderr, "Use compile or debug with the legacy edition.")
+			os.Exit(2)
+		}
+		args.Args["legacy"] = ""
+		if r.command == "debug" && !slices.Contains(r.argv, "--legacy") {
+			r.argv = append(r.argv, "--legacy")
+		}
+	}
+	// Only marked compatibility requests reach here. The original handlers own all output policies.
+	os.Args = append([]string{os.Args[0]}, r.argv...)
+	return false
+}
+
+func runOriginal(r editionRequest) bool {
+	exe, err := os.Executable()
+	if err == nil {
+		var argv = []string{r.path}
+		for _, arg := range r.argv {
+			if arg != r.path && arg != "compile" {
+				argv = append(argv, arg)
+			}
+		}
+		var cmd = exec.Command(filepath.Join(filepath.Dir(exe), "cherri-3.0"), argv...)
+		cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
+		err = cmd.Run()
+	}
+	if err != nil {
+		if exit, ok := err.(*exec.ExitError); ok {
+			os.Exit(exit.ExitCode())
+		}
+		fmt.Fprintln(os.Stderr, "original-3 needs the paired cherri-3.0 executable:", err)
+		os.Exit(2)
+	}
+	return true
+}
+
+func (r editionRequest) runOne() error {
+	data, err := os.ReadFile(r.path)
+	if err != nil {
+		return err
+	}
+	var tree = one.Parse(source.NewFile(source.DocumentID(r.path), r.path, 1, string(data)))
+	if r.command == "check" && slices.Contains(r.argv, "--json") {
+		var response = struct {
+			Edition     edition.ID       `json:"edition"`
+			Stage       string           `json:"stage"`
+			Valid       bool             `json:"valid"`
+			Diagnostics []one.Diagnostic `json:"diagnostics"`
+		}{r.id, "syntax", len(tree.Diagnostics) == 0, append([]one.Diagnostic{}, tree.Diagnostics...)}
+		if err := json.NewEncoder(os.Stdout).Encode(response); err != nil {
+			return err
+		}
+		if !response.Valid {
+			os.Exit(1)
+		}
+		return nil
+	}
+	if len(tree.Diagnostics) > 0 {
+		for _, d := range tree.Diagnostics {
+			fmt.Fprintf(os.Stderr, "%s [%s] %s\n", d.Span, d.Code, d.Message)
+		}
+		return fmt.Errorf("One syntax check failed")
+	}
+	switch r.command {
+	case "check":
+		fmt.Println("One syntax OK (syntax only)")
+		return nil
+	case "format", "fmt":
+		text, err := one.Format(tree)
+		if err != nil {
+			return err
+		}
+		if slices.Contains(r.argv, "--check") {
+			if text != string(data) {
+				return fmt.Errorf("%s requires formatting", r.path)
+			}
+			return nil
+		}
+		if slices.Contains(r.argv, "--write") {
+			path, err := filepath.EvalSymlinks(r.path)
+			if err != nil {
+				return err
+			}
+			info, err := os.Stat(path)
+			if err != nil {
+				return err
+			}
+			if !info.Mode().IsRegular() {
+				return fmt.Errorf("format needs a regular file")
+			}
+			return atomicWriteFile(path, []byte(text), info.Mode().Perm())
+		}
+		_, err = fmt.Print(text)
+		return err
+	default:
+		return fmt.Errorf("[E_ONE_UNAVAILABLE] One syntax OK. Compilation and execution are not built yet")
+	}
+}

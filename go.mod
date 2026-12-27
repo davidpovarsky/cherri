@@ -10,6 +10,7 @@ require (
 	github.com/glebarez/go-sqlite v1.22.0
 	github.com/go-git/go-git/v5 v5.16.3
 	github.com/tetratelabs/wazero v1.11.0
+	golang.org/x/text v0.30.0
 	howett.net/plist v1.0.1
 )
 

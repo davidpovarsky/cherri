@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/edition"
 	"github.com/electrikmilk/cherri/internal/language/modules"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
@@ -22,11 +23,8 @@ type DefinitionResult struct {
 }
 
 type moduleAnalysisIdentity struct {
-	uri      string
-	version  int
-	text     string
+	source   edition.Key
 	registry *schema.Registry
-	catalog  string
 	macros   string
 }
 
@@ -36,8 +34,10 @@ type moduleEditorSnapshot struct {
 }
 
 func (s *Service) editorModuleIdentity(uri string, version int, text string) moduleAnalysisIdentity {
-	return moduleAnalysisIdentity{uri: uri, version: version, text: text, registry: s.registry,
-		catalog: s.registry.Fingerprint(), macros: s.registry.CompilerMacroFingerprint()}
+	return moduleAnalysisIdentity{
+		source:   edition.Key{Edition: edition.V2, URI: uri, Version: version, Content: text, Catalog: s.registry.Fingerprint()},
+		registry: s.registry, macros: s.registry.CompilerMacroFingerprint(),
+	}
 }
 
 // Every imported request reauthorizes and reads current dependencies through
