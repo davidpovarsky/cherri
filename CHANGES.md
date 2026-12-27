@@ -1,5 +1,25 @@
 # Changes
 
+## 2026-12-27 — Original Cherri 3.0 compiler
+
+- Action declarations could erase the next line. Stop at the declaration
+  boundary and keep adjacent calls, parameter bodies and intent metadata.
+- Scope loop names during parsing and generation so nested loops restore
+  outer bindings and a function parameter can share an item's name. Reject
+  unavailable repeat globals. Use arithmetic for numeric accumulators over
+  known numeric lists, preserving text concatenation and explicit coercions.
+- Store computed numeric dictionary fields as numbers. Preserve quoted
+  interpolation as text and the existing whole-list and dictionary carriers.
+- Recognize color and quantity constructors only at calls. Apply declared
+  color defaults and validate components before indexing. Preserve ordinary
+  identifiers such as `colors` and complete literal constructors.
+- Report malformed numbers, unclosed strings and interpolations, duplicate
+  keys, missing typed outputs, literal zero divisors, nil repeat counts and
+  provably invalid one-based reads at source locations. Keep include paths
+  consistent across platforms, guarded division and reads after appends.
+  The original nil-count fixture now has a rejection test. Its positive
+  counterpart uses zero and still exercises the other nil forms.
+
 ## 2026-12-26 — Apple 27 actions and automations
 
 - The shared catalog lacked registered actions for Messages, Reminders,

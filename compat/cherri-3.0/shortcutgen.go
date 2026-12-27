@@ -94,6 +94,14 @@ func generateActions() {
 	lastDuplicateOutputNames = make(map[string]string)
 	for _, t := range tokens {
 		switch t.typeof {
+		case loopBinding:
+			var binding = t.value.(varValue)
+			if binding.repeatItem {
+				loopVariables[t.ident] = binding.value.(string)
+			} else {
+				delete(loopVariables, t.ident)
+			}
+			variables[t.ident] = binding
 		case Variable, AddTo, SubFrom, MultiplyBy, DivideBy:
 			makeVariableAction(&t)
 		case Comment:
@@ -136,11 +144,6 @@ func makeCommentAction(comment string) {
 }
 
 func makeVariableAction(t *token) {
-	if variable, found := variables[t.ident]; found && variable.repeatItem {
-		loopVariables[t.ident] = t.value.(varValue).value.(string)
-		return
-	}
-
 	var setVariableParams = map[string]any{
 		"WFVariableName": t.ident,
 	}
@@ -312,7 +315,11 @@ func makeDictionaryValue(value *any, fileItems bool) WFDictionaryFieldValue {
 func variableValueModifier(token *token, reference *WFActionReference) {
 	var valueType = token.valueType
 	if valueType == Variable {
-		valueType = referenceType(token.value.(varValue))
+		var operand = token.value.(varValue)
+		valueType = referenceType(operand)
+		if operand.valueType == Integer {
+			valueType = Integer
+		}
 	}
 	switch valueType {
 	case Integer, Float:
@@ -731,7 +738,11 @@ func makeDictionaryItem(key string, value any, fileItems bool) WFDictionaryField
 		wfValue = v
 	case containerReference:
 		itemType = v.itemType
-		wfValue = containerField(itemType, variableValue(v.reference))
+		if itemType == itemTypeNumber {
+			wfValue = textTokenStringValue(v.reference)
+		} else {
+			wfValue = containerField(itemType, variableValue(v.reference))
+		}
 	case functionArgReference:
 		itemType = itemTypeText
 		wfValue = textTokenStringValue(varValue(v))

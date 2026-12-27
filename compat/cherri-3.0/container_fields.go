@@ -20,6 +20,11 @@ func containerField(itemType dictDataType, attachment any) WFDictionaryFieldValu
 
 func containerItemType(reference varValue) dictDataType {
 	switch referenceType(reference) {
+	case Integer, Float:
+		// A mutable binding can have changed type since its first assignment.
+		if reference.constant && reference.getAs == "" || reference.coerce == "number" {
+			return itemTypeNumber
+		}
 	case Dict:
 		return itemTypeDict
 	case Arr:
