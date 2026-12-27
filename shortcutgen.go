@@ -94,9 +94,9 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	shortcut.WFWorkflowActions = withEvents
 	exactActionParamsPresence = debugReindexExactActions(exactActionParamsPresence, positions)
 	// After the debug events, which check their own actions and need the same conversion.
-	convertNumericConditions(shortcut.WFWorkflowActions, func(index int) bool {
-		return nativeCondition(shortcut.WFWorkflowActions, exactActionParamsPresence, index)
-	})
+	if err := finalizeComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence); err != nil {
+		exit(err.Error())
+	}
 	if positions != nil {
 		for i := range shortcut.WFWorkflowImportQuestions {
 			old := shortcut.WFWorkflowImportQuestions[i].ActionIndex

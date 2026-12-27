@@ -383,6 +383,9 @@ func (e *engine) decide(action Action, options []string) int {
 // branch settles a condition and records how it came out.
 func (e *engine) branch(marker Action, f *frame) bool {
 	var met, known = e.condition(marker, f)
+	if e.stopped != nil {
+		return false
+	}
 	var options = []string{"true", "false"}
 	if e.program.generated[marker.Index] {
 		return met

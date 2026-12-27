@@ -1,58 +1,123 @@
 package main
 
 import (
+	"fmt"
 	"maps"
+	"os"
 	"strings"
 
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
-// convertNumericConditions gives every numeric condition a value that Apple
-// reads as a number. Without the conversion, "x != 4" is true for x = 4 when x
-// came through Get Variable, and "x > 4" stops the Shortcut. An action that the
-// author wrote natively, or a value already converted, stays as it is.
-func convertNumericConditions(actions []ShortcutAction, native func(int) bool) {
+// Finalize after all three frontends have emitted their actions. A source
+// annotation (or two Number branches) cannot give an If Result a native type.
+func finalizeComparisons(actions []ShortcutAction, exact map[int]bool) error {
 	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
-	for index := range actions {
-		var action = &actions[index]
-		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" || native(index) {
+	for index, action := range actions {
+		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
 			continue
 		}
-		if converted, changed := convertNumericCondition(types, action.WFWorkflowActionParameters); changed {
-			// Keep the top-level map identity used by statementLines. Conversion
-			// only replaces existing fields and still copies the nested tokens.
-			maps.Copy(action.WFWorkflowActionParameters, converted.(map[string]any))
+		var params = action.WFWorkflowActionParameters
+		var native = nativeCondition(actions, exact, index)
+		if !native {
+			if converted, changed := convertNumericCondition(types, params); changed {
+				// statementLines uses the top-level map identity.
+				maps.Copy(params, converted.(map[string]any))
+			}
+		}
+		if issue := comparisonProblem(types, params); issue != "" {
+			if !native {
+				return fmt.Errorf("E_CONDITION_INPUT: If (action %d): %s", index+1, issue)
+			}
+			warnNativeComparison(index, issue)
 		}
 	}
+	return nil
+}
+
+func warnNativeComparison(index int, issue string) {
+	fmt.Fprintf(os.Stderr, "Warning [W_NATIVE_CONDITION]: If (action %d) may stop on iPad. %s Native action preserved.\n", index+1, issue)
+}
+
+// Semantic import must keep the original graph, including the producer UUIDs,
+// when recompiling an ordinary expression would silently repair a native If.
+func nativeComparisonProblems(doc *NativeShortcutDocument, warn bool) bool {
+	var actions = make([]ShortcutAction, len(doc.Actions))
+	for i, record := range doc.Actions {
+		actions[i] = ShortcutAction{WFWorkflowActionIdentifier: record.Identifier, WFWorkflowActionParameters: record.Parameters}
+	}
+	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
+	var found bool
+	for i, action := range actions {
+		if action.WFWorkflowActionIdentifier == "is.workflow.actions.conditional" {
+			if issue := comparisonProblem(types, action.WFWorkflowActionParameters); issue != "" {
+				found = true
+				if warn {
+					warnNativeComparison(i, issue)
+				}
+			}
+		}
+	}
+	return found
+}
+
+func comparisonProblem(types *shortcutdebug.NumberTypes, params map[string]any) string {
+	check := func(input any, fields map[string]any) string {
+		if issue := types.ComparisonProblem(input, fields); issue != "" {
+			return issue
+		}
+		// On a Text input the native engine can silently ignore the number.
+		if fields["WFNumberValue"] != nil && fields["WFConditionalActionString"] == nil && types.ComparesText(input) {
+			return "Convert the If input to Number first with number(value)."
+		}
+		return ""
+	}
+	switch table := params["WFConditions"].(type) {
+	case WFContentPredicateTableTemplate:
+		for _, row := range table.Value.WFActionParameterFilterTemplates {
+			if problem := check(row.WFInput.Variable, map[string]any{
+				"WFCondition": row.WFCondition, "WFConditionalActionString": row.WFConditionalActionString,
+				"WFNumberValue": row.WFNumberValue, "WFAnotherNumber": row.WFAnotherNumber,
+				"WFDate": row.WFDate, "WFAnotherDate": row.WFAnotherDate,
+				"WFDuration": row.WFDuration, "WFEnumeration": row.WFEnumeration,
+			}); problem != "" {
+				return problem
+			}
+		}
+	case map[string]any:
+		var value, _ = table["Value"].(map[string]any)
+		var rows, _ = value["WFActionParameterFilterTemplates"].([]any)
+		for _, item := range rows {
+			var row, _ = item.(map[string]any)
+			if problem := comparisonProblem(types, row); problem != "" {
+				return problem
+			}
+		}
+	}
+	switch input := params["WFInput"].(type) {
+	case WFInputVariable:
+		return check(input.Variable, params)
+	case map[string]any:
+		return check(input["Variable"], params)
+	}
+	return ""
 }
 
 // nativeCondition says that the author gave the exact native form.
 func nativeCondition(actions []ShortcutAction, exact map[int]bool, index int) bool {
+	var action = actions[index]
+	if action.rawNativeEnvelope != nil {
+		return true
+	}
+	// The paginator emits exact actions too, but supplies compiler tokens.
+	// Imported references are raw plist maps, even with a __cherri_ name.
+	var input, _ = action.WFWorkflowActionParameters["WFInput"].(map[string]any)
+	if token, ok := input["Variable"].(WFTextTokenAttachment); ok &&
+		strings.HasPrefix(token.Value.OutputName+token.Value.VariableName, "__cherri_") {
+		return false
+	}
 	var _, given = exact[index]
-	return (given || actions[index].rawNativeEnvelope != nil || actions[index].requireNumberOpaque) &&
-		!readsMacroValue(actions[index].WFWorkflowActionParameters["WFInput"])
-}
-
-// readsMacroValue recognizes the macros' own values. They use native references
-// too, and no author wrote those. Without it, paginateSelect reads no page.
-func readsMacroValue(raw any) bool {
-	var token any
-	switch input := raw.(type) {
-	case WFInputVariable:
-		token = input.Variable
-	case map[string]any:
-		token = input["Variable"]
-	}
-	switch token := token.(type) {
-	case WFTextTokenAttachment:
-		return strings.HasPrefix(token.Value.OutputName+token.Value.VariableName, "__cherri_")
-	case map[string]any:
-		var body, _ = token["Value"].(map[string]any)
-		var output, _ = body["OutputName"].(string)
-		var variable, _ = body["VariableName"].(string)
-		return strings.HasPrefix(output+variable, "__cherri_")
-	}
-	return false
+	return given || action.requireNumberOpaque
 }
 
 func typedActions(actions []ShortcutAction) []shortcutdebug.TypedAction {

@@ -9,12 +9,10 @@ import (
 	"strings"
 )
 
-// Apple compares numbers only when it knows, before the run, that the value is
-// a number. The output of Get Variable, a list item, a dictionary value or a
-// text has no such type: "is" and "is not" then compare text, and the other
-// comparisons stop the Shortcut. All of this was measured in Apple's engine on
-// macOS 27.3. This file finds those values. The compilers convert them to a
-// number, and the debug run reports the ones that an imported Shortcut left.
+// Shortcuts chooses the comparison editor from the native input type.
+// macOS 27.3 can ignore a number on Get Variable or Text. On iPad even
+// "is" stops for an untyped dictionary value. Guard both comparison modes.
+// Keep the compiler and debugger on the same static producer analysis.
 //
 // compat/cherri-3.0 and compat/cherri-2.4 are separate modules and hold a copy
 // of this file. TestNumberTypesCopiesAreCurrent fails when a copy is behind.
@@ -24,10 +22,12 @@ type numberType int
 const (
 	typeNone   numberType = iota // no value was found yet
 	typeNumber                   // Apple knows that it is a number
-	typeOther                    // a date, a file, or something not studied here
-	typeLater                    // its content is known only when the Shortcut runs
-	typeText                     // Apple compares it as text
-	typeMixed                    // Apple cannot tell, and stops
+	typeOther                    // an opaque property or an action not studied here
+	typeDate
+	typeBoolean
+	typeLater // its content is known only when the Shortcut runs
+	typeText  // Apple compares it as text
+	typeMixed // Apple cannot tell, and stops
 )
 
 // NumberReference is a value that an action reads.
@@ -85,12 +85,8 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 			into[name], changed = joined, true
 		}
 	}
-	// last is what the current branch gives when it ends here.
-	type block struct{ last, joined numberType }
-	var blocks = []block{{}}
 	var loops int
 	for _, action := range actions {
-		var current = &blocks[len(blocks)-1]
 		var id, _ = action.Params["UUID"].(string)
 		var result numberType
 		switch action.Name {
@@ -106,24 +102,20 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 					}
 					write(t.variables, "Repeat Index"+suffix, typeNumber)
 					if action.Name == "repeat.each" {
-						write(t.variables, "Repeat Item"+suffix, t.typeOf(action.Params["WFInput"]))
+						write(t.variables, "Repeat Item"+suffix, typeMixed)
 					}
 				}
-				blocks = append(blocks, block{})
 				continue
-			case "1":
-				current.joined, current.last = joinNumberTypes(current.joined, current.last), typeNone
+			case "2":
+				if loop {
+					loops = max(0, loops-1)
+				}
+				// If Result has no native scalar type, even when both arms
+				// end in Number (notably the case-sensitive Text helper).
+				result = typeMixed
+			default:
 				continue
 			}
-			if len(blocks) == 1 {
-				continue
-			}
-			result = joinNumberTypes(current.joined, current.last)
-			if loop {
-				loops, result = max(0, loops-1), typeText
-			}
-			blocks = blocks[:len(blocks)-1]
-			current = &blocks[len(blocks)-1]
 		case "comment":
 			continue
 		case "setvariable", "appendvariable":
@@ -134,7 +126,6 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 			result = t.result(action)
 		}
 		write(t.outputs, id, result)
-		current.last = result
 	}
 	return changed
 }
@@ -157,14 +148,22 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 		switch kind, _ := action.Params["WFInputType"].(string); kind {
 		case "Number":
 			return typeNumber
+		case "Date", "Date and Time":
+			return typeDate
 		case "", "Text":
 			return typeLater
 		}
-	case name == "getitemfromlist":
-		if mode, _ := action.Params["WFItemSpecifier"].(string); mode == "" || mode == "First Item" {
-			return t.typeOf(action.Params["WFInput"])
-		}
+	case name == "getitemfromlist", name == "choosefromlist", name == "base64encode",
+		name == "dictionary", name == "detect.dictionary", name == "com.Scripting.Lumen.GetStoredValueIntent":
 		return typeMixed
+	case name == "date", name == "adjustdate", name == "detect.date":
+		return typeDate
+	case name == "getbatterylevel":
+		switch action.Params["Subject"] {
+		case "Is Charging", "Is Connected to Charger":
+			return typeBoolean
+		}
+		return typeNumber
 	case name == "list":
 		var joined numberType
 		for _, item := range action.Items {
@@ -188,13 +187,21 @@ func (t *NumberTypes) typeOf(raw any) numberType {
 	case "":
 	case "WFNumberContentItem":
 		return typeNumber
+	case "WFDateContentItem":
+		return typeDate
+	case "WFBooleanContentItem":
+		return typeBoolean
+	case "WFStringContentItem":
+		return typeText
 	case "key":
 		return typeMixed
 	default:
 		return typeOther
 	}
 	switch {
-	case reference.Special == "ExtensionInput":
+	case reference.Special == "CurrentDate":
+		return typeDate
+	case reference.Special == "ExtensionInput" || reference.Special == "Clipboard":
 		return typeLater
 	case reference.Special != "":
 		return typeOther
@@ -220,5 +227,5 @@ func (t *NumberTypes) StopsComparison(raw any) bool {
 		var reference, _ = t.read(raw)
 		return reference.Variable
 	}
-	return found == typeMixed
+	return found == typeMixed || found == typeDate
 }

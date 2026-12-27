@@ -60,3 +60,18 @@ func TestInstalledNameNote(t *testing.T) {
 		t.Fatal(note)
 	}
 }
+
+func TestOneInstalledNameNote(t *testing.T) {
+	var path = conversionFixture(t, "shortcut \"Declared One\" {\n}\nconst greeting = \"Hi\"\nshow(greeting)\n")
+	var request, err = selectEdition([]string{"build", path, "--edition=one", "--skip-sign"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var note = capturedStderr(t, request.runOne)
+	if !strings.Contains(note, `installs as "sample"`) || !strings.Contains(note, `Name the file "Declared One.shortcut"`) {
+		t.Fatal(note)
+	}
+	if data, err := os.ReadFile(filepath.Join(filepath.Dir(path), "sample.shortcut")); err != nil || oneGraph(data) != nil {
+		t.Fatal("missing or invalid One build", err)
+	}
+}

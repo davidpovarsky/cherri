@@ -71,10 +71,10 @@ func TestP15F01PredicateValuesRemainTypedAndLazy(t *testing.T) {
 		}
 	}
 	for _, expr := range []string{
-		`!isTrue(run("P15_RHS", input: true))`,
-		`!isFalse(run("P15_RHS", input: true))`,
+		`!isTrue(run("P15_RHS", input: true).boolean)`,
+		`!isFalse(run("P15_RHS", input: true).boolean)`,
 		`isBetween(run("P15_RHS", input: true), 1, 3)`,
-		`!isToday(run("P15_RHS", input: true))`,
+		`!isToday(run("P15_RHS", input: true).date)`,
 	} {
 		for _, logical := range []struct {
 			op     string

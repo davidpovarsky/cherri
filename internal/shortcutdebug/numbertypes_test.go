@@ -102,8 +102,7 @@ func TestVariablesFillWholeFields(t *testing.T) {
 	}
 }
 
-// The older comparison, which the V2 language writes, finds the number in the
-// value itself. Only "is not" still needs a known type.
+// Preserve the measured macOS legacy behavior of Text and Get Variable.
 func TestOlderNumericConditions(t *testing.T) {
 	var number = []map[string]any{act("number", map[string]any{"UUID": "N", "WFNumberActionNumber": 4}),
 		act("setvariable", map[string]any{"WFVariableName": "v", "WFInput": ref("N")}), act("getvariable", map[string]any{"UUID": "G", "WFVariable": variable("v")})}
@@ -127,6 +126,44 @@ func TestOlderNumericConditions(t *testing.T) {
 		}
 		if got != row.want {
 			t.Errorf("%s: %q, want %q: %+v", name, got, row.want, report.Findings)
+		}
+	}
+}
+
+func TestInvalidIfStopsBeforeEitherBranch(t *testing.T) {
+	var dict = act("dictionary", map[string]any{"UUID": "D", "WFItems": map[string]any{"WFSerializationType": "WFDictionaryFieldValue", "Value": map[string]any{"WFDictionaryFieldValueItems": []any{map[string]any{"WFItemType": 3, "WFKey": "n", "WFValue": "4"}}}}})
+	var read = act("getvalueforkey", map[string]any{"UUID": "V", "WFInput": ref("D"), "WFDictionaryKey": "n"})
+	for _, params := range []map[string]any{
+		{"WFCondition": 4, "WFNumberValue": 4},
+		{"WFCondition": 2, "WFNumberValue": 3},
+		{"WFCondition": 5, "WFNumberValue": 0},
+		{"WFCondition": 0, "WFNumberValue": 5},
+		{"WFCondition": 1003, "WFNumberValue": 1, "WFAnotherNumber": 8},
+		{"WFCondition": 4, "WFDate": "2026-12-27"},
+		{"WFCondition": 99, "WFNumberValue": 4},
+		{"WFCondition": 4},
+		{"WFCondition": 2},
+	} {
+		params["WFInput"] = map[string]any{"Type": "Variable", "Variable": ref("V")}
+		for _, legacy := range []bool{false, true} {
+			params["WFConditionalLegacyComparisonBehavior"] = legacy
+			var report = debug(t, Options{}, dict, read, control("conditional", "G", 0, params),
+				act("showresult", map[string]any{"Text": "yes"}), control("conditional", "G", 1, nil),
+				act("showresult", map[string]any{"Text": "no"}), control("conditional", "G", 2, nil),
+				act("showresult", map[string]any{"Text": "after"}))
+			var found bool
+			for _, finding := range report.Findings {
+				if finding.Action == 3 && finding.Severity == SeverityError && strings.Contains(finding.Message, "If") &&
+					strings.Contains(strings.ToLower(finding.Message), "please choose a value for each parameter") {
+					found = true
+				}
+			}
+			if len(report.Runs) == 0 {
+				t.Fatal("missing run")
+			}
+			if report.OK || !found || len(report.Runs[0].Shown) != 0 {
+				t.Errorf("condition %v, legacy %t: %+v, shown %v", params["WFCondition"], legacy, report.Findings, report.Runs[0].Shown)
+			}
 		}
 	}
 }

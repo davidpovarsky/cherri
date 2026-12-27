@@ -15,6 +15,9 @@ func (e *engine) condition(marker Action, f *frame) (met, known bool) {
 		met, known = e.conditionTable(raw, f)
 	} else {
 		met, known = e.compare(marker.Params, f)
+		if e.stopped != nil {
+			return false, true
+		}
 		var code, _ = toFloat(marker.Params["WFCondition"])
 		if value := e.eval(marker.Params["WFInput"], f); (code == 100 || code == 101) && len(value) == 1 && value[0] != nil && value[0].kind() == "text" && textOf(value[0]) == "" && !e.program.generated[marker.Index] {
 			e.report("W_EMPTY_TEXT_IS_VALUE", SeverityWarning, "This asks whether a value exists. An empty text is a value for Apple, so compare with \"\" to find an empty text.")
@@ -40,6 +43,9 @@ func (e *engine) conditionTable(raw map[string]any, f *frame) (bool, bool) {
 			continue
 		}
 		var met, known = e.compare(row, f)
+		if e.stopped != nil {
+			return false, true
+		}
 		if !known {
 			undecided = true
 			continue
@@ -51,6 +57,56 @@ func (e *engine) conditionTable(raw map[string]any, f *frame) (bool, bool) {
 	return all, !undecided
 }
 
+// ComparisonProblem checks the fields Shortcuts can see before evaluating a
+// value. A runtime number cannot fill an empty parameter in the If editor.
+func (t *NumberTypes) ComparisonProblem(input any, params map[string]any) string {
+	var raw, ok = toFloat(params["WFCondition"])
+	if !ok {
+		return ""
+	}
+	var code = int(raw)
+	var number = params["WFNumberValue"] != nil
+	var date = params["WFDate"] != nil
+	var text = params["WFConditionalActionString"] != nil
+	var kind = t.typeOf(input)
+	switch code {
+	case 100, 101:
+		return ""
+	case 8, 9, 99, 999:
+		if !text && params["WFEnumeration"] == nil {
+			return "Supply a text comparison value."
+		}
+		return ""
+	case 1003:
+		if !(date && params["WFAnotherDate"] != nil || number && params["WFAnotherNumber"] != nil) {
+			return "Supply both bounds of the same type for between."
+		}
+	case 4, 5:
+		// Native Boolean predicates use is/is not with no right operand.
+		if !date && !number && !text && params["WFEnumeration"] == nil {
+			if kind == typeBoolean || kind == typeOther {
+				return ""
+			}
+			return "Supply a comparison value. For a Boolean predicate, convert the input with .boolean."
+		}
+	case 0, 1, 2, 3, 1000, 1001, 1002:
+	default:
+		return ""
+	}
+	if date || code == 1002 || params["WFDuration"] != nil {
+		if kind != typeDate && kind != typeOther {
+			return "Convert the If input to Date first with date(text) or an explicit .date reference."
+		}
+	} else if number && !text {
+		if t.StopsComparison(input) || kind == typeLater {
+			return "Convert the If input to Number first with number(value)."
+		}
+	} else if !text && params["WFEnumeration"] == nil {
+		return "Supply a comparison value."
+	}
+	return ""
+}
+
 func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 	var rawCode, hasCode = toFloat(params["WFCondition"])
 	if !hasCode {
@@ -58,6 +114,15 @@ func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 		return false, true
 	}
 	var code = int(rawCode)
+	var input, _ = params["WFInput"].(map[string]any)
+	if problem := e.program.types().ComparisonProblem(input["Variable"], params); problem != "" {
+		var id = "E_CONDITION"
+		if params["WFNumberValue"] != nil {
+			id = "E_NUMBER_UNKNOWN"
+		}
+		e.stopped = failure(id, "If (action %d): Please choose a value for each parameter. %s", e.current.Index+1, problem)
+		return false, true
+	}
 	var left = e.eval(params["WFInput"], f)
 	if code == 100 || code == 101 {
 		if len(left) == 1 {
@@ -71,6 +136,11 @@ func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 	}
 	if hasUnknown(left) {
 		return false, false
+	}
+	if (code == 4 || code == 5) && params["WFConditionalActionString"] == nil && params["WFNumberValue"] == nil &&
+		params["WFDate"] == nil && params["WFEnumeration"] == nil {
+		var value, ok = numberOf(single(left))
+		return (value != 0) == (code == 4), ok
 	}
 	if params["WFDate"] != nil || code == 1000 || code == 1001 || code == 1002 {
 		return e.compareDate(params, code, left, f)
@@ -186,7 +256,7 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 	var types = e.program.types()
 	// The older behavior looks at the value itself, except for "is not".
 	var older = params["WFConditionalLegacyComparisonBehavior"] == true && code != 5
-	if ordered := code != 4 && code != 5; !older && (types.StopsComparison(input["Variable"]) || ordered && types.ComparesText(input["Variable"])) {
+	if ordered := code != 4 && code != 5; !older && ordered && types.ComparesText(input["Variable"]) {
 		e.stopped = failure("E_NUMBER_UNKNOWN", "Apple's engine stops here, because it cannot tell that the compared value is a number. Convert it to a number first.")
 		return false, true
 	}
@@ -231,8 +301,6 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 			return false, true
 		}
 		return a >= min(b, upper) && a <= max(b, upper), true
-	case 99, 999, 8, 9:
-		return e.compareText(code, left, textOf(single(rightItems)))
 	}
 	return false, false
 }

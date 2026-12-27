@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-27 — Give If a typed comparison input
+
+- An iPad stopped at a numeric If on an untyped dictionary value. Guard both comparison modes. The exact Text helper returned 1 or 0 through If Result, which lost the native Number type. Coerce the consuming reference in the shared compiler pass, including Boolean comparisons, list reads, loop items and aliases. Preserve case sensitivity, evaluation order, direct Number inputs and the original native graph on import. Warn about unsafe native conditions.
+- Reject untyped Date and unary Boolean tests with a conversion hint. The simulator now stops at the offending If for untyped operands, missing bounds and missing text values. Keep presence checks and unary native Boolean predicates valid.
+
 ## 2026-12-27 — Say when the file name differs from the shortcut name
 
 - Shortcuts names an imported shortcut after its file, because the workflow format has no name field. A build could silently write a file under another name than the source declares, and calls by the declared name then failed on the device. Print a note on stderr with both names and the right file name after compiling in every edition, and after `sign` with `--source-file`. Keep output paths, exit codes and stdout unchanged. Never drop the note for the default path, which follows the source file.

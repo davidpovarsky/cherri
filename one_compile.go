@@ -27,7 +27,7 @@ func compileOne(tree *s.Program, profile BuildProfile) (data []byte, origins act
 		return nil, origins, p.Diagnostics
 	}
 	if len(p.Archive) > 0 {
-		if err := oneGraph(p.Archive); err != nil {
+		if err := validateOneGraph(p.Archive, true); err != nil {
 			return nil, origins, []s.Diagnostic{{Code: "E_ONE_ARCHIVE", Stage: "backend", Span: tree.Span, Message: err.Error()}}
 		}
 		return p.Archive, origins, nil
@@ -64,13 +64,18 @@ func compileOne(tree *s.Program, profile BuildProfile) (data []byte, origins act
 	return
 }
 
-func oneGraph(data []byte) error {
+func oneGraph(data []byte) error { return validateOneGraph(data, false) }
+
+func validateOneGraph(data []byte, archive bool) error {
 	doc, e := DecodeNativeShortcutDocument(data)
 	if e != nil {
 		return e
 	}
 	if !doc.HasActionsKey || !doc.ControlFlowValid {
 		return fmt.Errorf("invalid workflow control graph")
+	}
+	if archive {
+		nativeComparisonProblems(doc, true)
 	}
 	ids := map[string]bool{}
 	for _, action := range doc.Actions {

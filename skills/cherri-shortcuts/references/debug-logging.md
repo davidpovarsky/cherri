@@ -13,6 +13,14 @@ errors, 1 errors, 2 unusable input.
 - `needsRealDevice`: results only a device, an app or the network can give. In
   the steps they appear in ‹marks›, and they were not checked.
 
+If an If action reports “Please choose a value for each parameter”, inspect
+the input type at that action. A dictionary read or If Result can hold 1 at
+runtime while Shortcuts expects a text comparison. For a numeric test use
+`number(value)` on the input. For dates use a Date action or a `.date` reference
+in V2 or Legacy. For V2 predicates such as `isTrue(value.boolean)`, use a
+Boolean input. Imported native actions keep their original fields. Check
+the warning before editing the source.
+
 `--scenarios=FILE.json` takes one scenario or a list. Unknown fields and unused
 samples are errors:
 

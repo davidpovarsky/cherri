@@ -398,9 +398,8 @@ if !missingVal {
 	}
 	defer session.Close()
 
-	// Inspect the actual serialization of this same compiled session. No
-	// second compiler invocation is needed to validate the N03 native region.
-	encoded, err := plist.Marshal(session.shortcut, plist.XMLFormat)
+	// The comparison input gets its final native type during finalization.
+	encoded, err := session.Finalize()
 	if err != nil {
 		t.Fatal(err)
 	}
