@@ -84,6 +84,11 @@ func (p *plan) emit(root dict) *builder {
 		b.add(menu, start)
 		for _, m := range p.modules {
 			b.add(menu, backend.BuildMenuCase(g, m.Title))
+			if !m.shared {
+				var guard = b.start(100, nil)
+				b.add(prefix+"exit", dict{})
+				b.end(guard)
+			}
 			b.add(prefix+"nothing", dict{})
 			b.copyBody(m, "", nil)
 		}

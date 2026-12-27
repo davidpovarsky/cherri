@@ -17,6 +17,7 @@ cherri merge compare [--json] A B
   insert --at start|end|after "exact comment"   run modules in order, no input
   --if has-input|no-input|input-is=TEXT        guard the inserted batch
   compare reports actions only in A/B, changed and moved, ignoring ID renames.
+  --allow-shared-input NAME  repeat per module. Required for every SELF-CALL.
   --name NAME       installed shortcut name (default Merged)
   --output FILE     new unsigned file (default NAME.shortcut)
   --edition v2|one|legacy   compiler for local .cherri files
@@ -24,7 +25,8 @@ cherri merge compare [--json] A B
   --json            print the report as JSON
 Builds also write FILE.txt and FILE.json. Existing files are never replaced.
 Use unsigned XML, binary plist or JSON. Review external calls and privacy.
-SELF-CALL uses text only. Shared input can forge dispatch. Keep the name.
+Menu entries stop on shared input by default. Forged SELF-CALL input can
+bypass the menu or guard. Keep the installed name and check permissions inside.
 `
 
 type Loader func(path, edition string, data []byte) (map[string]any, error)
@@ -44,6 +46,11 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 	var check = fs.Bool("check", false, "")
 	var at = fs.String("at", "", "")
 	var guard = fs.String("if", "", "")
+	var shared []string
+	fs.Func("allow-shared-input", "", func(name string) error {
+		shared = append(shared, name)
+		return nil
+	})
 	var machine = fs.Bool("json", false, "")
 	if err := fs.Parse(argv[1:]); err != nil {
 		if err == flag.ErrHelp {
@@ -63,7 +70,7 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 			return 2
 		}
 	}
-	var req = Request{Mode: argv[0], Name: *name, Insert: Insertion{At: *at, If: *guard, Marker: marker}}
+	var req = Request{AllowSharedInput: shared, Mode: argv[0], Name: *name, Insert: Insertion{At: *at, If: *guard, Marker: marker}}
 	var files = fs.Args()
 	var report = Report{Mode: req.Mode, Name: redact(*name)}
 	var data []byte
@@ -71,7 +78,7 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 		fmt.Fprint(stderr, usage)
 		return 2
 	}
-	if req.Mode == "compare" && (*at != "" || *guard != "" || *out != "" || len(files) != 2) {
+	if req.Mode == "compare" && (len(shared) != 0 || *at != "" || *guard != "" || *out != "" || len(files) != 2) {
 		report.Error = "compare requires exactly two inputs and no placement or output"
 	}
 	if *at == "after" && len(files) < 2 {
@@ -83,6 +90,7 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 		}
 		*out = *name + ".shortcut"
 	}
+	var remaining int64 = 64 << 20
 	for i, arg := range files {
 		if report.Error != "" {
 			break
@@ -92,11 +100,23 @@ func CLI(argv []string, load Loader, stdout, stderr io.Writer) int {
 			path = arg
 			label = strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
 		}
-		var raw, err = os.ReadFile(path)
+		var info, statErr = os.Stat(path)
+		if statErr != nil || !info.Mode().IsRegular() || info.Size() > remaining {
+			report.Error = fmt.Sprintf("input %d must be a readable regular file within the 64 MiB batch limit", i+1)
+			break
+		}
+		var file, err = os.Open(path)
 		if err != nil {
 			report.Error = fmt.Sprintf("input %d cannot be read", i+1)
 			break
 		}
+		var raw, readErr = io.ReadAll(io.LimitReader(file, remaining+1))
+		file.Close()
+		if readErr != nil || int64(len(raw)) > remaining {
+			report.Error = fmt.Sprintf("input %d cannot be read within the 64 MiB batch limit", i+1)
+			break
+		}
+		remaining -= int64(len(raw))
 		if strings.HasPrefix(string(raw[:min(len(raw), 4)]), "AEA1") {
 			report.Error = fmt.Sprintf("input %d is signed; supply an unsigned shortcut", i+1)
 			break

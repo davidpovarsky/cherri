@@ -38,7 +38,13 @@ func token(head string, refs ...dict) dict {
 }
 func join(t *testing.T, mode string, in ...Input) ([]byte, Report) {
 	t.Helper()
-	var b, r, err = Merge(Request{Mode: mode, Name: "Together", Inputs: in})
+	var allowed []string
+	for i, m := range in {
+		if i > 0 || mode == "menu" {
+			allowed = append(allowed, m.Name)
+		}
+	}
+	var b, r, err = Merge(Request{Mode: mode, Name: "Together", Inputs: in, AllowSharedInput: allowed})
 	if err != nil || r.Bytes != len(b) {
 		t.Fatalf("merge: %s", r.String())
 	}

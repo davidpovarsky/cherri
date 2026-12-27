@@ -141,7 +141,12 @@ func (m *module) validate() error {
 		}
 		m.slots[i] = append(m.slots[i], q)
 	}
-	type block struct{ id, kind string }
+	type block struct {
+		id, kind string
+		items    []any
+		cases    int
+		hasElse  bool
+	}
 	var stack []block
 	var groups = map[string]bool{}
 	var seen = map[string]bool{}
@@ -169,6 +174,12 @@ func (m *module) validate() error {
 		var g = str(f[group])
 		var repeat = kind == prefix+"repeat.each" || kind == prefix+"repeat.count"
 		var control = repeat || kind == condition || kind == menu
+		if len(stack) > 0 {
+			var top = stack[len(stack)-1]
+			if top.kind == menu && top.cases == 0 && (g != top.id || integer(f["WFControlFlowMode"]) != 1) {
+				return fmt.Errorf("menu must start with a case at action %d", i+1)
+			}
+		}
 		if control || f[group] != nil || f["WFControlFlowMode"] != nil {
 			if !control || key(g) == "" {
 				return fmt.Errorf("unknown or incomplete control group at action %d", i+1)
@@ -180,12 +191,20 @@ func (m *module) validate() error {
 				}
 				groups[g] = true
 				seen[key(g)] = true
-				stack = append(stack, block{g, kind})
+				var items = list(f["WFMenuItems"])
+				if kind == menu && f["WFMenuItems"] != nil && items == nil {
+					return fmt.Errorf("invalid menu items at action %d", i+1)
+				}
+				stack = append(stack, block{id: g, kind: kind, items: items})
 			case 1, 2:
-				if len(stack) == 0 || stack[len(stack)-1] != (block{g, kind}) {
+				if len(stack) == 0 || stack[len(stack)-1].id != g || stack[len(stack)-1].kind != kind {
 					return fmt.Errorf("mismatched GroupingIdentifier at action %d", i+1)
 				}
+				var top = &stack[len(stack)-1]
 				if integer(f["WFControlFlowMode"]) == 2 {
+					if kind == menu && top.items != nil && top.cases != len(top.items) {
+						return fmt.Errorf("menu item count does not match cases at action %d", i+1)
+					}
 					stack = stack[:len(stack)-1]
 					if repeat {
 						loops--
@@ -193,6 +212,22 @@ func (m *module) validate() error {
 					}
 				} else if repeat {
 					return errors.New("invalid repeat branch")
+				} else if kind == menu {
+					if top.cases < len(top.items) {
+						var item = top.items[top.cases]
+						if obj(item)["WFValue"] != nil {
+							item = obj(item)["WFValue"]
+						}
+						var title, plain = item.(string)
+						if actual, ok := f["WFMenuItemTitle"].(string); plain && ok && title != actual {
+							return fmt.Errorf("menu title does not match case at action %d", i+1)
+						}
+					}
+					top.cases++
+				} else if top.hasElse {
+					return fmt.Errorf("branch after unconditional Else at action %d", i+1)
+				} else {
+					top.hasElse = f["WFCondition"] == nil && f["WFConditions"] == nil
 				}
 			default:
 				return fmt.Errorf("invalid control mode at action %d", i+1)
@@ -227,9 +262,17 @@ func (m *module) validate() error {
 					m.detail.EarlyRead = true
 				}
 			}
-			if d["WFSerializationType"] == "WFTextTokenString" {
+			// Older Set Variable actions put serialization metadata next to WFInput.
+			// Only validate a token payload when the document supplies one.
+			if d["WFSerializationType"] == "WFTextTokenAttachment" && d["Value"] != nil && obj(d["Value"]) == nil {
+				return errors.New("malformed text attachment")
+			}
+			if d["WFSerializationType"] == "WFTextTokenString" && d["Value"] != nil {
 				var val = obj(d["Value"])
-				if d["Value"] != nil && val == nil || val["attachmentsByRange"] == nil && strings.ContainsRune(str(val["string"]), '\ufffc') {
+				if _, ok := val["string"].(string); !ok {
+					return errors.New("malformed text token string")
+				}
+				if val["attachmentsByRange"] == nil && strings.ContainsRune(str(val["string"]), '\ufffc') {
 					return errors.New("missing text attachment")
 				}
 			}
@@ -276,14 +319,17 @@ func (m *module) validate() error {
 func walk(v any, visit func(dict) error) error {
 	switch x := v.(type) {
 	case dict:
-		if err := visit(x); err != nil {
-			return err
+		if visit != nil {
+			if err := visit(x); err != nil {
+				return err
+			}
 		}
 		for k, item := range x {
+			var next = visit
 			if k == "AppIntentDescriptor" {
-				continue
+				next = nil // Still reject nulls, but app-owned keys are not linker references.
 			}
-			if err := walk(item, visit); err != nil {
+			if err := walk(item, next); err != nil {
 				return err
 			}
 		}
