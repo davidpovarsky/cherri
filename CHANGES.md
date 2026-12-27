@@ -1,5 +1,33 @@
 # Changes
 
+## 2026-12-27 — Review of the original Cherri 3.0 fixes
+
+- A first assignment could make a later text sum use Math. Track numeric
+  assignments and list elements across branches, appends and loop iterations.
+  Keep text concatenation for mixed paths and respect explicit conversions.
+- A generated empty return broke function dispatch after required argument
+  validation changed. Check reachable native exits in parsed bodies, including
+  aliases and repeats, and keep one empty dispatch fallback. Ignore calls and
+  braces in comments and quoted text. Preserve required inputs elsewhere.
+- An expired iterator could hide a loop result or a new declaration. Restore
+  outer bindings, then bind the end action and retain its UUID through reads.
+- A numeric dictionary attachment became quoted text on import. Recover a
+  lone numeric reference and its coercion. Keep quoted fields as text.
+- The PDF round trip lost its stored text mode and panicked on a missing
+  optional Boolean before a page setting. Read both stored modes, apply
+  plain text to an omitted mode, and preserve the following page setting.
+- Validate grouped divisors and one-based list positions before expression
+  lowering. Check native single and range reads, including aliases. Preserve
+  guarded sentinel reads and dynamic lengths after mutation.
+- Quoted appends could become references and escaped braces could disappear.
+  Use the same interpolation spans in validation and output, and preserve
+  literal braces and UTF-16 attachment offsets.
+- Keep target precision in version checks, map function bodies back to their
+  original lines, point to operands and distinguish integer overflow.
+- Restore the upstream nil fixture byte for byte as an expected rejection.
+  Test the required path, nil count and zero-trip control separately. Keep
+  regression assertions on field types, keys, values, UUIDs and positions.
+
 ## 2026-12-27 — Original Cherri 3.0 compiler
 
 - Action declarations could erase the next line. Stop at the declaration

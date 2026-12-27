@@ -37,6 +37,11 @@ func TestCoalesceChecksForEmptyText(t *testing.T) {
 		if _, err = plist.Unmarshal(data, &workflow); err != nil {
 			t.Fatal(err)
 		}
+		var end = paramsOf(workflow.WFWorkflowActions[len(workflow.WFWorkflowActions)-2])
+		if end["CustomOutputName"] != "r" || end["WFControlFlowMode"] != uint64(2) {
+			t.Fatal(end)
+		}
+		requireLink(t, end, textRef(paramsOf(workflow.WFWorkflowActions[len(workflow.WFWorkflowActions)-1])["Text"], 0))
 		var found bool
 		for _, action := range workflow.WFWorkflowActions {
 			var params, _ = action["WFWorkflowActionParameters"].(map[string]any)

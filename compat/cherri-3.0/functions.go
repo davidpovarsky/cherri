@@ -36,6 +36,8 @@ type function struct {
 	definition      actionDefinition
 	body            string
 	declarationLine int
+	bodyLine        int
+	headerLine      int
 	used            bool
 	callCount       int // incremented each call to produce unique _cherri_call variable names
 }
@@ -58,15 +60,21 @@ func handleFunctions() {
 		}
 	}
 
+	resetParse()
 	usingFunctions = isUsingFunctions()
 	if usingFunctions {
 		var functionsHeader = generateFunctionsHeader()
 		prependGeneratedLines(functionsHeader)
-		for _, f := range typedFunctionEnds {
-			f.declarationLine += strings.Count(functionsHeader, "\n") + 1
-		}
-
 		resetParse()
+		var offset = strings.Count(functionsHeader, "\n") + 1
+		for _, f := range functions {
+			if !f.used {
+				continue
+			}
+			f.declarationLine += offset
+			var count = strings.Count(f.body, "\n") + 1
+			copy(lineOrigins[f.headerLine:f.headerLine+count], lineOrigins[offset+f.bodyLine:])
+		}
 	}
 
 	if args.Using("debug") {
@@ -110,7 +118,10 @@ func collectFunctionDefinition() {
 	advanceUntilExpect('{', 3)
 	advance()
 
-	var body = strings.TrimSpace(collectObject())
+	var bodyLine = lineIdx
+	// Keep the authored indentation and blank lines, including the column
+	// of a statement written on the same line as the opening brace.
+	var body = strings.Repeat(" ", lineCharIdx) + collectObject()
 
 	lineRef.replaceLines()
 
@@ -118,22 +129,25 @@ func collectFunctionDefinition() {
 		definition:      definition,
 		body:            body,
 		declarationLine: lineRef.start,
+		bodyLine:        bodyLine,
 	}
 }
 
-var actionUsageRegex = regexp.MustCompile(`([a-zA-Z0-9]+)\(`)
-
+// The pre-parser resets the cursor after scanning the main program and
+// function bodies. A name in a comment or string does not dispatch a call.
 func checkFunctionUsage(content string) {
-	var matches = actionUsageRegex.FindAllStringSubmatch(content, -1)
-	if len(matches) == 0 {
-		return
-	}
-	for _, match := range matches {
-		var ref = strings.TrimSpace(match[1])
-		if function, found := functions[ref]; found {
-			if !function.used {
-				functions[ref].used = true
+	chars = []rune(content)
+	firstChar()
+	for char != -1 {
+		switch {
+		case skipFreeText():
+		case isIdentifierChar(char):
+			var name = collectIdentifier()
+			if f := functions[name]; char == '(' && f != nil {
+				f.used = true
 			}
+		default:
+			advance()
 		}
 	}
 }
@@ -166,7 +180,7 @@ var typedFunctionEnds map[int]*function
 
 func generateFunctions(functionsHeader *strings.Builder) {
 	typedFunctionEnds = make(map[int]*function)
-	var outputActionRegex = regexp.MustCompile(`(?:must)?[o|O]utput(?:OrClipboard)?\((.*?)\)`)
+
 	for _, identifier := range slices.Sorted(maps.Keys(functions)) {
 		var function = functions[identifier]
 		if !function.used {
@@ -179,22 +193,11 @@ func generateFunctions(functionsHeader *strings.Builder) {
 
 		handleFunctionArguments(functionsHeader, identifier, function)
 
-		for i, line := range strings.Split(function.body, "\n") {
-			if i == 0 {
-				tabLevel = 4
-			} else {
-				tabLevel = 3
-			}
-
-			functionsHeader.WriteString(tabbedLine(line) + "\n")
-		}
-
-		if !outputActionRegex.MatchString(function.body) {
-			functionsHeader.WriteString("\noutput(nil)")
-		}
-
+		function.headerLine = strings.Count(functionsHeader.String(), "\n")
+		functionsHeader.WriteString(function.body)
 		functionsHeader.WriteRune('\n')
-
+		// All dispatch branches share the empty fallback after the last
+		// branch. Check the authored exits before reaching that fallback.
 		if function.definition.outputType != "" && function.definition.outputType != Nil {
 			typedFunctionEnds[strings.Count(functionsHeader.String(), "\n")] = function
 		}
@@ -400,40 +403,17 @@ func printFunctionsDebug() {
 	}
 }
 
-// A loop can run zero times. A conditional needs a final else, and a
-// menu needs an output in every item. An output after either covers fallthrough.
-func returnsValue(body []token) bool {
-	type branch struct {
-		all, exhaustive, returned bool
+func functionOutputLine() bool {
+	if !usingFunctions {
+		return false
 	}
-	var stack = []branch{{}}
-	for _, t := range body {
-		var current = &stack[len(stack)-1]
-		switch {
-		case t.typeof == Action:
-			switch t.ident {
-			case "output", "mustOutput", "outputOrClipboard":
-				var args = t.value.(action).args
-				if len(args) == 0 || args[0].valueType == Nil {
-					return false
-				}
-				current.returned = true
-			}
-		case t.typeof == Item || t.typeof == Conditional && t.valueType == Else:
-			if t.typeof != Item || current.exhaustive {
-				current.all = current.all && current.returned
-			}
-			current.exhaustive = t.typeof == Item || t.value == nil
-			current.returned = false
-		case t.valueType == EndClosure:
-			var complete = current.all && current.exhaustive && current.returned
-			stack = stack[:len(stack)-1]
-			if complete {
-				stack[len(stack)-1].returned = true
-			}
-		case t.typeof == Conditional || t.typeof == Menu || t.typeof == Repeat || t.typeof == RepeatWithEach:
-			stack = append(stack, branch{all: true})
+	if lineIdx < len(lineOrigins) && lineOrigins[lineIdx].line == 0 {
+		return true
+	}
+	for end, f := range typedFunctionEnds {
+		if lineIdx >= f.headerLine && lineIdx < end {
+			return true
 		}
 	}
-	return stack[0].returned
+	return false
 }

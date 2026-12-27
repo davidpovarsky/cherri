@@ -91,11 +91,23 @@ var loopVariables map[string]string
 func generateActions() {
 	uuids = make(map[string]string)
 	loopVariables = make(map[string]string)
+	var declarations = maps.Clone(variables)
 	lastDuplicateOutputNames = make(map[string]string)
 	for _, t := range tokens {
 		switch t.typeof {
 		case loopBinding:
 			var binding = t.value.(varValue)
+			if t.valueType == EndClosure && binding.variableType == "" && !binding.constant {
+				// Emission starts with the complete symbol table. A later
+				// declaration of the same name still needs its own type.
+				if declared, ok := declarations[t.ident]; ok {
+					variables[t.ident] = declared
+				} else {
+					delete(variables, t.ident)
+				}
+				delete(loopVariables, t.ident)
+				continue
+			}
 			if binding.repeatItem {
 				loopVariables[t.ident] = binding.value.(string)
 			} else {
@@ -349,22 +361,22 @@ func variableValueModifier(token *token, reference *WFActionReference) {
 		addStdAction("gettext", attachReferenceToParams(map[string]any{
 			"WFTextActionText": paramValue(actionArgument{
 				valueType: String,
-				value:     fmt.Sprintf("{%s}%s", token.ident, appendedText(token.value)),
+				value:     fmt.Sprintf("{%s}%s", token.ident, appendedText(token.value, token.valueType)),
 			}, token.valueType),
 		}, reference))
 	}
 }
 
 // appendedText is the text that += adds to a text variable.
-func appendedText(value any) string {
+func appendedText(value any, kind tokenType) string {
+	if kind == RawString {
+		return strings.NewReplacer(`\`, `\\`, "{", `\{`, "}", `\}`).Replace(value.(string))
+	}
 	if reference, isReference := value.(varValue); isReference {
 		return fmt.Sprintf("{%s}", makeVariableReferenceString(reference))
 	}
 
-	var text = value.(string)
-	wrapVariableReference(&text)
-
-	return text
+	return value.(string)
 }
 
 func attachReferenceToParams(params map[string]any, reference *WFActionReference) map[string]any {
@@ -503,97 +515,49 @@ func textTokenStringValue(reference varValue) WFTextTokenString {
 	}
 }
 
-type inlineVariable struct {
-	reference varValue
-	col       int
-}
+const utf16BMPThreshold = 0x10000
 
-var varPositions map[string]Value
-var inlineVariables []inlineVariable
-var varIndex []varValue
+var collectInlineVarRegex = regexp.MustCompile(`\{@?(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
+var inlineSpan = regexp.MustCompile(`\\[\\{}]|` + checkInlineVarRegex.String())
 
+// Use the same spans as validation. Compute UTF-16 offsets from literal
+// segments, so an escaped brace or a literal U+FFFC cannot shift a reference.
 func attachmentValues(str string) any {
 	if !strings.ContainsAny(str, "{}") {
 		return str
 	}
-
-	varPositions = make(map[string]Value)
-	inlineVariables = []inlineVariable{}
-	varIndex = []varValue{}
-
-	var noVarString = collectInlineVariables(&str)
-	makeAttachmentValues()
-
+	var positions = make(map[string]Value)
+	var text strings.Builder
+	var start, col int
+	for _, match := range inlineSpan.FindAllStringIndex(str, -1) {
+		var prefix = str[start:match[0]]
+		text.WriteString(prefix)
+		for _, r := range prefix {
+			if r >= utf16BMPThreshold {
+				col++
+			}
+			col++
+		}
+		var span = str[match[0]:match[1]]
+		if span[0] == '\\' {
+			text.WriteString(span[1:])
+		} else {
+			var parts = checkInlineVarRegex.FindStringSubmatch(span)
+			var name = strings.TrimPrefix(parts[1], "@")
+			if !validReference(name) {
+				exit(fmt.Sprintf("Undefined reference '%s'", name))
+			}
+			positions[fmt.Sprintf("{%d, 1}", col)] = referenceValue(varValue{value: name, getAs: parts[2], coerce: parts[3]})
+			text.WriteRune(ObjectReplaceChar)
+		}
+		col++
+		start = match[1]
+	}
+	text.WriteString(str[start:])
 	return WFTextTokenString{
-		Value: WFTextTokenStringValue{
-			AttachmentsByRange: varPositions,
-			String:             noVarString,
-		},
+		Value:               WFTextTokenStringValue{AttachmentsByRange: positions, String: text.String()},
 		WFSerializationType: "WFTextTokenString",
 	}
-}
-
-func makeAttachmentValues() {
-	for _, inlineVar := range inlineVariables {
-		var identifier = inlineVar.reference.value.(string)
-		if !validReference(identifier) {
-			exit(fmt.Sprintf("Undefined reference '%s'", identifier))
-		}
-
-		var positionsKey = fmt.Sprintf("{%d, 1}", inlineVar.col)
-		varPositions[positionsKey] = referenceValue(inlineVar.reference)
-	}
-}
-
-const utf16BMPThreshold = 0x10000
-
-// mapInlineVariables finds occurrences of ObjectReplaceChar and adds them to inlineVariables to map the inline variables in noVarString.
-// Accounts for UTF-16 characters with code units which require the inline variable position to be doubled (e.g. emoji, bold text).
-func mapInlineVariables(noVarString *string) {
-	var variableIdx int
-	var charPos = 0
-
-	for _, r := range *noVarString {
-		if r == ObjectReplaceChar {
-			inlineVariables = append(inlineVariables, inlineVariable{
-				reference: varIndex[variableIdx],
-				col:       charPos,
-			})
-			variableIdx++
-		}
-
-		if r >= utf16BMPThreshold {
-			charPos += 2
-		} else {
-			charPos += 1
-		}
-	}
-}
-
-var collectInlineVarRegex = regexp.MustCompile(`\{@?(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
-var replaceVarRegex = regexp.MustCompile(`(\{@?.*?})`)
-
-// collectInlineVariables collects inline variables from `str` and adds them to a slice of attachmentVariable.
-// It then replaces all instances of inline variables in `str` with ObjectReplaceChar.
-func collectInlineVariables(str *string) (noVarString string) {
-	var matches = collectInlineVarRegex.FindAllStringSubmatch(*str, -1)
-	if matches != nil {
-		for _, match := range matches {
-			if len(match) < 2 {
-				continue
-			}
-			varIndex = append(varIndex, varValue{
-				value:  match[1],
-				getAs:  match[2],
-				coerce: match[3],
-			})
-		}
-
-		noVarString = replaceVarRegex.ReplaceAllString(*str, ObjectReplaceCharStr)
-	}
-
-	mapInlineVariables(&noVarString)
-	return
 }
 
 func argumentValue(args []actionArgument, idx int) any {
@@ -904,6 +868,11 @@ func makeConditionalAction(t *token) {
 // endGroupParams gives the end of a control flow group its output. Generated output names have a space, which no
 // identifier has, and are the ones Shortcuts names itself.
 func endGroupParams(params map[string]any, outputName string) {
+	if outputName != "" {
+		var result = variables[outputName]
+		result.constant = true
+		variables[outputName] = result
+	}
 	params["UUID"] = createUUIDReference(outputName)
 	if !strings.Contains(outputName, " ") {
 		params["CustomOutputName"] = outputName

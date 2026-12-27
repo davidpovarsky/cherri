@@ -80,6 +80,10 @@ func compileTests(t *testing.T) {
 		if !strings.Contains(file.Name(), ".cherri") || file.Name() == "decomp-expected.cherri" || file.Name() == "decomp-me.cherri" {
 			continue
 		}
+		if file.Name() == "nil.cherri" {
+			checkNilFixture(t)
+			continue
+		}
 		currentTest = fmt.Sprintf("tests/%s", file.Name())
 		os.Args[1] = currentTest
 		fmt.Println(ansi(currentTest, underline, bold))

@@ -22,8 +22,14 @@ compilers and the shared V2 document verification gate. For 3.0, set
 CHERRI_UPSTREAM_BIN to cherri-3.0 and pass 3.0 to the script.
 
 compat/cherri-3.0 is electrikmilk/cherri 3c2294752c0ae0aabc6931de86c45c741c9079e8
-(main, 16 commits after tag v3.0.0) with its license and unmodified test suite,
-which already runs each CLI case in its own process. The tagged release is not
+(main, 16 commits after tag v3.0.0) with its license, upstream fixtures
+and local compiler adaptations and regression tests. The unsigned harness
+checks the upstream `tests/nil.cherri` verbatim as an expected rejection.
+With standard actions loaded, the required `getFile` path fails first. A
+control with a path checks the literal nil repeat count separately, then
+uses zero to exercise the remaining nil forms. List reads start at one.
+
+The tagged release is not
 used because it writes five actions wrongly: setFocusMode, openRemindersList,
 combineImages, getFileDetail and the Personal Hotspot actions. It still reports
 version 3.0.0. It has the same adaptations as 2.4. It was added without an
