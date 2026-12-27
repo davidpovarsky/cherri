@@ -167,40 +167,32 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	}
 
 	args.Args["fidelity"] = "semantic"
-	preservedWorkflow, err := runSemanticDecompileWithPreservation(shortcutBytes, mode == "v2")
-	if err != nil {
+	// The intermediate Legacy program can fail verification. Keep it in
+	// memory so a rejected import never replaces the requested output.
+	preservedWorkflow, legacyErr := runSemanticDecompileWithPreservation(shortcutBytes, mode == "v2")
+	var semanticOutput = outputPath
+	var legacySrc = code.String()
+	if legacyErr != nil {
 		if mode != "v2" {
-			return nil, err
+			return nil, legacyErr
 		}
-		// A failed Legacy pass must never cause us to read a stale output file.
-		var src, recoveryErr = readableV2Import(doc, "")
-		if recoveryErr != nil {
-			return nil, fmt.Errorf("%w (V2 recovery: %v)", err, recoveryErr)
-		}
-		if writeErr := os.WriteFile(resolvedOut, []byte(src), 0644); writeErr != nil {
-			return nil, writeErr
-		}
-		return &ImportResult{OutputPath: resolvedOut, FinalSource: src, Mode: mode, Fidelity: fidelity, Document: doc}, nil
+		semanticOutput = resolvedOut
+		legacySrc = ""
 	}
-
-	decompContent, err := os.ReadFile(outputPath)
-	if err != nil {
-		return nil, fmt.Errorf("read decompiled output at %s: %w", outputPath, err)
-	}
-	legacySrc := string(decompContent)
-	finalSrc := legacySrc
-	semanticOutput := outputPath
-
+	var finalSrc = legacySrc
 	if mode == "v2" {
+		var candidate = legacySrc
 		if preservedWorkflow {
-			finalSrc, err = readableV2Import(doc, "")
-		} else {
-			finalSrc, err = readableV2Import(doc, legacySrc)
+			candidate = ""
 		}
+		finalSrc, err = readableV2Import(doc, candidate)
 		if err != nil {
+			if legacyErr != nil {
+				return nil, fmt.Errorf("%w (V2 recovery: %v)", legacyErr, err)
+			}
 			return nil, err
 		}
-		if writeErr := os.WriteFile(semanticOutput, []byte(finalSrc), 0644); writeErr != nil {
+		if writeErr := atomicWriteFile(semanticOutput, []byte(finalSrc), 0600); writeErr != nil {
 			return nil, fmt.Errorf("write semantic v2 import output %s: %w", semanticOutput, writeErr)
 		}
 	}
@@ -256,7 +248,7 @@ func runSemanticDecompileWithPreservation(shortcutBytes []byte, v2OutputIdentifi
 			err = fmt.Errorf("semantic decompile error: %s", embeddedErrorMessage(recovered))
 		}
 	}()
-	preservedWorkflow = decompile(shortcutBytes)
+	preservedWorkflow = decompileSource(shortcutBytes, !v2OutputIdentifiers)
 	return preservedWorkflow, nil
 }
 

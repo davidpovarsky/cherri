@@ -293,7 +293,21 @@ type debugCatalog map[string]debugCatalogEntry
 
 func newDebugCatalog() debugCatalog {
 	var catalog = debugCatalog{}
-	for name, definition := range EnsureCanonicalStandardActions() {
+	// Variants can disagree on the placeholder type. Pick the first typed
+	// definition in the same order as the display name, independent of map order.
+	var definitions = EnsureCanonicalStandardActions()
+	var names = make([]string, 0, len(definitions))
+	for name := range definitions {
+		names = append(names, name)
+	}
+	sort.Slice(names, func(i, j int) bool {
+		if len(names[i]) != len(names[j]) {
+			return len(names[i]) < len(names[j])
+		}
+		return names[i] < names[j]
+	})
+	for _, name := range names {
+		var definition = definitions[name]
 		if definition == nil || isDebugStdlibMacro(name) {
 			continue
 		}
@@ -301,7 +315,7 @@ func newDebugCatalog() debugCatalog {
 		var current, exists = catalog[identifier]
 		// Several definitions share one native action; the shortest name is the
 		// general one (text over textFromFile), and ties stay alphabetical.
-		if !exists || len(name) < len(current.name) || len(name) == len(current.name) && name < current.name {
+		if !exists {
 			current.name = name
 		}
 		if current.outputType == "" {

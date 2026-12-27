@@ -1034,12 +1034,19 @@ func (s *Service) ApplyVisualSourceEdit(src string, actionIndex int, paramLabel 
 		return src, fmt.Errorf("cannot apply visual edit to source with syntax errors")
 	}
 
-	if actionIndex >= len(prog.Statements) {
-		return src, fmt.Errorf("action index %d is out of range or refers to a generated action (top-level statements: %d)", actionIndex, len(prog.Statements))
+	// The exact import header is metadata and has no native action index.
+	statements := prog.Statements
+	if len(statements) > 0 {
+		if first, ok := statements[0].(*syntax.ExprStmt); ok && importNativeCall(first.Expr, "workflow") != nil {
+			statements = statements[1:]
+		}
+	}
+	if actionIndex >= len(statements) {
+		return src, fmt.Errorf("action index %d is out of range or refers to a generated action (top-level statements: %d)", actionIndex, len(statements))
 	}
 
 	var call *syntax.CallExpr
-	switch stmt := prog.Statements[actionIndex].(type) {
+	switch stmt := statements[actionIndex].(type) {
 	case *syntax.ExprStmt:
 		if c, ok := stmt.Expr.(*syntax.CallExpr); ok {
 			call = c
@@ -1058,6 +1065,13 @@ func (s *Service) ApplyVisualSourceEdit(src string, actionIndex int, paramLabel 
 		calleeName = ident.Name
 	} else if mem, ok := call.Callee.(*syntax.MemberExpr); ok {
 		calleeName = mem.Property
+	}
+	if importNativeCall(call, "action") != nil {
+		if literal, ok := exprProg.Statements[0].(*syntax.ExprStmt).Expr.(*syntax.LiteralExpr); ok && literal.Type == syntax.TokenString {
+			if field := s.importedTextField(call, paramLabel); field != nil {
+				return src[:field.Span.Start.ByteOffset] + trimmedExpr + src[field.Span.End.ByteOffset:], nil
+			}
+		}
 	}
 	if calleeName == "" || calleeName == "action" || calleeName == "rawAction" {
 		return src, fmt.Errorf("action call at index %d is a raw/unmappable call", actionIndex)
@@ -1143,4 +1157,67 @@ func (s *Service) ApplyVisualSourceEdit(src string, actionIndex int, paramLabel 
 
 func isIdentChar(r rune) bool {
 	return syntax.IsIdentifierContinue(r)
+}
+
+func importNativeCall(expr syntax.Expression, name string) *syntax.CallExpr {
+	call, ok := expr.(*syntax.CallExpr)
+	if !ok {
+		return nil
+	}
+	member, ok := call.Callee.(*syntax.MemberExpr)
+	if !ok || member.Property != name {
+		return nil
+	}
+	receiver, ok := member.Target.(*syntax.IdentExpr)
+	if !ok || receiver.Name != "native" {
+		return nil
+	}
+	return call
+}
+
+// Only replace an existing text literal whose label has one unambiguous
+// catalog wire key. Never insert an option or rewrite an opaque plist.
+func (s *Service) importedTextField(call *syntax.CallExpr, label string) *syntax.LiteralExpr {
+	if len(call.NamedArgs) != 1 || call.NamedArgs[0].Label != "parameters" {
+		return nil
+	}
+	wrapper := importNativeCall(call.NamedArgs[0].Value, "plist")
+	if wrapper == nil {
+		return nil
+	}
+	m, ok := wrapper.PrimaryArg.(*syntax.MapExpr)
+	if !ok {
+		return nil
+	}
+	id, _ := syntax.NativeCallField(call, "")
+	var key string
+	for _, variant := range s.registry.LookupByIdentifier(id) {
+		for _, p := range variant.Parameters {
+			if label == "" || p.Label != label {
+				continue
+			}
+			if p.TypeName != "Text" || p.WireKey == "" || key != "" && key != p.WireKey {
+				return nil
+			}
+			key = p.WireKey
+		}
+	}
+	if key == "" {
+		return nil
+	}
+	var result *syntax.LiteralExpr
+	for _, entry := range m.Entries {
+		k, ok := entry.Key.(*syntax.LiteralExpr)
+		if !ok || k.Type != syntax.TokenString {
+			return nil
+		}
+		if k.Value == key {
+			v, ok := entry.Value.(*syntax.LiteralExpr)
+			if result != nil || !ok || v.Type != syntax.TokenString {
+				return nil
+			}
+			result = v
+		}
+	}
+	return result
 }

@@ -2,7 +2,10 @@ package main
 
 import (
 	"fmt"
+	"sort"
+	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
 	"github.com/electrikmilk/cherri/internal/shortcutcompare"
@@ -130,7 +133,11 @@ func usesLegacyImportSyntax(src string) bool {
 		switch tok.Type {
 		case syntax.TokenEOF:
 			return false
-		case syntax.TokenAtIdent, syntax.TokenError:
+		case syntax.TokenString:
+			if src[tok.Span.Start.ByteOffset] == '\'' || prev.Type == syntax.TokenMenu {
+				return true
+			}
+		case syntax.TokenAtIdent, syntax.TokenDirective, syntax.TokenConst, syntax.TokenError:
 			return true
 		case syntax.TokenFor:
 			if before.Type == syntax.TokenRepeat && prev.Type == syntax.TokenIdent {
@@ -138,7 +145,7 @@ func usesLegacyImportSyntax(src string) bool {
 			}
 		case syntax.TokenIdent:
 			switch tok.Text {
-			case "rawAction", "rawPlist", "rawRef", "const":
+			case "rawAction", "rawPlist", "rawRef":
 				return true
 			}
 		}
@@ -186,12 +193,37 @@ func readableActionGraph(root map[string]any) map[string]any {
 // Keep standalone text previews editable when compilation fills in a
 // sparse editor header. Input surfaces and opaque fields still have to match.
 func equivalentTextPreview(original, compiled map[string]any) bool {
-	if original["WFWorkflowHasShortcutInputVariables"] == true {
+	if original["WFWorkflowHasShortcutInputVariables"] == true || compiled["WFWorkflowHasShortcutInputVariables"] == true {
 		return false
 	}
-	types, _ := original["WFWorkflowTypes"].([]any)
-	for _, surface := range types {
-		if surface != "NCWidget" {
+	for _, graph := range []map[string]any{original, compiled} {
+		types, ok := graph["WFWorkflowTypes"].([]any)
+		if !ok && graph["WFWorkflowTypes"] != nil {
+			return false
+		}
+		// A standalone text preview with no surfaces receives the compiler's
+		// standard launch defaults when the source has no explicit header.
+		if supplied, _ := original["WFWorkflowTypes"].([]any); len(supplied) == 0 {
+			defaults := schema.DefaultWorkflowTypes()
+			if len(types) == len(defaults) {
+				same := true
+				for i, t := range types {
+					same = same && t == defaults[i]
+				}
+				if same {
+					continue
+				}
+			}
+		}
+		for _, surface := range types {
+			if surface != "NCWidget" {
+				return false
+			}
+		}
+	}
+	// A declared launch surface owns its input constraints.
+	if types, _ := original["WFWorkflowTypes"].([]any); len(types) > 0 {
+		if inputs, present := original["WFWorkflowInputContentItemClasses"]; present && !plistValuesStrictlyEqual(inputs, compiled["WFWorkflowInputContentItemClasses"]) {
 			return false
 		}
 	}
@@ -238,12 +270,32 @@ func equivalentTextPreview(original, compiled map[string]any) bool {
 	return shortcutcompare.CompareDocumentsStrict(original, compiled).Equal
 }
 
+// Migration can rename Unicode, reserved or duplicate labels even when every
+// reference still points to the right action. Prefer the planner in that case.
+func preservesImportedNames(doc *NativeShortcutDocument, compiled map[string]any) bool {
+	rows, _ := compiled["WFWorkflowActions"].([]any)
+	if len(rows) != len(doc.Actions) {
+		return false
+	}
+	for i, rec := range doc.Actions {
+		if rec.CustomOutputName == "" {
+			continue
+		}
+		row, _ := rows[i].(map[string]any)
+		params, _ := row["WFWorkflowActionParameters"].(map[string]any)
+		if params["CustomOutputName"] != rec.CustomOutputName {
+			return false
+		}
+	}
+	return true
+}
+
 func readableV2Import(doc *NativeShortcutDocument, legacy string) (string, error) {
 	// Prefer ordinary source without a provenance header when the compiler
 	// reproduces the same graph. Parsing alone cannot detect a lost binding.
 	if legacy != "" {
 		if migrated, err := MigrateSemanticLegacySourceToV2Strict(legacy); err == nil && !usesLegacyImportSyntax(migrated) {
-			if compiled, err := compileHybridSource(migrated, false); err == nil {
+			if compiled, err := compileHybridSource(migrated, false); err == nil && preservesImportedNames(doc, compiled) {
 				original, rebuilt := readableActionGraph(doc.RawRoot), readableActionGraph(compiled)
 				if shortcutcompare.CompareDocumentsStrict(original, rebuilt).Equal || equivalentTextPreview(original, rebuilt) {
 					return migrated, nil
@@ -254,6 +306,36 @@ func readableV2Import(doc *NativeShortcutDocument, legacy string) (string, error
 	var plan, err = PlanHybridImportForMode(doc, "v2")
 	if err != nil {
 		return "", err
+	}
+	// Keep simple native fields addressable by the source-edit API. Try
+	// the literal map only under a full verification, retaining the XML
+	// fallback for dates, data and other non-text carriers.
+	var editable = cloneHybridPlan(plan)
+	var changed bool
+	for i, decision := range editable.Decisions {
+		rec := doc.Actions[i]
+		if decision.Classification != "EXACT_NATIVE_FALLBACK" || hasNativeActionEnvelopeFields(rec) || len(rec.Parameters) == 0 {
+			continue
+		}
+		var fields []string
+		for k, v := range rec.Parameters {
+			text, ok := v.(string)
+			if !ok {
+				break
+			}
+			fields = append(fields, syntax.QuoteStringLiteral(k)+": "+syntax.QuoteStringLiteral(text))
+		}
+		if len(fields) != len(rec.Parameters) {
+			continue
+		}
+		sort.Strings(fields)
+		editable.Decisions[i].V2Call = fmt.Sprintf("native.action(%s, parameters: native.plist({%s}))", syntax.QuoteStringLiteral(rec.Identifier), strings.Join(fields, ", "))
+		changed = true
+	}
+	if changed {
+		if src, err := RenderHybridV2Source(doc, editable); err == nil {
+			return src, nil
+		}
 	}
 	return RenderHybridV2Source(doc, plan)
 }

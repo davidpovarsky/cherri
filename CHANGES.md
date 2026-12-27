@@ -1,5 +1,34 @@
 # Changes
 
+## 2026-12-27 — Readable import and archival encoding
+
+- Identical files could produce different simulated device result types.
+  Choose the first typed variant in the same deterministic order as the
+  debugger name. Keep sampled values and the action registry unchanged.
+- Noncanonical XML and binary imports lost their original encoding. Keep
+  layout bytes in lossless provenance when needed. Reuse them only when
+  the final typed workflow still matches, so edits always win.
+- Semantic V2 wrote intermediate Legacy output before checking it. Keep
+  that pass in memory and publish only verified source. Detect directives,
+  constants and single quotes as tokens, leaving literal text untouched.
+  Preserve input constraints on text previews and Unicode, duplicate
+  and reserved output names.
+- Treat a bare Set destination as a write when choosing a V2 declaration.
+  Preserve native clears that seed later reads or appends. An uninitialized
+  declaration cannot replace their runtime value.
+  Keep transforms with unknown fields on their exact native reference to
+  prevent an edit from rebinding an opaque payload to a different producer.
+- Keep discarded calculations and single-token numeric comparisons
+  editable. Restore numeric wrappers only when the full predicate matches.
+  Keep absent parameters explicit next to an identical empty call so
+  removing its neighbor cannot silently create a parameter dictionary.
+  Preserve the distinction between an explicit self descriptor, a bare
+  self call and an unrelated target with the same name.
+- An imported header could receive an edit meant for the first action.
+  Exclude it from action indices and allow bounded replacement of an
+  existing unambiguous catalog text field in a native literal map.
+  Keep unsupported fields, opaque rows and unrelated source unchanged.
+
 ## 2026-12-26 · Readable Shortcut import
 
 V2 imports could compile after turning references into text or dropping

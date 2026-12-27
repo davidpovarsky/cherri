@@ -198,7 +198,11 @@ func decodeShortcutDocument(b []byte) (string, error) {
 	return "unknown", fmt.Errorf("unrecognized or invalid shortcut file format: %w", plistErr)
 }
 
-func decompile(b []byte) (preservedWorkflow bool) {
+func decompile(b []byte) bool {
+	return decompileSource(b, true)
+}
+
+func decompileSource(b []byte, writeSource bool) (preservedWorkflow bool) {
 	if isLosslessImportFidelity() {
 		doc, err := decodeShortcutRawMap(b)
 		handle(err)
@@ -258,8 +262,9 @@ func decompile(b []byte) (preservedWorkflow bool) {
 		printDecompDebug()
 	}
 
-	var writeErr = os.WriteFile(outputPath, []byte(code.String()), 0600)
-	handle(writeErr)
+	if writeSource {
+		handle(os.WriteFile(outputPath, []byte(code.String()), 0600))
+	}
 	return preservedWorkflow
 }
 
@@ -2520,7 +2525,11 @@ func makeActionCallCode(action *ShortcutAction) string {
 
 	actionCallCode.WriteString(fmt.Sprintf("%s(", matchedIdentifier))
 
-	if matchedAction.decomp != nil {
+	// An explicit nil selects the descriptor form of Run Self. Omitting
+	// it emits only the legacy isSelf flag and loses the workflow target.
+	if matchedIdentifier == "runSelf" && action.WFWorkflowActionParameters["WFWorkflow"] != nil && action.WFWorkflowActionParameters["WFInput"] == nil {
+		actionCallCode.WriteString("nil")
+	} else if matchedAction.decomp != nil {
 		decompActionCustom(&actionCallCode, &matchedAction, action)
 	} else {
 		var matchedParamsSize = len(matchedAction.parameters)
@@ -3310,7 +3319,7 @@ func matchAction(action *ShortcutAction) (name string, definition actionDefiniti
 			return
 		}
 		isSelfVal, _ := workflow["isSelf"].(bool)
-		if isSelfVal || action.WFWorkflowActionParameters["WFWorkflowName"] == basename {
+		if isSelfVal {
 			name = "runSelf"
 			definition = *actions["runSelf"]
 		} else {

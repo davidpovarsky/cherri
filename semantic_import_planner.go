@@ -116,11 +116,14 @@ func planSemanticImport(doc *NativeShortcutDocument, reg *ReverseActionRegistry,
 	if doc == nil {
 		return nil, fmt.Errorf("nil NativeShortcutDocument")
 	}
+	if _, collision := doc.Header[importProvenanceKey]; collision {
+		return nil, fmt.Errorf("reserved import provenance key in native header")
+	}
 	if reg == nil {
 		reg = DefaultReverseActionRegistry()
 	}
 
-	ctx, err := buildSemanticImportContext(doc, reg, useCache)
+	ctx, err := buildSemanticImportContextForMode(doc, reg, useCache, v2Only)
 	if err != nil {
 		return nil, err
 	}
@@ -139,7 +142,6 @@ func planSemanticImport(doc *NativeShortcutDocument, reg *ReverseActionRegistry,
 
 	if v2Only {
 		plan.VerificationMode = "v2"
-		ctx.v2Only = true
 		ctx.v2NestedContainers = true
 		ctx.inferImportedNumberVariables()
 	}
@@ -215,6 +217,10 @@ func defaultFallbackReason(doc *NativeShortcutDocument, reg *ReverseActionRegist
 }
 
 func buildSemanticImportContext(doc *NativeShortcutDocument, reg *ReverseActionRegistry, useCache bool) (*semanticImportContext, error) {
+	return buildSemanticImportContextForMode(doc, reg, useCache, false)
+}
+
+func buildSemanticImportContextForMode(doc *NativeShortcutDocument, reg *ReverseActionRegistry, useCache, v2Only bool) (*semanticImportContext, error) {
 	// Capture clean plist bytes from doc.RawRoot so .json, .plist, and .shortcut decode uniformly.
 	// Fall back to binary plist when XML-unsafe control bytes or bare CR would invalidate or mutate XML parsing.
 	format, formatErr := preferredPlistFormat(doc.RawRoot)
@@ -233,6 +239,7 @@ func buildSemanticImportContext(doc *NativeShortcutDocument, reg *ReverseActionR
 		Doc:               doc,
 		Registry:          reg,
 		UseCache:          useCache,
+		v2Only:            v2Only,
 		UsedProducerUUIDs: make(map[string]bool),
 		UUIDToSymbol:      make(map[string]string),
 		SymbolToUUID:      make(map[string]string),
@@ -252,7 +259,8 @@ func buildSemanticImportContext(doc *NativeShortcutDocument, reg *ReverseActionR
 		}
 	}
 	for i, rec := range doc.Actions {
-		if rec.Identifier == "is.workflow.actions.dictionary" && rec.UUID != "" && doc.ProducerUUIDIndex[rec.UUID] == i {
+		// V2 arithmetic expressions require a binding even for a discarded result.
+		if (rec.Identifier == "is.workflow.actions.dictionary" || v2Only && rec.Identifier == "is.workflow.actions.math") && rec.UUID != "" && doc.ProducerUUIDIndex[rec.UUID] == i {
 			ctx.UsedProducerUUIDs[rec.UUID] = true
 		}
 	}
@@ -456,21 +464,14 @@ func controlKindFromIdentifier(ident string) string {
 
 func sanitizeDualSyntaxIdent(raw string, used map[string]bool, canonicalActions map[string]*actionDefinition, prefix string) string {
 	ident := raw
-	sanitizeIdentifier(&ident)
+	if !syntax.IsIdentifier(ident) {
+		sanitizeIdentifier(&ident)
+	}
 	if ident == "" {
 		ident = prefix
 	}
-	// Legacy & V2 identifier grammar require ASCII letters/digits/underscore and non-digit start.
-	var sb strings.Builder
-	for i, r := range ident {
-		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || r == '_' || (i > 0 && r >= '0' && r <= '9') {
-			sb.WriteRune(r)
-		} else {
-			sb.WriteByte('_')
-		}
-	}
-	clean := sb.String()
-	if clean == "" || (clean[0] >= '0' && clean[0] <= '9') {
+	clean := ident
+	if !syntax.IsIdentifier(clean) && !reservedDualSyntaxIdents[clean] {
 		clean = prefix + "_" + clean
 	}
 	if clean == "_" {
@@ -615,7 +616,9 @@ func (ctx *semanticImportContext) buildDualSymbolTable() {
 
 		// Reuse precomputed decompile.go identifier hint when present.
 		hint := ctx.DecompiledUUIDHints[u]
-		if hint == "" {
+		if syntax.IsIdentifier(rec.CustomOutputName) {
+			hint = rec.CustomOutputName
+		} else if hint == "" {
 			if rec.CustomOutputName != "" {
 				hint = rec.CustomOutputName
 			} else if info != nil && info.name != "" {
@@ -655,6 +658,7 @@ func (ctx *semanticImportContext) buildDualSymbolTable() {
 	// 3. Deterministic allocation for Variables (from setvariable, appendvariable, and Variable refs).
 	firstVarWriter := make(map[string]int)
 	firstVarReader := make(map[string]int)
+	bareWriter := make(map[string]bool)
 	appendVarSet := make(map[string]bool)
 	setVarBeforeAppend := make(map[string]bool)
 	dictVarFromSet := make(map[string]bool)
@@ -691,6 +695,14 @@ func (ctx *semanticImportContext) buildDualSymbolTable() {
 					firstVarWriter[vn] = i
 				}
 			}
+		}
+		// A bare Set names its destination. The recursive reference scan
+		// includes that key, but there is no input reading it here.
+		if ctx.v2Only && rec.Identifier == "is.workflow.actions.setvariable" && len(rec.Parameters) == 1 && rec.Parameters["WFVariableName"] != nil {
+			if vn := strVal(rec.Parameters["WFVariableName"]); firstVarWriter[vn] == i {
+				bareWriter[vn] = true
+			}
+			continue
 		}
 		for _, rv := range rec.ReferencedVars {
 			if rv != "" {
@@ -740,8 +752,9 @@ func (ctx *semanticImportContext) buildDualSymbolTable() {
 		}
 		wIdx, hasWriter := firstVarWriter[origVar]
 		rIdx, hasReader := firstVarReader[origVar]
-		if !hasWriter || (hasReader && rIdx <= wIdx) {
-			// Referenced before first natural write or written only externally: pre-seed Legacy+V2.
+		// A native clear supplies a value to later appends and reads. An
+		// uninitialized V2 declaration would force the consumers into raw rows.
+		if !hasWriter || (hasReader && (rIdx <= wIdx || bareWriter[origVar])) {
 			entry["ProducerRaw"] = true
 		} else {
 			ctx.SymbolProducers[sym] = wIdx
@@ -821,6 +834,18 @@ func (ctx *semanticImportContext) trySynthesizeSingleAction(idx int, rec NativeA
 	}()
 	if metaHasUnsupportedShape(rec) {
 		return
+	}
+	// Empty and absent parameter dictionaries hash alike. Deleting the
+	// adjacent twin would move an absent row off its provenance index.
+	if ctx.v2Only && !rec.HadParametersKey && parameterlessControlAction(rec.Identifier) {
+		for _, j := range []int{idx - 1, idx + 1} {
+			if j >= 0 && j < len(ctx.Doc.Actions) {
+				other := ctx.Doc.Actions[j]
+				if other.Identifier == rec.Identifier && other.HadParametersKey && len(other.Parameters) == 0 {
+					return
+				}
+			}
+		}
 	}
 	if ctx.v2Only && hasNestedDictionaryField(rec.Parameters) && !ctx.nestedDictionaryNameIsEditable(rec) {
 		return
@@ -1973,6 +1998,22 @@ func (ctx *semanticImportContext) renderSymbolicRawRefPair(att map[string]any, i
 			return semanticExprPair{}, false
 		}
 		if len(agList) > 0 {
+			// Opaque transform fields may depend on the exact producer. A
+			// symbolic reference would invite rebinding an unknown payload.
+			if ctx.v2Only {
+				for _, item := range agList {
+					fields, valid := item.(map[string]any)
+					if !valid {
+						return semanticExprPair{}, false
+					}
+					for key := range fields {
+						field, known := reflect.TypeOf(Aggrandizement{}).FieldByName(key)
+						if !known || !field.IsExported() {
+							return semanticExprPair{}, false
+						}
+					}
+				}
+			}
 			legMap["Aggrandizements"] = agList
 			agPlistLit, err := encodePlistValueToLiteral(map[string]any{"Aggrandizements": agList})
 			if err != nil {
@@ -2984,6 +3025,14 @@ func conditionBinaryOperator(condCode int) (string, bool) {
 }
 
 func (ctx *semanticImportContext) renderConditionNumberRHS(v any) (semanticExprPair, bool) {
+	if token, ok := v.(map[string]any); ctx.v2Only && ok && token["WFSerializationType"] == "WFTextTokenString" {
+		body, _ := token["Value"].(map[string]any)
+		ranges, _ := body["attachmentsByRange"].(map[string]any)
+		ref, _ := ranges["{0, 1}"].(map[string]any)
+		if len(token) == 2 && len(body) == 2 && body["string"] == "\ufffc" && len(ranges) == 1 && ref != nil {
+			return ctx.renderAttachmentBodyPair(ref, false)
+		}
+	}
 	if s, ok := v.(string); ok {
 		q := formatCherriDoubleQuotedString(s)
 		arg := fmt.Sprintf("numeric(%s)", q)

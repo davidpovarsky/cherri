@@ -1244,7 +1244,7 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 		payload = s.shortcut
 	}
 
-	var encoded, encodingErr = marshalPlistPreserving(payload, "\t")
+	var encoded, encodingErr = marshalImportedWorkflow(payload, "\t", s.rawWorkflow)
 	if encodingErr != nil {
 		return nil, fmt.Errorf("plist encoding error: %w", encodingErr)
 	}

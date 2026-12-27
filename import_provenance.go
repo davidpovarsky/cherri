@@ -369,27 +369,46 @@ func importedConditionMatches(header map[string]any, actions []ShortcutAction) f
 		// V2 lowers numeric literals to reals, while Shortcuts also stores
 		// integers. Only change the carrier if the whole predicate then matches.
 		params, ok := canonicalizePlistValue(deepClonePlistMap(action.WFWorkflowActionParameters)).(map[string]any)
-		if !ok || !restoreIntegralConditionValues(params) || want != deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, params) {
+		if !ok {
 			return false
 		}
-		action.WFWorkflowActionParameters = params
-		return true
+		// Try each existing carrier independently and in combination. A
+		// compound predicate can contain both real literals and references.
+		for _, conversion := range []struct{ integers, tokens bool }{{true, false}, {false, true}, {true, true}} {
+			var candidate = deepClonePlistMap(params)
+			if restoreConditionCarriers(candidate, conversion.integers, conversion.tokens) && want == deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, candidate) {
+				action.WFWorkflowActionParameters = candidate
+				return true
+			}
+		}
+		return false
 	}
 }
 
-func restoreIntegralConditionValues(params map[string]any) bool {
-	changed := false
+func restoreConditionCarriers(params map[string]any, integers, tokens bool) bool {
+	var changed bool
 	for _, key := range []string{"WFNumberValue", "WFAnotherNumber"} {
-		if n, ok := params[key].(float64); ok && n >= -(1<<53) && n <= 1<<53 && float64(int64(n)) == n {
-			params[key] = int64(n)
-			changed = true
+		switch v := params[key].(type) {
+		case float64:
+			if integers && v >= -(1<<53) && v <= 1<<53 && float64(int64(v)) == v {
+				params[key] = int64(v)
+				changed = true
+			}
+		case map[string]any:
+			// Rewrap the current reference, never copy an old operand.
+			if tokens && len(v) == 2 && v["WFSerializationType"] == "WFTextTokenAttachment" {
+				params[key] = map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{
+					"string": "\ufffc", "attachmentsByRange": map[string]any{"{0, 1}": v["Value"]},
+				}}
+				changed = true
+			}
 		}
 	}
 	table, _ := params["WFConditions"].(map[string]any)
 	value, _ := table["Value"].(map[string]any)
 	rows, _ := value["WFActionParameterFilterTemplates"].([]any)
 	for _, item := range rows {
-		if row, ok := item.(map[string]any); ok && restoreIntegralConditionValues(row) {
+		if row, ok := item.(map[string]any); ok && restoreConditionCarriers(row, integers, tokens) {
 			changed = true
 		}
 	}
