@@ -304,6 +304,8 @@ func (e *engine) compareApple(request appleRequest, answer appleAnswer, add func
 // appleValue is the property-list form of a sample.
 func appleValue(value Value) any {
 	switch typed := plain(value).(type) {
+	case wideInteger:
+		return int64(typed)
 	case Number:
 		if number := float64(typed); number == math.Trunc(number) && math.Abs(number) < 1e15 {
 			return int64(number)

@@ -1,7 +1,7 @@
 """Validate the bounded D03 app receipt against explicitly supplied build artifacts.
 
 This is an evidence adapter, not an Apple runner. Formal intake additionally
-checks the immutable Git manifest and the successful source-bound workflow.
+rebuilds the index from the immutable compiler commit and the successful source-bound workflow.
 """
 import hashlib
 import json
@@ -21,8 +21,8 @@ UI_STATE_BOOLS = frozenset(("syntheticSourceResetVerified", "searchExists", "que
                             "switchExists", "switchHittable", "switchOn", "switchOff",
                             "keyboardExists", "noResultsExists", "migrationButtonExists",
                             "migrationElementExists"))
-SOURCE_PATHS = frozenset("fork-language/" + name + ".md" for name in
-                         ("index", "guide", "actions", "migration", "triggers"))
+SOURCE_PATHS = frozenset("docs/language-v2/" + name + ".md" for name in
+                         ("index", "language-guide", "actions-reference", "migration", "triggers-reference"))
 PINS = {"docsCommit": 40, "compilerCommit": 40,
         "schemaFingerprint": 64, "macroFingerprint": 64}
 RECEIPT_KEYS = frozenset(("schemaVersion", "bundleSHA256", *PINS,
@@ -168,8 +168,9 @@ def load_artifacts(index_path, manifest_path, generation_path=None):
     index_bytes, index = read_artifact(index_path, 2_000_000, "INDEX")
     manifest_bytes, manifest = read_artifact(manifest_path, 65536, "MANIFEST")
     require(isinstance(manifest, dict) and manifest.get("languageVersion") == "2.0"
-            and manifest.get("docsRepo") == "https://github.com/davidpovarsky/cherrilang.org.git"
+            and manifest.get("docsRepo") == "https://github.com/davidpovarsky/cherri.git"
             and manifest.get("compilerRepo") == "https://github.com/davidpovarsky/cherri.git"
+            and manifest.get("docsCommit") == manifest.get("compilerCommit")
             and all(is_hex(manifest.get(key), size) for key, size in PINS.items()),
             "INVALID_MANIFEST")
     require(isinstance(index, dict) and type(index.get("formatVersion")) is int
@@ -193,7 +194,7 @@ def load_artifacts(index_path, manifest_path, generation_path=None):
                 and row["id"] == row["sourcePath"] + ":" + str(row["sourceLine"])
                 and row["id"] not in ids
                 and type(row.get("migrationOnly")) is bool
-                and row["migrationOnly"] == (row["sourcePath"] == "fork-language/migration.md")
+                and row["migrationOnly"] == (row["sourcePath"] == "docs/language-v2/migration.md")
                 and all(isinstance(row.get(key), str) and 0 < len(row[key]) <= 1024
                         for key in ("title", "documentTitle")), "INVALID_INDEX_SECTION")
         ids.add(row["id"])

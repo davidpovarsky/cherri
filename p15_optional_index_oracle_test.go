@@ -14,9 +14,7 @@ func p15OptionalIndexListGraph(g *p15FunctionGraph, name string) string {
 		values = []any{"ready"}
 	case "empty_text":
 		values = []any{""}
-	case "false":
-		values = []any{false}
-	case "zero":
+	case "false", "zero":
 		value := g.value("number", map[string]any{"WFNumberActionNumber": 0})
 		values = []any{p15FunctionEdge(value)}
 	case "empty_map", "map":

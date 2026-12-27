@@ -47,10 +47,11 @@ targets:
           python3 -I -B "$SRCROOT/scripts/build_actions_provider_catalog.py" --verify-output \
             --output "$SRCROOT/CherriApp/Resources/Actions/actions-provider-catalog.json"
         basedOnDependencyAnalysis: false
-      - name: Verify pinned generated documentation
+      - name: Verify compiler-generated documentation
         script: |
+          export PATH="$PATH:/opt/homebrew/bin:/usr/local/go/bin:/usr/local/bin"
           python3 "$SRCROOT/scripts/build_documentation_index.py" --verify-output \
-            --manifest "${CHERRI_DOCUMENTATION_MANIFEST-$SRCROOT/../skills/cherri-shortcuts/compatibility-manifest.json}" \
+            --metadata "$SRCROOT/.build/documentation-metadata.json" \
             --receipt "$SRCROOT/.build/documentation-receipt.json" \
             --output "$SRCROOT/CherriApp/Resources/Documentation/documentation-index.json"
         basedOnDependencyAnalysis: false

@@ -61,7 +61,7 @@ func TestNumericConditionsWithoutANumberType(t *testing.T) {
 			var got = strings.TrimPrefix(strings.Join(report.Runs[0].Shown, ","), "Show: ")
 			for _, finding := range report.Findings {
 				switch finding.Code {
-				case "E_NUMBER_IGNORED":
+				case "E_NUMBER_IGNORED", "W_TEXT_NUMBER":
 					got = "ignored"
 				case "E_NUMBER_UNKNOWN":
 					got = "stops"
@@ -95,15 +95,14 @@ func TestVariablesFillWholeFields(t *testing.T) {
 		"list as a dictionary": {list, field(1, "WFDictionarySubstitutableParameterState", ref("A")), `{"k":{}}`},
 		"bare list":            {list, map[string]any{"WFItemType": 2, "WFKey": "k", "WFValue": ref("A")}, `{"k":[]}`},
 	} {
-		var report = debug(t, Options{}, row.source, dictionary("B", row.item), act("output", map[string]any{"WFOutput": ref("B")}))
+		var report = debug(t, Options{}, row.source, dictionary("B", row.item), act("output", map[string]any{"WFOutput": outputToken(ref("B"))}))
 		if got := report.Runs[0].Output; got != row.want {
 			t.Errorf("%s: %s, want %s", name, got, row.want)
 		}
 	}
 }
 
-// The older comparison, which the V2 language writes, finds the number in the
-// value itself. Only "is not" still needs a known type.
+// Preserve the measured macOS legacy behavior of Text and Get Variable.
 func TestOlderNumericConditions(t *testing.T) {
 	var number = []map[string]any{act("number", map[string]any{"UUID": "N", "WFNumberActionNumber": 4}),
 		act("setvariable", map[string]any{"WFVariableName": "v", "WFInput": ref("N")}), act("getvariable", map[string]any{"UUID": "G", "WFVariable": variable("v")})}
@@ -114,19 +113,98 @@ func TestOlderNumericConditions(t *testing.T) {
 		want   string
 	}{
 		"number is": {number, 4, ""}, "number is above": {number, 2, ""}, "number is not": {number, 5, "E_NUMBER_IGNORED"},
-		"text is": {text, 4, "E_NUMBER_IGNORED"}, "text is above": {text, 2, ""},
+		"text is": {text, 4, "W_TEXT_NUMBER"}, "text is above": {text, 2, ""},
 	} {
 		var condition = control("conditional", "C", 0, map[string]any{"WFCondition": row.code, "WFNumberValue": 4, "WFConditionalLegacyComparisonBehavior": true,
 			"WFInput": map[string]any{"Type": "Variable", "Variable": ref("G")}})
 		var report = debug(t, Options{}, append(append([]map[string]any{}, row.before...), condition, control("conditional", "C", 2, nil))...)
 		var got string
 		for _, finding := range report.Findings {
-			if strings.HasPrefix(finding.Code, "E_NUMBER") {
+			if strings.HasPrefix(finding.Code, "E_NUMBER") || finding.Code == "W_TEXT_NUMBER" {
 				got = finding.Code
 			}
 		}
 		if got != row.want {
 			t.Errorf("%s: %q, want %q: %+v", name, got, row.want, report.Findings)
+		}
+	}
+}
+
+func TestInvalidIfStopsBeforeEitherBranch(t *testing.T) {
+	var dict = act("dictionary", map[string]any{"UUID": "D", "WFItems": map[string]any{"WFSerializationType": "WFDictionaryFieldValue", "Value": map[string]any{"WFDictionaryFieldValueItems": []any{map[string]any{"WFItemType": 3, "WFKey": "n", "WFValue": "4"}}}}})
+	var read = act("getvalueforkey", map[string]any{"UUID": "V", "WFInput": ref("D"), "WFDictionaryKey": "n"})
+	for _, params := range []map[string]any{
+		{"WFCondition": 4, "WFNumberValue": 4},
+		{"WFCondition": 2, "WFNumberValue": 3},
+		{"WFCondition": 5, "WFNumberValue": 0},
+		{"WFCondition": 0, "WFNumberValue": 5},
+		{"WFCondition": 1003, "WFNumberValue": 1, "WFAnotherNumber": 8},
+		{"WFCondition": 99, "WFNumberValue": 4},
+		{"WFCondition": 4, "WFConditionalActionString": "4"},
+		{"WFCondition": 5, "WFConditionalActionString": "4"},
+		{"WFCondition": 8, "WFConditionalActionString": "4"},
+		{"WFCondition": 9, "WFConditionalActionString": "4"},
+		{"WFCondition": 99, "WFConditionalActionString": "4"},
+		{"WFCondition": 999, "WFConditionalActionString": "4"},
+		{"WFCondition": 2},
+	} {
+		params["WFInput"] = map[string]any{"Type": "Variable", "Variable": ref("V")}
+		for _, legacy := range []bool{false, true} {
+			params["WFConditionalLegacyComparisonBehavior"] = legacy
+			var report = debug(t, Options{}, dict, read, control("conditional", "G", 0, params),
+				act("showresult", map[string]any{"Text": "yes"}), control("conditional", "G", 1, nil),
+				act("showresult", map[string]any{"Text": "no"}), control("conditional", "G", 2, nil),
+				act("showresult", map[string]any{"Text": "after"}))
+			var found bool
+			for _, finding := range report.Findings {
+				if finding.Action == 3 && finding.Severity == SeverityError && strings.Contains(finding.Message, "If") &&
+					strings.Contains(strings.ToLower(finding.Message), "please choose a value for each parameter") {
+					found = true
+				}
+			}
+			if len(report.Runs) == 0 {
+				t.Fatal("missing run")
+			}
+			if report.OK || !found || len(report.Runs[0].Shown) != 0 {
+				t.Errorf("condition %v, legacy %t: %+v, shown %v", params["WFCondition"], legacy, report.Findings, report.Runs[0].Shown)
+			}
+		}
+	}
+}
+
+func TestUncertainPredicateWarnsAndContinues(t *testing.T) {
+	for _, p := range []map[string]any{
+		{"WFCondition": 4, "WFDate": "2026-12-27"},
+		{"WFCondition": 1002},
+		{"WFCondition": 4},
+		{"WFCondition": 5},
+	} {
+		p["WFInput"] = map[string]any{"Type": "Variable", "Variable": ref("T")}
+		report := debug(t, Options{}, act("gettext", map[string]any{"UUID": "T", "WFTextActionText": "1"}),
+			control("conditional", "G", 0, p), control("conditional", "G", 2, nil),
+			act("showresult", map[string]any{"Text": "after"}))
+		var warned bool
+		for _, f := range report.Findings {
+			if f.Action == 2 && f.Code == "W_CONDITION_INPUT" && f.Severity == SeverityWarning {
+				warned = true
+			}
+		}
+		if !warned || !report.OK || len(report.Runs) == 0 || !strings.Contains(strings.Join(report.Runs[0].Shown, ","), "after") {
+			t.Errorf("condition %v: %+v, runs %v", p, report.Findings, report.Runs)
+		}
+	}
+}
+
+func TestKnownTextNumberWarning(t *testing.T) {
+	for _, input := range []any{ref("T"), variable("s")} {
+		report := debug(t, Options{},
+			act("gettext", map[string]any{"UUID": "T", "WFTextActionText": "1"}),
+			act("setvariable", map[string]any{"WFVariableName": "s", "WFInput": ref("T")}),
+			control("conditional", "G", 0, map[string]any{"WFCondition": 4, "WFNumberValue": 1, "WFInput": map[string]any{"Type": "Variable", "Variable": input}}),
+			act("showresult", map[string]any{"Text": "yes"}), control("conditional", "G", 1, nil),
+			act("showresult", map[string]any{"Text": "no"}), control("conditional", "G", 2, nil))
+		if !report.OK || !strings.Contains(codes(report), "W_TEXT_NUMBER") || len(report.Runs) == 0 || strings.Join(report.Runs[0].Shown, ",") != "Show: no" {
+			t.Errorf("Text == Number: %+v %+v", report.Findings, report.Runs)
 		}
 	}
 }

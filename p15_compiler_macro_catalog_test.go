@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
-	"os"
 	"slices"
 	"testing"
 
@@ -13,10 +12,7 @@ import (
 )
 
 func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
-	var body, err = os.ReadFile("docs/apple-runtime/p10/p10-505-execution-evidence.json")
-	if err != nil {
-		t.Fatal(err)
-	}
+	body := p15ExtractedGit(t, ".", "show", "ed59e7d589aa8f477802bdb833adf2dba4d061ad:docs/apple-runtime/p10/p10-505-execution-evidence.json")
 	var frozen struct {
 		Total      int `json:"totalCatalogEntries"`
 		Callables  int `json:"callableCount"`
@@ -30,20 +26,20 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 	if err := json.Unmarshal(body, &frozen); err != nil {
 		t.Fatal(err)
 	}
-	// ed59e7d5 covers the original 722 identities. Check every one,
-	// then pin the expanded inventory separately without relabelling evidence.
+	// ed59e7d5 recorded the 722-entry catalog before the shared compiler.
+	// Keep every original identity and check the full current generated schema too.
+	if fmt.Sprintf("%x", sha256.Sum256(body)) != "fa2a58475c59a39102ad0c8088fc9c86dc2f2be0bc7e2744cb5ad26d4c0ac0a4" {
+		t.Fatal("historical catalog execution record changed")
+	}
 	var canonical = p15CurrentNativeCatalogIdentities(t)
-	if frozen.Total != 722 || frozen.Callables+frozen.Constructs != frozen.Total || len(frozen.Entries) != frozen.Total {
-		t.Fatal("historical native catalog partition changed")
+	p15RequireCurrentNativeSchema(t, schema.DefaultRegistry())
+	if frozen.Total != 722 || frozen.Callables != 714 || frozen.Constructs != 8 || len(frozen.Entries) != frozen.Total {
+		t.Fatal("recorded native catalog partition changed")
 	}
 	var constructs int
-	type identity struct {
-		identifier string
-		construct  bool
-	}
-	var expected = make(map[string]identity, len(frozen.Entries))
+	var recorded = make(map[string]bool, len(frozen.Entries))
 	for _, entry := range frozen.Entries {
-		if _, duplicate := expected[entry.Name]; duplicate || entry.Name == "" {
+		if recorded[entry.Name] || entry.Name == "" {
 			t.Fatalf("duplicate or empty frozen catalog identity: %q", entry.Name)
 		}
 		want, found := canonical[entry.Name]
@@ -53,21 +49,20 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 		if entry.CompilerConstruct {
 			constructs++
 		}
-		expected[entry.Name] = identity{entry.ShortcutIdentifier, entry.CompilerConstruct}
+		recorded[entry.Name] = true
 	}
 
 	if constructs != frozen.Constructs {
 		t.Fatal("historical construct count changed")
 	}
-	// b7fe2aea records 948 entries and 818fc1c1 adds 26. A new callable,
-	// a changed wire identifier or a construct reclassification requires review.
+	// 818fc1c1 added 26 to the original 948, then f4c764c1 withdrew eight.
+	// Pin every remaining name, wire identifier and construct flag.
 	digest := sha256.New()
 	for _, name := range slices.Sorted(maps.Keys(canonical)) {
 		entry := canonical[name]
 		fmt.Fprintf(digest, "%s\t%s\t%t\n", name, entry.identifier, entry.construct)
-		expected[name] = identity{entry.identifier, entry.construct}
 	}
-	if fmt.Sprintf("%x", digest.Sum(nil)) != "a295ff0a5dd55c191cab137fe022e16eefe48f85c0819e3c4c91d40c71787128" {
+	if fmt.Sprintf("%x", digest.Sum(nil)) != "bd406fbb92293c3007243c7967514481eef8c5c48a4d8472837b0f2a1065e7de" {
 		t.Fatalf("native catalog identity digest changed: %x", digest.Sum(nil))
 	}
 
@@ -103,17 +98,17 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 			}
 			var before = maps.Clone(actions)
 			var catalog = buildActionCatalog()
-			if len(catalog) != len(expected) {
-				t.Fatalf("expected all %d current native catalog identities, got %d", len(expected), len(catalog))
+			if len(catalog) != len(canonical) {
+				t.Fatalf("expected all %d current native catalog identities, got %d", len(canonical), len(catalog))
 			}
-			var actual = make(map[string]identity, len(catalog))
+			var actual = make(map[string]p15NativeCatalogIdentity, len(catalog))
 			for _, entry := range catalog {
 				if _, duplicate := actual[entry.Name]; duplicate {
 					t.Fatalf("duplicate current catalog identity: %s", entry.Name)
 				}
-				actual[entry.Name] = identity{entry.ShortcutIdentifier, entry.CompilerConstruct}
+				actual[entry.Name] = p15NativeCatalogIdentity{entry.ShortcutIdentifier, entry.CompilerConstruct}
 			}
-			if !maps.Equal(actual, expected) {
+			if !maps.Equal(actual, canonical) {
 				t.Fatal("native catalog names, Apple identifiers, or construct flags changed")
 			}
 			if !maps.Equal(actions, before) {
@@ -138,7 +133,7 @@ func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
 			}
 		}
 		var catalog = buildActionCatalog()
-		if len(catalog) != len(expected)+len(nearNames) {
+		if len(catalog) != len(canonical)+len(nearNames) {
 			t.Fatal("catalog removed a similarly named callable")
 		}
 		var byName = make(map[string]catalogActionInfo, len(catalog))

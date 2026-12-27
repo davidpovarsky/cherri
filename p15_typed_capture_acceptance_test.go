@@ -138,7 +138,7 @@ func p15RP14ValueError(actions []map[string]any, positions map[string]int, index
 			}
 		}
 		// The established standalone Bool carrier is Number 0/1; the unit producer
-		// independently requires semantic Bool. Dictionary/list Bool below stays Bool.
+		// independently requires semantic Bool. Only dictionary literals keep native Bool.
 		if kind != "is.workflow.actions.number" || !p15RP14Numeric(p["WFNumberActionNumber"], want) {
 			return fmt.Errorf("%s lost numeric value carrier", field)
 		}
@@ -175,8 +175,20 @@ func p15RP14ValueError(actions []map[string]any, positions map[string]int, index
 		if err = p15RP14ValueError(actions, positions, producer, "number", true); err != nil {
 			return err
 		}
-		if !reflect.DeepEqual(rows[1], map[string]any{"WFItemType": uint64(0), "WFValue": false}) || !reflect.DeepEqual(rows[2], map[string]any{"WFItemType": uint64(0), "WFValue": ""}) {
-			return fmt.Errorf("List false/empty Text changed or became Number/Text")
+		// Numeric zero and false have distinct ordered Number producers.
+		second, ok := rows[1].(map[string]any)
+		if !ok || len(second) != 2 || second["WFItemType"] != uint64(0) {
+			return fmt.Errorf("Bool List row lost native content shape")
+		}
+		boolean, err := p15RP14Producer(actions, positions, index, second["WFValue"])
+		if err != nil || producer != index-2 || boolean != index-1 {
+			return fmt.Errorf("expected ordered zero and false producers before List, got %d and %d: %v", producer, boolean, err)
+		}
+		if err := p15RP14ValueError(actions, positions, boolean, "bool", true); err != nil {
+			return err
+		}
+		if !reflect.DeepEqual(rows[2], map[string]any{"WFItemType": uint64(0), "WFValue": ""}) {
+			return fmt.Errorf("List empty Text changed")
 		}
 	case "map":
 		want := map[string]any{"changed": true}

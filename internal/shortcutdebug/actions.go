@@ -16,6 +16,7 @@ import (
 	"net/url"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 	"unicode"
@@ -220,9 +221,33 @@ func (e *engine) checkPrecision(number float64, what string) {
 }
 
 func doNumber(e *engine, a Action, f *frame) ([]Value, error) {
-	var number, device, err = e.number(e.eval(a.Params["WFNumberActionNumber"], f), "The value")
+	items := e.eval(a.Params["WFNumberActionNumber"], f)
+	if len(items) > 0 {
+		if text, ok := plain(items[0]).(Text); ok {
+			n, valid := e.numberText(text)
+			if !valid {
+				if numberPattern.MatchString(string(text)) {
+					e.report("W_PARTIAL_NUMBER", SeverityWarning, "The value contains additional text. Number needs a complete numeric input.")
+				}
+				return nil, failure("E_NOT_NUMBER", "Number cannot convert %q to a number.", truncate(string(text), 80))
+			}
+			e.checkPrecision(n, "The value")
+			return []Value{Number(n)}, nil
+		}
+	}
+	var number, device, err = e.number(items, "The value")
 	if device != nil || err != nil {
 		return device, err
+	}
+	if raw := a.Params["WFNumberActionNumber"]; math.Abs(number) >= 1<<53 {
+		switch n := raw.(type) {
+		case int64:
+			return []Value{wideInteger(n)}, nil
+		case uint64:
+			if n <= math.MaxInt64 {
+				return []Value{wideInteger(n)}, nil
+			}
+		}
 	}
 	return []Value{Number(number)}, nil
 }
@@ -334,7 +359,14 @@ func doGetVariable(e *engine, a Action, f *frame) ([]Value, error) {
 }
 
 func doOutput(e *engine, a Action, f *frame) ([]Value, error) {
-	var items = e.eval(a.Params["WFOutput"], f)
+	var items []Value
+	bare := bareAttachment(a.Params["WFOutput"])
+	if bare {
+		e.report("W_OUTPUT_DROPPED", SeverityWarning, "Stop and Output returns blank text for a bare WFOutput attachment on macOS 27.3.1. Put the reference inside a WFTextTokenString.")
+		items = []Value{Text("")}
+	} else {
+		items = e.eval(a.Params["WFOutput"], f)
+	}
 	if raw, ok := a.Params["WFOutput"].(map[string]any); ok && raw["WFSerializationType"] == "WFTextTokenString" {
 		var token, _ = raw["Value"].(map[string]any)
 		if parts, err := tokenParts(token); err == nil && len(parts) > 1 {
@@ -342,7 +374,7 @@ func doOutput(e *engine, a Action, f *frame) ([]Value, error) {
 		}
 	}
 	if f.depth == 0 {
-		e.outputList = f.listInput(a.Params["WFOutput"])
+		e.outputList = !bare && f.listInput(a.Params["WFOutput"])
 		e.output = append([]Value{}, items...)
 	}
 	return items, errStop
@@ -367,7 +399,8 @@ func doRun(e *engine, a Action, f *frame) ([]Value, error) {
 }
 
 func doMath(e *engine, a Action, f *frame) ([]Value, error) {
-	var left, device, err = e.number(e.eval(a.Params["WFInput"], f), "The first value")
+	var first = e.eval(a.Params["WFInput"], f)
+	var left, device, err = e.number(first, "The first value")
 	if device != nil || err != nil {
 		return device, err
 	}
@@ -380,12 +413,17 @@ func doMath(e *engine, a Action, f *frame) ([]Value, error) {
 	if single, ok := unaryMath[operation]; ok {
 		return e.finiteNumber(single(left))
 	}
-	var right, rightDevice, rightErr = e.number(e.eval(a.Params[operandKey], f), "The second value")
+	var second = e.eval(a.Params[operandKey], f)
+	var right, rightDevice, rightErr = e.number(second, "The second value")
 	if rightDevice != nil || rightErr != nil {
 		return rightDevice, rightErr
 	}
 	switch operation {
 	case "+":
+		if exact, ok := wideSum(first[0], second[0]); ok {
+			e.checkPrecision(float64(exact), "The sum")
+			return []Value{exact}, nil
+		}
 		return e.finiteNumber(left + right)
 	case "-":
 		return e.finiteNumber(left - right)
@@ -439,7 +477,8 @@ func doExpression(e *engine, a Action, f *frame) ([]Value, error) {
 }
 
 func doRound(e *engine, a Action, f *frame) ([]Value, error) {
-	var number, device, err = e.number(e.eval(a.Params["WFInput"], f), "The value")
+	items := e.eval(a.Params["WFInput"], f)
+	var number, device, err = e.number(items, "The value")
 	if device != nil || err != nil {
 		return device, err
 	}
@@ -455,10 +494,20 @@ func doRound(e *engine, a Action, f *frame) ([]Value, error) {
 		}
 		power = custom
 	}
+	if power <= 0 {
+		if _, ok := items[0].(wideInteger); ok {
+			return items[:1], nil
+		}
+	}
 	var unit = math.Pow(10, math.Abs(power))
 	var scaled = number * unit
 	if power > 0 {
 		scaled = number / unit
+	}
+	if known {
+		// Scale the decimal spelling before rounding. 1.005 * 100 in
+		// binary falls just below the native half-way point (M1 140).
+		scaled, _ = strconv.ParseFloat(strconv.FormatFloat(number, 'f', -1, 64)+"e"+strconv.Itoa(-int(power)), 64)
 	}
 	switch e.setting(a, "WFRoundMode", "Normal", f) {
 	case "Always Round Up":
@@ -544,7 +593,8 @@ func doRandom(e *engine, a Action, f *frame) ([]Value, error) {
 }
 
 func doFormatNumber(e *engine, a Action, f *frame) ([]Value, error) {
-	var number, device, err = e.number(e.eval(a.Params["WFNumber"], f), "The value")
+	var items = e.eval(a.Params["WFNumber"], f)
+	var number, device, err = e.number(items, "The value")
 	if device != nil || err != nil {
 		return device, err
 	}
@@ -553,7 +603,17 @@ func doFormatNumber(e *engine, a Action, f *frame) ([]Value, error) {
 		return nil, placesErr
 	}
 	e.approximate("Separators follow the device's region.")
-	var text = fmt.Sprintf("%.*f", int(math.Max(0, math.Min(places, 20))), number)
+	digits := int(math.Max(0, math.Min(places, 20)))
+	if number == 0 {
+		number = 0 // clear the sign of a negative zero
+	}
+	var text = fmt.Sprintf("%.*f", digits, number)
+	if exact, ok := items[0].(wideInteger); ok {
+		text = textOf(exact)
+		if digits > 0 {
+			text += "." + strings.Repeat("0", digits)
+		}
+	}
 	return []Value{Text(groupThousands(text))}, nil
 }
 
@@ -628,7 +688,7 @@ func doItemFromList(e *engine, a Action, f *frame) ([]Value, error) {
 		e.approximate("Random. The debug run uses a repeatable choice.")
 		return []Value{items[int(e.random>>8)%len(items)]}, nil
 	case "Item At Index":
-		var index, device, err = at("WFItemIndex", 1)
+		var index, device, err = at("WFItemIndex", 0)
 		if device != nil || err != nil {
 			return device, err
 		}
@@ -707,7 +767,7 @@ func doGetValue(e *engine, a Action, f *frame) ([]Value, error) {
 				_, f.fieldList = value.(List)
 			}
 		}
-		return e.dictionaryValue(items, textOf(single(key))), nil
+		return e.dictionaryValue(items, textOf(single(key)))
 	}
 	var out []Value
 	for _, item := range items {
@@ -761,14 +821,8 @@ func doDetectDictionary(e *engine, a Action, f *frame) ([]Value, error) {
 			out = append(out, dict)
 			continue
 		}
-		if value, err := decodeJSON([]byte(textOf(item))); err == nil {
-			if list, isList := value.(List); isList {
-				out = append(out, list...)
-				continue
-			}
-		}
 		if !e.program.generated[a.Index] {
-			return nil, failure("E_NOT_JSON", "This %s cannot become a dictionary: %s", item.kind(), truncate(textOf(item), 100))
+			e.report("W_NOT_DICTIONARY", SeverityWarning, "Get Dictionary found no dictionary in this %s. The action continues with no item for this input.", item.kind())
 		}
 	}
 	return out, nil
@@ -781,13 +835,11 @@ func doDetectNumber(e *engine, a Action, f *frame) ([]Value, error) {
 		case Unknown:
 			out = append(out, Unknown{Type: "number", Preview: typed.Preview})
 		case Text:
-			var matches = numberPattern.FindAllString(string(typed), -1)
-			if len(matches) == 0 {
-				e.report("W_NOT_NUMBER", SeverityWarning, "There is no number in %q, so the result is empty.", truncate(string(typed), 80))
-			}
-			for _, match := range matches {
-				var number, _ = parseNumber(match)
-				out = append(out, Number(number))
+			if n, ok := e.numberText(typed); ok {
+				out = append(out, Number(n))
+			} else {
+				e.report("W_NOT_NUMBER", SeverityWarning, "Get Numbers predicts Boolean false for %q using the macOS 27.3.1 en_US profile.", truncate(string(typed), 80))
+				out = append(out, Bool(false))
 			}
 		default:
 			if number, ok := numberOf(item); ok {
@@ -854,7 +906,7 @@ func doDetectDate(e *engine, a Action, f *frame) ([]Value, error) {
 func doItemType(e *engine, a Action, f *frame) ([]Value, error) {
 	var items = e.eval(a.Params["WFInput"], f)
 	if len(items) == 0 {
-		return []Value{Text("Nothing")}, nil
+		return nil, nil
 	}
 	var names = map[string]string{"text": "Text", "number": "Number", "boolean": "Boolean", "url": "URL", "date": "Date",
 		"dictionary": "Dictionary", "file": "File", "measurement": "Measurement", "list": "List"}
@@ -862,6 +914,9 @@ func doItemType(e *engine, a Action, f *frame) ([]Value, error) {
 	var out []Value
 	for _, item := range items {
 		switch item.(type) {
+		case matchValue:
+			out = append(out, Text("Text Match"))
+			continue
 		case Unknown, File: // Apple names a file's own type
 			out = append(out, Unknown{Type: "text", Preview: "type name"})
 			continue
@@ -1263,6 +1318,10 @@ func doDate(e *engine, a Action, f *frame) ([]Value, error) {
 }
 
 func doAdjustDate(e *engine, a Action, f *frame) ([]Value, error) {
+	if bareAttachment(a.Params["WFDate"]) {
+		e.report("W_DATE_DROPPED", SeverityWarning, "A bare WFDate attachment produced no items on macOS 27.3.1. Use a text token for the date.")
+		return nil, nil
+	}
 	var date, device, err = e.date(e.eval(a.Params["WFDate"], f), "The date")
 	if device != nil || err != nil {
 		return device, err
@@ -1327,6 +1386,10 @@ func addMonths(date time.Time, months int) time.Time {
 }
 
 func doFormatDate(e *engine, a Action, f *frame) ([]Value, error) {
+	if bareAttachment(a.Params["WFDate"]) {
+		e.report("W_DATE_DROPPED", SeverityWarning, "A bare WFDate attachment produced no items on macOS 27.3.1. Use a text token for the date.")
+		return nil, nil
+	}
 	var date, device, err = e.date(e.eval(a.Params["WFDate"], f), "The date")
 	if err != nil {
 		return nil, err

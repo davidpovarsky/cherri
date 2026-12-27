@@ -1,26 +1,21 @@
 # Pure URL setters through the original text encoder
 
-## Source-only checkpoint — original-Pure continuation pending
+## Original compiler qualification
 
-This checkpoint preserves implemented opt-in source and its tests. It is not a
-completed original-compiler qualification or a recommendation to publish its
-output. The first real batch remains **FAIL**: acceptance compiled once, then
-an incorrectly quoted include in the baseline fixture stopped that batch.
-Eleven distinct synthetic component methods passed before the batch; the same
-methods have **not** yet qualified the original artifacts and whole graph.
+The [December 4 report](https://github.com/davidpovarsky/cherri/blob/c05e9005/docs/language-v2/pure-url-local-producer-20261204.md)
+and [verification summary](https://github.com/davidpovarsky/cherri/blob/c05e9005/docs/language-v2/pure-url-local-producer-verification.json)
+cover two binaries built from upstream Cherri
+`bcc0095754e2cc0baaeb4d93dae172b8153b4716`. The initial ARM64 batch remains
+**FAIL**. Acceptance compiled once, then the baseline failed at its include.
+`qualification.json` records that earlier checkpoint. The ARM64 continuation
+never ran.
 
-The corrected baseline and three unstarted fixtures passed source review but
-remain **NOT_RUN**. The authorized remote tool reported a monthly usage pause;
-it was not retried or reconnected. An existing, strictly authenticated SSH route
-returned the required execution identity, but a later read-only transfer
-control timed out before reaching the compiler host. Other wrapper probes
-returned inconclusive internal errors. These observations do not grant compile
-or runtime credit. No credentials, host settings or disabled connector changed.
-
-The exact first failure, raw streams, successful acceptance output, reviewed
-continuation packet and failed route probes are retained in private evidence
-custody. None is uploaded in this source checkpoint. `qualification.json`
-distinguishes completed observations from the remaining mandatory checks.
+On linux/amd64, the corrected `original-event-url` exited 0,
+`reject-extra-mode` exited 1, `reject-structured-url` exited 1 and
+`shortcut-input` exited 0, all as expected. The report records 11 passing
+original-artifact checks across both batches, including comparison of the
+17-action graph and header. It reuses the first acceptance output.
+Signed execution and physical iPadOS checks remain open.
 
 This opt-in module adds `pureSetEventURL` and `pureSetReminderURL` to the
 unchanged original Cherri action DSL. It extends one property of the partial
@@ -110,11 +105,8 @@ their own explicit contracts.
 
 The source packet contains five original-compiler fixtures: a full acceptance
 script, the original wrong-key baseline, two deliberate source failures, and
-the unsupported ShortcutInput boundary. The first acceptance compile succeeded; the next baseline stopped at an
-authored double-quoted include. The original failed receipt and source remain
-retained. Only the include quotes were corrected, with a successor planned for
-that baseline and the three unstarted fixtures. The accepted first compile is
-not repeated. Final graph qualification is pending `qualification.json`.
+the unsupported ShortcutInput boundary. Only the include quotes changed in
+the corrected baseline.
 
 The acceptance script has three named Text producers and fourteen setter
 calls, seventeen actions in total. It includes both native action IDs, identical
@@ -159,9 +151,5 @@ recast as compiler acceptance.
 
 The qualifier now accepts an explicit ordered `--cases` subset, rejects unknown
 or duplicate cases, retains its full five-case default, and requires fresh
-output custody. A continuation selects only the corrected baseline and three
-unstarted cases. The component controls bind both immutable original receipts,
-keep the first baseline attempt failed, require exact membership/source/type
-checks, and prohibit replay or duplicate promotion of acceptance. If qualified,
-this is six actual invocations for five fixture identities, including the
-initial parser failure; it is not five successful compilations.
+output custody. The two producers made six calls for five fixture
+identities, including the initial parser failure.

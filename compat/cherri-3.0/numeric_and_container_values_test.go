@@ -28,7 +28,7 @@ func compiledActions(t *testing.T, source string) []map[string]any {
 	return workflow.WFWorkflowActions
 }
 
-// Apple compares numbers only when it knows that the value is a number.
+// The compiler adds a Number conversion only to inputs at risk.
 func TestNumericConditionsConvertUnknownValues(t *testing.T) {
 	for source, converts := range map[string]bool{
 		"@n = 4\n@m = @n\nif @m > 3 {\n    show(\"yes\")\n}\n":                 false,
@@ -87,5 +87,69 @@ show("{g}")
 	}
 	if !guarded {
 		t.Error("the number of arguments is not checked")
+	}
+}
+
+func TestComparisonPredicateWarnings(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "predicate.cherri")
+	const code = `@v = "text"
+if @v isToday {show("yes")}
+if @v == {show("yes")}
+`
+	if err := os.WriteFile(file, []byte(code), 0600); err != nil {
+		t.Fatal(err)
+	}
+	output := compileInSubprocess(t, file)
+	if strings.Count(output, "W_CONDITION_INPUT") != 2 {
+		t.Fatalf("expected Date and Boolean warnings: %s", output)
+	}
+	data, err := os.ReadFile(strings.TrimSuffix(file, ".cherri") + "_unsigned.shortcut")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var workflow struct{ WFWorkflowActions []map[string]any }
+	if _, err := plist.Unmarshal(data, &workflow); err != nil {
+		t.Fatal(err)
+	}
+	var codes []string
+	for _, a := range workflow.WFWorkflowActions {
+		params := paramsOf(a)
+		if params["WFCondition"] == nil {
+			continue
+		}
+		codes = append(codes, fmt.Sprint(params["WFCondition"]))
+		if params["WFNumberValue"] != nil || params["WFDate"] != nil || params["WFConditionalActionString"] != nil || strings.Contains(fmt.Sprint(params["WFInput"]), "Aggrandizements") {
+			t.Fatalf("predicate changed: %v", params)
+		}
+	}
+	if strings.Join(codes, ",") != "1002,4" {
+		t.Fatal(codes)
+	}
+}
+
+func TestComparisonInputText(t *testing.T) {
+	actions := compiledActions(t, `@d = {"key":"abc"}
+@v: text
+@v = getValue(@d,"key")
+if @v == "abc" {show("eq")}
+if @v != "x" {show("ne")}
+if @v contains "b" {show("has")}
+if @v !contains "x" {show("lacks")}
+if @v beginsWith "a" {show("prefix")}
+if @v endsWith "c" {show("suffix")}
+`)
+	var codes []string
+	for _, a := range actions {
+		p, _ := a["WFWorkflowActionParameters"].(map[string]any)
+		if p["WFConditionalActionString"] == nil {
+			continue
+		}
+		if strings.Count(fmt.Sprint(p["WFInput"]), "WFStringContentItem") != 1 {
+			t.Errorf("missing Text on %v", p)
+		}
+		codes = append(codes, fmt.Sprint(p["WFCondition"]))
+	}
+	if strings.Join(codes, ",") != "4,5,99,999,8,9" {
+		t.Fatal(codes)
 	}
 }

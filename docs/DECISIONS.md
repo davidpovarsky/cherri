@@ -76,3 +76,41 @@ because another Shortcut may call the function too.
 - **If undone:** nothing else changes; the launch screen is as it was.
 - **Where:** `ios/CherriApp/App/AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Cherri.swift`, two
   lines in `CherriApp`.
+
+## 2026-12-27 — Scope simulator predictions to measured Shortcuts operations
+
+The macOS 27.3.1 runner observed different outcomes for explicit decoding
+and implicit conversion, and for an absent item and one blank Text. Model
+the producer, field encoding and stop location separately. Keep localization
+and precision caveats visible. Preserve static diagnostics even when a
+native action can continue with no items. See [engine facts](apple-runtime/engine-facts.md).
+
+We rejected using terminal output as the sole oracle. In m1-025 the dictionary
+already had valid JSON at Get Text, then a bare WFOutput returned a blank.
+The paired m2-002 and compiled m2-003 delivered JSON with a single text token.
+Use synthetic inputs and compare fresh simulator results with the engine
+through `scripts/apple-check`. Do not store raw executions in the repository.
+The comparison rules have a separate owner. Changes to authored One semantics
+remain an OWNER DECISION.
+
+## 2026-12-27 — If Result does not inherit the branch type
+
+An iPad stopped on a Get Dictionary Value input with a numeric operand, even for equality.
+The simulator used the runtime value and could continue. Apply the same conservative rule
+to If Result, including the 1 and 0 produced by exact Text equality and inequality.
+The shared finalizer uses the Number reference coercion documented on December 25.
+A presence test would treat zero as present and lose the false branch. Changing the helper
+to native text equality would lose case sensitivity. For untyped Date inputs require a
+conversion in source because the Number evidence does not establish a Date wire format.
+Keep native imports intact and warn about the affected If.
+
+## 2026-12-27 — Comparison evidence and source compatibility
+
+The iPad stopped on dictionary equality against 1 before it reached greater than.
+Apple’s macOS 27.3.1 engine stopped on untyped dictionary and list reads with
+Text and Number operands. Matching reference coercions worked there. Extend
+them to other untyped producers while preserving raw imports. These extensions
+and the iPad result with coercion are unverified. Supersede the Date requirement
+above with a warning. The Mac date-after test stopped, but its operand format
+and answer are unverified. Unary Boolean tests also stay advisory to preserve
+programs accepted by the live compiler.

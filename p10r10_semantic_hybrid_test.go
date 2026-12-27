@@ -999,12 +999,17 @@ func TestSEM22_VariantGroupsDeterministicResolution(t *testing.T) {
 	}
 }
 
+func TestSEM23ColdRegistry(t *testing.T) {
+	runRegistryTestsInOrder(t, "TestSEM23_SSoTPropagationSamePlannerAndRegistry")
+}
+
 // TestSEM23_SSoTPropagationSamePlannerAndRegistry verifies DefaultReverseActionRegistry is synced
 // with buildActionCatalog / EnsureCanonicalStandardActions and single-plan Legacy+V2 rendering.
 func TestSEM23_SSoTPropagationSamePlannerAndRegistry(t *testing.T) {
+	// Cold registry initialization resets the Legacy action map.
+	reg := DefaultReverseActionRegistry()
 	loadTestStandardActions()
 	catalog := buildActionCatalog()
-	reg := DefaultReverseActionRegistry()
 	if len(catalog) < 500 || len(reg.ByCallableName) < 490 {
 		t.Fatalf("unexpected catalog/registry sizes: catalog=%d reverse=%d", len(catalog), len(reg.ByCallableName))
 	}

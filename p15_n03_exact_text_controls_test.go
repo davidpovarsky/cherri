@@ -577,7 +577,7 @@ func p15N03ExactLogicalFlag(actions []map[string]any) (map[string]any, int, erro
 		return nil, -1, fmt.Errorf("actual logical guard does not consume the Boolean flag result")
 	}
 	consumer := p15N03Cursor{actions: p15DiagnosticGraph(actions), index: guard, groups: map[string]bool{}}
-	consumer.start(result, 4, "WFNumberValue", float64(1))
+	consumer.start(expectedIfNumber(result), 4, "WFNumberValue", float64(1))
 	if consumer.err != nil {
 		return nil, -1, consumer.err
 	}
@@ -623,7 +623,7 @@ func TestP15N03ExactTextOperatorAndBranchBindings(t *testing.T) {
 			}
 			c := p15N03Cursor{actions: p15DiagnosticGraph(actions), index: end, groups: map[string]bool{}}
 			if test.negated {
-				group := c.start(result, 4, "WFNumberValue", float64(1))
+				group := c.start(expectedIfNumber(result), 4, "WFNumberValue", float64(1))
 				c.take("number", "", map[string]any{"WFNumberActionNumber": float64(0)}, false)
 				c.take("conditional", "", map[string]any{"GroupingIdentifier": group, "WFControlFlowMode": float64(1)}, false)
 				c.take("number", "", map[string]any{"WFNumberActionNumber": float64(1)}, false)
@@ -634,7 +634,7 @@ func TestP15N03ExactTextOperatorAndBranchBindings(t *testing.T) {
 				result = c.take("conditional", name, map[string]any{"GroupingIdentifier": group, "WFControlFlowMode": float64(2)}, true)
 			}
 			if test.direct {
-				group := c.start(result, 4, "WFNumberValue", float64(1))
+				group := c.start(expectedIfNumber(result), 4, "WFNumberValue", float64(1))
 				if c.err != nil {
 					t.Fatal(c.err)
 				}
@@ -697,7 +697,7 @@ func TestP15N03ExactTextOperatorAndBranchBindings(t *testing.T) {
 					t.Fatal(err)
 				}
 				c := p15N03Cursor{actions: p15DiagnosticGraph(actions), index: start, groups: map[string]bool{}}
-				group := c.start(flag, 4, "WFNumberValue", float64(1))
+				group := c.start(expectedIfNumber(flag), 4, "WFNumberValue", float64(1))
 				if logical == "||" {
 					c.take("number", "", map[string]any{"WFNumberActionNumber": float64(1)}, false)
 					c.take("conditional", "", map[string]any{"GroupingIdentifier": group, "WFControlFlowMode": float64(1)}, false)

@@ -129,8 +129,15 @@ class CurrentCatalogIdentityTests(unittest.TestCase):
             (root / "actions_std.go").write_text('var source = map[string]*actionDefinition{\n\t"literal": {\n\t"findPlaces": newFindPlacesAction(),\n\t"getOnScreenContext": newOnScreenContextAction(),\n}\n')
             (root / "raw_actions.go").write_text('actions["rawAction"] = definition\n')
             (root / "actions_catalog.go").write_text('\t\tName: "syntheticConstruct",\n')
+            templates = root / "internal/shortcuttemplates"
+            templates.mkdir(parents=True)
+            (templates / "catalog.json").write_text('[{\n    "name": "embedded",\n    "parameters": [{"name": "nested"}]}]')
+            (root / "official_actions.json").write_text('{"actions": {\n    "official": {\n}}}')
             with mock.patch.object(subject, "REPO_ROOT", root):
                 actual = subject.locate_exact_action_sources()
+            self.assertEqual(actual["embedded"], ("internal/shortcuttemplates/catalog.json", 2))
+            self.assertEqual(actual["official"], ("official_actions.json", 2))
+            self.assertNotIn("nested", actual)
             self.assertEqual(actual["literal"], ("actions_std.go", 2))
             self.assertEqual(actual["findPlaces"], ("actions_std.go", 3))
             self.assertEqual(actual["getOnScreenContext"], ("actions_std.go", 4))

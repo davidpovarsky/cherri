@@ -215,6 +215,41 @@ struct ProbeProviderSession {
     var generation: UInt64 = 0
 }
 
+// Controlled identity and draft inputs for the extracted publication path.
+// Native identity matching and parameter parsing remain app responsibilities.
+@MainActor final class CherriSourceUndoHistory {
+    struct Snapshot: Sendable {
+        let documentID: UUID
+        let source: String
+    }
+}
+
+struct CherriLiveSourceEdits {
+    let request: CherriEditorBuildRequest
+    let hasIncompleteExpression: Bool
+}
+
+@MainActor final class CherriActionIdentityRevision {
+    let request: CherriEditorBuildRequest
+    let actionID = UUID()
+    private(set) var prepared = false
+
+    init(request: CherriEditorBuildRequest) { self.request = request }
+
+    func prepareVerification() async throws { prepared = true }
+
+    func identities(for result: CompiledShortcut, documentID: UUID) throws -> [Int: UUID] {
+        guard prepared, documentID == request.document?.documentID, !result.plist.isEmpty else {
+            throw ProbeError()
+        }
+        return [0: actionID]
+    }
+
+    func selection(for identities: [Int: UUID]) -> Set<String> {
+        Set(identities.values.map(\.uuidString))
+    }
+}
+
 @MainActor final class WorkspaceHarness {
     // Controlled document state only. The build request/context value types and
     // current request getter are production source; no file adapter runs here.
@@ -223,6 +258,9 @@ struct ProbeProviderSession {
             didSet { if !text.utf16.elementsEqual(oldValue.utf16) { revision &+= 1 } }
         }
         var identity = UUID()
+        @MainActor var sourceUndoSnapshot: CherriSourceUndoHistory.Snapshot {
+            .init(documentID: identity, source: text)
+        }
         var revision: UInt64 = 0
         func compileContext(fileURL: URL?, assetRevision: UInt64) -> CherriDocumentCompileContext {
             CherriDocumentCompileContext(uri: fileURL?.absoluteString ?? "",
@@ -254,6 +292,23 @@ struct ProbeProviderSession {
     var actionsProviderSession = ProbeProviderSession()
     var providerBuildIssues: [String: String] = [:]
     var currentProviderBuildIssue: String? { providerBuildIssue(source: document.text) }
+    var structuralValidation: CherriActionIdentityRevision?
+    var historyRestoredRequest: CherriEditorBuildRequest?
+    var liveSourceEdits: CherriLiveSourceEdits?
+    var sourceParameterDraftIssue: CompilationDiagnostic? {
+        guard let edits = liveSourceEdits, edits.request == currentBuildRequest,
+              edits.hasIncompleteExpression else { return nil }
+        return CompilationDiagnostic(message: "Controlled draft issue", line: 1, column: 1)
+    }
+    var restoredIDs: [Int: UUID]?
+    var restoredIDsSelection: Set<String>?
+    func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil,
+                          restoredIdentities: [Int: UUID]? = nil,
+                          restoredSelection: Set<String>? = nil) {
+        restoredIDs = restoredIdentities
+        restoredIDsSelection = restoredSelection
+        compiled = result
+    }
     var compiled: CompiledShortcut?
     var diagnostic: CompilationDiagnostic?
     var diagnostics: [CompilationDiagnostic] = []
@@ -850,6 +905,30 @@ struct ProbeProviderSession {
         }
     }
 
+    static func checkDraftPublication() async {
+        let harness = WorkspaceHarness()
+        harness.document.text = "draft"
+        let request = harness.currentBuildRequest
+        let validation = CherriActionIdentityRevision(request: request)
+        harness.structuralValidation = validation
+        harness.historyRestoredRequest = request
+        let before = CherriCompiler.compileCalls
+        await harness.build(signed: true)
+        precondition(!validation.prepared && CherriCompiler.compileCalls == before)
+        harness.liveSourceEdits = CherriLiveSourceEdits(request: request, hasIncompleteExpression: true)
+        await harness.build(signed: false)
+        precondition(harness.diagnostic?.message == "Controlled draft issue" && harness.compiled == nil)
+        precondition(harness.historyRestoredRequest == request && CherriCompiler.compileCalls == before)
+        harness.liveSourceEdits = CherriLiveSourceEdits(request: request, hasIncompleteExpression: false)
+        await healthy(harness, source: request.source, marker: "ADOPTED")
+        precondition(validation.prepared && harness.compiled?.name == "ADOPTED")
+        precondition(harness.restoredIDs == [0: validation.actionID])
+        precondition(harness.restoredIDsSelection == Set([validation.actionID.uuidString]))
+        precondition(harness.historyRestoredRequest == nil && harness.structuralValidation == nil)
+        precondition(harness.liveSourceEdits == nil && harness.diagnostics.isEmpty)
+        reset()
+    }
+
     static func main() async {
         await workspaceControls()
         await additionalWorkspaceControls()
@@ -857,6 +936,7 @@ struct ProbeProviderSession {
         await completionControls()
         await providerControls()
         await languageDocumentControls()
+        await checkDraftPublication()
         precondition(controls == 52)
         print("{\"event\":\"summary\",\"controls\":\(controls),\"failed\":\(failures),\"uiExecuted\":false,\"realCompilerExecuted\":false}")
         if failures != 0 { exit(1) }

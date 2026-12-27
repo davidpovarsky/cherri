@@ -26,6 +26,12 @@ func ref(uuid string) map[string]any {
 	return map[string]any{"WFSerializationType": "WFTextTokenAttachment", "Value": map[string]any{"Type": "ActionOutput", "OutputUUID": uuid}}
 }
 
+// M1 025 and M2 002: Stop and Output needs a text parameter, even for
+// a single typed reference. Keep the underlying attachment for input fields.
+func outputToken(ref map[string]any) map[string]any {
+	return map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{"string": "\uFFFC", "attachmentsByRange": map[string]any{"{0, 1}": ref["Value"]}}}
+}
+
 func variable(name string) map[string]any {
 	return map[string]any{"WFSerializationType": "WFTextTokenAttachment", "Value": map[string]any{"Type": "Variable", "VariableName": name}}
 }
@@ -135,7 +141,7 @@ func TestNestedLoopItems(t *testing.T) {
 				"{1, 1}": map[string]any{"Type": "Variable", "VariableName": "Repeat Item 2"}}}}}),
 		control("repeat.each", "G2", 2, map[string]any{"UUID": "R2"}),
 		control("repeat.each", "G1", 2, map[string]any{"UUID": "R1"}),
-		act("output", map[string]any{"WFOutput": ref("R1")}))
+		act("output", map[string]any{"WFOutput": outputToken(ref("R1"))}))
 	if got := report.Runs[0].Output; got != `["a1","a2","b1","b2"]` {
 		t.Fatalf("got %s: %s", got, codes(report))
 	}
@@ -153,7 +159,7 @@ func TestTextPositionsAfterEmoji(t *testing.T) {
 }
 
 func TestDeviceValuesNeverPassAsReal(t *testing.T) {
-	var actions = []map[string]any{act("getcurrentlocation", map[string]any{"UUID": "L"}), act("output", map[string]any{"WFOutput": ref("L")})}
+	var actions = []map[string]any{act("getcurrentlocation", map[string]any{"UUID": "L"}), act("output", map[string]any{"WFOutput": outputToken(ref("L"))})}
 	var report = debug(t, Options{}, actions...)
 	if report.Status != "passed_with_gaps" || len(report.NeedsReal) != 1 || !strings.HasPrefix(report.Runs[0].Output, "‹") {
 		t.Fatalf("%s %+v %q", report.Status, report.NeedsReal, report.Runs[0].Output)
@@ -169,7 +175,7 @@ func TestDeviceValuesNeverPassAsReal(t *testing.T) {
 }
 
 func TestExpectationsAndUnusedSamples(t *testing.T) {
-	var actions = []map[string]any{act("output", map[string]any{"WFOutput": input()})}
+	var actions = []map[string]any{act("output", map[string]any{"WFOutput": outputToken(input())})}
 	var run = func(scenario Scenario) Report { return debug(t, Options{Scenarios: []Scenario{scenario}}, actions...) }
 	if report := run(Scenario{Input: json.RawMessage(`"5"`), Expect: &Expectation{Output: json.RawMessage(`5`)}}); !report.OK {
 		t.Fatalf("5 and its text should match: %+v", report.Runs)

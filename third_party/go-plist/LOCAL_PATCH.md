@@ -5,6 +5,10 @@ module replacement for every Cherri consumer. The upstream license and complete
 source/test snapshot are retained. UPSTREAM_SHA256.json identifies every
 unmodified upstream file; the shared module cache is not changed.
 
+The experimental plait command targets js/wasm only. Its JavaScript bridge
+copies Uint8Array bytes using CopyBytesToGo and CopyBytesToJS because Go
+removed TypedArrayOf. This does not change the plist library.
+
 Two production changes are isolated to binary Date conversion:
 
 - Encode integer seconds relative to Apple's 2001 epoch separately from the

@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Run the public synthetic probe inputs against cherri debug and a local Apple runner."""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import plistlib
+import shlex
+import subprocess
+import sys
+import tempfile
+
+PACK = Path(__file__).resolve().parents[1] / "tools/shortcut-apple-run/probes/inputs.json.gz"
+SAFE = set("""adjustdate appendvariable conditional count date detect.dictionary detect.number
+detect.text dictionary exit format.date format.number getitemfromlist getitemtype gettext
+getvalueforkey getvariable list math nothing number output repeat.count round runworkflow
+setvariable text.match""".split())
+
+
+def encode(value):
+    # Comparing Python containers directly would accept true == 1.
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def operations(workflow):
+    ops = {}
+    for i, action in enumerate(workflow["WFWorkflowActions"], 1):
+        op = action["WFWorkflowActionIdentifier"].split("is.workflow.actions.")[-1]
+        params = action["WFWorkflowActionParameters"]
+        if op not in SAFE or action["WFWorkflowActionIdentifier"] != "is.workflow.actions." + op:
+            raise ValueError("unexpected probe action " + op)
+        if op == "runworkflow" and params.get("WFWorkflow") != {"isSelf": True}:
+            raise ValueError("external workflow")
+        if op == "date" and params.get("WFDateActionMode") != "Specified Date":
+            raise ValueError("live date")
+        ops[i] = op
+    return ops
+
+
+def simulate(binary, folder, workflow, rows):
+    shortcut, cases = folder / "sample.shortcut", folder / "cases.json"
+    shortcut.write_bytes(plistlib.dumps(workflow))
+    cases.write_text(encode([dict(name=key, input=items, timeZone=zone)
+                             for key, _, items, zone in rows]), encoding="utf8")
+    p = subprocess.run([binary, "debug", str(shortcut), "--json", "--no-apple",
+                        "--scenarios=" + str(cases)], capture_output=True, timeout=90)
+    if p.returncode not in (0, 1):
+        raise RuntimeError(p.stderr.decode(errors="replace")[:400])
+    runs = json.loads(p.stdout)["runs"]
+    named = {r["name"]: r for r in runs if not r.get("automatic")}
+    if set(named) != {row[0] for row in rows} or any(r.get("stepsNotShown") for r in named.values()):
+        raise ValueError("missing or truncated simulation")
+    return named
+
+
+def engine(runner, workflow, ops, key, items, zone):
+    req = dict(shortcut=workflow, input=items, timeZone=zone, stubs={}, allowed=list(map(str, ops)))
+    env = dict(os.environ, CHERRI_RUN_SECONDS="40", CHERRI_PROBE_ID=key)
+    p = subprocess.run(runner, input=plistlib.dumps(req), capture_output=True, env=env, timeout=120)
+    if p.returncode:
+        raise RuntimeError(f"runner exit {p.returncode}: {p.stderr[:200]!r}")
+    actual = json.loads(p.stdout)
+    if actual.get("unavailable") or actual.get("timedOut") or any(s.get("sample") for s in actual["steps"]):
+        raise ValueError("missing or sampled runner answer")
+    problem = actual.get("error") or {}
+    if problem.get("domain") == "WFUserInterfaceErrorDomain" or (
+            problem.get("domain") == "NSCocoaErrorDomain" and problem.get("code") == 4099):
+        raise ValueError(f"runner unavailable: {problem}")
+    return actual
+
+
+def decoded(text):
+    obj = json.loads(text)
+    if not isinstance(obj, dict):
+        raise ValueError("expected a JSON dictionary")
+    return obj
+
+
+def result(run, ops, apple):
+    steps = [s for s in run["steps"] if s.get("level", 1) == 1]
+    if apple:
+        failed = next((s for s in steps if s.get("error")), None)
+        if failed:
+            return {"stop": failed["action"]}
+        if run.get("error"):
+            raise ValueError(str(run["error"]))
+    elif not run["ok"] and ops[steps[-1]["action"]] != "output":
+        return {"stop": steps[-1]["action"]}
+    facts = []
+    for step in steps:
+        if ops[step["action"]] == "detect.text":
+            text = step["out"]
+            if apple:
+                if not isinstance(text, list) or len(text) != 1:
+                    raise ValueError("missing Get Text result")
+                text = text[0]
+            facts.append(decoded(text))
+    answer = {"facts": facts}
+    if not facts and "detect.text" in ops.values():
+        raise ValueError("no executed JSON reporter")
+    if (steps and ops[steps[-1]["action"]] == "output") or "detect.text" not in ops.values():
+        if apple:
+            terminal = run["output"]
+        else:
+            terminal = [run.get("output", "")] if run.get("outputType") else []
+        if facts and terminal and len(terminal) == 1 and terminal[0]:
+            terminal = [decoded(terminal[0])]
+        answer["output"] = terminal
+    if not apple and any(s.get("source") == "device" for s in steps):
+        answer["deviceDependent"] = True
+    return answer
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cherri", default=os.getenv("CHERRI", "cherri"))
+    parser.add_argument("--only", help="case ID or group prefix, for example m1-025 or 07-numbers")
+    parser.add_argument("--list", action="store_true")
+    args = parser.parse_args()
+    runner = shlex.split(os.getenv("CHERRI_APPLE_RUNNER", ""))
+    if not args.list and not runner:
+        parser.error("set CHERRI_APPLE_RUNNER to the runner command")
+    status = count = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for group, workflow, rows in json.loads(gzip.decompress(PACK.read_bytes())):
+            rows = [r for r in rows if not args.only or group.startswith(args.only) or r[0].startswith(args.only)]
+            if not rows:
+                continue
+            ops = operations(workflow)
+            count += len(rows)
+            if args.list:
+                for key, name, *_ in rows:
+                    print(key, group, name)
+                continue
+            sims = simulate(args.cherri, Path(tmp), workflow, rows)
+            for key, name, items, zone in rows:
+                try:
+                    reply = engine(runner, workflow, ops, key, items, zone)
+                    sim = result(sims[key], ops, False)
+                    mac = result(reply, ops, True)
+                    if encode(sim) != encode(mac):
+                        print(key, group, name, encode(sim), encode(mac), sep="\t", flush=True)
+                        status = max(status, 1)
+                    if key == "m2-001" and encode(mac) != encode({"facts": [{"literal": False, "numeric": 0, "quoted": "0"}]}):
+                        raise ValueError("reporter self-test failed")
+                except (ValueError, KeyError, TypeError, IndexError, RuntimeError, subprocess.TimeoutExpired) as exc:
+                    print(key, exc, file=sys.stderr)
+                    if key == "m2-001":
+                        return 2
+                    status = 2
+    if not count:
+        parser.error("no matching probes")
+    return status
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, RuntimeError, subprocess.TimeoutExpired) as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(2)

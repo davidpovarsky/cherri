@@ -13,17 +13,17 @@ final class DocumentationIndexTests: XCTestCase {
         XCTAssertGreaterThan(index.sections.count, 500)
         XCTAssertEqual(Set(index.sourceFiles.map(\.path)), DocumentationIndex.sourcePaths)
         let triggers = index.search("WFNotificationTrigger")
-        XCTAssertTrue(triggers.contains { $0.sourcePath == "fork-language/triggers.md" && $0.title == "notification" })
+        XCTAssertTrue(triggers.contains { $0.sourcePath == "docs/language-v2/triggers-reference.md" && $0.title == "notification" })
         let exact = index.search("show")
         XCTAssertEqual(exact.first?.title, "show")
-        XCTAssertEqual(exact.first?.sourcePath, "fork-language/actions.md")
+        XCTAssertEqual(exact.first?.sourcePath, "docs/language-v2/actions-reference.md")
         XCTAssertTrue(exact.first?.blocks.contains { $0.kind == "code" && $0.text.contains("show(") } ?? false)
         XCTAssertFalse(index.search("").contains { $0.migrationOnly })
         XCTAssertFalse(index.search("Migration", includeMigration: true).isEmpty)
         XCTAssertTrue(index.search("@count").isEmpty)
         let legacyMatches = index.search("@count", includeMigration: true)
         XCTAssertEqual(legacyMatches.count, 1)
-        XCTAssertEqual(legacyMatches.first?.sourcePath, "fork-language/migration.md")
+        XCTAssertEqual(legacyMatches.first?.sourcePath, "docs/language-v2/migration.md")
         XCTAssertTrue(legacyMatches.first?.migrationOnly == true)
         XCTAssertTrue(legacyMatches.first?.blocks.contains {
             $0.language == "cherri-legacy" && $0.text.contains("@count")
@@ -56,11 +56,14 @@ final class DocumentationIndexTests: XCTestCase {
         original["sections"] = sections
         XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
         original = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+        original["compilerCommit"] = String(repeating: "a", count: 40)
+        XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
+        original["compilerCommit"] = original["docsCommit"]
         original["docsCommit"] = "main"
         XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
         original = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
         let sources = try XCTUnwrap(original["sourceFiles"] as? [[String: Any]])
-        original["sourceFiles"] = sources.filter { ($0["path"] as? String) != "fork-language/triggers.md" }
+        original["sourceFiles"] = sources.filter { ($0["path"] as? String) != "docs/language-v2/triggers-reference.md" }
         XCTAssertThrowsError(try DocumentationIndex.decode(JSONSerialization.data(withJSONObject: original)))
         original = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
         sections = try XCTUnwrap(original["sections"] as? [[String: Any]])

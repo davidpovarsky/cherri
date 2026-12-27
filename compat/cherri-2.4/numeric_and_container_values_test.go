@@ -28,7 +28,7 @@ func compiledActions(t *testing.T, source string) []map[string]any {
 	return workflow.WFWorkflowActions
 }
 
-// Apple compares numbers only when it knows that the value is a number.
+// The compiler adds a Number conversion only to inputs at risk.
 func TestNumericConditionsConvertUnknownValues(t *testing.T) {
 	for source, converts := range map[string]bool{
 		"@n = 4\n@m = @n\nif @m > 3 {\n    show(\"yes\")\n}\n":                 false,
@@ -87,5 +87,32 @@ show("{g}")
 	}
 	if !guarded {
 		t.Error("the number of arguments is not checked")
+	}
+}
+
+func TestComparisonInputText(t *testing.T) {
+	actions := compiledActions(t, `@d = {"key":"abc"}
+@v: text
+@v = getValue(@d,"key")
+if @v == "abc" {show("eq")}
+if @v != "x" {show("ne")}
+if @v contains "b" {show("has")}
+if @v !contains "x" {show("lacks")}
+if @v beginsWith "a" {show("prefix")}
+if @v endsWith "c" {show("suffix")}
+`)
+	var codes []string
+	for _, a := range actions {
+		p, _ := a["WFWorkflowActionParameters"].(map[string]any)
+		if p["WFConditionalActionString"] == nil {
+			continue
+		}
+		if strings.Count(fmt.Sprint(p["WFInput"]), "WFStringContentItem") != 1 {
+			t.Errorf("missing Text on %v", p)
+		}
+		codes = append(codes, fmt.Sprint(p["WFCondition"]))
+	}
+	if strings.Join(codes, ",") != "4,5,99,999,8,9" {
+		t.Fatal(codes)
 	}
 }
