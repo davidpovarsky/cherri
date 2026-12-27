@@ -10,7 +10,7 @@ type lexicalLoweringState struct {
 	privatePrefix         string
 	scopes                []lexicalBindingScope
 	nameCounter           int
-	generatedBindings     map[string]bool
+	authoredBindings      map[string]bool
 	indexedActions        int
 	claimedImports        map[string]bool
 	materializedOutputs   map[string]bool
@@ -114,21 +114,14 @@ func (l *Lowerer) freshLexicalBindingName(name string) string {
 	if prefix == "" {
 		prefix = "__cherri_scope"
 	}
-	// Later source names can alias this storage even while a deeper
-	// shadow temporarily hides its binding from l.bindings.
-	candidate := l.freshLexicalNameWithPrefix(prefix, name)
-	if l.lexical.generatedBindings == nil {
-		l.lexical.generatedBindings = make(map[string]bool)
-	}
-	l.lexical.generatedBindings[candidate] = true
-	return candidate
+	return l.freshLexicalNameWithPrefix(prefix, name)
 }
 
 func (l *Lowerer) freshLexicalNameWithPrefix(prefix, name string) string {
 	for {
 		l.lexical.nameCounter++
 		candidate := fmt.Sprintf("%s_%d_%s", prefix, l.lexical.nameCounter, name)
-		if _, found := l.bindings[candidate]; found {
+		if _, found := l.bindings[candidate]; found || l.lexical.authoredBindings[candidate] {
 			continue
 		}
 		collision := false
@@ -159,7 +152,7 @@ func (l *Lowerer) lowerLexicalBinding(binding *syntax.BindingStmt) error {
 		return l.lowerBinding(binding)
 	}
 	_, shadowed := l.bindings[binding.Name]
-	if !shadowed && l.lexical.privatePrefix == "" && !l.lexical.generatedBindings[binding.Name] {
+	if !shadowed && l.lexical.privatePrefix == "" {
 		if err := l.lowerBinding(binding); err != nil {
 			return err
 		}
@@ -190,7 +183,7 @@ func (l *Lowerer) lexicalLoopVariableName(name string) string {
 	previous, existed := l.bindings[name]
 	l.rememberLexicalBinding(name, previous, existed)
 	delete(l.provenanceSymbols, name)
-	if existed || l.lexical.privatePrefix != "" || l.lexical.generatedBindings[name] {
+	if existed || l.lexical.privatePrefix != "" {
 		return l.freshLexicalBindingName(name)
 	}
 	return l.effectiveVariableName(name)

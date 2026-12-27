@@ -1,18 +1,5 @@
 # Changes
 
-## 2026-12-27 — V2 lexical bindings and menu evaluation
-
-- Duplicate function parameters and identical loop item/index names let
-  analysis and execution use different values. Report the existing duplicate
-  declaration error at the conflict. Keep discarded loop slots and outer
-  shadowing valid.
-- Later declarations could overwrite generated shadow storage. Reserve
-  generated binding names for both variables and loops without rejecting
-  source identifiers or changing pinned import names.
-- Menu prompts and earlier titles could read a variable after a later label
-  changed it. Snapshot conflicting reads before building text ranges. Keep
-  UTF-16 offsets, deterministic output and the updated value in case bodies.
-
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn
@@ -174,6 +161,23 @@
   exact integer bound. Decode rows and guard folded and dynamic positions.
   Refuse lossy transport, opaque emptiness and JSON null explicitly. Preserve
   the existing numeric Bool transport pending Apple verification.
+
+## 2026-12-27 — V2 lexical bindings and menu evaluation
+
+- Duplicate function parameters and identical loop item/index names let
+  analysis and execution use different values. Report the existing duplicate
+  declaration error at the conflict. Keep discarded loop slots and outer
+  shadowing valid.
+- Later declarations could overwrite generated shadow storage. Reserve
+  generated binding names for both variables and loops without rejecting
+  source identifiers or changing pinned import names.
+- Menu prompts and earlier titles could read a variable after a later label
+  changed it. Snapshot conflicting reads before building text ranges. Keep
+  UTF-16 offsets, deterministic output and the updated value in case bodies.
+- Review found that renaming a later declaration disconnected raw native
+  writes even after the shadow went out of scope. Reserve authored variable
+  and loop names before allocating shadow storage. Keep literal native
+  targets and V2 reads on the same variable.
 
 ## 2026-12-27 — V2 loop context and Legacy migration
 

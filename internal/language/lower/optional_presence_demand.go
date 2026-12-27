@@ -20,10 +20,25 @@ func (l *Lowerer) prepareOptionalPresenceDemand(program *syntax.Program) {
 	for _, function := range l.functions {
 		roots = append(roots, function)
 	}
+	// Reserve source names during this walk. Raw native actions address them
+	// literally, so only the generated shadow can be renamed safely.
+	l.lexical.authoredBindings = map[string]bool{}
+	reserve := func(name string) {
+		if strings.HasPrefix(name, "__cherri_") {
+			l.lexical.authoredBindings[name] = true
+		}
+	}
 	functions := map[string]bool{}
 	l.optionalJoinDemand = map[syntax.Expression]bool{}
 	optionalDemandWalk(roots, func(node syntax.Node) {
 		switch value := node.(type) {
+		case *syntax.BindingStmt:
+			reserve(value.Name)
+		case *syntax.ForStmt:
+			reserve(value.ItemVar)
+			reserve(value.IndexVar)
+		case *syntax.RepeatStmt:
+			reserve(value.IndexVar)
 		case *syntax.IfStmt:
 			l.optionalJoinDemand[value] = false
 		case *syntax.MenuStmt:

@@ -72,3 +72,11 @@ menu "outer" {case "in" {
 	}
 	t.Fatal("missing attributed label")
 }
+
+func TestV2AuditNativeWriteAfterShadow(t *testing.T) {
+	reviewValue(t, `var x="outer"
+if true { var x="inner" }
+var __cherri_scope_1_x="before"
+rawAction("is.workflow.actions.setvariable", {"WFVariableName":"__cherri_scope_1_x","WFInput":"after"})
+return __cherri_scope_1_x`, "after", "text")
+}
