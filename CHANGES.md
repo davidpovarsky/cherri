@@ -194,3 +194,29 @@
   native text slot in legacy output mode. Keep explicit main and function
   return graphs, empty values, solitary references, lists, source origins
   and the deterministic identities of surviving producers intact.
+## 2026-12-27 — V2 review of the merged fixes
+
+- Required functions treated any Output as a successful return and ignored
+  Stop. Check the resolved WFOutput against the declared result on reachable
+  paths, including branches and loops that might run. Preserve valid aliases,
+  ordinary returns and the fallthrough error for unknown guards.
+- Implicit value arms rejected dead paths and final producers. Share immutable
+  Boolean and numeric comparison proofs with function completion. Keep final
+  assignments and bindings, compare the actual emitted output UUID to avoid
+  rereading a direct producer, materialize an aliased result when needed and
+  preserve explicit yield contracts. Never take a stale action as a result.
+- Value loops missed folded tails, including loops inside branches. Follow
+  the same result boundaries through repeat and for, emit the selected value
+  and diagnose missing or Void producers. Keep explicit yield and statement
+  loops independent.
+- Optional joins and function envelopes could stringify an already captured
+  number, Boolean or date. Preserve the original native item through a list
+  field with independent presence. Keep zero, false, Boolean defaults and
+  absent values distinct. Check the exact payload and each predicate's
+  producer UUID independently.
+- Deferred mutable reads observed later writes in interpolation, arithmetic,
+  comparisons and compound updates. Capture conflicting operands in source
+  order and leave ordinary list append and pure expressions unchanged.
+- Fixed numeric strings were rejected wholesale. Validate finite decimal
+  values against the numeric field contract, preserve the wire spelling and
+  keep unrelated token fields and invalid numbers closed.

@@ -102,7 +102,8 @@ type Analyzer struct {
 	diagnostics            []Diagnostic
 	currentFn              *syntax.FunctionDecl
 	scopedResult           syntax.Expression
-	functionOrigins        map[syntax.Expression]syntax.Expression
+	completion             syntax.CompletionFacts
+	outputValues           map[*syntax.CallExpr]syntax.Expression
 	inValueBlk             bool
 	loopResultCountBody    *syntax.BlockStmt
 	loopResultLocalBody    *syntax.BlockStmt
@@ -819,7 +820,6 @@ func (a *Analyzer) analyzeShortcutDecl(sd *syntax.ShortcutDecl) {
 func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) {
 	fnScope := NewScope(parentScope)
 	a.currentFn = fn
-	a.functionOrigins = make(map[syntax.Expression]syntax.Expression)
 
 	for _, p := range fn.Parameters {
 		pType := a.resolveType(p.TypeExpr)
@@ -847,15 +847,35 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 		a.analyzeStatement(s, fnScope)
 	}
 
-	facts := syntax.CompletionFacts{Origins: a.functionOrigins, Terminates: func(call *syntax.CallExpr) bool {
-		action := a.resolvedActions[call]
-		return action != nil && action.AppleIdentifier == "is.workflow.actions.output"
-	}}
-	a.functionOrigins = nil
-	if fn.ReturnType != nil && facts.MayContinue(fn.Body) {
+	if fn.ReturnType != nil {
 		expected := a.resolveType(fn.ReturnType)
 		if expected != nil && !isVoidValue(expected) && !types.MayBeAbsent(expected) {
-			a.error(CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
+			facts := a.completion
+			facts.Terminates = func(call *syntax.CallExpr) bool {
+				action := a.resolvedActions[call]
+				if action == nil {
+					return false
+				}
+				switch action.AppleIdentifier {
+				case "is.workflow.actions.output":
+					value := a.outputValues[call]
+					actual := a.exprTypes[value]
+					if _, fixed := action.StaticParameters["WFOutput"].(string); fixed {
+						actual = types.Text
+					}
+					if actual != nil && a.optionalAssignmentHasEvidence(actual, expected, value) {
+						return true
+					}
+				case "is.workflow.actions.exit":
+				default:
+					return false
+				}
+				a.error(CodeReturnType, call.Span, fmt.Sprintf("function %q requires %s on this exit; use return with a compatible value", fn.Name, expected))
+				return true
+			}
+			if facts.MayContinue(fn.Body) {
+				a.error(CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
+			}
 		}
 	}
 	a.currentFn = nil
@@ -1096,9 +1116,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 
 	case *syntax.IfStmt:
 		condType := a.analyzeExpression(s.Condition, scope)
-		if a.functionOrigins != nil {
-			a.functionOrigins[s.Condition] = immutableLiteral(s.Condition, scope)
-		}
+		a.completion.Origins[s.Condition] = immutableLiteral(s.Condition, scope)
 		if s.Inline != syntax.CoalesceIf && condType != nil && !isConditionTypeAllowed(condType) {
 			a.error(CodeArgumentType, s.Condition.NodeSpan(), fmt.Sprintf("if condition requires Bool, got %s", condType))
 		}
@@ -1130,9 +1148,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 	case *syntax.ForStmt:
 		forScope := NewScope(scope)
 		iterType := a.analyzeExpression(s.Iterable, scope)
-		if a.functionOrigins != nil {
-			a.functionOrigins[s.Iterable] = immutableLiteral(s.Iterable, scope)
-		}
+		a.completion.Origins[s.Iterable] = immutableLiteral(s.Iterable, scope)
 		var elemType types.Type = types.Unknown
 		if listType, ok := iterType.(types.ListType); ok {
 			elemType = listType.Element
@@ -1158,9 +1174,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 	case *syntax.RepeatStmt:
 		repScope := NewScope(scope)
 		cntType := unwrapOptionalType(a.analyzeExpression(s.Count, scope))
-		if a.functionOrigins != nil {
-			a.functionOrigins[s.Count] = immutableLiteral(s.Count, scope)
-		}
+		a.completion.Origins[s.Count] = immutableLiteral(s.Count, scope)
 		if cntType != nil && !cntType.AssignableTo(types.Number) && cntType.Kind() != types.KindUnknown {
 			a.error(CodeArgumentType, s.Count.NodeSpan(), fmt.Sprintf("repeat count requires Number, got %s", cntType))
 		}
@@ -1550,6 +1564,7 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		leftType := a.analyzeExpression(e.Left, scope)
 		var rightType types.Type
 		if e.Op == syntax.TokenAnd || e.Op == syntax.TokenOr {
+			a.completion.Origins[e.Left] = immutableLiteral(e.Left, scope)
 			rightType = a.analyzeLogicalRight(e, scope)
 		} else {
 			rightType = a.analyzeExpression(e.Right, scope)
@@ -1677,6 +1692,9 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.yieldedTypes = oldYields
 		a.inValueBlk = oldVal
 		a.requireNativeLoopResultShape(e.BodyBlock)
+		if e != a.scopedResult {
+			a.checkImplicitResults(e)
+		}
 		return a.controlExpressionResultType(e)
 
 	case *syntax.ForStmt:
@@ -1688,6 +1706,9 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.yieldedTypes = oldYields
 		a.inValueBlk = oldVal
 		a.requireNativeLoopResultShape(e.BodyBlock)
+		if e != a.scopedResult {
+			a.checkImplicitResults(e)
+		}
 		return a.controlExpressionResultType(e)
 
 	case *syntax.MenuStmt:
@@ -1903,6 +1924,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 
 	// A named variadic list is a source argument pack, not one text value.
 	// Reuse the ordinary per-element type/binding checks on its unchanged nodes.
+	originalCall := call
 	expanded, suppliedEmptyPacks, packError := schema.ExpandNamedVariadicLists(call, actionSchema)
 	if packError != nil {
 		a.error(CodeDuplicateArgument, packError.Span, packError.Message)
@@ -2070,6 +2092,9 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 
 	if output, known := a.variadicListOutputType(actionSchema, call); known {
 		return output
+	}
+	if actionSchema.AppleIdentifier == "is.workflow.actions.output" {
+		a.outputValues[originalCall] = boundArguments["WFOutput"]
 	}
 	if actionSchema.CallableName == "require" && actionSchema.CompilerConstruct {
 		return a.requireOutputType(call, boundArguments)

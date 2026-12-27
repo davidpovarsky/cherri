@@ -2,8 +2,10 @@ package analysis
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
@@ -116,6 +118,14 @@ func acceptsLiteralText(p schema.ParameterSchema, value string) bool {
 	switch p.Codec {
 	case backend.CodecText, backend.CodecTextToken:
 		return p.Type != nil && p.Type.Equals(types.Text)
+	case backend.CodecNumber, backend.CodecToken:
+		// Number accepts a decimal string on its token input. Other opaque
+		// token parameters do not establish a numeric contract.
+		if p.Codec == backend.CodecToken && p.WireKey != "WFNumberActionNumber" {
+			return false
+		}
+		n, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+		return err == nil && !math.IsNaN(n) && !math.IsInf(n, 0) && !strings.ContainsAny(value, "xX_")
 	case backend.CodecEnum:
 		return len(p.EnumValues) > 0
 	}

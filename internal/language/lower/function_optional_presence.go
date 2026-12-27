@@ -278,7 +278,7 @@ func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valu
 		}
 		if present {
 			// Read the payload only on the independently present branch.
-			payload := l.carrierContainer(l.functionEnvelopeValue(l.snapshotCarrierReference(value)), logical...)
+			payload := l.optionalPayload(l.functionEnvelopeValue(l.snapshotCarrierReference(value)), logical...)
 			fields[valueKey] = payload
 			// Nested raw values lose numeric tags in parameter sanitization.
 			// Keep typed fields semantic through the enclosing dictionary.

@@ -176,12 +176,27 @@ func TestV2ReviewVolatileValues(t *testing.T) {
 				t.Fatal("input is not captured before the predicate")
 			}
 			id, _ := acts[0].WFWorkflowActionParameters["UUID"].(string)
-			for _, i := range []int{1, 2} {
-				b, _ := json.Marshal(acts[i].WFWorkflowActionParameters)
-				if id == "" || !strings.Contains(string(b), id) {
-					t.Fatalf("missing producer %s in %s", id, b)
+			check := func(input any) {
+				t.Helper()
+				token := input.(map[string]any)["Value"].(map[string]any)
+				if id == "" || token["Type"] != "ActionOutput" || token["OutputUUID"] != id {
+					t.Fatalf("want captured %s output %s, got %v", name, id, token)
 				}
 			}
+			var inputs []any
+			if name == "CurrentDate" {
+				inputs = []any{acts[1].WFWorkflowActionParameters}
+			} else {
+				conditions := acts[1].WFWorkflowActionParameters["WFConditions"].(map[string]any)["Value"].(map[string]any)
+				inputs = conditions["WFActionParameterFilterTemplates"].([]any)
+				if len(inputs) != 2 {
+					t.Fatalf("want presence and text predicates, got %v", inputs)
+				}
+			}
+			for _, clause := range inputs {
+				check(clause.(map[string]any)["WFInput"].(map[string]any)["Variable"])
+			}
+			check(acts[2].WFWorkflowActionParameters["WFVariable"])
 			all, _ := json.Marshal(acts)
 			typ := name
 			if typ == "ShortcutInput" {
@@ -357,4 +372,188 @@ debugShowLogs()`, []string{"Quick Look: "}},
 			}
 		})
 	}
+}
+
+func TestV2ReviewRequiredNativeExit(t *testing.T) {
+	for _, src := range []string{
+		`function f()->Number {output("invalid")}
+return f()+1`,
+		`action 'output' finish()
+function f()->Text {finish()}
+return f()`,
+		`function f()->Text {stop();return "unused"}
+return f()`,
+		`function f(b: Bool)->Text {if b {stop()} else {return "ok"}}
+return f(true)`,
+	} {
+		t.Run(src, func(t *testing.T) { reviewError(t, src, "E_RETURN_TYPE", "requires") })
+	}
+	reviewValue(t, `function f()->Text {if false {stop()};output("yes")}
+return f()`, "yes", "text")
+}
+func TestV2ReviewReachableResults(t *testing.T) {
+	t.Run("directProducer", func(t *testing.T) {
+		for _, act := range compileDebugFixture(t, `let x=if true {let item=text("ok")} else {text("other")}
+return x
+`, false) {
+			if strings.HasSuffix(act.WFWorkflowActionIdentifier, ".getvariable") {
+				t.Fatal("direct final producer was read again")
+			}
+		}
+	})
+	for _, tc := range []struct{ src, want string }{
+		{`let x=if true {text("yes")} else {}
+return x`, "yes"},
+		{`let x=if false {} else {text("yes")}
+return x`, "yes"},
+		{`let yes=true
+let x=if yes {text("ok")}
+return x`, "ok"},
+		{`function f()->Text {if 1 == 1 {return "T"}}
+return f()`, "T"},
+		{`function f()->Text {let n=2; if n+1>1 {return "T"}}
+return f()`, "T"},
+		{`function f()->Text {if !false {return "ok"}}
+return f()`, "ok"},
+		{`function f()->Text {let off=false;let on = !off;if on {return "ok"}}
+return f()`, "ok"},
+		{`let x=if true {let item=text("ok")} else {text("other")}
+return x`, "ok"},
+		{`var n="left"
+let x=if true {n="right"} else {text("other")}
+return x`, "right"},
+	} {
+		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, "text") })
+	}
+	reviewError(t, `let x=if false {text("yes")} else {}
+return x`, "E_YIELD_CONTEXT", "yield")
+	reviewError(t, `function f(b: Bool)->Text {if !b {return "ok"}}
+return f(true)`, "E_RETURN_TYPE", "finish without a value")
+}
+func TestV2ReviewComputedLoops(t *testing.T) {
+	for _, tc := range []struct{ src, want, kind string }{
+		{`let z=repeat 1 {text("X");-3}
+return z`, "-3", "number"},
+		{`let z=if true {repeat 1 {text("stale");"A"+"B"}} else {text("x")}
+return z`, "AB", "text"},
+		{`let z=for v in [2] {text("X");2+3}
+return z`, "5", "number"},
+	} {
+		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, tc.kind) })
+	}
+}
+func TestV2ReviewOptionalPayloads(t *testing.T) {
+	for _, tc := range []struct{ src, want string }{
+		{`let z=none ?? (7 ?? none)`, "7"},
+		{`function f()->Number? {return 7 ?? none}
+let z=f()`, "7"},
+		{`function f()->Bool? {return false ?? none}
+let z=f()`, "0"},
+		{`function f(x: Number?)->Number? {return x}
+let z=f(7)`, "7"},
+	} {
+		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src+"\nif z!=none {return z}", tc.want, "number") })
+	}
+	r := debugV2Source(t, "let v=CurrentDate ?? none\nif v!=none {return v}\nreturn \"missing\"\n", BuildProfileDebug).Runs[0]
+	if !r.OK || r.OutputType != "date" || r.Output == "" {
+		t.Fatalf("date became %q (%s)", r.Output, r.OutputType)
+	}
+}
+func TestV2ReviewSiblingOrder(t *testing.T) {
+	reviewValue(t, `var s="A"
+return f"{s}{if true {s="X";yield "B"} else {yield "C"}}"`, "AB", "text")
+	for _, op := range []string{"return n + ", "n += "} {
+		t.Run(op, func(t *testing.T) {
+			reviewValue(t, "var n=7\n"+op+"(if true {n=8;yield 1} else {yield 0})\nreturn n", "8", "number")
+		})
+	}
+}
+func TestV2ReviewNumericField(t *testing.T) {
+	const src = `action 'number' seven(): Number { "WFNumberActionNumber":"%s" }
+return seven()`
+	for _, s := range []string{"7", "-1.25"} {
+		reviewValue(t, fmt.Sprintf(src, s), s, "number")
+	}
+	for _, s := range []string{"bad", "NaN", "Inf", "7x"} {
+		reviewError(t, fmt.Sprintf(src, s), "E_SCHEMA_MISMATCH", "WFNumberActionNumber")
+	}
+}
+
+func TestV2ReviewReachableTails(t *testing.T) {
+	for _, tc := range []struct{ src, want, kind string }{
+		{`let x=text("right")
+let y=if true {text("bad");let z=x} else {text("unused")}
+return y`, "right", "text"},
+		{`let z=if true {repeat 1 {text("X");"right"}} else {text("other")}
+return z`, "right", "text"},
+		{`function f()->Text {if !false && true {return "yes"}}
+return f()`, "yes", "text"},
+		{`let b=true
+let x=if b {yield "right"} else {}
+return x`, "right", "text"},
+		{`var n=7
+if n == (if true {n=8;yield 7} else {yield 0}) {return "yes"}
+return "bad"`, "yes", "text"},
+		{`let n=7
+let z=if true {yield n} else {yield none}
+if z!=none {return z}`, "7", "number"},
+	} {
+		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, tc.kind) })
+	}
+	for _, body := range []string{`text("X");wait(1)`, `text("X");if false {text("y")}`} {
+		t.Run(body, func(t *testing.T) { reviewError(t, "let a=repeat 1 {"+body+"}\nreturn a", "E_YIELD_CONTEXT", "yield") })
+	}
+}
+
+func TestV2ReviewOptionalDefaultIdentity(t *testing.T) {
+	reviewValue(t, `function choose(value: Bool? = true)->Bool? {return value}
+let omitted=choose()
+let supplied=choose(false)
+return f"{omitted}:{supplied}"`, "Yes:0", "text")
+}
+
+func TestV2ReviewOptionalResultReference(t *testing.T) {
+	for _, tc := range []struct{ typ, value string }{{"Number", "7"}, {"Bool", "false"}, {"Date", "CurrentDate"}} {
+		t.Run(tc.typ, func(t *testing.T) {
+			src := fmt.Sprintf("function f()->%s? {return %s ?? none}\nlet z=f()\nif z!=none {return z}\n", tc.typ, tc.value)
+			for _, act := range compileDebugFixture(t, src, false) {
+				if !strings.HasSuffix(act.WFWorkflowActionIdentifier, ".dictionary") || act.WFWorkflowActionParameters["CustomOutputName"] != "OptionalValue" {
+					continue
+				}
+				fields, err := p15ContainerFields(act.WFWorkflowActionParameters["WFItems"])
+				if err != nil {
+					t.Fatal(err)
+				}
+				if fields["_cherri_optional_result_v1"] == nil || fields["value"] == nil {
+					continue
+				}
+				row := fields["value"]
+				state := row["WFValue"].(map[string]any)
+				if row["WFItemType"] != uint64(2) || state["WFSerializationType"] != "WFArraySubstitutableParameterState" {
+					t.Fatalf("payload conversion: %v", row)
+				}
+				ref := state["Value"].(map[string]any)["Value"].(map[string]any)
+				if id, _ := ref["OutputUUID"].(string); ref["Type"] != "ActionOutput" || id == "" {
+					t.Fatalf("missing payload producer: %v", ref)
+				}
+				return
+			}
+			t.Fatal("missing present result")
+		})
+	}
+}
+
+func TestV2ReviewExitInExpression(t *testing.T) {
+	for _, stmt := range []string{
+		`let x=stop()`,
+		`let x=if b {stop()} else {text("ok")}`,
+		`text(if b {stop()} else {text("ok")})`,
+		`let x=if b {output("oops")} else {text("ok")}`,
+	} {
+		t.Run(stmt, func(t *testing.T) {
+			reviewError(t, "function f(b: Bool)->Number {"+stmt+";return 1}\nreturn f(true)", "E_RETURN_TYPE", "requires Number")
+		})
+	}
+	reviewValue(t, `function f()->Text {let x=if false {stop()} else {text("ok")};return "here"}
+return f()`, "here", "text")
 }

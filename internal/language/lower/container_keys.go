@@ -111,6 +111,22 @@ func containerFieldKind(logical types.Type) backend.ReferenceFieldKind {
 	return backend.ReferenceFieldDefault
 }
 
+// A single native item in a list field survives Get Dictionary Value
+// without a text round trip, date formatting or a Boolean-to-number cast.
+func (l *Lowerer) optionalPayload(value any, logical ...types.Type) any {
+	field := l.toSemanticValue(value)
+	if field.Kind == backend.ValReference && field.ReferenceFieldKind == backend.ReferenceFieldDefault {
+		for _, candidate := range logical {
+			t := presentType(candidate)
+			if t != nil && (t.Equals(types.Number) || t.Equals(types.Bool) || t.Equals(types.Date)) {
+				field.ReferenceFieldKind = backend.ReferenceFieldList
+				return field
+			}
+		}
+	}
+	return l.carrierContainer(value, logical...)
+}
+
 // carrierContainer does the same for a value that the compiler carries in a
 // dictionary of its own, such as a function argument. The first type that names
 // a dictionary or a list decides.
