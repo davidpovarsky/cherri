@@ -4,7 +4,14 @@ Run `cherri import Morning.shortcut --edition=one` to write `Morning.cherri`. V2
 Keep the sibling `cherri-import-*.plist` with the source so identities and metadata survive.
 Use `cherri check Morning.cherri --edition=one` after edits. Rename bindings and their `native.ref` uses together.
 Unknown actions return `AnyContent`. Check warns and the simulator marks these steps unverified.
-For a single-file archive, add `--fidelity=lossless` to the import command.
+Add `--exact` for an identical typed tree. For a single-file archive, add `--fidelity=lossless` to the import command.
+
+Compare unknown input directly, as in `if ShortcutInput > 3 { show("Got {ShortcutInput}") }`.
+Shortcuts compares and displays the value. Use `present(ShortcutInput)` to check for input first.
+In imported files, declare `var names: AnyContent? = none` before a branch and use `append("Ada", to: names)` inside it.
+Read the variable by name. Keep `getVariable(names)` when the next action reads the preceding result.
+An imported menu can use `item "Version {Device["OS"]}":` to show the device’s system version.
+A recovered function may take a map or list. Keep its argument keys and order when editing the values.
 
 Ask once, give a blank answer a default and show the result.
 
@@ -59,9 +66,13 @@ permissions and trigger installation on the target. Editors can use `cherri lsp 
 
 ## Text, files and dates
 
+Use `saveFile(summary)` to choose the destination at run time. Set
+`selectMultiple: true` to loop over files, folders, photos or contacts.
+
 ```one
-const files = selectFile(selectMultiple: true)
-quickLook(files)
+for file in selectFile(selectMultiple: true) {
+    quickLook(file)
+}
 ```
 
 ```one
@@ -146,9 +157,19 @@ shortcut "Low battery" {
 showNotification("Time to charge")
 ```
 
+```one
+shortcut "Evening" {
+    trigger timeOfDay(event: .time, time: "21:00")
+}
+showNotification("Plan tomorrow")
+```
+
 Put imports first, then the optional shortcut header, Text setup questions,
 definitions and statements. Import a workspace-relative file using
 `import "lib.cherri" as lib`. Qualify exported functions with `lib.`.
+
+When converting an older Shortcut, check the caller’s result. A final display
+can leave One without a return value. Write `output(value)` if the caller needs it.
 
 ## Common repairs
 

@@ -2,6 +2,7 @@ package one
 
 import (
 	"github.com/electrikmilk/cherri/internal/language/source"
+	"strings"
 )
 
 type parser struct {
@@ -12,7 +13,7 @@ type parser struct {
 
 func Parse(f *source.File) *Program {
 	var p = parser{Program: Scan(f)}
-	if p.at("EOF") {
+	if p.at("EOF") && !strings.HasPrefix(f.Content, "// cherri-import-v1 ") {
 		p.fail("EMPTY", "Write a statement or an exported definition.")
 	}
 	p.Body = p.sequence("file")
@@ -457,7 +458,7 @@ func (p *parser) rhs() Node {
 			p.style("armColon")
 			p.need(":")
 			var body = p.sequence("arm")
-			if len(body) == 0 {
+			if len(body) == 0 && !strings.HasPrefix(p.File.Content, "// cherri-import-v1 ") {
 				p.fail("ARM", "Write a statement after the menu label.")
 				break
 			}

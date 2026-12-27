@@ -338,6 +338,9 @@ func convertCallArgToActionArg(arg backend.CallArgument) actionArgument {
 	val := arg.Value
 	switch val.Kind {
 	case backend.ValRawNative:
+		if q, ok := val.RawNativeVal.(*backend.InlineQuantity); ok {
+			return actionArgument{valueType: String, value: encodeQuantityValue((*backend.QuantityValue)(q))}
+		}
 		if quantity, ok := val.RawNativeVal.(*backend.QuantityValue); ok {
 			return actionArgument{valueType: Quantity, value: quantityActionArguments(quantity)}
 		}

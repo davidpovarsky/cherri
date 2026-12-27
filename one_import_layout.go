@@ -6,7 +6,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"unicode/utf16"
 
+	"github.com/electrikmilk/cherri/internal/language/backend"
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 	"howett.net/plist"
 )
@@ -14,31 +16,71 @@ import (
 const oneImportMarker = "// cherri-import-v1 "
 
 type oneLayout struct {
+	Dispatch   *backend.OneDispatch `plist:",omitempty"`
 	edited     bool
 	Version    int
 	SourceHash string
 	Header     map[string]any
 	Rows       []oneLayoutRow
+	Variables  map[string]string `plist:",omitempty"`
 }
 type oneLayoutRow struct {
-	ExplicitLabels   bool `plist:",omitempty"`
-	RealOperand      bool
-	RealNumber       bool `plist:",omitempty"`
-	Names            map[string]string
-	Exact            bool
-	Reason           string
-	ComparisonAbsent bool
-	NumberText       bool
-	Identifier       string
-	Variable         string
-	Meta, Envelope   map[string]any
-	Absent           bool
+	CallFields         *oneCallFields    `plist:",omitempty"`
+	PlainList          bool              `plist:",omitempty"`
+	MathInputToken     bool              `plist:",omitempty"`
+	MathOperandToken   bool              `plist:",omitempty"`
+	OmittedArrayValues []int             `plist:",omitempty"`
+	PlainOutput        bool              `plist:",omitempty"`
+	InputText          bool              `plist:",omitempty"`
+	DateAttachment     bool              `plist:",omitempty"`
+	DateSlot           bool              `plist:",omitempty"`
+	DateOrdinal        bool              `plist:",omitempty"`
+	NoValueLabel       bool              `plist:",omitempty"`
+	NoPDFMode          bool              `plist:",omitempty"`
+	PlainTitles        []int             `plist:",omitempty"`
+	BracedTitle        bool              `plist:",omitempty"`
+	AttributedTitle    bool              `plist:",omitempty"`
+	NilComparison      bool              `plist:",omitempty"`
+	TextCoercion       bool              `plist:",omitempty"`
+	NumericInput       string            `plist:",omitempty"`
+	NumericToken       bool              `plist:",omitempty"`
+	IntegerHigh        bool              `plist:",omitempty"`
+	NoWorkflowID       bool              `plist:",omitempty"`
+	SimpleMenu         bool              `plist:",omitempty"`
+	PlainArm           bool              `plist:",omitempty"`
+	RepeatReal         bool              `plist:",omitempty"`
+	NoShowText         bool              `plist:",omitempty"`
+	NoEncodeInput      bool              `plist:",omitempty"`
+	Response           bool              `plist:",omitempty"`
+	TableNoDate        bool              `plist:",omitempty"`
+	SinglePredicate    bool              `plist:",omitempty"`
+	TableNumberText    []int             `plist:",omitempty"`
+	TableIntegers      []int             `plist:",omitempty"`
+	MathText           bool              `plist:",omitempty"`
+	Self               map[string]string `plist:",omitempty"`
+	ExplicitLabels     bool              `plist:",omitempty"`
+	AttachmentMarker   bool              `plist:",omitempty"`
+	IntegerComparison  bool              `plist:",omitempty"`
+	RealOperand        bool
+	RealNumber         bool `plist:",omitempty"`
+	Names              map[string]string
+	Exact              bool
+	Reason             string
+	ComparisonAbsent   bool
+	NumberText         bool
+	Identifier         string
+	Variable           string
+	Meta, Envelope     map[string]any
+	Absent             bool
 }
 
 func layoutFor(doc *NativeShortcutDocument) *oneLayout {
 	layout := &oneLayout{Version: 1, Header: doc.Header}
-	for _, a := range doc.Actions {
+	for index, a := range doc.Actions {
 		r := oneLayoutRow{Identifier: a.Identifier, Absent: !a.HadParametersKey, Meta: map[string]any{}, Envelope: map[string]any{}}
+		if a.Identifier == "is.workflow.actions.dictionary" && index+1 < len(doc.Actions) && doc.Actions[index+1].Identifier == "is.workflow.actions.runworkflow" && oneMap(doc.Actions[index+1].Parameters["WFWorkflow"])["isSelf"] == true {
+			r.CallFields = oneCallEncoding(a.Parameters)
+		}
 		for _, k := range []string{"UUID", "CustomOutputName", "GroupingIdentifier"} {
 			if v, ok := a.Parameters[k]; ok {
 				r.Meta[k] = v
@@ -49,13 +91,60 @@ func layoutFor(doc *NativeShortcutDocument) *oneLayout {
 				r.Envelope[k] = v
 			}
 		}
-		if a.Identifier == "is.workflow.actions.setvariable" {
+		if a.Identifier == "is.workflow.actions.output" && a.Parameters["WFNoOutputSurfaceBehavior"] == "Respond" && a.Parameters["WFResponse"] != nil && plistValuesStrictlyEqual(a.Parameters["WFResponse"], a.Parameters["WFOutput"]) {
+			r.Response = true
+		}
+		_, r.MathText = a.Parameters["WFMathOperand"].(string)
+		if table, items := onePredicateTable(a.Parameters); table != nil {
+			r.SinglePredicate = len(items) == 1 && fmt.Sprint(table["WFActionParameterFilterPrefix"]) == "-1"
+			r.TableNoDate = table["WFContentPredicateBoundedDate"] == nil
+			for i, item := range items {
+				entry, _ := item.(map[string]any)
+				switch entry["WFNumberValue"].(type) {
+				case int, int64, uint64:
+					r.TableIntegers = append(r.TableIntegers, i)
+				case string:
+					r.TableNumberText = append(r.TableNumberText, i)
+				}
+			}
+		}
+		r.NoShowText = (a.Identifier == "is.workflow.actions.text.combine" || a.Identifier == "is.workflow.actions.text.split") && a.Parameters["Show-text"] == nil
+		r.NoEncodeInput = a.Identifier == "is.workflow.actions.base64encode" && a.Parameters["input"] == nil
+		items, _ := oneMap(oneMap(a.Parameters["WFItems"])["Value"])["WFDictionaryFieldValueItems"].([]any)
+		for j, item := range items {
+			v := oneMap(oneMap(item)["WFValue"])
+			if v["WFSerializationType"] == "WFArrayParameterState" && v["Value"] == nil {
+				r.OmittedArrayValues = append(r.OmittedArrayValues, j)
+			}
+		}
+		r.comparisonLayout(a.Parameters)
+		if items, ok := a.Parameters["WFItems"].([]any); a.Identifier == "is.workflow.actions.list" && ok && len(items) > 0 {
+			_, r.PlainList = items[0].(string)
+		}
+		r.AttachmentMarker = a.Parameters["WFSerializationType"] == "WFTextTokenAttachment"
+		switch a.Parameters["WFNumberValue"].(type) {
+		case int64, uint64, int:
+			r.IntegerComparison = true
+		}
+		if a.Identifier == "is.workflow.actions.setvariable" || a.Identifier == "is.workflow.actions.appendvariable" {
 			r.Variable = strVal(a.Parameters["WFVariableName"])
 		}
 		_, r.RealOperand = a.Parameters["WFMathOperand"].(float64)
 		_, r.RealNumber = a.Parameters["WFNumberActionNumber"].(float64)
 		_, r.NumberText = a.Parameters["WFNumberActionNumber"].(string)
 		r.ComparisonAbsent = a.Identifier == "is.workflow.actions.conditional" && a.Parameters["WFConditionalLegacyComparisonBehavior"] == nil
+		if target, ok := a.Parameters["WFWorkflow"].(map[string]any); ok && target["isSelf"] == true && a.Identifier == "is.workflow.actions.runworkflow" {
+			r.Self = map[string]string{}
+			r.NoWorkflowID = target["workflowIdentifier"] == nil
+			for _, key := range []string{"workflowName", "workflowIdentifier"} {
+				if v, ok := target[key].(string); ok {
+					r.Self[key] = v
+				}
+			}
+			if v, ok := a.Parameters["WFWorkflowName"].(string); ok {
+				r.Self["WFWorkflowName"] = v
+			}
+		}
 		r.Names = map[string]string{}
 		walkOutputNames(a.Parameters, func(m map[string]any) {
 			if name, ok := m["OutputName"].(string); ok {
@@ -115,6 +204,9 @@ func (layout *oneLayout) restore(data []byte) ([]byte, error) {
 	ids := map[string]string{}
 	groups := map[string]string{}
 	variables := map[string]string{}
+	for real, local := range layout.Variables {
+		variables[local] = real
+	}
 	for i, item := range actions {
 		if i >= len(layout.Rows) {
 			return nil, fmt.Errorf("action %d has no matching import row", i+1)
@@ -150,6 +242,26 @@ func (layout *oneLayout) restore(data []byte) ([]byte, error) {
 				delete(p, key)
 			}
 		}
+		if !r.Exact {
+			if layout.Dispatch != nil && r.CallFields != nil {
+				r.CallFields.restore(p)
+			}
+			r.restoreSlots(p)
+		}
+		if !r.Exact && r.Self != nil {
+			if target, ok := p["WFWorkflow"].(map[string]any); ok && target["isSelf"] == true {
+				if r.NoWorkflowID {
+					delete(target, "workflowIdentifier")
+				}
+				for k, v := range r.Self {
+					if k == "WFWorkflowName" {
+						p[k] = v
+					} else if k == "workflowName" || k == "workflowIdentifier" {
+						target[k] = v
+					}
+				}
+			}
+		}
 		if !r.Exact && r.Variable != "" {
 			key := strVal(p["WFVariableName"])
 			if key == "" || variables[key] != "" && variables[key] != r.Variable {
@@ -157,6 +269,63 @@ func (layout *oneLayout) restore(data []byte) ([]byte, error) {
 			}
 			variables[key] = r.Variable
 			p["WFVariableName"] = r.Variable
+		}
+		if !r.Exact && r.AttachmentMarker && p["WFSerializationType"] == nil {
+			p["WFSerializationType"] = "WFTextTokenAttachment"
+		}
+		if !r.Exact && r.NoShowText && p["Show-text"] == true {
+			delete(p, "Show-text")
+		}
+		if !r.Exact && r.NoEncodeInput && p["input"] == "Encode" {
+			delete(p, "input")
+		}
+		if !r.Exact && r.Response && p["WFOutput"] != nil {
+			p["WFNoOutputSurfaceBehavior"] = "Respond"
+			p["WFResponse"] = p["WFOutput"]
+		}
+		if !r.Exact && r.MathText {
+			switch p["WFMathOperand"].(type) {
+			case float64, uint64, int64:
+				p["WFMathOperand"] = fmt.Sprint(p["WFMathOperand"])
+			}
+		}
+		// A one-condition table has the same source spelling as a direct
+		// test. Preserve its envelope and each numeric slot's scalar kind.
+		if !r.Exact && r.SinglePredicate && p["WFCondition"] != nil && p["WFConditions"] == nil {
+			test := map[string]any{}
+			for _, k := range []string{"WFInput", "WFCondition", "WFNumberValue", "WFConditionalActionString", "WFAnotherNumber", "WFDate", "WFAnotherDate"} {
+				if v, ok := p[k]; ok {
+					test[k] = v
+					delete(p, k)
+				}
+			}
+			p["WFConditions"] = map[string]any{"WFSerializationType": "WFContentPredicateTableTemplate", "Value": map[string]any{"WFActionParameterFilterPrefix": -1, "WFActionParameterFilterTemplates": []any{test}, "WFContentPredicateBoundedDate": false}}
+		}
+		if !r.Exact && (r.TableNoDate || len(r.TableIntegers) > 0 || len(r.TableNumberText) > 0) {
+			table, items := onePredicateTable(p)
+			if r.TableNoDate {
+				delete(table, "WFContentPredicateBoundedDate")
+			}
+			for _, j := range r.TableNumberText {
+				if j >= 0 && j < len(items) {
+					test := oneMap(items[j])
+					if v, ok := test["WFConditionalActionString"].(string); ok && test["WFNumberValue"] == nil {
+						test["WFNumberValue"] = v
+						delete(test, "WFConditionalActionString")
+					}
+				}
+			}
+			for _, j := range r.TableIntegers {
+				if j >= 0 && j < len(items) {
+					entry, _ := items[j].(map[string]any)
+					restoreInteger(entry)
+				}
+			}
+		}
+		if !r.Exact && r.IntegerComparison {
+			if n, ok := p["WFNumberValue"].(float64); ok && float64(int64(n)) == n {
+				p["WFNumberValue"] = int64(n)
+			}
 		}
 		if !r.Exact && r.RealOperand && r.Identifier == "is.workflow.actions.math" {
 			restoreReal(p, "WFMathOperand")
@@ -189,6 +358,12 @@ func (layout *oneLayout) restore(data []byte) ([]byte, error) {
 		r := layout.Rows[i]
 		if !r.Exact && len(variables) > 0 {
 			restoreVariableNames(item, variables)
+		}
+		if !r.Exact && r.AttributedTitle {
+			p := oneMap(oneMap(item)["WFWorkflowActionParameters"])
+			if title, ok := importMenuTitle(oneMap(p["WFMenuItemAttributedTitle"]), r.BracedTitle); ok {
+				p["WFMenuItemTitle"] = title
+			}
 		}
 		walkOutputNames(item, func(m map[string]any) {
 			id := strVal(m["OutputUUID"])
@@ -286,4 +461,272 @@ func restoreReal(params map[string]any, key string) {
 	case uint64:
 		params[key] = float64(v)
 	}
+}
+
+func onePredicateTable(p map[string]any) (map[string]any, []any) {
+	field, _ := p["WFConditions"].(map[string]any)
+	table, _ := field["Value"].(map[string]any)
+	rows, _ := table["WFActionParameterFilterTemplates"].([]any)
+	return table, rows
+}
+func restoreInteger(m map[string]any) {
+	if n, ok := m["WFNumberValue"].(float64); ok && float64(int64(n)) == n {
+		m["WFNumberValue"] = int64(n)
+	}
+}
+
+func oneMap(v any) map[string]any { m, _ := v.(map[string]any); return m }
+func comparisonValue(p map[string]any) map[string]any {
+	return oneMap(oneMap(oneMap(p["WFInput"])["Variable"])["Value"])
+}
+func (r *oneLayoutRow) comparisonLayout(p map[string]any) {
+	switch r.Identifier {
+	case "is.workflow.actions.output":
+		_, r.PlainOutput = p["WFOutput"].(string)
+	case "is.workflow.actions.math":
+		_, r.InputText = p["WFInput"].(string)
+		r.MathInputToken = oneMap(p["WFInput"])["WFSerializationType"] == "WFTextTokenString"
+		r.MathOperandToken = oneMap(p["WFMathOperand"])["WFSerializationType"] == "WFTextTokenString"
+	case "is.workflow.actions.setters.reminders", "is.workflow.actions.setters.calendarevents":
+		r.NoValueLabel = p["ValueLabel"] == nil
+	case "is.workflow.actions.gettextfrompdf":
+		r.NoPDFMode = p["WFGetTextFromPDFTextType"] == nil
+	case "is.workflow.actions.conditional":
+		r.DateSlot = p["WFDate"] != nil
+		r.DateAttachment = oneMap(p["WFDate"])["WFSerializationType"] == "WFTextTokenAttachment"
+		r.DateOrdinal = fmt.Sprint(p["WFCondition"]) == "1000" || fmt.Sprint(p["WFCondition"]) == "1001"
+		if v, ok := p["WFConditionalActionString"].(map[string]any); ok && len(v) == 0 {
+			r.NilComparison = true
+		}
+		if ag, ok := comparisonValue(p)["Aggrandizements"].([]any); ok && len(ag) == 1 && oneMap(ag[0])["CoercionItemClass"] == "WFStringContentItem" {
+			r.TextCoercion = true
+		}
+		if p["WFNumberValue"] != nil {
+			r.NumericToken = oneMap(p["WFNumberValue"])["WFSerializationType"] == "WFTextTokenString"
+			if value := comparisonValue(p); value != nil {
+				if value["Aggrandizements"] == nil {
+					r.NumericInput = "plain"
+				} else if a, ok := value["Aggrandizements"].([]any); ok && len(a) == 1 && oneMap(a[0])["CoercionItemClass"] == "WFNumberContentItem" {
+					r.NumericInput = "number"
+				}
+			}
+			switch p["WFAnotherNumber"].(type) {
+			case int, int64, uint64:
+				r.IntegerHigh = true
+			}
+		}
+	case "is.workflow.actions.choosefrommenu":
+		if items, ok := p["WFMenuItems"].([]any); ok && len(items) > 0 {
+			for i, item := range items {
+				if _, ok := item.(string); ok {
+					r.PlainTitles = append(r.PlainTitles, i)
+				}
+			}
+			if len(r.PlainTitles) == len(items) {
+				r.SimpleMenu = true
+				r.PlainTitles = nil
+			}
+		}
+		r.PlainArm = p["WFMenuItemAttributedTitle"] == nil
+		r.AttributedTitle = oneMap(p["WFMenuItemAttributedTitle"])["string"] != nil
+		r.BracedTitle = r.AttributedTitle && strings.Contains(strVal(p["WFMenuItemTitle"]), "{")
+	case "is.workflow.actions.repeat.count":
+		_, r.RepeatReal = p["WFRepeatCount"].(float64)
+	}
+}
+
+func (r oneLayoutRow) restoreSlots(p map[string]any) {
+	if len(r.OmittedArrayValues) > 0 {
+		items, _ := oneMap(oneMap(p["WFItems"])["Value"])["WFDictionaryFieldValueItems"].([]any)
+		for _, i := range r.OmittedArrayValues {
+			if i >= 0 && i < len(items) {
+				v := oneMap(oneMap(items[i])["WFValue"])
+				if a, ok := v["Value"].([]any); ok && len(a) == 0 {
+					delete(v, "Value")
+				}
+			}
+		}
+	}
+	if r.NoValueLabel && p["ValueLabel"] == true {
+		delete(p, "ValueLabel")
+	}
+	if r.NoPDFMode && p["WFGetTextFromPDFTextType"] == "Text" {
+		delete(p, "WFGetTextFromPDFTextType")
+	}
+	if r.DateSlot {
+		for _, pair := range [][2]string{{"WFNumberValue", "WFDate"}, {"WFConditionalActionString", "WFDate"}, {"WFAnotherNumber", "WFAnotherDate"}} {
+			if p[pair[1]] == nil && p[pair[0]] != nil {
+				p[pair[1]] = p[pair[0]]
+				delete(p, pair[0])
+			}
+		}
+		if r.DateAttachment {
+			v := oneMap(p["WFDate"])
+			text := oneMap(v["Value"])
+			refs := oneMap(text["attachmentsByRange"])
+			if v["WFSerializationType"] == "WFTextTokenString" && text["string"] == "\ufffc" && len(refs) == 1 && refs["{0, 1}"] != nil {
+				p["WFDate"] = map[string]any{"WFSerializationType": "WFTextTokenAttachment", "Value": refs["{0, 1}"]}
+			}
+		}
+		// Legacy uses 0/2 for before/after. Both codecs carry a WFDate.
+		switch fmt.Sprint(p["WFCondition"]) {
+		case "0":
+			if r.DateOrdinal {
+				p["WFCondition"] = 1001
+			}
+		case "2":
+			if r.DateOrdinal {
+				p["WFCondition"] = 1000
+			}
+		case "1000":
+			if !r.DateOrdinal {
+				p["WFCondition"] = 2
+			}
+		case "1001":
+			if !r.DateOrdinal {
+				p["WFCondition"] = 0
+			}
+		}
+	}
+	if r.AttributedTitle {
+		if v := oneMap(p["WFMenuItemAttributedTitle"]); v["WFSerializationType"] == "WFTextTokenString" {
+			p["WFMenuItemAttributedTitle"] = v["Value"]
+		}
+	}
+	if len(r.PlainTitles) > 0 {
+		items, _ := p["WFMenuItems"].([]any)
+		for _, i := range r.PlainTitles {
+			if i >= 0 && i < len(items) {
+				if v, ok := oneMap(items[i])["WFValue"].(string); ok {
+					items[i] = v
+				}
+			}
+		}
+	}
+	if r.NilComparison {
+		v := oneMap(p["WFConditionalActionString"])
+		if v["WFSerializationType"] == "WFDictionaryFieldValue" && len(oneMap(v["Value"])) == 0 {
+			p["WFConditionalActionString"] = map[string]any{}
+		}
+	}
+	if r.PlainList {
+		items, _ := p["WFItems"].([]any)
+		for i, item := range items {
+			switch v := oneMap(item)["WFValue"].(type) {
+			case string:
+				items[i] = v
+			case map[string]any:
+				if text := oneMap(v["Value"]); len(text) == 1 && text["string"] != nil {
+					items[i] = text["string"]
+				}
+			}
+		}
+	}
+	if r.PlainOutput {
+		v := oneMap(p["WFOutput"])
+		m := oneMap(v["Value"])
+		if v["WFSerializationType"] == "WFTextTokenString" && len(m) == 1 && m["string"] != nil {
+			p["WFOutput"] = m["string"]
+		}
+	}
+	for _, key := range []string{"WFInput", "WFMathOperand"} {
+		if key == "WFInput" && !r.MathInputToken || key == "WFMathOperand" && !r.MathOperandToken {
+			continue
+		}
+		m := oneMap(p[key])
+		if m["WFSerializationType"] == "WFTextTokenAttachment" {
+			p[key] = map[string]any{"WFSerializationType": "WFTextTokenString", "Value": map[string]any{"string": "\ufffc", "attachmentsByRange": map[string]any{"{0, 1}": m["Value"]}}}
+		}
+	}
+	if r.InputText {
+		switch p["WFInput"].(type) {
+		case int64, uint64, float64:
+			p["WFInput"] = fmt.Sprint(p["WFInput"])
+		}
+	}
+	if value := comparisonValue(p); r.TextCoercion && value != nil && value["Aggrandizements"] == nil && p["WFConditionalActionString"] != nil {
+		value["Aggrandizements"] = []any{map[string]any{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFStringContentItem"}}
+	}
+	if r.NumericToken && p["WFNumberValue"] == nil && oneMap(p["WFConditionalActionString"])["WFSerializationType"] == "WFTextTokenString" {
+		p["WFNumberValue"] = p["WFConditionalActionString"]
+		delete(p, "WFConditionalActionString")
+	}
+	if value := comparisonValue(p); value != nil && p["WFNumberValue"] != nil {
+		ag, _ := value["Aggrandizements"].([]any)
+		if r.NumericInput == "plain" && len(ag) == 1 && oneMap(ag[0])["CoercionItemClass"] == "WFNumberContentItem" {
+			delete(value, "Aggrandizements")
+		}
+		if r.NumericInput == "number" && len(ag) == 0 {
+			value["Aggrandizements"] = []any{map[string]any{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFNumberContentItem"}}
+		}
+	}
+	if r.IntegerHigh {
+		if n, ok := p["WFAnotherNumber"].(float64); ok && float64(int64(n)) == n {
+			p["WFAnotherNumber"] = int64(n)
+		}
+	}
+	if r.SimpleMenu {
+		items, _ := p["WFMenuItems"].([]any)
+		for i, item := range items {
+			if v, ok := oneMap(item)["WFValue"].(string); ok {
+				items[i] = v
+			}
+		}
+	}
+	if r.PlainArm {
+		delete(p, "WFMenuItemAttributedTitle")
+	}
+	if r.RepeatReal {
+		restoreReal(p, "WFRepeatCount")
+	}
+}
+
+// Menu display titles accompany the token text. Reconstruct both historical
+// spellings from the live attachments, so edits never replay a stale title.
+func importMenuTitle(attributed map[string]any, braced bool) (string, bool) {
+	text, ok := attributed["string"].(string)
+	if !ok {
+		return "", false
+	}
+	refs := oneMap(attributed["attachmentsByRange"])
+	var out strings.Builder
+	pos := 0
+	for _, r := range text {
+		key := fmt.Sprintf("{%d, 1}", pos)
+		pos += utf16.RuneLen(r)
+		if r != '\ufffc' {
+			out.WriteRune(r)
+			continue
+		}
+		ref := oneMap(refs[key])
+		label := strVal(ref["Type"])
+		switch label {
+		case "Variable":
+			label = strVal(ref["VariableName"])
+			if braced {
+				label = "@" + label
+			}
+		case "DeviceDetails":
+			label = "Device Details"
+			if braced {
+				label = "Device"
+			}
+			if chain, ok := ref["Aggrandizements"].([]any); ok && len(chain) == 1 {
+				property := strVal(oneMap(chain[0])["PropertyName"])
+				if braced {
+					label += "['" + property + "']"
+				} else {
+					label += " (" + property + ")"
+				}
+			}
+		case "Clipboard", "CurrentDate":
+		default:
+			return "", false
+		}
+		if braced {
+			label = "{" + label + "}"
+		}
+		out.WriteString(label)
+	}
+	return out.String(), true
 }

@@ -27,6 +27,7 @@ import (
 )
 
 type conversion struct {
+	Note       string                              `json:"note,omitempty"`
 	Class      string                              `json:"class,omitempty"`
 	Simulation *shortcutdebug.SimulationComparison `json:"simulation,omitempty"`
 
@@ -100,6 +101,9 @@ func convertCLI(args []string) int {
 			if r.Simulation != nil && !r.Simulation.Equal {
 				fmt.Fprintln(os.Stderr, r.Simulation.Reason)
 			}
+		}
+		if r.Note != "" {
+			fmt.Fprintln(os.Stderr, r.Note)
 		}
 		for _, d := range r.Differences {
 			fmt.Fprintf(os.Stderr, "%s (%s): %v → %v\n", d.Path, d.Kind, d.A, d.B)
@@ -256,8 +260,8 @@ func (r *conversion) convert(path, out string, archive bool, scenarios []shortcu
 			r.Class = "same behaviour in simulation"
 		}
 	}
+	r.noteFallthrough(old, next)
 	r.Preview = formatted
-	r.Lines = d.Lines
 	if origins := snap.origins[path]; len(origins) > 0 {
 		for i, n := range r.Lines {
 			if n > 0 && n <= len(origins) {
@@ -325,6 +329,8 @@ func compileOld(path, text string, id edition.ID) ([]byte, error) {
 // Adapt only the expression selected by the One checker. Never move an
 // effect, invent a fallback, or insert a check around the left side of ??.
 func (r *conversion) compileDraft(target string, d convert.Draft) ([]byte, string, error) {
+	helpers := map[string]string{}
+
 	for {
 		tree := analysisOne.Parse(source.NewFile(source.DocumentID(target), target, 1, d.Text))
 		data, _, issues := compileOne(tree, BuildProfileRelease)
@@ -339,6 +345,7 @@ func (r *conversion) compileDraft(target string, d convert.Draft) ([]byte, strin
 					return nil, "", fmt.Errorf("formatted One: %s", issues[0].Message)
 				}
 			}
+			r.Lines = d.Lines
 			return data, formatted, nil
 		}
 		issue := issues[0]
@@ -353,10 +360,13 @@ func (r *conversion) compileDraft(target string, d convert.Draft) ([]byte, strin
 		case issue.Code == "E_ONE_TYPE" && strings.HasPrefix(issue.Message, "Expected Bool, got List<"):
 			fn = "!empty"
 		case issue.Code == "E_ONE_OPTIONAL" && (strings.HasPrefix(issue.Message, "Expected ") || strings.HasPrefix(issue.Message, "Unwrap the container")):
-			fn = "require"
+			fn = "valueOrBlank"
+			if strings.HasPrefix(issue.Message, "Unwrap the container") {
+				fn = "objectOrEmpty"
+			}
 		case issue.Code == "E_ONE_TYPE" && strings.HasPrefix(issue.Message, "Expected Text, got "):
 			fn = "getText"
-		case r.Edition == edition.V2 && issue.Code == "E_ONE_INDEX" && strings.Contains(issue.Message, "opaque objects") && strings.HasPrefix(d.Text[start:end], "require("):
+		case r.Edition == edition.V2 && issue.Code == "E_ONE_INDEX" && strings.Contains(issue.Message, "opaque objects") && strings.HasPrefix(d.Text[start:end], "valueOrBlank("):
 			fn = "getDictionary"
 		default:
 			return nil, "", problem
@@ -366,6 +376,49 @@ func (r *conversion) compileDraft(target string, d convert.Draft) ([]byte, strin
 			return nil, "", problem
 		}
 		replacement := fn + "(" + original + ")"
+		if fn == "valueOrBlank" || fn == "objectOrEmpty" {
+			if strings.Contains(issue.Message, "got Text?") {
+				replacement = "(" + original + ` ?? "")`
+			} else {
+				name := helpers[fn]
+				if name == "" {
+					name = fn
+					for strings.Contains(d.Text, name) {
+						name += "Value"
+					}
+					helpers[fn] = name
+					def := "function " + name + `(value: AnyContent?) -> AnyContent { return present(value) ? value : "" }`
+					if fn == "objectOrEmpty" {
+						def = "function " + name + `(value: AnyContent?) -> Map<Text, AnyContent> { return present(value) ? getDictionary(value) : getDictionary('{}') }`
+					}
+					// Insert before the first executable statement. Keep the source line table
+					// aligned even when a second helper is needed by a nested lookup.
+					pos := 0
+					for _, stmt := range tree.Body {
+						switch stmt.(type) {
+						case *one.Header, *one.Setup, *one.Import, *one.Definition:
+							continue
+						}
+						pos = stmt.NodeSpan().Start.ByteOffset
+						break
+					}
+					def = strings.Replace(def, "{ return ", "{\n    return ", 1)
+					def = strings.TrimSuffix(def, " }") + "\n}\n"
+					i := strings.Count(d.Text[:pos], "\n")
+					if i < len(d.Lines) {
+						d.Lines = append(d.Lines, 0, 0, 0)
+						copy(d.Lines[i+3:], d.Lines[i:])
+						d.Lines[i], d.Lines[i+1], d.Lines[i+2] = line, line, line
+					}
+					d.Text = d.Text[:pos] + def + d.Text[pos:]
+					if start >= pos {
+						start += len(def)
+						end += len(def)
+					}
+				}
+				replacement = name + "(" + original + ")"
+			}
+		}
 		r.Differences = append(r.Differences, shortcutcompare.Difference{Path: fmt.Sprintf("source line %d", line), Kind: "explicit conversion", A: original, B: replacement})
 		d.Text = d.Text[:start] + replacement + d.Text[end:]
 	}
@@ -378,4 +431,24 @@ func isConversionArchive(path, text string) bool {
 	}
 	call, ok := tree.Body[0].(*one.Call)
 	return ok && analysisOne.Name(call.Path) == "native.workflow"
+}
+
+func lastNative(doc map[string]any) string {
+	actions, _ := doc["WFWorkflowActions"].([]any)
+	if len(actions) == 0 {
+		return ""
+	}
+	a, _ := actions[len(actions)-1].(map[string]any)
+	id, _ := a["WFWorkflowActionIdentifier"].(string)
+	return strings.TrimPrefix(id, "is.workflow.actions.")
+}
+
+func (r *conversion) noteFallthrough(old, next map[string]any) {
+	if !r.Archive && (r.Edition == edition.Original || r.Edition == edition.Legacy) && lastNative(next) == "nothing" {
+		switch lastNative(old) {
+		case "", "output", "exit", "nothing":
+		default:
+			r.Note = "The caller’s result may differ because One ends without a value."
+		}
+	}
 }

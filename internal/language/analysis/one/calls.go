@@ -25,6 +25,9 @@ func member(value string) string {
 
 func (c *check) argument(n s.Node, p schema.ParameterSchema) Type {
 	w := typ(p.TypeName)
+	if p.RawType == "color" {
+		w = typ("Color")
+	}
 	if p.Variadic {
 		w = list(w, -1)
 	}
@@ -83,6 +86,9 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 	arg := func(i int) s.Node { return x.Args[i].Value }
 	if d := r.Decl; d != nil {
 		m := c.Owner[d]
+		previous := c.callPayload
+		c.callPayload = c.Imported
+		defer func() { c.callPayload = previous }()
 		for i, k := range r.Slots {
 			c.expr(arg(i), c.annotation(m, d.Params[k].Type))
 		}
@@ -92,6 +98,27 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		return c.annotation(m, d.Type)
 	}
 	switch name {
+	case "calculateExpression":
+		c.expr(arg(0), typ("Text"))
+		return typ("Number")
+	case "getVariable":
+		return c.expr(arg(0), Type{})
+	case "append":
+		var key s.Token
+		for i, k := range r.Slots {
+			c.expr(arg(i), Type{})
+			if k == 1 {
+				key = c.Symbols[arg(i)]
+			}
+		}
+		if !statement && !c.Imported || !c.mutable[key] || !c.Imported && c.vars[key].Name != "AnyContent" {
+			fail(x, "TYPE", "Append to a mutable AnyContent binding.")
+		}
+		delete(c.present, key)
+		if c.Imported {
+			return typ("AnyContent")
+		}
+		return typ("Void")
 	case "empty", "present", "require":
 		t := c.expr(arg(0), Type{})
 		if name == "require" {
@@ -100,12 +127,20 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 			}
 			return t.Present()
 		}
-		if name == "empty" && (t.Optional || !slices.Contains([]string{"Text", "List", "Map", "Record"}, t.Name)) {
+		if name == "empty" && (t.Optional || !slices.Contains([]string{"Text", "List", "Map", "Record"}, t.PayloadName())) {
 			fail(arg(0), "EMPTY", "Use empty on present text, lists or objects.")
 		}
 		return typ("Bool")
 	case "number":
+		if _, ok := arg(0).(*s.Binary); ok && c.Imported {
+			return c.expr(arg(0), typ("Number"))
+		}
 		c.expr(arg(0), typ("Text"))
+		if c.Imported {
+			if _, ok := arg(0).(*s.Path); ok {
+				return typ("Number")
+			}
+		}
 		v, ok := c.Literals[arg(0)].(string)
 		if !ok || !decimal.MatchString(v) {
 			fail(arg(0), "NUMBER", "Supply one complete decimal literal. Dynamic conversion is unavailable.")
@@ -147,12 +182,17 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		}
 		return typ("Color")
 	case "getListItem":
+		if c.Imported {
+			c.expr(arg(0), Type{})
+			c.expr(arg(1), Type{})
+			return typ("AnyContent")
+		}
 		return c.index(x, arg(0), arg(1), c.expr(arg(0), Type{}))
 	case "output", "stop":
-		if c.fn != nil || c.callback || !statement {
+		if c.fn != nil && !c.Imported || c.callback || !statement {
 			fail(x, "EXIT", "Use %s only as a workflow statement.", name)
 		}
-		if name == "output" {
+		if name == "output" && len(x.Args) > 0 {
 			c.checkOutput(arg(0), c.expr(arg(0), typ("AnyContent")))
 		}
 		return typ("Void")
@@ -175,8 +215,11 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		return typ("Bool")
 	case "between", "isToday":
 		a := c.expr(arg(0), Type{})
-		if a.Name != "Date" && (name == "isToday" || a.Name != "Number") {
+		if !c.Imported && a.Name != "Date" && (name == "isToday" || a.Name != "Number") {
 			fail(arg(0), "TYPE", "Use dates or numeric bounds.")
+		}
+		if c.Imported {
+			a = Type{}
 		}
 		for _, v := range x.Args[1:] {
 			c.expr(v.Value, a)
@@ -224,6 +267,20 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		if i == 0 {
 			first = t
 		}
+	}
+	if item, slot := r.View.PickerItem(); slot >= 0 {
+		for i, k := range r.Slots {
+			if k == slot {
+				multiple, known := c.Literals[arg(i)].(bool)
+				if !known {
+					return typ("AnyContent")
+				}
+				if multiple {
+					return list(typ(item), -1)
+				}
+			}
+		}
+		return typ(item)
 	}
 	var pageResult Type
 	if name == "paginate" || name == "cache" {
@@ -336,8 +393,19 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		return list(typ("Text"), -1)
 	case "is.workflow.actions.getitemfromlist":
 		if name == "getFirstItem" || name == "getLastItem" || name == "getRandomItem" {
+			if c.Imported && first.Name != "List" {
+				return typ("AnyContent")
+			}
 			if first.Name != "List" {
 				fail(x, "TYPE", "Pass a list.")
+			}
+			if len(first.Rows) > 0 {
+				if name == "getFirstItem" {
+					return first.Rows[0]
+				}
+				if name == "getLastItem" {
+					return first.Rows[len(first.Rows)-1]
+				}
 			}
 			if first.Length > 0 {
 				return *first.Elem
@@ -347,7 +415,7 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 	case "is.workflow.actions.date":
 		if name == "date" {
 			v, ok := c.Literals[arg(0)].(string)
-			if !ok || !validDate(v) {
+			if !ok || !c.Imported && !validDate(v) {
 				fail(arg(0), "DATE", "Use a valid YYYY-MM-DD HH:mm or UTC instant.")
 			}
 		}

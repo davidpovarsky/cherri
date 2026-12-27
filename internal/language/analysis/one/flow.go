@@ -19,14 +19,18 @@ type check struct {
 	bounded          map[s.Token]s.Token
 	names            map[string]bool
 	dead, callback   bool
+	callPayload      bool
 	fn               *s.Definition
 	yield            *Type
 	target           Type
 }
 
 func Check(tree *s.Program) (p *Program) {
-	p = Bind(tree)
-	p.Imported = strings.HasPrefix(tree.File.Content, "// cherri-import-v1 ")
+	return checkProgram(tree, false)
+}
+
+func checkProgram(tree *s.Program, validating bool) (p *Program) {
+	p = bindTree(tree, validating)
 	if len(p.Diagnostics) > 0 {
 		return
 	}
@@ -37,8 +41,13 @@ func Check(tree *s.Program) (p *Program) {
 	p.Descriptors = map[*s.Definition]Descriptor{}
 	p.Metadata = map[string]any{}
 	c := &check{Program: p, vars: map[s.Token]Type{{Text: "ShortcutInput"}: typ("AnyContent").Maybe()}, mutable: map[s.Token]bool{}, present: map[s.Token]bool{}, bounded: map[s.Token]s.Token{}, direct: map[s.Node]bool{}, uses: map[s.Token]int{}, names: map[string]bool{}}
+	if p.Imported {
+		c.vars[s.Token{Text: "Device"}] = typ("AnyContent")
+		c.vars[s.Token{Text: "Clipboard"}] = typ("AnyContent")
+		c.vars[s.Token{Text: "CurrentDate"}] = typ("Date")
+	}
 	p.DeclarationTypes = c.vars
-	for _, v := range strings.Fields("Text Number Bool Date Color Quantity JSON AnyContent Image File URL Contact CalendarEvent") {
+	for _, v := range strings.Fields("Text Number Bool Date Color Quantity JSON AnyContent Image File Folder URL Contact CalendarEvent") {
 		c.names[v] = true
 	}
 	for _, a := range p.Registry.AllActions() {
@@ -112,6 +121,9 @@ func Check(tree *s.Program) (p *Program) {
 						}
 						params, e := schema.BuildNativeTriggerParameters(t.Name.Text, args)
 						if e != nil {
+							if t.Name.Text == "time" || t.Name.Text == "timeOfDay" {
+								fail(t, "TRIGGER", `%v. Try trigger timeOfDay(event: .time, time: "21:00")`, e)
+							}
 							for _, a := range t.Args {
 								if strings.Contains(e.Error(), a.Label.Text) {
 									fail(a.Label, "TRIGGER", "Check the trigger field. %v", e)
@@ -131,7 +143,7 @@ func Check(tree *s.Program) (p *Program) {
 		if c.seq(body) && m == p.Root {
 			p.Terminates = true
 		}
-		if m == p.Root && len(body) == 0 {
+		if m == p.Root && len(body) == 0 && !p.Imported {
 			fail(tree, "EMPTY", "Add a workflow statement.")
 		}
 	}
@@ -193,6 +205,21 @@ func constant(n s.Node) any {
 }
 
 func forget(t Type) Type {
+	t.Rows = nil
+	if t.Elem != nil {
+		el := forget(*t.Elem)
+		t.Elem = &el
+	}
+	if t.Fields != nil {
+		if t.Name == "Map" {
+			t.Fields = nil
+		} else {
+			t.Fields = maps.Clone(t.Fields)
+			for k, v := range t.Fields {
+				t.Fields[k] = forget(v)
+			}
+		}
+	}
 	t.Length = -1
 	t.Nonempty = false
 	t.Unit = ""
@@ -271,6 +298,7 @@ func (c *check) result(n s.Node, w Type) Type {
 		}
 	}
 	ok := c.control(n, true)
+
 	if !ok || out.Name == "" {
 		fail(n, "YIELD", "End each normal path with yield and include an else.")
 	}
@@ -345,7 +373,7 @@ func (c *check) control(n s.Node, value bool) bool {
 		}
 		finish(b)
 		join()
-		return a && b
+		return a && (b || c.Imported && c.yield != nil && x.Else == nil)
 	case *s.Menu:
 		c.expr(x.Prompt, typ("Text"))
 		seen := map[string]bool{}
@@ -355,12 +383,14 @@ func (c *check) control(n s.Node, value bool) bool {
 		}
 		finish, join := c.branches(value)
 		for _, arm := range x.Arms {
-			v := Literal(arm.Label)
-			if seen[v] || v == "" {
+			v, plain := Text(arm.Label)
+			if !plain && c.Imported {
+				c.expr(arm.Label, typ("Text"))
+			} else if !plain || seen[v] || v == "" {
 				fail(arm.Label, "MENU", "Choose a unique nonempty menu title.")
 			}
 			seen[v] = true
-			if len(arm.Body) == 0 {
+			if len(arm.Body) == 0 && !c.Imported {
 				fail(arm.Label, "MENU", "Add an item body.")
 			}
 			done := c.seq(arm.Body)
@@ -374,13 +404,19 @@ func (c *check) control(n s.Node, value bool) bool {
 		index := x.Names[len(x.Names)-1]
 		c.vars[index] = typ("Number")
 		if x.Kind.Text == "repeat" {
-			expect(x.Input, t, typ("Number"))
+			if !c.Imported {
+				expect(x.Input, t, typ("Number"))
+			}
 			c.position(x.Input, -1, 0)
 			if call, ok := x.Input.(*s.Call); ok && c.Calls[call].Action != nil && c.Calls[call].Name == "count" && len(call.Args) == 1 {
 				c.bounded[index] = c.Symbols[call.Args[0].Value]
 			}
 		} else {
-			if t.Name != "List" || t.Optional {
+			if c.Imported && t.Name != "List" {
+				t = list(typ("AnyContent"), -1)
+				c.Types[x.Input] = t
+			}
+			if t.Name != "List" || t.Optional && !c.Imported {
 				fail(x.Input, "LIST", "Iterate a present list.")
 			}
 			c.vars[x.Names[0]] = *t.Elem
@@ -427,8 +463,10 @@ func (c *check) control(n s.Node, value bool) bool {
 
 func (c *check) seq(body []s.Node) bool {
 	var done bool
+	var exited bool
 	for _, n := range body {
-		if done {
+		exited = exited || done
+		if done && !c.Imported {
 			fail(n, "UNREACHABLE", "Remove the statement after this exit.")
 		}
 		switch x := n.(type) {
@@ -446,6 +484,7 @@ func (c *check) seq(body []s.Node) bool {
 					}
 				}
 				w.Length = v.Length
+				w.Rows = v.Rows
 				w.Nonempty = v.Nonempty
 				w.Unit = v.Unit
 				v = w
@@ -470,7 +509,11 @@ func (c *check) seq(body []s.Node) bool {
 					fail(x.Value, "CONTROL", "Capture the control result before updating.")
 				}
 			}
-			c.expr(x.Value, t)
+			if c.Imported && x.Op.Text == "=" {
+				c.expr(x.Value, typ("AnyContent").Maybe())
+			} else {
+				c.expr(x.Value, forget(t))
+			}
 			if (x.Op.Text == "/=" || x.Op.Text == "%=") && c.Literals[x.Value] == float64(0) && !c.dead {
 				fail(x.Value, "ZERO", "Use a nonzero divisor.")
 			}
@@ -494,7 +537,9 @@ func (c *check) seq(body []s.Node) bool {
 					fail(x.Kind, "YIELD", "Use yield only in a value-producing block.")
 				}
 				t := c.expr(x.Value, c.target)
-				if c.yield.Name == "" {
+				if c.Imported && c.yield.Name != "" && (!compatible(t, *c.yield) || !compatible(*c.yield, t)) {
+					*c.yield = typ("AnyContent")
+				} else if c.yield.Name == "" {
 					*c.yield = t
 				} else {
 					*c.yield = join(n, *c.yield, t, c.target)
@@ -516,5 +561,5 @@ func (c *check) seq(body []s.Node) bool {
 			}
 		}
 	}
-	return done
+	return done || c.Imported && exited
 }

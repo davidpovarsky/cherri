@@ -12,7 +12,7 @@ import (
 	"howett.net/plist"
 )
 
-func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResult, error) {
+func importOne(doc *NativeShortcutDocument, path, fidelity string, strict bool) (*ImportResult, error) {
 	result := &ImportResult{Document: doc, OutputPath: path, Mode: "one", Fidelity: fidelity}
 	refuse := func(i int, reason string) (*ImportResult, error) {
 		id := "workflow"
@@ -27,6 +27,9 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 	if !doc.HasActionsKey || !doc.ControlFlowValid {
 		return refuse(0, "invalid workflow control graph")
 	}
+	if !strict && fidelity != "lossless" {
+		doc, result.Differences = oneReadableDocument(doc)
+	}
 	rows := make([]convert.NativeRow, len(doc.Actions))
 	for i, r := range doc.Actions {
 		if r.UUID != "" && doc.ProducerUUIDIndex[r.UUID] != i {
@@ -39,9 +42,7 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 		}
 		rows[i] = convert.NativeRow{Identifier: r.Identifier, Params: r.Parameters, UUID: r.UUID, Name: r.CustomOutputName, Group: r.GroupingIdentifier}
 	}
-	if len(rows) == 0 && fidelity != "lossless" {
-		return refuse(0, "empty workflow has no executable One statement")
-	}
+
 	var layout *oneLayout
 	var archive string
 	if fidelity == "lossless" {
@@ -51,11 +52,44 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 		}
 		archive = "native.workflow(\"" + base64.StdEncoding.EncodeToString(b) + "\")\n"
 	} else {
-		plan, err := PlanHybridImportForMode(doc, "v2")
+		plan := &HybridImportPlan{}
+		var err error
+		if len(rows) > 0 {
+			plan, err = PlanHybridImportForMode(doc, "v2")
+		}
 		if err != nil {
 			return refuse(0, err.Error())
 		}
 		result.Plan = &HybridImportPlan{VerificationMode: "one", SourceHash: doc.SourceHash, SourceFormat: doc.SourceFormat, ControlFlowValid: true, TotalActions: len(rows), ReasonCounts: map[string]int{}}
+		for i, row := range rows {
+			if !strings.HasPrefix(row.Identifier, "com.apple.clock.") {
+				continue
+			}
+			v := row.Params["city"]
+			if v == nil {
+				v = row.Params["entities"]
+			}
+			list, ok := v.([]any)
+			if !ok {
+				list = []any{v}
+			}
+			for _, item := range list {
+				id, ok := worldClockCityIdentifier(item)
+				if !ok {
+					break
+				}
+				best := ""
+				for name, city := range worldClockCities {
+					if city.identifier == id && (best == "" || name < best) {
+						best = name
+					}
+				}
+				if best == "" {
+					break
+				}
+				rows[i].Cities = append(rows[i].Cities, best)
+			}
+		}
 		for i, d := range plan.Decisions {
 			rows[i].Variant = d.ChosenDefinitionID
 		}
@@ -63,6 +97,8 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 	}
 	exact := map[int]string{}
 	noInline := map[int]bool{}
+	candidate := len(rows) > 12 && (rows[6].Params["WFDictionaryKey"] == "cherri_functions" || rows[6].Params["WFDictionaryKey"] == "_cherri_magic")
+	noInline[convert.SkipDispatch] = candidate
 	for {
 		d := convert.NativeDraft{Draft: convert.Draft{Text: archive}}
 		var sidecar []byte
@@ -81,6 +117,8 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 				layout.Rows[i].Reason = d.Exact[i]
 				layout.Rows[i].ExplicitLabels = exact[i] == "exact reference envelope"
 			}
+			layout.Dispatch = d.Dispatch
+			layout.Variables = d.Variables
 			layout.SourceHash = oneDigest([]byte(d.Text))
 			sidecar, err = plist.Marshal(layout, plist.BinaryFormat)
 			if err != nil {
@@ -101,6 +139,13 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 		}
 		tree := a.Parse(source.NewFile(source.DocumentID(path), path, 1, d.Text))
 		data, _, issues := compileOneLayout(tree, BuildProfileRelease, verified)
+		if d.Dispatch != nil {
+			actual, err := DecodeNativeShortcutDocument(data)
+			if len(issues) > 0 || err != nil || !plistValuesStrictlyEqual(actual.RawRoot, doc.RawRoot) {
+				noInline[convert.SkipDispatch] = true
+				continue
+			}
+		}
 		failed := -1
 		reason := ""
 		if len(issues) > 0 {
@@ -116,6 +161,11 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 				return refuse(0, err.Error())
 			}
 			if plistValuesStrictlyEqual(actual.RawRoot, doc.RawRoot) {
+				if candidate {
+					candidate = false
+					delete(noInline, convert.SkipDispatch)
+					continue
+				}
 				if !shortcutcompare.CompareDocumentsStrict(readableActionGraph(doc.RawRoot), readableActionGraph(actual.RawRoot)).Equal {
 					return refuse(0, "strict graph comparison failed")
 				}
@@ -182,6 +232,11 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 				}
 			}
 		}
+		// A predicate expanded into helper actions. The first mismatch
+		// is in the arm, but the predicate owns those extra rows.
+		if failed > 0 && rows[failed-1].Params["WFConditions"] != nil && d.Exact[failed-1] == "" && strings.Contains(reason, "got is.workflow.actions.conditional") {
+			failed--
+		}
 		if d.Inlined[failed] {
 			noInline[failed] = true
 			continue
@@ -190,10 +245,11 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 			// A raw consumer may depend on a binding hidden by an
 			// inferred scope. Retry the scope before touching adjacent calls.
 			changed := false
-			for i, r := range rows {
-				if r.Group != "" && d.Exact[i] == "" {
+			for i := failed - 1; i >= 0; i-- {
+				if rows[i].Group != "" && d.Exact[i] == "" && fmt.Sprint(rows[i].Params["WFControlFlowMode"]) == "0" {
 					exact[i] = "scope conflict"
 					changed = true
+					break
 				}
 			}
 			if !changed {
@@ -204,9 +260,9 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string) (*ImportResul
 			}
 		} else {
 			exact[failed] = issues[0].Code
-			if len(rows) > 40 && issues[0].Code != "E_ONE_UNREACHABLE" && issues[0].Code != "E_ONE_NUMBER" {
+			if len(rows) > 40 && issues[0].Code != "E_ONE_UNREACHABLE" && issues[0].Code != "E_ONE_NUMBER" && issues[0].Code != "E_ONE_BACKEND" {
 				for i, r := range rows {
-					if sameImportShape(r, rows[failed]) {
+					if r.Group == "" && issues[0].Code != "E_ONE_UNBOUND" && issues[0].Code != "E_ONE_TYPE" && issues[0].Code != "E_ONE_CONTEXT" && sameImportShape(r, rows[failed]) {
 						exact[i] = issues[0].Code
 					}
 				}
@@ -242,4 +298,24 @@ func sameImportShape(a, b convert.NativeRow) bool {
 		}
 	}
 	return true
+}
+
+// Closed equivalence list. Two consecutive, unlabelled terminal Nothing
+// actions have the same empty output as one. Neither can create an effect,
+// answer an import question, feed a reader or change a branch.
+func oneReadableDocument(doc *NativeShortcutDocument) (*NativeShortcutDocument, []string) {
+	n := len(doc.Actions)
+	if n < 2 || len(doc.Header) > 0 {
+		return doc, nil
+	}
+	for _, r := range doc.Actions[n-2:] {
+		if r.Identifier != "is.workflow.actions.nothing" || len(r.Parameters) != 0 || len(r.RawAction) != 1 && (!r.HadParametersKey || len(r.RawAction) != 2) {
+			return doc, nil
+		}
+	}
+	copyDoc := *doc
+	copyDoc.RawRoot = deepClonePlistMap(doc.RawRoot)
+	copyDoc.Actions = doc.Actions[:n-1]
+	copyDoc.RawRoot["WFWorkflowActions"] = copyDoc.RawRoot["WFWorkflowActions"].([]any)[:n-1]
+	return &copyDoc, []string{fmt.Sprintf("action %d redundant terminal Nothing", n)}
 }

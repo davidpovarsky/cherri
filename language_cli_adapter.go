@@ -486,6 +486,7 @@ func runImportCommand(selected string, argv []string) error {
 	var importPath string
 	var outPath string
 	var planJSONPath string
+	var exact bool
 	mode := selected
 	fidelity := "lossless"
 	if selected == "one" {
@@ -500,6 +501,8 @@ func runImportCommand(selected string, argv []string) error {
 				outPath = argv[i+1]
 				i++
 			}
+		} else if arg == "--exact" {
+			exact = true
 		} else if arg == "--plan-json" {
 			if i+1 < len(argv) {
 				planJSONPath = argv[i+1]
@@ -530,13 +533,14 @@ func runImportCommand(selected string, argv []string) error {
 		}
 	}
 	if importPath == "" {
-		fmt.Fprintf(os.Stderr, "Usage: cherri import <file.shortcut> [--output <path>] [--mode legacy|v2 | --edition=one] [--fidelity lossless|hybrid|semantic]\n")
+		fmt.Fprintf(os.Stderr, "Usage: cherri import <file.shortcut> [--output <path>] [--mode legacy|v2 | --edition=one] [--exact] [--fidelity lossless|hybrid|semantic]\n")
 		os.Exit(1)
 	}
 	if mode != selected && selected == "one" || mode == "one" && selected != "one" {
 		return fmt.Errorf("select One with --edition=one only")
 	}
 	res, err := ExecuteImportPipeline(ImportOptions{
+		Exact:      exact,
 		InputPath:  importPath,
 		OutputPath: outPath,
 		Mode:       mode,
@@ -545,6 +549,13 @@ func runImportCommand(selected string, argv []string) error {
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "import error: %v\n", err)
 		os.Exit(1)
+	}
+	if mode == "one" {
+		if len(res.Differences) == 0 {
+			fmt.Println("identical")
+		} else {
+			fmt.Printf("identical in meaning with %d listed differences (%s)\n", len(res.Differences), strings.Join(res.Differences, ", "))
+		}
 	}
 	if planJSONPath != "" && res != nil && res.Plan != nil {
 		pb, mErr := json.MarshalIndent(res.Plan, "", "  ")

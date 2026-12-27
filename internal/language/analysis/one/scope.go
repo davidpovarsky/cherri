@@ -19,11 +19,20 @@ func (c *checker) declare(env scope, t s.Token) {
 
 func (c *checker) bindModule() {
 	env := scope{"ShortcutInput": {Text: "ShortcutInput"}}
+	if c.Imported {
+		for _, n := range []string{"Clipboard", "CurrentDate", "Device"} {
+			env[n] = s.Token{Text: n}
+		}
+	}
 	for _, n := range c.mod.Tree.Body {
 		switch x := n.(type) {
 		case *s.Definition:
 			c.fn = x
 			local := scope{}
+			// The self-invocation has its own extension input and globals.
+			if c.Imported {
+				local = maps.Clone(env)
+			}
 			for _, p := range x.Params {
 				if p.Default != nil {
 					c.walk(scope{}, p.Default)
@@ -49,11 +58,20 @@ func (c *checker) sequence(env scope, body []s.Node) {
 	}
 }
 
+// Native action outputs have workflow scope, even when the action only
+// executes in one arm. A missing output stays an empty magic variable.
+func (c *checker) arm(env scope) scope {
+	if c.Imported {
+		return env
+	}
+	return maps.Clone(env)
+}
+
 func (c *checker) walk(env scope, n s.Node) {
 	walk := func(n s.Node) { c.walk(env, n) }
 	switch x := n.(type) {
 	case *s.Block:
-		c.sequence(maps.Clone(env), x.Body)
+		c.sequence(c.arm(env), x.Body)
 	case *s.Binding:
 		walk(x.Value)
 		c.declare(env, x.Name)
@@ -104,17 +122,25 @@ func (c *checker) walk(env scope, n s.Node) {
 		walk(x.Else)
 	case *s.Loop:
 		walk(x.Input)
-		inner := maps.Clone(env)
+		inner := c.arm(env)
 		for _, t := range x.Names {
 			if t.Text != "_" {
 				c.declare(inner, t)
 			}
 		}
 		c.walk(inner, x.Body)
+		if c.Imported {
+			for _, t := range x.Names {
+				delete(inner, t.Text)
+			}
+		}
 	case *s.Menu:
 		walk(x.Prompt)
 		for _, a := range x.Arms {
-			c.sequence(maps.Clone(env), a.Body)
+			if c.Imported {
+				walk(a.Label)
+			}
+			c.sequence(c.arm(env), a.Body)
 		}
 	case *s.Group:
 		walk(x.Value)

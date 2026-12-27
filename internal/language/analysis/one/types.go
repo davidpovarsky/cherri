@@ -16,6 +16,7 @@ const MaxPosition = 9007199254740991
 
 // Shape and exact length are producer facts. A mutable slot loses both on a write.
 type Type struct {
+	Rows       []Type          // Per-position facts for a fixed list.
 	Shape      string          // Concrete producer before erasure into JSON, a union or AnyContent.
 	Supplied   bool            // Optional injection of a known present payload.
 	Guaranteed map[string]bool // Literal decoder keys, independent of the open map type.
@@ -146,7 +147,46 @@ func join(n s.Node, a, b, w Type) Type {
 		return a.Maybe()
 	}
 	expect(n, a.Present(), b.Present())
-	a.Guaranteed = nil
+	return intersect(a, b)
+}
+
+// Keep only facts shared by every possible producer. Never mutate the
+// original descriptor, which may still be used on another branch.
+func intersect(a, b Type) Type {
+	if a.Name != b.Name {
+		return forget(a)
+	}
+	if a.Elem != nil && b.Elem != nil {
+		el := intersect(*a.Elem, *b.Elem)
+		a.Elem = &el
+	}
+	if len(a.Rows) != len(b.Rows) {
+		a.Rows = nil
+	} else if len(a.Rows) > 0 {
+		a.Rows = slices.Clone(a.Rows)
+		for i, t := range a.Rows {
+			a.Rows[i] = intersect(t, b.Rows[i])
+		}
+	}
+	if a.Fields != nil {
+		fields := map[string]Type{}
+		keys := map[string]bool{}
+		for k, t := range a.Fields {
+			if u, ok := b.Fields[k]; ok {
+				fields[k] = intersect(t, u)
+				if a.Guaranteed[k] && b.Guaranteed[k] {
+					keys[k] = true
+				}
+			} else if a.Name == "Record" {
+				fields[k] = forget(t)
+			}
+		}
+		a.Fields = fields
+		a.Guaranteed = keys
+	}
+	if a.Unit != b.Unit {
+		a.Unit = ""
+	}
 	if a.Shape != b.Shape {
 		a.Shape = ""
 	}
@@ -260,6 +300,9 @@ func (c *check) index(n, base, key s.Node, t Type) Type {
 		c.expr(key, typ("Number"))
 		c.position(key, t.Length, 1)
 		pos, fixed := c.Literals[key].(float64)
+		if fixed && pos >= 1 && pos <= float64(len(t.Rows)) && pos == math.Trunc(pos) {
+			return t.Rows[int(pos)-1]
+		}
 		if fixed && (t.Length >= 0 || pos >= 1 && pos <= c.minimum[c.Symbols[base]]) || c.proved(base, key) {
 			return *t.Elem
 		}
@@ -299,7 +342,11 @@ func (c *check) index(n, base, key s.Node, t Type) Type {
 		if v.Name != "" && !compatible(f, v) {
 			return typ("AnyContent").Maybe()
 		}
-		v = f
+		if v.Name == "" {
+			v = f
+		} else {
+			v = intersect(v, f)
+		}
 	}
 	return v.Maybe()
 }
@@ -308,7 +355,7 @@ func (c *check) mapType(x *s.Map, w Type) Type {
 	t := typ("Record")
 	t.Fields = map[string]Type{}
 	t.Length = len(x.Pairs)
-	if len(x.Pairs) == 0 && w.Name != "Map" && w.Name != "JSON" && w.Name != "Record" {
+	if !c.Imported && len(x.Pairs) == 0 && w.Name != "Map" && w.Name != "JSON" && w.Name != "Record" {
 		fail(x, "CONTEXT", "Annotate the empty map with Map<Text, T>.")
 	}
 	for _, p := range x.Pairs {
@@ -334,13 +381,18 @@ func (c *check) mapType(x *s.Map, w Type) Type {
 
 func (c *check) expr(n s.Node, w Type) Type {
 	t := c.infer(n, w)
-	if t.Name == "List" && t.Elem != nil && t.Elem.Name == "List" && !c.direct[n] && (w.Name == "AnyContent" || w.Name == "Union" || w.Name == "JSON") {
+	if !c.callPayload && t.Name == "List" && t.Elem != nil && t.Elem.Name == "List" && !c.direct[n] && (w.Name == "AnyContent" || w.Name == "Union" || w.Name == "JSON") {
 		fail(n, "UNAVAILABLE", "Nested lists cannot be erased losslessly. Project a typed row first.")
 	}
 	if t.Name == "Void" {
 		fail(n, "VOID", "Use an effect as a statement.")
 	}
-	expect(n, t, w)
+	// Imported attachment slots already have a native conversion policy.
+	// Do not synthesize a cast action or change the producer type.
+	_, path := n.(*s.Path)
+	if !(c.Imported && path && (c.direct[n] || w.Name == "Number" || w.Name == "Text" || w.Name == "AnyContent")) {
+		expect(n, t, w)
+	}
 	c.Types[n] = t
 	return t
 }
@@ -361,6 +413,9 @@ func (c *check) infer(n s.Node, w Type) Type {
 			}
 			return typ("JSON")
 		case "none":
+			if c.Imported && w.Name == "" {
+				return typ("AnyContent").Maybe()
+			}
 			if !w.Optional {
 				fail(n, "CONTEXT", "Give none an optional type such as Text?.")
 			}
@@ -376,8 +431,11 @@ func (c *check) infer(n s.Node, w Type) Type {
 				result.Nonempty = true
 			}
 			if h, ok := p.(*s.Hole); ok {
-				t := c.expr(h.Value, typ("AnyContent"))
-				if t.Elem != nil || t.Name == "Record" {
+				t := c.expr(h.Value, Type{})
+				if !c.Imported && t.Optional && t.Name != "AnyContent" && t.Name != "JSON" {
+					expect(h.Value, t, t.Present())
+				}
+				if !c.Imported && (t.Elem != nil || t.Name == "Record") {
 					fail(h, "DISPLAY", "Format this collection explicitly.")
 				}
 			}
@@ -443,9 +501,17 @@ func (c *check) infer(n s.Node, w Type) Type {
 		c.expr(x.Condition, typ("Bool"))
 		a := c.edge(x.Condition, true, func() Type { return c.expr(x.Then, w) })
 		b := c.edge(x.Condition, false, func() Type { return c.expr(x.Else, w) })
+		if c.Imported && (!compatible(a, b) || !compatible(b, a)) {
+			return typ("AnyContent")
+		}
 		return join(x, a, b, w)
 	case *s.Index:
-		return c.index(n, x.Base, x.Key, c.expr(x.Base, Type{}))
+		base := c.expr(x.Base, Type{})
+		if _, ok := Text(x.Key); ok && c.Imported && base.Name != "List" {
+			c.expr(x.Key, typ("Text"))
+			return typ("AnyContent")
+		}
+		return c.index(n, x.Base, x.Key, base)
 	case *s.List:
 		var el Type
 		if w.Name == "List" {
@@ -454,21 +520,36 @@ func (c *check) infer(n s.Node, w Type) Type {
 		if w.Name == "JSON" {
 			el = w
 		}
+		// Imported function payloads are native arrays of independently
+		// typed fields. Do not impose the first element's type on later ones.
+		if c.callPayload && el.Name == "" {
+			el = typ("AnyContent")
+		}
+		inferElements := el.Name == ""
+		var rows []Type
 		for _, v := range x.Elements {
-			a := c.expr(v, el)
-			if (a.Name == "List" || a.Shape == "List") && el.Name != "" && el.Name != "List" {
+			a := c.expr(v, forget(el))
+			if inferElements || el.Name == "List" {
+				rows = append(rows, a)
+			}
+			if !c.callPayload && (a.Name == "List" || a.Shape == "List") && el.Name != "" && el.Name != "List" {
 				fail(v, "UNAVAILABLE", "Nested lists need typed rows. Project a row before erasing its type.")
 			}
 			if el.Name == "" {
 				el = a
-			} else if w.Name == "" {
+			} else if inferElements {
 				el = join(v, el, a, Type{})
 			}
+		}
+		if c.Imported && el.Name == "" {
+			el = typ("AnyContent")
 		}
 		if el.Name == "" {
 			fail(n, "CONTEXT", "Annotate the empty list with List<T>.")
 		}
-		return list(el, len(x.Elements))
+		t := list(el, len(x.Elements))
+		t.Rows = rows
+		return t
 	case *s.Map:
 		return c.mapType(x, w)
 	case *s.Call:
@@ -530,7 +611,7 @@ func (c *check) binary(x *s.Binary, w Type) Type {
 		if b.Optional {
 			fail(x.Right, "OPTIONAL", "Supply a present fallback.")
 		}
-		target := a.Present()
+		target := intersect(a.Present(), b)
 		if target.Name == "List" || target.Name == "Map" || target.Name == "Record" {
 			target.Length = -1
 		}
@@ -563,9 +644,25 @@ func (c *check) binary(x *s.Binary, w Type) Type {
 		return typ("Number")
 	}
 	a := c.expr(x.Left, Type{})
-	c.expr(x.Right, a)
-	if a.Optional || a.Name != "Number" && a.Name != "Date" && (!(op == "==" || op == "!=") || a.Name != "Text" && a.Name != "Bool" && a.Enum == nil) {
-		fail(x.Op, "COMPARE", "Compare matching present scalars. Order only numbers or dates.")
+	hint := Type{}
+	if !c.Imported && needsContext(x.Right) {
+		hint = a
+	}
+	b := c.expr(x.Right, hint)
+	unknown := func(t Type) bool { return t.Name == "AnyContent" || t.Name == "JSON" }
+	scalar := func(t Type) bool {
+		return t.Name == "Number" || t.Name == "Date" || t.Name == "Text" || t.Name == "Bool" || t.Enum != nil || unknown(t)
+	}
+	if !c.Imported {
+		if !scalar(a) || !scalar(b) {
+			fail(x.Op, "COMPARE", "Compare scalar values or native content.")
+		}
+		if !unknown(a) && !unknown(b) {
+			expect(x.Right, b, a)
+			if a.Optional || op != "==" && op != "!=" && a.Name != "Number" && a.Name != "Date" {
+				fail(x.Op, "COMPARE", "Order only numbers or dates.")
+			}
+		}
 	}
 	if l, ok := c.Literals[x.Left].(float64); ok {
 		if r, ok := c.Literals[x.Right].(float64); ok {
@@ -582,4 +679,15 @@ func validDate(v string) bool {
 		}
 	}
 	return false
+}
+
+// PayloadName exposes the proved shape of a value in an erased slot.
+func (t Type) PayloadName() string {
+	switch t.Name {
+	case "JSON", "AnyContent", "Union":
+		if t.Shape != "" {
+			return t.Shape
+		}
+	}
+	return t.Name
 }

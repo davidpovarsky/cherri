@@ -1,5 +1,41 @@
 # Changes
 
+## 2026-12-27 — Readable One workflows and review integration
+
+- Merge the parameter-aware debugger selection with deterministic variant
+  order. Keep editor validation, imported diagnostics and exact-row warnings
+  active together.
+- Unknown content was rejected in comparisons and text. Use native comparison
+  and interpolation, preserving checks for incompatible known operands. Lower
+  safe flat predicates and branch values directly. Keep effectful tests lazy.
+- Imported actions previously exposed compiler names, control markers and
+  variable plumbing. Recover control expressions, native variable lifetimes,
+  and compiler-generated self calls in the conversion writer. Preserve
+  implicit input, loop binders, argument roles, typed slot encodings and UUIDs.
+  A recovered function must recompile to the same dispatcher and call payloads.
+  Keep trailing barriers outside dispatch guards and terminal outputs inside
+  their original arms. A predicate failure must stay local to its own block.
+- Date tokens, mixed attributed menu titles and property-specific calendar
+  and reminder slots could force an entire block into exact rows. Retain the
+  wire form in the sidecar and let the ordinary setter verify the field.
+  Compare the full typed workflow again before accepting any such projection.
+- Keep imported Device properties and historical menu title styles editable.
+  A calendar duration consumed as a setter value needs the complete encoded
+  quantity. Ordinary quantity parameters still receive the argument pair.
+  Preserve singleton predicate tables, typed self-call argument containers,
+  caller input and the original dispatch key order without storing their data.
+  Use the envelope producer to distinguish parameters from user fields named
+  arg_0. Retain mixed literal arrays, legacy inline Ask arguments and list
+  wrappers at self-call boundaries. Preserve flat presence tables in else-if.
+- Upstream connection in `import.go` only. The shared import request and
+  result must carry the strict flag and verified differences to and from
+  the One adapter. After an upstream merge check both One verification
+  summaries, the V2 default and untouched Legacy and lossless routing.
+- Accept an empty imported workflow. Report the verification level and keep
+  --exact strict. Only an anonymous duplicate terminal Nothing in a bare
+  actions array may be elided. Keep all metadata, import questions and any
+  observable terminal output. Legacy, V2 and lossless stay unchanged.
+
 ## 2026-12-27 — Direct One import
 
 - The import CLI could only target the compatibility editions. Route explicit
@@ -76,6 +112,37 @@ Keep the dual-dialect verifier and lossless round trips intact.
 An unavailable action could terminate the importing process during V2
 verification. Treat backend diagnostics as candidate failures so the
 original action survives and surrounding source remains editable.
+## 2026-12-27 — One collection proofs, source slots and simulation
+
+- Nested joins kept the first row’s length and keys. Intersect facts through
+  elements and fields, forget mutable proofs and project a fixed position’s
+  own row. Preserve each list boundary when boxing rows. Guard unknown reads
+  and diagnose known invalid positions even in a fallback. A pure, single-use
+  empty literal needs no storage before ??, but keep effects and final Nothing.
+- Classic conversion confused positional slots and setter modes. Bind the
+  loaded 3.0 order before projecting the One primary. Preserve travel start,
+  avoidance flags and three-argument removal. Keep explicit Set distinct.
+  Keep Dropbox’s direct-path picker flag when projecting a fixed parameter
+  into an optional slot. Refuse options with no corresponding target parameter.
+- Preserve linked dictionary field codecs and V2 Boolean literal text. Keep
+  numeric Bool transport unchanged. Classic fallthrough now warns about a
+  possible change to the caller’s result without adding an implicit return.
+  Preserve blank missing reads in converted code without inserting exits or
+  relaxing optional checks for authored One.
+- Debug used cardinality for output shape and guessed variants by name.
+  Carry list provenance through forwarding, including zero and one item.
+  Match fixed parameters in stable order for both action names and types.
+  Preserve legacy camelCase mock targets for native short identifiers and
+  the empty implicit Split Text result. Allow cancellation scenarios on
+  native file, folder, photo and contact pickers.
+- Refine those picker results for constant multi-select in the One view
+  only. Share proved JSON shapes between empty and ??. Pass native QR
+  color dictionaries through their declared slots. Keep unknown shapes
+  unproven and require constant color channels in range.
+- Document the save prompt without losing named-path validation. Check call
+  repairs in context, suppress failing advice and give a valid clock trigger.
+  Keep editor and CLI diagnostics aligned. Update the spec and tested guide.
+
 ## 2026-12-27 — Join One authoring, editor and conversion
 
 - Spaced display titles competed with identifiers and operators. Remove title

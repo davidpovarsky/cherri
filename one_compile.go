@@ -28,6 +28,9 @@ func compileOneLayout(tree *s.Program, profile BuildProfile, layout *oneLayout) 
 		}
 	}
 	p := a.Check(tree)
+	if layout != nil {
+		p.Dispatch = layout.Dispatch
+	}
 	if len(p.Diagnostics) > 0 {
 		return nil, origins, p.Diagnostics
 	}

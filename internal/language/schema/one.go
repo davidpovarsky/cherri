@@ -117,6 +117,11 @@ func NewOneCatalog(r *Registry) *OneCatalog {
 			_, hasDefault := d.Defaults[p.Label]
 			v.Required = append(v.Required, slices.Contains(d.Required, p.Label) || !hasDefault && !p.Optional && p.DefaultValue == nil)
 		}
+		if _, slot := v.PickerItem(); slot >= 0 {
+			v.LabelAliases["selectMultiple"] = slot
+			v.LabelAliases["multiple"] = slot
+			v.Labels[slot] = "selectMultiple"
+		}
 		for alias, label := range d.LabelAliases {
 			if i, ok := v.LabelAliases[label]; ok {
 				v.LabelAliases[alias] = i
@@ -156,4 +161,28 @@ func NewOneCatalog(r *Registry) *OneCatalog {
 		slices.Sort(v.Aliases)
 	}
 	return c
+}
+
+// PickerItem returns the item type and the switch controlling multiplicity.
+// These are One result refinements. Storage and shared signatures stay unchanged.
+func (v *OneAction) PickerItem() (string, int) {
+	item := ""
+	switch v.Action.CallableName {
+	case "selectFile":
+		item = "File"
+	case "selectFolder":
+		item = "Folder"
+	case "selectPhotos":
+		item = "Image"
+	case "selectContact":
+		item = "Contact"
+	default:
+		return "", -1
+	}
+	for i, p := range v.Action.Parameters {
+		if p.Label == "selectMultiple" || p.Label == "multiple" {
+			return item, i
+		}
+	}
+	return "", -1
 }

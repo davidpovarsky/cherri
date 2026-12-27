@@ -93,6 +93,17 @@ func init() {
 }
 
 func (e *engine) perform(action Action, f *frame) ([]Value, error) {
+	switch action.short() {
+	case "file.select", "selectphoto", "selectcontacts":
+		name, _ := e.variant(action)
+		if name == "" {
+			name = action.Identifier
+		}
+		if e.cancel(name) {
+			e.effect(action, f)
+			return nil, errStop
+		}
+	}
 	if output, used, err := e.mocked(action); used {
 		e.effect(action, f)
 		return output, err
@@ -114,7 +125,7 @@ func (e *engine) onDevice(action Action, f *frame) ([]Value, error) {
 	e.effect(action, f)
 	var kind string
 	if e.catalog != nil {
-		kind = e.catalog.OutputType(action.Identifier)
+		_, kind = e.variant(action)
 	}
 	return []Value{Unknown{Type: kind, Preview: e.describe(action)}}, nil
 }
@@ -334,6 +345,7 @@ func doOutput(e *engine, a Action, f *frame) ([]Value, error) {
 		}
 	}
 	if f.depth == 0 {
+		e.outputList = f.listInput(a.Params["WFOutput"])
 		e.output = append([]Value{}, items...)
 	}
 	return items, errStop
@@ -690,6 +702,13 @@ func doGetValue(e *engine, a Action, f *frame) ([]Value, error) {
 				}
 			}
 			return nil, nil
+		}
+		// Preserve a field's outer type before dictionaryValue flattens the sequence.
+		if len(items) == 1 {
+			if dict, ok := dictOf(items[0]); ok {
+				value, _ := dict.lookup(textOf(single(key)))
+				_, f.fieldList = value.(List)
+			}
 		}
 		return e.dictionaryValue(items, textOf(single(key))), nil
 	}

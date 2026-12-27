@@ -122,6 +122,10 @@ func (w *writer) expr(e s.Expression) string {
 		text.WriteByte('"')
 		for i, p := range x.Parts {
 			if p.IsExpr {
+				if lit, ok := p.Expr.(*s.LiteralExpr); !w.legacy && ok && (lit.Type == s.TokenTrue || lit.Type == s.TokenFalse) {
+					text.WriteString(lit.Value)
+					continue
+				}
 				text.WriteString("{" + w.expr(p.Expr) + "}")
 				continue
 			}
@@ -152,7 +156,7 @@ func (w *writer) expr(e s.Expression) string {
 	case *s.MapExpr:
 		var values []string
 		for _, v := range x.Entries {
-			values = append(values, w.expr(v.Key)+": "+w.expr(v.Value))
+			values = append(values, w.expr(v.Key)+": "+w.fieldValue(v.Key, v.Value))
 		}
 		return "{" + strings.Join(values, ", ") + "}"
 	case *s.RecordExpr:
@@ -295,6 +299,14 @@ func (w *writer) call(x *s.CallExpr) string {
 	if name == "getValue" && len(args) == 2 && w.shapes[w.raw(args[0].Value)] {
 		return w.expr(args[0].Value) + "[" + w.expr(args[1].Value) + "]"
 	}
+	remove := w.legacy && view != nil && w.classicRemoval(view.Action.AppleIdentifier, view.Labels, args)
+	if remove {
+		args[2].Label = "mode"
+	}
+	var order []int
+	if w.original3 && view != nil {
+		order = originalSlots[view.Action.CallableName]
+	}
 	var values []string
 	move := -1
 	used := map[int]bool{}
@@ -316,8 +328,15 @@ func (w *writer) call(x *s.CallExpr) string {
 		if prompt {
 			label = ""
 		}
-		if len(params) > 0 {
+		if len(params) > 0 || order != nil {
 			slot := -1
+			if order != nil && label == "" {
+				// Bind in the original order before projecting the One primary.
+				if i >= len(order) || order[i] < 0 || order[i] >= len(params) {
+					w.fail(arg.Value, "no matching 3.0 parameter in "+name)
+				}
+				slot = order[i]
+			}
 			if i == 0 && x.PrimaryArg != nil && !w.legacy {
 				slot = primary
 			}
@@ -329,7 +348,7 @@ func (w *writer) call(x *s.CallExpr) string {
 					}
 				}
 			}
-			if slot < 0 && params[len(params)-1].Variadic {
+			if slot < 0 && len(params) > 0 && params[len(params)-1].Variadic {
 				slot = len(params) - 1
 			}
 			if slot < 0 {
@@ -337,6 +356,9 @@ func (w *writer) call(x *s.CallExpr) string {
 			}
 			used[slot] = true
 			if w.legacy && w.raw(arg.Value) == "nil" && (params[slot].Optional || params[slot].DefaultValue != nil) {
+				if order != nil {
+					delete(used, slot)
+				}
 				continue
 			}
 			label = params[slot].Label
@@ -350,13 +372,13 @@ func (w *writer) call(x *s.CallExpr) string {
 					// A literal primary has no effects. Otherwise snapshot earlier
 					// arguments only when this call starts its statement.
 					_, literal := arg.Value.(*s.LiteralExpr)
-					_, identifier := arg.Value.(*s.IdentExpr)
+					safePrefix := true
 					for _, earlier := range args[:i] {
 						if _, safe := earlier.Value.(*s.LiteralExpr); !safe || earlier.Label == "Ask" {
-							identifier = false
+							safePrefix = false
 						}
 					}
-					if !literal && !identifier || prompt || w.raw(arg.Value) == "Ask" {
+					if !safePrefix && (!literal || prompt || w.raw(arg.Value) == "Ask") {
 						if w.outer != x {
 							w.fail(arg.Value, "nested primary would change evaluation order")
 						}
@@ -376,6 +398,9 @@ func (w *writer) call(x *s.CallExpr) string {
 			}
 		}
 		val := w.expr(arg.Value)
+		if remove && i == 2 {
+			val = quote("Remove")
+		}
 		if prompt {
 			val = "Ask(" + val + ")"
 		}
@@ -383,6 +408,13 @@ func (w *writer) call(x *s.CallExpr) string {
 			val = label + ": " + val
 		}
 		values = append(values, val)
+	}
+	if w.original3 && view != nil {
+		for _, d := range originalDefaults[view.Action.CallableName] {
+			if !used[d.slot] {
+				values = append(values, view.Labels[d.slot]+": "+d.value)
+			}
+		}
 	}
 	if move > 0 {
 		first := values[move]

@@ -23,6 +23,7 @@ import (
 var importPath string
 
 type ImportOptions struct {
+	Exact      bool // Require strict One verification even for readable import.
 	InputPath  string
 	OutputPath string
 	Mode       string // "legacy", "v2" or "one"
@@ -30,6 +31,7 @@ type ImportOptions struct {
 }
 
 type ImportResult struct {
+	Differences  []string // Verified exceptions for the import summary.
 	OutputPath   string
 	LegacySource string
 	FinalSource  string
@@ -116,7 +118,8 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 		if input == target {
 			return nil, fmt.Errorf("choose a One output path distinct from the input")
 		}
-		return importOne(doc, resolvedOut, fidelity)
+		// Keep the equivalence rules and verification in the One adapter.
+		return importOne(doc, resolvedOut, fidelity, opts.Exact)
 	}
 	if fidelity == "lossless" {
 		outputPath = resolvedOut

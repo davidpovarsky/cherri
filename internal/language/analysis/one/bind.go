@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/edition"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
@@ -35,8 +36,11 @@ type Call struct {
 	Slots  []int // source order -> parameter index
 }
 type Program struct {
+	Dispatch         *backend.OneDispatch
+	Recursive        []*s.Call
 	Imported         bool
 	Warnings         []s.Diagnostic
+	validating       bool
 	DeclarationTypes map[s.Token]Type
 
 	Catalog     *schema.OneCatalog
@@ -122,7 +126,10 @@ func valid(t s.Token) {
 }
 
 func Bind(tree *s.Program) (p *Program) {
-	p = &Program{Registry: schema.DefaultRegistry(), Calls: map[*s.Call]*Call{}, Owner: map[*s.Definition]*Module{}, Symbols: map[s.Node]s.Token{}, Literals: map[s.Node]any{}}
+	return bindTree(tree, false)
+}
+func bindTree(tree *s.Program, validating bool) (p *Program) {
+	p = &Program{Imported: strings.HasPrefix(tree.File.Content, "// cherri-import-v1 "), validating: validating, Registry: schema.DefaultRegistry(), Calls: map[*s.Call]*Call{}, Owner: map[*s.Definition]*Module{}, Symbols: map[s.Node]s.Token{}, Literals: map[s.Node]any{}}
 	defer p.catch()
 	p.Catalog = schema.DefaultOneCatalog()
 	if len(tree.Diagnostics) > 0 {
@@ -154,6 +161,10 @@ func Bind(tree *s.Program) (p *Program) {
 		for _, call := range c.edges[d] {
 			dest := p.Calls[call].Decl
 			if state[dest] == 1 {
+				if p.Imported && p.Owner[dest] == p.Root {
+					p.Recursive = append(p.Recursive, call)
+					continue
+				}
 				fail(call.Path, "RECURSION", "Replace recursive call to %s with a loop.", Name(call.Path))
 			}
 			visit(dest)
@@ -311,6 +322,22 @@ func (c *checker) resolve(x *s.Call) *Call {
 	r := &Call{Name: name, Magnitude: -1}
 	defer c.explain(x, r)
 	labels := intrinsic(name)
+	if c.mod.lookup(name) == nil {
+		switch name {
+		case "append":
+			labels = []string{"value", "to"}
+		case "calculateExpression":
+			if c.Imported {
+				labels = []string{"formula"}
+			}
+		case "getVariable":
+			labels = []string{"value"}
+		case "output":
+			if c.Imported && len(x.Args) == 0 {
+				labels = []string{}
+			}
+		}
+	}
 	primary := 0
 	optional := map[int]bool{}
 	if name == "print" {

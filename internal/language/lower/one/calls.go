@@ -15,6 +15,11 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 	defer l.at(x)
 	r := l.Calls[x]
 	if d := r.Decl; d != nil {
+		if l.Dispatch != nil {
+			if token, ok := l.Dispatch.Selectors[d.Name.Text]; ok {
+				return l.selfCall(x, token, out)
+			}
+		}
 		if x.Span.Document == l.Root.Tree.File.ID {
 			parent := l.callsite
 			l.callsite = x
@@ -49,7 +54,28 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 	}
 	arg := func(i int) val { return l.before(x.Args[i].Value, x) }
 	switch r.Name {
+	case "append":
+		var value, target val
+		for i, k := range r.Slots {
+			if k == 1 {
+				target = arg(i)
+			} else {
+				value = arg(i)
+			}
+		}
+		return l.raw("appendvariable", params{"WFVariableName": target.Ref.ProducerName, "WFInput": l.material(value)}, out)
+	case "calculateExpression":
+		return l.raw("calculateexpression", params{"Input": wire(arg(0))}, out)
+	case "date":
+		if l.Imported {
+			return l.raw("date", params{"WFDateActionMode": "Specified Date", "WFDateActionDate": wire(arg(0))}, out)
+		}
+	case "getVariable":
+		return l.get(l.material(arg(0)))
 	case "output":
+		if len(x.Args) == 0 {
+			return l.raw("output", nil, false)
+		}
 		v := arg(0)
 		if v.Kind != b.ValString && v.Kind != b.ValTextSegments {
 			v = l.material(v)
@@ -71,12 +97,21 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		return val{Kind: b.ValRawNative, RawNativeVal: color}
 	case "number":
 		if l.Imported {
+			if _, ok := x.Args[0].Value.(*s.Binary); ok {
+				return arg(0)
+			}
+			if _, ok := l.Literals[x]; !ok {
+				return l.raw("number", params{"WFNumberActionNumber": arg(0)}, true)
+			}
 			return l.raw("number", params{"WFNumberActionNumber": wire(num(l.Literals[x].(float64)))}, true)
 		}
 		return num(l.Literals[x].(float64))
 	case "Ask":
 		return l.raw("ask", params{"WFAskActionPrompt": wire(arg(0)), "WFInputType": l.Types[x].Name}, true)
 	case "getListItem":
+		if l.Imported {
+			return l.raw("getitemfromlist", params{"WFInput": arg(0), "WFItemSpecifier": "Item At Index", "WFItemIndex": wire(arg(1))}, true)
+		}
 		return l.index(x, x.Args[0].Value, x.Args[1].Value)
 	case "require":
 		if idx, ok := x.Args[0].Value.(*s.Index); ok && l.Types[idx.Base].Name == "List" {
@@ -143,14 +178,40 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 			}
 			continue
 		}
-		if !filter && (slices.Contains(r.View.Materialize, p.Label) || b.ParameterRequiresReference(p.Codec, p.WireKey, p.AcceptedForms, v.Kind == b.ValTextSegments) || v.Kind == b.ValList || v.Kind == b.ValDict && p.TypeName == "AnyContent") {
+		// A legacy property setter can carry an inline date, quantity or collection, with
+		// no preceding Text action. Keep dynamic references as attachments.
+		inlineProperty := l.Imported && (r.Action.ID == "editEvent" || r.Action.ID == "editReminder") && p.Label == "newValue"
+		if quantity, ok := v.RawNativeVal.(*b.QuantityValue); inlineProperty && ok {
+			v.RawNativeVal = (*b.InlineQuantity)(quantity)
+		}
+		if !inlineProperty && !(l.Imported && p.RawType == "array" && p.WireKey == "" && v.Kind == b.ValList) && !filter && !(p.RawType == "color" && v.Kind == b.ValRawNative) && (slices.Contains(r.View.Materialize, p.Label) || b.ParameterRequiresReference(p.Codec, p.WireKey, p.AcceptedForms, v.Kind == b.ValTextSegments) || v.Kind == b.ValList || v.Kind == b.ValDict && p.TypeName == "AnyContent") {
 			v = l.material(v)
 		}
 		call.Arguments = append(call.Arguments, b.CallArgument{StaticType: l.Types[n].Name, ParameterID: p.ID, Position: k, Value: v})
 	}
 	for k, p := range r.Action.Parameters {
+		// The native travel action represents an omitted start explicitly.
+		// Keep the 3.0 marker without evaluating a second location action.
+		if r.Name == "getTravelTime" && p.WireKey == "WFGetDirectionsCustomLocation" && !slices.Contains(r.Slots, k) {
+			call.Arguments = append(call.Arguments, b.CallArgument{ParameterID: p.ID, Position: k, StaticType: p.TypeName, Value: val{Kind: b.ValRawNative, RawNativeVal: params{"isCurrentLocation": true}}})
+		}
 		if def, ok := r.View.Defaults[p.Label]; ok && !slices.Contains(r.Slots, k) {
 			call.Arguments = append(call.Arguments, b.CallArgument{ParameterID: p.ID, Position: k, StaticType: p.TypeName, Value: boolean(def)})
+		}
+	}
+	// A model-less Shortcuts action predates the explicit provider
+	// variants. Selecting a provider here would silently change the request.
+	if l.Imported && r.Action.ID == "askLLM" {
+		m := params{}
+		for _, arg := range call.Arguments {
+			key := r.Action.Parameters[arg.Position].WireKey
+			if key == "" {
+				l.fail(x, "Unmapped model parameter.")
+			}
+			m[key] = wire(arg.Value)
+		}
+		if m["WFLLMModel"] == nil {
+			return l.raw("askllm", m, out)
 		}
 	}
 	var id string

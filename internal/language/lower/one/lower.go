@@ -4,6 +4,7 @@ package one
 import (
 	"fmt"
 	"math"
+	"slices"
 	"strings"
 
 	a "github.com/electrikmilk/cherri/internal/language/analysis/one"
@@ -73,6 +74,13 @@ func Lower(p *a.Program, session b.Session, uuid func() string) (diagnostics []s
 			}
 		}
 	}()
+	// A recovered recursive call must cross the native self-call boundary.
+	// Never recursively inline an edited or detached definition.
+	for _, x := range p.Recursive {
+		if p.Dispatch == nil || p.Dispatch.Selectors[p.Calls[x].Decl.Name.Text] == "" {
+			l.fail(x, "A recursive imported function needs its original dispatcher.")
+		}
+	}
 	// Empty and absent have the same list transport. Pay for a bit
 	// only when an observed mutable read lacks a dominating proof.
 	l.presence = map[s.Token]string{}
@@ -90,7 +98,11 @@ func Lower(p *a.Program, session b.Session, uuid func() string) (diagnostics []s
 	}
 	l.at(p.Root.Tree)
 	l.metadata()
-	l.seq(p.Root.Tree.Body, false)
+	if p.Dispatch != nil {
+		l.dispatch()
+	} else {
+		l.seq(p.Root.Tree.Body, false)
+	}
 	for k := range p.Setups {
 		if !l.bound[k] {
 			l.fail(k, "Bind this setup question to a reachable catalog action.")
@@ -288,6 +300,12 @@ func (l *lowerer) expr(n s.Node) val {
 		return str(l.Literals[n].(string))
 	case *s.Path:
 		if t, ok := l.Symbols[x]; ok {
+			if l.Imported && t.Text == "Device" {
+				return ref(b.RefSystemValue, "DeviceDetails")
+			}
+			if l.Imported && (t.Text == "CurrentDate" || t.Text == "Clipboard") {
+				return ref(b.RefSystemValue, t.Text)
+			}
 			if t.Text == "ShortcutInput" {
 				l.session.SetMetadata("hasShortcutInputVariables", true)
 				return ref(b.RefExtensionInput, "")
@@ -317,6 +335,17 @@ func (l *lowerer) expr(n s.Node) val {
 		}
 		return v
 	case *s.Index:
+		if key, ok := a.Text(x.Key); l.Imported && ok && key != "" && l.Types[x.Base].Name != "List" {
+			base := l.material(l.expr(x.Base))
+			ref := *base.Ref
+			step := b.Transformation{Type: "WFDictionaryValueVariableAggrandizement", DictionaryKey: key}
+			if ref.Kind == b.RefSystemValue && ref.ProducerName == "DeviceDetails" && len(ref.Transformations) == 0 {
+				step = b.Transformation{Type: "WFPropertyVariableAggrandizement", PropertyName: key}
+			}
+			ref.Transformations = append(slices.Clone(ref.Transformations), step)
+			base.Ref = &ref
+			return base
+		}
 		return l.index(n, x.Base, x.Key)
 	case *s.Call:
 		return l.call(x, true)
@@ -332,7 +361,10 @@ func (l *lowerer) expr(n s.Node) val {
 		switch x.Op.Text {
 		case "??":
 			left := l.expr(x.Left)
-			if left.Kind == b.ValNil || left.Kind == b.ValString && left.StrVal == "" {
+			if l.Imported && left.Ref != nil && (l.Types[x.Left].Name == "Text" || l.Types[x.Left].Name == "AnyContent") {
+				return l.choose(l.optionalText(left), func() val { return left }, func() val { return l.expr(x.Right) })
+			}
+			if left.Kind == b.ValList && len(left.ListVal) == 0 || left.Kind == b.ValDict && len(left.DictVal) == 0 || left.Kind == b.ValNil || left.Kind == b.ValString && left.StrVal == "" {
 				return l.expr(x.Right)
 			}
 			if left.Kind == b.ValString || left.Kind == b.ValBool || left.Kind == b.ValInt || left.Kind == b.ValFloat {
@@ -343,7 +375,7 @@ func (l *lowerer) expr(n s.Node) val {
 				if t.Shape == "" {
 					l.fail(x.Left, "Convert the opaque value before testing emptiness with ??.")
 				}
-				t.Name = t.Shape
+				t.Name = t.PayloadName()
 			}
 			if left.Ref != nil && l.nonemptyText[left.Ref.ProducerID] || !t.Optional && (!container(t) || t.Nonempty) {
 				return left
@@ -376,7 +408,7 @@ func (l *lowerer) expr(n s.Node) val {
 		if v, ok := l.fused[x]; ok {
 			return v
 		}
-		if truth, ok := l.known(x.Condition); ok {
+		if truth, ok := l.known(x.Condition); ok && !l.Imported {
 			if truth {
 				return l.expr(x.Then)
 			}
@@ -391,7 +423,12 @@ func (l *lowerer) expr(n s.Node) val {
 }
 
 func (l *lowerer) math(op string, left, right val) val {
-	p := params{"WFInput": l.material(left)}
+	var p params
+	if l.Imported && (left.Kind == b.ValInt || left.Kind == b.ValFloat) {
+		p = params{"WFInput": wire(left)}
+	} else {
+		p = params{"WFInput": l.material(left)}
+	}
 	if op == "%" {
 		p["WFMathOperation"] = "…"
 		p["WFScientificMathOperation"] = "Modulus"
@@ -411,9 +448,17 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 			if i+1 < len(body) && l.fuse(x, body[i+1]) {
 				continue
 			}
-			v := l.capture(l.expr(x.Value))
+			v := l.expr(x.Value)
+			// Keep a pure empty literal lazy only for a sole fallback read.
+			if !l.emptyFallback(x) && !(l.Imported && x.Kind.Text == "var") {
+				v = l.capture(v)
+			}
 			if x.Kind.Text == "var" {
-				if l.Types[x].Optional && l.Types[x].Name != "List" && !scalarSlot(l.Types[x].Name) {
+				if l.Imported && v.Kind == b.ValNil {
+					l.values[x.Name] = ref(b.RefMutableBinding, x.Name.Text)
+					continue
+				}
+				if !l.Imported && l.Types[x].Optional && l.Types[x].Name != "List" && !scalarSlot(l.Types[x].Name) {
 					l.fail(x.Name, "Use a scalar optional here. Collection slots need a separate presence discriminator.")
 				}
 				name := x.Name.Text + "-" + l.uuid()
@@ -439,7 +484,12 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 				rhs = l.math(x.Op.Text[:1], lhs, rhs)
 			}
 			l.writePresence(l.Symbols[x], x.Value, rhs)
-			l.set(old.Ref.ProducerName, rhs)
+			if l.Imported && rhs.Kind == b.ValNil {
+				l.raw("nothing", nil, false)
+				l.raw("setvariable", params{"WFVariableName": old.Ref.ProducerName}, false)
+			} else {
+				l.set(old.Ref.ProducerName, rhs)
+			}
 		case *s.Call:
 			l.call(x, false)
 		case *s.Exit:
