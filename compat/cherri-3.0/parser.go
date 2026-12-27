@@ -5,8 +5,8 @@
 package main
 
 import (
+	"errors"
 	"fmt"
-	"math"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -36,7 +36,6 @@ type controlFlowGroup struct {
 	ifIndex int
 	// loopVariables are the variables a repeat or for declares, which can only be used inside the loop.
 	loopVariables []loopScope
-	numericItems  bool
 }
 
 var controlFlowGroups map[int]controlFlowGroup
@@ -150,6 +149,7 @@ func initParse() {
 	if groupingIdx != 0 {
 		parserError("Reached end of file with an unclosed statement, missing a closing '}'.")
 	}
+	inferLoopArithmetic()
 	if args.Using("debug") {
 		printParsingDebug()
 	}
@@ -306,10 +306,9 @@ func reachable() {
 	if lastToken.valueType != Action {
 		return
 	}
-	var lastActionIdentifier = lastToken.value.(action).ident
-	var stoppers = []string{"stop", "output", "mustOutput", "outputOrClipboard"}
-	if slices.Contains(stoppers, lastActionIdentifier) {
-		parserWarning(fmt.Sprintf("Dead actions: Statement appears to be unreachable or does not loop as %s() was called outside of conditional.", lastActionIdentifier))
+	var call = lastToken.value.(action)
+	if terminal, _ := functionExit(call); terminal {
+		parserWarning(fmt.Sprintf("Dead actions: Statement appears to be unreachable or does not loop as %s() was called outside of conditional.", call.ident))
 	}
 }
 
@@ -654,13 +653,13 @@ func collectActionValue(valueType *tokenType, value *any) {
 var checkInlineVarRegex = regexp.MustCompile(`\{(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
 
 func checkInlineVars(value *string) {
-	var matches = checkInlineVarRegex.FindAllStringSubmatch(*value, -1)
+	var matches = inlineSpan.FindAllStringSubmatch(*value, -1)
 	if matches == nil {
 		return
 	}
 
 	for _, match := range matches {
-		if len(match) < 2 {
+		if match[0][0] != '{' {
 			continue
 		}
 		var identifier = match[1]
@@ -957,18 +956,33 @@ func collectArguments() (arguments []actionArgument) {
 	var params = currentAction.definition.parameters
 	var paramsSize = len(params)
 	var argIndex = 0
+	var operands []sourceOperand
+	var listRead = getFullActionIdentifier() == "is.workflow.actions.getitemfromlist"
 	var param parameterDefinition
 	for char != ')' && char != -1 {
 		if argIndex < paramsSize {
 			param = params[argIndex]
 		}
-		arguments = append(arguments, collectArgument(&argIndex, &param, &paramsSize))
+		var operand sourceOperand
+		arguments = append(arguments, collectArgument(&argIndex, &param, &paramsSize, &operand))
+		if listRead {
+			operands = append(operands, operand)
+		}
 		argIndex++
+	}
+	if listRead {
+		checkListIndex(arguments, operands)
 	}
 	return
 }
 
-func collectArgument(argIndex *int, param *parameterDefinition, paramsSize *int) (argument actionArgument) {
+type sourceOperand struct {
+	line, column int
+	kind         tokenType
+	value        any
+}
+
+func collectArgument(argIndex *int, param *parameterDefinition, paramsSize *int, operand *sourceOperand) (argument actionArgument) {
 	if *argIndex == *paramsSize && !param.infinite {
 		parserError(
 			fmt.Sprintf("Too many arguments\n\n%s",
@@ -983,9 +997,11 @@ func collectArgument(argIndex *int, param *parameterDefinition, paramsSize *int)
 
 	var valueType tokenType
 	var value any
+	operand.line, operand.column = lineIdx, lineCharIdx
 	var until = endOfNextItem(')')
 	collectValue(&valueType, &value, until)
 	collectConditionalAfterValue(&valueType, &value, until, "")
+	operand.kind, operand.value = valueType, value
 	if valueType == Action {
 		actionCallToReference(&valueType, &value)
 	}
@@ -1077,6 +1093,7 @@ func collectVariable(constant bool) {
 
 	var valueType tokenType
 	var value any
+	var itemGroup string
 	var varType = Variable
 	switch {
 	case strings.Contains(lookAheadUntil('\n'), "="):
@@ -1086,12 +1103,17 @@ func collectVariable(constant bool) {
 			return
 		}
 
+		var operandLine, operandColumn = lineIdx, lineCharIdx
 		if collectVariableValue(identifier, constant, &valueType, &value) {
 			// The If action's output already carries the constant's name, as with `const x = if ... { }`.
 			return
 		}
 
 		if varType != Variable {
+			if divisor, known := literalNumber(valueType, value); varType == DivideBy && known && divisor == 0 {
+				lineIdx, lineCharIdx = operandLine, operandColumn
+				parserError("Division by zero. Use a nonzero divisor.")
+			}
 			switch valueType {
 			case Action:
 				actionCallToReference(&valueType, &value)
@@ -1099,9 +1121,8 @@ func collectVariable(constant bool) {
 				expressionToReference(&valueType, &value)
 			}
 			checkModifierType(identifier, varType, valueType, value)
-			if ref, ok := value.(varValue); ok && numericLoopOperand(identifier, ref) {
-				ref.valueType = Integer
-				value = ref
+			if ref, ok := value.(varValue); ok {
+				itemGroup = loopOperandGroup(ref)
 			}
 		}
 		if valueType == Variable && value.(varValue).value == "Ask" {
@@ -1119,6 +1140,7 @@ func collectVariable(constant bool) {
 
 	tokens = append(tokens, token{
 		typeof:    varType,
+		itemGroup: itemGroup,
 		ident:     identifier,
 		valueType: valueType,
 		value:     value,
@@ -1137,31 +1159,30 @@ func collectVariable(constant bool) {
 	}
 }
 
-// Repeat Item is ordinarily read as text. Only override it for arithmetic
-// when both the accumulator and the iterated literal have numeric types.
-func numericLoopOperand(target string, ref varValue) bool {
+func loopOperandGroup(ref varValue) string {
 	if ref.coerce != "" || ref.getAs != "" {
-		return false
-	}
-	if kind := effectiveType(variables[target]); kind != Integer && kind != Float {
-		return false
+		return ""
 	}
 	var name = ref.value.(string)
 	if name == "RepeatItem" {
 		for i := 1; i <= groupingIdx; i++ {
-			if group := controlFlowGroups[i]; group.groupType == RepeatWithEach {
-				return group.numericItems
+			if controlFlowGroups[i].groupType == RepeatWithEach {
+				return controlFlowGroups[i].uuid
 			}
 		}
 	}
 	for i := groupingIdx; i > 0; i-- {
-		for _, scope := range controlFlowGroups[i].loopVariables {
-			if scope.name == name {
-				return controlFlowGroups[i].numericItems && variables[name].valueType == String
+		var group = controlFlowGroups[i]
+		if group.groupType != RepeatWithEach {
+			continue
+		}
+		for _, scope := range group.loopVariables {
+			if scope.name == name && variables[name].valueType == String {
+				return group.uuid
 			}
 		}
 	}
-	return false
+	return ""
 }
 
 // modifierTypes are the value types variableValueModifier makes an action for.
@@ -1169,9 +1190,6 @@ var modifierTypes = []tokenType{Integer, Float, String, RawString}
 
 // checkModifierType rejects values without a known type, as the type decides the action that modifies the variable.
 func checkModifierType(identifier string, modifier tokenType, valueType tokenType, value any) {
-	if modifier == DivideBy && (value == 0 || value == 0.0) {
-		parserError("Division by zero. Use a nonzero divisor.")
-	}
 	// Arrays are appended to, whatever the value is.
 	if variables[identifier].valueType == Arr {
 		return
@@ -1375,7 +1393,7 @@ func collectVersionDefinition() {
 	var collectVersion = collectUntil('\n')
 	if version, found := versions[collectVersion]; found {
 		clientVersion = version
-		iosVersion, _ = strconv.ParseFloat(collectVersion, 32)
+		iosVersion, _ = strconv.ParseFloat(collectVersion, 64)
 	} else {
 		var list = makeKeyList("Available versions:", versions, collectVersion)
 		parserError(fmt.Sprintf("Invalid minimum version '%s'\n\n%s", collectVersion, list))
@@ -1664,16 +1682,6 @@ func collectRepeatEach(identifier string) {
 		valueType: iterableType,
 		value:     iterableValue,
 	})
-	if items, known := literalItems(iterableValue); known && len(items) > 0 {
-		group.numericItems = !slices.ContainsFunc(items, func(item any) bool {
-			switch item.(type) {
-			case int, float64:
-				return false
-			}
-			return true
-		})
-		controlFlowGroups[groupingIdx] = group
-	}
 	declareLoopVariable(repeatItemIdentifier, String, loopDepth)
 	if repeatIndexIdentifier != "" {
 		declareLoopVariable(repeatIndexIdentifier, Integer, loopDepth)
@@ -2261,7 +2269,7 @@ func collectEndStatement() {
 		}
 		if tokenAhead(If) {
 			if iosVersion < 27.0 {
-				parserError(fmt.Sprintf("'else if' is not available in set minimum version '%.1f'", math.Ceil(iosVersion)))
+				parserError(fmt.Sprintf("'else if' is not available in set minimum version '%.1f'", iosVersion))
 			}
 			advance()
 			var tokensBefore = len(tokens)
@@ -2297,7 +2305,6 @@ func collectEndStatement() {
 	var controlFlowGroup = controlFlowGroups[groupingIdx]
 	if controlFlowGroup.groupType == Repeat || controlFlowGroup.groupType == RepeatWithEach {
 		loopDepth--
-		reachable()
 	}
 
 	if controlFlowGroup.identifier == "" {
@@ -2307,11 +2314,13 @@ func collectEndStatement() {
 	for _, scope := range controlFlowGroup.loopVariables {
 		if scope.existed {
 			variables[scope.name] = scope.previous
+		} else {
+			delete(variables, scope.name)
 		}
 		if !scope.active {
-			delete(activeLoopVariables, scope.name)
+			activeLoopVariables[scope.name] = false
 		}
-		tokens = append(tokens, token{typeof: loopBinding, ident: scope.name, value: scope.previous})
+		tokens = append(tokens, token{typeof: loopBinding, ident: scope.name, valueType: EndClosure, value: scope.previous})
 	}
 	closeGroup(controlFlowGroup)
 	if controlFlowGroup.assignTo != "" {
@@ -2396,6 +2405,9 @@ func collectIntegerValue(valueType *tokenType, value *any) {
 		var integer, convErr = strconv.Atoi(integerString)
 		if convErr != nil {
 			lineCharIdx = start
+			if errors.Is(convErr, strconv.ErrRange) {
+				parserError(fmt.Sprintf("Integer out of range for a %d-bit signed number.", strconv.IntSize))
+			}
 			parserError("Invalid number. Use a whole number or a decimal with a single point.")
 		}
 
@@ -2404,6 +2416,9 @@ func collectIntegerValue(valueType *tokenType, value *any) {
 		var float, floatErr = strconv.ParseFloat(integerString, 64)
 		if floatErr != nil {
 			lineCharIdx = start
+			if errors.Is(floatErr, strconv.ErrRange) {
+				parserError("Decimal number out of range.")
+			}
 			parserError("Invalid number. Use a whole number or a decimal with a single point.")
 		}
 
@@ -2423,12 +2438,20 @@ func readString(interpolate bool) string {
 		if interpolate {
 			switch char {
 			case '{':
+				if holeLine >= 0 {
+					lineIdx, lineCharIdx = holeLine, holeColumn
+					parserError("Unclosed interpolation. Add '}' before the next '{'.")
+				}
 				holeLine, holeColumn = lineIdx, lineCharIdx
 			case '}':
 				holeLine = -1
 			}
 		}
 		if char == '\\' {
+			// Keep brace escapes until we know which spans are attachments.
+			if interpolate && (next(1) == '{' || next(1) == '}' || next(1) == '\\') {
+				collection.WriteRune('\\')
+			}
 			switch next(1) {
 			case '"':
 				collection.WriteRune('"')
@@ -2462,7 +2485,11 @@ func readString(interpolate bool) string {
 	}
 	advance()
 
-	return collection.String()
+	var text = collection.String()
+	if interpolate && !strings.ContainsAny(text, "{}") {
+		return strings.ReplaceAll(text, `\\`, `\`)
+	}
+	return text
 }
 
 func collectRawString() string {
@@ -2619,35 +2646,27 @@ func collectDictionaryItem(dictionary map[string]any) (key string, value any) {
 }
 
 func collectObject() string {
-	var jsonStr strings.Builder
-	var innerObjectDepth = 0
-	var insideString = false
+	var start = idx
+	var depth int
 	for char != -1 {
-		if char == '"' {
-			if insideString {
-				if prev(1) != '\\' {
-					insideString = false
-				}
-			} else {
-				insideString = true
+		switch {
+		case char == '"' || char == '\'' || commentStartAhead(0):
+			skipFreeText()
+			continue
+		case char == '{':
+			depth++
+		case char == '}':
+			if depth == 0 {
+				var body = string(chars[start:idx])
+				advance()
+				return body
 			}
+			depth--
 		}
-		if !insideString {
-			if char == '{' {
-				innerObjectDepth++
-			} else if char == '}' {
-				if innerObjectDepth == 0 {
-					break
-				}
-				innerObjectDepth--
-			}
-		}
-		jsonStr.WriteRune(char)
 		advance()
 	}
-	advance()
-
-	return jsonStr.String()
+	parserError("Unclosed body. Add a closing '}'.")
+	return ""
 }
 
 func collectActionCall() {
@@ -2666,7 +2685,7 @@ func collectActionCall() {
 
 	var value = collectAction(&identifier)
 
-	if identifier == "comment" && usingFunctions && isFirstCommentAction {
+	if identifier == "comment" && usingFunctions && groupingIdx == 0 && isFirstCommentAction {
 		isFirstCommentAction = false
 		tokens = append([]token{{
 			typeof:    Action,
@@ -2706,9 +2725,6 @@ func collectAction(identifier *string) (value action) {
 	currentAction.arguments = arguments
 
 	checkAction()
-	if *identifier == "getListItem" {
-		checkListIndex(arguments)
-	}
 	value = makeActionValue(*identifier, arguments)
 
 	advance()

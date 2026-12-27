@@ -1371,7 +1371,7 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 
 	if isReferenceValue(itemValueMap["Value"]) {
 		switch dictDataType(item.WFItemType) {
-		case itemTypeDict, itemTypeArray:
+		case itemTypeDict, itemTypeArray, itemTypeNumber:
 			// In quotes, the whole dictionary or list would become text.
 			return bareReference(decompValue(itemValueMap["Value"]))
 		}
@@ -1380,6 +1380,15 @@ func decompDictionaryItem(item WFDictionaryFieldValueItem) any {
 
 	switch dictDataType(item.WFItemType) {
 	case itemTypeNumber:
+		if isLoneReferenceText(itemValueMap) {
+			var text = itemValueMap["Value"].(map[string]any)
+			var refs, _ = text["attachmentsByRange"].(map[string]any)
+			if ref, ok := refs["{0, 1}"]; ok && len(refs) == 1 {
+				var attachment Value
+				mapToStruct(ref, &attachment)
+				return bareReference(decompReference(attachment))
+			}
+		}
 		if isEmptyText(itemValueMap["Value"]) {
 			return nilItem
 		}
@@ -1911,6 +1920,16 @@ func decompActionArguments(actionCallCode *strings.Builder, name string, matched
 // decompArgumentValue returns the argument the action's parameters hold for param, or an empty string if they
 // hold none.
 func decompArgumentValue(param parameterDefinition, action *ShortcutAction) string {
+	// The optional PDF mode is a Boolean in source, but the writer
+	// stores a named mode instead of a parameter with the same key.
+	if action.WFWorkflowActionIdentifier == "is.workflow.actions.gettextfrompdf" && param.name == "richText" {
+		switch action.WFWorkflowActionParameters["WFGetTextFromPDFTextType"] {
+		case "Rich Text":
+			return "true"
+		case "Text":
+			return "false"
+		}
+	}
 	if param.key == "" {
 		return ""
 	}

@@ -292,7 +292,7 @@ var actions = map[string]*actionDefinition{
 				return map[string]any{}
 			}
 
-			if len(args) > 1 {
+			if len(args) > 1 && args[1].valueType != Nil {
 				var richText = getArgValue(args[1]).(bool)
 				if richText {
 					return map[string]any{

@@ -4,12 +4,13 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
 )
 
-func rejectSource(t *testing.T, source, want string) {
+func rejectSource(t *testing.T, source, want string) string {
 	t.Helper()
 	var file = filepath.Join(t.TempDir(), "reject.cherri")
 	if err := os.WriteFile(file, []byte(source+"\n"), 0600); err != nil {
@@ -22,6 +23,7 @@ func rejectSource(t *testing.T, source, want string) {
 	if _, err := os.Stat(strings.TrimSuffix(file, ".cherri") + unsignedEnd); !os.IsNotExist(err) {
 		t.Error("unexpected shortcut")
 	}
+	return msg
 }
 
 func TestDeclarationKeepsNextLine(t *testing.T) {
@@ -30,7 +32,7 @@ func TestDeclarationKeepsNextLine(t *testing.T) {
 echoProbe("ok")
 output("second")
 `)
-		if len(got) != 2 || !strings.Contains(fmt.Sprint(got[0]), "ok") || !strings.Contains(fmt.Sprint(got[1]), "second") {
+		if len(got) != 2 || requireAction(t, got[0], "gettext")["WFTextActionText"] != "ok" || requireAction(t, got[1], "output")["WFOutput"] != "second" {
 			t.Error(got)
 		}
 	}
@@ -70,19 +72,34 @@ func TestLoopGlobalDepth(t *testing.T) {
  show(name)
 }
 `)
-	if !strings.Contains(fmt.Sprint(a), "Repeat Index 2") || !strings.Contains(fmt.Sprint(a[len(a)-4]), "Repeat Item") {
-		t.Error(a)
-	}
+	var inner = requireAction(t, a[3], "showresult")["Text"]
+	requireVariable(t, textRef(inner, 0), "Repeat Index")
+	requireVariable(t, textRef(inner, 2), "Repeat Index 2")
+	requireVariable(t, textRef(inner, 4), "Repeat Item")
+	requireVariable(t, textRef(requireAction(t, a[len(a)-4], "showresult")["Text"], 0), "Repeat Item")
 }
 
 func TestColorArity(t *testing.T) {
 	rejectSource(t, "startTimer(qty())", "qty(")
 	compiledActions(t, "startTimer(qty(5, \"min\"))\n")
 	var prefix = "makeQRCode(\"x\", \"High\", "
-	for _, s := range []string{"color()", "color(0.5)", "color(0.5,0.0,0.0,1.0)"} {
+	for _, s := range []string{"color()", "color(0.5)", "color(0.5,0.0,0.0,1.0)", "color(0.5,0.25,0.75,1.0)"} {
 		var got = compiledActions(t, prefix+s+", color())\n")
-		if len(got) != 1 || strings.Count(fmt.Sprint(got), "alphaComponent:1") != 2 {
-			t.Error(got)
+		if len(got) != 1 {
+			t.Fatal(got)
+		}
+		var p = requireAction(t, got[0], "generatebarcode")
+		var background = plistMap{"alphaComponent": 1.0, "WFColorRepresentationType": "WFColorRepresentationTypeCGColor"}
+		var foreground = plistMap{"alphaComponent": 1.0, "WFColorRepresentationType": "WFColorRepresentationTypeCGColor"}
+		if s != "color()" {
+			foreground["redComponent"] = 0.5
+		}
+		if strings.Contains(s, "0.25") {
+			foreground["greenComponent"] = 0.25
+			foreground["blueComponent"] = 0.75
+		}
+		if !reflect.DeepEqual(p["WFQRBackgroundColor"], background) || !reflect.DeepEqual(p["WFQRForegroundColor"], foreground) {
+			t.Errorf("%s: %#v", s, p)
 		}
 	}
 	rejectSource(t, prefix+"color(nil), color())", "color(")
@@ -109,8 +126,32 @@ for %s in names {
  show("{result}")
 }
 `, name, arg))
-		if !strings.Contains(fmt.Sprint(a), "VariableName:Repeat Item") || !strings.Contains(fmt.Sprint(a), "WFVariableName:name") {
-			t.Error(a)
+		var found bool
+		for i, x := range a {
+			var p = paramsOf(x)
+			switch p["CustomOutputName"] {
+			case "upper":
+				if paramsOf(a[i-1])["WFVariableName"] != "name" {
+					t.Fatal(a[i-1])
+				}
+				requireVariable(t, textRef(p["text"], 0), "name")
+				requireLink(t, p, textRef(paramsOf(a[i+1])["WFOutput"], 0))
+			case "_shout_cherri_call_1":
+				var args = fieldsOf(t, p)["arguments"]["WFValue"].(plistMap)["Value"].([]any)
+				if len(args) != 1 {
+					t.Fatal(args)
+				}
+				requireVariable(t, textRef(args[0].(plistMap)["WFValue"], 0), "Repeat Item")
+				var run = requireAction(t, a[i+1], "runworkflow")
+				requireLink(t, p, run["WFInput"].(plistMap)["Value"].(plistMap))
+				var result = requireAction(t, a[i+2], "gettext")
+				requireLink(t, run, textRef(result["WFTextActionText"], 0))
+				requireLink(t, result, textRef(requireAction(t, a[i+3], "showresult")["Text"], 0))
+				found = true
+			}
+		}
+		if !found {
+			t.Fatal("missing function call")
 		}
 	}
 }
@@ -124,20 +165,7 @@ func TestNumericLoopAccumulator(t *testing.T) {
 		{"0", "gettext", "[2,3,5]", "n.text"},
 	} {
 		var a = compiledActions(t, "@numbers = "+pair[2]+"\n@total = "+pair[0]+"\nfor n in @numbers {\n@total += "+pair[3]+"\n}\nshow(\"{@total}\")\n")
-		var inside bool
-		var found bool
-		for _, x := range a {
-			var id = fmt.Sprint(x["WFWorkflowActionIdentifier"])
-			if strings.HasSuffix(id, ".repeat.each") {
-				inside = !inside
-			}
-			if inside && strings.HasSuffix(id, "."+pair[1]) {
-				found = true
-			}
-		}
-		if !found {
-			t.Error(pair, a)
-		}
+		requireAccumulator(t, a, pair[1], "Repeat Item")
 	}
 	compiledActions(t, "@x = 8\n@x += 2\noutput(\"{@x}\")\n")
 }
@@ -147,9 +175,39 @@ func TestComputedMapNumber(t *testing.T) {
 @d = {"a": 2 + 3,"b": 5,"c": 2 - 2,"d": n,"e": "{n}"}
 output("{@d['a']}")
 `)
-	var s = fmt.Sprint(a)
-	if strings.Count(s, "WFItemType:3") != 4 || strings.Count(s, "WFItemType:0") != 1 {
-		t.Error(s)
+	var fields = fieldsOf(t, requireAction(t, a[3], "dictionary"))
+	if len(fields) != 5 {
+		t.Fatal(fields)
+	}
+	for key, idx := range map[string]int{"a": 1, "b": -1, "c": 2, "d": 0, "e": 0} {
+		var f = fields[key]
+		var typ = uint64(3)
+		if key == "e" {
+			typ = 0
+		}
+		if f["WFItemType"] != typ {
+			t.Fatal(key, f)
+		}
+		if idx < 0 {
+			if f["WFValue"].(plistMap)["Value"].(plistMap)["string"] != "5" {
+				t.Fatal(f)
+			}
+			continue
+		}
+		var p = requireAction(t, a[idx], "math")
+		var op, rhs = "+", "3"
+		if key == "c" {
+			op, rhs = "-", "2"
+		}
+		if p["WFInput"] != "2" || p["WFMathOperation"] != op || p["WFMathOperand"] != rhs {
+			t.Fatal(key, p)
+		}
+		requireLink(t, p, textRef(f["WFValue"], 0))
+	}
+	var consumer = textRef(requireAction(t, a[5], "output")["WFOutput"], 0)
+	requireVariable(t, consumer, "d")
+	if consumer["Aggrandizements"].([]any)[0].(plistMap)["DictionaryKey"] != "a" {
+		t.Fatal(consumer)
 	}
 }
 
@@ -189,13 +247,7 @@ func TestRequiredReturnAllPaths(t *testing.T) {
 }
 
 func TestProvablyInvalidOperands(t *testing.T) {
-	// Keep the entire upstream nil fixture as a negative case with standard
-	// actions loaded, alongside the executable zero-count variant.
-	var fixture, err = os.ReadFile("tests/nil.cherri")
-	if err != nil {
-		t.Fatal(err)
-	}
-	rejectSource(t, strings.Replace(string(fixture), "repeat n for 0", "repeat n for nil", 1), "A repeat count cannot be nil")
+	checkNilFixture(t)
 	for _, s := range []string{"const x = 1 / 0", "const x = 2 / 0.0", "@x = 2\n@x /= 0", "const x = 2 / (0)"} {
 		rejectSource(t, s, "zero")
 	}
@@ -226,4 +278,18 @@ func TestDuplicateLiteralKeys(t *testing.T) {
 	}
 	compiledActions(t, `@x = {"k":1,"d":{"k":2},"K":3}
 `)
+}
+
+// The upstream fixture also omits the required getFile path. Exercise both
+// errors independently and keep the other nil forms in the zero-trip control.
+func checkNilFixture(t *testing.T) {
+	t.Helper()
+	var fixture, err = os.ReadFile("tests/nil.cherri")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rejectAt(t, string(fixture), "Missing required 1st argument 'path'", "3:21")
+	var source = strings.Replace(string(fixture), "getFile(nil)", `getFile("example")`, 1)
+	rejectAt(t, source, "A repeat count cannot be nil", "7:18")
+	compiledActions(t, strings.Replace(source, "repeat n for nil", "repeat n for 0", 1))
 }

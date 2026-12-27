@@ -321,13 +321,13 @@ func checkAction() {
 func checkActionVersion() {
 	if currentAction.definition.minVersion != 0 && currentAction.definition.minVersion > iosVersion {
 		parserError(
-			fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'", currentAction.identifier, math.Ceil(iosVersion)),
+			fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'", currentAction.identifier, iosVersion),
 		)
 	}
 	if currentAction.definition.maxVersion != 0 {
 		if currentAction.definition.maxVersion < iosVersion {
 			parserError(
-				fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'. Use a compatible action or target version %.1f or earlier.", currentAction.identifier, math.Ceil(iosVersion), currentAction.definition.maxVersion),
+				fmt.Sprintf("Action '%s()' is not available in set minimum version '%.1f'. Use a compatible action or target version %.1f or earlier.", currentAction.identifier, iosVersion, currentAction.definition.maxVersion),
 			)
 		} else {
 			parserWarning(fmt.Sprintf("Action '%s()' has been deprecated as it was removed or significantly modified.", currentAction.identifier))
@@ -368,7 +368,12 @@ func checkRequiredArgs() {
 			checkInfiniteArgs(i)
 			continue
 		}
-		if implicitBookMode(currentAction.identifier,currentAction.arguments) && param.key == "mode" {
+		// The dispatcher ends with an empty return. In a typed body it
+		// is the path checker that must reject a reachable empty exit.
+		if param.key == "WFOutput" && i < len(currentAction.arguments) && currentAction.arguments[i].valueType == Nil && getFullActionIdentifier() == "is.workflow.actions.output" && functionOutputLine() {
+			continue
+		}
+		if implicitBookMode(currentAction.identifier, currentAction.arguments) && param.key == "mode" {
 			continue
 		}
 		if !param.optional && param.defaultValue == nil && (len(currentAction.arguments) <= i || currentAction.arguments[i].valueType == Nil) {
@@ -1522,31 +1527,115 @@ func makeQuantityFieldValue(args []actionArgument) WFQuantityFieldValue {
 	}
 }
 
-// Prove only bounds that cannot change between declaration and use.
-// A previous append, reassignment or another loop iteration can change the length.
-func checkListIndex(args []actionArgument) {
-	if len(args) != 2 {
-		return
-	}
-	var index = args[1].value
-	if ref, ok := index.(varValue); ok && ref.constant && ref.getAs == "" && ref.coerce == "" {
-		index = variables[ref.value.(string)].value
-	}
-	var n float64
-	switch number := index.(type) {
+// Parentheses alone do not turn a literal into a dynamic operand. The
+// expression parser has already checked balancing and normalized its operands.
+func literalNumber(kind tokenType, value any) (float64, bool) {
+	switch n := value.(type) {
 	case int:
-		n = float64(number)
+		return float64(n), true
 	case float64:
-		n = number
-	default:
-		return
+		return n, true
+	case string:
+		if kind == Expression {
+			var scalar, err = strconv.ParseFloat(strings.Trim(n, "()"), 64)
+			return scalar, err == nil
+		}
 	}
-	if n < 1 {
-		parserError("List index starts at 1. Use 1 for the first item.")
+	return 0, false
+}
+
+func checkListIndex(args []actionArgument, operands []sourceOperand) {
+	var params = currentAction.definition.parameters
+	var spec = currentAction.definition.appendParams["WFItemSpecifier"]
+	var start, end float64
+	var last sourceOperand
+	var list any
+	for i, p := range params {
+		if p.key == "WFInput" && i < len(args) {
+			list = args[i].value
+		}
 	}
-	if items, known := literalItems(args[0].value); known && n > float64(len(items)) {
-		parserError(fmt.Sprintf("List index %v exceeds the %d available items. Use an existing one-based index or add an item.", n, len(items)))
+	for i, p := range params {
+		if i >= len(operands) {
+			break
+		}
+		if !(spec == "Item At Index" && p.key == "WFItemIndex" || spec == "Items in Range" && (p.key == "WFItemRangeStart" || p.key == "WFItemRangeEnd")) {
+			continue
+		}
+		var op = operands[i]
+		if ref, ok := op.value.(varValue); ok && ref.constant && ref.getAs == "" && ref.coerce == "" {
+			// A constant can be a sentinel tested by an enclosing guard.
+			// Do not propagate it into a branch that may never execute.
+			if guardedIndex(ref.value.(string)) {
+				continue
+			}
+		}
+		var n, known = constantNumber(op.kind, op.value)
+		if !known {
+			continue
+		}
+		if n < 1 {
+			lineIdx, lineCharIdx = op.line, op.column
+			parserError("List index starts at 1. Use 1 for the first item.")
+		}
+		// Apple may coerce fractional input. Only compare whole positions.
+		if n != math.Trunc(n) {
+			continue
+		}
+		switch p.key {
+		case "WFItemRangeStart":
+			start = n
+		case "WFItemRangeEnd":
+			end, last = n, op
+		}
+		if items, known := literalItems(list); known && n > float64(len(items)) {
+			lineIdx, lineCharIdx = op.line, op.column
+			parserError(fmt.Sprintf("List index %v exceeds the %d available items. Use an existing one-based index or add an item.", n, len(items)))
+		}
 	}
+	if end > 0 && start > end {
+		lineIdx, lineCharIdx = last.line, last.column
+		parserError("List index range ends before it starts.")
+	}
+}
+
+func guardedIndex(name string) bool {
+	for i := groupingIdx; i > 0; i-- {
+		var group = controlFlowGroups[i]
+		if group.groupType != Conditional {
+			continue
+		}
+		var tests []WFConditions
+		var otherwise bool
+		for _, t := range tokens[group.ifIndex:] {
+			if t.typeof != Conditional || t.ident != group.uuid {
+				continue
+			}
+			if c, ok := t.value.(WFConditions); ok {
+				tests = append(tests, c)
+			} else {
+				otherwise = true
+			}
+		}
+		for j, test := range tests {
+			// Earlier tests must be false to reach this branch. The last
+			// one must be true unless we are in the final Otherwise.
+			if result, known := numericCondition(test); known {
+				if result != (!otherwise && j == len(tests)-1) {
+					return true
+				}
+				continue
+			}
+			for _, c := range test.conditions {
+				for _, arg := range c.arguments {
+					if ref, ok := arg.value.(varValue); ok && ref.value == name {
+						return true
+					}
+				}
+			}
+		}
+	}
+	return false
 }
 
 func literalItems(list any) ([]any, bool) {
