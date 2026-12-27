@@ -29,6 +29,9 @@ func registerITorahActions() {
 			appIntent:          appIntent{name: appName, bundleIdentifier: a.Bundle, appIntentIdentifier: a.Intent, teamIdentifier: a.TeamIdentifier, requiresAppInstallation: a.RequiresAppInstallation},
 			outputType:         tokenType(a.Output),
 		}
+		if len(a.Params) != 0 {
+			def.parameters = make([]parameterDefinition, 0, len(a.Params))
+		}
 		for _, p := range a.Params {
 			def.parameters = append(def.parameters, parameterDefinition{
 				name: p.Name, key: p.Key, validType: tokenType(p.Type), optional: p.Optional,

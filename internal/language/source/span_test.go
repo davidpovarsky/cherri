@@ -1,7 +1,10 @@
 package source
 
 import (
+	"strings"
 	"testing"
+	"unicode/utf16"
+	"unicode/utf8"
 )
 
 func TestSourceFileOffsets(t *testing.T) {
@@ -46,5 +49,31 @@ func TestSourceFileOffsets(t *testing.T) {
 	lspPos := file.PositionFromLSP(2, 2) // Line 3 (0-based 2), character 2 (after 👋)
 	if lspPos.ByteOffset != byteStartLine3+4 {
 		t.Errorf("expected byte offset %d, got %d", byteStartLine3+4, lspPos.ByteOffset)
+	}
+}
+
+func TestLongLineCheckpointsMatchPrefixScan(t *testing.T) {
+	var content = strings.Repeat("שלום🍒a\xff", 80) + "\r\nshort\n" + strings.Repeat("🍒", 93)
+	var f = NewFile("doc", "", 1, content)
+	if len(f.checkpoints) == 0 {
+		t.Fatal("long line was not indexed")
+	}
+	for _, input := range []string{content, strings.ReplaceAll(content, "🍒", "abcd")} {
+		f.Content = input
+		for i := 0; i <= len(input); i++ {
+			var prefix = input[:i]
+			var line = prefix[strings.LastIndexByte(prefix, '\n')+1:]
+			var want = Position{
+				ByteOffset: i, Line: 1 + strings.Count(prefix, "\n"), Column: 1 + utf8.RuneCountInString(line),
+				UTF16Offset: len(utf16.Encode([]rune(prefix))), UTF16Column: 1 + len(utf16.Encode([]rune(line))),
+			}
+			if f.Content != content {
+				// Changing Content in place does not rebuild the existing line table.
+				want.UTF16Offset = f.lines[want.Line-1].UTF16Start + want.UTF16Column - 1
+			}
+			if got := f.PositionFromByteOffset(i); got != want {
+				t.Fatalf("byte %d: got %+v, want %+v", i, got, want)
+			}
+		}
 	}
 }
