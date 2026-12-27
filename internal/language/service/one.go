@@ -78,6 +78,11 @@ func (d *oneDocument) diagnostics(check OneChecker) []analysis.Diagnostic {
 				issues = d.facts().program.Diagnostics
 			}
 		}
+		if len(issues) == 0 {
+			for _, issue := range d.facts().program.Warnings {
+				d.issues = append(d.issues, analysis.Diagnostic{Severity: analysis.SeverityWarning, Code: issue.Code, Span: issue.Span, Message: issue.Message})
+			}
+		}
 		for _, issue := range issues {
 			d.issues = append(d.issues, analysis.Diagnostic{Severity: analysis.SeverityError, Code: issue.Code, Span: issue.Span, Message: issue.Message})
 		}

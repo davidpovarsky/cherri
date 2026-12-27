@@ -40,7 +40,7 @@ func TestLegacyInvalidSource(t *testing.T) {
 	} {
 		t.Run(tc.id, func(t *testing.T) {
 			switch tc.id {
-			case "B19/fallthrough", "B19/partial", "B19/loop", "B19/fake", "B19/nil", "B22/past", "B22/constant", "B22/call", "B22/position", "B23/partial":
+			case "B19/fallthrough", "B19/partial", "B19/loop", "B19/fake", "B19/nil", "B22/past", "B22/constant", "B22/call", "B22/position", "B23/partial", "B23/bare", "B23/unset", "B23/inline":
 				read := captureStdout(t)
 				workflow, err := compileLegacySourceToRawMapInMemory(tc.src + "\n")
 				msg := read()
@@ -188,7 +188,10 @@ rawAction("is.workflow.actions.output", @p)
 		t.Fatal(actions)
 	}
 	for _, src := range []string{`const d={"k":"{x}"}`, `@a=["{x}"]`, `rawAction("is.workflow.actions.output",{"WFOutput":"{x}"})`, `const d={"outer":[{"{x}":"value"}]}`} {
-		if _, err := compileLegacySourceToRawMapInMemory("#declare x\n" + src + "\n"); err == nil || !strings.Contains(err.Error(), "Assign @x") {
+		read := captureStdout(t)
+		workflow, err := compileLegacySourceToRawMapInMemory("#declare x\n" + src + "\n")
+		msg := read()
+		if err != nil || len(workflow) == 0 || !strings.Contains(msg, "Warning:") || !strings.Contains(msg, "Assign @x") {
 			t.Fatalf("%s: %v", src, err)
 		}
 	}

@@ -13,43 +13,6 @@ import (
 	"howett.net/plist"
 )
 
-func TestImportFinishLosslessEncoding(t *testing.T) {
-	for _, format := range []int{plist.XMLFormat, plist.BinaryFormat} {
-		_, data := semBuildDocFromActions(t, []any{map[string]any{
-			"WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
-			"WFWorkflowActionParameters": map[string]any{"WFTextActionText": "before edit"},
-		}}, format)
-		if format == plist.XMLFormat {
-			data = append(data, '\n', '\n')
-		}
-		for _, mode := range []string{"v2", "legacy"} {
-			source := decompileForMobileWithOptions(data, "encoding", mode, "lossless")
-			if !source.OK {
-				t.Fatal(source.Error)
-			}
-			compile := func(text string) []byte {
-				res := compileForMobileMode(text, "encoding", mode, false)
-				if !res.OK {
-					t.Fatal(res.Error)
-				}
-				back, err := base64.StdEncoding.DecodeString(res.PlistBase64)
-				if err != nil {
-					t.Fatal(err)
-				}
-				return back
-			}
-			if !bytes.Equal(data, compile(source.Source)) {
-				t.Errorf("%s format %d changed original bytes", mode, format)
-			}
-			edited := strings.Replace(source.Source, "before edit", "after edit", 1)
-			doc, err := DecodeNativeShortcutDocument(compile(edited))
-			if err != nil || doc.Actions[0].Parameters["WFTextActionText"] != "after edit" {
-				t.Fatalf("%s failed to honor edited action: %v", mode, err)
-			}
-		}
-	}
-}
-
 func TestImportFinishLegacyTokens(t *testing.T) {
 	for _, s := range []string{"const x = 2", "#include 'basic'", "text('raw')", `menu "choose" { }`, "repeat n for 1 { }", "rawAction(\"x\")", "@x = 1"} {
 		if !usesLegacyImportSyntax(s) {

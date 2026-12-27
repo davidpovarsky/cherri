@@ -26,6 +26,7 @@ type check struct {
 
 func Check(tree *s.Program) (p *Program) {
 	p = Bind(tree)
+	p.Imported = strings.HasPrefix(tree.File.Content, "// cherri-import-v1 ")
 	if len(p.Diagnostics) > 0 {
 		return
 	}

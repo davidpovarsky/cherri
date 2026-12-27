@@ -187,7 +187,7 @@ func (l *lowerer) control(n s.Node, result bool) val {
 	}
 	switch x := n.(type) {
 	case *s.If:
-		if v, known := l.known(x.Condition); known {
+		if v, known := l.known(x.Condition); known && !l.Imported {
 
 			if v {
 				return l.seq(x.Then.Body, result)

@@ -71,9 +71,34 @@ func (l *lowerer) native(x *s.Call, out bool) val {
 		l.fail(x, "Use this native value inside a wire map.")
 	}
 	id := a.Literal(x.Args[0].Value)
+	if l.Imported || len(l.Registry.LookupByIdentifier(id)) == 0 {
+		p := l.wireValue(x.Args[1].Value, "").(params)
+		u, _ := p["UUID"].(string)
+		if out && u == "" {
+			u = l.uuid()
+			p["UUID"] = u
+		}
+		target, ok := l.session.(interface {
+			EmitOneWire(string, map[string]any) error
+		})
+		if !ok {
+			l.fail(x, "Backend cannot preserve exact native rows.")
+		}
+		l.must(target.EmitOneWire(id, p))
+		l.lastAction = strings.TrimPrefix(id, "is.workflow.actions.")
+		l.lastID = u
+		if out {
+			return ref(b.RefActionResult, u)
+		}
+		return val{}
+	}
 	p := params{}
 	for _, pair := range x.Args[1].Value.(*s.Map).Pairs {
 		k := a.Literal(pair.Key)
+		if _, ok := pair.Value.(*s.Map); ok {
+			p[k] = l.wireValue(pair.Value, k)
+			continue
+		}
 		if v, ok := l.Literals[pair.Value]; ok {
 			p[k] = v
 			continue
@@ -106,4 +131,37 @@ func (l *lowerer) custom(d *s.Definition, args []val, out bool) val {
 		p[slot.WireKey] = wire(v)
 	}
 	return l.emitWire(spec.Action.AppleIdentifier, p, out)
+}
+
+func (l *lowerer) wireValue(n s.Node, key string) any {
+	switch x := n.(type) {
+	case *s.Map:
+		m := params{}
+		for _, p := range x.Pairs {
+			k := a.Literal(p.Key)
+			m[k] = l.wireValue(p.Value, k)
+		}
+		return m
+	case *s.List:
+		v := make([]any, len(x.Elements))
+		for i, item := range x.Elements {
+			v[i] = l.wireValue(item, "")
+		}
+		return v
+	case *s.Call:
+		if a.Name(x.Path) == "native.ref" {
+			v := l.expr(x.Args[0].Value)
+			if v.Ref == nil {
+				l.fail(x, "Reference a bound producer.")
+			}
+			if key == "OutputUUID" {
+				if v.Ref.Kind != b.RefActionResult || v.Ref.ProducerID == "" {
+					l.fail(x, "OutputUUID requires an action result.")
+				}
+				return v.Ref.ProducerID
+			}
+			return v
+		}
+	}
+	return l.Literals[n]
 }

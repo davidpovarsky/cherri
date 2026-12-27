@@ -35,6 +35,8 @@ type Call struct {
 	Slots  []int // source order -> parameter index
 }
 type Program struct {
+	Imported         bool
+	Warnings         []s.Diagnostic
 	DeclarationTypes map[s.Token]Type
 
 	Catalog     *schema.OneCatalog

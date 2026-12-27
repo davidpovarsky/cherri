@@ -60,7 +60,6 @@ type NativeActionRecord struct {
 
 // NativeShortcutDocument is the single shared native representation decoded by all import paths.
 type NativeShortcutDocument struct {
-	originalBytes        []byte
 	RawRoot              map[string]any
 	Header               map[string]any
 	HasActionsKey        bool
@@ -348,7 +347,6 @@ func DecodeNativeShortcutDocument(b []byte) (*NativeShortcutDocument, error) {
 	}
 
 	return &NativeShortcutDocument{
-		originalBytes:        bytes.Clone(b),
 		RawRoot:              deepClonePlistMap(raw),
 		Header:               header,
 		HasActionsKey:        hasActions,
@@ -936,50 +934,19 @@ func asSignedOrUnsignedInt(v any) (plistIntVal, bool) {
 	}
 }
 
-// Preserve noncanonical XML and binary object layout only in archival source.
-// The editable header and action rows remain the authority after any edit.
-func (doc *NativeShortcutDocument) losslessHeader(legacy bool) (string, error) {
+func (doc *NativeShortcutDocument) losslessHeader() (string, error) {
 	var header = doc.Header
 	if _, collision := header[importProvenanceKey]; collision {
 		return "", fmt.Errorf("reserved import provenance key in native header")
 	}
-	if len(doc.originalBytes) > 0 && doc.SourceFormat != "json" {
-		canonical, err := marshalPlistPreserving(doc.RawRoot, "\t")
-		if legacy || err != nil || !bytes.Equal(canonical, doc.originalBytes) {
-			header = deepClonePlistMap(header)
-			header[importProvenanceKey] = map[string]any{"OriginalPlist": doc.originalBytes}
-		}
-	}
 	return encodePlistValueToLiteral(header)
-}
-
-func marshalImportedWorkflow(payload any, indent string, header map[string]any) ([]byte, error) {
-	var encoded, err = marshalPlistPreserving(payload, indent)
-	if err != nil {
-		return nil, err
-	}
-	var provenance, _ = header[importProvenanceKey].(map[string]any)
-	var original, _ = provenance["OriginalPlist"].([]byte)
-	if len(original) == 0 {
-		return encoded, nil
-	}
-	// Compare the final typed trees, including UUIDs, envelopes, and key presence.
-	// Never treat a digest or an unvalidated byte string as proof of equality.
-	var saved, decodeErr = DecodeNativeShortcutDocument(original)
-	if decodeErr != nil || saved.SourceFormat == "json" {
-		return encoded, nil
-	}
-	if rebuilt, e := decodeShortcutRawMap(encoded); e == nil && plistValuesStrictlyEqual(saved.RawRoot, rebuilt) {
-		return original, nil
-	}
-	return encoded, nil
 }
 
 func RenderLosslessLegacySourceFromDocument(doc *NativeShortcutDocument) (string, error) {
 	if doc == nil {
 		return "", fmt.Errorf("nil NativeShortcutDocument")
 	}
-	headerLit, err := doc.losslessHeader(true)
+	headerLit, err := doc.losslessHeader()
 	if err != nil {
 		return "", fmt.Errorf("encode workflow header: %w", err)
 	}
@@ -1005,7 +972,7 @@ func RenderLosslessV2SourceFromDocument(doc *NativeShortcutDocument) (string, er
 	if doc == nil {
 		return "", fmt.Errorf("nil NativeShortcutDocument")
 	}
-	headerLit, err := doc.losslessHeader(false)
+	headerLit, err := doc.losslessHeader()
 	if err != nil {
 		return "", fmt.Errorf("encode workflow header: %w", err)
 	}

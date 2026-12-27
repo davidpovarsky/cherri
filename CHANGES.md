@@ -1,13 +1,38 @@
 # Changes
 
-## 2026-12-27 — Readable import and archival encoding
+## 2026-12-27 — Direct One import
+
+- The import CLI could only target the compatibility editions. Route explicit
+  `--edition=one` through the conversion writer with typed rows and verified
+  variant hints. Keep the V2 default, canonical argument roles, safe adjacent
+  inlining and original control boundaries.
+- Opaque actions could not participate in ordinary One code. Check nested wire
+  values and producer links, preserve typed plist values and warn for unknown
+  actions. Their results are AnyContent and the simulator labels device
+  placeholders unverified. Keep known-slot checks for handwritten code.
+- Imported identifiers, absent parameter maps, variable names, unknown fields
+  and headers need a stable owner. Bind a versioned sibling plist by digest.
+  Restore identities, per-link label presence and real-valued number slots
+  after lowering. Reject conflicting edits and require
+  both typed equality and the strict graph check before publishing source.
+  Keep action operands editable and never copy the input file into provenance.
+- Imported constants, branches and the end of a workflow must retain their
+  native steps. Scope preservation to imported programs and guard exact rows
+  against numeric comparison rewrites. Keep standalone One optimizations.
+
+## 2026-12-27 — Import fidelity and declared reads
+
+- Lossless source duplicated the original encoding. Keep one typed tree
+  across XML, binary and JSON, without retaining layout or object order.
+- Legacy declared reads can produce an empty value. Warn even at top level
+  and retain the existing V2 rules for uninitialized typed bindings.
+- Verify opaque V2 fallback spelling, payload and full typed tree in A17.
+
+## 2026-12-27 — Readable import
 
 - Identical files could produce different simulated device result types.
   Choose the first typed variant in the same deterministic order as the
   debugger name. Keep sampled values and the action registry unchanged.
-- Noncanonical XML and binary imports lost their original encoding. Keep
-  layout bytes in lossless provenance when needed. Reuse them only when
-  the final typed workflow still matches, so edits always win.
 - Semantic V2 wrote intermediate Legacy output before checking it. Keep
   that pass in memory and publish only verified source. Detect directives,
   constants and single quotes as tokens, leaving literal text untouched.

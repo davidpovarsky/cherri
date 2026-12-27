@@ -389,6 +389,10 @@ func (w *writer) call(x *s.CallExpr) string {
 		copy(values[1:move+1], values[:move])
 		values[0] = first
 	}
+	return renderCall(name, view, params, values, len(args) == 1 && args[0].Label != "")
+}
+
+func renderCall(name string, view *schema.OneAction, params []schema.ParameterSchema, values []string, namedList bool) string {
 	// Fold only an exact operation literal paired with a quantity. A
 	// dynamic operation or a different quantity must retain its source slots.
 	if view != nil && len(view.Operations) > 0 && len(values) == 3 {
@@ -406,7 +410,7 @@ func (w *writer) call(x *s.CallExpr) string {
 		}
 	}
 	if len(params) == 1 && params[0].Variadic {
-		if len(args) != 1 || args[0].Label == "" || !strings.HasPrefix(values[0], "[") {
+		if !namedList || len(values) == 0 || !strings.HasPrefix(values[0], "[") {
 			values = []string{"[" + strings.Join(values, ", ") + "]"}
 		}
 		if name == "list" {

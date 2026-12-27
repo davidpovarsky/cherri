@@ -1,5 +1,11 @@
 # Write a Shortcut in One
 
+Run `cherri import Morning.shortcut --edition=one` to write `Morning.cherri`. V2 is still the default.
+Keep the sibling `cherri-import-*.plist` with the source so identities and metadata survive.
+Use `cherri check Morning.cherri --edition=one` after edits. Rename bindings and their `native.ref` uses together.
+Unknown actions return `AnyContent`. Check warns and the simulator marks these steps unverified.
+For a single-file archive, add `--fidelity=lossless` to the import command.
+
 Ask once, give a blank answer a default and show the result.
 
 ```one

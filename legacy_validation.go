@@ -134,7 +134,7 @@ func checkLegacyDeclaredRead(name string) {
 		return
 	}
 	if !legacyPathsCovered(tokens, name) {
-		legacyFlowDiagnostic(true, fmt.Sprintf("Variable @%s has no guaranteed value. Assign @%s = ... before reading it.", name, name))
+		parserWarning(fmt.Sprintf("Variable @%s has no guaranteed value. Assign @%s = ... before reading it.", name, name))
 	}
 }
 

@@ -367,7 +367,7 @@ func compileForMobileDocumentWithOptions(src string, requestedName string, mode 
 			panic(mergeErr)
 		}
 	}
-	legacyBytes, encodingErr := marshalImportedWorkflow(payload, "\t", importedWorkflowHeader)
+	legacyBytes, encodingErr := marshalPlistPreserving(payload, "\t")
 	if encodingErr != nil {
 		panic(encodingErr)
 	}

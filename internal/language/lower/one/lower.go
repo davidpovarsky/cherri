@@ -97,7 +97,7 @@ func Lower(p *a.Program, session b.Session, uuid func() string) (diagnostics []s
 		}
 	}
 	// Even display actions can pass through a value to the caller.
-	if !p.Terminates && l.lastAction != "" && l.lastAction != "exit" && l.lastAction != "output" && l.lastAction != "nothing" {
+	if !p.Imported && !p.Terminates && l.lastAction != "" && l.lastAction != "exit" && l.lastAction != "output" && l.lastAction != "nothing" {
 		l.raw("nothing", nil, false)
 	}
 	return nil
@@ -417,6 +417,9 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 					l.fail(x.Name, "Use a scalar optional here. Collection slots need a separate presence discriminator.")
 				}
 				name := x.Name.Text + "-" + l.uuid()
+				if l.Imported {
+					name = x.Name.Text
+				}
 				if _, ok := l.presence[x.Name]; ok {
 					l.presence[x.Name] = "present-" + name
 					l.writePresence(x.Name, x.Value, v)

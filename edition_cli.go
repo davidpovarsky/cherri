@@ -80,7 +80,7 @@ func selectEdition(argv []string) (editionRequest, error) {
 		if !strings.HasPrefix(arg, "-") && r.path == "" {
 			if r.command == "" {
 				switch arg {
-				case "docs", "lsp", "check", "format", "fmt", "debug", "compile", "build", "migrate":
+				case "import", "docs", "lsp", "check", "format", "fmt", "debug", "compile", "build", "migrate":
 					r.command = arg
 				default:
 					if strings.HasSuffix(arg, ".cherri") {
@@ -99,7 +99,7 @@ func selectEdition(argv []string) (editionRequest, error) {
 	if !strings.HasSuffix(r.path, ".cherri") && len(flags) == 0 {
 		return r, nil
 	}
-	tool := r.command == "docs" || r.command == "lsp"
+	tool := r.command == "import" || r.command == "docs" || r.command == "lsp"
 	path := r.path
 	if tool {
 		path = ""
@@ -197,6 +197,8 @@ func runOriginal(r editionRequest) bool {
 
 func (r editionRequest) runOne() error {
 	switch r.command {
+	case "import":
+		return runImportCommand("one", r.argv[1:])
 	case "docs":
 		if len(r.argv) != 2 {
 			return fmt.Errorf("Use cherri docs ACTION --edition=one")
@@ -265,13 +267,17 @@ func (r editionRequest) runOne() error {
 			stage = issues[0].Stage
 		}
 	}
+	var warnings []one.Diagnostic
+	if r.command == "check" && len(issues) == 0 && strings.Contains(string(data), "native") {
+		warnings = oneanalysis.Check(tree).Warnings
+	}
 	if r.command == "check" && slices.Contains(r.argv, "--json") {
 		var response = struct {
 			Edition     edition.ID       `json:"edition"`
 			Stage       string           `json:"stage"`
 			Valid       bool             `json:"valid"`
 			Diagnostics []one.Diagnostic `json:"diagnostics"`
-		}{r.id, stage, len(issues) == 0, append([]one.Diagnostic{}, issues...)}
+		}{r.id, stage, len(issues) == 0, append(append([]one.Diagnostic{}, issues...), warnings...)}
 		if err := json.NewEncoder(os.Stdout).Encode(response); err != nil {
 			return err
 		}
@@ -288,6 +294,9 @@ func (r editionRequest) runOne() error {
 	}
 	switch r.command {
 	case "check":
+		for _, d := range warnings {
+			fmt.Fprintf(os.Stderr, "Warning [%s] %s\n", d.Code, d.Message)
+		}
 		fmt.Println("One check OK")
 		return nil
 	case "build", "compile":

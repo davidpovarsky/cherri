@@ -70,6 +70,9 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		}
 		return val{Kind: b.ValRawNative, RawNativeVal: color}
 	case "number":
+		if l.Imported {
+			return l.raw("number", params{"WFNumberActionNumber": wire(num(l.Literals[x].(float64)))}, true)
+		}
 		return num(l.Literals[x].(float64))
 	case "Ask":
 		return l.raw("ask", params{"WFAskActionPrompt": wire(arg(0)), "WFInputType": l.Types[x].Name}, true)

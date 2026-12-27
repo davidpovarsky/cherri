@@ -105,6 +105,9 @@ func (e *engine) perform(action Action, f *frame) ([]Value, error) {
 
 func (e *engine) onDevice(action Action, f *frame) ([]Value, error) {
 	e.source = sourceDevice
+	if e.catalog == nil || !e.catalog.Known(action.Identifier) {
+		e.note = "Unverified native action. Check its behavior on a device."
+	}
 	if e.program.generated[action.Index] {
 		e.devices[action.Index] = true
 	}

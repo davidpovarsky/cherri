@@ -205,73 +205,9 @@ func HandleLanguageV2CLI() bool {
 
 	// 0b. import <file> [--output <out>] [--unsigned]
 	if len(os.Args) > 1 && os.Args[1] == "import" {
-		var importPath string
-		var outPath string
-		var planJSONPath string
-		mode := "v2"
-		fidelity := "lossless"
-		for i := 2; i < len(os.Args); i++ {
-			arg := os.Args[i]
-			if strings.HasPrefix(arg, "--output=") {
-				outPath = strings.TrimPrefix(arg, "--output=")
-			} else if arg == "-o" || arg == "--output" {
-				if i+1 < len(os.Args) {
-					outPath = os.Args[i+1]
-					i++
-				}
-			} else if arg == "--plan-json" {
-				if i+1 < len(os.Args) {
-					planJSONPath = os.Args[i+1]
-					i++
-				}
-			} else if strings.HasPrefix(arg, "--plan-json=") {
-				planJSONPath = strings.TrimPrefix(arg, "--plan-json=")
-			} else if arg == "--legacy" {
-				mode = "legacy"
-			} else if arg == "--mode" {
-				if i+1 < len(os.Args) {
-					mode = os.Args[i+1]
-					i++
-				}
-			} else if strings.HasPrefix(arg, "--mode=") {
-				mode = strings.TrimPrefix(arg, "--mode=")
-			} else if arg == "--fidelity" || arg == "--import-fidelity" {
-				if i+1 < len(os.Args) {
-					fidelity = os.Args[i+1]
-					i++
-				}
-			} else if strings.HasPrefix(arg, "--fidelity=") {
-				fidelity = strings.TrimPrefix(arg, "--fidelity=")
-			} else if strings.HasPrefix(arg, "--import-fidelity=") {
-				fidelity = strings.TrimPrefix(arg, "--import-fidelity=")
-			} else if !strings.HasPrefix(arg, "-") && importPath == "" {
-				importPath = arg
-			}
-		}
-		if importPath == "" {
-			fmt.Fprintf(os.Stderr, "Usage: cherri import <file.shortcut> [--output <path>] [--mode legacy|v2] [--fidelity lossless|hybrid|semantic]\n")
+		if err := runImportCommand("v2", os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
-		}
-		res, err := ExecuteImportPipeline(ImportOptions{
-			InputPath:  importPath,
-			OutputPath: outPath,
-			Mode:       mode,
-			Fidelity:   fidelity,
-		})
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "import error: %v\n", err)
-			os.Exit(1)
-		}
-		if planJSONPath != "" && res != nil && res.Plan != nil {
-			pb, mErr := json.MarshalIndent(res.Plan, "", "  ")
-			if mErr != nil {
-				fmt.Fprintf(os.Stderr, "marshal plan json: %v\n", mErr)
-				os.Exit(1)
-			}
-			if wErr := os.WriteFile(planJSONPath, pb, 0644); wErr != nil {
-				fmt.Fprintf(os.Stderr, "write plan json: %v\n", wErr)
-				os.Exit(1)
-			}
 		}
 		return true
 	}
@@ -543,5 +479,83 @@ func atomicWriteFile(filePath string, data []byte, perm os.FileMode) error {
 		return fmt.Errorf("failed to atomically rename %s to %s: %w", tmpPath, filePath, err)
 	}
 	tmpPath = ""
+	return nil
+}
+
+func runImportCommand(selected string, argv []string) error {
+	var importPath string
+	var outPath string
+	var planJSONPath string
+	mode := selected
+	fidelity := "lossless"
+	if selected == "one" {
+		fidelity = "semantic"
+	}
+	for i := 0; i < len(argv); i++ {
+		arg := argv[i]
+		if strings.HasPrefix(arg, "--output=") {
+			outPath = strings.TrimPrefix(arg, "--output=")
+		} else if arg == "-o" || arg == "--output" {
+			if i+1 < len(argv) {
+				outPath = argv[i+1]
+				i++
+			}
+		} else if arg == "--plan-json" {
+			if i+1 < len(argv) {
+				planJSONPath = argv[i+1]
+				i++
+			}
+		} else if strings.HasPrefix(arg, "--plan-json=") {
+			planJSONPath = strings.TrimPrefix(arg, "--plan-json=")
+		} else if arg == "--legacy" {
+			mode = "legacy"
+		} else if arg == "--mode" {
+			if i+1 < len(argv) {
+				mode = argv[i+1]
+				i++
+			}
+		} else if strings.HasPrefix(arg, "--mode=") {
+			mode = strings.TrimPrefix(arg, "--mode=")
+		} else if arg == "--fidelity" || arg == "--import-fidelity" {
+			if i+1 < len(argv) {
+				fidelity = argv[i+1]
+				i++
+			}
+		} else if strings.HasPrefix(arg, "--fidelity=") {
+			fidelity = strings.TrimPrefix(arg, "--fidelity=")
+		} else if strings.HasPrefix(arg, "--import-fidelity=") {
+			fidelity = strings.TrimPrefix(arg, "--import-fidelity=")
+		} else if !strings.HasPrefix(arg, "-") && importPath == "" {
+			importPath = arg
+		}
+	}
+	if importPath == "" {
+		fmt.Fprintf(os.Stderr, "Usage: cherri import <file.shortcut> [--output <path>] [--mode legacy|v2 | --edition=one] [--fidelity lossless|hybrid|semantic]\n")
+		os.Exit(1)
+	}
+	if mode != selected && selected == "one" || mode == "one" && selected != "one" {
+		return fmt.Errorf("select One with --edition=one only")
+	}
+	res, err := ExecuteImportPipeline(ImportOptions{
+		InputPath:  importPath,
+		OutputPath: outPath,
+		Mode:       mode,
+		Fidelity:   fidelity,
+	})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "import error: %v\n", err)
+		os.Exit(1)
+	}
+	if planJSONPath != "" && res != nil && res.Plan != nil {
+		pb, mErr := json.MarshalIndent(res.Plan, "", "  ")
+		if mErr != nil {
+			fmt.Fprintf(os.Stderr, "marshal plan json: %v\n", mErr)
+			os.Exit(1)
+		}
+		if wErr := os.WriteFile(planJSONPath, pb, 0644); wErr != nil {
+			fmt.Fprintf(os.Stderr, "write plan json: %v\n", wErr)
+			os.Exit(1)
+		}
+	}
 	return nil
 }

@@ -317,12 +317,35 @@ func (c *check) checkOutput(n s.Node, t Type) {
 
 func (c *check) native(x *s.Call, statement bool) Type {
 	id := Literal(x.Args[0].Value)
+	if strings.TrimSpace(id) == "" {
+		fail(x, "WIRE", "Supply a nonempty identifier.")
+	}
+	unknown := len(c.Registry.LookupByIdentifier(id)) == 0
+	if unknown {
+		c.Warnings = append(c.Warnings, s.Diagnostic{Stage: "analysis", Code: "W_ONE_UNVERIFIED", Span: x.Span, Message: "Unknown native action " + id + " needs device verification."})
+	}
+	if c.Imported || unknown {
+		if c.Imported {
+			for _, pair := range x.Args[1].Value.(*s.Map).Pairs {
+				switch Literal(pair.Key) {
+				case "UUID", "GroupingIdentifier", "CustomOutputName":
+					fail(pair.Key, "WIRE", "Import identities belong to the sidecar.")
+				}
+			}
+		}
+		c.checkWire(x.Args[1].Value)
+		if statement {
+			return typ("Void")
+		}
+		return typ("AnyContent")
+	}
 	action := c.variant(id, x.Path)
 	m, ok := x.Args[1].Value.(*s.Map)
 	if !ok {
 		fail(x.Args[1].Value, "WIRE", "Supply a wire map for parameters.")
 	}
 	seen := map[string]bool{}
+slots:
 	for _, pair := range m.Pairs {
 		key := Literal(pair.Key)
 		if seen[key] {
@@ -330,11 +353,19 @@ func (c *check) native(x *s.Call, statement bool) Type {
 		}
 		seen[key] = true
 		p := slot(action, key, pair.Key)
+		if envelope, ok := pair.Value.(*s.Map); ok && !p.Literal {
+			for _, field := range envelope.Pairs {
+				if Literal(field.Key) == "WFSerializationType" {
+					c.checkWire(envelope)
+					continue slots
+				}
+			}
+		}
 		if call, ok := pair.Value.(*s.Call); ok {
 			switch Name(call.Path) {
 			case "native.plist":
 				_, v := decode(call.Args[0].Value)
-				if !c.literalSlot(p, v) {
+				if hidesRef(v) || !c.literalSlot(p, v) {
 					fail(call, "WIRE", "Use a value compatible with %s.", p.Codec)
 				}
 				c.Literals[call] = v
@@ -350,7 +381,7 @@ func (c *check) native(x *s.Call, statement bool) Type {
 			c.argument(pair.Value, p)
 		} else {
 			v := constant(pair.Value)
-			if !c.literalSlot(p, v) {
+			if hidesRef(v) || !c.literalSlot(p, v) {
 				fail(pair.Value, "WIRE", "Use a value compatible with %s.", p.Codec)
 			}
 			c.Literals[pair.Value] = v
@@ -368,4 +399,70 @@ func (c *check) native(x *s.Call, statement bool) Type {
 		fail(x, "WIRE", "Only bind a known native output.")
 	}
 	return typ(action.OutputTypeName)
+}
+
+// Walk the wire tree in source order. A plist blob cannot hide an unbound
+// producer from the dominance checks used by native.ref.
+func (c *check) checkWire(n s.Node) {
+	switch x := n.(type) {
+	case *s.Map:
+		seen := map[string]bool{}
+		for _, p := range x.Pairs {
+			k := Literal(p.Key)
+			if seen[k] {
+				fail(p.Key, "WIRE", "Duplicate wire key %s.", k)
+			}
+			seen[k] = true
+			if k == "OutputUUID" {
+				call, ok := p.Value.(*s.Call)
+				if !ok || Name(call.Path) != "native.ref" {
+					fail(p.Value, "WIRE", "Use native.ref for OutputUUID.")
+				}
+			}
+			c.checkWire(p.Value)
+		}
+	case *s.List:
+		for _, v := range x.Elements {
+			c.checkWire(v)
+		}
+	case *s.Call:
+		switch Name(x.Path) {
+		case "native.ref":
+			if _, ok := x.Args[0].Value.(*s.Path); !ok {
+				fail(n, "WIRE", "Use a dominating producer.")
+			}
+			c.expr(x.Args[0].Value, Type{})
+		case "native.plist":
+			_, v := decode(x.Args[0].Value)
+			if hidesRef(v) {
+				fail(n, "WIRE", "Expose action references with native.ref.")
+			}
+			c.Literals[n] = v
+		default:
+			fail(n, "WIRE", "Use a plist constant or native.ref.")
+		}
+	default:
+		v := constant(n)
+		if v == nil {
+			fail(n, "WIRE", "A plist cannot contain none.")
+		}
+		c.Literals[n] = v
+	}
+}
+func hidesRef(v any) bool {
+	switch x := v.(type) {
+	case map[string]any:
+		for k, z := range x {
+			if k == "OutputUUID" || hidesRef(z) {
+				return true
+			}
+		}
+	case []any:
+		for _, z := range x {
+			if hidesRef(z) {
+				return true
+			}
+		}
+	}
+	return false
 }

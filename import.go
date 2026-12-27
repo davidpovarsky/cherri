@@ -25,7 +25,7 @@ var importPath string
 type ImportOptions struct {
 	InputPath  string
 	OutputPath string
-	Mode       string // "legacy" or "v2"
+	Mode       string // "legacy", "v2" or "one"
 	Fidelity   string // "lossless", "hybrid", or "semantic"
 }
 
@@ -44,11 +44,14 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	if mode == "" {
 		mode = "v2"
 	}
-	if mode != "legacy" && mode != "v2" {
-		return nil, fmt.Errorf("invalid import mode %q: expected 'legacy' or 'v2'", opts.Mode)
+	if mode != "legacy" && mode != "v2" && mode != "one" {
+		return nil, fmt.Errorf("invalid import mode %q: expected 'legacy', 'v2' or 'one'", opts.Mode)
 	}
 
 	fidelity := strings.ToLower(strings.TrimSpace(opts.Fidelity))
+	if fidelity == "" && mode == "one" {
+		fidelity = "semantic"
+	}
 	if fidelity == "" {
 		fidelity = "lossless"
 	}
@@ -96,8 +99,25 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	resolvedOut := opts.OutputPath
 	if resolvedOut == "" {
 		resolvedOut = getOutputPath(basename + ".cherri")
+		if mode == "one" {
+			resolvedOut = strings.TrimSuffix(opts.InputPath, filepath.Ext(opts.InputPath)) + ".cherri"
+		}
 	}
 
+	if mode == "one" {
+		input, err := filepath.Abs(opts.InputPath)
+		if err != nil {
+			return nil, err
+		}
+		target, err := filepath.Abs(resolvedOut)
+		if err != nil {
+			return nil, err
+		}
+		if input == target {
+			return nil, fmt.Errorf("choose a One output path distinct from the input")
+		}
+		return importOne(doc, resolvedOut, fidelity)
+	}
 	if fidelity == "lossless" {
 		outputPath = resolvedOut
 		var legacySrc string

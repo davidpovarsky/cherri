@@ -692,17 +692,21 @@ func TestP10R2_A17_RawActionFallbackLossless(t *testing.T) {
 	docOrig := loadRoundTripDocument(t, plist)
 
 	decomp := r.decompileShortcut("a17_test", plist)
-	if !strings.Contains(decomp, "rawAction(\"is.workflow.actions.filter.files\"") {
-		t.Fatalf("A17 failure: decompiled output did not use rawAction fallback:\n%s", decomp)
+	if !strings.Contains(decomp, "native.action(\"is.workflow.actions.filter.files\"") {
+		t.Fatalf("A17 failure: decompiled output did not use native.action fallback:\n%s", decomp)
 	}
 	if !strings.Contains(decomp, "WFUnknownCustomSerializedType") {
-		t.Fatalf("A17 failure: custom serialization was lost in rawAction:\n%s", decomp)
+		t.Fatalf("A17 failure: custom serialization was lost in native.action:\n%s", decomp)
 	}
 
 	// Recompile and verify structural equivalence
 	recompiledPlist := r.compileSource("a17_recompiled", decomp)
 	docRecompiled := loadRoundTripDocument(t, recompiledPlist)
 	assertActionsStructurallyEqual(t, docOrig, docRecompiled)
+	value, _ := findActionParams(docRecompiled, "is.workflow.actions.filter.files")["WFContentItemFilter"].(map[string]any)
+	if value["CustomData"] != "payload_123" || value["WFSerializationType"] != "WFUnknownCustomSerializedType" || !plistValuesStrictlyEqual(docOrig, docRecompiled) {
+		t.Fatal("opaque typed tree changed")
+	}
 }
 
 // A18: Fake firstForkCommit from a future/unrelated SHA breaks provenance validator.

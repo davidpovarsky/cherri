@@ -98,7 +98,7 @@ func writeShortcut(path string, debug string) error {
 	if args.Using("debug") {
 		indent = "\t"
 	}
-	var encodedBytes, encodingErr = marshalImportedWorkflow(payload, indent, importedWorkflowHeader)
+	var encodedBytes, encodingErr = marshalPlistPreserving(payload, indent)
 	if encodingErr != nil {
 		return fmt.Errorf("plist encoding error: %w", encodingErr)
 	}

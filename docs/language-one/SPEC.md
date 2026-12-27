@@ -243,10 +243,11 @@ show(note())
 
 Exact escapes keep opaque payloads and provenance separate from ordinary maps.
 
-- native.action("full.id", parameters: wireMap) preserves one action. Validate keys, dependencies, codecs and typed slots. Omit unsupplied parameters. No none or null plist values. Bind only known outputs. Never infer safety for unknown effects or identities.
+- native.action("full.id", parameters: wireMap) preserves one action. Validate keys, dependencies, codecs and typed slots. Omit unsupplied parameters. No none or null plist values. An opaque action result has type AnyContent. An unknown identifier yields a check warning and an unverified simulator step. Never infer safety for unknown effects or identities.
 - native.plist("base64") decodes one typed binary plist with the existing exact codec. Preserve integer versus real, date, data, strings, arrays, maps and Booleans. Reject malformed, duplicate, truncated, trailing or unsupported data and references. native.ref(name) links a resolved dominating producer in a supported slot. Preserve transformations, kind, UUIDs and ranges or keep the region opaque.
 - native.workflow("base64") alone in a file preserves a typed unsigned workflow. Check resource limits, structure and reference graph. Bind hybrid regions to a versioned sidecar with raw fields, UUIDs, header and source hashes. Reject stale or conflicting edits. Require recursive typed equality of the entire unchanged tree including order and identities. Verify readable region inputs, outputs and effects. Enlarge opaque regions until equality holds or fail.
-- An unknown but structurally valid import can be archived and re-exported exactly. It cannot become a verified executable or be auto-run until the target contract is known. Semantic import is explicitly requested, marked non-exact and checked as authored source. Never use a native escape to suppress an authored error.
+- An unknown but structurally valid import can be archived and re-exported exactly. Simulated placeholders do not verify device behavior. Never use a native escape to suppress an authored error.
+- `import FILE --edition=one` projects the verified native plan through the conversion writer. Rebuild before writing and compare the complete typed tree and strict graph. A leading `// cherri-import-v1 DIGEST` comment binds the source to a sibling `cherri-import-DIGEST.plist` by SHA-256. Keep ordinary arguments and exact parameter values in source. The sidecar records the source hash, header, action identities, wire representation and unknown envelope fields. Reject missing sidecars, ambiguous insertions and conflicting metadata. The lossless option uses a standalone archive.
 
 ## Failure, size and proof obligations
 
