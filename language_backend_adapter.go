@@ -16,6 +16,7 @@ import (
 )
 
 type CanonicalBackendSession struct {
+	preserveEmptySurfaces    bool // One has no implicit launch surfaces.
 	assetEntryDocument       string
 	assetCache               *assets.Cache
 	assetScope               *assets.Scope
@@ -1208,10 +1209,10 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	// whenever an action explicitly owns that distinction.
 	if s.hasRawWorkflow || len(s.rawWorkflow) > 0 || len(s.exactActionParams) > 0 {
 		if !s.rawWorkflowExact {
-			if len(s.shortcut.WFWorkflowTypes) == 0 {
+			if len(s.shortcut.WFWorkflowTypes) == 0 && !s.preserveEmptySurfaces {
 				s.shortcut.WFWorkflowTypes = schema.DefaultWorkflowTypes()
 			}
-			if len(s.shortcut.WFWorkflowInputContentItemClasses) == 0 {
+			if len(s.shortcut.WFWorkflowInputContentItemClasses) == 0 && !s.preserveEmptySurfaces {
 				s.shortcut.WFWorkflowInputContentItemClasses = schema.DefaultInputContentItemClasses()
 			}
 		}
@@ -1228,10 +1229,10 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 		}
 		payload = merged
 	} else {
-		if len(s.shortcut.WFWorkflowTypes) == 0 {
+		if len(s.shortcut.WFWorkflowTypes) == 0 && !s.preserveEmptySurfaces {
 			s.shortcut.WFWorkflowTypes = schema.DefaultWorkflowTypes()
 		}
-		if len(s.shortcut.WFWorkflowInputContentItemClasses) == 0 {
+		if len(s.shortcut.WFWorkflowInputContentItemClasses) == 0 && !s.preserveEmptySurfaces {
 			s.shortcut.WFWorkflowInputContentItemClasses = schema.DefaultInputContentItemClasses()
 		}
 		payload = s.shortcut

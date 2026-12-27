@@ -25,6 +25,7 @@ type Catalog interface {
 
 // Scenario describes one run: what the Shortcut receives and what is expected.
 type Scenario struct {
+	CancelAt  string                     `json:"cancelAt,omitempty"` // Exact Ask or Menu prompt.
 	Name      string                     `json:"name,omitempty"`
 	Input     json.RawMessage            `json:"input,omitempty"`
 	Clipboard json.RawMessage            `json:"clipboard,omitempty"`
@@ -83,6 +84,7 @@ type Report struct {
 }
 
 type Run struct {
+	Cancelled  bool      `json:"cancelled,omitempty"`
 	Name       string    `json:"name"`
 	Automatic  bool      `json:"automatic,omitempty"`
 	OK         bool      `json:"ok"`
@@ -240,7 +242,7 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 			}
 			add(finding)
 		}
-		var run = Run{Name: item.scenario.Name, Automatic: item.automatic, Output: preview(e.output), Shown: e.shown, Effects: e.effects}
+		var run = Run{Cancelled: e.cancelled, Name: item.scenario.Name, Automatic: item.automatic, Output: preview(e.output), Shown: e.shown, Effects: e.effects}
 		if len(run.Shown) > 60 {
 			run.Shown = append(run.Shown[:60:60], fmt.Sprintf("… and %d more", len(e.shown)-60))
 		}
@@ -252,6 +254,9 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 			run.Effects[index].Action++
 		}
 		run.Failures = e.expectations(failed)
+		if item.scenario.CancelAt != "" && !e.cancelled && !item.automatic {
+			run.Failures = append(run.Failures, "The requested cancellation prompt was not reached.")
+		}
 		if item.automatic == false {
 			for index, mock := range item.scenario.Mocks {
 				if !e.usedMocks[index] {
@@ -260,7 +265,7 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 			}
 		}
 		run.OK = len(run.Failures) == 0 && (!failed || item.scenario.Expect != nil && item.scenario.Expect.Fails)
-		if options.Apple != nil && len(item.forced) == 0 {
+		if options.Apple != nil && len(item.forced) == 0 && !e.cancelled {
 			run.Apple = e.runOnApple(options.Apple, options.Plist, func(finding Finding) {
 				finding.Scenario = item.scenario.Name
 				failed = failed || finding.Severity == SeverityError
