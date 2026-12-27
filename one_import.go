@@ -136,6 +136,9 @@ func importOne(doc *NativeShortcutDocument, path, fidelity string, strict bool) 
 			if err != nil {
 				return refuse(0, err.Error())
 			}
+			// ExecuteImportPipeline already warned about the input. Do not
+			// diagnose speculative drafts while retrying the projection.
+			verified.verifying = true
 		}
 		tree := a.Parse(source.NewFile(source.DocumentID(path), path, 1, d.Text))
 		data, _, issues := compileOneLayout(tree, BuildProfileRelease, verified)

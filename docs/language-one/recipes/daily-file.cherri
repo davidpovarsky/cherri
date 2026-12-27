@@ -1,0 +1,5 @@
+// Name a file with the local day in the device time zone.
+const stamp = formatDate(currentDate(), dateFormat: .custom, customDateFormat: "yyyy-MM-dd")
+const entry = Ask("Entry")
+saveFile(entry, to: "log-{stamp}.txt")
+output(stamp)

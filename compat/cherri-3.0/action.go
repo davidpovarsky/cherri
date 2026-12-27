@@ -355,7 +355,7 @@ func checkInfiniteArgs(startIdx int) {
 			continue
 		}
 		if arg.valueType == Nil && !currentAction.definition.parameters[startIdx].optional {
-			parserError("Missing required repeated argument")
+			checkNilInput(currentAction.identifier, "Missing required repeated argument")
 		}
 		checkArg(&currentAction.definition.parameters[startIdx], &arg)
 	}
@@ -389,7 +389,11 @@ func checkRequiredArgs() {
 			default:
 				suffix = "th"
 			}
-			parserError(fmt.Sprintf("Missing required %d%s argument '%s'.\n%s", argIndex, suffix, param.name, generateActionDefinition(param, true)))
+			missing := fmt.Sprintf("Missing required %d%s argument '%s'.", argIndex, suffix, param.name)
+			if i >= len(currentAction.arguments) {
+				parserError(missing + "\n" + generateActionDefinition(param, true))
+			}
+			checkNilInput(currentAction.identifier, missing)
 		}
 	}
 }

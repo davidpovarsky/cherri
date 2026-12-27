@@ -189,6 +189,9 @@ func HandleLanguageV2CLI() bool {
 			fmt.Fprintf(os.Stderr, "Signing error: %v\n", err)
 			os.Exit(1)
 		}
+		if content, readErr := os.ReadFile(sourcePath); readErr == nil {
+			reportInstalledName(declaredShortcutName(sourcePath, string(content)), outPath)
+		}
 		if manifestOutPath != "" {
 			mb, mErr := json.MarshalIndent(manifest, "", "  ")
 			if mErr != nil {

@@ -1,0 +1,6 @@
+// Make a contact sheet from a list of dictionaries.
+const people = [{"name": "Lia", "desk": "A1"}, {"name": "Nir", "desk": "B2"}]
+const lines = for person in people {
+    yield "{person["name"]} at {person["desk"]}"
+}
+output(combineText(lines, separator: " / "))

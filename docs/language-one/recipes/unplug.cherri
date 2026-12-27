@@ -1,0 +1,5 @@
+// Remind the user to take the cable when unplugging.
+shortcut "Cable check" {
+    trigger charging(event: .disconnect)
+}
+showNotification("Take the cable")

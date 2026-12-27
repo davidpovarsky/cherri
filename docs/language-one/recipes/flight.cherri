@@ -1,0 +1,7 @@
+// Extract a gate from a pasted JSON object.
+const flight = getDictionary(Ask("Flight JSON"))
+const gate = flight["gate"]
+if present(gate) {
+    output("Gate {getText(gate)}")
+}
+output("Gate pending")

@@ -1,0 +1,7 @@
+// Count units across stock records.
+const bins = [{"part": "bolt", "units": 9}, {"part": "pin", "units": 11}]
+var units = 0
+for bin in bins {
+    units += bin["units"]
+}
+output(units)

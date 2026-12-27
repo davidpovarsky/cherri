@@ -1,0 +1,8 @@
+// Read a status object and report an API error instead of the title.
+const reply = getDictionary(getContentsOfURL("https://example.org/status.json"))
+const error = reply["error"]
+if present(error) {
+    output("Service error: {getText(error)}")
+}
+const title = reply["title"]
+output(present(title) ? getText(title) : "Missing title")

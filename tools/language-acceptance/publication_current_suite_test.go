@@ -215,6 +215,14 @@ func TestPublicationCurrentSuiteIdentityAndOriginals(t *testing.T) {
 			row.SourceSHA = strings.Repeat("b", 40)
 			f.in.Expected.Runs["build"] = row
 		}},
+		{"workflow missing Inspector inputs", "WORKFLOW_PROTOCOL", func(t *testing.T, f *publicationCurrentFixture) {
+			source := f.in.Expected.Sources["implementation"]
+			source.SHA = finalProvenanceTestGit(t, f.in.Manifest.SourceDirectories["implementation"], "rev-parse", "52410e5b^")
+			f.in.Expected.Sources["implementation"] = source
+			run := f.in.Expected.Runs["build"]
+			run.SourceSHA = source.SHA
+			f.in.Expected.Runs["build"] = run
+		}},
 		{"ambiguous selected sanitizer", "SANITIZER_JOIN", func(t *testing.T, f *publicationCurrentFixture) { f.expected.Sanitizer.SuiteStep = 99 }},
 		{"wrong original job attempt", "CI_JOB_SOURCE_OR_ATTEMPT", func(t *testing.T, f *publicationCurrentFixture) {
 			f.changeOriginal(t, "jobs", func(row map[string]any) { finalProvenanceArray(row, "jobs")[0].(map[string]any)["run_attempt"] = 2 })

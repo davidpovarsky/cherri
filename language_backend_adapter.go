@@ -27,6 +27,8 @@ type CanonicalBackendSession struct {
 	rawWorkflow              map[string]any
 	hasRawWorkflow           bool
 	rawWorkflowExact         bool
+	deferOneComparisons      bool
+	verifyingImport          bool
 	exactActionParams        map[int]bool
 	buildProfile             BuildProfile
 	nativeActionResults      map[string]*nativeActionResultBinding
@@ -1193,16 +1195,15 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	scopeDebugLoopVariables(withEvents)
 	s.shortcut.WFWorkflowActions = withEvents
 	s.exactActionParams = debugReindexExactActions(s.exactActionParams, positions)
-	matchesImported := importedConditionMatches(s.rawWorkflow, s.shortcut.WFWorkflowActions)
 	// After the debug events, whose own conditions need the same conversion.
-	convertNumericConditions(s.shortcut.WFWorkflowActions, func(index int) bool {
-		// A saved workflow can itself contain macro-generated names. Its
-		// exact native rows already encode the original comparison behavior.
-		if _, exact := s.exactActionParams[index]; s.rawWorkflowExact && (exact || matchesImported != nil && matchesImported(index)) {
-			return true
+	// One imports compare restored references and scalar encodings in layout.restore.
+	if !s.deferOneComparisons {
+		actions := s.shortcut.WFWorkflowActions
+		preserve := comparisonPreserver(actions, s.exactActionParams, s.rawWorkflow)
+		if err := applyComparisons(actions, preserve, s.verifyingImport); err != nil {
+			return nil, err
 		}
-		return nativeCondition(s.shortcut.WFWorkflowActions, s.exactActionParams, index)
-	})
+	}
 	if err := s.finalizeImportQuestions(); err != nil {
 		return nil, err
 	}

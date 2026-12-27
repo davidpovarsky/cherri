@@ -247,7 +247,7 @@ func decompileSource(b []byte, writeSource bool) (preservedWorkflow bool) {
 	decompileIcon()
 	rawDocument, documentErr := DecodeNativeShortcutDocument(b)
 	handle(documentErr)
-	preservedWorkflow = semanticTextWorkflowNeedsPreservation(rawDocument)
+	preservedWorkflow = nativeComparisonProblems(rawDocument, false) || semanticTextWorkflowNeedsPreservation(rawDocument)
 	if preservedWorkflow {
 		src, renderErr := RenderLosslessLegacySourceFromDocument(rawDocument)
 		handle(renderErr)

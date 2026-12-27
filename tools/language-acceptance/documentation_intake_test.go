@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -57,6 +58,10 @@ func documentationModelWrite(t *testing.T, name string, data []byte) {
 	}
 }
 
+func appMarkdown(data []byte) []byte {
+	return append([]byte("# Compiler documentation\n"), bytes.SplitN(data, []byte("---\n"), 3)[2]...)
+}
+
 func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 	t.Helper()
 	if python := os.Getenv("CHERRI_TEST_PYTHON"); python != "" {
@@ -94,7 +99,7 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 	documentationModelGit(t, source, "remote", "add", "origin", pins.CompilerRepo)
 	documentationModelGit(t, docs, "remote", "add", "origin", pins.DocsRepo)
 	var sources []documentationSourceFile
-	var sourceBytes = make(map[string][]byte)
+	var appHashes = make(map[string]string)
 	var docBytes = make(map[string][]byte)
 	for i, name := range documentationSourcePaths {
 		var markdown = "---\ntitle: Synthetic current documentation\n---\n\n# Current documentation\n\nSynthetic current prose.\n"
@@ -115,7 +120,11 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 		var data = []byte(markdown)
 		documentationModelWrite(t, filepath.Join(docs, filepath.FromSlash(name)), data)
 		sources = append(sources, documentationSourceFile{Path: name, SHA256: nativeEncodingDigest(data)})
-		sourceBytes[name] = data
+		appName := appDocumentationPaths[i]
+		appHashes[appName] = nativeEncodingDigest(appMarkdown(data))
+		if i != 2 && i != 4 {
+			documentationModelWrite(t, filepath.Join(source, appName), appMarkdown(data))
+		}
 		docBytes[documentationSourceArtifacts[i]] = data
 	}
 	documentationModelGit(t, docs, "add", ".")
@@ -137,6 +146,15 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 		skillFiles = append(skillFiles, documentationSourceFile{Path: name, SHA256: nativeEncodingDigest(data)})
 	}
 	documentationModelWrite(t, filepath.Join(source, "go.mod"), []byte("module synthetic.invalid/documentation-intake\n\ngo 1.24\n"))
+	// Model the compiler command separately from the real Markdown and Git intake.
+	generated := documentationModelJSON(t, map[string]string{
+		"actions": string(appMarkdown(docBytes["docs-actions.md"])), "triggers": string(appMarkdown(docBytes["docs-triggers.md"])),
+		"triggerFingerprint": strings.Repeat("4", 64), "schemaFingerprint": pins.SchemaFingerprint,
+		"macroFingerprint": pins.MacroFingerprint, "codecFingerprint": pins.CodecFingerprint, "languageVersion": "2.0"})
+	documentationModelWrite(t, filepath.Join(source, "tools/language-docs/main.go"), []byte(fmt.Sprintf("package main\nimport \"fmt\"\nfunc main(){fmt.Print(%q)}\n", generated)))
+	for _, name := range []string{"go.sum", "internal/language/fixture", "third_party/go-plist/fixture"} {
+		documentationModelWrite(t, filepath.Join(source, name), nil)
+	}
 	var generator, generatorErr = os.ReadFile(filepath.Join(originalRoot, filepath.FromSlash(documentationGeneratorPath)))
 	if generatorErr != nil {
 		t.Fatal(generatorErr)
@@ -173,26 +191,31 @@ func newDocumentationIntakeModel(t *testing.T) *documentationIntakeModel {
 				"--site-controls", "/synthetic/controls.json", "--deployment", "/synthetic/deployment.json", "--output", "/synthetic/evidence"}},
 	}
 	// Healthy models use the real source-bound canonical Markdown generator.
-	// Only the external XCTest/site observations remain explicitly synthetic.
-	var indexBytes, generationErr = canonicalDocumentationIndex(source, implementation, manifestBytes, sourceBytes)
+	// The generator fixture and external XCTest/site observations remain explicitly synthetic.
+	appPins := pins
+	appPins.DocsCommit, appPins.CompilerCommit = implementation, implementation
+	appMetadata := documentationModelJSON(t, map[string]string{"docsRepo": pins.CompilerRepo, "compilerRepo": pins.CompilerRepo,
+		"docsCommit": implementation, "compilerCommit": implementation, "languageVersion": "2.0",
+		"schemaFingerprint": pins.SchemaFingerprint, "macroFingerprint": pins.MacroFingerprint, "codecFingerprint": pins.CodecFingerprint})
+	var indexBytes, generationErr = canonicalDocumentationIndex(source, implementation, appMetadata, appHashes)
 	if generationErr != nil {
 		t.Fatal(generationErr)
 	}
-	var index, migrationCount, indexErr = validateDocumentationIndex(indexBytes, pins)
+	var index, migrationCount, indexErr = validateDocumentationIndex(indexBytes, appPins)
 	if indexErr != nil {
 		t.Fatal(indexErr)
 	}
 	model.appBytes["documentation-index.json"] = indexBytes
-	model.appBytes["documentation-compatibility-manifest.json"] = manifestBytes
+	model.appBytes["documentation-compatibility-manifest.json"] = appMetadata
 	model.appBytes["documentation-receipt.json"] = documentationModelJSON(t, documentationGenerationReceipt{
-		DocsCommit: pins.DocsCommit, CompilerCommit: pins.CompilerCommit, SourceFiles: len(documentationSourcePaths), Sections: len(index.Sections),
+		DocsCommit: implementation, CompilerCommit: implementation, SourceFiles: len(appDocumentationPaths), Sections: len(index.Sections),
 		Bytes: len(indexBytes), SHA256: nativeEncodingDigest(indexBytes)})
 	var zero = 0
-	var receipt = documentationAppReceipt{SchemaVersion: "1.0", DocsCommit: pins.DocsCommit,
-		CompilerCommit: pins.CompilerCommit, SchemaFingerprint: pins.SchemaFingerprint, MacroFingerprint: pins.MacroFingerprint,
+	var receipt = documentationAppReceipt{SchemaVersion: "1.0", DocsCommit: implementation,
+		CompilerCommit: implementation, SchemaFingerprint: pins.SchemaFingerprint, MacroFingerprint: pins.MacroFingerprint,
 		BundleSHA256: nativeEncodingDigest(indexBytes), Sections: len(index.Sections), ExactActionFirst: "show",
 		DefaultMigrationResults: &zero, MissingResults: &zero, ExplicitMigrationResults: migrationCount}
-	for _, file := range sources {
+	for _, file := range index.SourceFiles {
 		receipt.SourcePaths = append(receipt.SourcePaths, file.Path)
 		receipt.SourceHashes = append(receipt.SourceHashes, file.SHA256)
 	}
@@ -405,6 +428,9 @@ func TestDocumentationAppIntakeCausalContracts(t *testing.T) {
 			delete(d, "documentation-index.json")
 		}},
 		{"failed_run", func(_ map[string][]byte, _ *EvidenceRecord, m *EvidenceManifest) { m.Runs[0].Conclusion = "failure" }},
+		{"wrong_codec", func(_ map[string][]byte, _ *EvidenceRecord, m *EvidenceManifest) {
+			m.CodecFingerprint = strings.Repeat("9", 64)
+		}},
 		{"stale_checkout", func(_ map[string][]byte, _ *EvidenceRecord, m *EvidenceManifest) {
 			m.Runs[0].CheckoutSHA = strings.Repeat("f", 40)
 		}},
@@ -464,7 +490,7 @@ func TestDocumentationAppIntakeCausalContracts(t *testing.T) {
 			documentationRebindAppLog(t, d)
 		}},
 		{"bundled_historical_path", func(d map[string][]byte, _ *EvidenceRecord, _ *EvidenceManifest) {
-			d["documentation-index.json"] = bytes.Replace(d["documentation-index.json"], []byte("\"sourcePath\": \"fork-language/actions.md\""), []byte("\"sourcePath\": \"language/actions.md\""), 1)
+			d["documentation-index.json"] = bytes.Replace(d["documentation-index.json"], []byte("\"sourcePath\": \"docs/language-v2/actions-reference.md\""), []byte("\"sourcePath\": \"language/actions.md\""), 1)
 		}},
 		{"bundle_source_is_compiler_pin_not_K", func(d map[string][]byte, _ *EvidenceRecord, m *EvidenceManifest) {
 			documentationMutateJSON(t, d, "ios-test-diagnostics.json", func(v map[string]any) { v["implementationSha"] = model.pins.CompilerCommit })
@@ -747,9 +773,9 @@ func TestDocumentationCanonicalContentIntegrity(t *testing.T) {
 
 func TestDocumentationCanonicalGeneratorUsesPinnedInputs(t *testing.T) {
 	var model = newDocumentationIntakeModel(t)
-	var sources = make(map[string][]byte)
-	for i, name := range documentationSourcePaths {
-		sources[name] = model.docBytes[documentationSourceArtifacts[i]]
+	var sources = make(map[string]string)
+	for i, name := range appDocumentationPaths {
+		sources[name] = nativeEncodingDigest(appMarkdown(model.docBytes[documentationSourceArtifacts[i]]))
 	}
 	var root = resolveRepoRoot()
 	var manifest = model.appBytes["documentation-compatibility-manifest.json"]
@@ -767,15 +793,15 @@ func TestDocumentationCanonicalGeneratorUsesPinnedInputs(t *testing.T) {
 		}
 	})
 	t.Run("missing_D_blob", func(t *testing.T) {
-		var partial = documentationCopyBytes(sources)
-		delete(partial, documentationSourcePaths[0])
+		var partial = maps.Clone(sources)
+		delete(partial, appDocumentationPaths[0])
 		if _, err := canonicalDocumentationIndex(root, model.manifest.ImplementationSHA, manifest, partial); err == nil {
 			t.Fatal("missing canonical D source was accepted")
 		}
 	})
 	t.Run("extra_historical_blob", func(t *testing.T) {
-		var extra = documentationCopyBytes(sources)
-		extra["language/guide.md"] = []byte("historical content")
+		var extra = maps.Clone(sources)
+		extra["language/guide.md"] = nativeEncodingDigest([]byte("historical content"))
 		if _, err := canonicalDocumentationIndex(root, model.manifest.ImplementationSHA, manifest, extra); err == nil {
 			t.Fatal("extra historical input was accepted by canonical regeneration")
 		}
@@ -819,7 +845,7 @@ func TestDocumentationManifestCompilerBinaryPinCompatibility(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			var model = newDocumentationIntakeModel(t)
 			var manifest map[string]any
-			if err := json.Unmarshal(model.appBytes["documentation-compatibility-manifest.json"], &manifest); err != nil {
+			if err := json.Unmarshal(model.docBytes["documentation-compatibility-manifest.json"], &manifest); err != nil {
 				t.Fatal(err)
 			}
 			if test.present {
@@ -864,5 +890,19 @@ func TestDocumentationManifestCompilerBinaryPinCompatibility(t *testing.T) {
 				t.Fatal("historical manifest acquired an invented compiler digest")
 			}
 		})
+	}
+}
+
+// The IOS prefix includes the offline generator in the all-branch regression lane.
+func TestIOSCompilerDocumentation(t *testing.T) {
+	python, err := acceptancePython3("CHERRI_TEST_PYTHON")
+	if err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command(python, "-B", "-m", "unittest", "test_build_documentation_index")
+	cmd.Dir = filepath.Join(resolveRepoRoot(), "ios", "scripts")
+	cmd.Env = append(os.Environ(), "GIT_ALLOW_PROTOCOL=file", "GOPROXY=off")
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("offline app documentation: %v\n%s", err, out)
 	}
 }

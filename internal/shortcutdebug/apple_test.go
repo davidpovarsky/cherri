@@ -28,7 +28,7 @@ func appleTestShortcut(t *testing.T) []byte {
 		action("ask", map[string]any{"UUID": "A", "WFAskActionPrompt": "Name?"}),
 		action("text.changecase", map[string]any{"UUID": "B", "text": output("A"), "WFCaseType": "UPPERCASE"}),
 		action("deletefiles", map[string]any{"UUID": "C", "WFInput": output("B"), "WFDeleteImmediatelyDelete": true}),
-		action("output", map[string]any{"WFOutput": output("B")}),
+		action("output", map[string]any{"WFOutput": outputToken(output("B"))}),
 	}}, plist.BinaryFormat)
 	if err != nil {
 		t.Fatal(err)

@@ -1,0 +1,5 @@
+// Read a dotted field name literally from a price record.
+const rates = {"bus.child": 2, "bus.adult": 5}
+const family = rates["bus.child"] + 2 * rates["bus.adult"]
+show("Two adults and a child")
+output(family)

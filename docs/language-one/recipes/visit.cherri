@@ -1,0 +1,5 @@
+// Schedule a site visit with directions in the event notes.
+const site = Ask("Site")
+const start = date("2027-04-08 10:00")
+const end = date("2027-04-08 12:00")
+addEvent("Visit", startDate: start, endDate: end, location: site, notes: "Use side door")

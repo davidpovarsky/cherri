@@ -1,0 +1,9 @@
+// Copy the first invoice number or report its absence.
+const body = Ask("Invoice mail")
+const ids = matchText(body, pattern: 'INV-\d+')
+const first = ids[1]
+if present(first) {
+    copyToClipboard(first)
+} else {
+    show("No invoice number")
+}

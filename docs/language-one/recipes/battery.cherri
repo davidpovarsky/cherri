@@ -1,0 +1,5 @@
+// Remind the user to pack a charger at low battery.
+shortcut "Pack charger" {
+    trigger battery(level: 25, comparison: .falls_below)
+}
+showNotification("Pack a charger")

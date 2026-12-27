@@ -1,0 +1,6 @@
+// Choose songs and queue them before or after other tracks.
+const songs = selectMusic(selectMultiple: true)
+menu "Position" {
+    item "Next": playNext(songs)
+    item "Last": playLater(songs)
+}

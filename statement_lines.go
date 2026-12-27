@@ -17,6 +17,7 @@ type statementLines struct {
 	document source.DocumentID
 	current  source.Span
 	lines    map[uintptr]int
+	authored map[uintptr]string
 	seen     int
 }
 
@@ -52,10 +53,33 @@ func (l *statementLines) line() int {
 	return l.current.Start.Line
 }
 
+// RecordOneAction attaches the spelling to the emitted action, never to
+// the preceding argument producer or to the serialized workflow.
+func (s *CanonicalBackendSession) RecordOneAction(name, identifier string) {
+	l := s.statementLines
+	actions := s.shortcut.WFWorkflowActions
+	if l == nil || len(actions) <= l.seen {
+		return
+	}
+	a := actions[len(actions)-1]
+	if a.WFWorkflowActionIdentifier != identifier {
+		return
+	}
+	key := reflect.ValueOf(a.WFWorkflowActionParameters).Pointer()
+	if key == 0 {
+		return
+	}
+	if l.authored == nil {
+		l.authored = map[uintptr]string{}
+	}
+	l.authored[key] = name
+}
+
 // actionOrigins tells a debugger where each final action came from.
 type actionOrigins struct {
-	lines  map[int]int
-	macros map[int]bool // written by debugLog and its relatives
+	lines    map[int]int
+	authored map[int]string
+	macros   map[int]bool // written by debugLog and its relatives
 }
 
 func (l *statementLines) finish(actions []ShortcutAction) actionOrigins {
@@ -63,6 +87,12 @@ func (l *statementLines) finish(actions []ShortcutAction) actionOrigins {
 	var result = actionOrigins{lines: map[int]int{}, macros: map[int]bool{}}
 	for index, action := range actions {
 		var key = reflect.ValueOf(action.WFWorkflowActionParameters).Pointer()
+		if name := l.authored[key]; name != "" {
+			if result.authored == nil {
+				result.authored = map[int]string{}
+			}
+			result.authored[index] = name
+		}
 		if line := l.lines[key]; key != 0 && line > 0 {
 			result.lines[index] = line
 		}

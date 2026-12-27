@@ -1,0 +1,6 @@
+// Choose between hearing a line and putting it on the clipboard.
+const line = Ask("Line")
+menu "Use line" {
+    item "Read": speakText(line)
+    item "Copy": copyToClipboard(line)
+}

@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -17,6 +18,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/electrikmilk/cherri/internal/language/backend"
+	"github.com/electrikmilk/cherri/internal/language/protocol"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/shortcutcompare"
 )
 
@@ -49,6 +53,11 @@ func p15ExtractedRevision(t *testing.T, root string) string {
 }
 
 func p15ExtractedBuild(t *testing.T, root, sourceSHA, packagePath string, extraFlags ...string) string {
+	t.Helper()
+	return p15ExtractedBuildWithEnv(t, root, sourceSHA, packagePath, nil, extraFlags...)
+}
+
+func p15ExtractedBuildWithEnv(t *testing.T, root, sourceSHA, packagePath string, env map[string]string, extraFlags ...string) string {
 	t.Helper()
 	if p15ExtractedRevision(t, root) != sourceSHA || strings.TrimSpace(string(p15ExtractedGit(t, root, "status", "--porcelain"))) != "" {
 		t.Fatal("real component build requires the exact clean source")
@@ -86,7 +95,7 @@ func p15ExtractedBuild(t *testing.T, root, sourceSHA, packagePath string, extraF
 	args = append(args, "-o", path, packagePath)
 	cmd := exec.CommandContext(ctx, "go", args...)
 	cmd.Dir = buildRoot
-	cmd.Env = append(p15InstallEnv(nil), "GOWORK=off", "GIT_NO_REPLACE_OBJECTS=1")
+	cmd.Env = append(p15InstallEnv(env), "GOWORK=off", "GIT_NO_REPLACE_OBJECTS=1")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("actual clean %s build: %v (context %v)\n%s", packagePath, err, ctx.Err(), out)
 	}
@@ -126,6 +135,90 @@ func p15ExtractedCommit(t *testing.T, root, message string) string {
 	return p15ExtractedRevision(t, root)
 }
 
+func p15ManifestForCapabilities(original []byte, caps map[string]any) (map[string]any, error) {
+	var registry = schema.DefaultRegistry()
+	var expected = map[string]string{
+		"languageVersion":      schema.LanguageVersion,
+		"catalogSchemaVersion": schema.CatalogSchemaVersion,
+		"protocolVersion":      protocol.ProtocolVersion,
+		"schemaFingerprint":    registry.Fingerprint(),
+		"codecFingerprint":     backend.CodecFingerprint(),
+		"macroFingerprint":     registry.CompilerMacroFingerprint(),
+	}
+	for key, want := range expected {
+		if got, ok := caps[key].(string); !ok || got == "" || got != want {
+			return nil, fmt.Errorf("actual capabilities %s = %q, want %q", key, got, want)
+		}
+	}
+	var manifest map[string]any
+	if err := json.Unmarshal(original, &manifest); err != nil {
+		return nil, err
+	}
+	// Only the action schema has moved since the release. Keep the wrapper's
+	// protocol 1.0 default and the other published compatibility checks active.
+	manifest["schemaFingerprint"] = registry.Fingerprint()
+	return manifest, nil
+}
+
+func p15ComponentManifest(t *testing.T, binary string, original []byte) (map[string]any, []byte) {
+	t.Helper()
+	out, stderr, err := p15RunCLI(t, binary, t.TempDir(), nil, "--capabilities-json")
+	if err != nil || len(stderr) != 0 {
+		t.Fatalf("actual source capabilities: %v %s", err, stderr)
+	}
+	caps, okay := p15DecodeOneJSON(t, out).(map[string]any)
+	if !okay {
+		t.Fatal("capabilities must be a JSON object")
+	}
+	var manifest, checkErr = p15ManifestForCapabilities(original, caps)
+	if checkErr != nil {
+		t.Fatal(checkErr)
+	}
+	return manifest, out
+}
+
+func TestSkillManifestMatchesCurrentCompiler(t *testing.T) {
+	var raw = p15InstallRead(t, "skills/cherri-shortcuts/compatibility-manifest.json")
+	var manifest = p15DecodeOneJSON(t, raw).(map[string]any)
+	// Compare the shipped fields before the component fixture adapts its local copy.
+	var _, out = p15ComponentManifest(t, roundTripBinary(t), raw)
+	var caps = p15DecodeOneJSON(t, out).(map[string]any)
+	if _, explicit := manifest["protocolVersion"]; !explicit {
+		manifest["protocolVersion"] = "1.0"
+	}
+	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
+		if manifest[key] != caps[key] {
+			t.Errorf("Skill %s = %v, current compiler = %v", key, manifest[key], caps[key])
+		}
+	}
+}
+
+func TestP15ComponentCapabilitiesRejectDrift(t *testing.T) {
+	var original = p15InstallRead(t, "skills/cherri-shortcuts/compatibility-manifest.json")
+	var _, out = p15ComponentManifest(t, roundTripBinary(t), original)
+	var caps = p15DecodeOneJSON(t, out).(map[string]any)
+	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
+		t.Run(key, func(t *testing.T) {
+			var wrong = maps.Clone(caps)
+			wrong[key] = "9.9"
+			if manifest, err := p15ManifestForCapabilities(original, wrong); manifest != nil || err == nil || !strings.Contains(err.Error(), key) {
+				t.Errorf("expected rejection before manifest creation for %s, got %v", key, err)
+			}
+		})
+	}
+}
+
+func p15WriteComponentManifest(t *testing.T, skill, binary string) {
+	t.Helper()
+	var path = filepath.Join(skill, "compatibility-manifest.json")
+	var manifest, _ = p15ComponentManifest(t, binary, p15InstallRead(t, path))
+	var raw, err = json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p15InstallWrite(t, path, append(raw, '\n'))
+}
+
 func p15ExtractedFixture(t *testing.T, requirement string, install bool) *p15ExtractedInstall {
 	t.Helper()
 	root, err := filepath.Abs(".")
@@ -150,25 +243,7 @@ func p15ExtractedFixture(t *testing.T, requirement string, install bool) *p15Ext
 		t.Logf("P15_EXTRACTED_COMPONENT_RECEIPT %s", data)
 	})
 	binary := p15InstallActualTool(t, root, f.sourceSHA, ".", "")
-	out, stderr, err := p15RunCLI(t, binary, t.TempDir(), nil, "--capabilities-json")
-	if err != nil || len(stderr) != 0 {
-		t.Fatalf("actual source capabilities: %v %s", err, stderr)
-	}
-	caps, okay := p15DecodeOneJSON(t, out).(map[string]any)
-	if !okay {
-		t.Fatal("capabilities must be a JSON object")
-	}
-	var manifest map[string]any
-	if err := json.Unmarshal(manifestBefore, &manifest); err != nil {
-		t.Fatal(err)
-	}
-	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
-		value, ok := caps[key].(string)
-		if !ok || value == "" {
-			t.Fatalf("actual capabilities missing %s", key)
-		}
-		manifest[key] = value
-	}
+	var manifest, out = p15ComponentManifest(t, binary, manifestBefore)
 	tmp := t.TempDir()
 	docs := filepath.Join(tmp, "docs-repository")
 	docsPath := filepath.Join(docs, "fork-language", "actions.md")

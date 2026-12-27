@@ -1,0 +1,5 @@
+// Convert a selected image to JPEG without retaining metadata.
+const photo = selectPhotos()
+const jpeg = convertToJPEG(photo, preserveMetadata: false)
+quickLook(jpeg)
+share(jpeg)

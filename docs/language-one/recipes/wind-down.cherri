@@ -1,0 +1,6 @@
+// Pause playback and announce bedtime during wind-down.
+shortcut "Quiet evening" {
+    trigger sleep(event: .wind_down)
+}
+pause()
+showNotification("Time to unwind")

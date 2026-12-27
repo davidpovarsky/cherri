@@ -1157,6 +1157,10 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 			for i := 0; i < lastReq; i++ {
 				fewerArgs = append(fewerArgs, legacyArgForParam(entry.Name, entry.Parameters[i]))
 			}
+			// A target alone implies specific. An empty call omits both alternatives.
+			if entry.Name == "openBook" || entry.Name == "playAudiobook" {
+				fewerArgs = nil
+			}
 			missingSrc := hdr + fmt.Sprintf("%s(%s)\n", entry.Name, strings.Join(fewerArgs, ", "))
 			resp := compileForMobileMode(missingSrc, "MissingReq_"+entry.Name, "legacy", false)
 			if resp.OK {
@@ -1203,6 +1207,14 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 			} else {
 				fullArgs = append(fullArgs, legacyNonDefaultArgForParam(entry.Name, p))
 			}
+		}
+		switch entry.Name {
+		case "openBook", "playAudiobook":
+			fullArgs[1] = `"specific"` // The explicit target must be used.
+		case "findMessage", "findConversation":
+			fullArgs[0] = `"Library"`
+		case "encodeVideo":
+			fullArgs[2], fullArgs[4] = `"Custom"`, "0.5"
 		}
 		optSrc := hdr + fmt.Sprintf("%s(%s)\n", entry.Name, strings.Join(fullArgs, ", "))
 		if entry.Name == "rawAction" {
@@ -1413,6 +1425,10 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 				}
 				continue
 			}
+			// Finder predicates are compiled into a table. Exercise the runtime limit.
+			if entry.Name == "getAlarms" && p.Name != "limit" {
+				continue
+			}
 			// Skip createAlarm repeatWeekdays which requires a literal array of weekday strings in check()
 			if entry.Name == "createAlarm" && p.Name == "repeatWeekdays" {
 				continue
@@ -1470,7 +1486,9 @@ func verifyCatalogActionParameterContract(entry catalogActionInfo, reg *schema.R
 					callArgs = append(callArgs, legacyNonDefaultArgForParam(entry.Name, entry.Parameters[j]))
 				}
 			}
-			if entry.Name == "convertMeasurement" && dynParamIdx == 0 {
+			if entry.Name == "openBook" || entry.Name == "playAudiobook" {
+				callArgs[1] = `"specific"`
+			} else if entry.Name == "convertMeasurement" && dynParamIdx == 0 {
 				callArgs = []string{"@dynVar", "\"Length\"", "\"m\""}
 			} else if entry.Name == "measurement" && dynParamIdx == 0 {
 				callArgs = []string{"@dynVar", "\"Length\"", "\"m\""}

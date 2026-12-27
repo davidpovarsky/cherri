@@ -1,0 +1,5 @@
+// Preview a selected folder’s contents.
+const folder = selectFolder()
+const entries = getFolderContents(folder)
+quickLook(entries)
+output(entries)

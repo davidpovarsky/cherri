@@ -1,12 +1,12 @@
 # Pure Original (`bcc0095`) vs Pure+Pack (`141b9cc`) vs P10 Native Portability Report
 
-- **Source Commit**: `510e35e41a3c76da5bd3a542ee15085dfca29098`
-- **Input Dependency Fingerprint**: `75ea17fa9dd1dabb5402b57f1fc11964ac54da5dcd6b130c743160d8c4e1e018`
+- **Source Commit**: `29a1b421f09475a4017c4e14298d1dcb24b67115`
+- **Input Dependency Fingerprint**: `a5c2dc3d2d7ce5f199611becec250d4888447c6ce38934425c5a183eee81c154`
 - **Upstream Pure Baseline Commit**: `bcc0095754e2cc0baaeb4d93dae172b8153b4716` (`441` catalog entries: `433` callable actions + `8` compiler constructs)
-- **Pure+Pack Overlay Commit**: `141b9cc96cf1df3f9d1593548dc49ae8a46a256a` (`441` Pure Original names + `102` declarative Pack entries [`48` new actions + `54` `*Advanced` aliases]; `487` of the `722` P10 catalog entries are supported in Pure+Pack)
-- **P10 Native Branch Commit**: `510e35e41a3c76da5bd3a542ee15085dfca29098` (`722` catalog entries). 722 current P10 catalog entries = 441 names from Pure Original at bcc0095754e2cc0baaeb4d93dae172b8153b4716 + 48 additional names supported by Pure+Pack at 141b9cc96cf1df3f9d1593548dc49ae8a46a256a + 233 further P10 names. Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution.
+- **Pure+Pack Overlay Commit**: `141b9cc96cf1df3f9d1593548dc49ae8a46a256a` (`441` Pure Original names + `102` declarative Pack entries [`48` new actions + `54` `*Advanced` aliases]; `487` of the `948` P10 catalog entries are supported in Pure+Pack)
+- **P10 Native Branch Commit**: `29a1b421f09475a4017c4e14298d1dcb24b67115` (`948` catalog entries). 948 current P10 catalog entries = 441 names from Pure Original at bcc0095754e2cc0baaeb4d93dae172b8153b4716 + 48 additional names supported by Pure+Pack at 141b9cc96cf1df3f9d1593548dc49ae8a46a256a + 459 further P10 names. Pure and Pack support are computed independently from their original definitions; current compiler support does not imply native runtime execution.
 
-- **Later Fork Catalog Extensions**: `217` current names are absent from both pinned historical definition sets. Their exact current source locations and compiler execution evidence are recorded in the complete coverage matrix. This does not classify their portability in any later separately qualified Pack.
+- **Later Fork Catalog Extensions**: `443` current names are absent from both pinned historical definition sets. Their exact current source locations and compiler execution evidence are recorded in the complete coverage matrix. This does not classify their portability in any later separately qualified Pack.
 
 ## Exact Classification of the 15 Go-Only Actions Evaluated Between Pack and P10
 

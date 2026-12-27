@@ -30,8 +30,12 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
             "provider_activation_blocks_build", "provider_issue_blocks_build",
             "provider_generation_discards_build", "provider_issue_discards_build",
             "provider_generation_discards_completion", "provider_filters_completion",
+            "language_analysis_owner_forwarded", "language_completion_owner_forwarded",
+            "language_completion_owner_changed_drops_result", "language_completion_document_changed_drops_result",
+            "language_completion_generation_changed_drops_result", "language_completion_closed_owner_drops_result",
+            "language_completion_missing_owner_does_not_dispatch", "language_completion_unregistered_owner_does_not_dispatch",
         })
-        self.assertEqual(len(controls), 44)
+        self.assertEqual(len(controls), 52)
         self.assertEqual(summary["failed"], 0)
 
     def test_rejects_selection_scope_and_summary_mutations(self):
@@ -63,6 +67,43 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
         for text in ("A A body B", "A body", "B body A", "A\n#if false\nbody\nB"):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 probe.region(text, "A", "B")
+
+    def test_workspace_draft_contract(self):
+        repo = Path(__file__).resolve().parents[2]
+        app = repo / "ios/CherriApp"
+        generated, files = probe.generate(repo)
+        workspace = files["ios/CherriApp/App/WorkspaceView.swift"].decode()
+        compact = lambda source: " ".join(source.split())
+        template = compact(files["tools/p10r15/editor_publication_probe.swift"].decode())
+        signatures = {
+            "App/WorkspaceView.swift": (
+                "var structuralValidation: CherriActionIdentityRevision?",
+                "var historyRestoredRequest: CherriEditorBuildRequest?",
+                "var liveSourceEdits: CherriLiveSourceEdits?",
+                "var sourceParameterDraftIssue: CompilationDiagnostic?",
+                "func adoptCompilation(_ result: CompiledShortcut, identityOrder: [Int?]? = nil, "
+                "restoredIdentities: [Int: UUID]? = nil, restoredSelection: Set<String>? = nil)",
+            ),
+            "Preview/CherriActionIdentityHistory.swift": (
+                "final class CherriActionIdentityRevision", "let request: CherriEditorBuildRequest",
+                "func prepareVerification() async throws",
+                "func identities(for result: CompiledShortcut, documentID: UUID) throws -> [Int: UUID]",
+                "func selection(for identities: [Int: UUID]) -> Set<String>",
+            ),
+            "Documents/CherriDocument.swift": ("var sourceUndoSnapshot: CherriSourceUndoHistory.Snapshot",),
+            "Editor/CherriSourceUndoHistory.swift": ("struct Snapshot: Sendable { let documentID: UUID let source: String",),
+            "Preview/CherriLiveSourceEdits.swift": ("struct CherriLiveSourceEdits", "request: CherriEditorBuildRequest", "hasIncompleteExpression: Bool"),
+        }
+        for path, required in signatures.items():
+            actual = compact((app / path).read_text())
+            for signature in required:
+                with self.subTest(path=path, signature=signature):
+                    self.assertTrue(signature in actual, "production declaration changed")
+                    self.assertTrue(signature in template, "probe declaration missing")
+        build = probe.region(workspace, "    private func build(", "\n    @MainActor\n    private func refreshActionCatalog",
+                             probe.REVIEWED_BUILD_DEBUG_OBSERVATIONS)
+        self.assertIn(build.replace("private func ", "func ", 1), generated)
+        self.assertIn("await checkDraftPublication()", generated)
 
     def test_actual_build_debug_observations_are_preserved_and_fail_closed(self):
         repo = Path(__file__).resolve().parents[2]
@@ -120,6 +161,7 @@ class EditorPublicationProbeIntakeTests(unittest.TestCase):
         self.assertEqual(set(files), {
             "ios/CherriApp/App/WorkspaceView.swift",
             "ios/CherriApp/Editor/CherriEditorView.swift",
+            "ios/CherriApp/Editor/CherriNativeLanguageDocuments.swift",
             "ios/CherriApp/Editor/CherriCompletionRequest.swift",
             "ios/CherriApp/Editor/CherriEditorBuildRequest.swift",
             "ios/CherriApp/Compiler/CherriCompiler.swift",

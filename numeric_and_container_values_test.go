@@ -12,8 +12,8 @@ import (
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
-// The simulated run follows Apple's engine: a comparison that lost its number
-// type gives the wrong answer or stops there, exactly like on a device.
+// Exercise numeric comparisons in simulation. The conversion on an If
+// Result still needs device verification.
 func TestNumericConditionsKeepTheirNumber(t *testing.T) {
 	for source, value := range map[string]string{
 		"var m = 4\nlet s = m":                                                            "s",

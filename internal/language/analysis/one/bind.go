@@ -36,10 +36,16 @@ type Call struct {
 	Slots  []int // source order -> parameter index
 }
 type Program struct {
-	Dispatch         *backend.OneDispatch
-	Recursive        []*s.Call
-	Imported         bool
-	Warnings         []s.Diagnostic
+	Dispatch  *backend.OneDispatch
+	Recursive []*s.Call
+	Imported  bool
+	Warnings  []s.Diagnostic
+	// Repair is populated only for a checked, meaning-preserving source edit.
+	Repair struct {
+		Span source.Span
+		Text string
+	}
+	explained        bool
 	validating       bool
 	DeclarationTypes map[s.Token]Type
 

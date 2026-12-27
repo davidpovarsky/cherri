@@ -1,0 +1,5 @@
+// Read a Hebrew greeting aloud with a guest fallback.
+const שם = Ask("שם") ?? "אורח"
+const ברכה = "שלום, {שם}!"
+speakText(ברכה)
+output(ברכה)

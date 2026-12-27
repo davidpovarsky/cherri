@@ -1,0 +1,5 @@
+// Apply a default percentage discount to an order.
+function discounted(price: Number, percent: Number = 20) -> Number {
+    return price * (100 - percent) / 100
+}
+output(discounted(75))

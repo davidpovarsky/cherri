@@ -1,0 +1,5 @@
+// Make a lowercase file stem from a headline.
+const title = trimWhitespace(Ask("Headline"))
+const stem = replaceText(lowercase(title), find: " ", with: "-")
+copyToClipboard(stem)
+output(stem)

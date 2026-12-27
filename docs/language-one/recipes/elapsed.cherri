@@ -1,0 +1,5 @@
+// Calculate a session length across midnight in UTC.
+const start = date("2027-01-04T23:40:00Z")
+const end = date("2027-01-05T00:25:00Z")
+const elapsed = getTimeBetweenDates(start, and: end, unit: .minutes)
+output("{elapsed} minutes")

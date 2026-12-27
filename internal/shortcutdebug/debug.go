@@ -65,6 +65,7 @@ type Expectation struct {
 }
 
 type Options struct {
+	Authored  map[int]string // zero-based source action spellings
 	Plist     []byte
 	Lines     map[int]int  // zero-based action index to source line
 	Macros    map[int]bool // actions a debug macro wrote; hidden from the steps
@@ -86,18 +87,20 @@ type Report struct {
 }
 
 type Run struct {
-	Cancelled  bool      `json:"cancelled,omitempty"`
-	Name       string    `json:"name"`
-	Automatic  bool      `json:"automatic,omitempty"`
-	OK         bool      `json:"ok"`
-	Output     string    `json:"output,omitempty"`
-	OutputType string    `json:"outputType,omitempty"`
-	Shown      []string  `json:"shown,omitempty"`
-	Effects    []Effect  `json:"effects,omitempty"`
-	Failures   []string  `json:"failedExpectations,omitempty"`
-	Apple      *AppleRun `json:"appleEngine,omitempty"`
-	Steps      []*Step   `json:"steps,omitempty"`
-	Hidden     int       `json:"stepsNotShown,omitempty"`
+	EffectVisits []Effect  `json:"effectVisits,omitempty"`
+	HiddenVisits int       `json:"effectVisitsNotShown,omitempty"`
+	Cancelled    bool      `json:"cancelled,omitempty"`
+	Name         string    `json:"name"`
+	Automatic    bool      `json:"automatic,omitempty"`
+	OK           bool      `json:"ok"`
+	Output       string    `json:"output,omitempty"`
+	OutputType   string    `json:"outputType,omitempty"`
+	Shown        []string  `json:"shown,omitempty"`
+	Effects      []Effect  `json:"effects,omitempty"`
+	Failures     []string  `json:"failedExpectations,omitempty"`
+	Apple        *AppleRun `json:"appleEngine,omitempty"`
+	Steps        []*Step   `json:"steps,omitempty"`
+	Hidden       int       `json:"stepsNotShown,omitempty"`
 }
 
 type Coverage struct {
@@ -226,6 +229,11 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 		}
 		var failed bool
 		for _, finding := range e.findings {
+			if finding.Code == "W_MISSING_KEY" && testedRead(p, e, finding.Action) {
+				step := e.stepByID[finding.Action]
+				step.Note = strings.TrimSpace(step.Note + " Missing key tested by the next action. " + finding.Message)
+				continue
+			}
 			finding.Scenario = item.scenario.Name
 			if item.unlikely {
 				// The forced branch ran with values that would not lead to it, so
@@ -251,9 +259,16 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 		if len(e.output) > 0 || e.outputList {
 			run.Output, run.OutputType = describeOutput(e.output, e.outputList)
 		}
-		for index := range run.Effects {
-			run.Effects[index].Line = options.Lines[run.Effects[index].Action]
-			run.Effects[index].Action++
+		run.EffectVisits, run.HiddenVisits = e.visits, e.hiddenVisits
+		for _, events := range [][]Effect{run.Effects, run.EffectVisits} {
+			for i := range events {
+				effect := &events[i]
+				effect.Line = options.Lines[effect.Action]
+				if effect.Authored = options.Authored[effect.Action]; effect.Authored != "" {
+					effect.SampleKey = effect.Do
+				}
+				effect.Action++
+			}
 		}
 		run.Failures = e.expectations(failed)
 		if item.scenario.CancelAt != "" && !e.cancelled && !item.automatic {
@@ -294,6 +309,9 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 				continue
 			}
 			step.Line = options.Lines[step.Action]
+			if step.Authored = options.Authored[step.Action]; step.Authored != "" {
+				step.SampleKey = step.Do
+			}
 			step.Action++
 			run.Steps = append(run.Steps, step)
 		}
@@ -356,6 +374,26 @@ func simulate(p *program, options Options, report *Report, add func(Finding)) er
 
 // unvisited reports whether the block this branch belongs to still has an
 // action that no run reached.
+// Reporting only. Require an executed, direct test of this exact output.
+// Unrelated guards and transformed references still warrant the warning.
+func testedRead(p *program, e *engine, i int) bool {
+	if i < 0 || i+1 >= len(p.actions) || e.stepByID[i] == nil || !e.executed[i+1] {
+		return false
+	}
+	guard := p.actions[i+1]
+	code, _ := toFloat(guard.Params["WFCondition"])
+	if guard.short() != "conditional" || guard.mode() != 0 || (code != 100 && code != 101) {
+		return false
+	}
+	input, _ := guard.Params["WFInput"].(map[string]any)
+	if input["Type"] == "Variable" {
+		input, _ = input["Variable"].(map[string]any)
+	}
+	ref, _ := loneAttachment(input)["Value"].(map[string]any)
+	id := p.actions[i].text("UUID")
+	return id != "" && ref["Type"] == "ActionOutput" && ref["OutputUUID"] == id && ref["Aggrandizements"] == nil
+}
+
 func (q queued) unvisited(p *program, executed map[int]bool) bool {
 	var group = p.actions[q.decided].text("GroupingIdentifier")
 	for _, action := range p.actions[q.decided+1:] {

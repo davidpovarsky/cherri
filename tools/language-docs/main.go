@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/electrikmilk/cherri/internal/language/protocol"
 	"github.com/electrikmilk/cherri/internal/language/schema"
 )
 
@@ -106,6 +107,7 @@ func renderReference(reg *schema.Registry) string {
 }
 
 func main() {
+	app := flag.Bool("app-json", false, "emit both references and compiler identities for offline app search")
 	check := flag.Bool("check", false, "verify the complete existing reference without writing")
 	triggers := flag.Bool("triggers", false, "render the shared native trigger reference")
 	flag.Parse()
@@ -114,6 +116,23 @@ func main() {
 		os.Exit(2)
 	}
 	reg := schema.DefaultRegistry()
+	if *app {
+		if *check || *triggers || flag.NArg() != 0 {
+			fmt.Fprintln(os.Stderr, "--app-json takes no other options")
+			os.Exit(2)
+		}
+		caps := protocol.BuildCapabilities(reg)
+		if err := json.NewEncoder(os.Stdout).Encode(map[string]string{
+			"languageVersion": caps.LanguageVersion, "schemaFingerprint": caps.SchemaFingerprint,
+			"macroFingerprint": caps.MacroFingerprint, "codecFingerprint": caps.CodecFingerprint,
+			"triggerFingerprint": caps.TriggerFingerprint,
+			"actions":            renderReference(reg), "triggers": renderTriggerReference(),
+		}); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	reference := renderReference(reg)
 	outPath := filepath.Join("docs", "language-v2", "actions-reference.md")
 	if *triggers {

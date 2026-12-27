@@ -1,0 +1,15 @@
+shortcut "Typed If inputs" {
+    version: "27"
+}
+let a = text("AbC")
+let b = text("abc")
+if a == b { output("case folded") }
+if a != a { output("same text changed") }
+if a != b {
+    let values = {"count": 4}
+    let n = getValue(values, key: "count")
+    if n == 4 {
+        if n.number > 3 { output("PASS") }
+    }
+}
+output("FAIL")

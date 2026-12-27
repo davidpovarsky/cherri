@@ -1,0 +1,8 @@
+// Validate an address prefix inside a function.
+function classify(link: Text) -> Text {
+    if beginsWith(link, text: "https://") {
+        return "HTTPS"
+    }
+    return "Other"
+}
+output(classify(Ask("URL")))

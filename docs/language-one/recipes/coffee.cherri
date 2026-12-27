@@ -1,0 +1,5 @@
+// Choose a brew and start the matching timer.
+menu "Brew" {
+    item "Tea": startTimer(qty(3, "min"))
+    item "Press": startTimer(qty(4, "min"))
+}

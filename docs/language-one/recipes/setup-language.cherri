@@ -1,0 +1,8 @@
+// Choose a welcome phrase at install and reuse it at runtime.
+setup greeting: Text {
+    prompt: "Greeting"
+    default: "Shalom"
+}
+const salutation = text(greeting)
+const guest = Ask("Visitor")
+output("{salutation}, {guest}")

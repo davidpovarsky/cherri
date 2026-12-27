@@ -1,0 +1,5 @@
+// Resize several photos and send them together by AirDrop.
+const previews = for photo in selectPhotos(selectMultiple: true) {
+    yield resizeImage(photo, width: 960)
+}
+airdrop(previews)

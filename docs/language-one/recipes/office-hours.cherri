@@ -1,0 +1,6 @@
+// Route a date before or after a fixed UTC cutover.
+const cutover = date("2027-01-01T00:00:00Z")
+if currentDate() < cutover {
+    output("Old office")
+}
+output("New office")

@@ -1,0 +1,5 @@
+// Find the departure time one hour before an appointment.
+const visit = date("2027-03-04 08:45")
+const leave = adjustDate(visit, subtract: 1, unit: .hr)
+const clock = formatDate(leave, dateFormat: .custom, customDateFormat: "HH:mm")
+output("Leave at {clock}")

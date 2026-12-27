@@ -1,0 +1,5 @@
+// Offer a timed walk or a shorter rest.
+menu "Break" {
+    item "Walk": startTimer(qty(10, "min"))
+    item "Rest": startTimer(qty(5, "min"))
+}

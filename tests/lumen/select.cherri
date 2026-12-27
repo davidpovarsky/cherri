@@ -1,0 +1,37 @@
+#include 'actions/text'
+
+const response = getDictionary(ShortcutInput)
+const calls = getValue(response, "toolCalls")
+const callCount = count(calls)
+if callCount > 0 {
+    output("TOOLS")
+}
+
+const plain = getValue(response, "plainText")
+const mainText = getText(plain)
+const mainLength = count(mainText, "Characters")
+if mainLength > 0 {
+    output("{mainText}")
+}
+
+const parts = getValue(response, "parts")
+const partCount = count(parts)
+if partCount < 1 {
+    output("EMPTY")
+}
+@fragments: array
+for entry in parts {
+    const part = getDictionary(entry)
+    const value = getValue(part, "text")
+    const fragment = getText(value)
+    const size = count(fragment, "Characters")
+    if size > 0 {
+        @fragments += fragment
+    }
+}
+const usable = count(@fragments)
+if usable < 1 {
+    output("EMPTY")
+}
+const joined = joinText(@fragments)
+output("{joined}")

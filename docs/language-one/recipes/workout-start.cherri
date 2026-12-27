@@ -1,0 +1,5 @@
+// Prompt for a warm-up when a workout starts.
+shortcut "Warm up" {
+    trigger workout(event: .start)
+}
+showNotification("Warm up")

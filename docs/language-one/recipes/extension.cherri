@@ -1,0 +1,7 @@
+// Suggest a category for a filename.
+const name = lowercase(Ask("Filename"))
+if endsWith(name, text: ".pdf") {
+    output("Documents")
+} else {
+    output("Other")
+}

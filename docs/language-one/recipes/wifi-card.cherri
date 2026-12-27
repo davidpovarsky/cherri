@@ -1,0 +1,5 @@
+// Preview a QR code for a guest network information page.
+const address = Ask("Guest page URL")
+const code = generateQRCode(address)
+quickLook(code)
+output(code)

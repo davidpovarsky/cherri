@@ -1,0 +1,6 @@
+// Choose a delay and send an ETA message.
+const delay = menu "Delay" {
+    item "Short": yield "five minutes"
+    item "Long": yield "half an hour"
+}
+sendMessage("Delayed by {delay}", to: Ask("Recipient"))

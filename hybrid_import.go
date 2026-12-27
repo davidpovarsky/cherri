@@ -590,7 +590,12 @@ func compileImportCandidate(path, src string) (data []byte, err error) {
 			data, err = nil, fmt.Errorf("V2 import candidate: %s", embeddedErrorMessage(recovered))
 		}
 	}()
-	return compileSourceToPlistWithSession(path, src, CompileOptions{}, newCanonicalBackendSessionLocked)
+	return compileSourceToPlistWithSession(path, src, CompileOptions{}, func() *CanonicalBackendSession {
+		session := newCanonicalBackendSessionLocked()
+		// The import command diagnoses the original once, outside candidate retries.
+		session.verifyingImport = true
+		return session
+	})
 }
 
 func compileHybridSource(rendered string, legacy bool) (map[string]any, error) {

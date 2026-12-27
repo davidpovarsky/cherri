@@ -93,13 +93,10 @@ func generateShortcutWithProfile(profile BuildProfile) {
 	scopeDebugLoopVariables(withEvents)
 	shortcut.WFWorkflowActions = withEvents
 	exactActionParamsPresence = debugReindexExactActions(exactActionParamsPresence, positions)
-	// After the debug events, which check their own actions and need the same conversion.
-	convertNumericConditions(shortcut.WFWorkflowActions, func(index int) bool {
-		if _, exact := exactActionParamsPresence[index]; exact && importedWorkflowHeader != nil {
-			return true
-		}
-		return nativeCondition(shortcut.WFWorkflowActions, exactActionParamsPresence, index)
-	})
+	// Type generated guards after debug events, preserving imported native comparisons.
+	if err := finalizeComparisons(shortcut.WFWorkflowActions, exactActionParamsPresence, importedWorkflowHeader); err != nil {
+		exit(err.Error())
+	}
 	if positions != nil {
 		for i := range shortcut.WFWorkflowImportQuestions {
 			old := shortcut.WFWorkflowImportQuestions[i].ActionIndex
@@ -178,7 +175,11 @@ func generateActions() {
 				currentAction.embeddedAsset = tokenAction.embeddedAsset
 			}
 			if tokenAction.ident == "rawAction" && len(tokenAction.args) > 0 {
-				currentAction.definition.overrideIdentifier = getArgValue(tokenAction.args[0]).(string)
+				id, ok := getArgValue(tokenAction.args[0]).(string)
+				if !ok {
+					parserError("rawAction needs a compile-time action identifier")
+				}
+				currentAction.definition.overrideIdentifier = id
 			}
 			makeAction(tokenAction.args, &WFActionReference{})
 		case Repeat:

@@ -1621,7 +1621,7 @@ func collectRepeat(identifier string) {
 	collectValue(&timesType, &timesValue, '{')
 	collectConditionalAfterValue(&timesType, &timesValue, '{', "")
 	if timesType == Nil {
-		parserError("A repeat count cannot be nil. Use a number, e.g. repeat i for 3 { ... }.")
+		parserWarning("A nil repeat count leaves the count unset. Use zero for an empty loop.")
 	}
 	if timesType == Action {
 		actionCallToReference(&timesType, &timesValue)

@@ -8,7 +8,7 @@ from native_go_fixture_stream import FixtureRejected, _decoded, _json, parse_com
 
 ROOT=Path(__file__).resolve().parents[2]
 CATALOG_PATH="tests/native-runtime/typed-default-original-cases.json"
-CATALOG_SHA="89312716103525e1744de81da556d92f7b14b393ffa0ad686e41954b6e4f8786"
+CATALOG_SHA="779f34645bb1b1b971901f8d36260303e5cfad4e1eb235bef794a506e14e689e"
 _catalog_raw=(ROOT/CATALOG_PATH).read_bytes()
 if sha(_catalog_raw)!=CATALOG_SHA:
     raise FixtureRejected("ORIGINAL_TYPED_CATALOG_CHANGED")

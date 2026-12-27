@@ -91,6 +91,8 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 		return nil, fmt.Errorf("decode shortcut %s: %w", opts.InputPath, err)
 	}
 
+	nativeComparisonProblems(doc, true)
+
 	if opts.OutputPath != "" {
 		outputPath = opts.OutputPath
 		args.Args["output"] = opts.OutputPath

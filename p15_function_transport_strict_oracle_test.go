@@ -42,6 +42,9 @@ func (c *p15FTCursor) bare(kind string) {
 	c.index++
 }
 func (c *p15FTCursor) condition(input map[string]any, code uint64, key string, right any) string {
+	if key == "WFConditionalActionString" && input["Type"] == "ActionOutput" {
+		input = expectedIfText(input)
+	}
 	if key != "" {
 		return c.start(input, code, key, right)
 	}

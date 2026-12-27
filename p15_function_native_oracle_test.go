@@ -17,6 +17,7 @@ type p15FunctionGraph struct {
 	functionName     string
 	workflowName     string
 	err              error
+	untyped          map[string]bool
 }
 
 func p15FunctionComparable(value any, parameters bool) any {
@@ -91,6 +92,25 @@ func (g *p15FunctionGraph) emit(kind string, parameters map[string]any) string {
 		return ""
 	}
 	uuid, _ := p15C01Params(g.actual[index])["UUID"].(string)
+	// Track expected dictionary fields and result edges independently of
+	// the actual attachments, so a missing or extraneous cast fails the graph.
+	if g.untyped == nil {
+		g.untyped = map[string]bool{}
+	}
+	switch kind {
+	case "getvalueforkey", "getitemfromlist", "conditional", "runworkflow":
+		if uuid != "" {
+			g.untyped[uuid] = true
+		}
+	case "getvariable":
+		if uuid != "" && g.untypedInput(parameters["WFVariable"]) {
+			g.untyped[uuid] = true
+		}
+	case "setvariable":
+		if g.untypedInput(parameters["WFInput"]) {
+			g.untyped[parameters["WFVariableName"].(string)] = true
+		}
+	}
 	return uuid
 }
 
@@ -102,7 +122,20 @@ func (g *p15FunctionGraph) value(kind string, parameters map[string]any) string 
 	return uuid
 }
 
+func (g *p15FunctionGraph) untypedInput(input any) bool {
+	body, _ := p15FERef(input)
+	uuid, _ := body["OutputUUID"].(string)
+	variable, _ := body["VariableName"].(string)
+	return g.untyped[uuid] || g.untyped[variable]
+}
+
 func (g *p15FunctionGraph) conditional(condition int, input any, field string, operand any) string {
+	// Function dispatch and presence flags come from dictionary reads.
+	if field == "WFConditionalActionString" {
+		if body, ok := p15FERef(input); ok && g.untypedInput(input) {
+			input = p15FunctionAttachment(expectedIfText(body))
+		}
+	}
 	index := len(g.expected)
 	group := ""
 	if index < len(g.actual) {

@@ -1,0 +1,5 @@
+// Create one shopping reminder per comma-separated item.
+const items = splitText(Ask("List"), separator: ",")
+for product in items {
+    addReminder("Buy {trimWhitespace(product)}")
+}

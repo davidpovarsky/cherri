@@ -122,7 +122,12 @@ func checkProgram(tree *s.Program, validating bool) (p *Program) {
 						params, e := schema.BuildNativeTriggerParameters(t.Name.Text, args)
 						if e != nil {
 							if t.Name.Text == "time" || t.Name.Text == "timeOfDay" {
-								fail(t, "TRIGGER", `%v. Try trigger timeOfDay(event: .time, time: "21:00")`, e)
+								hour, h := args["hour"].(int)
+								minute, m := args["minute"].(int)
+								if len(args) == 2 && h && m && hour >= 0 && hour < 24 && minute >= 0 && minute < 60 {
+									fail(t, "TRIGGER", `%v. Use trigger timeOfDay(event: .time, time: "%02d:%02d")`, e, hour, minute)
+								}
+								fail(t, "TRIGGER", `%v. For a fixed clock time use timeOfDay with event: .time and time: "HH:MM".`, e)
 							}
 							for _, a := range t.Args {
 								if strings.Contains(e.Error(), a.Label.Text) {

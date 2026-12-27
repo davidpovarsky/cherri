@@ -1,0 +1,5 @@
+// Generate consecutive parcel labels.
+const labels = repeat i for 4 {
+    yield "Box {i} of 4"
+}
+output(combineText(labels, separator: "\n"))

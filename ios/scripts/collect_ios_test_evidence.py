@@ -1176,6 +1176,7 @@ def collect(log_path, output_dir, implementation_sha, run_id, exit_code_path,
             # Inputs come only from explicit build paths, never from log values.
             for name, payload in documentation_files.items():
                 (output_dir / name).write_bytes(payload)
+            docs.require(index["compilerCommit"] == impl_sha, "DOCUMENTATION_IMPLEMENTATION_MISMATCH")
             docs.require(documentation_receipt is not None, "MISSING_GENERATION_RECEIPT")
             docs.require(not diagnostic_only, "DIAGNOSTIC_ONLY_SCOPE")
             docs.require(eligible_run and run_id != "UNKNOWN", "RUN_NOT_ELIGIBLE")

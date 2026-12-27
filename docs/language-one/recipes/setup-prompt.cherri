@@ -1,0 +1,8 @@
+// Let the installer customize a daily reflection prompt.
+setup question: Text {
+    prompt: "Daily question"
+    default: "What worked?"
+}
+const prompt = text(question)
+const answer = Ask(prompt)
+appendNote(answer, to: "Daily")

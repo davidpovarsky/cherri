@@ -1,0 +1,5 @@
+// Add an evening planning reminder at a set time.
+shortcut "Review day" {
+    trigger timeOfDay(event: .time, time: "20:15")
+}
+addReminder("Choose tomorrow’s top priority")

@@ -10,6 +10,17 @@ import (
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
+// oneDeclaredName returns the name in the shortcut header, or nothing without one.
+func oneDeclaredName(tree *s.Program) string {
+	name := ""
+	for _, n := range tree.Body {
+		if h, ok := n.(*s.Header); ok {
+			name, _ = a.Text(h.Name)
+		}
+	}
+	return name
+}
+
 func compileOne(tree *s.Program, profile BuildProfile) (data []byte, origins actionOrigins, issues []s.Diagnostic) {
 	layout, err := readLayout(tree)
 	if err != nil {
@@ -38,13 +49,14 @@ func compileOneLayout(tree *s.Program, profile BuildProfile, layout *oneLayout) 
 		return nil, origins, []s.Diagnostic{{Code: "E_ONE_IMPORT", Stage: "backend", Span: tree.Span, Message: "A whole workflow archive cannot use an import sidecar."}}
 	}
 	if len(p.Archive) > 0 {
-		if err := oneGraph(p.Archive); err != nil {
+		if err := validateOneGraph(p.Archive, true); err != nil {
 			return nil, origins, []s.Diagnostic{{Code: "E_ONE_ARCHIVE", Stage: "backend", Span: tree.Span, Message: err.Error()}}
 		}
 		return p.Archive, origins, nil
 	}
 	session := NewCanonicalBackendSession()
 	session.preserveEmptySurfaces = true
+	session.deferOneComparisons = layout != nil
 	defer session.Close()
 	if layout != nil {
 		// The CLI's fatal action checks must return to the import planner so
@@ -58,11 +70,9 @@ func compileOneLayout(tree *s.Program, profile BuildProfile, layout *oneLayout) 
 	session.configureAssets(tree.File.URI, nil)
 	session.configurePlatformVersions(p.Registry, nil, "", "")
 	ensureCanonicalStandardActionsLocked()
-	name := strings.TrimSuffix(filepath.Base(tree.File.URI), ".cherri")
-	for _, n := range tree.Body {
-		if h, ok := n.(*s.Header); ok {
-			name, _ = a.Text(h.Name)
-		}
+	name := oneDeclaredName(tree)
+	if name == "" {
+		name = strings.TrimSuffix(filepath.Base(tree.File.URI), ".cherri")
 	}
 	configureGeneratedUUIDs(true, func() string { return name })
 	if err := SafeExecute(func() error {
@@ -91,13 +101,18 @@ func compileOneLayout(tree *s.Program, profile BuildProfile, layout *oneLayout) 
 	return
 }
 
-func oneGraph(data []byte) error {
+func oneGraph(data []byte) error { return validateOneGraph(data, false) }
+
+func validateOneGraph(data []byte, archive bool) error {
 	doc, e := DecodeNativeShortcutDocument(data)
 	if e != nil {
 		return e
 	}
 	if !doc.HasActionsKey || !doc.ControlFlowValid {
 		return fmt.Errorf("invalid workflow control graph")
+	}
+	if archive {
+		nativeComparisonProblems(doc, true)
 	}
 	ids := map[string]bool{}
 	for _, action := range doc.Actions {

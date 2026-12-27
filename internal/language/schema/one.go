@@ -27,8 +27,10 @@ type OneAction struct {
 	Operations                     []string
 }
 type OneCatalog struct {
-	Actions []*OneAction
-	index   map[string]*OneAction
+	searchOnce sync.Once
+	search     []searchEntry
+	Actions    []*OneAction
+	index      map[string]*OneAction
 }
 
 func (c *OneCatalog) Lookup(name string) (*OneAction, bool) {

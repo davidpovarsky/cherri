@@ -1,0 +1,5 @@
+// Share a ZIP of selected documents.
+const files = selectFile(selectMultiple: true)
+const archive = makeArchive(files, name: "Brief")
+quickLook(archive)
+share(archive)

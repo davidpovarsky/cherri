@@ -18,6 +18,7 @@ const oneImportMarker = "// cherri-import-v1 "
 type oneLayout struct {
 	Dispatch   *backend.OneDispatch `plist:",omitempty"`
 	edited     bool
+	verifying  bool
 	Version    int
 	SourceHash string
 	Header     map[string]any
@@ -25,6 +26,7 @@ type oneLayout struct {
 	Variables  map[string]string `plist:",omitempty"`
 }
 type oneLayoutRow struct {
+	PredicateHashes    []string          `plist:",omitempty"`
 	CallFields         *oneCallFields    `plist:",omitempty"`
 	PlainList          bool              `plist:",omitempty"`
 	MathInputToken     bool              `plist:",omitempty"`
@@ -381,6 +383,11 @@ func (layout *oneLayout) restore(data []byte) ([]byte, error) {
 			}
 		})
 	}
+	// Wait until references use original producer IDs and names. An edit to
+	// the body must not change the comparison that selected it.
+	if err := layout.finishComparisons(actions); err != nil {
+		return nil, err
+	}
 	result := deepClonePlistMap(layout.Header)
 	if result == nil {
 		result = map[string]any{}
@@ -492,6 +499,9 @@ func (r *oneLayoutRow) comparisonLayout(p map[string]any) {
 	case "is.workflow.actions.gettextfrompdf":
 		r.NoPDFMode = p["WFGetTextFromPDFTextType"] == nil
 	case "is.workflow.actions.conditional":
+		for _, test := range oneComparisonTests(p) {
+			r.PredicateHashes = append(r.PredicateHashes, deterministicSemanticActionHash(r.Identifier, test))
+		}
 		r.DateSlot = p["WFDate"] != nil
 		r.DateAttachment = oneMap(p["WFDate"])["WFSerializationType"] == "WFTextTokenAttachment"
 		r.DateOrdinal = fmt.Sprint(p["WFCondition"]) == "1000" || fmt.Sprint(p["WFCondition"]) == "1001"

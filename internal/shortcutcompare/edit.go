@@ -171,6 +171,13 @@ func decodeEditPolicy(data []byte) (*EditPolicy, error) {
 	return &policy, nil
 }
 
+// CheckUniqueJSONFields rejects duplicate keys before conversion to a map.
+func CheckUniqueJSONFields(data []byte) error {
+	var decoder = json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	return uniqueEditJSONValue(decoder)
+}
+
 func uniqueEditJSONValue(decoder *json.Decoder) error {
 	token, err := decoder.Token()
 	if err != nil {

@@ -10,6 +10,12 @@ import (
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
+func (l *lowerer) recordAction(x *s.Call, identifier string) {
+	if trace, ok := l.session.(interface{ RecordOneAction(string, string) }); ok {
+		trace.RecordOneAction(a.Name(x.Path), identifier)
+	}
+}
+
 func (l *lowerer) call(x *s.Call, out bool) val {
 	l.at(x)
 	defer l.at(x)
@@ -53,6 +59,11 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		}
 	}
 	arg := func(i int) val { return l.before(x.Args[i].Value, x) }
+	rawCall := func(id string, p params, result bool) val {
+		v := l.raw(id, p, result)
+		l.recordAction(x, "is.workflow.actions."+id)
+		return v
+	}
 	switch r.Name {
 	case "append":
 		var value, target val
@@ -80,9 +91,9 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		if v.Kind != b.ValString && v.Kind != b.ValTextSegments {
 			v = l.material(v)
 		}
-		return l.raw("output", params{"WFOutput": wire(v)}, false)
+		return rawCall("output", params{"WFOutput": wire(v)}, false)
 	case "stop":
-		return l.raw("exit", nil, false)
+		return rawCall("exit", nil, false)
 	case "qty":
 		m, u := arg(0), arg(1)
 		if unit, ok := l.Literals[x].(string); ok {
@@ -107,7 +118,7 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		}
 		return num(l.Literals[x].(float64))
 	case "Ask":
-		return l.raw("ask", params{"WFAskActionPrompt": wire(arg(0)), "WFInputType": l.Types[x].Name}, true)
+		return rawCall("ask", params{"WFAskActionPrompt": wire(arg(0)), "WFInputType": l.Types[x].Name}, true)
 	case "getListItem":
 		if l.Imported {
 			return l.raw("getitemfromlist", params{"WFInput": arg(0), "WFItemSpecifier": "Item At Index", "WFItemIndex": wire(arg(1))}, true)
@@ -220,6 +231,9 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		id, e = l.paginate(x, call)
 	} else {
 		id, e = l.session.EmitResolvedCall(call)
+		if e == nil {
+			l.recordAction(x, call.AppleIdentifier)
+		}
 	}
 	l.must(e)
 	for i, k := range r.Slots {
