@@ -42,9 +42,10 @@ type Input struct {
 }
 
 type Request struct {
-	Mode, Name string
-	Inputs     []Input
-	Insert     Insertion
+	Mode, Name       string
+	Inputs           []Input
+	AllowSharedInput []string
+	Insert           Insertion
 }
 
 type module struct {
@@ -55,6 +56,7 @@ type module struct {
 	slots                                        map[int][]dict
 	producers                                    map[string]int
 	marker, inputID                              string
+	shared                                       bool
 	readsInput, reachable, active, needsEnvelope bool
 }
 
@@ -134,9 +136,10 @@ func (p *plan) prepare() error {
 		if err := m.validate(); err != nil {
 			return fmt.Errorf("input %d: %w", i+1, err)
 		}
+		p.warnComparisons(i, m)
 		switch {
 		case p.Mode == "menu":
-			m.choose("SPLICE", "one exclusive menu branch, fresh variables and original Shortcut Input")
+			m.choose("SPLICE", "one exclusive menu branch with fresh variables")
 		case i == 0:
 			m.choose("MAIN", "preserve entry point and launch settings")
 		default:
@@ -199,7 +202,17 @@ func (p *plan) prepare() error {
 			}
 		}
 	}
-	return p.locate()
+	if err := p.locate(); err != nil {
+		return err
+	}
+	for _, name := range p.AllowSharedInput {
+		var m = names[key(name)]
+		if m == nil || name != m.Name || m.detail.Method == "MAIN" || m.shared {
+			return errors.New("--allow-shared-input must name an exact, distinct module (not the main shortcut)")
+		}
+		m.shared = true
+	}
+	return nil
 }
 
 func (m *module) choose(s, why string) { m.detail.Method = s; m.detail.Reason = why }
@@ -299,12 +312,30 @@ func (p *plan) header() (dict, error) {
 			root["WFWorkflowHasShortcutInputVariables"] = true
 		}
 	}
+	if p.Mode == "menu" {
+		for _, m := range p.modules {
+			if !m.shared {
+				root["WFWorkflowHasShortcutInputVariables"] = true
+				break
+			}
+		}
+	}
 	if self {
 		if !acceptsText(root) {
 			return nil, errors.New("main input classes exclude text required for self-call envelopes")
 		}
 		root["WFWorkflowHasShortcutInputVariables"] = true
-		p.report.Warnings = append(p.report.Warnings, "SELF-CALL adds dispatch time and call depth. Keep the installed shortcut name. Only scalar text or absent input can pass, never files or images. Shared input can forge an envelope and invoke a child. The marker is not authentication.")
+		p.report.Warnings = append(p.report.Warnings, "SELF-CALL adds dispatch time and call depth. Keep the installed shortcut name. Only scalar text or absent input can pass, never files or images.")
+	}
+	// A forged absent-input envelope also runs the body. No flag inside
+	// the envelope can prove it came from a self-call.
+	for i, m := range p.modules {
+		if m.detail.Method == "SELF-CALL" && !m.shared {
+			return nil, fmt.Errorf("input %d %q: SELF-CALL refused. Forged shared input can bypass the menu or guard even without arguments. Review the module before using --allow-shared-input NAME", i+1, m.detail.Name)
+		}
+		if m.shared {
+			p.report.Warnings = append(p.report.Warnings, fmt.Sprintf("Warning: input %d %q explicitly allows shared input. Forged SELF-CALL envelopes can bypass the main shortcut, menu or guard. Check permissions inside the module.", i+1, m.detail.Name))
+		}
 	}
 	return root, nil
 }

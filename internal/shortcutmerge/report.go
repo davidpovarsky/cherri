@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
 type Report struct {
@@ -124,4 +126,56 @@ func (r Report) String() string {
 		fmt.Fprintln(&b, "REFUSED", r.Error)
 	}
 	return b.String()
+}
+
+// Include grouped and legacy comparisons. Some still stop on iPad even
+// when the simulator accepts a runtime value.
+func (p *plan) warnComparisons(index int, m *module) {
+	var types *shortcutdebug.NumberTypes
+	var hasType = func(input any) bool {
+		if types == nil {
+			var native = make([]shortcutdebug.Action, len(m.body))
+			for j, a := range m.body {
+				native[j] = shortcutdebug.Action{Index: j, Identifier: str(obj(a)[identifier]), Params: obj(obj(a)[params])}
+			}
+			types = shortcutdebug.NativeNumberTypes(native)
+		}
+		if v := obj(input)["Variable"]; v != nil {
+			input = v
+		}
+		return types.IsNumber(input)
+	}
+	for i, raw := range m.body {
+		if obj(raw)[identifier] == condition && unsafeComparison(obj(obj(raw)[params]), hasType) {
+			p.report.Warnings = append(p.report.Warnings, fmt.Sprintf("Warning: input %d action %d compares an untyped value with a number or boolean (e.g. WFNumberValue). This can stop on iPad. Convert the value to a number before comparing.", index+1, i+1))
+		}
+	}
+}
+
+func unsafeComparison(fields dict, hasType func(any) bool) bool {
+	var unsafe bool
+	_ = walk(fields, func(row dict) error {
+		if unsafe || row["WFCondition"] == nil {
+			return nil
+		}
+		for _, k := range []string{"WFNumberValue", "WFAnotherNumber", "WFBooleanValue", "WFBoolValue", "WFConditionalActionString"} {
+			var operand = row[k]
+			if operand == nil {
+				continue
+			}
+			if k == "WFConditionalActionString" {
+				switch operand.(type) {
+				case bool, int, int32, int64, uint, uint32, uint64, float32, float64:
+				default:
+					continue
+				}
+			}
+			if !hasType(row["WFInput"]) || obj(operand) != nil && !hasType(operand) {
+				unsafe = true
+				break
+			}
+		}
+		return nil
+	})
+	return unsafe
 }

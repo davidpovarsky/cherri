@@ -158,6 +158,14 @@ func readNumberReference(raw any) (reference NumberReference, ok bool) {
 	return reference, true
 }
 
+// NativeNumberTypes checks native actions without executing any of them.
+func NativeNumberTypes(actions []Action) *NumberTypes {
+	return (&program{actions: actions}).types()
+}
+
+// IsNumber reports whether Apple knows the numeric type before execution.
+func (t *NumberTypes) IsNumber(raw any) bool { return t.typeOf(raw) == typeNumber }
+
 func (p *program) types() *NumberTypes {
 	if p.numbers == nil {
 		var actions = make([]TypedAction, len(p.actions))

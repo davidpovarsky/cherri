@@ -12,7 +12,11 @@ func marker(s string) dict { return action(comment, dict{"WFCommentActionText": 
 func display(v any) dict   { return action(prefix+"showresult", dict{"Text": v}) }
 func inserted(t *testing.T, where Insertion, docs ...Input) ([]byte, Report) {
 	t.Helper()
-	var data, r, err = Merge(Request{Mode: "insert", Name: "Together", Inputs: docs, Insert: where})
+	var allowed []string
+	for _, child := range docs[1:] {
+		allowed = append(allowed, child.Name)
+	}
+	var data, r, err = Merge(Request{Mode: "insert", Name: "Together", Inputs: docs, Insert: where, AllowSharedInput: allowed})
 	if err != nil || r.Completeness == "" {
 		t.Fatalf("insert: %v %v", err, r)
 	}
@@ -120,7 +124,7 @@ func TestAuditFailsClosed(t *testing.T) {
 			parent.Root["Opaque"] = []byte{1, 2}
 			var child = doc("Child", literal("A", ""), stop(output("A")))
 			child.Root[questions] = []any{dict{"ActionIndex": 0, "ParameterKey": "WFTextActionText", "DefaultValue": "answer"}}
-			var p = plan{Request: Request{Mode: "embed", Name: "Both", Inputs: []Input{parent, child}}}
+			var p = plan{Request: Request{Mode: "embed", Name: "Both", AllowSharedInput: []string{"Child"}, Inputs: []Input{parent, child}}}
 			if err := p.prepare(); err != nil {
 				t.Fatal(err)
 			}

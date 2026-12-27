@@ -46,6 +46,9 @@ func (p *plan) audit(b *builder, root dict) error {
 	var claimed = make([]bool, len(body))
 	var splices = map[*module][]int{}
 	for i, a := range b.generated {
+		if a[identifier] == condition && unsafeComparison(obj(a[params]), func(any) bool { return false }) {
+			return errors.New("unsafe generated numeric comparison on Shortcut Input")
+		}
 		if i < 0 || i >= len(body) || !equivalent(a, body[i]) {
 			return errors.New("incomplete merge: generated action missing or changed")
 		}

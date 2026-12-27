@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-27 — Review shortcut merging and shared input
+
+- A forged self-call could skip the menu or insertion guard even for a child with no arguments. Require exact per-module approval for self-call dispatch, warn on approval and stop unapproved menu entries on shared input. Preserve ordinary runs without input and the main shortcut’s input contract.
+- Warn about source number or boolean comparisons on untyped values that can stop on iPad. Preserve source operands and keep generated guards limited to presence and text.
+- Refuse duplicate JSON and XML fields before decoding can lose actions, invalid text tokens, null app metadata and broken menu or Else branches. Bound CLI input size and preserve opaque app fields, local identities, setup questions and results.
+
 ## 2026-12-27 — Insert and compare shortcuts
 
 - Direct insertion can lose setup defaults, capture caller state and replace the main result. Add ordered start, end and exact Comment placement with an optional input guard. Preserve both question sets, Stop scope and the original result.
