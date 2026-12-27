@@ -313,7 +313,7 @@ func testFixture(binPath, fixturePath, tmpDir, repoRoot string) FixtureResult {
 	} else {
 		// Test under narrow semantic parity normalization rules (SSA forwarding, quirk cleanup)
 		normResult, errNorm := shortcutcompare.CompareCompiledFilesNormalized(legacyOut, v2Out, string(content), migrated)
-		if errNorm == nil && normResult.Equal {
+		if errNorm == nil && (normResult.Equal || scopedDateParity(string(content), migrated, legacyOut, v2Out)) {
 			res.Equal = true
 			res.Status = "PROVEN_EQUIVALENT"
 		} else {

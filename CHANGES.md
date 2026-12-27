@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- Legacy parity misread private debug variables and one forwarded CurrentDate snapshot as different results. For the exact scoped sources prove the pre-timer-stop Date and forwarding chain and compare all actions after pairing the generated names. Keep unrelated sources, changed edges and export roles fail-closed.
 - The P10 summaries stopped at 722 entries and missed embedded declarations. Resolve their exact JSON lines, fingerprint both sources and regenerate the execution, parameter, ledger, mutation and gate summaries. Keep historical counts distinct and never infer Apple execution from compiler coverage.
 - The Skill still required the older schema and rejected both compiler pairs. Bind the manifest to the clean 21140335 Linux amd64 build and compare all six shipped capabilities with the current CLI. Preserve the separate pinned-compiler check, protocol default and historical docs pin.
 - The synthetic propagation test could leave an extra callable in the canonical snapshot. Run its scenarios in a child process and check propagation followed by core parity in that order. Keep the exact ID comparison on all surfaces.
