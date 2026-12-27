@@ -1,5 +1,22 @@
 # Changes
 
+## 2026-12-27 — One compilation and simulation
+
+- One previously stopped after parsing. Link local exports, resolve the shared
+  registry and check types, presence, positions and exits before lowering into
+  the canonical backend. Preserve the original tree, evaluation order, mutable
+  snapshots, one-based list bounds and empty or singleton results.
+- Reuse the shared measurement, cache and page traversal contracts. Preserve
+  scalar cache hit and bypass behavior, bounded requests, callback effects
+  and entry call-site locations for imported functions.
+- Route One check, unsigned build and debug through the same graph validation.
+  Keep setup slots, launch surfaces, UUIDs and debugger lines tied to the
+  emitted actions. Reject unsupported forms without falling back to another
+  edition. Leave existing language defaults and plist serialization intact.
+- Make Ask and Menu cancellation reproducible through the simulator's optional
+  cancelAt scenario field. Cancellation must stop later effects and fallback.
+  Preserve explicit output and suppress implicit results on One fallthrough.
+
 ## 2026-12-27 — Review of the original Cherri 3.0 fixes
 
 - A first assignment could make a later text sum use Math. Track numeric

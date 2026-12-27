@@ -30,7 +30,11 @@ const debugUsage = "Usage: cherri debug <file.cherri|unsigned.shortcut> [--scena
 // because its readers are agents and services. Exit codes: 0 no faults found,
 // 1 faults found, 2 unusable arguments or files.
 func handleDebugCLI() bool {
-	if len(os.Args) < 2 || os.Args[1] != "debug" {
+	return debugWithCompiler(os.Args[1:], compileV2ForDebug)
+}
+
+func debugWithCompiler(argv []string, compile func(string, BuildProfile) ([]byte, actionOrigins, error)) bool {
+	if len(argv) == 0 || argv[0] != "debug" {
 		return false
 	}
 	// The argument parser reads the bare word as the --debug flag, whose compiler
@@ -39,7 +43,7 @@ func handleDebugCLI() bool {
 	var path, scenarioPath string
 	var release, legacy, apple, noApple bool
 	var socket shortcutdebug.AppleRunner
-	for _, argument := range os.Args[2:] {
+	for _, argument := range argv[1:] {
 		switch {
 		case strings.HasPrefix(argument, "--scenarios="):
 			scenarioPath = strings.TrimPrefix(argument, "--scenarios=")
@@ -90,7 +94,7 @@ func handleDebugCLI() bool {
 		options.Plist, err = compileLegacyForDebug(path, profile)
 	default:
 		var origins actionOrigins
-		options.Plist, origins, err = compileV2ForDebug(path, profile)
+		options.Plist, origins, err = compile(path, profile)
 		options.Lines, options.Macros = origins.lines, origins.macros
 	}
 	if err != nil {

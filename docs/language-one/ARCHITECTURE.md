@@ -1,6 +1,6 @@
 # One front end
 
-[The specification](SPEC.md) defines the language. One currently ends at syntax.
+[The specification](SPEC.md) defines the language. The supported subset now reaches the shared Shortcut backend.
 All package paths below are relative to `internal/language`.
 
 ## Entry
@@ -8,16 +8,18 @@ All package paths below are relative to `internal/language`.
 - The root CLI calls `edition.Resolve(path, flags...)` through `edition_cli.go`.
   Empty ID preserves prior dispatch. A mismatch fails before any compiler runs.
   The paired launcher checks selection before removing its compiler option.
-- `check --edition=one` checks syntax only. JSON reports the stage, validity
-  and diagnostics. `format` and `fmt` support stdout, --check and --write.
-  Keep E_ONE_UNAVAILABLE for compilation and debug until the backend verifies
-  complete output. Never pass a One source to a compatibility parser on error.
+- `check --edition=one` compiles in memory, including graph validation.
+  JSON reports the stage, validity and diagnostics. `build` and `compile`
+  atomically publish an unsigned .shortcut only on success. `debug` uses
+  the shared simulator, with the same One compiler and source lines.
+  `format` and `fmt` continue to use only the syntax tree.
+  Never pass a One source to a compatibility parser on error.
 - The V2 service keys module analysis by `edition.Key`, registry and macros,
   revalidating the dependency graph. One has no shared mutable parse cache.
   A host must also key semantic results by dependency and target facts.
 - In the module resolver, check editions before migration. `edition.CheckModule`
   searches within the existing workspace root. Preserve authorized file handles
-  and snapshot identity. One linking still needs export, cycle and scope checks.
+  and snapshot identity. Linking checks alias visibility, exports and cycles.
 
 ## Syntax contracts
 
@@ -50,11 +52,44 @@ All package paths below are relative to `internal/language`.
 - `one.Format(parsed)` rejects errors, rewrites gaps using parser roles and
   verifies the new token stream, decoded text, breaks and comments.
 
-## Next stages
+## Binding and analysis
 
-Add an edition-specific visitor under analysis. Bind names and resolve calls
-from the shared schema. Store types, effects, presence and flow facts by node
-or source identity. Hand the checked graph to the existing IR and lower layers.
-Keep source spans through specialization, serialization and debug mapping.
-Importer and converter should emit this grammar, then reparse and verify it.
-Editor services should use the same immutable parse and diagnostic spans.
+`analysis/one.Bind` links each workspace-relative library once. It records
+declaration tokens, module owners and call edges before checking recursion.
+`Check` adds type, presence, literal, list length, position and completion facts.
+These tables are local to one compilation. No pass mutates the parser snapshot.
+
+Resolve calls against `schema.DefaultRegistry()`. Keep the source-order slot
+vector through emission. Labels, primary slots, defaults, enum domains, block
+signatures and wire codecs come from the same records as other editions.
+The visitor specializes producer-dependent results such as the element of a
+list. A custom direct descriptor must match a single supported catalog variant.
+Unsupported schedules and wire codecs are diagnosed before publication.
+
+## Lowering and verification
+
+`lower/one.Lower` accepts a checked program and the shared backend session.
+It passes semantic values and resolved calls to the existing encoders and
+uses native IR actions and backend control builders for generated operations.
+Keep effectful operands in source order. Snapshot a mutable read before a
+later write, keep fallback effects in the selected branch and guard unproven
+positions before reading. Nested list results need a carrier across Repeat.
+Non-tail function returns use a completion flag local to that expansion.
+Emit Nothing on fallthrough when an action could pass an implicit result.
+
+`one_compile.go` owns the canonical session, stable UUID stream, source
+registration and final graph check. Source lines follow parameter maps through
+serialization. Imported expansions use the entry call site in the single-file
+debugger. The session opts out of automatic launch surfaces for One only.
+Setup questions bind to action IDs before the backend resolves final indices.
+`native.workflow` accepts canonical binary archives through the graph check,
+preserves bytes and cannot run as authored One in debug.
+
+The current boundaries include Text setup slots, direct catalog descriptors,
+scalar native parameters, measure, scalar cache and bounded page callbacks.
+Use the shared cache resolver and emitter for TTL, scope and privacy policy.
+Page callbacks run through the canonical session with a validated native page
+binding and the enclosing loop depth. Structural caches, item selectors,
+hybrid import sidecars and dynamic decimal parsing remain open.
+Keep these limitations explicit. Only enable a new lowering with an executable
+test of its wire contract and observable behavior.

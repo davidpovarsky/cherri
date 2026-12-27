@@ -1,0 +1,428 @@
+// Package one lowers checked One nodes directly into the shared backend session.
+package one
+
+import (
+	"fmt"
+	"math"
+	"strings"
+
+	a "github.com/electrikmilk/cherri/internal/language/analysis/one"
+	b "github.com/electrikmilk/cherri/internal/language/backend"
+	"github.com/electrikmilk/cherri/internal/language/ir"
+	"github.com/electrikmilk/cherri/internal/language/syntax"
+	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
+)
+
+type params = map[string]any
+type val = b.SemanticValue
+type lowerer struct {
+	bound        map[s.Token]bool
+	callsite     s.Node
+	splitSizes   map[string]int
+	nonemptyText map[string]bool
+	frame        *exitFrame
+	*a.Program
+	fused              map[s.Node]val
+	session            b.Session
+	uuid               func() string
+	values             map[s.Token]val
+	lastID, lastAction string
+	loops              syntax.LoopScope
+	source             s.Node
+	steps              int
+}
+type failure struct{ d s.Diagnostic }
+
+func (l *lowerer) fail(n s.Node, format string, args ...any) {
+	panic(failure{s.Diagnostic{Stage: "lower", Span: n.NodeSpan(), Code: "E_ONE_UNAVAILABLE", Message: fmt.Sprintf(format, args...)}})
+}
+
+func (l *lowerer) must(err error) {
+	if err != nil {
+		l.fail(l.source, "%v", err)
+	}
+}
+
+func (l *lowerer) at(n s.Node) {
+	l.steps++
+	if l.steps > 100000 {
+		l.fail(n, "Reduce expanded workflow size.")
+	}
+	l.source = n
+	if target, ok := l.session.(b.StatementSourceSession); ok {
+		span := n.NodeSpan()
+		if span.Document != l.Root.Tree.File.ID && l.callsite != nil {
+			span = l.callsite.NodeSpan()
+		}
+		target.SetStatementSource(span)
+	}
+}
+
+func Lower(p *a.Program, session b.Session, uuid func() string) (diagnostics []s.Diagnostic) {
+	if len(p.Diagnostics) > 0 {
+		return p.Diagnostics
+	}
+	l := &lowerer{Program: p, splitSizes: map[string]int{}, nonemptyText: map[string]bool{}, bound: map[s.Token]bool{}, fused: map[s.Node]val{}, session: session, uuid: uuid, values: map[s.Token]val{}}
+	defer func() {
+		if e := recover(); e != nil {
+			if f, ok := e.(failure); ok {
+				diagnostics = []s.Diagnostic{f.d}
+			} else {
+				panic(e)
+			}
+		}
+	}()
+	l.at(p.Root.Tree)
+	l.metadata()
+	l.seq(p.Root.Tree.Body, false)
+	for k := range p.Setups {
+		if !l.bound[k] {
+			l.fail(k, "Bind this setup question to a reachable catalog action.")
+		}
+	}
+	// Even display actions can pass through a value to the caller.
+	if !p.Terminates && l.lastAction != "" && l.lastAction != "exit" && l.lastAction != "output" && l.lastAction != "nothing" {
+		l.raw("nothing", nil, false)
+	}
+	return nil
+}
+
+func ref(kind b.ReferenceKind, id string) val {
+	r := &b.Reference{Kind: kind, ProducerID: id, OmitOutputName: true}
+	if kind != b.RefActionResult {
+		r.ProducerName = id
+	}
+	return val{Kind: b.ValReference, Ref: r}
+}
+
+func str(v string) val { return val{Kind: b.ValString, StrVal: v} }
+
+func num(v float64) val {
+	if math.Trunc(v) == v && math.Abs(v) <= 9007199254740991 {
+		return val{Kind: b.ValInt, IntVal: int64(v)}
+	}
+	return val{Kind: b.ValFloat, FloatVal: v}
+}
+
+func boolean(v bool) val { return val{Kind: b.ValBool, BoolVal: v} }
+
+func wire(v val) any {
+	switch v.Kind {
+	case b.ValInt:
+		return v.IntVal
+	case b.ValFloat:
+		return v.FloatVal
+	case b.ValString:
+		return v.StrVal
+	case b.ValBool:
+		return v.BoolVal
+	case b.ValNil:
+		return nil
+	}
+	return v
+}
+
+func (l *lowerer) raw(id string, p params, out bool) val {
+	var u string
+	if out {
+		u = l.uuid()
+	}
+	node := ir.NativeActionNode{AppleIdentifier: "is.workflow.actions." + id, Parameters: p, OutputUUID: u}
+	l.must(l.session.EmitRawAction(node.AppleIdentifier, node.Parameters, u, "", ""))
+	l.lastID, l.lastAction = u, id
+	if out {
+		return ref(b.RefActionResult, u)
+	}
+	return val{}
+}
+
+func (l *lowerer) material(v val) val {
+	switch v.Kind {
+	case b.ValReference:
+		return v
+	case b.ValBool:
+		if v.BoolVal {
+			return l.material(num(1))
+		}
+		return l.material(num(0))
+	case b.ValInt, b.ValFloat:
+		return l.raw("number", params{"WFNumberActionNumber": wire(v)}, true)
+	case b.ValString, b.ValTextSegments:
+		return l.raw("gettext", params{"WFTextActionText": wire(v)}, true)
+	case b.ValDict:
+		return l.raw("dictionary", params{"WFItems": v}, true)
+	case b.ValList:
+		if len(v.ListVal) == 0 {
+			name := "empty-" + l.uuid()
+			l.raw("nothing", nil, false)
+			l.raw("setvariable", params{"WFVariableName": name}, false)
+			return ref(b.RefMutableBinding, name)
+		}
+		rows := make([]any, len(v.ListVal))
+		for i, item := range v.ListVal {
+			if item.Kind == b.ValList {
+				item = l.cell(item)
+			}
+			if item.Kind != b.ValString && item.Kind != b.ValTextSegments {
+				item = l.material(item)
+			}
+			rows[i] = params{"WFItemType": 0, "WFValue": wire(item)}
+		}
+		return l.raw("list", params{"WFItems": rows}, true)
+	}
+	l.fail(l.source, "No verified producer for this value. Use a supported typed slot.")
+	return val{}
+}
+
+func (l *lowerer) get(v val) val { return l.raw("getvariable", params{"WFVariable": v}, true) }
+
+func (l *lowerer) forward(v val) val {
+	if v.Kind == b.ValNil {
+		return l.raw("nothing", nil, false)
+	}
+	v = l.material(v)
+	if v.Ref.Kind != b.RefActionResult || v.Ref.ProducerID != l.lastID || len(v.Ref.Transformations) > 0 {
+		return l.get(v)
+	}
+	return v
+}
+
+func (l *lowerer) capture(v val) val {
+	if v.Ref != nil && v.Ref.Kind == b.RefMutableBinding {
+		return l.get(v)
+	}
+	if v.Kind == b.ValTextSegments || v.Kind == b.ValList || v.Kind == b.ValDict {
+		return l.material(v)
+	}
+	return v
+}
+
+func (l *lowerer) field(n, parent s.Node) val {
+	v := l.before(n, parent)
+	if v.Kind == b.ValNil {
+		l.fail(n, "A missing payload has no dictionary field codec.")
+	}
+	if v.Ref != nil {
+		switch l.Types[n].Name {
+		case "Number":
+			v.ReferenceFieldKind = b.ReferenceFieldNumber
+		case "List":
+			v.ReferenceFieldKind = b.ReferenceFieldList
+		case "Map", "Record":
+			v.ReferenceFieldKind = b.ReferenceFieldDictionary
+		case "Bool":
+			l.fail(n, "Dynamic Boolean dictionary fields need a verified codec.")
+		}
+	}
+	return v
+}
+
+func (l *lowerer) expr(n s.Node) val {
+	if n == nil {
+		return val{}
+	}
+	prev := l.source
+	l.at(n)
+	defer l.at(prev)
+	switch x := n.(type) {
+	case s.Token:
+		switch x.Kind {
+		case "none":
+			return val{}
+		case "true", "false":
+			return boolean(x.Kind == "true")
+		case "NUM":
+			return num(l.Literals[n].(float64))
+		}
+	case *s.String:
+		if t, ok := a.Text(n); ok {
+			return str(t)
+		}
+		v := val{Kind: b.ValTextSegments}
+		var literal strings.Builder
+		var attached bool
+		for _, part := range x.Parts {
+			switch y := part.(type) {
+			case s.Token:
+				literal.WriteString(y.Value)
+				v.Segments = append(v.Segments, b.TextSegment{Text: y.Value})
+			case *s.Hole:
+				h := l.before(y.Value, x)
+				if h.Kind == b.ValString {
+					literal.WriteString(h.StrVal)
+					v.Segments = append(v.Segments, b.TextSegment{Text: h.StrVal})
+				} else {
+					attached = true
+					v.Segments = append(v.Segments, b.TextSegment{IsExpr: true, Reference: l.material(h).Ref})
+				}
+			}
+		}
+		// A reference-free template is literal text. Re-entering the Legacy
+		// attachment parser would turn quoted JSON braces into variables.
+		if !attached {
+			return str(literal.String())
+		}
+		return v
+	case *s.EnumValue:
+		return str(l.Literals[n].(string))
+	case *s.Path:
+		if t, ok := l.Symbols[x]; ok {
+			if t.Text == "ShortcutInput" {
+				l.session.SetMetadata("hasShortcutInputVariables", true)
+				return ref(b.RefExtensionInput, "")
+			}
+			if v, found := l.values[t]; found {
+				return v
+			}
+		} else if wire, ok := l.Literals[n].(string); ok {
+			return str(wire)
+		}
+	case *s.Group:
+		return l.expr(x.Value)
+	case *s.List:
+		v := val{Kind: b.ValList}
+		for _, item := range x.Elements {
+			el := l.before(item, x)
+			if l.Types[item].Name == "List" && el.Kind != b.ValList {
+				el = l.cell(el)
+			}
+			v.ListVal = append(v.ListVal, el)
+		}
+		return v
+	case *s.Map:
+		v := val{Kind: b.ValDict}
+		for _, p := range x.Pairs {
+			v.DictVal = append(v.DictVal, b.DictEntry{Key: a.Literal(p.Key), Value: l.field(p.Value, x)})
+		}
+		return v
+	case *s.Index:
+		return l.index(n, x.Base, x.Key)
+	case *s.Call:
+		return l.call(x, true)
+	case *s.Unary:
+		if x.Op.Text == "-" {
+			if f, ok := l.Literals[n].(float64); ok {
+				return num(f)
+			}
+			return l.math("-", num(0), l.expr(x.Value))
+		}
+		return l.predicateValue(x)
+	case *s.Binary:
+		switch x.Op.Text {
+		case "??":
+			left := l.expr(x.Left)
+			if left.Kind == b.ValNil || left.Kind == b.ValString && left.StrVal == "" {
+				return l.expr(x.Right)
+			}
+			if left.Kind == b.ValString || left.Kind == b.ValBool || left.Kind == b.ValInt || left.Kind == b.ValFloat {
+				return left
+			}
+			t := l.Types[x.Left]
+			if left.Ref != nil && l.nonemptyText[left.Ref.ProducerID] || !t.Optional && (!container(t) || t.Nonempty) {
+				return left
+			}
+			left = l.material(left)
+			test := l.nonempty(left, t)
+			return l.choose(test, func() val { return left }, func() val { return l.expr(x.Right) })
+		case "+", "-", "*", "/", "%":
+			return l.math(x.Op.Text, l.before(x.Left, x), l.expr(x.Right))
+		case "&&":
+			if v, ok := l.known(x.Left); ok {
+				if !v {
+					return boolean(false)
+				}
+				return l.expr(x.Right)
+			}
+			return l.choose(l.predicate(x.Left), func() val { return l.expr(x.Right) }, func() val { return boolean(false) })
+		case "||":
+			if v, ok := l.known(x.Left); ok {
+				if v {
+					return boolean(true)
+				}
+				return l.expr(x.Right)
+			}
+			return l.choose(l.predicate(x.Left), func() val { return boolean(true) }, func() val { return l.expr(x.Right) })
+		default:
+			return l.predicateValue(x)
+		}
+	case *s.Conditional:
+		if v, ok := l.fused[x]; ok {
+			return v
+		}
+		return l.choose(l.predicate(x.Condition), func() val { return l.expr(x.Then) }, func() val { return l.expr(x.Else) })
+	case *s.If, *s.Loop, *s.Menu:
+		return l.control(n, true)
+	}
+	l.fail(n, "No verified lowering for %T.", n)
+	return val{}
+}
+
+func (l *lowerer) math(op string, left, right val) val {
+	p := params{"WFInput": l.material(left)}
+	if op == "%" {
+		p["WFMathOperation"] = "…"
+		p["WFScientificMathOperation"] = "Modulus"
+		p["WFScientificMathOperand"] = wire(right)
+	} else {
+		p["WFMathOperation"] = strings.NewReplacer("*", "×", "/", "÷").Replace(op)
+		p["WFMathOperand"] = wire(right)
+	}
+	return l.raw("math", p, true)
+}
+
+func (l *lowerer) seq(body []s.Node, result bool) val {
+	for i, n := range body {
+		l.at(n)
+		switch x := n.(type) {
+		case *s.Binding:
+			if i+1 < len(body) && l.fuse(x, body[i+1]) {
+				continue
+			}
+			v := l.capture(l.expr(x.Value))
+			if x.Kind.Text == "var" {
+				if l.Types[x].Optional && !scalarSlot(l.Types[x].Name) {
+					l.fail(x.Name, "Use a scalar optional here. Collection slots need a separate presence discriminator.")
+				}
+				name := x.Name.Text + "-" + l.uuid()
+				l.set(name, v)
+				v = ref(b.RefMutableBinding, name)
+			}
+			l.values[x.Name] = v
+		case *s.Assignment:
+			old := l.values[l.Symbols[x]]
+			lhs := old
+			if x.Op.Text != "=" && l.writtenAfter(old, x.Name, x) {
+				lhs = l.capture(old)
+			}
+			rhs := l.expr(x.Value)
+			if x.Op.Text != "=" {
+				rhs = l.math(x.Op.Text[:1], lhs, rhs)
+			}
+			l.set(old.Ref.ProducerName, rhs)
+		case *s.Call:
+			l.call(x, false)
+		case *s.Exit:
+			v := l.expr(x.Value)
+			if x.Kind.Text == "return" && l.frame != nil {
+				if x.Value != nil {
+					l.set(l.frame.output, v)
+				}
+				l.set(l.frame.done, num(1))
+				return val{}
+			}
+			return v
+		case *s.If, *s.Loop, *s.Menu:
+			if result && i == len(body)-1 {
+				return l.control(n, true)
+			}
+			l.control(n, false)
+			if l.frame != nil && returns(n) && i+1 < len(body) {
+				id := l.active()
+				l.seq(body[i+1:], false)
+				l.raw("conditional", b.BuildIfEnd(id, ""), false)
+				return val{}
+			}
+		}
+	}
+	return val{}
+}

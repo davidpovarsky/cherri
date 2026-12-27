@@ -189,18 +189,66 @@ func runOriginal(r editionRequest) bool {
 }
 
 func (r editionRequest) runOne() error {
+	if r.command == "debug" {
+		if !debugWithCompiler(r.argv, compileOneForDebug) {
+			return fmt.Errorf("Use cherri debug FILE --edition=one")
+		}
+		return nil
+	}
 	data, err := os.ReadFile(r.path)
 	if err != nil {
 		return err
 	}
 	var tree = one.Parse(source.NewFile(source.DocumentID(r.path), r.path, 1, string(data)))
+	var artifact []byte
+	issues := tree.Diagnostics
+	stage := "syntax"
+	var out string
+	switch r.command {
+	case "build", "compile", "check":
+		profile := BuildProfileRelease
+		for i := 0; i < len(r.argv); i++ {
+			arg := r.argv[i]
+			if arg == r.path || arg == r.command {
+				continue
+			}
+			key, v, has := strings.Cut(arg, "=")
+			switch key {
+			case "--check", "-check", "--no-ansi", "--skip-sign", "--derive-uuids", "--json", "--release":
+			case "--output", "-o", "--unsigned-output":
+				if !has && i+1 < len(r.argv) {
+					i++
+					v = r.argv[i]
+				}
+				if out != "" || v == "" || !strings.HasSuffix(v, ".shortcut") {
+					return fmt.Errorf("Supply one .shortcut output path.")
+				}
+				out = v
+			case "--build-profile":
+				if !has {
+					return fmt.Errorf("Supply --build-profile=release or debug.")
+				}
+				profile, err = normalizeBuildProfile(BuildProfile(v))
+				if err != nil {
+					return err
+				}
+			default:
+				return fmt.Errorf("[E_ONE_UNAVAILABLE] Unsupported One option %q. Builds are unsigned.", arg)
+			}
+		}
+		artifact, _, issues = compileOne(tree, profile)
+		stage = "backend"
+		if len(issues) > 0 {
+			stage = issues[0].Stage
+		}
+	}
 	if r.command == "check" && slices.Contains(r.argv, "--json") {
 		var response = struct {
 			Edition     edition.ID       `json:"edition"`
 			Stage       string           `json:"stage"`
 			Valid       bool             `json:"valid"`
 			Diagnostics []one.Diagnostic `json:"diagnostics"`
-		}{r.id, "syntax", len(tree.Diagnostics) == 0, append([]one.Diagnostic{}, tree.Diagnostics...)}
+		}{r.id, stage, len(issues) == 0, append([]one.Diagnostic{}, issues...)}
 		if err := json.NewEncoder(os.Stdout).Encode(response); err != nil {
 			return err
 		}
@@ -209,15 +257,24 @@ func (r editionRequest) runOne() error {
 		}
 		return nil
 	}
-	if len(tree.Diagnostics) > 0 {
-		for _, d := range tree.Diagnostics {
+	if len(issues) > 0 {
+		for _, d := range issues {
 			fmt.Fprintf(os.Stderr, "%s [%s] %s\n", d.Span, d.Code, d.Message)
 		}
-		return fmt.Errorf("One syntax check failed")
+		return fmt.Errorf("One %s check failed", stage)
 	}
 	switch r.command {
 	case "check":
-		fmt.Println("One syntax OK (syntax only)")
+		fmt.Println("One check OK")
+		return nil
+	case "build", "compile":
+		if out == "" {
+			out = strings.TrimSuffix(r.path, ".cherri") + ".shortcut"
+		}
+		if err := atomicWriteFile(out, artifact, 0644); err != nil {
+			return err
+		}
+		fmt.Println("Unsigned Shortcut written to", out)
 		return nil
 	case "format", "fmt":
 		text, err := one.Format(tree)
@@ -247,6 +304,25 @@ func (r editionRequest) runOne() error {
 		_, err = fmt.Print(text)
 		return err
 	default:
-		return fmt.Errorf("[E_ONE_UNAVAILABLE] One syntax OK. Compilation and execution are not built yet")
+		return fmt.Errorf("[E_ONE_UNAVAILABLE] Use check, format, build or debug for One.")
 	}
+}
+
+func compileOneForDebug(path string, profile BuildProfile) ([]byte, actionOrigins, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, actionOrigins{}, err
+	}
+	tree := one.Parse(source.NewFile(source.DocumentID(path), path, 1, string(data)))
+	if len(tree.Body) == 1 {
+		if call, ok := tree.Body[0].(*one.Call); ok && len(call.Path.Parts) == 2 && call.Path.Parts[0].Text == "native" && call.Path.Parts[1].Text == "workflow" {
+			return nil, actionOrigins{}, fmt.Errorf("[E_ONE_ARCHIVE] Archived workflows cannot be executed as authored One code.")
+		}
+	}
+	plist, origins, issues := compileOne(tree, profile)
+	if len(issues) > 0 {
+		d := issues[0]
+		return nil, origins, fmt.Errorf("%s [%s] %s", d.Span, d.Code, d.Message)
+	}
+	return plist, origins, nil
 }

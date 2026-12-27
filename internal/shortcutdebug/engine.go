@@ -101,6 +101,7 @@ type engine struct {
 	random    uint32
 	named     map[string][]Value
 
+	cancelled    bool
 	missingInput bool
 	failed       error
 	stopped      error // Apple stops at the condition that was just compared
@@ -485,6 +486,9 @@ func (e *engine) runMenu(current node, f *frame) (signal, []Value) {
 	}
 	var prompt = preview(e.evalText(current.action.Params["WFMenuPrompt"], f))
 	e.shown = append(e.shown, "Menu: "+prompt+" ["+strings.Join(titles, " | ")+"]")
+	if e.cancel(prompt) {
+		return signalStop, nil
+	}
 	var chosen = -1
 	for key, choice := range e.scenario.Choices {
 		if key != prompt && key != strconv.Itoa(current.action.Index+1) {
@@ -1015,4 +1019,13 @@ func (e *engine) ask(prompt, inputType string, fallback []Value) []Value {
 	}
 	e.source = sourceDevice
 	return []Value{Unknown{Type: strings.ToLower(inputType), Preview: "answer to " + strconv.Quote(prompt)}}
+}
+
+func (e *engine) cancel(prompt string) bool {
+	if prompt == "" || e.scenario.CancelAt != prompt {
+		return false
+	}
+	e.cancelled = true
+	e.source, e.note = sourceSample, "The scenario cancelled this prompt."
+	return true
 }

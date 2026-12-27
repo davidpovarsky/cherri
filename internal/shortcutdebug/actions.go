@@ -1505,7 +1505,12 @@ func doAsk(e *engine, a Action, f *frame) ([]Value, error) {
 			fallback = e.eval(a.Params[key], f)
 		}
 	}
-	var answer = e.ask(textOf(single(e.evalText(a.Params["WFAskActionPrompt"], f))), kind, fallback)
+	var prompt = textOf(single(e.evalText(a.Params["WFAskActionPrompt"], f)))
+	if e.cancel(prompt) {
+		e.shown = append(e.shown, "Ask: "+prompt)
+		return nil, errStop
+	}
+	var answer = e.ask(prompt, kind, fallback)
 	if hasUnknown(answer) || len(answer) == 0 {
 		return answer, nil
 	}
