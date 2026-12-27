@@ -2,7 +2,7 @@ package main
 
 import (
 	"bytes"
-	"debug/buildinfo"
+	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -30,11 +30,19 @@ func TestP15RP45IdentityValidationOrder(t *testing.T) {
 			}
 			t.Cleanup(func() {
 				for path, data := range original {
+					if current, err := os.ReadFile(path); err == nil && bytes.Equal(current, data) {
+						continue
+					}
+					if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+						t.Fatal(err)
+					}
 					p15InstallWrite(t, path, data)
 				}
 			})
 			marker := filepath.Join(t.TempDir(), "must-not-execute")
 			diagnostic := ""
+			env := p15InstallEnvCopy(f.env)
+			trace := filepath.Join(t.TempDir(), "identity-fields")
 			switch name {
 			case "missing_checksum_before_execution":
 				actual := filepath.Join(t.TempDir(), "actual-compiler")
@@ -42,6 +50,9 @@ func TestP15RP45IdentityValidationOrder(t *testing.T) {
 					actual += ".exe"
 				}
 				p15InstallWrite(t, actual, original[f.compiler])
+				if err := os.Remove(f.compiler); err != nil {
+					t.Fatal(err)
+				}
 				p15InstallWrite(t, f.compiler, []byte("#!/bin/sh\nprintf observed > "+p15ExtractedShellQuote(filepath.ToSlash(marker))+"\nexec "+p15ExtractedShellQuote(filepath.ToSlash(actual))+" \"$@\"\n"))
 				if err := os.Remove(f.compiler + ".sha256"); err != nil {
 					t.Fatal(err)
@@ -50,6 +61,9 @@ func TestP15RP45IdentityValidationOrder(t *testing.T) {
 			case "migration_wrapper_cannot_borrow_identity":
 				// The actual current migrator reports its own identity; a shell
 				// script forwarding its commands is a different file and role.
+				if err := os.Remove(f.migration); err != nil {
+					t.Fatal(err)
+				}
 				p15InstallWrite(t, f.migration, []byte("#!/bin/sh\nexec "+p15ExtractedShellQuote(filepath.ToSlash(migration))+" \"$@\"\n"))
 				p15InstallWrite(t, f.migration+".sha256", []byte(p15ExtractedHash(t, f.migration)+"\n"))
 				diagnostic = "tool role"
@@ -58,30 +72,45 @@ func TestP15RP45IdentityValidationOrder(t *testing.T) {
 				if runtime.GOARCH == "arm64" {
 					other = "amd64"
 				}
-				before, after := []byte("build\tGOARCH="+runtime.GOARCH+"\n"), []byte("build\tGOARCH="+other+"\n")
-				copies := bytes.Count(original[f.compiler], before)
-				if len(before) != len(after) || copies < 1 || copies > 2 {
-					t.Fatal("platform mutation requires bounded copies of one independently observed same-length build setting")
-				}
-				// Go retains both static build-info and runtime module-info copies.
-				changed := bytes.ReplaceAll(original[f.compiler], before, after)
-				f.receipt["platform_metadata_copies"] = copies
-				p15InstallWrite(t, f.compiler, changed)
-				info, err := buildinfo.ReadFile(f.compiler)
-				if err != nil {
-					t.Fatal(err)
-				}
-				settings := map[string]string{}
-				for _, setting := range info.Settings {
-					settings[setting.Key] = setting.Value
-				}
-				if info.Path != "github.com/electrikmilk/cherri" || settings["GOARCH"] != other || settings["vcs.revision"] != f.sourceSHA || settings["vcs.modified"] != "false" {
-					t.Fatalf("platform-only metadata control changed other identity: %s %v", info.Path, settings)
-				}
-				p15InstallWrite(t, f.compiler+".sha256", []byte(p15ExtractedHash(t, f.compiler)+"\n"))
-				diagnostic = "PLATFORM_MISMATCH"
+				// Alter only the inspected compiler JSON before the real parser reads it.
+				// Editing an executable invalidates its signature on Apple silicon.
+				shim := t.TempDir()
+				body := fmt.Sprintf(`#!/bin/sh
+real=%s
+case "$6" in
+  */json-object.awk) ;;
+  *) exec "$real" "$@" ;;
+esac
+raw=$(cat) || exit 1
+case "$raw" in
+  *'"tool":"cherri"'*'"sha256":"%s"'*)
+    printf '%%s\n' "$2" >> %s || exit 1
+    raw=$(printf '%%s\n' "$raw" | sed 's/"goarch":"%s"/"goarch":"%s"/') || exit 1
+    ;;
+esac
+printf '%%s\n' "$raw" | "$real" "$@"
+`, p15ExtractedShellQuote(p15InstallRealCommand(t, "awk")), p15ExtractedHash(t, f.compiler),
+					p15ExtractedShellQuote(filepath.ToSlash(trace)), runtime.GOARCH, other)
+				p15InstallWrite(t, filepath.Join(shim, "awk"), []byte(body))
+				env["P15_INSTALL_SHIM_DIR"], env["P15_INSTALL_SHIM_COMMAND"] = shim, "awk"
+				f.receipt["platform_metadata_goarch"] = other
+				diagnostic = "[CHERRI_TOOL_PLATFORM_MISMATCH] Compiler and migration tool goarch identities differ"
 			}
-			output, err := p15InstallRun(t, doctor, f.env)
+			if name == "different_platform_metadata" {
+				for path, data := range original {
+					if !bytes.Equal(p15InstallRead(t, path), data) {
+						t.Fatalf("platform control changed installed tool or receipt before launch: %s", path)
+					}
+				}
+			}
+			output, err := p15InstallRun(t, doctor, env)
+			if name == "different_platform_metadata" {
+				fields := strings.Fields(string(p15InstallRead(t, trace)))
+				want := "wanted= wanted=tool wanted=modulePath wanted=sourceCommit wanted=buildState wanted=sha256 wanted=goos wanted=goarch"
+				if strings.Join(fields, " ") != want {
+					t.Errorf("compiler identity validation order changed: %v", fields)
+				}
+			}
 			p15ExtractedRecordControl(f, name, []byte(output), err)
 			if err == nil || !strings.Contains(output, diagnostic) {
 				t.Errorf("identity gate accepted/misdiagnosed %s: %v expected=%s\n%s", name, err, diagnostic, output)

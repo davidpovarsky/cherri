@@ -1,7 +1,7 @@
 # Apple Runtime Discovered vs Cherri Supported — Gap & Denominator Report
 
 - **Source Commit**: `21140335ae0ab1818dbbdc0e67d7d984697083db`
-- **Input Dependency Fingerprint**: `9bf92a6d6a26474355aae0f6c0a69adde60a6673611f0f5de99e67295afb001d`
+- **Input Dependency Fingerprint**: `f0f7677eff40310afa2974c6debe80e0a07bca312480968ffde720fe9955093b`
 - **Total Raw Discovered Apple Runtime Records**: `2396`
 - **Eligible User-Facing Apple Actions**: `1527` (`487` `ELIGIBLE_USER_FACING` + `1040` `ELIGIBLE_APP_INTENT`)
 - **Excluded / Deferred Records**: `869` (`596` `EXCLUDED_NONRUNNABLE` + `131` `EXCLUDED_HIDDEN_INTERNAL` + `86` `DEFERRED_NO_EVIDENCE` + `29` `EXCLUDED_CONFIG_ONLY` + `27` `EXCLUDED_THIRD_PARTY_DEPENDENCY`)
