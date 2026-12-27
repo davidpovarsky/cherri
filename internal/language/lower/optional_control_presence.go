@@ -70,13 +70,19 @@ func (l *Lowerer) lowerOptionalJoinYield(yield *syntax.YieldStmt) error {
 	defer func() { l.inExprStmt = previous }()
 	var value interface{}
 	var err error
-	switch yield.Value.(type) {
-	case *syntax.MapExpr, *syntax.ListExpr:
-		// An ordinary container retains its AST identity and explicit empty
-		// fields inside the private carrier. It is never a raw native template.
-		value, err = l.lowerSemanticValue(yield.Value)
-	default:
-		value, err = l.lowerRuntimeLiteral(yield.Value)
+	// A coalesced expression already owns a producer. Rebuilding a list or
+	// dictionary here would run its children again.
+	if captured, ok := l.coalesced[yield.Value]; ok {
+		value = l.containerField(yield.Value, l.toSemanticValue(captured))
+	} else {
+		switch yield.Value.(type) {
+		case *syntax.MapExpr, *syntax.ListExpr:
+			// An ordinary container retains its AST identity and explicit empty
+			// fields inside the private carrier. It is never a raw native template.
+			value, err = l.lowerSemanticValue(yield.Value)
+		default:
+			value, err = l.lowerRuntimeLiteral(yield.Value)
+		}
 	}
 	if err != nil {
 		return err

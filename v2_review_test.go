@@ -1,0 +1,360 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"reflect"
+	"strings"
+	"testing"
+
+	"github.com/electrikmilk/cherri/internal/language/source"
+	"github.com/electrikmilk/cherri/internal/language/syntax"
+	"github.com/electrikmilk/cherri/internal/shortcutdebug"
+)
+
+func reviewValue(t *testing.T, src, want, kind string) {
+	t.Helper()
+	report := debugV2Source(t, src+"\n", BuildProfileDebug)
+	run := report.Runs[0]
+	if !run.OK || run.Output != want || run.OutputType != kind {
+		t.Fatalf("got %q (%s), want %q (%s), findings %v", run.Output, run.OutputType, want, kind, report.Findings)
+	}
+}
+
+func reviewError(t *testing.T, src, code, fragment string) {
+	t.Helper()
+	data, err := CompileSourceToPlist("review.cherri", src+"\n")
+	if len(data) != 0 || err == nil || !strings.Contains(err.Error(), "["+code+"]") || !strings.Contains(err.Error(), fragment) {
+		t.Fatalf("expected %s at %s, got %d bytes and %v", code, fragment, len(data), err)
+	}
+}
+
+func TestV2ReviewFunctionExit(t *testing.T) {
+	t.Run("shadowedOutput", func(t *testing.T) {
+		reviewError(t, `function output(x: Text)->Text {return x}
+function f()->Text {output("no")}
+return f()`, "E_RETURN_TYPE", "finish without a value")
+	})
+
+	for _, test := range []struct{ body, want string }{
+		{`repeat 1 { return "ok" }`, "ok"},
+		{`for x in ["ok"] { return x }`, "ok"},
+		{`if true { return "ok" }`, "ok"},
+		{`if false { text("unused") } else { return "ok" }`, "ok"},
+		{`let countValue=2-1; repeat countValue { return "ok" }`, "ok"},
+		{`repeat 0 { return "bad" }`, ""},
+		{`for x in [] { return "bad" }`, ""},
+		{`if false { return "bad" }`, ""},
+		{`repeat n { return "bad" }`, ""},
+	} {
+		t.Run(test.body, func(t *testing.T) {
+			src := "function f(n: Number) -> Text { " + test.body + " }\nreturn f(1)"
+			if test.want == "" {
+				reviewError(t, src, "E_RETURN_TYPE", "finish without a value")
+			} else {
+				reviewValue(t, src, test.want, "text")
+			}
+		})
+	}
+	for _, b := range []bool{false, true} {
+		t.Run(fmt.Sprint(b), func(t *testing.T) {
+			reviewValue(t, fmt.Sprintf(`function f(b: Bool) -> Text { if b { return "ok" }
+output("no") }
+return f(%t)`, b), map[bool]string{true: "ok", false: "no"}[b], "text")
+		})
+	}
+}
+
+func TestV2ReviewLoopReferences(t *testing.T) {
+	t.Run("lexical", func(t *testing.T) {
+		reviewValue(t, `let RepeatItem2=2
+repeat 1 { for x in ["a"] { return RepeatItem2+1 } }`, "3", "number")
+		reviewValue(t, `let RepeatItem2="outside"
+repeat 1 { for x in [42] { return RepeatItem2+"" } }`, "outside", "text")
+	})
+	t.Run("invalid", func(t *testing.T) {
+		reviewError(t, `let RepeatItem2="outside"
+repeat 1 { for x in [42] { return RepeatItem2+1 } }`, "E_ARGUMENT_TYPE", "got Text")
+	})
+	t.Run("depth", func(t *testing.T) {
+		reviewValue(t, `for x in ["x","outer"] { if RepeatIndex == 2 { for y in ["inner"] { return f"{RepeatIndex}/{RepeatIndex2}/{RepeatItem}/{RepeatItem2}" } } }`, "2/1/outer/inner", "text")
+	})
+	t.Run("diagnostics", func(t *testing.T) {
+		for _, name := range []string{"RepeatItemized", "RepeatItem1", "RepeatIndex02"} {
+			reviewError(t, "return "+name, "E_UNKNOWN_NAME", "unknown identifier")
+		}
+	})
+	selector := `let items=paginateSelect("https://example.invalid/items") { item in
+ for y in ["inner"] { %s }
+ yield "x"
+}
+return count(items)`
+	for _, name := range []string{"RepeatIndex", "RepeatItem"} {
+		t.Run(name, func(t *testing.T) {
+			acts := compileDebugFixture(t, fmt.Sprintf(selector, "show("+name+"3)"), false)
+			for _, a := range acts {
+				if strings.HasSuffix(a.WFWorkflowActionIdentifier, ".showresult") {
+					b, _ := json.Marshal(a.WFWorkflowActionParameters)
+					if !strings.Contains(string(b), `"VariableName":"Repeat `+name[6:]+` 3"`) {
+						t.Fatalf("wrong loop %s", b)
+					}
+					return
+				}
+			}
+			t.Fatal("no Show Result")
+		})
+		t.Run(name+"Hidden", func(t *testing.T) {
+			reviewError(t, fmt.Sprintf(selector, "show("+name+"2)"), "E_UNKNOWN_NAME", "unavailable")
+		})
+	}
+	for _, kw := range []string{"break", "continue"} {
+		reviewError(t, fmt.Sprintf(selector, kw), "E_SYNTAX", "unsupported keyword")
+		reviewError(t, "repeat 1 { "+kw+" }", "E_SYNTAX", "unsupported keyword")
+	}
+}
+
+func TestV2ReviewCoalescing(t *testing.T) {
+	t.Run("forwardedBool", func(t *testing.T) {
+		reviewValue(t, `function f(x: Bool?) -> Bool? { return x }
+let y=f(false) ?? none
+if y!=none {return y}
+return "absent"`, "0", "number")
+	})
+
+	for _, container := range []string{"[%s]", `{"key":%s}`} {
+		for _, rhs := range []string{"none", "fallback"} {
+			t.Run(container+rhs, func(t *testing.T) {
+				left := fmt.Sprintf(container, `if true { n += 1; yield n } else { yield 0 }`)
+				ty := "List<Number>"
+				if container[0] == '{' {
+					ty = "Map<Text, Number>"
+				}
+				reviewValue(t, "var n=0\nlet fallback: "+ty+"? = none\nlet a="+left+" ?? "+rhs+"\nif a != none { return n }\nreturn -1", "1", "number")
+			})
+		}
+	}
+	for _, tc := range []struct{ src, want, kind string }{
+		{`let a: List<Text> = none ?? [""]
+return (a ?? ["bad"])[0]`, "", "text"},
+		{`let a=(none ?? [""]) ?? ["bad"]
+return a[0]`, "", "text"},
+		{`return (none ?? {}) ?? {"ok":1}`, `{"ok":1}`, "dictionary"},
+		{`let missing=none
+let d=missing ?? {}
+return d ?? {"ok":1}`, `{"ok":1}`, "dictionary"},
+		{`return (none ?? "") ?? "ok"`, "ok", "text"},
+		{`let a=0 ?? none
+if a != none { return a }`, "0", "number"},
+		{`let a=false ?? none
+if a != none { return a }`, "0", "number"},
+		{`var n=0
+let a="yes" ?? (if true { n+=1; yield "b" } else { yield "c" })
+return n`, "0", "number"},
+		{`var n=0
+let a="" ?? (if true { n+=1; yield "b" } else { yield "c" })
+return n`, "1", "number"},
+	} {
+		t.Run(tc.src, func(t *testing.T) { reviewValue(t, tc.src, tc.want, tc.kind) })
+	}
+}
+
+func TestV2ReviewVolatileValues(t *testing.T) {
+	for _, src := range []string{"return CurrentDate ?? CurrentDate", "let a=if true { yield CurrentDate } else {yield CurrentDate}\nreturn a"} {
+		t.Run(src, func(t *testing.T) {
+			run := debugV2Source(t, src+"\n", BuildProfileDebug).Runs[0]
+			if !run.OK || run.OutputType != "date" || run.Output == "" {
+				t.Fatalf("lost date: %+v", run)
+			}
+		})
+	}
+
+	for _, name := range []string{"CurrentDate", "Ask", "ShortcutInput", "Clipboard"} {
+		t.Run(name, func(t *testing.T) {
+			src := "return " + name + " ?? \"fallback\"\n"
+			acts := compileDebugFixture(t, src, false)
+			if len(acts) < 4 || !strings.HasSuffix(acts[0].WFWorkflowActionIdentifier, ".getvariable") {
+				t.Fatal("input is not captured before the predicate")
+			}
+			id, _ := acts[0].WFWorkflowActionParameters["UUID"].(string)
+			for _, i := range []int{1, 2} {
+				b, _ := json.Marshal(acts[i].WFWorkflowActionParameters)
+				if id == "" || !strings.Contains(string(b), id) {
+					t.Fatalf("missing producer %s in %s", id, b)
+				}
+			}
+			all, _ := json.Marshal(acts)
+			typ := name
+			if typ == "ShortcutInput" {
+				typ = "ExtensionInput"
+			}
+			if strings.Count(string(all), `"Type":"`+typ+`"`) != 1 {
+				t.Fatalf("global read count: %s", all)
+			}
+			run := debugV2Source(t, src, BuildProfileDebug).Runs[0]
+			if run.Output == "" || run.Output == "fallback" || name == "CurrentDate" && run.OutputType != "date" {
+				t.Fatalf("%+v", run)
+			}
+		})
+	}
+}
+
+func TestV2ReviewBranchResults(t *testing.T) {
+	t.Run("menu", func(t *testing.T) {
+		reviewValue(t, `let x=menu("a") { case "ok" { text("wrong"); "a"+"b" } }
+return x`, "ab", "text")
+	})
+
+	for _, tc := range []struct{ expr, want, kind string }{
+		{`"right"+"!"`, "right!", "text"}, {"-1", "-1", "number"}, {"!false", "1", "number"}, {`text("ok")`, "ok", "text"},
+	} {
+		t.Run(tc.expr, func(t *testing.T) {
+			reviewValue(t, `let a=if true { text("wrong"); `+tc.expr+` } else { text("other") }
+return a`, tc.want, tc.kind)
+		})
+	}
+	for _, src := range []string{`let a=if true {} else { text("other") }`, `let a=if false { text("other") }`, `let a=if true { wait(1) } else { text("other") }`} {
+		t.Run(src, func(t *testing.T) { reviewError(t, src, "E_YIELD_CONTEXT", "yield") })
+	}
+}
+
+func TestV2ReviewTextOrder(t *testing.T) {
+	for _, stmt := range []string{`return s + `, `return f"{s}" + `, `s += `} {
+		t.Run(stmt, func(t *testing.T) {
+			reviewValue(t, "var s=\"a\"\n"+stmt+`(if true { s="b"; yield "c" } else { yield "d" })
+return s`, "ac", "text")
+		})
+	}
+}
+
+func TestV2ReviewPrecision(t *testing.T) {
+	for _, src := range []string{"let n=9007199254740991\nreturn n+2", `let d={"k":9007199254740993}
+return d["k"]`} {
+		t.Run(src, func(t *testing.T) {
+			r := debugV2Source(t, src+"\n", BuildProfileDebug)
+			for _, finding := range r.Findings {
+				if finding.Code == "W_NUMBER_PRECISION" {
+					return
+				}
+			}
+			t.Fatalf("unmarked output %s", r.Runs[0].Output)
+		})
+	}
+}
+
+func TestV2ReviewIndex(t *testing.T) {
+	for _, index := range []string{"-i", "-z", "1-1", "i+2", "i/2", "bad"} {
+		t.Run(index, func(t *testing.T) {
+			prefix := "return getListItem([1,2],index:"
+			src := "let i=1\nlet z=0\nlet bad=1-1\n" + prefix + index + ")"
+			start := len(prefix) + 1
+			reviewError(t, src, "E_ARGUMENT_TYPE", fmt.Sprintf(":4:%d-4:%d", start, start+len(index)))
+		})
+	}
+	reviewValue(t, `let i=1
+let p=i+1
+if true { let i=42; return getListItem([1,2],index:p) }`, "2", "number")
+	reviewValue(t, `var i=0
+i=1
+return getListItem([1],index:i)`, "1", "number")
+}
+
+func TestV2ReviewDeclaration(t *testing.T) {
+	for _, decl := range []string{
+		`action 'gettext' sibling(x: Text: "WrongKey")
+action 'gettext' probe(): Text { "WrongKey":"bad" }`,
+		`action 'number' probe(): Number { "WFNumberActionNumber":"bad" }`,
+		`action 'selectphoto' probe() { "WFSelectMultiplePhotos":"bad" }`,
+	} {
+		t.Run(decl, func(t *testing.T) { reviewError(t, decl+"\nprobe()", "E_SCHEMA_MISMATCH", "fixed field") })
+	}
+	t.Run("fixedKeySpan", func(t *testing.T) {
+		reviewError(t, `action 'gettext' probe() { "WrongKey":"bad" }`, "E_SCHEMA_MISMATCH", ":1:28-1:38")
+	})
+	t.Run("typed", func(t *testing.T) {
+		reviewError(t, `action 'gettext' probe() { "WFTextActionText":12 }`, "E_SYNTAX", "use a text literal")
+	})
+	for _, v := range []string{"false", "12"} {
+		t.Run(v, func(t *testing.T) {
+			reviewError(t, `shortcut "Test" { noInput: `+v+" }", "E_ARGUMENT_TYPE", "text behavior name")
+		})
+	}
+	t.Run("format", func(t *testing.T) {
+		src := `action 'gettext' probe(x?: Text): Text { "WFTextActionText":"hi" }
+return probe()
+`
+		format := func(s string) string {
+			parser := syntax.NewParser(source.NewFile("probe", "probe", 1, s))
+			result := syntax.Format(parser.ParseProgram())
+			if len(parser.Errors()) != 0 {
+				t.Fatal(parser.Errors())
+			}
+			return result
+		}
+		formatted := format(src)
+		if format(formatted) != formatted {
+			t.Fatal("unstable format")
+		}
+		plistFor := func(s string) any {
+			b, err := CompileSourceToPlistWithOptions("probe.cherri", s, CompileOptions{DeriveUUIDs: true})
+			if err != nil {
+				t.Fatal(err)
+			}
+			m, err := decodeShortcutRawMap(b)
+			if err != nil {
+				t.Fatal(err)
+			}
+			return m
+		}
+		if !reflect.DeepEqual(plistFor(src), plistFor(formatted)) {
+			t.Fatal("changed plist")
+		}
+		reviewValue(t, formatted, "hi", "text")
+	})
+}
+
+func TestV2ReviewDebugReadOrder(t *testing.T) {
+	for _, tc := range []struct {
+		src   string
+		shown []string
+	}{
+		{"debugShowLogs()\ntext(\"a\")\ndebugLog()\ndebugShowLogs()", []string{"Quick Look: ", "Quick Look: a"}},
+		{`if false { text("a"); debugLog() }
+debugShowLogs()`, []string{"Quick Look: "}},
+		{`repeat 2 { debugShowLogs(); text("a"); debugLog() }`, []string{"Quick Look: ", "Quick Look: a"}},
+	} {
+		t.Run(tc.src, func(t *testing.T) {
+			b, err := CompileSourceToPlist("probe.cherri", tc.src+"\n")
+			if err != nil {
+				t.Fatal(err)
+			}
+			report, err := shortcutdebug.Debug(shortcutdebug.Options{Plist: b, Catalog: newDebugCatalog()})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := report.Runs[0].Shown; !reflect.DeepEqual(got, tc.shown) {
+				t.Fatalf("shown %q", got)
+			}
+			acts := compileDebugFixture(t, tc.src+"\n", false)
+			reads, writes := 0, 0
+			for _, a := range acts {
+				p := a.WFWorkflowActionParameters
+				if strings.HasSuffix(a.WFWorkflowActionIdentifier, ".previewdocument") {
+					ref := debugParamMap(debugParamMap(p["WFInput"])["Value"])
+					if ref["VariableName"] != "__cherri_debug_log" {
+						t.Fatalf("lost read %v", p)
+					}
+					reads++
+				}
+				if p["WFVariableName"] == "__cherri_debug_log" {
+					if !strings.HasSuffix(a.WFWorkflowActionIdentifier, ".appendvariable") {
+						t.Fatalf("unexpected reset %v", p)
+					}
+					writes++
+				}
+			}
+			if reads != strings.Count(tc.src, "debugShowLogs") || writes != 1 {
+				t.Fatalf("reads %d writes %d", reads, writes)
+			}
+		})
+	}
+}

@@ -79,7 +79,12 @@ func (a *Analyzer) analyzeScopedValueBodyInScope(body *syntax.BlockStmt, blockSc
 	if result == nil {
 		return types.Void
 	}
+	// A scoped tail may be an effect-only control. Its own contract below
+	// distinguishes Void bodies from required value arms.
+	previousResult := a.scopedResult
+	a.scopedResult = result
 	resultType := a.analyzeExpression(result, blockScope)
+	a.scopedResult = previousResult
 	// Unreachable source is still analyzed, but it cannot supply the body's
 	// normal result after a nonlocal return.
 	if !statementMayContinue(body) {

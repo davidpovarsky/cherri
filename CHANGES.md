@@ -99,3 +99,34 @@
   writes the buffer. Never clear shared logs on export or change later loop
   reads. Warn when simulated number conversion uses a substring or exceeds
   safe integer precision, and avoid rounding integer display to 15 digits.
+
+## 2026-12-27 — V2 review corrections
+
+- Required functions could be rejected even when every reachable path
+  returned. Use known conditions, nonempty loop inputs and resolved Output
+  actions for that check. Keep unknown and empty paths conservative.
+- Analysis shadowed ordinary names with native repeat globals and counted
+  only one of the selector's two loops. Share native loop frames and name
+  resolution with lowering. Keep lexical declarations first, generated
+  pagination frames private and native indices one-based.
+- Coalescing could rebuild a container inside an optional result, infer
+  Unknown from an impossible arm, or drop and reread a global without a
+  producer ID. Capture the read once, carry the selected typed value through
+  the join and keep the fallback lazy. Preserve singleton lists of empty
+  text, numeric zero and false, and test dictionaries by their keys.
+- Folded branch expressions could return a previous action. Materialize the
+  final computed value and diagnose missing results. Keep native last-action
+  branches, explicit yields and effect-only scoped blocks working.
+- Text addition read a variable after the right operand changed it. Capture
+  the earlier read before a conflicting write, including interpolation and
+  compound updates. Preserve pure joins, list append and numeric addition.
+- Fixed text fields trusted arbitrary sibling declarations and non-text
+  codecs. Validate field contracts against the base registry, point errors at
+  the field and preserve optional parameters on format. Keep explicit native
+  payloads available. Reject non-text noInput literals and retain native names.
+- Native list positions missed constant arithmetic and negated aliases.
+  Resolve immutable facts in their original scope. Keep dynamic reads and
+  zero-based subscripts independent of the one-based action check.
+- The debugger could round a numeric field or arithmetic result silently.
+  Apply the safe-integer warning there too. Do not rewrite stored digits or
+  treat simulated precision as evidence of Apple's runtime behavior.

@@ -19,11 +19,22 @@ func (l *Lowerer) semanticSiblingWrites(expressions []syntax.Expression) []map[s
 				later[index][name] = true
 			}
 		}
-		for name := range analysis.OuterAssignedNames(expressions[index]) {
-			if binding, found := l.bindings[name]; found && binding.IsVariable {
-				writes[binding.VariableName] = true
-			}
+		for name := range l.writtenVariables(expressions[index]) {
+			writes[name] = true
 		}
 	}
 	return later
+}
+
+func (l *Lowerer) writtenVariables(expr syntax.Expression) map[string]bool {
+	var writes map[string]bool
+	for name := range analysis.OuterAssignedNames(expr) {
+		if binding, found := l.bindings[name]; found && binding.IsVariable {
+			if writes == nil {
+				writes = make(map[string]bool)
+			}
+			writes[binding.VariableName] = true
+		}
+	}
+	return writes
 }

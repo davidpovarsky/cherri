@@ -230,7 +230,11 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 			if i > 0 {
 				f.buf.WriteString(", ")
 			}
-			fmt.Fprintf(&f.buf, "%s: %s", p.Name, formatTypeAnnotation(p.TypeExpr))
+			f.buf.WriteString(p.Name)
+			if p.Optional {
+				f.buf.WriteString("?")
+			}
+			fmt.Fprintf(&f.buf, ": %s", formatTypeAnnotation(p.TypeExpr))
 			if p.DefaultExpr != nil {
 				f.buf.WriteString(" = ")
 				f.formatExpression(p.DefaultExpr)

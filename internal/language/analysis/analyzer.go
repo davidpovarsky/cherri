@@ -101,6 +101,8 @@ type Analyzer struct {
 	analyzing              bool
 	diagnostics            []Diagnostic
 	currentFn              *syntax.FunctionDecl
+	scopedResult           syntax.Expression
+	functionOrigins        map[syntax.Expression]syntax.Expression
 	inValueBlk             bool
 	loopResultCountBody    *syntax.BlockStmt
 	loopResultLocalBody    *syntax.BlockStmt
@@ -134,7 +136,7 @@ type Analyzer struct {
 	enumValues             map[syntax.Expression]string
 	enumContexts           map[syntax.Expression]string
 	enumErrors             map[syntax.Expression]bool
-	loopDepth              int
+	loops                  syntax.LoopScope
 	setupUses              map[*syntax.SetupDecl]int
 	allowedSetupExpression syntax.Expression
 	rawNativeDataContext   bool
@@ -466,6 +468,8 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 			}
 		case *syntax.ActionDecl:
 			if !a.validateActionDeclaration(d) {
+				// Keep a failed declaration local so calls do not cascade to unknown actions.
+				scope.Define(&Symbol{Name: d.Name, Type: types.Unknown, Initialized: true, Span: d.Span, invalidValue: true})
 				continue
 			}
 			var actParams []schema.ParameterSchema
@@ -720,6 +724,10 @@ func (a *Analyzer) analyzeShortcutDecl(sd *syntax.ShortcutDecl) {
 			var name string
 			switch x := f.Value.(type) {
 			case *syntax.LiteralExpr:
+				if x.Type != syntax.TokenString && x.Type != syntax.TokenRawString {
+					a.error(CodeArgumentType, x.Span, "noInput requires a text behavior name")
+					continue
+				}
 				name = x.Value
 			case *syntax.IdentExpr:
 				name = x.Name
@@ -790,6 +798,7 @@ func (a *Analyzer) analyzeShortcutDecl(sd *syntax.ShortcutDecl) {
 func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) {
 	fnScope := NewScope(parentScope)
 	a.currentFn = fn
+	a.functionOrigins = make(map[syntax.Expression]syntax.Expression)
 
 	for _, p := range fn.Parameters {
 		pType := a.resolveType(p.TypeExpr)
@@ -817,7 +826,12 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 		a.analyzeStatement(s, fnScope)
 	}
 
-	if fn.ReturnType != nil && statementMayContinue(fn.Body) {
+	facts := syntax.CompletionFacts{Origins: a.functionOrigins, Terminates: func(call *syntax.CallExpr) bool {
+		action := a.resolvedActions[call]
+		return action != nil && action.AppleIdentifier == "is.workflow.actions.output"
+	}}
+	a.functionOrigins = nil
+	if fn.ReturnType != nil && facts.MayContinue(fn.Body) {
 		expected := a.resolveType(fn.ReturnType)
 		if expected != nil && !isVoidValue(expected) && !types.MayBeAbsent(expected) {
 			a.error(CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
@@ -826,12 +840,13 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 	a.currentFn = nil
 }
 
-// Native globals name the absolute nesting level, including counted loops.
-func loopGlobal(base string, depth int) string {
-	if depth == 0 {
-		return base
+func (a *Analyzer) defineLoopGlobal(scope *Scope, name string, value types.Type, span source.Span) {
+	if _, bound := scope.Lookup(name); bound {
+		return
 	}
-	return base + strconv.Itoa(depth+1)
+	if _, available := a.loops.NativeName(name); available {
+		scope.Define(&Symbol{Name: name, Type: value, Initialized: true, nativeReferenceTarget: true, Span: span})
+	}
 }
 
 func isConditionTypeAllowed(t types.Type) bool {
@@ -1060,6 +1075,9 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 
 	case *syntax.IfStmt:
 		condType := a.analyzeExpression(s.Condition, scope)
+		if a.functionOrigins != nil {
+			a.functionOrigins[s.Condition] = immutableLiteral(s.Condition, scope)
+		}
 		if s.Inline != syntax.CoalesceIf && condType != nil && !isConditionTypeAllowed(condType) {
 			a.error(CodeArgumentType, s.Condition.NodeSpan(), fmt.Sprintf("if condition requires Bool, got %s", condType))
 		}
@@ -1091,6 +1109,9 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 	case *syntax.ForStmt:
 		forScope := NewScope(scope)
 		iterType := a.analyzeExpression(s.Iterable, scope)
+		if a.functionOrigins != nil {
+			a.functionOrigins[s.Iterable] = immutableLiteral(s.Iterable, scope)
+		}
 		var elemType types.Type = types.Unknown
 		if listType, ok := iterType.(types.ListType); ok {
 			elemType = listType.Element
@@ -1101,34 +1122,39 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		if s.ItemVar != "" && s.ItemVar != "_" {
 			forScope.Define(&Symbol{Name: s.ItemVar, Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span, optionalPresence: a.loopResultLocalValues[s.Iterable] != nil})
 		}
-		forScope.Define(&Symbol{Name: loopGlobal("RepeatIndex", a.loopDepth), Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
-		forScope.Define(&Symbol{Name: loopGlobal("RepeatItem", a.loopDepth), Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		outer := a.loops
+		a.loops = outer.Enter(syntax.EachLoop)
+		a.defineLoopGlobal(forScope, a.loops.Index(), types.Number, s.Span)
+		a.defineLoopGlobal(forScope, a.loops.Item(), elemType, s.Span)
 		entry := captureBindingFlow(scope)
 		invalidateLoopRefinements(s.BodyBlock, forScope)
-		a.loopDepth++
 		for _, bs := range s.BodyBlock.Statements {
 			a.analyzeStatement(bs, forScope)
 		}
-		a.loopDepth--
+		a.loops = outer
 		mergeBindingFlow(entry, entry, captureBindingFlow(scope))
 
 	case *syntax.RepeatStmt:
 		repScope := NewScope(scope)
 		cntType := unwrapOptionalType(a.analyzeExpression(s.Count, scope))
+		if a.functionOrigins != nil {
+			a.functionOrigins[s.Count] = immutableLiteral(s.Count, scope)
+		}
 		if cntType != nil && !cntType.AssignableTo(types.Number) && cntType.Kind() != types.KindUnknown {
 			a.error(CodeArgumentType, s.Count.NodeSpan(), fmt.Sprintf("repeat count requires Number, got %s", cntType))
 		}
 		if s.IndexVar != "" && s.IndexVar != "_" {
 			repScope.Define(&Symbol{Name: s.IndexVar, Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
 		}
-		repScope.Define(&Symbol{Name: loopGlobal("RepeatIndex", a.loopDepth), Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		outer := a.loops
+		a.loops = outer.Enter(syntax.CountLoop)
+		a.defineLoopGlobal(repScope, a.loops.Index(), types.Number, s.Span)
 		entry := captureBindingFlow(scope)
 		invalidateLoopRefinements(s.BodyBlock, repScope)
-		a.loopDepth++
 		for _, bs := range s.BodyBlock.Statements {
 			a.analyzeStatement(bs, repScope)
 		}
-		a.loopDepth--
+		a.loops = outer
 		mergeBindingFlow(entry, entry, captureBindingFlow(scope))
 
 	case *syntax.MenuStmt:
@@ -1380,7 +1406,7 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 			if _, isAction := a.registry.LookupAction(e.Name); isAction {
 				return types.Unknown // Callable action
 			}
-			if strings.HasPrefix(e.Name, "RepeatIndex") || strings.HasPrefix(e.Name, "RepeatItem") {
+			if _, _, native := syntax.ParseLoopGlobal(e.Name); native {
 				a.error(CodeUnknownName, e.Span, fmt.Sprintf("%q is unavailable here; use the index or item bound by the enclosing repeat or for loop", e.Name))
 				return types.Unknown
 			}
@@ -1616,8 +1642,8 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.inValueBlk = oldVal
 		if ifAnyYield(e) {
 			a.requireIfYieldResults(e)
-		} else {
-			a.checkImplicitIfResults(e)
+		} else if e != a.scopedResult {
+			a.checkImplicitResults(e)
 		}
 		return a.controlExpressionResultType(e)
 
@@ -1653,6 +1679,8 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.inValueBlk = oldVal
 		if menuAnyYield(e) {
 			a.requireMenuYieldResults(e)
+		} else if e != a.scopedResult {
+			a.checkImplicitResults(e)
 		}
 		return a.controlExpressionResultType(e)
 	}
@@ -1761,7 +1789,7 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 
 	// 1. Check user-defined function in scope
 	if sym, found := scope.Lookup(callName); found && sym.Type != nil {
-		if a.loopDepth > 0 && a.userFunctions[callName] {
+		if len(a.loops) > 0 && a.userFunctions[callName] {
 			a.warn("W_PERF", call.Span, fmt.Sprintf("calling user-defined function %q inside a loop incurs 'Run Shortcut' overhead; consider inlining or restructuring if performance is critical", callName))
 		}
 		// Evaluate arguments

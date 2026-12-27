@@ -2,6 +2,8 @@ package lower
 
 import (
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/electrikmilk/cherri/internal/language/ir"
@@ -270,18 +272,27 @@ func (l *Lowerer) optionalCarrier(value, presence interface{}, presenceKey, valu
 			flag = "1"
 		}
 		fields := map[string]interface{}{presenceKey: flag}
+		var items any = fields
 		if marker != "" {
 			fields[marker] = "1"
 		}
 		if present {
 			// Read the payload only on the independently present branch.
-			fields[valueKey] = l.carrierContainer(l.functionEnvelopeValue(l.snapshotCarrierReference(value)), logical...)
+			payload := l.carrierContainer(l.functionEnvelopeValue(l.snapshotCarrierReference(value)), logical...)
+			fields[valueKey] = payload
+			// Nested raw values lose numeric tags in parameter sanitization.
+			// Keep typed fields semantic through the enclosing dictionary.
+			if field, ok := payload.(backend.SemanticValue); ok && field.ReferenceFieldKind == backend.ReferenceFieldNumber {
+				dictionary := l.toSemanticValue(fields)
+				slices.SortFunc(dictionary.DictVal, func(a, b backend.DictEntry) int { return strings.Compare(a.Key, b.Key) })
+				items = dictionary
+			}
 		}
 		uuid := l.GenerateUUID()
 		l.emitAction(&ir.NativeActionNode{
 			NodeID: uuid, AppleIdentifier: "is.workflow.actions.dictionary",
 			OutputUUID: uuid, OutputName: "OptionalValue",
-			Parameters: map[string]interface{}{"WFItems": fields},
+			Parameters: map[string]interface{}{"WFItems": items},
 		})
 		return &ir.AttachmentToken{Type: "ActionOutput", OutputUUID: uuid, OutputName: "OptionalValue"}
 	}

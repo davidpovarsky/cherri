@@ -958,6 +958,7 @@ func (e *engine) fieldValue(field map[string]any, f *frame) Value {
 			return Unknown{Type: "number", Preview: bare(preview(items))}
 		}
 		if number, ok := numberOf(single(items)); ok {
+			e.checkPrecision(number, "The numeric field")
 			return Number(number)
 		}
 		e.report("W_NOT_NUMBER", SeverityWarning, "A number field holds %q, which is not a number.", preview(items))

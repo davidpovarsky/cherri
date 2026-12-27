@@ -42,7 +42,10 @@ func (a *Analyzer) normalControlValueEvidence(expr syntax.Expression) []controlV
 	}
 	switch control := expr.(type) {
 	case *syntax.IfStmt:
-		if control.Inline == syntax.CoalesceIf {
+		if control.Inline != syntax.CoalesceIf {
+			add(control.ThenBlock)
+		} else if !a.exprAbsent[control.Condition] {
+			// An impossible present arm would erase the fallback's container type.
 			// The value is only output after the check that it is there.
 			var value = a.exprTypes[control.Condition]
 			if optional, isOptional := value.(types.OptionalType); isOptional {
@@ -52,8 +55,6 @@ func (a *Analyzer) normalControlValueEvidence(expr syntax.Expression) []controlV
 				value = types.AnyContent
 			}
 			values = append(values, controlValueEvidence{value: value, hasPresence: true})
-		} else {
-			add(control.ThenBlock)
 		}
 		switch alternate := control.ElseBlock.(type) {
 		case *syntax.BlockStmt:

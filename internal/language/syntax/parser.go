@@ -718,6 +718,7 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 	}
 
 	var fixed map[string]string
+	var fixedSpans map[string]source.Span
 	primary := ""
 	if p.curr.Type == TokenLBrace {
 		p.advance()
@@ -725,18 +726,24 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 			if p.curr.Type == TokenString {
 				key := p.advance()
 				p.expect(TokenColon)
-				value, ok := p.expect(TokenString)
-				if !ok {
-					p.errorAt(key.Span, "use a text literal for a fixed field or use native.action for typed parameters")
-					break
+				if p.curr.Type != TokenString {
+					p.errorAt(p.curr.Span, "use a text literal for a fixed field or use native.action for typed parameters")
+					if p.curr.Type != TokenRBrace && p.curr.Type != TokenEOF {
+						p.advance()
+					}
+					p.match(TokenComma)
+					continue
 				}
+				value := p.advance()
 				if fixed == nil {
 					fixed = make(map[string]string)
+					fixedSpans = make(map[string]source.Span)
 				}
 				if _, exists := fixed[key.Text]; exists {
 					p.errorAt(key.Span, fmt.Sprintf("duplicate fixed field %q; keep one value", key.Text))
 				}
 				fixed[key.Text] = value.Text
+				fixedSpans[key.Text] = key.Span
 			} else if p.curr.Type == TokenIdent {
 				fieldToken := p.advance()
 				field := fieldToken.Text
@@ -813,6 +820,7 @@ func (p *Parser) parseActionDecl() *ActionDecl {
 		AppleIdentifier: appleIdent,
 		PrimaryParam:    primary,
 		FixedText:       fixed,
+		FixedKeySpans:   fixedSpans,
 		Bindings:        bindings,
 	}
 }

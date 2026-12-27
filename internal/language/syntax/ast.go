@@ -134,6 +134,7 @@ type ActionDecl struct {
 	PrimaryParam    string
 	Bindings        map[string]ActionBinding
 	FixedText       map[string]string
+	FixedKeySpans   map[string]source.Span
 }
 
 func (d *ActionDecl) NodeSpan() source.Span { return d.Span }

@@ -51,21 +51,19 @@ func (a *Analyzer) requireNormalYieldResult(body *syntax.BlockStmt) {
 
 // The implicit native-last-action form must keep working. A bare literal or
 // name emits no action, so its branch would silently return the wrong value.
-func (a *Analyzer) checkImplicitIfResults(control *syntax.IfStmt) {
-	for _, arm := range []syntax.Statement{control.ThenBlock, control.ElseBlock} {
-		switch body := arm.(type) {
-		case *syntax.IfStmt:
-			a.checkImplicitIfResults(body)
-		case *syntax.BlockStmt:
-			if !statementMayContinue(body) {
-				continue
-			}
-			switch value := syntax.BlockResultExpression(body).(type) {
-			case *syntax.IfStmt:
-				a.checkImplicitIfResults(value)
-			case *syntax.LiteralExpr, *syntax.IdentExpr, *syntax.FStringExpr, *syntax.ListExpr, *syntax.MapExpr:
-				a.error(CodeYieldContext, value.NodeSpan(), "a bare value does not produce a branch result; write yield before the value")
+func (a *Analyzer) checkImplicitResults(control syntax.Statement) {
+	syntax.VisitResultArms(control, func(site syntax.Node, result *syntax.ExprStmt) {
+		if result == nil {
+			a.error(CodeYieldContext, site.NodeSpan(), "each normal branch requires a result; use yield or a value-producing action")
+			return
+		}
+		switch value := result.Expr.(type) {
+		case *syntax.LiteralExpr, *syntax.IdentExpr, *syntax.FStringExpr, *syntax.ListExpr, *syntax.MapExpr:
+			a.error(CodeYieldContext, value.NodeSpan(), "a bare value does not produce a branch result; write yield before the value")
+		case *syntax.CallExpr:
+			if action := a.resolvedActions[value]; isVoidValue(a.exprTypes[value]) && (action == nil || action.AppleIdentifier != "is.workflow.actions.output" && action.AppleIdentifier != "is.workflow.actions.exit") {
+				a.error(CodeYieldContext, value.NodeSpan(), "a Void action has no branch result; use yield with a value")
 			}
 		}
-	}
+	})
 }

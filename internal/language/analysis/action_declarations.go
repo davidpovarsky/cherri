@@ -2,11 +2,14 @@ package analysis
 
 import (
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/syntax"
+	"github.com/electrikmilk/cherri/internal/language/types"
 )
 
 // Validate declaration facts before publishing a document-local schema. An
@@ -69,26 +72,52 @@ func (a *Analyzer) validateActionDeclaration(declaration *syntax.ActionDecl) boo
 	}
 	sort.Strings(fixedKeys)
 	for _, key := range fixedKeys {
+		span, found := declaration.FixedKeySpans[key]
+		if !found {
+			span = declaration.Span
+		}
 		if name, conflict := wireOwners[key]; conflict {
-			schemaError(fmt.Sprintf("wire key %q is already supplied by %q; remove its fixed field", key, name))
-			continue
-		}
-		known := false
-		if a.registry != nil {
-			for _, action := range a.registry.LookupByIdentifier(declaration.AppleIdentifier) {
-				for _, param := range action.Parameters {
-					if param.WireKey == key && key != "" {
-						known = true
-					}
-				}
-				if _, ok := action.StaticParameters[key]; ok {
-					known = true
-				}
-			}
-		}
-		if !known {
-			schemaError(fmt.Sprintf("unknown fixed field %q; use a declared wire key or native.action with explicit parameters", key))
+			a.error(CodeSchemaMismatch, span, fmt.Sprintf("wire key %q is already supplied by %q; remove its fixed field", key, name))
+			valid = false
+		} else if !a.acceptsFixedText(declaration.AppleIdentifier, key, declaration.FixedText[key]) {
+			a.error(CodeSchemaMismatch, span, fmt.Sprintf("unknown fixed field or unsupported text value for %q; use a declared text field or native.action with typed parameters", key))
+			valid = false
 		}
 	}
 	return valid
+}
+
+// The emitter copies fixed strings directly. Document-local actions cannot
+// grant other declarations a wire key or a different parameter codec.
+func (a *Analyzer) acceptsFixedText(identifier, key, value string) bool {
+	if key == "" || a.baseRegistry == nil {
+		return false
+	}
+	for _, action := range a.baseRegistry.LookupByIdentifier(identifier) {
+		if fixed, ok := action.StaticParameters[key].(string); ok && fixed == value {
+			return true
+		}
+		for _, p := range action.Parameters {
+			if p.WireKey == key && acceptsLiteralText(p, value) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func acceptsLiteralText(p schema.ParameterSchema, value string) bool {
+	if p.Reference || p.Variadic || len(p.AcceptedForms) > 0 && !slices.Contains(p.AcceptedForms, "literal") && !slices.Contains(p.AcceptedForms, "string") {
+		return false
+	}
+	if len(p.EnumValues) > 0 && !slices.Contains(p.EnumValues, value) {
+		return false
+	}
+	switch p.Codec {
+	case backend.CodecText, backend.CodecTextToken:
+		return p.Type != nil && p.Type.Equals(types.Text)
+	case backend.CodecEnum:
+		return len(p.EnumValues) > 0
+	}
+	return false
 }

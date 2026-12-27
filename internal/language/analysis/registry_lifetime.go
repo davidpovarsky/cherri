@@ -43,7 +43,7 @@ func (a *Analyzer) beginProgram() {
 	a.currentFn = nil
 	a.inValueBlk = false
 	a.yieldedTypes = nil
-	a.loopDepth = 0
+	a.loops = nil
 	a.allowedSetupExpression = nil
 	a.isMacTarget = cloneTargetBool(a.configuredTarget.isMac)
 	a.targets = append([]string(nil), a.configuredTarget.targets...)
