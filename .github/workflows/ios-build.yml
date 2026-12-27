@@ -66,9 +66,10 @@ jobs:
           RP39_DIAGNOSTIC_ONLY: ${{ inputs.rp39_diagnostic_only || false }}
           FULL_SUITE_VERIFIED_GIT: ${{ runner.arch == 'ARM64' && inputs.documentation_component_only != true && inputs.startup_observation_only != true && inputs.workspace_presentation_only != true && inputs.joined_editor_component_only != true && inputs.rp39_diagnostic_only != true }}
         run: python3 -I -B ios/scripts/record_workspace_presentation_source.py mode
-      - uses: actions/setup-go@v3
+      - uses: actions/setup-go@v6
         with:
-          go-version: "1.24.x"
+          go-version: "1.27.0"
+          cache: false
       - name: Verify compiler documentation generator
         run: |
           mkdir -p "$RUNNER_TEMP/docs-component-evidence"
@@ -165,9 +166,10 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Set up Go
-        uses: actions/setup-go@v3
+        uses: actions/setup-go@v6
         with:
-          go-version: "1.24.x"
+          go-version: "1.27.0"
+          cache: false
 
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main

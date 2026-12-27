@@ -126,6 +126,22 @@ class DocumentationIndexTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "revision mismatch"):
             self.build()
 
+    def testCompilerOriginForms(self):
+        for base in ("https://github.com/davidpovarsky/cherri",
+                     "git@github.com:davidpovarsky/cherri",
+                     "ssh://git@github.com/davidpovarsky/cherri"):
+            for suffix in ("", "/", ".git", ".git/"):
+                with self.subTest(origin=base + suffix):
+                    self.git("remote", "set-url", "origin", base + suffix)
+                    self.build()
+            for invalid in (base + "//", base + ".git//", base + ".git.git",
+                            base.replace("github.com", "github.com.example.invalid"),
+                            base.replace("davidpovarsky", "another"), base + "-other"):
+                with self.subTest(origin=invalid):
+                    self.git("remote", "set-url", "origin", invalid)
+                    with self.assertRaisesRegex(ValueError, "origin mismatch"):
+                        self.build()
+
     def testWrongOriginRejected(self):
         self.git("remote", "set-url", "origin", "https://example.invalid/docs.git")
         with self.assertRaisesRegex(ValueError, "origin mismatch"):
@@ -216,6 +232,16 @@ class DocumentationIndexTests(unittest.TestCase):
 
 
 class CompilerDocumentationBuildTests(unittest.TestCase):
+    def testAllIOSJobsUseGuestGoVersion(self):
+        root = Path(__file__).resolve().parents[2]
+        module = (root / "compat/cherri-2.4/go.mod").read_text(encoding="utf-8")
+        guest = next(line.split()[1] for line in module.splitlines() if line.startswith("go "))
+        workflow = (root / ".github/workflows/ios-build.yml").read_text(encoding="utf-8")
+        steps = workflow.split("uses: actions/setup-go@")[1:]
+        self.assertEqual(len(steps), 2)
+        for step in steps:
+            self.assertIn(f'go-version: "{guest}"', step.split("\n      - ", 1)[0])
+
     def testBuildUsesCompilerAlone(self):
         root = Path(__file__).resolve().parents[2]
         for name in ("ios/scripts/bootstrap.sh", "ios/project.yml", ".github/workflows/ios-build.yml",

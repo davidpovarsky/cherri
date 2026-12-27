@@ -55,8 +55,9 @@ def check_checkout(root, commit):
     inputs = ("docs/language-v2", "actions", ":(top,glob)*.go", *INPUTS[3:])
     common = Path(git(root, "rev-parse", "--git-common-dir").decode().strip())
     require(not (root / common / "objects/info/alternates").exists(), "Borrowed compiler object store")
-    origin = git(root, "remote", "get-url", "origin").decode().strip().removesuffix(".git")
-    require(origin in (REPO[:-4], "git@github.com:davidpovarsky/cherri"), "Compiler origin mismatch")
+    origin = git(root, "remote", "get-url", "origin").decode().removesuffix("\n").removesuffix("/").removesuffix(".git")
+    require(origin in (REPO[:-4], "git@github.com:davidpovarsky/cherri",
+                       "ssh://git@github.com/davidpovarsky/cherri"), "Compiler origin mismatch")
     require(git(root, "rev-parse", "HEAD").decode().strip() == commit, "Compiler revision mismatch")
     require(not git(root, "status", "--porcelain", "--untracked-files=all", "--", *inputs),
             "Documentation inputs are dirty")
