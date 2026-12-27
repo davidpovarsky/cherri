@@ -149,7 +149,8 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 		return "", lexicalDiags, fmt.Errorf("migration produced invalid V2 syntax (Legacy lexical input)")
 	}
 	var comparisonModes []string
-	lexical.text, comparisonModes = prepareMigrationComparisonModes(lexical.text, migrationComparisonCanonicalSource(input))
+	canonical := migrationComparisonCanonicalSource(input)
+	lexical.text, comparisonModes = prepareMigrationComparisonModes(lexical.text, canonical)
 	reg := schema.DefaultRegistry()
 	lines := strings.Split(lexical.text, "\n")
 	var diags []MigrationDiagnostic
@@ -731,7 +732,7 @@ func migrateSourceWithDiagnostics(input, includeRoot string, isEntry bool) (stri
 			preserveMainOutputMode(prog)
 		}
 		formatted := syntax.Format(prog)
-		if adapted, program := adaptToV2Rules(formatted, reg); adapted != formatted {
+		if adapted, program := adaptToV2Rules(formatted, reg, !canonical); adapted != formatted {
 			formatted = syntax.Format(program)
 		}
 		return formatted, diags, nil

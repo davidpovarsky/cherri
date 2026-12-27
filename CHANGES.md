@@ -1,5 +1,16 @@
 # Changes
 
+## 2026-12-27 — V2 loop context and Legacy migration
+
+- Making Output optional caused V2 to reject list-valued loops alongside
+  explicit output calls. Match the updated catalog descriptor while still
+  requiring a bound argument in this context. Keep omitted calls and direct
+  access to private loop storage outside the plan.
+- Migration could concatenate two text references where Legacy performed
+  arithmetic, including recursive Fibonacci results. Preserve the native
+  Math action and both inputs for these additions. Keep authored V2 text
+  concatenation and Legacy compound assignments unchanged.
+
 ## 2026-12-27 — Second review of the original Cherri 3.0 compiler
 
 - Adding an index could turn later arithmetic into concatenation. Capture

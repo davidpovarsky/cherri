@@ -70,6 +70,7 @@ func loopResultExplicitCoreDescriptor(action *ActionSchema) bool {
 		return false
 	}
 	primary, identifier, wire, codec := "text", "gettext", "WFTextActionText", "text"
+	optional := false
 	rawType, typeName := "text", "Text"
 	var expectedType types.Type = types.Text
 	outputName, rawOutput := "Text", "text"
@@ -81,6 +82,9 @@ func loopResultExplicitCoreDescriptor(action *ActionSchema) bool {
 		outputName, rawOutput, expectedOutput = "Unknown", "", types.Unknown
 	case "output":
 		primary, identifier, wire = "output", "output", "WFOutput"
+		// The catalog allows an empty exit. Context admission above still
+		// requires an explicit argument because output has no default.
+		optional = true
 		outputName, rawOutput, expectedOutput = "Unknown", "", types.Unknown
 	}
 	if action.AppleIdentifier != "is.workflow.actions."+identifier ||
@@ -92,7 +96,7 @@ func loopResultExplicitCoreDescriptor(action *ActionSchema) bool {
 	return parameter.ID == primary && parameter.Label == primary &&
 		reflect.DeepEqual(parameter.Type, expectedType) && parameter.TypeName == typeName &&
 		parameter.RawType == rawType && parameter.WireKey == wire && parameter.Codec == codec &&
-		!parameter.Optional && !parameter.Reference && !parameter.Literal && !parameter.Variadic &&
+		parameter.Optional == optional && !parameter.Reference && !parameter.Literal && !parameter.Variadic &&
 		parameter.DefaultValue == nil && parameter.OmissionPolicy == "" &&
 		parameter.EnumName == "" && len(parameter.EnumValues) == 0 &&
 		reflect.DeepEqual(parameter.AcceptedForms, []string{"literal", "tokenString"})
