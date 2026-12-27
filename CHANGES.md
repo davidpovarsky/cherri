@@ -13,6 +13,8 @@
   After an upstream merge, check Set and Remove, literal restrictions,
   both interval inputs and the original Set Variable attachment. Never
   synthesize a Date action or a binding for the built-in CurrentDate.
+- Link the affected action histories to `7be4eeb9` so future catalog
+  updates retain the field-specific evidence and its regression tests.
 
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 

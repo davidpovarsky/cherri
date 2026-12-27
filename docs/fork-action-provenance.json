@@ -374,6 +374,11 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
+        {
+          "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
+          "change": "Encode event start, end and custom alert references and reminder alert references as text tokens.",
+          "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
+        },
         "2026-11-20 e259c829fa0345702e0989a25b5bbac1296d1fa6: getTimeBetweenDates only: encode both Date reference fields through the existing WFTextTokenString encoder after actual native parameter-state A/B run44696174000; preserve explicit native bytes, literals/omission, public argument types and defaults. Clean local37-outcome replay and P12_PAR_09 strict dual roundtrip passed; original27-field runtime replay remains pending.",
         "2026-12-04 5e438a09b52d435f91110b92d01c9de18d68a5eb: addEvent only: append optional showWhenRun mapped to the original ShowWhenRun Boolean, with no Cherri default so omitted/nil fields stay absent. Preserve all nine previous parameter contracts and output/availability semantics. Original macOS27 provider definition26f3c9df proves WFSwitchParameter/native default true; action serialization/execution not observed. One focused build/schema gate passes101 named cases, including10 authored variants,80 strict Legacy/V2 XML/binary round-trip cells and8 invalid-input refusals; receipt a13f4c85b3e8a63cfac7281c2084bb681a8de64b66483a21813a460998f1e2b2. Independent source peer accepted. No generic compiler, Pure or Duration changes."
       ]
@@ -641,7 +646,13 @@
       "evidence": "macOS 27 ShortcutKit deep extraction (host macOS 27.0.1, build 26A434, workflow 38710010250)",
       "notes": [],
       "supersededByUpstream": null,
-      "history": []
+      "history": [
+        {
+          "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
+          "change": "Encode the Date reference as a text token.",
+          "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
+        }
+      ]
     },
     {
       "name": "getUpcomingReminders",
@@ -931,6 +942,11 @@
       "supersededByUpstream": null,
       "history": [
         {
+          "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
+          "change": "Use text tokens for Start Date and End Date references in Set mode.",
+          "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
+        },
+        {
           "commit": "9a5c1740089b06436a8f6da3d5b1b3094e71b18f",
           "change": "Added Mode: Set/Remove support, RemoveSpecifiedValue encoding, and fail-closed validation on invalid properties.",
           "reason": "P10R audit identified missing setter modes and silent default to Start Date.",
@@ -973,6 +989,11 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
+        {
+          "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
+          "change": "Use a text token for Due Date references in Set mode.",
+          "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
+        },
         {
           "commit": "9a5c1740089b06436a8f6da3d5b1b3094e71b18f",
           "change": "Added Mode: Set/Remove support, RemoveSpecifiedValue encoding, Subtasks (WFReminderContentItemSubtasks) property, and fail-closed validation on invalid properties.",
@@ -11808,6 +11829,11 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
+        {
+          "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
+          "change": "Encode endInterval references as text tokens while preserving the duration carrier.",
+          "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
+        },
         "Apple 27 review. Require references for the duration and end date carriers. See docs/apple-runtime/macos-27 and TestSharedApple27Wire."
       ]
     },
