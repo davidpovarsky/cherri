@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The Skill still required the older schema and rejected both compiler pairs. Bind the manifest to the clean 21140335 Linux amd64 build and compare all six shipped capabilities with the current CLI. Preserve the separate pinned-compiler check, protocol default and historical docs pin.
 - The synthetic propagation test could leave an extra callable in the canonical snapshot. Run its scenarios in a child process and check propagation followed by core parity in that order. Keep the exact ID comparison on all surfaces.
 - SEM23 lost its Legacy actions when the reverse registry initialized on first use. Initialize the registry before loading the test catalog and verify SEM23 in a fresh process so the test stays independent of SEM22.
 - The native runner could launch a stale or substituted test bundle. Require a new or rewritten runfile at build completion and verify its path and digest through launch and return. Keep exact selectors, language defaults, override checks and appearance restoration.

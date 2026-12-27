@@ -172,6 +172,22 @@ func p15ComponentManifest(t *testing.T, binary string, original []byte) (map[str
 	return manifest, out
 }
 
+func TestSkillManifestMatchesCurrentCompiler(t *testing.T) {
+	var raw = p15InstallRead(t, "skills/cherri-shortcuts/compatibility-manifest.json")
+	var manifest = p15DecodeOneJSON(t, raw).(map[string]any)
+	// Compare the shipped fields before the component fixture adapts its local copy.
+	var _, out = p15ComponentManifest(t, roundTripBinary(t), raw)
+	var caps = p15DecodeOneJSON(t, out).(map[string]any)
+	if _, explicit := manifest["protocolVersion"]; !explicit {
+		manifest["protocolVersion"] = "1.0"
+	}
+	for _, key := range []string{"languageVersion", "catalogSchemaVersion", "protocolVersion", "schemaFingerprint", "codecFingerprint", "macroFingerprint"} {
+		if manifest[key] != caps[key] {
+			t.Errorf("Skill %s = %v, current compiler = %v", key, manifest[key], caps[key])
+		}
+	}
+}
+
 func TestP15ComponentCapabilitiesRejectDrift(t *testing.T) {
 	var original = p15InstallRead(t, "skills/cherri-shortcuts/compatibility-manifest.json")
 	var _, out = p15ComponentManifest(t, roundTripBinary(t), original)
