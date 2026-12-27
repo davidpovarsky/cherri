@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# Check the project and flags before stripping the paired compiler selector.
+case "${1-}" in
+  --compiler=upstream-2.4|--compiler=upstream-3.0|--compiler=v2)
+    "$here/cherri-v2" --check-edition "$@";;
+esac
 case "${1-}" in
   --compiler=upstream-2.4|--compiler=upstream-3.0)
     version=${1#--compiler=upstream-}
