@@ -96,25 +96,46 @@ def runfile_bytes(path):
     return path.read_bytes()
 
 
-def bind_runfile(path, receipt):
-    receipt["runfilePath"] = str(path)
-    receipt["runfileSHA256"] = hashlib.sha256(runfile_bytes(path)).hexdigest()
-
-
-def runfile_identity(path):
+def file_identity(path):
     info = path.lstat()
-    return info.st_dev, info.st_ino, info.st_ctime_ns
+    return [info.st_dev, info.st_ino, info.st_ctime_ns]
+
+
+def runfile_snapshot(bundle):
+    # Xcode links the configuration directory to Binaries. The test plan
+    # and its runfile must themselves be private to this bundle.
+    files = list(bundle.glob("Tests/*/*.xctestrun"))
+    index = bundle / "Info.plist"
+    if (len(files) != 1 or files[0].resolve() != files[0]
+            or index.is_symlink() or not index.is_file()):
+        raise ValueError("Expected one private test runfile and bundle index")
+    path = files[0]
+    raw = runfile_bytes(path)
+    return raw, {
+        "testProductsPath": str(bundle),
+        "testProductsIndexSHA256": hashlib.sha256(index.read_bytes()).hexdigest(),
+        "runfilePath": str(path),
+        "runfileSHA256": hashlib.sha256(raw).hexdigest(),
+        "runfileIdentities": {str(item.relative_to(bundle)): file_identity(item)
+                              for item in (bundle, index, path.parent.parent, path.parent, path)},
+    }
+
+
+def bind_runfile(bundle, receipt):
+    _, snapshot = runfile_snapshot(bundle)
+    receipt.update(snapshot)
+
+
+def verified_runfile(bundle, receipt):
+    raw, snapshot = runfile_snapshot(bundle)
+    if any(receipt[key] != value for key, value in snapshot.items()):
+        raise ValueError("Test runfile changed since build")
+    return raw
 
 
 @contextmanager
-def test_environment(run, device, lane, base, runfile, receipt):
-    def verified_runfile():
-        raw = runfile_bytes(runfile)
-        if str(runfile) != receipt["runfilePath"] or hashlib.sha256(raw).hexdigest() != receipt["runfileSHA256"]:
-            raise ValueError("Test runfile changed since build")
-        return raw
-
-    env = runner_environment(base, lane, verified_runfile())
+def test_environment(run, device, lane, base, bundle, receipt):
+    env = runner_environment(base, lane, verified_runfile(bundle, receipt))
     command = ["xcrun", "simctl", "ui", device, "appearance"]
 
     def observe(stage, expected=None):
@@ -128,15 +149,11 @@ def test_environment(run, device, lane, base, runfile, receipt):
     try:
         run("appearance-set", [*command, lane["appearance"]], timeout=30)
         observe("start", lane["appearance"])
-        # Restoring the original bytes can hide a replacement from both digest checks.
-        identity = runfile_identity(runfile)
-        verified_runfile()
+        verified_runfile(bundle, receipt)
         try:
             yield env
         finally:
-            verified_runfile()
-            if runfile_identity(runfile) != identity:
-                raise ValueError("Test runfile changed during launch or execution")
+            verified_runfile(bundle, receipt)
         observe("end", lane["appearance"])
     finally:
         run("appearance-restore", [*command, previous], timeout=30)

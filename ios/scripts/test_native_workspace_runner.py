@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import shutil
 import sys
 import tempfile
 import unittest
@@ -27,15 +28,17 @@ class WorkspaceRunnerTests(unittest.TestCase):
         for member in ("static func language()", "static func applyAppearance()", "static var hasLanguageOverride:"):
             self.assertIn(member, cell)
 
-    def run_workspace(self, fault=None, *, previous=()):
+    def run_workspace(self, fault=None, *, previous=(), linked=False):
         manifest = json.loads((IOS / "NativeWorkspaceAcceptance/manifest.json").read_bytes())
         lane = manifest["lanes"]["ipad-he-light"]
         device = dict(simulator("iPad"), name=manifest["deviceNamePrefix"])
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        root = Path(temp.name)
+        root = Path(temp.name).resolve()
         output = root / "output"
         products = root / "Build/Products"
+        bundle = output / "acceptance.xctestproducts"
+        candidate = bundle / "Binaries/0/Debug-iphonesimulator/Cherri.app"
         app = products / "Debug-iphonesimulator/Cherri.app"
         app.mkdir(parents=True)
         (app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Cherri"}))
@@ -43,15 +46,22 @@ class WorkspaceRunnerTests(unittest.TestCase):
         (root / "Documents").mkdir()
         (root / "Documents" / manifest["fixtureFilename"]).write_bytes(b"fixture")
         scheme = manifest["scheme"]
-        runfile = products / (scheme + "_sim.xctestrun")
+        runfile = bundle / "Tests/0" / (scheme + ".xctestrun")
+        shared = products / (scheme + "_sim.xctestrun")
+        collision = products / (scheme + "_Extra_sim.xctestrun")
         other = products / (scheme + "Extra_sim.xctestrun")
-        nested = app / runfile.name
+        nested = app / shared.name
         original = plistlib.dumps({"TestBundlePath": "Current.xctest"})
         substituted = plistlib.dumps({"TestBundlePath": "Substituted.xctest"})
         old = [products / (scheme + "_" + suffix + ".xctestrun") for suffix in previous]
-        for path in [other, nested, *old]:
+        for path in [other, nested, collision, *old]:
             path.write_bytes(substituted)
             os.utime(path, (1, 1))
+        if linked:
+            products.rename(root / "unrelated")
+            products.symlink_to(root / "unrelated")
+        if fault == "build-failure":
+            (products / (scheme + "_zz.xctestrun")).mkdir()
         commands = {}
         appearance = "dark"
 
@@ -64,18 +74,32 @@ class WorkspaceRunnerTests(unittest.TestCase):
             elif stage == "storage-plan":
                 stdout.write(json.dumps({"derived": str(root), "sources": str(root)}))
             elif stage == "build-for-testing":
+                if fault == "build-failure":
+                    return 65
+                self.assertIn("-project", argv)
+                self.assertEqual(argv[argv.index("-scheme") + 1], scheme)
+                self.assertEqual(argv[argv.index("-testProductsPath") + 1], str(bundle))
+                self.assertFalse(bundle.exists())
                 if fault in ("stale", "touch-old"):
-                    if runfile.exists():
-                        # Reading a cached file changes atime. Touching it also changes mtime.
-                        os.utime(runfile, (10, 1 if fault == "stale" else 10))
-                elif fault == "symlink":
+                    os.utime(shared, (10, 1 if fault == "stale" else 10))
+                    return 0
+                shutil.copytree(app, candidate)
+                runfile.parent.mkdir(parents=True)
+                (bundle / "Info.plist").write_bytes(plistlib.dumps({"plan": "Tests/0/" + runfile.name}))
+                (runfile.parent / candidate.parent.name).symlink_to("../../Binaries/0/" + candidate.parent.name)
+                if fault == "symlink":
                     runfile.symlink_to(other)
                 elif fault == "directory":
                     runfile.mkdir()
                 else:
                     runfile.write_bytes(original)
                     if fault == "two-new":
-                        (products / (scheme + "_second.xctestrun")).write_bytes(original)
+                        (runfile.parent / "second.xctestrun").write_bytes(original)
+                    if fault == "linked-plan":
+                        runfile.parent.rename(root / "outside")
+                        runfile.parent.symlink_to(root / "outside")
+            elif stage == "install-candidate":
+                self.assertEqual(argv[-1], str(candidate))
             elif stage == "fixture-container":
                 stdout.write(str(root))
             elif stage == "installed-app":
@@ -85,12 +109,25 @@ class WorkspaceRunnerTests(unittest.TestCase):
                     appearance = argv[-1]
                 stdout.write(appearance)
             elif stage == "selected-product-tests":
-                self.assertEqual(argv[argv.index("-xctestrun") + 1], str(runfile))
+                for flag in ("-xctestrun", "-project", "-workspace", "-scheme"):
+                    self.assertNotIn(flag, argv)
+                selected = Path(argv[argv.index("-testProductsPath") + 1])
+                self.assertEqual(selected, bundle)
                 if fault == "transient":
                     runfile.write_bytes(substituted)
-                consumed = plistlib.loads(runfile.read_bytes())["TestBundlePath"]
+                if fault == "transient-plan":
+                    runfile.parent.rename(root / "saved")
+                    runfile.parent.mkdir()
+                    runfile.write_bytes(substituted)
+                index = plistlib.loads((selected / "Info.plist").read_bytes())
+                consumed = plistlib.loads((selected / index["plan"]).read_bytes())["TestBundlePath"]
                 if fault == "transient":
                     runfile.write_bytes(original)
+                if fault == "transient-plan":
+                    runfile.unlink()
+                    runfile.parent.rmdir()
+                    (root / "saved").rename(runfile.parent)
+                if fault in ("transient", "transient-plan"):
                     self.assertEqual(consumed, "Substituted.xctest")
                 else:
                     self.assertEqual(consumed, "Current.xctest")
@@ -123,15 +160,15 @@ class WorkspaceRunnerTests(unittest.TestCase):
         if fault:
             self.assertEqual(code, 1)
             self.assertEqual(receipt["status"], "FAIL")
-            self.assertIn("runfile", receipt["failure"])
+            self.assertIn("build-for-testing failed" if fault == "build-failure" else "runfile", receipt["failure"])
         else:
             self.assertEqual((code, receipt["status"]), (0, "PASS"))
             self.assertEqual(commands["language"][-2:], ["he", "en"])
             self.assertEqual(commands["locale"][-1], "he_IL")
-        self.assertEqual(receipt["removedRunfiles"], sorted(map(str, old)))
-        for path in (other, nested):
+        for path in (other, nested, collision, *old):
             self.assertEqual(path.read_bytes(), substituted)
-        if fault not in ("stale", "touch-old", "two-new", "symlink", "directory"):
+        if fault not in ("stale", "touch-old", "two-new", "symlink", "directory", "linked-plan", "build-failure"):
+            self.assertEqual(receipt["runfilePath"], str(runfile))
             self.assertEqual(receipt["runfileSHA256"], hashlib.sha256(original).hexdigest())
         return any("test-without-building" in argv for argv in commands.values())
 
@@ -151,9 +188,23 @@ class WorkspaceRunnerTests(unittest.TestCase):
         self.assertTrue(self.run_workspace(previous=("sim",)))
 
     def test_ambiguous_or_nonregular_build_output_never_launched(self):
-        for fault in ("two-new", "symlink", "directory"):
+        for fault in ("two-new", "symlink", "directory", "linked-plan"):
             with self.subTest(fault=fault):
                 self.assertFalse(self.run_workspace(fault))
+
+    def test_other_scheme_and_linked_products_survive_failed_build(self):
+        for linked in (False, True):
+            with self.subTest(linked=linked):
+                self.assertFalse(self.run_workspace("build-failure", previous=("sim",), linked=linked))
+
+    def test_consumes_private_bundle_with_shared_collisions(self):
+        self.assertTrue(self.run_workspace(previous=("sim",), linked=True))
+
+    def test_restored_plan_after_consuming_wrong_bundle_rejects_results(self):
+        self.assertTrue(self.run_workspace("transient-plan"))
+
+    def test_runfile_changed_during_collection_rejects_results(self):
+        self.assertTrue(self.run_workspace("result-tests"))
 
     def test_fixture_substitution_never_launched(self):
         self.assertFalse(self.run_workspace("prepare-original-fixture"))

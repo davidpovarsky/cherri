@@ -28,14 +28,6 @@ from urllib.parse import urlsplit
 import native_ui_cell
 
 
-def scheme_runfiles(products: Path, scheme: str) -> list[Path]:
-    try:
-        return sorted(path for path in products.iterdir()
-                      if path.name.startswith(scheme + "_") and path.name.endswith(".xctestrun"))
-    except FileNotFoundError:
-        return []
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", required=True)
@@ -156,21 +148,17 @@ def main() -> int:
                    "-configuration", "Debug"]
         common = ["-destination", "platform=iOS Simulator,id=" + args.device,
                   "-parallel-testing-enabled", "NO", "-jobs", str(args.jobs), "CODE_SIGNING_ALLOWED=NO"]
-        products = Path(plan["derived"]) / "Build/Products"
-        # The profile reuses Products, and xctestrun paths are relative to that directory.
-        receipt["removedRunfiles"] = []
-        for path in scheme_runfiles(products, manifest["scheme"]):
-            if path.is_symlink() or not path.is_file():
-                raise ValueError("Expected a regular previous test runfile")
-            path.unlink()
-            receipt["removedRunfiles"].append(str(path))
+        # Xcode packages the runfile and its relative products together, outside shared DerivedData.
+        bundle = output / "acceptance.xctestproducts"
+        if bundle.exists() or bundle.is_symlink():
+            raise ValueError("Expected a new test products bundle")
+        common.extend(["-testProductsPath", str(bundle)])
         run("build-for-testing", [*managed, "build-for-testing", *project, *common])
-        runfiles = scheme_runfiles(products, manifest["scheme"])
-        if len(runfiles) != 1:
-            raise ValueError("Expected one build-for-testing runfile for this scheme")
-        runfile = runfiles[0]
-        native_ui_cell.bind_runfile(runfile, receipt)
-        candidate = products / "Debug-iphonesimulator/Cherri.app"
+        native_ui_cell.bind_runfile(bundle, receipt)
+        candidates = list((bundle / "Binaries").rglob("Cherri.app"))
+        if len(candidates) != 1 or not candidates[0].is_dir() or candidates[0].resolve() != candidates[0]:
+            raise ValueError("Expected one built Cherri.app inside the test products bundle")
+        candidate = candidates[0]
         receipt["buildAppBinariesSHA256"] = app_binaries(candidate)
         run("install-candidate", ["xcrun", "simctl", "install", args.device, str(candidate)], timeout=60)
         run("language", ["xcrun", "simctl", "spawn", args.device, "defaults", "write", "NSGlobalDomain",
@@ -185,8 +173,8 @@ def main() -> int:
         original_source = fixture.read_bytes()
         receipt["fixtureSHA256"] = hashlib.sha256(original_source).hexdigest()
         result_bundle = output / "acceptance.xcresult"
-        with native_ui_cell.test_environment(run, args.device, lane, environment, runfile, receipt) as test_env:
-            run("selected-product-tests", [*managed, "test-without-building", "-xctestrun", str(runfile), *common,
+        with native_ui_cell.test_environment(run, args.device, lane, environment, bundle, receipt) as test_env:
+            run("selected-product-tests", [*managed, "test-without-building", *common,
                 "-testLanguage", lane["language"], "-testRegion", lane["region"],
                 "-resultBundlePath", str(result_bundle), *["-only-testing:" + test for test in lane["tests"]]],
                 check=False, env=test_env)
@@ -222,6 +210,7 @@ def main() -> int:
         if any(hashlib.sha256((root / name).read_bytes()).hexdigest() != digest
                for name, digest in source_hashes.items()):
             raise ValueError("An acceptance source input changed during this run")
+        native_ui_cell.verified_runfile(bundle, receipt)
         receipt["status"] = "PASS"
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:

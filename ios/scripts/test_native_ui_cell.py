@@ -25,9 +25,12 @@ class NativeCellTests(unittest.TestCase):
         self.appearance = "light"
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.runfile = Path(folder.name) / "Synthetic.xctestrun"
+        self.bundle = Path(folder.name).resolve() / "Synthetic.xctestproducts"
+        self.runfile = self.bundle / "Tests/0/Synthetic.xctestrun"
+        self.runfile.parent.mkdir(parents=True)
+        (self.bundle / "Info.plist").write_bytes(plistlib.dumps({}))
         self.runfile.write_bytes(plistlib.dumps({"TestConfigurations": []}))
-        cell.bind_runfile(self.runfile, self.receipt)
+        cell.bind_runfile(self.bundle, self.receipt)
 
     def validate(self, **changes):
         cell.validate_lane(dict(self.lane, **changes), DEVICE, simulator("iPad"), "Cherri", IOS / "CherriUITests")
@@ -73,7 +76,7 @@ class NativeCellTests(unittest.TestCase):
 
     def environment(self, run=None):
         return cell.test_environment(run or self.run_ui, DEVICE, self.lane, {"OTHER": "keep"},
-                                     self.runfile, self.receipt)
+                                     self.bundle, self.receipt)
 
     def test_environment_and_restore(self):
         with self.environment() as env:
@@ -103,7 +106,7 @@ class NativeCellTests(unittest.TestCase):
         self.assertEqual(self.appearance, "light")
 
     def test_same_bytes_in_replacement_runfile_reject_results(self):
-        replacement = self.runfile.with_suffix(".copy")
+        replacement = self.bundle.parent / "replacement.copy"
         replacement.write_bytes(self.runfile.read_bytes())
         with self.assertRaisesRegex(ValueError, "runfile changed"):
             with self.environment():
