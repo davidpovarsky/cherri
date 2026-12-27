@@ -539,7 +539,7 @@ func inlineText(str string, positions map[string]Value, col int) string {
 	var start int
 	for _, match := range inlineSpan.FindAllStringIndex(str, -1) {
 		// Leave unbound numeric quantifiers in the next literal span.
-		if literalCount(str[match[0]:match[1]]) {
+		if literalCount(str[match[0]:match[1]], true) {
 			continue
 		}
 		var prefix = str[start:match[0]]

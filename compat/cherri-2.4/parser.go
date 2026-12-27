@@ -606,7 +606,7 @@ func collectQtyValue(value *any) {
 func collectStringValue(valueType *tokenType, value *any) {
 	advance()
 	*valueType = String
-	*value = collectString()
+	*value = readString(true)
 
 	var stringValue = fmt.Sprintf("%s", *value)
 	if strings.ContainsAny(stringValue, "{}") {
@@ -634,13 +634,13 @@ func collectActionValue(valueType *tokenType, value *any) {
 var checkInlineVarRegex = regexp.MustCompile(`\{(@?` + inlineName + `)` + inlineSuffix)
 
 func checkInlineVars(value *string) {
-	var matches = checkInlineVarRegex.FindAllStringSubmatch(*value, -1)
+	var matches = inlineSpan.FindAllStringSubmatch(*value, -1)
 	if matches == nil {
 		return
 	}
 
 	for _, match := range matches {
-		if len(match) < 2 || literalCount(match[0]) {
+		if match[0][0] != '{' || literalCount(match[0], false) {
 			continue
 		}
 		var identifier = match[1]
@@ -2331,9 +2331,17 @@ func collectIntegerValue(valueType *tokenType, value *any) {
 }
 
 func collectString() string {
+	return readString(false)
+}
+
+func readString(interpolate bool) string {
 	var collection strings.Builder
 	for char != -1 {
 		if char == '\\' {
+			// Keep escaped braces distinct from references until attachment emission.
+			if interpolate && (next(1) == '{' || next(1) == '}' || next(1) == '\\') {
+				collection.WriteRune('\\')
+			}
 			switch next(1) {
 			case '"':
 				collection.WriteRune('"')
@@ -2359,7 +2367,11 @@ func collectString() string {
 	}
 	advance()
 
-	return collection.String()
+	var text = collection.String()
+	if interpolate && !strings.ContainsAny(text, "{}") {
+		return strings.ReplaceAll(text, `\\`, `\`)
+	}
+	return text
 }
 
 func collectRawString() string {

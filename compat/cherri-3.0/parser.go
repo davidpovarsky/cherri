@@ -659,7 +659,7 @@ func checkInlineVars(value *string) {
 	}
 
 	for _, match := range matches {
-		if match[0][0] != '{' || literalCount(match[0]) {
+		if match[0][0] != '{' || literalCount(match[0], false) {
 			continue
 		}
 		var identifier = match[1]

@@ -61,3 +61,20 @@ show("{2way} {@3} {4} x{5}")
 		t.Fatal(body)
 	}
 }
+
+func TestJSONBracesBeforeNumericBinding(t *testing.T) {
+	var a = compiledActions(t, `show("x{4}y{5}")
+const 4 = text("c")
+@5 = "d"
+show("{4}{@5}")
+`)
+	type dict = map[string]any
+	var before = a[0]["WFWorkflowActionParameters"].(dict)["Text"].(dict)["Value"].(dict)
+	var after = a[len(a)-1]["WFWorkflowActionParameters"].(dict)["Text"].(dict)["Value"].(dict)
+	var refs = after["attachmentsByRange"].(dict)
+	var uuid = a[1]["WFWorkflowActionParameters"].(dict)["UUID"]
+	if before["string"] != "x{4}y{5}" || after["string"] != "\ufffc\ufffc" ||
+		uuid == nil || refs["{0, 1}"].(dict)["OutputUUID"] != uuid || refs["{1, 1}"].(dict)["VariableName"] != "5" {
+		t.Fatalf("before %v, after %v", before, after)
+	}
+}

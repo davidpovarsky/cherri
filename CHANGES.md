@@ -1,39 +1,5 @@
 # Changes
 
-## 2026-12-27 — Literal markers beside Legacy references
-
-- A literal U+FFFC took the attachment of the next variable. The position
-  scan in `shortcutgen.go` only saw the rendered text, so pass the source
-  too and mask literal markers during counting. After upstream merges
-  verify the original text, UTF-16 offsets and unbound Unicode names.
-- Exercise Get Dictionary and mixed braces through Legacy, V2 and One.
-  Check the emitted inputs and rebuild native output through Legacy and
-  V2. Keep One's explicit escapes and rejection of empty expressions.
-
-## 2026-12-27 — JSON text in Cherri 2.4 and 3.0
-
-- Both original compilers mistook JSON and regex counts for names. The
-  argument parser also rejected direct text for Get Dictionary. In
-  `compat/cherri-2.4/parser.go` and `compat/cherri-3.0/parser.go`, use the
-  name grammar at validation and bind text through the existing producer
-  before the variable check. In 3.0, distinguish nested JSON during the
-  earlier scan for unclosed references.
-- `compat/cherri-2.4/shortcutgen.go` and `compat/cherri-3.0/shortcutgen.go`
-  also scan text during emission. Match the same spans there. A literal
-  U+FFFC next to a variable could panic in 2.4, so ignore it when locating
-  attachments. After upstream merges check the Text UUID in WFInput, raw
-  and escaped strings, numeric names, undefined references and UTF-16
-  offsets with each module's TestJSONBraces tests.
-- Recorded the compatibility-only Get Dictionary change in the action
-  provenance registry. Keep its implementation SHA separate from this entry.
-
-## 2026-12-27 — Run the pagination guard against the current compiler
-
-- The merged test called the removed convertNumericConditions helper,
-  blocking all root tests. In p15_paginate_selection_test.go call
-  finalizeComparisons and check its error. Preserve the assertions for
-  both the generated numeric guard and the unchanged authored input.
-
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn
@@ -206,6 +172,53 @@
   arithmetic, including recursive Fibonacci results. Preserve the native
   Math action and both inputs for these additions. Keep authored V2 text
   concatenation and Legacy compound assignments unchanged.
+
+## 2026-12-27 — Literal markers beside Legacy references
+
+- A literal U+FFFC took the attachment of the next variable. The position
+  scan in `shortcutgen.go` only saw the rendered text, so pass the source
+  too and mask literal markers during counting. After upstream merges
+  verify the original text, UTF-16 offsets and unbound Unicode names.
+- Exercise Get Dictionary and mixed braces through Legacy, V2 and One.
+  Check the emitted inputs and rebuild native output through Legacy and
+  V2. Keep One's explicit escapes and rejection of empty expressions.
+
+## 2026-12-27 — JSON text in Cherri 2.4 and 3.0
+
+- Both original compilers mistook JSON and regex counts for names. The
+  argument parser also rejected direct text for Get Dictionary. In
+  `compat/cherri-2.4/parser.go` and `compat/cherri-3.0/parser.go`, use the
+  name grammar at validation and bind text through the existing producer
+  before the variable check. In 3.0, distinguish nested JSON during the
+  earlier scan for unclosed references.
+- `compat/cherri-2.4/shortcutgen.go` and `compat/cherri-3.0/shortcutgen.go`
+  also scan text during emission. Match the same spans there. A literal
+  U+FFFC next to a variable could panic in 2.4, so ignore it when locating
+  attachments. After upstream merges check the Text UUID in WFInput, raw
+  and escaped strings, numeric names, undefined references and UTF-16
+  offsets with each module's TestJSONBraces tests.
+- Recorded the compatibility-only Get Dictionary change in the action
+  provenance registry. Keep its implementation SHA separate from this entry.
+
+## 2026-12-27 — Run the pagination guard against the current compiler
+
+- The merged test called the removed convertNumericConditions helper,
+  blocking all root tests. In p15_paginate_selection_test.go call
+  finalizeComparisons and check its error. Preserve the assertions for
+  both the generated numeric guard and the unchanged authored input.
+
+## 2026-12-27 — Escaped JSON text and numeric names in compatibility compilers
+
+- Cherri 2.4 could turn an escaped Clipboard name into a real attachment.
+  In `compat/cherri-2.4/parser.go`, retain brace and backslash escapes
+  in interpolated strings. In `compat/cherri-2.4/shortcutgen.go`, consume
+  those escapes when emitting text. After an upstream merge check literal
+  Clipboard text beside a real reference and its UTF-16 offset.
+- A later declaration could turn an earlier regex count into an unlinked
+  reference. In both files above and `compat/cherri-3.0/parser.go` and
+  `compat/cherri-3.0/shortcutgen.go`, distinguish validation from emission.
+  Use the currently available output UUIDs and loop bindings during emission.
+  Keep counts literal before declarations and numeric references linked after.
 
 ## 2026-12-27 — Second review of the original Cherri 3.0 compiler
 

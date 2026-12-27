@@ -6,7 +6,7 @@ const inlineSuffix = `(?:\['(.*?)'])?(?:\.(.*?))?}`
 
 // The original parsers also accept numeric names. Only an unbound
 // decimal count is literal, and an explicit @ always requests a variable.
-func literalCount(span string) bool {
+func literalCount(span string, emitting bool) bool {
 	if len(span) < 3 || span[0] != '{' {
 		return false
 	}
@@ -15,6 +15,10 @@ func literalCount(span string) bool {
 		if c < '0' || c > '9' {
 			return false
 		}
+	}
+	// Emission sees the final symbol table, including future declarations.
+	if emitting {
+		return loopVariables[name] == "" && uuids[name] == ""
 	}
 	_, bound := variables[name]
 	return !bound
