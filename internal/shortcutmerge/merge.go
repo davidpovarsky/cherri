@@ -44,6 +44,7 @@ type Input struct {
 type Request struct {
 	Mode, Name string
 	Inputs     []Input
+	Insert     Insertion
 }
 
 type module struct {
@@ -61,6 +62,7 @@ type plan struct {
 	Request
 	modules []*module
 	report  Report
+	point   *insertPoint
 }
 
 // Merge does all validation and serialization in memory, including for checks.
@@ -81,7 +83,7 @@ func Merge(req Request) (data []byte, report Report, err error) {
 	if root, err = p.header(); err != nil {
 		return
 	}
-	p.emit(root)
+	var b = p.emit(root)
 	// Re-read the actual bytes. A lossy plist conversion must not produce a file.
 	data, err = plist.Marshal(root, plist.BinaryFormat)
 	if err != nil {
@@ -91,6 +93,9 @@ func Merge(req Request) (data []byte, report Report, err error) {
 	var decoded dict
 	if _, err = plist.Unmarshal(data, &decoded); err != nil || !equivalent(root, decoded) {
 		err = errors.New("plist round trip changed a value or type")
+		return
+	}
+	if err = p.audit(b, decoded); err != nil {
 		return
 	}
 	p.report.Actions = len(root[actions].([]any))
@@ -104,8 +109,8 @@ func obj(v any) dict      { var m, _ = v.(dict); return m }
 func list(v any) []any    { var a, _ = v.([]any); return a }
 
 func (p *plan) prepare() error {
-	if (p.Mode != "menu" && p.Mode != "embed") || key(p.Name) == "" || len(p.Inputs) == 0 {
-		return errors.New("need menu or embed, a merged name and at least one input")
+	if (p.Mode != "menu" && p.Mode != "embed" && p.Mode != "insert") || key(p.Name) == "" || len(p.Inputs) == 0 {
+		return errors.New("need menu, embed or insert, a merged name and at least one input")
 	}
 	var names = map[string]*module{}
 	var titles = map[string]bool{}
@@ -156,8 +161,8 @@ func (p *plan) prepare() error {
 			if name != child.Name {
 				return fmt.Errorf("input %d action %d has an ambiguous case or Unicode name match", i+1, j+1)
 			}
-			if p.Mode == "menu" {
-				return fmt.Errorf("input %d action %d calls a menu peer or itself; embed dependencies first", i+1, j+1)
+			if p.Mode != "embed" {
+				return fmt.Errorf("input %d action %d calls another entry or itself; embed dependencies first", i+1, j+1)
 			}
 			m.calls[j] = child
 			child.detail.Calls++
@@ -170,10 +175,13 @@ func (p *plan) prepare() error {
 		}
 	}
 	for i, m := range p.modules {
+		if p.Mode == "insert" && i > 0 {
+			m.detail.Calls = 1
+		}
 		if m.needsEnvelope && m.detail.Method == "SPLICE" {
 			m.choose("SELF-CALL", "preserve evaluation of a caller-supplied Text result")
 		}
-		if i == 0 || p.Mode == "menu" {
+		if i == 0 || p.Mode != "embed" {
 			if err := m.visit(); err != nil {
 				return err
 			}
@@ -191,7 +199,7 @@ func (p *plan) prepare() error {
 			}
 		}
 	}
-	return nil
+	return p.locate()
 }
 
 func (m *module) choose(s, why string) { m.detail.Method = s; m.detail.Reason = why }
@@ -241,7 +249,7 @@ func (p *plan) header() (dict, error) {
 	var root = maps.Clone(p.modules[0].Root)
 	root["WFWorkflowName"] = p.Name
 	var self bool
-	if p.modules[0].readsInput {
+	if p.modules[0].readsInput || p.Insert.If != "" {
 		root["WFWorkflowHasShortcutInputVariables"] = true
 	}
 	for i, m := range p.modules {
@@ -251,7 +259,7 @@ func (p *plan) header() (dict, error) {
 		if i == 0 {
 			continue
 		}
-		if p.Mode == "embed" && !continuing(m.Root["WFWorkflowNoInputBehavior"]) {
+		if p.Mode != "menu" && !continuing(m.Root["WFWorkflowNoInputBehavior"]) {
 			return nil, fmt.Errorf("input %d: child no-input behavior is not Continue", i+1)
 		}
 		if p.Mode == "menu" && (!sameDefault(root[inputs], m.Root[inputs]) || !sameDefault(root["WFWorkflowNoInputBehavior"], m.Root["WFWorkflowNoInputBehavior"])) {

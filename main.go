@@ -106,7 +106,7 @@ func main() {
 
 	if args.Using("help") {
 		args.PrintUsage()
-		fmt.Println("  cherri merge menu|embed --help    Combine unsigned shortcuts or sources.")
+		fmt.Println("  cherri merge menu|embed|insert|compare --help    Join or compare shortcuts.")
 		os.Exit(0)
 	}
 
@@ -212,7 +212,7 @@ func main() {
 	printVersion()
 	fmt.Print("\n")
 	args.PrintUsage()
-	fmt.Println("  cherri merge menu|embed --help    Combine unsigned shortcuts or sources.")
+	fmt.Println("  cherri merge menu|embed|insert|compare --help    Join or compare shortcuts.")
 	os.Exit(1)
 }
 

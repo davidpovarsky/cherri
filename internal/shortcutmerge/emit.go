@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"maps"
 	"regexp"
+	"slices"
 
 	"github.com/electrikmilk/cherri/internal/language/backend"
 	"github.com/google/uuid"
@@ -20,12 +21,17 @@ func shortcutInput() dict {
 
 type builder struct {
 	name        string
+	generated   map[int]dict
 	body, setup []any
 	renames     map[*module]map[string]string
 	indices     map[*module]map[int]int
 }
 
-func (b *builder) add(kind string, fields dict) { b.body = append(b.body, action(kind, fields)) }
+func (b *builder) add(kind string, fields dict) {
+	var a = action(kind, fields)
+	b.generated[len(b.body)] = a
+	b.body = append(b.body, a)
+}
 func (b *builder) start(code int, value any) string {
 	var g = uuid.NewString()
 	var input = dict{"Type": "Variable", "Variable": shortcutInput()}
@@ -38,8 +44,8 @@ func (b *builder) end(g string) string {
 	return id
 }
 
-func (p *plan) emit(root dict) {
-	var b = builder{name: p.Name, setup: []any{}, renames: map[*module]map[string]string{}, indices: map[*module]map[int]int{}}
+func (p *plan) emit(root dict) *builder {
+	var b = builder{name: p.Name, generated: map[int]dict{}, setup: []any{}, renames: map[*module]map[string]string{}, indices: map[*module]map[int]int{}}
 	// The main document has priority, even though dispatch bodies precede
 	// it. Leave opaque actions' identities alone whenever possible.
 	var used = map[string]bool{}
@@ -79,7 +85,7 @@ func (p *plan) emit(root dict) {
 		for _, m := range p.modules {
 			b.add(menu, backend.BuildMenuCase(g, m.Title))
 			b.add(prefix+"nothing", dict{})
-			b.copyBody(m, "")
+			b.copyBody(m, "", nil)
 		}
 		b.add(menu, backend.BuildMenuEnd(g, uuid.NewString()))
 	} else {
@@ -99,7 +105,7 @@ func (p *plan) emit(root dict) {
 			// Do not let dispatcher results become implicit input to the main body.
 			b.add(prefix+"nothing", dict{})
 		}
-		b.copyBody(p.modules[0], "")
+		b.copyBody(p.modules[0], "", p)
 	}
 	// Preserve the author's question order, even when indices are unsorted.
 	for _, m := range p.modules {
@@ -110,9 +116,10 @@ func (p *plan) emit(root dict) {
 		}
 	}
 	root[actions] = b.body
-	if len(b.setup) > 0 || root[questions] != nil {
+	if len(b.setup) > 0 || slices.ContainsFunc(p.modules, func(m *module) bool { return m.Root[questions] != nil }) {
 		root[questions] = b.setup
 	}
+	return &b
 }
 
 func (b *builder) branch(m *module) {
@@ -130,24 +137,31 @@ func (b *builder) branch(m *module) {
 	// opaque or has no UUID. Stop and Output / Stop Shortcut exit this frame.
 	var body = b.start(100, nil)
 	b.add(prefix+"nothing", dict{})
-	b.copyBody(m, input)
+	b.copyBody(m, input, nil)
 	var result = b.end(body)
 	b.add(prefix+"output", dict{"WFOutput": output(result)})
 	b.end(guard)
 }
 
-func (b *builder) copyBody(m *module, input string) {
+func (b *builder) copyBody(m *module, input string, p *plan) {
 	var ids = b.renames[m]
 	b.indices[m] = map[int]int{}
 	m.inputID = input
 	for i, raw := range m.body {
+		if p != nil && p.point != nil && i == p.point.index {
+			b.insert(p)
+		}
 		var a = obj(rewrite(raw, ids, input))
 		var f = obj(a[params])
 		if id := str(f["UUID"]); id != "" {
 			f["UUID"] = ids[id]
 		}
-		if len(m.slots[i]) > 0 {
-			b.indices[m][i] = len(b.body)
+		if p != nil && p.point != nil && i == p.point.restore {
+			if f == nil {
+				f = dict{}
+				a[params] = f
+			}
+			f["UUID"] = p.point.result
 		}
 		if child := m.calls[i]; child != nil {
 			if child.detail.Method == "SPLICE" {
@@ -156,15 +170,16 @@ func (b *builder) copyBody(m *module, input string) {
 				delete(f, "WFInput")
 				delete(f, "WFWorkflow")
 			} else {
-				var id = uuid.NewString()
-				b.add(text, dict{"UUID": id, "WFTextActionText": envelope(child.marker, f["WFInput"])})
-				f["WFWorkflow"] = dict{"isSelf": true, "workflowName": b.name}
-				f["WFInput"] = output(id)
+				b.selfCall(f, child)
 			}
 			delete(f, "isSelf")
 			delete(f, "WFWorkflowName")
 		}
+		b.indices[m][i] = len(b.body)
 		b.body = append(b.body, a)
+	}
+	if p != nil && p.point != nil && p.point.index == len(m.body) {
+		b.insert(p)
 	}
 }
 

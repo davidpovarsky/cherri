@@ -74,7 +74,7 @@ func TestRefusals(t *testing.T) {
 		t.Run(tc.reason, func(t *testing.T) {
 			var a, b = main(), child()
 			tc.change(&a, &b)
-			var data, r, err = Merge(Request{"embed", "Together", []Input{a, b}})
+			var data, r, err = Merge(Request{Mode: "embed", Name: "Together", Inputs: []Input{a, b}})
 			if data != nil || err == nil || !strings.Contains(r.Error, tc.reason) {
 				t.Fatalf("expected %q, got %s", tc.reason, r)
 			}
@@ -189,8 +189,8 @@ func TestSkillCommands(t *testing.T) {
 			}
 		}
 	}
-	if count != 3 {
-		t.Fatalf("expected three skill commands, got %d", count)
+	if count != 5 {
+		t.Fatalf("expected five skill commands, got %d", count)
 	}
 	for _, suffix := range []string{"", ".txt", ".json"} {
 		if _, err := os.Stat("Library.shortcut" + suffix); err != nil {
@@ -211,13 +211,13 @@ func TestMenuRefusals(t *testing.T) {
 		{"WFWorkflowTriggers", []any{dict{}}, "triggers"},
 	} {
 		b.Root[tc.field] = tc.value
-		if data, r, err := Merge(Request{"menu", "Together", []Input{a, b}}); err == nil || data != nil || !strings.Contains(r.Error, tc.reason) {
+		if data, r, err := Merge(Request{Mode: "menu", Name: "Together", Inputs: []Input{a, b}}); err == nil || data != nil || !strings.Contains(r.Error, tc.reason) {
 			t.Fatal(tc.reason)
 		}
 		delete(b.Root, tc.field)
 	}
 	b.Title = "A"
-	if _, r, err := Merge(Request{"menu", "Together", []Input{a, b}}); err == nil || !strings.Contains(r.Error, "duplicate menu") {
+	if _, r, err := Merge(Request{Mode: "menu", Name: "Together", Inputs: []Input{a, b}}); err == nil || !strings.Contains(r.Error, "duplicate menu") {
 		t.Fatal("duplicate title")
 	}
 }

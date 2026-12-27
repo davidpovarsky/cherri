@@ -10,15 +10,17 @@ import (
 )
 
 type Report struct {
-	Mode     string    `json:"mode"`
-	Name     string    `json:"name"`
-	Actions  int       `json:"actions"`
-	Bytes    int       `json:"bytes"`
-	Inputs   []*Detail `json:"inputs"`
-	Warnings []string  `json:"warnings,omitempty"`
-	Error    string    `json:"error,omitempty"`
+	Completeness string    `json:"completeness,omitempty"`
+	Mode         string    `json:"mode"`
+	Name         string    `json:"name"`
+	Actions      int       `json:"actions"`
+	Bytes        int       `json:"bytes"`
+	Inputs       []*Detail `json:"inputs"`
+	Warnings     []string  `json:"warnings,omitempty"`
+	Error        string    `json:"error,omitempty"`
 }
 type Detail struct {
+	Origins     []Origin `json:"origins,omitempty"`
 	Name        string   `json:"name"`
 	Title       string   `json:"title,omitempty"`
 	Actions     int      `json:"actions"`
@@ -99,6 +101,9 @@ var uuidPattern = regexp.MustCompile(`(?i)^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-
 func (r Report) String() string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s %q, %d actions, %d bytes unsigned\n", r.Mode, r.Name, r.Actions, r.Bytes)
+	if r.Completeness != "" {
+		fmt.Fprintln(&b, r.Completeness)
+	}
 	for i, d := range r.Inputs {
 		fmt.Fprintf(&b, "%d. %q (%d actions, %d bytes, %d calls) %s %s\n", i+1, d.Name, d.Actions, d.Bytes, d.Calls, d.Method, d.Reason)
 		if r.Mode == "menu" {
