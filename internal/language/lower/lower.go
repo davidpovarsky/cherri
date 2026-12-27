@@ -3801,6 +3801,26 @@ func (l *Lowerer) lowerMenu(stmt *syntax.MenuStmt) error {
 	return err
 }
 
+// The menu reads its prompt and titles only after all label expressions
+// have run. Capture conflicting reads before turning them into text ranges.
+func (l *Lowerer) lowerMenuLabel(expr syntax.Expression, writes map[string]bool) (any, error) {
+	if text, ok := expr.(*syntax.FStringExpr); ok && len(writes) != 0 {
+		values, err := l.lowerFStringValues(text)
+		if err != nil {
+			return nil, err
+		}
+		for i, value := range values {
+			values[i] = l.captureCallValue(value, writes)
+		}
+		return l.textTemplate(values), nil
+	}
+	value, err := l.lowerExpression(expr)
+	if err != nil {
+		return nil, err
+	}
+	return l.captureCallArgumentValue(expr, value, writes)
+}
+
 func (l *Lowerer) lowerMenuWithOutput(stmt *syntax.MenuStmt, withOutput bool) (*ir.AttachmentToken, error) {
 	labels := []syntax.Expression{stmt.Prompt}
 	for _, item := range stmt.Cases {
@@ -3811,13 +3831,14 @@ func (l *Lowerer) lowerMenuWithOutput(stmt *syntax.MenuStmt, withOutput bool) (*
 			return nil, fmt.Errorf("E_TARGET_VALUE_SHAPE: menu label requires an explicit text/JSON codec at %s", label.NodeSpan())
 		}
 	}
+	laterWrites := l.semanticSiblingWrites(labels)
 	bindingName := l.detachBindingName()
 	groupUUID := l.GenerateUUID()
 	l.rememberVisualControlGroup(stmt, groupUUID)
 	var promptVal any
 	if stmt.Prompt != nil {
 		var err error
-		promptVal, err = l.lowerExpression(stmt.Prompt)
+		promptVal, err = l.lowerMenuLabel(stmt.Prompt, laterWrites[0])
 		if err != nil {
 			return nil, err
 		}
@@ -3860,7 +3881,7 @@ func (l *Lowerer) lowerMenuWithOutput(stmt *syntax.MenuStmt, withOutput bool) (*
 		caseSpecs := make([]loweredMenuCase, len(stmt.Cases))
 		for i, c := range stmt.Cases {
 			if c.Value != nil {
-				val, err := l.lowerExpression(c.Value)
+				val, err := l.lowerMenuLabel(c.Value, laterWrites[i+1])
 				if err != nil {
 					return nil, err
 				}

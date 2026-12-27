@@ -1,5 +1,18 @@
 # Changes
 
+## 2026-12-27 — V2 lexical bindings and menu evaluation
+
+- Duplicate function parameters and identical loop item/index names let
+  analysis and execution use different values. Report the existing duplicate
+  declaration error at the conflict. Keep discarded loop slots and outer
+  shadowing valid.
+- Later declarations could overwrite generated shadow storage. Reserve
+  generated binding names for both variables and loops without rejecting
+  source identifiers or changing pinned import names.
+- Menu prompts and earlier titles could read a variable after a later label
+  changed it. Snapshot conflicting reads before building text ranges. Keep
+  UTF-16 offsets, deterministic output and the updated value in case bodies.
+
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn

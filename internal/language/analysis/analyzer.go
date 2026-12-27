@@ -843,7 +843,7 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 				a.requireCompilerPresence(p.DefaultExpr, "Optional default")
 			}
 		}
-		fnScope.Define(&Symbol{
+		if !fnScope.Define(&Symbol{
 			nativeReferenceTarget: true,
 			optionalPresence:      types.MayBeAbsent(pType) || types.DefinitelyPresent(pType),
 			Name:                  p.Name,
@@ -852,7 +852,9 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 			Mutable:               false,
 			Initialized:           true,
 			Span:                  p.Span,
-		})
+		}) {
+			a.error(CodeDuplicateName, p.Span, fmt.Sprintf("duplicate variable declaration %q in this scope", p.Name))
+		}
 	}
 
 	for _, s := range fn.Body.Statements {
@@ -1176,7 +1178,9 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 			forScope.Define(&Symbol{Name: s.IndexVar, Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
 		}
 		if s.ItemVar != "" && s.ItemVar != "_" {
-			forScope.Define(&Symbol{Name: s.ItemVar, Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span, optionalPresence: a.loopResultLocalValues[s.Iterable] != nil})
+			if !forScope.Define(&Symbol{Name: s.ItemVar, Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span, optionalPresence: a.loopResultLocalValues[s.Iterable] != nil}) {
+				a.error(CodeDuplicateName, s.Span, fmt.Sprintf("duplicate variable declaration %q in this scope", s.ItemVar))
+			}
 		}
 		outer := a.loops
 		a.loops = outer.Enter(syntax.EachLoop)
