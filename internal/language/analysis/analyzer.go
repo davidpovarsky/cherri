@@ -1972,6 +1972,11 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 	// Step 6: Validate requiredness
 	for pIdx, p := range actionSchema.Parameters {
 		if !p.Optional && !boundIndices[pIdx] {
+			// Historical target-only Books calls select the specific title.
+			if p.WireKey == "mode" && boundArguments["target"] != nil &&
+				(actionSchema.AppleIdentifier == "com.apple.iBooksX.OpenBookIntent" || actionSchema.AppleIdentifier == "com.apple.iBooksX.PlayAudiobookIntent") {
+				continue
+			}
 			a.error(CodeMissingArgument, call.Span, fmt.Sprintf("missing required argument %q in call to %q", p.Label, callName))
 		}
 	}

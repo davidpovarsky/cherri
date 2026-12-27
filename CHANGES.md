@@ -1,5 +1,35 @@
 # Changes
 
+## 2026-12-27 — Apple 27 review corrections
+
+- Both parsers previously counted explicit `nil` as a required argument
+  and then dropped the corresponding field. Reject that call, including
+  required send and delete inputs. Keep optional positional gaps and
+  explicit interactive inputs.
+- The Messages and Clock finders used the opposite compound convention.
+  Use ToolKit's Any = 0 and All = 1 for those providers, preserve stored
+  predicates, check Library, sort and limit fields, and reject unsupported
+  runtime filters before serialization.
+- Preserve missing fields during import, including the confirmation before
+  a contact photo or a message prefix. Reverse the two Apple reminder alert
+  strings to booleans. A skipped list type or alert condition must stay absent.
+  Ignore newly generated UUIDs when matching a shared action on import.
+- Reject bare timer durations and dates before a scalar can be lifted to
+  a reference. Retain the registered duration and date reference carriers.
+- Keep the old fifth-slot video preset. Positive numeric speeds select
+  Custom, including decimal speeds. Reject conflicting or incomplete modes.
+  Derive GIF looping and automatic size independently. Normalize the old
+  resistance family spelling before unit lookup and nested serialization.
+- Require Books mode and a specific title together, or an explicit mostRecent.
+  The historical target-only form supplies specific. Search Shortcuts needs
+  the registered folder argument. Preserve Weather text, Notes folder and
+  Reminders list results in the registry. Numeric consumers of formatNumber
+  must convert the text, and scalar consumers of getNumbers or upcoming
+  events must select an item.
+- Withdraw the new Messages and Reminders intents without verified stored
+  descriptors and Print Documents without an array transport witness. Keep
+  them out of generated catalogs until their encodings are established.
+
 ## 2026-12-26 — Apple 27 actions and automations
 
 - The shared catalog lacked registered actions for Messages, Reminders,

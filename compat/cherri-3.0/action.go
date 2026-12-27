@@ -306,6 +306,7 @@ func addAction(identifier string, params map[string]any) {
 // checkAction checks the parsed arguments provided for an action and if it can be used based on definitions set.
 // If an action has a check function defined, this will be called and provided the parsed arguments.
 func checkAction() {
+	checkAppleCall(currentAction.identifier, currentAction.arguments)
 	if len(currentAction.definition.parameters) > 0 {
 		checkRequiredArgs()
 	}
@@ -353,6 +354,9 @@ func checkInfiniteArgs(startIdx int) {
 		if i < startIdx {
 			continue
 		}
+		if arg.valueType == Nil && !currentAction.definition.parameters[startIdx].optional {
+			parserError("Missing required repeated argument")
+		}
 		checkArg(&currentAction.definition.parameters[startIdx], &arg)
 	}
 }
@@ -364,7 +368,10 @@ func checkRequiredArgs() {
 			checkInfiniteArgs(i)
 			continue
 		}
-		if len(currentAction.arguments) <= i && !param.optional && param.defaultValue == nil {
+		if implicitBookMode(currentAction.identifier,currentAction.arguments) && param.key == "mode" {
+			continue
+		}
+		if !param.optional && param.defaultValue == nil && (len(currentAction.arguments) <= i || currentAction.arguments[i].valueType == Nil) {
 			var argIndex = i + 1
 			var suffix string
 			switch argIndex {

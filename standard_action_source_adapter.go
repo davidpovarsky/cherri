@@ -42,7 +42,7 @@ enum textSizes {`},
 	'Country',
 `},
 		{before: `enum weatherDetail {`, after: `// [Doc]: Show Weather
-action 'com.apple.weather.WeatherIntent' showWeather(variable location: 'location', bool ?showWhenRun: 'ShowWhenRun' = true)
+action 'com.apple.weather.WeatherIntent' showWeather(variable location: 'location', bool ?showWhenRun: 'ShowWhenRun' = true): text
 
 enum weatherDetail {`},
 	},
@@ -98,16 +98,16 @@ enum weatherDetail {`},
 `},
 		{before: `bool ?prompt: 'ShowWhenRun' = true,`, after: `bool ?prompt: 'ShowWhenRun' = false,`},
 		{before: `findMessage(text search: 'WFContentItemInputParameter')`, after: `findMessage(
-    text search: 'WFContentItemInputParameter',
+    appleFinderLibrary search: 'WFContentItemInputParameter',
     variable ?filter: 'WFContentItemFilter',
-    text ?sortBy: 'WFContentItemSortProperty',
+    messageSortProperty ?sortBy: 'WFContentItemSortProperty',
     text ?sortOrder: 'WFContentItemSortOrder',
     number ?limit: 'WFContentItemLimitNumber'
 ): array`},
 		{before: `findConversation(text search: 'WFContentItemInputParameter')`, after: `findConversation(
-    text search: 'WFContentItemInputParameter',
+    appleFinderLibrary search: 'WFContentItemInputParameter',
     variable ?filter: 'WFContentItemFilter',
-    text ?sortBy: 'WFContentItemSortProperty',
+    conversationSortProperty ?sortBy: 'WFContentItemSortProperty',
     text ?sortOrder: 'WFContentItemSortOrder',
     number ?limit: 'WFContentItemLimitNumber'
 ): array`},
@@ -150,7 +150,7 @@ enum weatherDetail {`},
 `},
 		{before: `color(2.0,2.0,2.0,1.0)`, after: `color(1.0,1.0,1.0,1.0)`},
 		{before: `enum fileSizeFormat {`, after: `// [Doc]: Show Notes Folder
-action 'com.apple.Notes.ICNotesFolderIntent' showNotesFolder(variable folder: 'folder', bool ?showWhenRun: 'ShowWhenRun' = true)
+action 'com.apple.Notes.ICNotesFolderIntent' showNotesFolder(variable folder: 'folder', bool ?showWhenRun: 'ShowWhenRun' = true): variable
 
 enum fileSizeFormat {`},
 	},
@@ -272,9 +272,9 @@ enum timeDuration {`},
 `},
 		{before: `getUpcomingEvents(number ?count: 'WFGetUpcomingItemCount', text ?dateSpecifier: 'WFDateSpecifier', text ?specifiedDate: 'WFSpecifiedDate'): variable`, after: `getUpcomingEvents(number ?count: 'WFGetUpcomingItemCount' = 1, text ?dateSpecifier: 'WFDateSpecifier' = "Any Day", text ?specifiedDate: 'WFSpecifiedDate', variable ?calendar: 'WFGetUpcomingItemCalendar'): array`},
 		{before: `getAlarms()`, after: `getAlarms(
-    text ?input: 'WFContentItemInputParameter',
+    appleFinderLibrary ?input: 'WFContentItemInputParameter',
     variable ?filter: 'WFContentItemFilter',
-    text ?sortBy: 'WFContentItemSortProperty',
+    alarmSortProperty ?sortBy: 'WFContentItemSortProperty',
     text ?sortOrder: 'WFContentItemSortOrder',
     number ?limit: 'WFContentItemLimitNumber'
 ): array`},
@@ -412,7 +412,7 @@ action mac 'importaudiofiles' importAudioFiles(
 	'Custom',
 `},
 		{before: `encodeVideoSpeeds ?speed: 'WFMediaCustomSpeed'`, after: `encodeVideoSpeeds ?speed: 'WFMediaSpeed'`},
-		{before: `text ?mediaSpeed: 'WFMediaSpeed'`, after: `number ?mediaSpeed: 'WFMediaCustomSpeed'`},
+		{before: `text ?mediaSpeed: 'WFMediaSpeed'`, after: `variable ?mediaSpeed: 'WFMediaCustomSpeed'`},
 		{before: `// [Doc]: Take Screenshot`, after: `// [Doc]: Recognize Music: Identify nearby music using Shazam.
 action 'com.apple.musicrecognition.RecognizeMusicIntent' recognizeMusic(bool ?show: 'WFShazamMediaActionShowWhenRun' = true, bool ?showError: 'WFShazamMediaActionErrorIfNotRecognized' = true): variable
 
@@ -543,7 +543,7 @@ action toggleSet !mac 'display.always-on.set' AlwaysOnDisplay 'OnValue'(bool ?sh
 	'Creation Date',
 	'File Extension',
 `},
-		{before: `searchShortcuts(text query: 'searchPhrase')`, after: `searchShortcuts(text query: 'searchPhrase', variable ?folder: 'folder')`},
+		{before: `searchShortcuts(text query: 'searchPhrase')`, after: `searchShortcuts(text query: 'searchPhrase', variable folder: 'folder')`},
 		// retain the reviewed Go App Intent definition instead of shadowing it.
 		{
 			before: `// [Doc]: Make Shortcut: Create a shortcut.

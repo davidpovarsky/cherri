@@ -180,9 +180,10 @@ var enumerations = map[string][]string{
 	"openWeatherConditionSpecificCondition": {"conditions", "humidity", "precipitation", "pressure", "uvi", "visibility", "wind"},
 	"openWeatherConditionTemperatureKind":   {"actual", "apparent"},
 	"openPrintCenterTarget":                 {"launch"},
-	"openMessagesInboxFilterMode":           {"1", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2", "20", "21", "22", "23", "24", "25", "26", "3", "4", "5", "6", "7", "8", "9"},
-	"setConversationReadOperation":          {"mark", "toggle"},
-	"editRemindersListPropertyToUpdate":     {"badge", "color", "name", "parent", "type"},
+	"appleFinderLibrary":                    {"Library"},
+	"messageSortProperty":                   {"Random", "body", "date", "isRead", "subject"},
+	"conversationSortProperty":              {"Random", "dateLastActive", "displayName"},
+	"alarmSortProperty":                     {"Random", "hours", "label"},
 	"bookTargetMode":                        {"mostRecent", "specific"},
 	"remindersListKind":                     {"groceries", "standard"},
 	"appleBooksView":                        {"home", "library", "bookStore", "audiobookStore", "search", "manga"},
@@ -511,6 +512,10 @@ func makeActionParams(arguments []actionArgument, params map[string]any) {
 
 func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]any, observe func(int, string)) {
 	var argumentsSize = len(arguments)
+	if currentAction.identifier == "makeGIF" {
+		params["WFMakeGIFActionLoopEnabled"] = !appleSupplied(arguments, 2)
+		params["WFMakeGIFActionAutoSize"] = !appleSupplied(arguments, 3) && !appleSupplied(arguments, 4)
+	}
 	for i, param := range currentAction.definition.parameters {
 		if argumentsSize <= i {
 			return
@@ -519,6 +524,10 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 			continue
 		}
 		if !canonicalParameterUsesAutomaticEncoding(currentAction.identifier, param) {
+			continue
+		}
+		if currentAction.identifier == "encodeVideo" && param.key == "WFMediaCustomSpeed" {
+			writeVideoSpeed(arguments, params)
 			continue
 		}
 		if value, handled := appleLiteralValue(getFullActionIdentifier(), param.key, arguments[i]); handled {
@@ -561,6 +570,9 @@ func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]a
 				}
 			}
 			filt, comp := buildContentItemFilter(val)
+			if appleEntityFinder(currentAction.identifier) {
+				comp = appleFinderCompound(val)
+			}
 			params["WFContentItemFilter"] = filt
 			if comp != "" {
 				params["WFCompoundType"] = comp
@@ -609,6 +621,7 @@ func addAction(identifier string, params map[string]any) {
 // checkAction checks the parsed arguments provided for an action and if it can be used based on definitions set.
 // If an action has a check function defined, this will be called and provided the parsed arguments.
 func checkAction() {
+	checkAppleCall(currentAction.identifier, currentAction.arguments)
 	if len(currentAction.definition.parameters) > 0 {
 		checkRequiredArgs()
 	}
@@ -670,6 +683,9 @@ func checkInfiniteArgs(startIdx int) {
 		if i < startIdx {
 			continue
 		}
+		if arg.valueType == Nil && !currentAction.definition.parameters[startIdx].optional {
+			parserError("Missing required repeated argument")
+		}
 		parameter := &currentAction.definition.parameters[startIdx]
 		// Canonical V2 references already carry the complete producer identity.
 		// Repeated text inputs use the same descriptor-capable token serializer
@@ -691,7 +707,10 @@ func checkRequiredArgs() {
 			checkInfiniteArgs(i)
 			continue
 		}
-		if len(currentAction.arguments) <= i && !param.optional && param.defaultValue == nil {
+		if implicitBookMode(currentAction.identifier, currentAction.arguments) && param.key == "mode" {
+			continue
+		}
+		if !param.optional && param.defaultValue == nil && (len(currentAction.arguments) <= i || currentAction.arguments[i].valueType == Nil) {
 			var argIndex = i + 1
 			var suffix string
 			switch argIndex {
@@ -1059,6 +1078,10 @@ func getArgValue(argument actionArgument) any {
 
 // checkArg checks to ensure the collected argument for the current action is valid.
 func checkArg(param *parameterDefinition, argument *actionArgument) {
+	// Reject scalar literals before Legacy can lift them into references.
+	if currentAction.identifier == "setBackgroundSoundsTimer" && (param.key == "duration" || param.key == "endInterval") {
+		checkTimerReference(*argument)
+	}
 	checkTrelloReferenceArgument(*param, *argument)
 	checkEvernoteReferenceArgument(*param, *argument)
 	checkWordPressReferenceArgument(*param, *argument)
@@ -1505,8 +1528,16 @@ func collectDefinedAction() {
 	lineRef.replaceLines()
 
 	var emittedKeys []string
-	if identifier == "calculate" {
+	switch identifier {
+	case "calculate":
 		emittedKeys = []string{"WFMathOperand"}
+	case "makeGIF":
+		// Both switches depend on the presence of later arguments.
+		delete(setParams, "WFMakeGIFActionLoopEnabled")
+		delete(setParams, "WFMakeGIFActionAutoSize")
+		emittedKeys = []string{"WFMakeGIFActionLoopEnabled", "WFMakeGIFActionAutoSize"}
+	case "findMessage", "findConversation", "getAlarms":
+		emittedKeys = []string{"WFCompoundType", "WFContentItemLimitEnabled"}
 	}
 
 	actions[identifier] = &actionDefinition{

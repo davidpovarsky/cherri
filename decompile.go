@@ -2683,7 +2683,10 @@ func isActionRepresentable(action *ShortcutAction, def *actionDefinition) bool {
 					}
 				}
 			}
-			// Boolean parameter cannot accept non-boolean types (e.g. string enum like "No Alert")
+			// Only the two registered alert strings have a Boolean inverse.
+			if _, mapped := appleAlertSource(action.WFWorkflowActionIdentifier, param.key, val); mapped {
+				continue
+			}
 			if param.validType == Bool && val != nil {
 				if _, isBool := val.(bool); !isBool {
 					if !isReferenceValue(val) {
@@ -2934,6 +2937,14 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 		}
 		if argValue == "" {
 			if value, found := action.WFWorkflowActionParameters[param.key]; found {
+				if param.key == "mode" && value == "specific" && action.WFWorkflowActionParameters["target"] != nil &&
+					(action.WFWorkflowActionIdentifier == "com.apple.iBooksX.OpenBookIntent" || action.WFWorkflowActionIdentifier == "com.apple.iBooksX.PlayAudiobookIntent") {
+					// Target-only legacy calls emit specific automatically.
+					continue
+				}
+				if enabled, mapped := appleAlertSource(action.WFWorkflowActionIdentifier, param.key, value); mapped {
+					value = enabled
+				}
 				if source, exactView := appleSafariViewSourceValue(action.WFWorkflowActionIdentifier, param.key, value); exactView {
 					value = source
 				}
@@ -3023,13 +3034,11 @@ func decompActionArguments(actionCallCode *strings.Builder, matchedAction *actio
 					}
 				}
 				if hasLaterProvided {
-					if param.optional && param.defaultValue == nil && isAppleFreeformEnumParameter(action.WFWorkflowActionIdentifier, param.key) {
-						// A missing Freeform option stays absent even before a later required field.
-						argValue = "nil"
-					} else if param.defaultValue != nil || param.enum != "" {
+					// A positional gap is absence, even when the catalog
+					// documents a default or the first case of an enum.
+					argValue = "nil"
+					if !param.optional && param.defaultValue == nil {
 						argValue = makeDefaultValue(param)
-					} else {
-						argValue = "nil"
 					}
 				} else if !param.optional && param.defaultValue == nil {
 					argValue = makeDefaultValue(param)
