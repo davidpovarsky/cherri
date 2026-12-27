@@ -53,9 +53,13 @@ permissions and trigger installation on the target. Editors can use `cherri lsp 
 
 ## Text, files and dates
 
+Use `saveFile(summary)` to choose the destination at run time. Set
+`selectMultiple: true` to loop over files, folders, photos or contacts.
+
 ```one
-const files = selectFile(selectMultiple: true)
-quickLook(files)
+for file in selectFile(selectMultiple: true) {
+    quickLook(file)
+}
 ```
 
 ```one
@@ -140,9 +144,19 @@ shortcut "Low battery" {
 showNotification("Time to charge")
 ```
 
+```one
+shortcut "Evening" {
+    trigger timeOfDay(event: .time, time: "21:00")
+}
+showNotification("Plan tomorrow")
+```
+
 Put imports first, then the optional shortcut header, Text setup questions,
 definitions and statements. Import a workspace-relative file using
 `import "lib.cherri" as lib`. Qualify exported functions with `lib.`.
+
+When converting an older Shortcut, check the caller’s result. A final display
+can leave One without a return value. Write `output(value)` if the caller needs it.
 
 ## Common repairs
 

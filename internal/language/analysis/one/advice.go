@@ -8,6 +8,7 @@ import (
 	"unicode"
 
 	"github.com/electrikmilk/cherri/internal/language/schema"
+	"github.com/electrikmilk/cherri/internal/language/source"
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
@@ -329,7 +330,7 @@ func (p *Program) explain(x *s.Call, r *Call) {
 		return
 	}
 	d, ok := cause.(s.Diagnostic)
-	if !ok || strings.Contains(d.Message, "\nTry ") || strings.Contains(d.Message, "No verified equivalent") {
+	if !ok || p.validating || strings.Contains(d.Message, "\nTry ") || strings.Contains(d.Message, "No verified equivalent") {
 		panic(cause)
 	}
 	if d.Code == "E_ONE_CALL" || d.Code == "E_ONE_PRINT" {
@@ -354,8 +355,28 @@ func (p *Program) explain(x *s.Call, r *Call) {
 			d.Message += fmt.Sprintf(" Related actions include %s.", strings.Join(names, ", "))
 		}
 	}
-	if hint := p.suggestion(x, r, d); hint != "" {
+	if hint := p.suggestion(x, r, d); hint != "" && hint != p.sourceText(x) && p.validRepair(x, hint) {
 		d.Message += "\nTry " + hint
 	}
 	panic(d)
+}
+
+// Check the replacement in its own lexical context, once, without producing
+// another suggestion while checking a diagnostic.
+func (p *Program) validRepair(x *s.Call, hint string) bool {
+	for _, m := range p.Modules {
+		f := m.Tree.File
+		if x.Span.Document != f.ID {
+			continue
+		}
+		content := f.Content[:x.Span.Start.ByteOffset] + hint + f.Content[x.Span.End.ByteOffset:]
+		tree := s.Parse(source.NewFile(f.ID, f.URI, f.Version, content))
+		q := checkProgram(tree, true)
+		if len(q.Diagnostics) == 0 {
+			return true
+		}
+		issue := q.Diagnostics[0]
+		return issue.Span.Document == f.ID && issue.Span.Start.ByteOffset >= x.Span.Start.ByteOffset+len(hint)
+	}
+	return false
 }

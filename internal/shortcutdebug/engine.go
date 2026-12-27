@@ -43,12 +43,14 @@ const (
 )
 
 type frame struct {
-	vars    map[string][]Value
-	outputs map[string][]Value
-	input   []Value
-	loops   []loopState
-	last    []Value
-	depth   int
+	listResults, listVars map[string]bool
+	lastList, fieldList   bool
+	vars                  map[string][]Value
+	outputs               map[string][]Value
+	input                 []Value
+	loops                 []loopState
+	last                  []Value
+	depth                 int
 }
 
 type loopState struct {
@@ -72,6 +74,7 @@ type decision struct {
 }
 
 type engine struct {
+	outputList bool
 	comparison *conversionTrace
 
 	program   *program
@@ -184,7 +187,9 @@ func (e *engine) run() error {
 	}
 	var state, _ = e.runNodes(e.program.nodes, root)
 	if e.output == nil && state == signalNone {
-		e.output, e.lastOnly = root.last, true
+		// Empty implicit pass-through (e.g. Split Text with no lines)
+		// is no output on Apple. An explicit Output retains its producer shape.
+		e.output, e.lastOnly, e.outputList = root.last, true, root.lastList && len(root.last) > 0
 	}
 	return nil
 }
@@ -213,6 +218,7 @@ func (e *engine) runNodes(nodes []node, f *frame) (signal, []Value) {
 		e.current, e.note, e.source = current.action, "", sourceSimulated
 		e.executed[current.action.Index] = true
 		if len(current.branches) == 0 {
+			f.fieldList = false
 			var output, err = e.perform(current.action, f)
 			e.current = current.action
 			if err == nil || errors.Is(err, errStop) {
@@ -234,11 +240,13 @@ func (e *engine) runNodes(nodes []node, f *frame) (signal, []Value) {
 			e.finish(current.action, output, f)
 			continue
 		}
+		f.lastList = false
 		var state, output = e.runBlock(current, f)
 		if state != signalNone {
 			return state, output
 		}
 		e.executed[current.end.Index] = true
+		f.saveShape(current.end, f.lastList || strings.HasPrefix(current.action.short(), "repeat."))
 		if id := current.end.text("UUID"); id != "" {
 			f.outputs[id] = output
 		}
@@ -248,6 +256,7 @@ func (e *engine) runNodes(nodes []node, f *frame) (signal, []Value) {
 }
 
 func (e *engine) finish(action Action, output []Value, f *frame) {
+	f.actionShape(action, output)
 	if id := action.text("UUID"); id != "" {
 		f.outputs[id] = output
 	}
@@ -266,7 +275,10 @@ func (e *engine) record(action Action, output []Value, f *frame) {
 	case "nothing", "comment":
 		return
 	}
-	var text = preview(output)
+	text, kind := preview(output), kindOf(output)
+	if action.short() == "output" {
+		text, kind = describeOutput(output, f.listInput(action.Params["WFOutput"]))
+	}
 	if step := e.stepByID[action.Index]; step != nil {
 		step.Times = max(step.Times, 1) + 1
 		if len(step.Further) < 4 && (text != step.Out || len(step.Further) > 0) {
@@ -275,14 +287,14 @@ func (e *engine) record(action Action, output []Value, f *frame) {
 		return
 	}
 	var step = &Step{Action: action.Index, Do: e.describe(action), Name: action.name(), In: e.inputs(action, f),
-		Out: text, Type: kindOf(output), Source: e.source, Note: e.note}
+		Out: text, Type: kind, Source: e.source, Note: e.note}
 	e.stepByID[action.Index] = step
 	e.steps = append(e.steps, step)
 }
 
 func (e *engine) describe(action Action) string {
 	if e.catalog != nil {
-		if name := e.catalog.Name(action.Identifier); name != "" {
+		if name, _ := e.variant(action); name != "" {
 			return name
 		}
 	}

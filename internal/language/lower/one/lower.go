@@ -332,7 +332,7 @@ func (l *lowerer) expr(n s.Node) val {
 		switch x.Op.Text {
 		case "??":
 			left := l.expr(x.Left)
-			if left.Kind == b.ValNil || left.Kind == b.ValString && left.StrVal == "" {
+			if left.Kind == b.ValList && len(left.ListVal) == 0 || left.Kind == b.ValDict && len(left.DictVal) == 0 || left.Kind == b.ValNil || left.Kind == b.ValString && left.StrVal == "" {
 				return l.expr(x.Right)
 			}
 			if left.Kind == b.ValString || left.Kind == b.ValBool || left.Kind == b.ValInt || left.Kind == b.ValFloat {
@@ -343,7 +343,7 @@ func (l *lowerer) expr(n s.Node) val {
 				if t.Shape == "" {
 					l.fail(x.Left, "Convert the opaque value before testing emptiness with ??.")
 				}
-				t.Name = t.Shape
+				t.Name = t.PayloadName()
 			}
 			if left.Ref != nil && l.nonemptyText[left.Ref.ProducerID] || !t.Optional && (!container(t) || t.Nonempty) {
 				return left
@@ -411,7 +411,11 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 			if i+1 < len(body) && l.fuse(x, body[i+1]) {
 				continue
 			}
-			v := l.capture(l.expr(x.Value))
+			v := l.expr(x.Value)
+			// Keep a pure empty literal lazy only for a sole fallback read.
+			if !l.emptyFallback(x) {
+				v = l.capture(v)
+			}
 			if x.Kind.Text == "var" {
 				if l.Types[x].Optional && l.Types[x].Name != "List" && !scalarSlot(l.Types[x].Name) {
 					l.fail(x.Name, "Use a scalar optional here. Collection slots need a separate presence discriminator.")

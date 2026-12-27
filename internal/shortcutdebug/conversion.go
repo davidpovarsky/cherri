@@ -125,7 +125,7 @@ func CompareSimulation(before, after []byte, catalog Catalog, scenarios []Scenar
 				result.Reason = "prompts or displays differ"
 			case !reflect.DeepEqual(x.comparison.effects, y.comparison.effects):
 				result.Reason = "effects, their inputs or their order differ"
-			case !reflect.DeepEqual(x.output, y.output):
+			case x.outputList != y.outputList || !reflect.DeepEqual(x.output, y.output):
 				result.Reason = "typed output differs"
 			case !slices.Equal(x.comparison.choices, y.comparison.choices):
 				result.Reason = "branch choices differ"

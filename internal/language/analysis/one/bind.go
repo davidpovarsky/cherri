@@ -35,6 +35,7 @@ type Call struct {
 	Slots  []int // source order -> parameter index
 }
 type Program struct {
+	validating       bool
 	DeclarationTypes map[s.Token]Type
 
 	Catalog     *schema.OneCatalog
@@ -120,7 +121,10 @@ func valid(t s.Token) {
 }
 
 func Bind(tree *s.Program) (p *Program) {
-	p = &Program{Registry: schema.DefaultRegistry(), Calls: map[*s.Call]*Call{}, Owner: map[*s.Definition]*Module{}, Symbols: map[s.Node]s.Token{}, Literals: map[s.Node]any{}}
+	return bindTree(tree, false)
+}
+func bindTree(tree *s.Program, validating bool) (p *Program) {
+	p = &Program{validating: validating, Registry: schema.DefaultRegistry(), Calls: map[*s.Call]*Call{}, Owner: map[*s.Definition]*Module{}, Symbols: map[s.Node]s.Token{}, Literals: map[s.Node]any{}}
 	defer p.catch()
 	p.Catalog = schema.DefaultOneCatalog()
 	if len(tree.Diagnostics) > 0 {

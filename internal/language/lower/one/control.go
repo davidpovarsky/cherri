@@ -117,7 +117,7 @@ func container(t a.Type) bool {
 }
 
 func (l *lowerer) nonempty(v val, t a.Type) condition {
-	switch t.Name {
+	switch t.PayloadName() {
 	case "Text":
 		v = l.material(v)
 		if t.Optional {

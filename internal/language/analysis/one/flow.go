@@ -25,7 +25,11 @@ type check struct {
 }
 
 func Check(tree *s.Program) (p *Program) {
-	p = Bind(tree)
+	return checkProgram(tree, false)
+}
+
+func checkProgram(tree *s.Program, validating bool) (p *Program) {
+	p = bindTree(tree, validating)
 	if len(p.Diagnostics) > 0 {
 		return
 	}
@@ -37,7 +41,7 @@ func Check(tree *s.Program) (p *Program) {
 	p.Metadata = map[string]any{}
 	c := &check{Program: p, vars: map[s.Token]Type{{Text: "ShortcutInput"}: typ("AnyContent").Maybe()}, mutable: map[s.Token]bool{}, present: map[s.Token]bool{}, bounded: map[s.Token]s.Token{}, direct: map[s.Node]bool{}, uses: map[s.Token]int{}, names: map[string]bool{}}
 	p.DeclarationTypes = c.vars
-	for _, v := range strings.Fields("Text Number Bool Date Color Quantity JSON AnyContent Image File URL Contact CalendarEvent") {
+	for _, v := range strings.Fields("Text Number Bool Date Color Quantity JSON AnyContent Image File Folder URL Contact CalendarEvent") {
 		c.names[v] = true
 	}
 	for _, a := range p.Registry.AllActions() {
@@ -111,6 +115,9 @@ func Check(tree *s.Program) (p *Program) {
 						}
 						params, e := schema.BuildNativeTriggerParameters(t.Name.Text, args)
 						if e != nil {
+							if t.Name.Text == "time" || t.Name.Text == "timeOfDay" {
+								fail(t, "TRIGGER", `%v. Try trigger timeOfDay(event: .time, time: "21:00")`, e)
+							}
 							for _, a := range t.Args {
 								if strings.Contains(e.Error(), a.Label.Text) {
 									fail(a.Label, "TRIGGER", "Check the trigger field. %v", e)
@@ -192,6 +199,21 @@ func constant(n s.Node) any {
 }
 
 func forget(t Type) Type {
+	t.Rows = nil
+	if t.Elem != nil {
+		el := forget(*t.Elem)
+		t.Elem = &el
+	}
+	if t.Fields != nil {
+		if t.Name == "Map" {
+			t.Fields = nil
+		} else {
+			t.Fields = maps.Clone(t.Fields)
+			for k, v := range t.Fields {
+				t.Fields[k] = forget(v)
+			}
+		}
+	}
 	t.Length = -1
 	t.Nonempty = false
 	t.Unit = ""
@@ -445,6 +467,7 @@ func (c *check) seq(body []s.Node) bool {
 					}
 				}
 				w.Length = v.Length
+				w.Rows = v.Rows
 				w.Nonempty = v.Nonempty
 				w.Unit = v.Unit
 				v = w
@@ -469,7 +492,7 @@ func (c *check) seq(body []s.Node) bool {
 					fail(x.Value, "CONTROL", "Capture the control result before updating.")
 				}
 			}
-			c.expr(x.Value, t)
+			c.expr(x.Value, forget(t))
 			if (x.Op.Text == "/=" || x.Op.Text == "%=") && c.Literals[x.Value] == float64(0) && !c.dead {
 				fail(x.Value, "ZERO", "Use a nonzero divisor.")
 			}

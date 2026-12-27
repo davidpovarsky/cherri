@@ -185,6 +185,10 @@ Action names are ordinary identifiers. Write the camelCase form of a familiar ti
 
 If the shared primary changed, an explicit new primary label can disambiguate an older positional call. Formatting `matchText(pattern, text: subject)` must keep the pattern expression first and label it. Explicitly labeled forms can preserve this order. The formatter normalizes resolved catalog spellings without moving argument expressions. Use `schema.NewOneCatalog(schema.DefaultRegistry()).Lookup(name)` to inspect canonical slots and synonyms. A call diagnostic suggests a complete canonical call when a target is known. Related names are suggestions only. Never substitute an unrelated action.
 
+For `selectFile`, `selectFolder`, `selectPhotos` and `selectContact`, the item types are File, Folder, Image and Contact respectively. With a statically known `selectMultiple: true` the result is a List of that item type. False or omission selects one item. A dynamic switch provides no proof of multiplicity. Apple verification is pending for zero, one and several selections and cancellation.
+
+Omitting the destination in `saveFile(content)` prompts at run time. Supply `to` for a named path. QR foreground and background take native Color values.
+
 Require verified signatures for splitText → List<Text>, matchText → list of matches, getLastItem → element for proven nonempty lists and optional otherwise, and getDictionary as above. show accepts present displayable values directly. Reject bare print in favor of an explicit physical printing action. Respect privacy and effects. No implicit model routing.
 
 Functions are top-level, monomorphic and statically resolved. First parameter primary. Types required for parameters, result omitted for Void. Defaults are side-effect-free constant literals, enum members, containers or constructors, checked at declaration. T? alone does not permit omission. An explicit none never takes a default. Parameters are immutable. Reject capture, recursion after linking, overloading and indirect invocation. Require compatible return on all normal paths for non-Void. Bare return and fallthrough only for Void. No top-level return.
@@ -215,7 +219,7 @@ A header name must be a nonempty constant string. Without a header use the file 
 | noInput | Exactly one of askFor(.text) with an allowed content class, stopWith("message"), or clipboard(). Header constructors only |
 | nativeClientVersion | Exact validated client string for a compatible target, never a numeric platform version |
 
-Encode complete noInput parameters. ShortcutInput is optional AnyContent unless the contract guarantees a narrower producer. Ask(prompt) samples one Text prompt per occurrence with result inferred from slot or annotation. Setup requires a constant Text prompt and optional compatible constant default. Bind exactly once directly to a compatible action slot in source and graph. No interpolation, reuse, indirect passing or inlining duplication. Verify key, type and action index after optimization. The current import codec supports Text only. Battery triggers accept `event: .below` and `event: .above` for the corresponding threshold comparisons.
+Encode complete noInput parameters. ShortcutInput is optional AnyContent unless the contract guarantees a narrower producer. Ask(prompt) samples one Text prompt per occurrence with result inferred from slot or annotation. Setup requires a constant Text prompt and optional compatible constant default. Bind exactly once directly to a compatible action slot in source and graph. No interpolation, reuse, indirect passing or inlining duplication. Verify key, type and action index after optimization. The current import codec supports Text only. For a clock trigger use `trigger timeOfDay(event: .time, time: "21:00")`. Battery triggers accept `event: .below` and `event: .above` for the corresponding threshold comparisons.
 
 Triggers take named constants only. Check family, selectors, dependencies, ranges, authorization prerequisites and scope. Preserve supplied UUIDs, generate a stable unique ID per other occurrence in provenance. Reject duplicates. Named 20 encodes 20. Never reinterpret an old 19.99 without evidence. Test installation and firing separately.
 
@@ -249,6 +253,8 @@ Exact escapes keep opaque payloads and provenance separate from ordinary maps.
 - An unknown but structurally valid import can be archived and re-exported exactly. It cannot become a verified executable or be auto-run until the target contract is known. Semantic import is explicitly requested, marked non-exact and checked as authored source. Never use a native escape to suppress an authored error.
 
 ## Failure, size and proof obligations
+
+Use a fixed position’s own row facts for a literal list. Across alternatives or a dynamic selection, retain only guarantees common to every possible producer, recursively through fields and rows. Preserve row boundaries at every depth. A known JSON text, list or object shape supports both empty and ?? without display conversion. An unused empty collection literal on the left of ?? needs no storage. Preserve effects and evaluate a fallback only when selected.
 
 Current native boundaries require a diagnostic for JSON null, opaque emptiness without a proved shape, optional lists where presence cannot be distinguished from emptiness and nested list transport that would expose internal row wrappers. Project a typed row before passing it across such a boundary.
 

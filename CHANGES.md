@@ -1,5 +1,36 @@
 # Changes
 
+## 2026-12-27 — One collection proofs, source slots and simulation
+
+- Nested joins kept the first row’s length and keys. Intersect facts through
+  elements and fields, forget mutable proofs and project a fixed position’s
+  own row. Preserve each list boundary when boxing rows. Guard unknown reads
+  and diagnose known invalid positions even in a fallback. A pure, single-use
+  empty literal needs no storage before ??, but keep effects and final Nothing.
+- Classic conversion confused positional slots and setter modes. Bind the
+  loaded 3.0 order before projecting the One primary. Preserve travel start,
+  avoidance flags and three-argument removal. Keep explicit Set distinct.
+  Keep Dropbox’s direct-path picker flag when projecting a fixed parameter
+  into an optional slot. Refuse options with no corresponding target parameter.
+- Preserve linked dictionary field codecs and V2 Boolean literal text. Keep
+  numeric Bool transport unchanged. Classic fallthrough now warns about a
+  possible change to the caller’s result without adding an implicit return.
+  Preserve blank missing reads in converted code without inserting exits or
+  relaxing optional checks for authored One.
+- Debug used cardinality for output shape and guessed variants by name.
+  Carry list provenance through forwarding, including zero and one item.
+  Match fixed parameters in stable order for both action names and types.
+  Preserve legacy camelCase mock targets for native short identifiers and
+  the empty implicit Split Text result. Allow cancellation scenarios on
+  native file, folder, photo and contact pickers.
+- Refine those picker results for constant multi-select in the One view
+  only. Share proved JSON shapes between empty and ??. Pass native QR
+  color dictionaries through their declared slots. Keep unknown shapes
+  unproven and require constant color channels in range.
+- Document the save prompt without losing named-path validation. Check call
+  repairs in context, suppress failing advice and give a valid clock trigger.
+  Keep editor and CLI diagnostics aligned. Update the spec and tested guide.
+
 ## 2026-12-27 — Join One authoring, editor and conversion
 
 - Spaced display titles competed with identifiers and operators. Remove title
