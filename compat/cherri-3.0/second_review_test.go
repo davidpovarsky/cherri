@@ -226,10 +226,27 @@ func TestFinderFilterRoundTrip(t *testing.T) {
 	const src = `findMessage("cat")
 findConversation("cat")
 findMessage("Library", {"compound":"any","predicates":[{"property":"subject","operator":99,"value":"cat"}]})
+findConversation("Library", {"compound":"all","displayName":"A","dateLastActive":"B"})
+findMessage("Library", {"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"0","Value":{"WFActionParameterFilterPrefix":1,"WFActionParameterFilterTemplates":[{"Property":"subject"},{"Property":"body"}]}})
+findConversation("Library", {"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"1","Value":{"WFActionParameterFilterPrefix":1,"WFActionParameterFilterTemplates":[{"Property":"displayName"},{"Property":"dateLastActive"}]}})
+findConversation("Library", {"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"0","Value":{"WFActionParameterFilterPrefix":1,"WFActionParameterFilterTemplates":[{"Property":"displayName"},{"Property":"dateLastActive"}]}})
+findMessage("Library", {"WFSerializationType":"WFContentPredicateTableTemplate","WFCompoundType":"1","Value":{"WFActionParameterFilterPrefix":1,"WFActionParameterFilterTemplates":[{"Property":"subject"},{"Property":"body"}]}})
 `
 	var before, after = compiledActions(t, src), recompiledActions(t, src)
-	if len(before) != 3 || !reflect.DeepEqual(before, after) {
+	if len(before) != 8 || !reflect.DeepEqual(before, after) {
 		t.Fatalf("search changed on import: %#v -> %#v", before, after)
+	}
+	for i, mode := range []string{"0", "1"} {
+		generated := paramsOf(before[2+i])
+		if _, exists := generated["WFContentItemFilter"].(plistMap)["WFCompoundType"]; exists || generated["WFCompoundType"] != mode {
+			t.Fatal(generated)
+		}
+		for _, index := range []int{4 + i, 6 + i} {
+			raw := paramsOf(before[index])
+			if raw["WFContentItemFilter"].(plistMap)["WFCompoundType"] != mode || raw["WFCompoundType"] != mode {
+				t.Fatal(raw)
+			}
+		}
 	}
 }
 

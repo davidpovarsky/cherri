@@ -1899,7 +1899,7 @@ func decompActionArguments(actionCallCode *strings.Builder, name string, matched
 	var arguments []string
 	var writtenCount int
 	for _, param := range matchedAction.parameters {
-		var argValue = decompArgumentValue(param, action)
+		var argValue = decompArgumentValue(name, param, action)
 		if argValue != "" || !param.optional {
 			writtenCount = len(arguments) + 1
 		}
@@ -1924,7 +1924,7 @@ func decompActionArguments(actionCallCode *strings.Builder, name string, matched
 
 // decompArgumentValue returns the argument the action's parameters hold for param, or an empty string if they
 // hold none.
-func decompArgumentValue(param parameterDefinition, action *ShortcutAction) string {
+func decompArgumentValue(name string, param parameterDefinition, action *ShortcutAction) string {
 	// The optional PDF mode is a Boolean in source, but the writer
 	// stores a named mode instead of a parameter with the same key.
 	if action.WFWorkflowActionIdentifier == "is.workflow.actions.gettextfrompdf" && param.name == "richText" {
@@ -1956,11 +1956,16 @@ func decompArgumentValue(param parameterDefinition, action *ShortcutAction) stri
 
 	if param.key == "WFContentItemFilter" {
 		if filter, ok := value.(map[string]any); ok && filter["WFSerializationType"] == "WFContentPredicateTableTemplate" {
-			var exact = maps.Clone(filter)
-			if compound, exists := action.WFWorkflowActionParameters["WFCompoundType"]; exists {
-				exact["WFCompoundType"] = compound
+			// A serialized filter owns its exact fields. A separate compound mode
+			// belongs to the finder expression, never to the serialized table.
+			_, embedded := filter["WFCompoundType"]
+			if mode, ok := action.WFWorkflowActionParameters["WFCompoundType"]; ok && !embedded && appleEntityFinder(name) {
+				body, _ := filter["Value"].(map[string]any)
+				if predicates, ok := body["WFActionParameterFilterTemplates"].([]any); ok {
+					return decompNativeFilter(map[string]any{"compound": mode, "predicates": predicates})
+				}
 			}
-			return decompNativeFilter(exact)
+			return decompNativeFilter(filter)
 		}
 	}
 	var argValue = decompValue(value)

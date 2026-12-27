@@ -363,3 +363,76 @@ func TestFinderSetupQuestionTarget(t *testing.T) {
 		}
 	}
 }
+
+func TestSharedFinderRawPredicate(t *testing.T) {
+	for _, mode := range []string{"legacy", "v2"} {
+		for _, name := range []string{"findMessage", "findConversation"} {
+			t.Run(mode+"/"+name, func(t *testing.T) {
+				props := []string{"subject", "body"}
+				id := "com.apple.MobileSMS.MessageEntity"
+				if name == "findConversation" {
+					props = []string{"displayName", "dateLastActive"}
+					id = "com.apple.MobileSMS.ConversationEntity"
+				}
+				compile := func(src string) []byte {
+					t.Helper()
+					r := compileForMobileMode(src, "RawFilter", mode, false)
+					if !r.OK {
+						t.Fatalf("%v\n%s", r.Error, src)
+					}
+					data, err := base64.StdEncoding.DecodeString(r.PlistBase64)
+					if err != nil {
+						t.Fatal(err)
+					}
+					return data
+				}
+				for _, compound := range []string{"0", "1"} {
+					filter := map[string]any{
+						"WFSerializationType": "WFContentPredicateTableTemplate",
+						"WFCompoundType":      compound,
+						"Value": map[string]any{
+							"WFActionParameterFilterPrefix": uint64(1),
+							"WFActionParameterFilterTemplates": []any{
+								map[string]any{"Property": props[0]}, map[string]any{"Property": props[1]},
+							},
+						},
+					}
+					raw, err := json.Marshal(filter)
+					if err != nil {
+						t.Fatal(err)
+					}
+					check := func(data []byte) any {
+						t.Helper()
+						var w struct{ WFWorkflowActions []map[string]any }
+						if _, err := plist.Unmarshal(data, &w); err != nil || len(w.WFWorkflowActions) == 0 {
+							t.Fatalf("expected one finder: %v %v", err, w)
+						}
+						if len(w.WFWorkflowActions) > 1 && (mode != "v2" || len(w.WFWorkflowActions) != 2 || w.WFWorkflowActions[1]["WFWorkflowActionIdentifier"] != "is.workflow.actions.nothing") {
+							t.Fatal(w)
+						}
+						params := w.WFWorkflowActions[0]["WFWorkflowActionParameters"].(map[string]any)
+						got, err := json.Marshal(params["WFContentItemFilter"])
+						if err != nil || w.WFWorkflowActions[0]["WFWorkflowActionIdentifier"] != id ||
+							params["WFCompoundType"] != compound || string(got) != string(raw) {
+							t.Fatalf("expected %v with sibling %s, got %v", filter, compound, params)
+						}
+						return params["WFContentItemFilter"]
+					}
+					header, label := "#include 'actions/sharing'\n", ""
+					if mode == "v2" {
+						header, label = "", "filter: "
+					}
+					data := compile(fmt.Sprintf("%s%s(\"Library\", %s%s)\n", header, name, label, raw))
+					before := check(data)
+					imported := decompileForMobileWithOptions(data, "RawFilter", mode, "semantic")
+					if !imported.OK {
+						t.Fatal(imported.Error)
+					}
+					if after := check(compile(imported.Source)); !reflect.DeepEqual(before, after) {
+						t.Fatalf("predicate changed on import: %#v -> %#v\n%s", before, after, imported.Source)
+					}
+				}
+			})
+		}
+	}
+}

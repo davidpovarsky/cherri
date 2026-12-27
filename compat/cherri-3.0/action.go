@@ -256,12 +256,6 @@ func getActionParameters(arguments []actionArgument) map[string]any {
 			return params
 		}
 		makeActionParams(arguments, params)
-		// The exact-filter carrier transports compound mode as a sibling.
-		if filter, ok := params["WFContentItemFilter"].(map[string]any); ok && filter["WFCompoundType"] != nil {
-			filter = maps.Clone(filter)
-			delete(filter, "WFCompoundType")
-			params["WFContentItemFilter"] = filter
-		}
 	}
 
 	return params
