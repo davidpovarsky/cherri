@@ -12,8 +12,12 @@ import (
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
+const MaxPosition = 9007199254740991
+
 // Shape and exact length are producer facts. A mutable slot loses both on a write.
 type Type struct {
+	Shape      string          // Concrete producer before erasure into JSON, a union or AnyContent.
+	Supplied   bool            // Optional injection of a known present payload.
 	Guaranteed map[string]bool // Literal decoder keys, independent of the open map type.
 	Nonempty   bool
 	Unit       string
@@ -143,6 +147,10 @@ func join(n s.Node, a, b, w Type) Type {
 	}
 	expect(n, a.Present(), b.Present())
 	a.Guaranteed = nil
+	if a.Shape != b.Shape {
+		a.Shape = ""
+	}
+	a.Supplied = a.Supplied && b.Supplied
 	a.Optional = a.Optional || b.Optional
 	a.Nonempty = a.Nonempty && b.Nonempty
 	if a.Length != b.Length {
@@ -239,8 +247,8 @@ func (c *check) numeric(n s.Node, text string) float64 {
 }
 
 func (c *check) position(n s.Node, length int, min float64) {
-	if v, ok := c.Literals[n].(float64); ok && !c.dead && (v < min || v != math.Trunc(v) || length >= 0 && v > float64(length)) {
-		fail(n, "POSITION", "Use a whole number from %g within the known length.", min)
+	if v, ok := c.Literals[n].(float64); ok && !c.dead && (v > MaxPosition || v < min || v != math.Trunc(v) || length >= 0 && v > float64(length)) {
+		fail(n, "POSITION", "Use a whole number from %g through 9007199254740991 within the known length.", min)
 	}
 }
 
@@ -262,6 +270,9 @@ func (c *check) index(n, base, key s.Node, t Type) Type {
 	}
 	c.expr(key, typ("Text"))
 	if t.Name == "Map" {
+		if key, ok := c.Literals[key].(string); ok && t.Guaranteed[key] {
+			return t.Fields[key].Maybe()
+		}
 		if t.Elem.Optional {
 			fail(n, "OPTIONAL", "Use a present map element type.")
 		}
@@ -323,6 +334,9 @@ func (c *check) mapType(x *s.Map, w Type) Type {
 
 func (c *check) expr(n s.Node, w Type) Type {
 	t := c.infer(n, w)
+	if t.Name == "List" && t.Elem != nil && t.Elem.Name == "List" && !c.direct[n] && (w.Name == "AnyContent" || w.Name == "Union" || w.Name == "JSON") {
+		fail(n, "UNAVAILABLE", "Nested lists cannot be erased losslessly. Project a typed row first.")
+	}
 	if t.Name == "Void" {
 		fail(n, "VOID", "Use an effect as a statement.")
 	}
@@ -442,6 +456,9 @@ func (c *check) infer(n s.Node, w Type) Type {
 		}
 		for _, v := range x.Elements {
 			a := c.expr(v, el)
+			if (a.Name == "List" || a.Shape == "List") && el.Name != "" && el.Name != "List" {
+				fail(v, "UNAVAILABLE", "Nested lists need typed rows. Project a row before erasing its type.")
+			}
 			if el.Name == "" {
 				el = a
 			} else if w.Name == "" {
@@ -469,15 +486,36 @@ func (c *check) copy(n, from s.Node) {
 	}
 }
 
+func needsContext(n s.Node) bool {
+	switch v := n.(type) {
+	case s.Token:
+		return v.Kind == "none"
+	case *s.List:
+		return len(v.Elements) == 0
+	case *s.Map:
+		return len(v.Pairs) == 0
+	case *s.Group:
+		return needsContext(v.Value)
+	case *s.EnumValue:
+		return true
+	}
+	return false
+}
+func fallbackContext(w Type, n s.Node) Type {
+	if w.Name == "AnyContent" && !needsContext(n) {
+		return Type{}
+	}
+	return w
+}
 func (c *check) binary(x *s.Binary, w Type) Type {
 	op := x.Op.Text
 	if op == "??" {
 		var a, b Type
-		if tok, ok := x.Left.(s.Token); ok && tok.Kind == "none" {
-			b = c.expr(x.Right, w)
+		if needsContext(x.Left) {
+			b = c.expr(x.Right, fallbackContext(w, x.Right))
 			a = c.expr(x.Left, b.Maybe())
 		} else {
-			hint := w
+			hint := fallbackContext(w, x.Left)
 			if hint.Name != "" {
 				hint.Optional = true
 			}
@@ -492,7 +530,16 @@ func (c *check) binary(x *s.Binary, w Type) Type {
 		if b.Optional {
 			fail(x.Right, "OPTIONAL", "Supply a present fallback.")
 		}
-		return join(x, a.Present(), b, Type{})
+		target := a.Present()
+		if target.Name == "List" || target.Name == "Map" || target.Name == "Record" {
+			target.Length = -1
+		}
+		target.Nonempty = false
+		target.Guaranteed = nil
+		if target.Shape != b.Shape {
+			target.Shape = ""
+		}
+		return target
 	}
 	if op == "&&" || op == "||" {
 		c.expr(x.Left, typ("Bool"))

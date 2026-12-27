@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/electrikmilk/args-parser"
+	oneanalysis "github.com/electrikmilk/cherri/internal/language/analysis/one"
 	"github.com/electrikmilk/cherri/internal/language/edition"
 	"github.com/electrikmilk/cherri/internal/language/service"
 	"github.com/electrikmilk/cherri/internal/language/source"
@@ -299,7 +300,7 @@ func (r editionRequest) runOne() error {
 		fmt.Println("Unsigned Shortcut written to", out)
 		return nil
 	case "format", "fmt":
-		text, err := one.Format(tree)
+		text, err := oneanalysis.Format(tree)
 		if err != nil {
 			return err
 		}

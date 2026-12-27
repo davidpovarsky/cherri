@@ -93,10 +93,20 @@ func Check(tree *s.Program) (p *Program) {
 						args := map[string]any{}
 						for _, a := range t.Args {
 							k := a.Label.Text
+							val := constant(a.Value)
+							if t.Name.Text == "battery" && k == "event" {
+								k = "comparison"
+								switch val {
+								case "below":
+									val = "falls_below"
+								case "above":
+									val = "rises_above"
+								}
+							}
 							if k == "" || args[k] != nil {
 								fail(a, "TRIGGER", "Use unique named trigger fields.")
 							}
-							args[k] = constant(a.Value)
+							args[k] = val
 						}
 						params, e := schema.BuildNativeTriggerParameters(t.Name.Text, args)
 						if e != nil {
@@ -185,6 +195,8 @@ func forget(t Type) Type {
 	t.Nonempty = false
 	t.Unit = ""
 	t.Guaranteed = nil
+	t.Shape = ""
+	t.Supplied = false
 	return t
 }
 
@@ -203,6 +215,14 @@ func (c *check) edge(cond s.Node, truth bool, body func() Type) Type {
 	c.present = maps.Clone(prev)
 	c.refine(cond, truth)
 	t := body()
+	// A conditional expression can run a callback which clears a slot.
+	if !c.dead {
+		for key := range prev {
+			if !c.present[key] {
+				delete(prev, key)
+			}
+		}
+	}
 	c.present, c.dead = prev, dead
 	return t
 }
@@ -221,6 +241,12 @@ func (c *check) refine(n s.Node, truth bool) {
 	case *s.Binary:
 		if x.Op.Text == "&&" && truth || x.Op.Text == "||" && !truth {
 			c.refine(x.Left, truth)
+			// The right operand can run a callback after the left test.
+			for node, key := range c.Symbols {
+				if _, ok := node.(*s.Assignment); ok && within(node, x.Right) {
+					delete(c.present, key)
+				}
+			}
 			c.refine(x.Right, truth)
 		}
 	case *s.Call:
@@ -258,21 +284,50 @@ func (c *check) result(n s.Node, w Type) Type {
 	return out
 }
 
+// Each arm starts from the same proof set. Only facts common to every
+// continuing path can justify an unwrapped read after the branch.
+func (c *check) branches(value bool) (finish func(bool), join func()) {
+	entry, dead := c.present, c.dead
+	var facts map[s.Token]bool
+	c.present = maps.Clone(entry)
+	return func(terminal bool) {
+			if !c.dead && (!terminal || value || c.yield != nil) {
+				if facts == nil {
+					facts = c.present
+				} else {
+					for k := range facts {
+						if !c.present[k] {
+							delete(facts, k)
+						}
+					}
+				}
+			}
+			c.present, c.dead = maps.Clone(entry), dead
+		}, func() {
+			if facts != nil {
+				c.present = facts
+			}
+		}
+}
+
 func (c *check) control(n s.Node, value bool) bool {
 	switch x := n.(type) {
 	case *s.If:
 		c.expr(x.Condition, typ("Bool"))
 		var a, b bool
-		c.edge(x.Condition, true, func() Type { a = c.seq(x.Then.Body); return Type{} })
-		c.edge(x.Condition, false, func() Type {
-			switch other := x.Else.(type) {
-			case *s.Block:
-				b = c.seq(other.Body)
-			case *s.If:
-				b = c.control(other, value)
-			}
-			return Type{}
-		})
+		finish, join := c.branches(value)
+		c.refine(x.Condition, true)
+		a = c.seq(x.Then.Body)
+		finish(a)
+		c.refine(x.Condition, false)
+		switch other := x.Else.(type) {
+		case *s.Block:
+			b = c.seq(other.Body)
+		case *s.If:
+			b = c.control(other, value)
+		}
+		finish(b)
+		join()
 		return a && b
 	case *s.Menu:
 		c.expr(x.Prompt, typ("Text"))
@@ -281,6 +336,7 @@ func (c *check) control(n s.Node, value bool) bool {
 		if len(x.Arms) == 0 {
 			fail(n, "MENU", "Add a menu item.")
 		}
+		finish, join := c.branches(value)
 		for _, arm := range x.Arms {
 			v := Literal(arm.Label)
 			if seen[v] || v == "" {
@@ -290,8 +346,11 @@ func (c *check) control(n s.Node, value bool) bool {
 			if len(arm.Body) == 0 {
 				fail(arm.Label, "MENU", "Add an item body.")
 			}
-			all = c.seq(arm.Body) && all
+			done := c.seq(arm.Body)
+			finish(done)
+			all = done && all
 		}
+		join()
 		return all
 	case *s.Loop:
 		t := c.expr(x.Input, Type{})
@@ -334,7 +393,14 @@ func (c *check) control(n s.Node, value bool) bool {
 		if c.Literals[x.Input] == float64(0) || t.Length == 0 {
 			c.dead = true
 		}
+		// A zero-iteration loop cannot establish a new proof.
+		before := maps.Clone(c.present)
 		all := c.seq(x.Body.Body)
+		for k := range c.present {
+			if !before[k] {
+				delete(c.present, k)
+			}
+		}
 		c.dead = dead
 		c.yield = prev
 		return value && all
@@ -353,6 +419,15 @@ func (c *check) seq(body []s.Node) bool {
 			w := c.annotation(c.mod, x.Type)
 			v := c.expr(x.Value, w)
 			if w.Name != "" {
+				w.Supplied = !v.Optional || v.Supplied
+				if x.Kind.Text == "const" {
+					w.Shape = v.Shape
+					if w.Name == "JSON" || w.Name == "Union" || w.Name == "AnyContent" {
+						if v.Name != "JSON" && v.Name != "Union" && v.Name != "AnyContent" {
+							w.Shape = v.Name
+						}
+					}
+				}
 				w.Length = v.Length
 				w.Nonempty = v.Nonempty
 				w.Unit = v.Unit

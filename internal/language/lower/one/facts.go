@@ -38,7 +38,7 @@ func (l *lowerer) known(n s.Node) (bool, bool) {
 				if v.Kind == b.ValNil {
 					return false, true
 				}
-				if v.Ref == nil || !l.Types[arg].Optional {
+				if v.Ref == nil || !l.Types[arg].Optional || l.Types[arg].Supplied {
 					return true, true
 				}
 			}

@@ -22,6 +22,12 @@ type Module struct {
 	defs    map[string]*s.Definition
 }
 type Call struct {
+	View       *schema.OneAction
+	DateOp     string
+	Magnitude  int
+	Unit       string
+	FilterText bool
+
 	Cache  schema.CacheOptions
 	Name   string
 	Action *schema.ActionSchema
@@ -31,6 +37,7 @@ type Call struct {
 type Program struct {
 	DeclarationTypes map[s.Token]Type
 
+	Catalog     *schema.OneCatalog
 	Terminates  bool
 	Descriptors map[*s.Definition]Descriptor
 	Archive     []byte
@@ -115,6 +122,7 @@ func valid(t s.Token) {
 func Bind(tree *s.Program) (p *Program) {
 	p = &Program{Registry: schema.DefaultRegistry(), Calls: map[*s.Call]*Call{}, Owner: map[*s.Definition]*Module{}, Symbols: map[s.Node]s.Token{}, Literals: map[s.Node]any{}}
 	defer p.catch()
+	p.Catalog = schema.NewOneCatalog(p.Registry)
 	if len(tree.Diagnostics) > 0 {
 		p.Diagnostics = tree.Diagnostics
 		return
@@ -210,7 +218,7 @@ func (c *checker) load(tree *s.Program, file string, main bool) *Module {
 			exported = exported || x.Exported
 			valid(x.Name)
 			name := x.Name.Text
-			_, builtin := c.Registry.LookupAction(name)
+			_, builtin := c.Catalog.Lookup(name)
 			if m.defs[name] != nil || m.imports[name] != nil || builtin || intrinsic(name) != nil {
 				fail(x.Name, "DUPLICATE", "Choose a unique name. %s is already declared.", name)
 			}
@@ -298,7 +306,8 @@ func intrinsic(name string) []string {
 
 func (c *checker) resolve(x *s.Call) *Call {
 	name := Name(x.Path)
-	r := &Call{Name: name}
+	r := &Call{Name: name, Magnitude: -1}
+	defer c.explain(x, r)
 	labels := intrinsic(name)
 	primary := 0
 	optional := map[int]bool{}
@@ -323,32 +332,85 @@ func (c *checker) resolve(x *s.Call) *Call {
 					}
 				}
 			}
-		} else if a, ok := c.Registry.LookupAction(name); ok && a.CallableName == name && name != "rawAction" {
-			r.Action = a
-			primary = -1
-			param, _ := a.PrimaryParameter()
-			for i, p := range a.Parameters {
-				labels = append(labels, p.Label)
-				optional[i] = p.Optional || p.DefaultValue != nil
-				if param == &a.Parameters[i] {
-					primary = i
+		} else if view, ok := c.Catalog.Lookup(name); ok {
+			if view.Structured {
+				fail(x.Path, "CONTROL", "Use a structured if, menu, repeat or for block instead of calling %s.", view.Name)
+			}
+			if alt := view.OmitDestination; alt != "" && len(x.Args) > 0 {
+				prompt := true
+				for _, arg := range x.Args {
+					if arg.Label.Text != "" && arg.Label.Text != "overwrite" && arg.Label.Text != view.Labels[view.Primary] {
+						prompt = false
+					}
+				}
+				if prompt {
+					view, _ = c.Catalog.Lookup(alt)
+				}
+			}
+			r.View = view
+			r.Action = view.Action
+			r.Name = r.Action.CallableName
+			labels = view.Labels
+			if signature := intrinsic(r.Name); signature != nil {
+				// A title synonym must not expose extra legacy slots.
+				labels = labels[:len(signature)]
+			}
+			primary = view.Primary
+			for i := range labels {
+				optional[i] = !view.Required[i]
+			}
+			// An explicit label for the new primary disambiguates a legacy
+			// positional call. Never swap the evaluation order of its expressions.
+			if len(x.Args) > 1 && x.Args[0].Label.Text == "" {
+				old, _ := r.Action.PrimaryParameter()
+				for _, arg := range x.Args[1:] {
+					if k, ok := view.LabelAliases[arg.Label.Text]; ok && k == view.Primary {
+						for i := range labels {
+							if old == &r.Action.Parameters[i] {
+								primary = i
+							}
+						}
+					}
 				}
 			}
 		} else {
-			fail(x.Path, "CALL", "Unknown call %q. Use its exact catalog name or an exported function.", name)
+			fail(x.Path, "CALL", "Unknown call %q.", name)
 		}
 	}
 	used := map[int]bool{}
 	for i, arg := range x.Args {
 		slot := -1
 		if arg.Label.Text != "" {
-			for j, label := range labels {
-				if label == arg.Label.Text {
-					slot = j
-					break
+			if r.View != nil {
+				if k, ok := r.View.LabelAliases[arg.Label.Text]; ok && k < len(labels) {
+					slot = k
+				}
+				for _, op := range r.View.Operations {
+					if arg.Label.Text == op {
+						if r.DateOp != "" {
+							fail(arg, "DUPLICATE", "Use one operation.")
+						}
+						r.DateOp = op
+						slot = r.View.LabelAliases["operation"]
+						if call, ok := arg.Value.(*s.Call); ok && Name(call.Path) == "qty" {
+							slot = r.View.LabelAliases["unit"]
+							used[r.View.LabelAliases["operation"]] = true
+						} else {
+							r.Magnitude = i
+							optional[r.View.LabelAliases["unit"]] = false
+						}
+					}
+				}
+			} else {
+				for j, label := range labels {
+					if label == arg.Label.Text {
+						slot = j
+						break
+					}
 				}
 			}
-			if slot < 0 || slot == primary || name == "qty" || name == "color" {
+			namedPrimary := r.View != nil && r.View.Primary >= 0 && (i == 0 || primary != r.View.Primary || x.Args[0].Label.Text != "" && r.Action.PrimaryParameterID != r.Action.Parameters[r.View.Primary].ID)
+			if slot < 0 || slot == primary && !namedPrimary || name == "qty" || name == "color" {
 				fail(arg.Label, "LABEL", "Use a positional primary and exact labels for %s %v.", name, labels)
 			}
 		} else if name == "color" || name == "qty" {

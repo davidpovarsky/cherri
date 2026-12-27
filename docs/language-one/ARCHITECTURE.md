@@ -12,7 +12,8 @@ All package paths below are relative to `internal/language`.
   JSON reports the stage, validity and diagnostics. `build` and `compile`
   atomically publish an unsigned .shortcut only on success. `debug` uses
   the shared simulator, with the same One compiler and source lines.
-  `format` and `fmt` continue to use only the syntax tree.
+  `format` and `fmt` use `analysis/one.Format` to normalize resolved action
+  names and labels. If binding fails, only syntax formatting is available.
   Never pass a One source to a compatibility parser on error.
 - The V2 service keys module analysis by `edition.Key`, registry and macros,
   revalidating the dependency graph. One has no shared mutable parse cache.
@@ -59,12 +60,35 @@ declaration tokens, module owners and call edges before checking recursion.
 `Check` adds type, presence, literal, list length, position and completion facts.
 These tables are local to one compilation. No pass mutates the parser snapshot.
 
-Resolve calls against `schema.DefaultRegistry()`. Keep the source-order slot
-vector through emission. Labels, primary slots, defaults, enum domains, block
-signatures and wire codecs come from the same records as other editions.
+Resolve catalog calls through `schema.NewOneCatalog(schema.DefaultRegistry())`.
+The view derives aliases from titles and projects parameter indices from the
+original records. `schema/one.json` contains source overrides keyed by shared
+callable name. Never duplicate wire schemas or change the registry fingerprint
+to rename an action. `Program.Catalog.Lookup` maps canonical and alternate
+names to a single view. Use `Call.View.Name` for display, `Call.Name` for
+backend identity and `Call.Slots` for source order. Intrinsics and user
+declarations have their own resolution rules. Structured control and raw
+compatibility entries remain subject to the grammar and wire checks.
+
+The formatter patches resolved spans from the end, rebinds and then calls
+the syntax formatter. An old positional argument may need an explicit
+label to keep its effects in order. See [examples](EXAMPLES.md).
+
+Keep the source-order slot vector through emission. Labels, primary slots,
+defaults, enum domains, block signatures and wire codecs come from the
+same records as other editions.
 The visitor specializes producer-dependent results such as the element of a
 list. A custom direct descriptor must match a single supported catalog variant.
 Unsupported schedules and wire codecs are diagnosed before publication.
+
+Branches and menu arms start from independent snapshots of presence facts.
+Intersect continuing paths and invalidate writes from callbacks and loops.
+Keep known injection separate from container cardinality. For a mutable
+optional list observed without a proof, store a presence bit with each
+write. Never infer that bit by reading a possibly empty list back. Preserve concrete
+producer shape through immutable erasure for fallback tests. Unknown shape
+requires an explicit conversion. Bound discrete values after folding and
+before dynamic reads or repeats.
 
 ## Lowering and verification
 
@@ -74,12 +98,14 @@ uses native IR actions and backend control builders for generated operations.
 Keep effectful operands in source order. Snapshot a mutable read before a
 later write, keep fallback effects in the selected branch and guard unproven
 positions before reading. Nested list results need a carrier across Repeat.
+Decode carriers at typed projections. Reject lossy native consumers.
+Forward a folded nested arm into the surrounding result exactly once.
 Non-tail function returns use a completion flag local to that expansion.
 Emit Nothing on fallthrough when an action could pass an implicit result.
 
 `one_compile.go` owns the canonical session, stable UUID stream, source
 registration and final graph check. Source lines follow parameter maps through
-serialization. Imported expansions use the entry call site in the single-file
+serialization. Numeric coercion preserves that map identity. Imported expansions use the entry call site in the single-file
 debugger. The session opts out of automatic launch surfaces for One only.
 Setup questions bind to action IDs before the backend resolves final indices.
 `native.workflow` accepts canonical binary archives through the graph check,

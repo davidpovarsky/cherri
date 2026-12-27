@@ -1,6 +1,8 @@
 package one
 
 import (
+	"strings"
+
 	"github.com/electrikmilk/cherri/internal/language/source"
 )
 
@@ -352,6 +354,9 @@ func (p *parser) statement() Node {
 			var v = p.rhs()
 			return &Assignment{p.span(a), name, op, v}
 		}
+		if title := p.titlePath(); title != nil {
+			return p.call(a, title)
+		}
 		if p.next() != "(" && p.next() != "." {
 			switch p.token().Text {
 			case "let":
@@ -464,4 +469,28 @@ func (p *parser) rhs() Node {
 	default:
 		return p.expr(0)
 	}
+}
+
+// A visible title occupies one call path. Keep the original tokens and
+// reject trivia inside the title so canonical spelling cannot erase comments.
+func (p *parser) titlePath() *Path {
+	start := p.i
+	i := start + 1
+	for i < len(p.Tokens) && (word(p.Tokens[i].Kind) || p.Tokens[i].Kind == "NUM") {
+		if p.File.Content[p.Tokens[i-1].Span.End.ByteOffset:p.Tokens[i].Span.Start.ByteOffset] != " " {
+			return nil
+		}
+		i++
+	}
+	if i <= start+1 || i >= len(p.Tokens) || p.Tokens[i].Kind != "(" {
+		return nil
+	}
+	token := p.token()
+	if !strings.ContainsAny(token.Text[:1], "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+		return nil
+	}
+	p.i = i
+	token.Range = p.span(start)
+	token.Text = p.File.Content[token.Span.Start.ByteOffset:token.Span.End.ByteOffset]
+	return &Path{token.Range, []Token{token}}
 }

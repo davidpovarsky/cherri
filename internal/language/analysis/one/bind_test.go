@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
@@ -69,6 +70,64 @@ show(greet())`,
 		p := Check(parse("main.cherri", code))
 		if len(p.Diagnostics) == 0 || p.Diagnostics[0].Stage != "analysis" {
 			t.Errorf("%s %v", code, p.Diagnostics)
+		}
+	}
+}
+
+func TestOneFormatting(t *testing.T) {
+	for _, tc := range []struct{ input, want string }{
+		{`quicklook("hello")`, `quickLook("hello")`},
+		{`Quick Look("hello")`, `quickLook("hello")`},
+		{`copyToClipboard(joinText(["a"], glue: "|"))`, `copyToClipboard(combineText(["a"], separator: "|"))`},
+		{`sendMessage("body", recipients: "Ada")`, `sendMessage("body", to: "Ada")`},
+		{`selectFiles(selectMultiple: true)`, `selectFile(selectMultiple: true)`},
+	} {
+		tree := parse("m", tc.input)
+		out, err := Format(tree)
+		if err != nil || strings.TrimSpace(out) != tc.want {
+			t.Errorf("%s -> %s %v", tc.input, out, err)
+		}
+		again, err := Format(parse("m", out))
+		if err != nil || again != out {
+			t.Fatal("unstable format", out)
+		}
+	}
+}
+func TestOneCallHelp(t *testing.T) {
+	for _, tc := range []struct{ input, want string }{
+		{`sendMessage("ok")`, `sendMessage("ok", to: "contact")`},
+		{`matchText("abc", patern: "b")`, `matchText("abc", pattern: "b")`},
+		{`quickLok("photo")`, `quickLook("photo")`},
+		{`getFileSize(selectFile())`, `getFileDetail(selectFile(), detail: .fileSize)`},
+		{`adjustDate(currentDate(),add:1)`, `adjustDate(currentDate(), add: 1, unit: .days)`},
+		{`logHealthSample("Water")`, `No verified equivalent was found. Check the One catalog.`},
+		{`function move(x: Number) {show(x)}
+move()`, `move(1)`},
+	} {
+		result := Check(parse("m", tc.input))
+		if len(result.Diagnostics) == 0 || !strings.HasSuffix(result.Diagnostics[0].Message, tc.want) {
+			t.Errorf("%s %v", tc.input, result.Diagnostics)
+		}
+	}
+}
+
+func TestOneCatalogSpellings(t *testing.T) {
+	for _, v := range schema.NewOneCatalog(schema.DefaultRegistry()).Actions {
+		for _, name := range append([]string{v.Name}, v.Aliases...) {
+			switch name {
+			case "menu", "repeat", "repeat.each", "if", "Search/Spotlight":
+				// Control keywords and division already have a grammatical meaning.
+				continue
+			}
+			tree := parse("m", name+"()")
+			if len(tree.Diagnostics) != 0 {
+				t.Errorf("%s did not parse: %v", name, tree.Diagnostics)
+				continue
+			}
+			call, ok := tree.Body[0].(*s.Call)
+			if !ok || Name(call.Path) != name {
+				t.Errorf("lost %s", name)
+			}
 		}
 	}
 }
