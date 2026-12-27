@@ -1743,9 +1743,11 @@ var actions = map[string]*actionDefinition{
 			}
 			switch detail {
 			case "Start Date":
-				params["WFCalendarEventContentItemStartDate"] = val
+				// Date references need the selected field’s text envelope.
+				writeDateSetter(params, "WFCalendarEventContentItemStartDate", args, val)
 			case "End Date":
-				params["WFCalendarEventContentItemEndDate"] = val
+				// Date references need the selected field’s text envelope.
+				writeDateSetter(params, "WFCalendarEventContentItemEndDate", args, val)
 			case "Is All Day":
 				params["WFCalendarEventContentItemIsAllDay"] = val
 			case "Location":
@@ -1907,7 +1909,8 @@ var actions = map[string]*actionDefinition{
 			case "List":
 				params["WFReminderContentItemList"] = val
 			case "Due Date":
-				params["WFReminderContentItemDueDate"] = val
+				// Date references need the selected field’s text envelope.
+				writeDateSetter(params, "WFReminderContentItemDueDate", args, val)
 			case "Priority":
 				params["WFReminderContentItemPriority"] = val
 			case "Is Completed":

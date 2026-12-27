@@ -6028,9 +6028,11 @@ var sharedActions = map[string]*actionDefinition{
 			}
 			switch detail {
 			case "Start Date":
-				params["WFCalendarEventContentItemStartDate"] = val
+
+				writeDateSetter(params, "WFCalendarEventContentItemStartDate", args, val)
 			case "End Date":
-				params["WFCalendarEventContentItemEndDate"] = val
+
+				writeDateSetter(params, "WFCalendarEventContentItemEndDate", args, val)
 			case "Is All Day":
 				params["WFCalendarEventContentItemIsAllDay"] = val
 			case "Location":
@@ -6191,7 +6193,8 @@ var sharedActions = map[string]*actionDefinition{
 			case "List":
 				params["WFReminderContentItemList"] = val
 			case "Due Date":
-				params["WFReminderContentItemDueDate"] = val
+
+				writeDateSetter(params, "WFReminderContentItemDueDate", args, val)
 			case "Priority":
 				params["WFReminderContentItemPriority"] = val
 			case "Is Completed":
@@ -8674,12 +8677,30 @@ func canonicalArchiveFormatValue(identifier string, param parameterDefinition, a
 	return "", false
 }
 
+var dateTokenFields = map[string][]string{
+	"is.workflow.actions.gettimebetweendates":                                        {"WFTimeUntilFromDate", "WFInput"},
+	"is.workflow.actions.addnewevent":                                                {"WFCalendarItemStartDate", "WFCalendarItemEndDate", "WFAlertCustomTime"},
+	"is.workflow.actions.addnewreminder":                                             {"WFAlertCustomTime"},
+	"is.workflow.actions.converttimezone":                                            {"Date"},
+	"com.apple.UniversalAccess.UASettingsShortcuts.UASetBackgroundSoundsTimerIntent": {"endInterval"},
+	"is.workflow.actions.setters.calendarevents":                                     {"WFCalendarEventContentItemStartDate", "WFCalendarEventContentItemEndDate"},
+	"is.workflow.actions.setters.reminders":                                          {"WFReminderContentItemDueDate"},
+}
+
 func canonicalDateFieldValue(identifier, key string, arg actionArgument) (any, bool) {
-	if identifier != "is.workflow.actions.gettimebetweendates" ||
-		(key != "WFTimeUntilFromDate" && key != "WFInput") {
+	if !slices.Contains(dateTokenFields[identifier], key) {
 		return nil, false
 	}
 	return sharedParamValue(arg, String), true
+}
+
+func writeDateSetter(params map[string]any, key string, args []actionArgument, value any) {
+	if len(args) >= 3 && args[2].valueType == Variable {
+		if token, ok := canonicalDateFieldValue(getFullActionIdentifier(), key, args[2]); ok {
+			value = token
+		}
+	}
+	params[key] = value
 }
 
 type WFExplicitDictionaryFieldValueWrapper struct {

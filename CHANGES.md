@@ -1,5 +1,19 @@
 # Changes
 
+## 2026-12-27 — Date references in Legacy and V2
+
+- Nine fields wrote a bare attachment where the macOS 27 parameter states
+  require token strings. Extend the shared action/key rule for event dates
+  and custom alerts, reminder alerts, time-zone conversion, background sound
+  end times, and event and reminder date edits. The event alert uses text
+  state. The other eight use date state.
+- In `actions_std.go` route only the three date setter branches through the
+  codec because the selected detail determines the wire key there. Refresh
+  `compat/cherri-3.0/shared_actions_generated.go` from the same definitions.
+  After an upstream merge, check Set and Remove, literal restrictions,
+  both interval inputs and the original Set Variable attachment. Never
+  synthesize a Date action or a binding for the built-in CurrentDate.
+
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn
