@@ -293,6 +293,8 @@
   Wrap the original reference for prompted dates. Keep the exact prompt
   and single placeholder in both automatic and setter fields.
   Keep this entry with the Apple changes to avoid the simulator log conflict.
+- Record the prompt fix in the five affected action histories so the
+  shared encoder and its regression test remain traceable.
 
 ## 2026-12-27 — Apple 27 review corrections
 

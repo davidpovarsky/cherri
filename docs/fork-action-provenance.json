@@ -375,6 +375,11 @@
       "supersededByUpstream": null,
       "history": [
         {
+          "commit": "7cf23eefa357ce9f0be095b95d4cf7a0fc5cef7c",
+          "change": "Retain the authored Ask prompt inside a date field token string.",
+          "evidence": "TestP15DateFieldPreservesAskPrompt in p15_date_fields_test.go covers the automatic and setter encoders."
+        },
+        {
           "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
           "change": "Encode event start, end and custom alert references and reminder alert references as text tokens.",
           "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
@@ -647,6 +652,11 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
+        {
+          "commit": "7cf23eefa357ce9f0be095b95d4cf7a0fc5cef7c",
+          "change": "Retain the authored Ask prompt inside a date field token string.",
+          "evidence": "TestP15DateFieldPreservesAskPrompt in p15_date_fields_test.go covers the automatic and setter encoders."
+        },
         {
           "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
           "change": "Encode the Date reference as a text token.",
@@ -942,6 +952,11 @@
       "supersededByUpstream": null,
       "history": [
         {
+          "commit": "7cf23eefa357ce9f0be095b95d4cf7a0fc5cef7c",
+          "change": "Retain the authored Ask prompt inside a date field token string.",
+          "evidence": "TestP15DateFieldPreservesAskPrompt in p15_date_fields_test.go covers the automatic and setter encoders."
+        },
+        {
           "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
           "change": "Use text tokens for Start Date and End Date references in Set mode.",
           "evidence": "docs/apple-runtime/macos-27/parameter-encodings.json, encoding-table.json and TestP15DateFieldMatrix"
@@ -989,6 +1004,11 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
+        {
+          "commit": "7cf23eefa357ce9f0be095b95d4cf7a0fc5cef7c",
+          "change": "Retain the authored Ask prompt inside a date field token string.",
+          "evidence": "TestP15DateFieldPreservesAskPrompt in p15_date_fields_test.go covers the automatic and setter encoders."
+        },
         {
           "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
           "change": "Use a text token for Due Date references in Set mode.",
@@ -11829,6 +11849,11 @@
       "notes": [],
       "supersededByUpstream": null,
       "history": [
+        {
+          "commit": "7cf23eefa357ce9f0be095b95d4cf7a0fc5cef7c",
+          "change": "Retain the authored Ask prompt inside a date field token string.",
+          "evidence": "TestP15DateFieldPreservesAskPrompt in p15_date_fields_test.go covers the automatic and setter encoders."
+        },
         {
           "commit": "7be4eeb988ffd63863b997e46cb6cdff97473ee0",
           "change": "Encode endInterval references as text tokens while preserving the duration carrier.",
