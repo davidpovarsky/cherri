@@ -16037,7 +16037,7 @@
         "shared_compiler_catalog_test.go",
         "shared_apple_review_test.go"
       ],
-      "firstForkCommit": null,
+      "firstForkCommit": "f4c764c1a164b843c52e2cf52ce37499660ec42a",
       "change": "Reject required nil arguments and preserve omitted optional values across both compilers.",
       "evidence": "docs/apple-runtime/macos-27/{toolkit-registry,builtin-actions,parameter-encodings,app-provided-actions}.json and TestSharedApple27Wire/review"
     }
