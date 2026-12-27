@@ -47,6 +47,7 @@ type TypedAction struct {
 
 // NumberTypes knows how Apple sees each output and variable of a Shortcut.
 type NumberTypes struct {
+	simulate  bool // compilers keep protective casts even for cases that worked on one Mac
 	read      func(any) (NumberReference, bool)
 	outputs   map[string]numberType
 	variables map[string]numberType
@@ -62,7 +63,11 @@ var laterActions = map[string]bool{"getclipboard": true, "downloadurl": true}
 // FindNumberTypes repeats until nothing changes, because a loop can write a
 // variable after the place that reads it.
 func FindNumberTypes(actions []TypedAction, read func(any) (NumberReference, bool)) *NumberTypes {
-	var types = &NumberTypes{read: read, outputs: map[string]numberType{}, variables: map[string]numberType{}}
+	return findNumberTypes(actions, read, false)
+}
+
+func findNumberTypes(actions []TypedAction, read func(any) (NumberReference, bool), simulate bool) *NumberTypes {
+	var types = &NumberTypes{simulate: simulate, read: read, outputs: map[string]numberType{}, variables: map[string]numberType{}}
 	for types.pass(actions) {
 	}
 	return types
@@ -146,7 +151,19 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 			return kind
 		}
 		return typeVariable
-	case name == "getvalueforkey", name == "runworkflow", strings.HasPrefix(name, "text.match"):
+	case name == "runworkflow":
+		target, _ := action.Params["WFWorkflow"].(map[string]any)
+		if t.simulate && target["isSelf"] == true {
+			return typeLater
+		}
+		return typeMixed
+	case name == "getitemfromlist":
+		// result4: First of a text List worked. First of a dictionary value stopped.
+		if t.simulate && t.typeOf(action.Params["WFInput"]) == typeText {
+			return typeText
+		}
+		return typeMixed
+	case name == "getvalueforkey", strings.HasPrefix(name, "text.match"):
 		return typeMixed
 	case strings.HasPrefix(name, "text."):
 		return typeText
@@ -159,7 +176,7 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 		case "", "Text":
 			return typeLater
 		}
-	case name == "getitemfromlist", name == "choosefromlist", name == "base64encode",
+	case name == "choosefromlist", name == "base64encode",
 		name == "dictionary", name == "detect.dictionary", name == "com.Scripting.Lumen.GetStoredValueIntent":
 		return typeMixed
 	case name == "date", name == "adjustdate", name == "detect.date":

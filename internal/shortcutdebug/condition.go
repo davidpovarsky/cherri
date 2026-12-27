@@ -7,6 +7,8 @@ package shortcutdebug
 import (
 	"strings"
 	"time"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 // condition reports known=false when only a device could decide the answer.
@@ -75,7 +77,7 @@ func (t *NumberTypes) ComparisonProblem(input any, params map[string]any) Compar
 	date := params["WFDate"] != nil
 	text := params["WFConditionalActionString"] != nil
 	enum := params["WFEnumeration"] != nil
-	if text && !number && !date && t.NeedsText(input, code) {
+	if text && !date && t.NeedsText(input, code) {
 		return ComparisonIssue{Message: "Convert the If input to Text first with text(value)."}
 	}
 	switch code {
@@ -116,7 +118,27 @@ func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 	}
 	var code = int(rawCode)
 	var input, _ = params["WFInput"].(map[string]any)
-	if issue := e.program.types().ComparisonProblem(input["Variable"], params); issue.Warning {
+	types := e.program.types()
+	ref := input["Variable"]
+	issue := types.ComparisonProblem(ref, params)
+	// m1-182..184: legacy equality on a JSON lookup reads the runtime
+	// value. Don't generalize this to literal dictionaries or ordered tests.
+	if code == 4 && params["WFConditionalLegacyComparisonBehavior"] == true && params["WFNumberValue"] != nil && params["WFConditionalActionString"] == nil {
+		if r, ok := types.read(ref); ok && !r.Variable && r.Last == "" && e.program.jsonKeys[r.Name] {
+			issue = ComparisonIssue{}
+		}
+	}
+	// cmp/result4: Repeat Item has loop-local provenance. A sibling loop may
+	// use the same variable name for a completely different collection.
+	if params["WFConditionalActionString"] != nil && types.NeedsText(ref, code) && f.textLoopItem(ref) {
+		issue = ComparisonIssue{}
+	}
+	// c2-17 stopped before evaluating the date operand. Keep compiler
+	// diagnostics conservative until the operand has a verified encoding.
+	if params["WFDate"] != nil && types.typeOf(ref) == typeMixed {
+		issue = ComparisonIssue{Message: "Convert the If input to Date first."}
+	}
+	if issue.Warning {
 		e.report("W_CONDITION_INPUT", SeverityWarning, "%s", issue.Message)
 	} else if issue.Message != "" {
 		var id = "E_CONDITION"
@@ -187,17 +209,19 @@ func (e *engine) compareText(code int, left []Value, right string) (bool, bool) 
 		}
 		return test("", right) != negate, true
 	}
-	var exact, folded bool
+	// m1-037 and m1-141..169: canonical equivalence, with case and
+	// diacritics preserved. Even negative predicates match ANY satisfying item.
+	right = norm.NFC.String(right)
 	for _, item := range left {
-		var text = textOf(item)
-		exact = exact || test(text, right)
-		folded = folded || test(strings.ToLower(text), strings.ToLower(right))
+		text := norm.NFC.String(textOf(item))
+		if text != right && strings.ToLower(text) == strings.ToLower(right) {
+			e.approximate("Case-sensitive comparison measured on macOS 27.3.1 (en_US).")
+		}
+		if test(text, right) != negate {
+			return true, true
+		}
 	}
-	if exact != folded {
-		e.report("W_CASE_ONLY", SeverityWarning, "These texts differ only in capital letters, so the result depends on the device. Change both to one case first.")
-		return false, false
-	}
-	return exact != negate, true
+	return false, true
 }
 
 func readNumberReference(raw any) (reference NumberReference, ok bool) {
@@ -242,7 +266,19 @@ func (t *NumberTypes) IsNumber(raw any) bool { return t.typeOf(raw) == typeNumbe
 func (p *program) types() *NumberTypes {
 	if p.numbers == nil {
 		var actions = make([]TypedAction, len(p.actions))
+		decoded := map[string]bool{}
+		p.jsonKeys = map[string]bool{}
 		for index, action := range p.actions {
+			id, _ := action.Params["UUID"].(string)
+			if id != "" && action.short() == "detect.dictionary" {
+				decoded[id] = true
+			}
+			if id != "" && action.short() == "getvalueforkey" {
+				ref, _ := readNumberReference(action.Params["WFInput"])
+				if !ref.Variable && ref.Last == "" && decoded[ref.Name] {
+					p.jsonKeys[id] = true
+				}
+			}
 			actions[index] = TypedAction{Name: action.short(), Params: action.Params}
 			if rows, isList := action.Params["WFItems"].([]any); isList && action.short() == "list" {
 				for _, item := range rows {
@@ -253,7 +289,7 @@ func (p *program) types() *NumberTypes {
 				}
 			}
 		}
-		p.numbers = FindNumberTypes(actions, readNumberReference)
+		p.numbers = findNumberTypes(actions, readNumberReference, true)
 	}
 	return p.numbers
 }
@@ -279,6 +315,9 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 	if older && code == 4 && isText || !older && types.ComparesText(input["Variable"]) {
 		if warning := types.NumberWarning(input["Variable"]); warning != "" {
 			e.report("W_TEXT_NUMBER", SeverityWarning, "%s", warning)
+		} else if older {
+			// m1-183: the comparison ran and returned No, even for Text "4".
+			e.report("W_TEXT_NUMBER", SeverityWarning, "Legacy equality distinguishes Text from Number. Convert the text to a number first for numeric equality.")
 		} else if number, ok := numberOf(left[0]); ok && len(rightItems) == 1 && textOf(Number(number)) == textOf(rightItems[0]) {
 			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads a value with no number type, such as a text or the output of Get Variable. Convert it to a number first.", textOf(left[0]), textOf(rightItems[0]))
 		}

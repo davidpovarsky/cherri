@@ -54,8 +54,9 @@ type frame struct {
 }
 
 type loopState struct {
-	index int
-	item  []Value
+	textItems bool
+	index     int
+	item      []Value
 }
 
 type signal int
@@ -396,6 +397,8 @@ func (e *engine) decide(action Action, options []string) int {
 func (e *engine) branch(marker Action, f *frame) bool {
 	var met, known = e.condition(marker, f)
 	if e.stopped != nil {
+		// An invalid If ran but produced no Boolean and selected no branch.
+		e.record(marker, nil, f)
 		return false
 	}
 	var options = []string{"true", "false"}
@@ -488,8 +491,9 @@ func (e *engine) runBranch(item branch, f *frame) (signal, []Value) {
 
 func (e *engine) runLoop(current node, items []Value, f *frame) (signal, []Value) {
 	var results []Value
+	textItems := current.action.short() == "repeat.each" && e.program.types().typeOf(current.action.Params["WFInput"]) == typeText
 	for index, item := range items {
-		f.loops = append(f.loops, loopState{index + 1, collection(item)})
+		f.loops = append(f.loops, loopState{index: index + 1, item: collection(item), textItems: textItems})
 		f.last = nil
 		var state, output = e.runNodes(current.branches[0].body, f)
 		f.loops = f.loops[:len(f.loops)-1]
@@ -545,7 +549,16 @@ func (e *engine) runMenu(current node, f *frame) (signal, []Value) {
 	return e.runBranch(current.branches[chosen+1], f)
 }
 
-func (e *engine) lookupVariable(name string, f *frame) []Value {
+func (f *frame) textLoopItem(raw any) bool {
+	ref, ok := readNumberReference(raw)
+	if !ok || !ref.Variable || ref.Last != "" {
+		return false
+	}
+	base, state := f.loopVariable(ref.Name)
+	return base == "Repeat Item" && state.textItems
+}
+
+func (f *frame) loopVariable(name string) (string, loopState) {
 	var base = strings.TrimRight(name, " 0123456789")
 	if base == "Repeat Item" || base == "Repeat Index" {
 		// "Repeat Item 2" is the item of the second-level loop.
@@ -554,9 +567,18 @@ func (e *engine) lookupVariable(name string, f *frame) []Value {
 			level, _ = strconv.Atoi(suffix)
 		}
 		if level < 1 || level > len(f.loops) {
+			return base, loopState{}
+		}
+		return base, f.loops[level-1]
+	}
+	return "", loopState{}
+}
+
+func (e *engine) lookupVariable(name string, f *frame) []Value {
+	if base, state := f.loopVariable(name); base != "" {
+		if state.index == 0 {
 			return nil
 		}
-		var state = f.loops[level-1]
 		if base == "Repeat Index" {
 			return []Value{Number(state.index)}
 		}

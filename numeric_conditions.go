@@ -23,16 +23,26 @@ func finalizeComparisons(actions []ShortcutAction, exact map[int]bool, header ma
 			original[index], _ = entry["SemanticHash"].(string)
 		}
 	}
+	return convertNumericConditions(actions, func(index int) bool {
+		if nativeCondition(actions, exact, index) {
+			return true
+		}
+		action := actions[index]
+		hash := original[index]
+		return hash != "" && hash == deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, action.WFWorkflowActionParameters)
+	})
+}
+
+// Keep pagination and import provenance on the same conversion path.
+// A compiler-generated guard can be marked exact without being an import.
+func convertNumericConditions(actions []ShortcutAction, preserve func(int) bool) error {
 	var types = shortcutdebug.FindNumberTypes(typedActions(actions), readNumberReference)
 	for index, action := range actions {
 		if action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
 			continue
 		}
 		var params = action.WFWorkflowActionParameters
-		var native = nativeCondition(actions, exact, index)
-		if hash := original[index]; !native && hash != "" {
-			native = hash == deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, params)
-		}
+		native := preserve(index)
 		if !native {
 			warn := func(message string) {
 				fmt.Fprintf(os.Stderr, "Warning [W_TEXT_NUMBER]: If (action %d): %s\n", index+1, message)

@@ -571,3 +571,24 @@
 - Bind CI04 to the workflow that fingerprints both Inspector helpers. Reject the predecessor while keeping the same exact Go runner, verifier, job and report checks.
 - Build CI identity fixtures with the installed Go toolchain so inherited toolchain selection cannot trigger a module lookup. Keep network access disabled and check real compiler and migrator identities.
 - Give the combined BRG33 producer the existing eight-minute schema budget. The complete catalog plus 22 other checks exhausted three minutes even in isolation. Preserve every scenario and the shorter budget for individual checks.
+
+## 2026-12-27 — Replay native If comparisons and report the actual stop
+
+- The debugger treated case differences as unknown and negated a whole list.
+  Compare NFC text case-sensitively per item, including negative predicates.
+  Keep accents, Hebrew points and dotted I distinct on the measured en_US Mac.
+- An invalid If disappeared from the trace. Record its position without a
+  Boolean or a branch. A redundant number field does not rescue untyped Text.
+  Document the producer controls in docs/apple-runtime/engine-facts.md.
+  Keep legacy numeric equality on a decoded JSON key separate from modern
+  comparisons. A legacy Text mismatch warns and continues. Untyped date operands can stop even when a Date cast runs.
+- Track the active loop when comparing Repeat Item. A text List and a self
+  call returning text worked without a cast, unlike a dictionary-derived
+  item. Preserve the compilers' protective conversions and exact imports.
+  The shared analysis in internal/shortcutdebug/numbertypes.go and its
+  fork-owned copies in compat/cherri-2.4 and compat/cherri-3.0 must stay in
+  sync. No original upstream source was changed.
+- Integration removed the conversion entry point still exercised by the
+  pagination guard test. Share the same pass with finalizeComparisons in
+  numeric_conditions.go. Keep compiler-generated guards eligible for casts
+  while preserving authored native conditions and matching import hashes.
