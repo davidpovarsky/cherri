@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- E05 lacked the draft, identity and Undo members now used by the extracted workspace build. Mirror their Swift types and exercise controlled rejection and adoption. Keep the extracted methods intact, verify the expanded source inventory and require all 52 existing publication controls.
 - The wrong-platform control edited a signed executable and macOS stopped it. Inject the architecture mismatch only into the inspected compiler JSON and trace the real parser field order. Preserve tool bytes, receipt checks, role and source validation, and refresh P10 digests and gate results for the changed root test.
 - Legacy parity misread private debug variables and one forwarded CurrentDate snapshot as different results. For the exact scoped sources prove the pre-timer-stop Date and forwarding chain and compare all actions after pairing the generated names. Keep unrelated sources, changed edges and export roles fail-closed.
 - The P10 summaries stopped at 722 entries and missed embedded declarations. Resolve their exact JSON lines, fingerprint both sources and regenerate the execution, parameter, ledger, mutation and gate summaries. Keep historical counts distinct and never infer Apple execution from compiler coverage.
