@@ -984,7 +984,7 @@ var collectInlineVarRegex = regexp.MustCompile(`\{@?(` + legacyInlineIdentifier 
 func collectInlineVariables(str *string) (noVarString string) {
 	noVarString = collectInlineVarRegex.ReplaceAllStringFunc(*str, func(hole string) string {
 		var match = collectInlineVarRegex.FindStringSubmatch(hole)
-		if legacyLiteralBraces(match[1]) || legacyEmissionIndex > 0 && legacyEmissionIndex <= legacyLiteralUntil[match[1]] {
+		if legacyLiteralSpan(match[1]) {
 			return hole
 		}
 		var attachmentVar attachmentVariable
@@ -1008,7 +1008,8 @@ func collectInlineVariables(str *string) (noVarString string) {
 		varIndex = append(varIndex, attachmentVar)
 		return ObjectReplaceCharStr
 	})
-	mapInlineVariables(&noVarString)
+	// Only generated markers identify variable positions.
+	mapLegacyInlinePositions(*str, noVarString)
 	return
 }
 

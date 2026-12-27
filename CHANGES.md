@@ -1,5 +1,15 @@
 # Changes
 
+## 2026-12-27 — Literal markers beside Legacy references
+
+- A literal U+FFFC took the attachment of the next variable. The position
+  scan in `shortcutgen.go` only saw the rendered text, so pass the source
+  too and mask literal markers during counting. After upstream merges
+  verify the original text, UTF-16 offsets and unbound Unicode names.
+- Exercise Get Dictionary and mixed braces through Legacy, V2 and One.
+  Check the emitted inputs and rebuild native output through Legacy and
+  V2. Keep One's explicit escapes and rejection of empty expressions.
+
 ## 2026-12-27 — JSON text in Cherri 2.4 and 3.0
 
 - Both original compilers mistook JSON and regex counts for names. The
