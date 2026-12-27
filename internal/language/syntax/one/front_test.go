@@ -201,3 +201,20 @@ func FuzzFront(f *testing.F) {
 		}
 	})
 }
+
+func TestMenuSeparator(t *testing.T) {
+	src := `menu "Route" { item "Bus": show("B"); item "Walk": show("W") }`
+	p := valid(t, src)
+	if got, err := Format(p); err != nil || got != src+"\n" {
+		t.Fatal(got, err)
+	}
+	missing := parse(strings.Replace(src, ";", "", 1))
+	if len(missing.Diagnostics) == 0 || !strings.Contains(missing.Diagnostics[0].Message, ";") {
+		t.Fatal(missing.Diagnostics)
+	}
+	for _, bad := range []string{strings.Replace(src, ";", "; show(1)", 1), strings.Replace(src, ";", ";;", 1), `show(1); show(2)`} {
+		if len(parse(bad).Diagnostics) == 0 {
+			t.Fatal(bad)
+		}
+	}
+}

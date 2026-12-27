@@ -84,7 +84,7 @@ func spaced(a, b Token) bool {
 		return false
 	}
 	switch b.Kind {
-	case "CLOSE", "END", "CHUNK", "HOLE", ",", ")", "]":
+	case "CLOSE", "END", "CHUNK", "HOLE", ",", ";", ")", "]":
 		return false
 	case ".":
 		return b.style == "member"

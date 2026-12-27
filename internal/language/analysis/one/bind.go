@@ -122,7 +122,7 @@ func valid(t s.Token) {
 func Bind(tree *s.Program) (p *Program) {
 	p = &Program{Registry: schema.DefaultRegistry(), Calls: map[*s.Call]*Call{}, Owner: map[*s.Definition]*Module{}, Symbols: map[s.Node]s.Token{}, Literals: map[s.Node]any{}}
 	defer p.catch()
-	p.Catalog = schema.NewOneCatalog(p.Registry)
+	p.Catalog = schema.DefaultOneCatalog()
 	if len(tree.Diagnostics) > 0 {
 		p.Diagnostics = tree.Diagnostics
 		return
@@ -266,7 +266,7 @@ func (c *checker) read(file, path string, x *s.Import) *Module {
 	if err != nil || len(b) > 4<<20 {
 		fail(x.Path, "IMPORT", "Cannot read module within size limit.")
 	}
-	tree := s.Parse(source.NewFile(source.DocumentID(real), real, 1, string(b)))
+	tree := Parse(source.NewFile(source.DocumentID(real), real, 1, string(b)))
 	if len(tree.Diagnostics) > 0 {
 		panic(tree.Diagnostics[0])
 	}
@@ -429,6 +429,9 @@ func (c *checker) resolve(x *s.Call) *Call {
 	}
 	for i, label := range labels {
 		if !used[i] && !optional[i] {
+			if r.Name == "output" {
+				fail(x.Path, "MISSING", "output needs a value. Use stop() to finish without a result.")
+			}
 			fail(x.Path, "MISSING", "Supply %s to %s.", label, name)
 		}
 	}

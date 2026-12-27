@@ -33,14 +33,24 @@ stop conversion. A V2 `??` stays lazy and absence-based.
 
 ## Verification
 
-The comparator checks ordered actions, producer references, typed parameters,
-prompts, headers, triggers and setup question targets. It pairs producer and
-control UUIDs by role and generated trigger UUIDs by occurrence. It may inline
-a single-use literal Text into the adjacent Show Result's only unmodified
-attachment, relocating question indices by action identity. It may drop a
-parameterless final Nothing immediately after Show Result. Client versions,
-missing versus empty fields and explicit output actions still count.
-Graph equality does not prove device behavior.
+The JSON `class` field and terminal verdict distinguish three cases.
+
+- **same graph** compares ordered actions, producer and control identities
+  by role, typed parameters, trigger IDs and setup targets. Only the client
+  version and top-level empty strings, data, arrays or dictionaries omitted
+  on the other side are disregarded. Zero and false remain significant.
+- **same behaviour in simulation** retains the graph differences. Both
+  workflows produced the same typed result, displays, prompts, cancellation,
+  effects and order across the explored choices. Branches are paired by
+  visit, including repeated visits. The default clock is fixed. Supply
+  `--scenarios=FILE` for additional paired inputs and samples.
+- **different** identifies a mismatch or an incomplete comparison. Inspect
+  `simulation.reason` and the zero-based choice path. Extra guards, failed
+  simulations, shortened traces and exploration beyond the path budget
+  cannot establish equivalence.
+
+Simulation covers a finite set of inputs. Forced alternatives may include
+unreachable paths. Device placeholders cannot establish real effects.
 
 For an archival copy of a valid original use `--archive --write`. This
 explicit mode requires identical decoded plist values after rebuilding the

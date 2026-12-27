@@ -51,6 +51,32 @@ Keep the dual-dialect verifier and lossless round trips intact.
 An unavailable action could terminate the importing process during V2
 verification. Treat backend diagnostics as candidate failures so the
 original action survives and surrounding source remains editable.
+## 2026-12-27 — Join One authoring, editor and conversion
+
+- Spaced display titles competed with identifiers and operators. Remove title
+  syntax. Recover a camelCase spelling in diagnostics and fixes for invalid
+  source. Preserve registered identifier aliases and apostrophe-free titles.
+  Report missing output values. Accept a semicolon between menu items only
+  and explain both separators if one is missing.
+- Docs, completion, hover and conversion still exposed old catalog slots.
+  Use the One projection for display and emission. Keep source spans, shared
+  wire slots and evaluation order, including when the primary changes.
+  Project literal date operations with quantities onto One operation labels.
+  Match catalog macros by stable ID because enumeration returns copies.
+  Preserve cache callbacks and release debug directives in conversion.
+  Preserve checked entry points for formatting and editor diagnostics.
+  Reuse the immutable default One view across binds, including editor changes.
+  Keep NewOneCatalog available for an independent projection.
+- Conversion kept redundant trailing Nothing and required guarded reads.
+  Use the One fallthrough barrier, exact keys of constant JSON dictionaries
+  and locally proved immutable positions. Keep checks for unknown inputs.
+- Earlier comparison could erase actual actions yet reject a client change.
+  Compare the One graph after client and empty header normalization only.
+  Keep graph differences visible even if paired simulation matches.
+  Compare repeated effects before deduplication and report incomplete paths
+  conservatively. Make placeholder type selection reproducible. Keep exact
+  archives strict and ordinary debug execution independent of comparison.
+
 ## 2026-12-27 — One editor services and authoring guide
 
 - The editor always parsed V2. Select One explicitly or by manifest, share

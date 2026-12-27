@@ -55,12 +55,19 @@ All package paths below are relative to `internal/language`.
 
 ## Binding and analysis
 
+Action paths contain ordinary identifiers. `analysis/one.Parse` decorates
+syntax failures with a catalog spelling for a recognized spaced title.
+The CLI and editor use this same diagnostic and span. The syntax package
+never consults the catalog. The editor uses the same One signatures for
+action lookup, completion, hover and help. Fixes recheck the proposed edit.
+
 `analysis/one.Bind` links each workspace-relative library once. It records
 declaration tokens, module owners and call edges before checking recursion.
 `Check` adds type, presence, literal, list length, position and completion facts.
 These tables are local to one compilation. No pass mutates the parser snapshot.
 
-Resolve catalog calls through `schema.NewOneCatalog(schema.DefaultRegistry())`.
+Resolve catalog calls through the read-only `schema.DefaultOneCatalog()`.
+Use `schema.NewOneCatalog(registry)` for an independent projection.
 The view derives aliases from titles and projects parameter indices from the
 original records. `schema/one.json` contains source overrides keyed by shared
 callable name. Never duplicate wire schemas or change the registry fingerprint
@@ -119,3 +126,12 @@ binding and the enclosing loop depth. Structural caches, item selectors,
 hybrid import sidecars and dynamic decimal parsing remain open.
 Keep these limitations explicit. Only enable a new lowering with an executable
 test of its wire contract and observable behavior.
+
+## Conversion
+
+Decode argument identity in the original edition before projecting to
+One slots. Preserve order through captures when a later primary has effects.
+The writer retains the original line table and matches One's fallthrough
+semantics. The CLI uses `shortcutcompare.CompareOneGraph` for graph identity.
+It does not apply the earlier display normalization. See [conversion](CONVERT.md)
+for the separate bounded simulator comparison and exact archive contract.

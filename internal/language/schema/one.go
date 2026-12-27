@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"slices"
 	"strings"
+	"sync"
 	"unicode"
 )
 
@@ -78,6 +79,20 @@ func titleName(s string) string {
 	}
 	return strings.Join(words, "")
 }
+
+// DefaultOneCatalog shares a read-only projection of the immutable registry.
+// Rebuilding the projection for every editor change dominates small analyses.
+func DefaultOneCatalog() *OneCatalog { return defaultOneCatalog() }
+
+var defaultOneCatalog = sync.OnceValue(func() *OneCatalog { return NewOneCatalog(DefaultRegistry()) })
+
+var stripApostrophes = strings.NewReplacer("'", "", "’", "")
+
+// OneTitleName is the identifier spelling of a display title. An
+// apostrophe inside a word does not start another word.
+func OneTitleName(title string) string {
+	return titleName(stripApostrophes.Replace(title))
+}
 func NewOneCatalog(r *Registry) *OneCatalog {
 	c := &OneCatalog{index: map[string]*OneAction{}}
 	titles := map[string]*OneAction{}
@@ -116,10 +131,8 @@ func NewOneCatalog(r *Registry) *OneCatalog {
 			}
 			c.index[name] = v
 		}
-		for _, name := range []string{a.Docs.Title, titleName(a.Docs.Title)} {
-			// An operator between two single identifiers already denotes
-			// an expression. Keep its title for display and the camel form for calls.
-			if strings.Contains(name, "/") && !strings.Contains(name, " ") {
+		for _, name := range []string{a.Docs.Title, titleName(a.Docs.Title), OneTitleName(a.Docs.Title)} {
+			if strings.IndexFunc(name, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '_' }) >= 0 {
 				continue
 			}
 			if name == "" || name == "print" || name == "rawAction" || a.CallableName == "rawAction" {

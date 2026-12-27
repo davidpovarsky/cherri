@@ -222,7 +222,7 @@ func (r editionRequest) runOne() error {
 	if err != nil {
 		return err
 	}
-	var tree = one.Parse(source.NewFile(source.DocumentID(r.path), r.path, 1, string(data)))
+	var tree = oneanalysis.Parse(source.NewFile(source.DocumentID(r.path), r.path, 1, string(data)))
 	var artifact []byte
 	issues := tree.Diagnostics
 	stage := "syntax"
@@ -336,7 +336,7 @@ func compileOneForDebug(path string, profile BuildProfile) ([]byte, actionOrigin
 	if err != nil {
 		return nil, actionOrigins{}, err
 	}
-	tree := one.Parse(source.NewFile(source.DocumentID(path), path, 1, string(data)))
+	tree := oneanalysis.Parse(source.NewFile(source.DocumentID(path), path, 1, string(data)))
 	if len(tree.Body) == 1 {
 		if call, ok := tree.Body[0].(*one.Call); ok && len(call.Path.Parts) == 2 && call.Path.Parts[0].Text == "native" && call.Path.Parts[1].Text == "workflow" {
 			return nil, actionOrigins{}, fmt.Errorf("[E_ONE_ARCHIVE] Archived workflows cannot be executed as authored One code.")

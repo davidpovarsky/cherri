@@ -15,6 +15,7 @@ type check struct {
 	mutable, present map[s.Token]bool
 	direct           map[s.Node]bool
 	uses             map[s.Token]int
+	minimum          map[s.Token]float64
 	bounded          map[s.Token]s.Token
 	names            map[string]bool
 	dead, callback   bool
@@ -317,7 +318,22 @@ func (c *check) control(n s.Node, value bool) bool {
 		var a, b bool
 		finish, join := c.branches(value)
 		c.refine(x.Condition, true)
+		old := c.minimum
+		if cmp, ok := x.Condition.(*s.Binary); ok && (cmp.Op.Text == ">" || cmp.Op.Text == ">=") {
+			if call, ok := cmp.Left.(*s.Call); ok && c.Calls[call].Action != nil && c.Calls[call].Name == "count" && len(call.Args) == 1 {
+				key := c.Symbols[call.Args[0].Value]
+				if n, ok := c.Literals[cmp.Right].(float64); ok && key.Text != "" && !c.mutable[key] && c.Types[call.Args[0].Value].Name == "List" && n >= 0 && n <= MaxPosition && n == float64(int64(n)) {
+					c.minimum = map[s.Token]float64{}
+					maps.Copy(c.minimum, old)
+					if cmp.Op.Text == ">" {
+						n++
+					}
+					c.minimum[key] = max(n, old[key])
+				}
+			}
+		}
 		a = c.seq(x.Then.Body)
+		c.minimum = old
 		finish(a)
 		c.refine(x.Condition, false)
 		switch other := x.Else.(type) {
@@ -359,7 +375,7 @@ func (c *check) control(n s.Node, value bool) bool {
 		if x.Kind.Text == "repeat" {
 			expect(x.Input, t, typ("Number"))
 			c.position(x.Input, -1, 0)
-			if call, ok := x.Input.(*s.Call); ok && c.Calls[call].Name == "count" && len(call.Args) == 1 {
+			if call, ok := x.Input.(*s.Call); ok && c.Calls[call].Action != nil && c.Calls[call].Name == "count" && len(call.Args) == 1 {
 				c.bounded[index] = c.Symbols[call.Args[0].Value]
 			}
 		} else {

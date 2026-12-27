@@ -52,7 +52,7 @@ func (svc *Service) oneDocument(file *source.File) *DocumentState {
 	if local {
 		input.URI = path
 	}
-	tree := s.Parse(&input)
+	tree := a.Parse(&input)
 	d := &oneDocument{tree: tree}
 	for _, n := range tree.Body {
 		if imp, ok := n.(*s.Import); ok {
@@ -86,7 +86,7 @@ func (d *oneDocument) diagnostics(check OneChecker) []analysis.Diagnostic {
 }
 
 func (d *oneDocument) format() (TextEdit, error) {
-	text, err := s.Format(d.tree)
+	text, err := a.Format(d.tree)
 	if err != nil {
 		return TextEdit{}, err
 	}

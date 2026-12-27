@@ -17,6 +17,8 @@ type oneParam struct {
 	members              []string
 }
 type oneSignature struct {
+	aliases                   map[string]string
+	operations, units         []string
 	name, result, description string
 	params                    []oneParam
 }
@@ -61,6 +63,10 @@ func OneActionDocs(name string) (string, error) {
 }
 
 func oneCatalogSignature(reg *schema.Registry, name string) (oneSignature, bool) {
+	view, found := schema.DefaultOneCatalog().Lookup(name)
+	if found {
+		name = view.Name
+	}
 	sig := oneSignature{name: name}
 	if labels := a.IntrinsicLabels(name); labels != nil {
 		for i, label := range labels {
@@ -89,16 +95,21 @@ func oneCatalogSignature(reg *schema.Registry, name string) (oneSignature, bool)
 		}
 		return sig, true
 	}
-	act, ok := reg.LookupAction(name)
-	if !ok || act.CallableName != name || name == "print" || name == "rawAction" {
+	if !found || view.Structured {
 		return sig, false
 	}
+	act := view.Action
+	sig.aliases = map[string]string{}
+	for label, k := range view.LabelAliases {
+		sig.aliases[label] = view.Labels[k]
+	}
+	sig.operations = view.Operations
 	sig.result = act.OutputTypeName
 	switch act.AppleIdentifier {
 	case "is.workflow.actions.text.split", "is.workflow.actions.text.match":
 		sig.result = "List<Text>"
 	case "is.workflow.actions.getitemfromlist":
-		if name == "getFirstItem" || name == "getLastItem" || name == "getListItem" {
+		if name == "getFirstItem" || name == "getLastItem" || name == "getListItem" || name == "getRandomItem" {
 			sig.result = "T? (T if in bounds)"
 		}
 	}
@@ -106,12 +117,22 @@ func oneCatalogSignature(reg *schema.Registry, name string) (oneSignature, bool)
 		sig.result = "Void"
 	}
 	sig.description = act.Docs.Description
-	primary, _ := act.PrimaryParameter()
+	if len(view.Operations) > 0 {
+		sig.description = "Use adjustDate(date, add: 1, unit: .days) or adjustDate(date, subtract: qty(1, \"hr\")).\n" + sig.description
+	}
 	for i, p := range act.Parameters {
-		param := oneParam{label: p.Label, typ: p.TypeName, optional: p.Optional || p.DefaultValue != nil, positional: &act.Parameters[i] == primary}
+		param := oneParam{label: view.Labels[i], typ: p.TypeName, optional: !view.Required[i], positional: i == view.Primary}
+		if p.Label == "operation" && len(view.Operations) > 0 {
+			for _, op := range view.Operations {
+				sig.aliases[op] = param.label
+			}
+		}
 		if name == "output" && param.positional {
 			param.optional = false
 			param.typ = "AnyContent"
+		}
+		if view.TextFilterKey != "" && i == view.Primary {
+			param.typ = "Text | " + p.TypeName
 		}
 		if p.Variadic {
 			param.typ = "List<" + p.TypeName + ">"
@@ -121,6 +142,13 @@ func oneCatalogSignature(reg *schema.Registry, name string) (oneSignature, bool)
 			domain, _ = reg.LookupEnum(p.EnumName)
 		}
 		param.members = oneMembers(domain, p.TypeName == "Quantity")
+		if len(view.Operations) > 0 && p.Label == "unit" {
+			for _, unit := range domain {
+				if oneWord(unit) {
+					sig.units = append(sig.units, "."+unit)
+				}
+			}
+		}
 		sig.params = append(sig.params, param)
 	}
 	// Primary is always written first, even if wire order differs.

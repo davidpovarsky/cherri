@@ -1,6 +1,7 @@
 package service
 
 import (
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -68,8 +69,28 @@ func (x *oneIndex) callSite(off int) *oneCallSite {
 				if j == 0 {
 					site.labeled = labeled
 				}
+				// An operation label selects the magnitude form. The same wire
+				// slots take text and a quantity in the long form.
+				if labeled && slices.Contains(sig.operations, ts[start].Text) {
+					quantity := start+2 < len(ts) && ts[start+2].Text == "qty"
+					for k := range sig.params {
+						p := &sig.params[k]
+						switch p.label {
+						case "operation":
+							p.label, p.typ, p.members = ts[start].Text, "Number | Quantity", nil
+						case "unit":
+							p.typ, p.members = "CalendarUnit", sig.units
+							if quantity {
+								site.used[p.label] = true
+							}
+						}
+					}
+					if j != 0 {
+						site.used["operation"] = true
+					}
+				}
 				for k, p := range sig.params {
-					if labeled && p.label == ts[start].Text || !labeled && !site.used[p.label] {
+					if labeled && (p.label == ts[start].Text || p.label == sig.aliases[ts[start].Text]) || !labeled && !site.used[p.label] {
 						if j == 0 {
 							site.active = k
 						} else {
@@ -164,8 +185,8 @@ func (x *oneIndex) fields(off int) ([]CompletionItem, bool) {
 var oneActions = sync.OnceValue(func() map[string]string {
 	reg := schema.DefaultRegistry()
 	out := map[string]string{}
-	for _, act := range reg.AllActions() {
-		if sig, ok := oneCatalogSignature(reg, act.CallableName); ok {
+	for _, act := range schema.DefaultOneCatalog().Actions {
+		if sig, ok := oneCatalogSignature(reg, act.Name); ok {
 			out[sig.name] = sig.help(0).Label
 		}
 	}
@@ -237,6 +258,11 @@ func (x *oneIndex) complete(off int) []CompletionItem {
 	if c := x.callSite(start); c != nil && len(c.sig.params) > 0 {
 		active := c.sig.params[c.active]
 		if !dot && !c.labeled && last >= 0 && (ts[last].Kind == "," || ts[last].Kind == "(") {
+			if !c.used["operation"] {
+				for _, op := range c.sig.operations {
+					add(op, op+": ", "Number or Quantity", CompletionKindParameter)
+				}
+			}
 			for _, p := range c.sig.params {
 				if !p.positional && !c.used[p.label] {
 					insert := p.label + ": "
@@ -277,7 +303,18 @@ func (x *oneIndex) complete(off int) []CompletionItem {
 			}
 		}
 		for name, label := range oneActions() {
-			add(name, name, label, CompletionKindFunction)
+			if strings.HasPrefix(name, prefix) {
+				add(name, name, label, CompletionKindFunction)
+				continue
+			}
+			if v, ok := schema.DefaultOneCatalog().Lookup(name); ok {
+				for _, alias := range v.Aliases {
+					if strings.HasPrefix(alias, prefix) {
+						items = append(items, CompletionItem{Label: name, Kind: CompletionKindFunction, Detail: label, InsertText: name, TextEdit: &TextEdit{Span: span, NewText: name}})
+						break
+					}
+				}
+			}
 		}
 	}
 	sort.Slice(items, func(i, j int) bool {

@@ -36,7 +36,7 @@ assign = name ( "=" | "+=" | "-=" | "*=" | "/=" | "%=" ) rhs
 rhs = expr | control
 control = branch | "repeat" name "for" expr block | "for" name ( "," name )? "in" expr block | menu
 branch = "if" expr block ( "else" ( branch | block ) )?
-menu = "menu" expr "{" arm ( NL arm )* "}"
+menu = "menu" expr "{" arm ( ( NL | ";" ) arm )* "}"
 arm = "item" string ":" seq
 expr = fallback ( "?" expr ":" expr )?
 fallback = disj ( "??" fallback )?
@@ -47,8 +47,7 @@ sum = product ( ( "+" | "-" ) product )*
 product = unary ( ( "*" | "/" | "%" ) unary )*
 unary = ( "!" | "-" ) unary | primary ( "[" expr "]" )*
 primary = NUM | string | "true" | "false" | "none" | "null" | "." word | path | call | list | map | "(" expr ")"
-catalogTitle = ID ( " " ( word | NUM ) )+ | PUNCTUATED_TITLE
-call = ( path | catalogTitle ) args ( "do" ( name ( "," name )* "in" )? block )?
+call = path args ( "do" ( name ( "," name )* "in" )? block )?
 args = "(" ( arg ( "," arg )* ","? )? ")"
 arg = ( word ":" )? expr
 list = "[" ( expr ( "," expr )* ","? )? "]"
@@ -72,9 +71,9 @@ UTF-8 without BOM. Convert CRLF to LF before scanning and retain a byte-offset m
 
 ID starts with underscore or a Unicode letter, continues with those, marks or decimal digits (Unicode 15.0 categories L, M, Nd). Require NFC for identifiers, compare exactly, never normalize strings or keys. Reserve alphabetic terminals except item, which also matches name. In a menu, item followed by a string and colon starts an arm. The word rule permits them in selectors and labels. As a name, a single underscore is a discarded loop binder only. A discarded binder introduces no name. An underscore discard may repeat. No implicit name repair, case folding or prefix matching. Reserve the native namespace and ambient RepeatIndex/RepeatItem with optional decimal suffix. They are invalid as ordinary values or binders. Only the specified native calls may use that namespace.
 
-Scan left to right, longest complete operator first, then entire words. NUM is ASCII (0|[1-9][0-9]*)([.][0-9]+)? with no following Unicode letter or number, underscore or dot. Minus is separate. No exponent, range token or semicolon. Separate a generic closing > from = with whitespace to avoid >=. Consecutive > tokens close nested types.
+Scan left to right, longest complete operator first, then entire words. NUM is ASCII (0|[1-9][0-9]*)([.][0-9]+)? with no following Unicode letter or number, underscore or dot. Minus is separate. No exponent or range token. A semicolon separates menu arms only. Separate a generic closing > from = with whitespace to avoid >=. Consecutive > tokens close nested types.
 
-Space and horizontal tab separate tokens. // runs to LF or EOF. /* … */ cannot nest. Comments separate tokens and preserve any LF as a break. Ignore leading/trailing breaks and collapse runs of breaks. Drop a break after (, [ or {, comma, colon or HOLE, and before ), ] or }, else or END. Angle brackets are operators in the scanner. Emit NL for every other break outside text. Thus a block opens on its header line. A statement ends at NL, closing brace or EOF. No newline continuation after return, an operator or a callee. A comma separates elements even across lines. Final commas are permitted where shown. A source comment emits nothing. Use the catalog comment action for visible text.
+Space and horizontal tab separate tokens. // runs to LF or EOF. /* … */ cannot nest. Comments separate tokens and preserve any LF as a break. Ignore leading/trailing breaks and collapse runs of breaks. Drop a break after (, [ or {, comma, colon or HOLE, and before ), ] or }, else or END. Angle brackets are operators in the scanner. Emit NL for every other break outside text. Thus a block opens on its header line. A statement ends at NL, closing brace, a menu arm separator or EOF. No newline continuation after return, an operator or a callee. A comma separates elements even across lines. Final commas are permitted where shown. A source comment emits nothing. Use the catalog comment action for visible text.
 
 - Double quotes emit OPEN and CLOSE. CHUNK is a maximal nonempty span of literal text and escapes. Only backslash, double quote, n, t, r, left/right brace and dollar may follow backslash, decoding to themselves except LF/tab/CR for n/t/r. A solitary closing brace, unknown escape, or unescaped dollar immediately before an opening brace is an error. Escape the dollar for currency followed by a hole.
 - In double quotes, an unescaped opening brace emits HOLE and restarts ordinary tokenization. The matching closing brace at local brace depth zero emits END. Maps and blocks balance independently of braces in nested strings or comments. A hole contains one complete expression. A doubled opening brace starts a hole containing a map when valid. It never escapes a brace.
@@ -182,7 +181,7 @@ A call has at most one primary slot, normally supplied first and positionally. A
 
 Write `saveFile(content, to: path)`, `matchText(text, pattern: pattern)`, `sendMessage(message, to: contact)`, `appendNote(text, to: note)` and `adjustDate(date, add: 1, unit: .days)`. Subtraction uses `subtract`. The quantity form `add: qty(1, "day")` supplies both magnitude and unit. Do not combine operations. Omitting the save destination selects the native prompt variant. `findNotes("Diary")` selects notes by exact name. `createNote(text)` defaults to plain text.
 
-Each action has one canonical camelCase name. The One view of the shared catalog accepts unambiguous compatibility names, title spellings and registered synonyms without warnings. Examples include `quicklook` and `Quick Look` for `quickLook`, `setClipboard` for `copyToClipboard`, and `selectFiles(multiple: true)` for `selectFile(selectMultiple: true)`. A multiword title begins with an ASCII capital and consists of words separated by single spaces. Punctuated multiword catalog titles such as `Get What's On Screen` and `Set Zoom (Mac)` form a single token. A slash between identifiers still means division, so use `search` for Search/Spotlight. Structured control entries require blocks. Compare spellings exactly. Two spellings of a slot still count as duplicate arguments.
+Action names are ordinary identifiers. Write the camelCase form of a familiar title, such as `getWhatsOnScreen()` or `getContentsOfURL(url)`. The One view resolves unambiguous compatibility names and registered synonyms without warnings. Formatting uses canonical names and labels, such as `quickLook` for `quicklook`, `copyToClipboard` for `setClipboard` and `selectFile(selectMultiple: true)` for `selectFiles(multiple: true)`. Structured control entries require blocks. Compare spellings exactly. Two spellings of a slot still count as duplicate arguments.
 
 If the shared primary changed, an explicit new primary label can disambiguate an older positional call. Formatting `matchText(pattern, text: subject)` must keep the pattern expression first and label it. Explicitly labeled forms can preserve this order. The formatter normalizes resolved catalog spellings without moving argument expressions. Use `schema.NewOneCatalog(schema.DefaultRegistry()).Lookup(name)` to inspect canonical slots and synonyms. A call diagnostic suggests a complete canonical call when a target is known. Related names are suggestions only. Never substitute an unrelated action.
 

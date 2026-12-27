@@ -259,8 +259,8 @@ func (c *check) index(n, base, key s.Node, t Type) Type {
 	if t.Name == "List" {
 		c.expr(key, typ("Number"))
 		c.position(key, t.Length, 1)
-		_, fixed := c.Literals[key].(float64)
-		if fixed && t.Length >= 0 || c.proved(base, key) {
+		pos, fixed := c.Literals[key].(float64)
+		if fixed && (t.Length >= 0 || pos >= 1 && pos <= c.minimum[c.Symbols[base]]) || c.proved(base, key) {
 			return *t.Elem
 		}
 		if t.Elem.Optional {
@@ -271,7 +271,7 @@ func (c *check) index(n, base, key s.Node, t Type) Type {
 	c.expr(key, typ("Text"))
 	if t.Name == "Map" {
 		if key, ok := c.Literals[key].(string); ok && t.Guaranteed[key] {
-			return t.Fields[key].Maybe()
+			return t.Fields[key]
 		}
 		if t.Elem.Optional {
 			fail(n, "OPTIONAL", "Use a present map element type.")
