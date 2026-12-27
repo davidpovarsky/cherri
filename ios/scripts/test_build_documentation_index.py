@@ -1,6 +1,10 @@
 import hashlib
 import json
 from pathlib import Path
+import os
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -17,19 +21,19 @@ class DocumentationIndexTests(unittest.TestCase):
         self.git("config", "user.name", "Documentation test")
         self.git("config", "user.email", "test@example.invalid")
         self.git("config", "core.autocrlf", "false")
-        self.git("remote", "add", "origin", docs.DOCS_REPO)
-        self.manifest = {"languageVersion": "2.0", "docsRepo": docs.DOCS_REPO,
-                         "compilerCommit": "a" * 40, "schemaFingerprint": "b" * 64,
+        self.git("remote", "add", "origin", docs.REPO)
+        self.manifest = {"languageVersion": "2.0", "docsRepo": docs.REPO,
+                         "compilerRepo": docs.REPO, "schemaFingerprint": "b" * 64,
                          "macroFingerprint": "c" * 64}
         for path in docs.SOURCES:
-            self.write(path, "---\ntitle: Current documentation\n---\n# Current section\n\nCurrent V2 prose.\n")
-        self.write("fork-language/guide.md", self.read("fork-language/guide.md") +
+            self.write(path, "# Current section\n\nCurrent V2 prose.\n")
+        self.write("docs/language-v2/language-guide.md", self.read("docs/language-v2/language-guide.md") +
                    '\n## Unicode & code\n\n```cherri\nlet שלום = "👩‍💻"\n// # This is code\nshow(שלום)\n```\n')
-        self.write("fork-language/actions.md", self.read("fork-language/actions.md") +
+        self.write("docs/language-v2/actions-reference.md", self.read("docs/language-v2/actions-reference.md") +
                    "\n**Schema Fingerprint:** `" + "b" * 64 + "`\n" +
                    "**Compiler Macro Fingerprint:** `" + "c" * 64 + "`\n" +
                    "\n### `show`\n\nShow Result.\n\n```cherri\nshow(input: Any)\n```\n")
-        self.write("fork-language/migration.md", self.read("fork-language/migration.md") +
+        self.write("docs/language-v2/migration.md", self.read("docs/language-v2/migration.md") +
                    '\n```cherri-legacy\n@old = "Migration only"\n```\n')
         self.write("language/obsolete.md", "# OBSOLETE_ONLY_SENTINEL\nLegacy page.")
         self.commit()
@@ -48,10 +52,11 @@ class DocumentationIndexTests(unittest.TestCase):
     def commit(self):
         self.git("add", ".")
         self.git("commit", "-qm", "Synthetic documentation fixture")
-        self.manifest["docsCommit"] = self.git("rev-parse", "HEAD").decode().strip()
+        self.manifest["compilerCommit"] = self.manifest["docsCommit"] = self.git("rev-parse", "HEAD").decode().strip()
 
     def build(self):
-        return docs.build_index(self.root, self.manifest)
+        docs.check_checkout(self.root, self.manifest["docsCommit"])
+        return docs.build_index_from_sources({p: (self.root / p).read_bytes() for p in docs.SOURCES}, self.manifest)
 
     def testExactCodeAndSourceBinding(self):
         index = self.build()
@@ -64,21 +69,21 @@ class DocumentationIndexTests(unittest.TestCase):
         self.assertEqual(index["docsCommit"], self.manifest["docsCommit"])
 
     def testTriggerReferenceIsBundledAndLinksToItsPinnedSource(self):
-        self.write("fork-language/triggers.md", self.read("fork-language/triggers.md") +
+        self.write("docs/language-v2/triggers-reference.md", self.read("docs/language-v2/triggers-reference.md") +
                    "\n## notification\n\nNative identifier: `WFNotificationTrigger`.\n")
-        self.write("fork-language/guide.md", self.read("fork-language/guide.md") +
-                   "\nSee [triggers]({{ '/fork-language/triggers' | relative_url }}).\n")
+        self.write("docs/language-v2/language-guide.md", self.read("docs/language-v2/language-guide.md") +
+                   "\nSee [triggers](triggers-reference.md).\n")
         self.commit()
         index = self.build()
         self.assertEqual(len(index["sourceFiles"]), 5)
-        self.assertTrue(any(row["sourcePath"] == "fork-language/triggers.md"
+        self.assertTrue(any(row["sourcePath"] == "docs/language-v2/triggers-reference.md"
                             and row["title"] == "notification" for row in index["sections"]))
-        expected = "https://github.com/davidpovarsky/cherrilang.org/blob/" + self.manifest["docsCommit"] + "/fork-language/triggers.md"
+        expected = "https://github.com/davidpovarsky/cherri/blob/" + self.manifest["docsCommit"] + "/docs/language-v2/triggers-reference.md"
         self.assertIn(expected, json.dumps(index))
 
     def testMissingTriggerSourceFailsClosed(self):
         sources = {path: self.git("show", "HEAD:" + path) for path in docs.SOURCES}
-        del sources["fork-language/triggers.md"]
+        del sources["docs/language-v2/triggers-reference.md"]
         with self.assertRaisesRegex(ValueError, "source scope mismatch"):
             docs.build_index_from_sources(sources, self.manifest)
 
@@ -106,16 +111,15 @@ class DocumentationIndexTests(unittest.TestCase):
             docs.build_index_from_sources(nonbytes, self.manifest)
 
     def testDirtyTrackedSourceRejected(self):
-        self.write("fork-language/guide.md", self.read("fork-language/guide.md") + "\nTampered")
+        self.write("docs/language-v2/language-guide.md", self.read("docs/language-v2/language-guide.md") + "\nTampered")
         with self.assertRaisesRegex(ValueError, "dirty"):
             self.build()
 
-    def testUntrackedSourceRejectedAndNeverResetByFetch(self):
-        self.write("canary.txt", "preserve this unrelated work")
-        docs.fetch_docs(self.root, self.manifest)
+    def testUntrackedSourceRejectedAndNeverReset(self):
+        self.write("docs/language-v2/canary.txt", "preserve this unrelated work")
         with self.assertRaisesRegex(ValueError, "dirty"):
             self.build()
-        self.assertEqual(self.read("canary.txt"), "preserve this unrelated work")
+        self.assertEqual(self.read("docs/language-v2/canary.txt"), "preserve this unrelated work")
 
     def testWrongRevisionRejected(self):
         self.manifest["docsCommit"] = "d" * 40
@@ -128,13 +132,13 @@ class DocumentationIndexTests(unittest.TestCase):
             self.build()
 
     def testSchemaMismatchRejectedEvenInCleanCommit(self):
-        self.write("fork-language/actions.md", self.read("fork-language/actions.md").replace("b" * 64, "e" * 64))
+        self.write("docs/language-v2/actions-reference.md", self.read("docs/language-v2/actions-reference.md").replace("b" * 64, "e" * 64))
         self.commit()
         with self.assertRaisesRegex(ValueError, "Schema Fingerprint mismatch"):
             self.build()
 
     def testMacroMismatchRejectedEvenInCleanCommit(self):
-        self.write("fork-language/actions.md", self.read("fork-language/actions.md").replace("c" * 64, "e" * 64))
+        self.write("docs/language-v2/actions-reference.md", self.read("docs/language-v2/actions-reference.md").replace("c" * 64, "e" * 64))
         self.commit()
         with self.assertRaisesRegex(ValueError, "Macro Fingerprint mismatch"):
             self.build()
@@ -149,27 +153,27 @@ class DocumentationIndexTests(unittest.TestCase):
         sections = self.build()["sections"]
         migration = [s for s in sections if s["migrationOnly"]]
         self.assertTrue(migration)
-        self.assertTrue(all(s["sourcePath"] == "fork-language/migration.md" for s in migration))
+        self.assertTrue(all(s["sourcePath"] == "docs/language-v2/migration.md" for s in migration))
         self.assertFalse(any(block["language"] == "cherri-legacy"
                              for s in sections if not s["migrationOnly"] for block in s["blocks"]))
 
     def testLegacyCodeOutsideMigrationRejected(self):
-        self.write("fork-language/guide.md", self.read("fork-language/guide.md").replace("```cherri", "```cherri-legacy"))
+        self.write("docs/language-v2/language-guide.md", self.read("docs/language-v2/language-guide.md").replace("```cherri", "```cherri-legacy"))
         self.commit()
         with self.assertRaisesRegex(ValueError, "Legacy example outside"):
             self.build()
 
     def testLegacyFenceInfoCannotBypassMigrationPolicy(self):
-        original = self.read("fork-language/guide.md")
+        original = self.read("docs/language-v2/language-guide.md")
         for info in ["cherri-legacy title=example", "ChErRi-LeGaCy", "cherri-legacy{.example}"]:
             with self.subTest(info=info):
-                self.write("fork-language/guide.md", original.replace("```cherri", "```" + info))
+                self.write("docs/language-v2/language-guide.md", original.replace("```cherri", "```" + info))
                 self.commit()
                 with self.assertRaisesRegex(ValueError, "Legacy example outside|Unsupported code-fence"):
                     self.build()
 
     def testUnterminatedFenceRejected(self):
-        self.write("fork-language/guide.md", self.read("fork-language/guide.md") + "\n```cherri\nbroken\n")
+        self.write("docs/language-v2/language-guide.md", self.read("docs/language-v2/language-guide.md") + "\n```cherri\nbroken\n")
         self.commit()
         with self.assertRaisesRegex(ValueError, "Unterminated code fence"):
             self.build()
@@ -178,7 +182,7 @@ class DocumentationIndexTests(unittest.TestCase):
         path = Path(self.temp.name) / "manifest.json"
         path.write_bytes(b'{"docsCommit":"first","docsCommit":"second"}')
         with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
-            docs.read_manifest(path)
+            docs.validate_metadata(json.loads(path.read_bytes(), object_pairs_hook=docs.unique_object))
 
     def testNativeBuildRejectsStaleOrDamagedGeneratedResource(self):
         raw = (json.dumps(self.build(), ensure_ascii=False, indent=2) + "\n").encode("utf-8")
@@ -208,7 +212,91 @@ class DocumentationIndexTests(unittest.TestCase):
         self.manifest["docsCommit"] = "main"
         path.write_bytes(json.dumps(self.manifest).encode())
         with self.assertRaisesRegex(ValueError, "non-immutable docsCommit"):
-            docs.read_manifest(path)
+            docs.validate_metadata(json.loads(path.read_bytes(), object_pairs_hook=docs.unique_object))
+
+
+class CompilerDocumentationBuildTests(unittest.TestCase):
+    def testBuildUsesCompilerAlone(self):
+        root = Path(__file__).resolve().parents[2]
+        for name in ("ios/scripts/bootstrap.sh", "ios/project.yml", ".github/workflows/ios-build.yml",
+                     "ios/scripts/build_documentation_index.py"):
+            with self.subTest(name=name):
+                text = (root / name).read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"cherrilang\.org|skills/cherri-shortcuts|CHERRI_DOCS_DIR|"
+                                          r"CHERRI_DOCUMENTATION_MANIFEST|cherri-pinned-docs|--docs |--fetch\b")
+
+    def testNewActionReachesOfflineAppAndStaleBundleFails(self):
+        source = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            for name in docs.INPUTS:
+                if (source / name).is_dir():
+                    shutil.copytree(source / name, root / name)
+                else:
+                    (root / name).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source / name, root / name)
+            docs.git(root, "init", "-q")
+            docs.git(root, "config", "core.autocrlf", "false")
+            docs.git(root, "remote", "add", "origin", docs.REPO)
+
+            def commit():
+                docs.git(root, "add", "--", *docs.INPUTS)
+                docs.git(root, "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                         "commit", "--no-gpg-sign", "-qm", "Offline compiler fixture")
+                return docs.git(root, "rev-parse", "HEAD").decode().strip()
+
+            def run(*args, error=None):
+                result = subprocess.run([sys.executable, "ios/scripts/build_documentation_index.py",
+                                         "--metadata", "metadata.json", "--output", "index.json", *args],
+                                        cwd=root, capture_output=True, timeout=210,
+                                        env=dict(os.environ, GIT_ALLOW_PROTOCOL="file", GOPROXY="off"))
+                if error:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(error, result.stderr)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            before = commit()
+            receipt = root / "receipt.json"
+            receipt.write_bytes(run())
+            output = root / "index.json"
+            original = json.loads(output.read_bytes())
+            self.assertEqual(original["docsCommit"], before)
+            verify = ("--verify-output", "--receipt", "receipt.json")
+            run(*verify)
+
+            registry = root / "internal/language/schema/generated_registry.go"
+            marker = b"actions := []*ActionSchema{"
+            extra = b'\n{ID:"appDocsProbe", CallableName:"appDocsProbe", AppleIdentifier:"test.doc.probe"},'
+            self.assertNotIn(b"appDocsProbe", output.read_bytes())
+            registry.write_bytes(registry.read_bytes().replace(marker, marker + extra, 1))
+            run(error=b"inputs are dirty")
+            after = commit()
+            run(*verify, error=b"Stale generated documentation")
+            receipt.write_bytes(run())
+            current = json.loads(output.read_bytes())
+            self.assertEqual(current["docsCommit"], after)
+            self.assertEqual(current["compilerCommit"], after)
+            self.assertNotEqual(current["schemaFingerprint"], original["schemaFingerprint"])
+            self.assertIn("appDocsProbe", [s["title"] for s in current["sections"] if s["sourcePath"] == docs.ACTIONS])
+            run(*verify)
+
+            # A stale reference with a matching receipt must still fail fresh generation.
+            payload = output.read_bytes().replace(b"appDocsProbe", b"oldDocsProbe")
+            output.write_bytes(payload)
+            updated = dict(json.loads(receipt.read_bytes()), bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest())
+            receipt.write_bytes(json.dumps(updated).encode())
+            run(*verify, error=b"Stale generated documentation")
+            docs.git(root, "update-index", "--skip-worktree", docs.GUIDE)
+            (root / docs.GUIDE).unlink()
+            run(error=b"Hidden or partial inputs")
+            # Git can model a linked source even on hosts without symlink privileges.
+            blob = docs.git(root, "rev-parse", "HEAD:" + docs.GUIDE).decode().strip()
+            docs.git(root, "update-index", "--cacheinfo", "120000," + blob + "," + docs.GUIDE)
+            tree = docs.git(root, "write-tree").decode().strip()
+            with self.assertRaisesRegex(ValueError, "Linked or invalid"):
+                docs.compiler_sources(root, tree, check_local=False)
 
 
 if __name__ == "__main__":

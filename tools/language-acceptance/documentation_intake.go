@@ -25,6 +25,11 @@ var documentationSourcePaths = []string{
 	"fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md",
 }
 
+var appDocumentationPaths = []string{
+	"docs/language-v2/index.md", "docs/language-v2/language-guide.md",
+	"docs/language-v2/actions-reference.md", "docs/language-v2/migration.md", "docs/language-v2/triggers-reference.md",
+}
+
 var documentationAppTests = []string{
 	"DocumentationIndexTests/testD03BundledCurrentDocumentationSearch",
 	"DocumentationIndexTests/testD03RejectsHistoricalAndDamagedBundleRows",
@@ -190,8 +195,12 @@ func documentationManifestPins(record EvidenceRecord, manifest *EvidenceManifest
 }
 
 func documentationSourceMap(files []documentationSourceFile) (map[string]string, error) {
+	return checkedDocumentationSources(files, documentationSourcePaths)
+}
+
+func checkedDocumentationSources(files []documentationSourceFile, paths []string) (map[string]string, error) {
 	var expected = make(map[string]bool)
-	for _, name := range documentationSourcePaths {
+	for _, name := range paths {
 		expected[name] = true
 	}
 	var result = make(map[string]string)
@@ -221,7 +230,7 @@ func validateDocumentationIndex(data []byte, pins documentationPins) (documentat
 		len(index.Sections) <= 500 {
 		return index, 0, fmt.Errorf("bundled documentation tuple or complete section set differs")
 	}
-	var sources, sourceErr = documentationSourceMap(index.SourceFiles)
+	var sources, sourceErr = checkedDocumentationSources(index.SourceFiles, appDocumentationPaths)
 	if sourceErr != nil {
 		return index, 0, sourceErr
 	}
@@ -231,7 +240,7 @@ func validateDocumentationIndex(data []byte, pins documentationPins) (documentat
 	for _, section := range index.Sections {
 		if sources[section.SourcePath] == "" || section.SourceLine <= 0 ||
 			section.ID != section.SourcePath+":"+strconv.Itoa(section.SourceLine) || seen[section.ID] ||
-			section.MigrationOnly != (section.SourcePath == "fork-language/migration.md") ||
+			section.MigrationOnly != (section.SourcePath == "docs/language-v2/migration.md") ||
 			section.Title == "" || section.DocumentTitle == "" || len(section.Blocks) == 0 {
 			return index, 0, fmt.Errorf("historical, duplicated, or malformed documentation section")
 		}
@@ -244,7 +253,7 @@ func validateDocumentationIndex(data []byte, pins documentationPins) (documentat
 				(block.Language == "cherri-legacy" && !section.MigrationOnly) {
 				return index, 0, fmt.Errorf("invalid or silently active Legacy documentation block")
 			}
-			if section.Title == "show" && section.SourcePath == "fork-language/actions.md" &&
+			if section.Title == "show" && section.SourcePath == "docs/language-v2/actions-reference.md" &&
 				block.Kind == "code" && strings.Contains(block.Text, "show(") {
 				showFound = true
 			}
@@ -390,7 +399,7 @@ func validateDocumentationApp(record EvidenceRecord, manifest *EvidenceManifest,
 	var generated documentationGenerationReceipt
 	if err := decodeDocumentationJSON(artifacts["documentation-receipt.json"], &generated); err != nil ||
 		generated.DocsCommit != pins.DocsCommit || generated.CompilerCommit != pins.CompilerCommit ||
-		generated.SourceFiles != len(documentationSourcePaths) || generated.Sections != len(index.Sections) ||
+		generated.SourceFiles != len(appDocumentationPaths) || generated.Sections != len(index.Sections) ||
 		generated.Bytes != len(artifacts["documentation-index.json"]) ||
 		generated.SHA256 != identities["documentation-index.json"].SHA256 {
 		return fmt.Errorf("D03 canonical generation receipt does not bind the exact bundle")
@@ -411,33 +420,21 @@ func validateDocumentationApp(record EvidenceRecord, manifest *EvidenceManifest,
 	for i, name := range receipt.SourcePaths {
 		pairs = append(pairs, documentationSourceFile{Path: name, SHA256: receipt.SourceHashes[i]})
 	}
-	var observedSources, sourceErr = documentationSourceMap(pairs)
-	var indexSources, _ = documentationSourceMap(index.SourceFiles)
+	var observedSources, sourceErr = checkedDocumentationSources(pairs, appDocumentationPaths)
+	var indexSources, _ = checkedDocumentationSources(index.SourceFiles, appDocumentationPaths)
 	if sourceErr != nil || !reflect.DeepEqual(observedSources, indexSources) {
 		return fmt.Errorf("D03 observed bundled sources differ from the exact index")
 	}
-	var docsRoot, docsErr = documentationDocsRepository(pins)
-	if docsErr != nil {
-		return docsErr
-	}
-	var canonicalSources = make(map[string][]byte)
-	for _, name := range documentationSourcePaths {
-		var original, objectErr = documentationGitBlob(docsRoot, pins.DocsCommit, name)
-		if objectErr != nil || nativeEncodingDigest(original) != indexSources[name] {
-			return fmt.Errorf("D03 bundled source hash differs from the pinned docs Git blob: %s", name)
-		}
-		canonicalSources[name] = original
-	}
 	var canonical, generationErr = canonicalDocumentationIndex(resolveRepoRoot(), record.ImplementationSHA,
-		artifacts["documentation-compatibility-manifest.json"], canonicalSources)
+		artifacts["documentation-compatibility-manifest.json"], indexSources)
 	if generationErr != nil {
 		return generationErr
 	}
 	if !bytes.Equal(canonical, artifacts["documentation-index.json"]) {
-		return fmt.Errorf("D03 bundled content differs from the canonical K generator applied to the exact D Git blobs")
+		return fmt.Errorf("D03 bundled content differs from the canonical K generator applied to its compiler sources")
 	}
-	// Once the companion consumer proof exists, its actual pinned Git blob
-	// hashes also bind the app's source list. Neither consumer can drift alone.
+	// The site has separate front matter and a separate commit. Both consumers
+	// must still agree on the schema and macro contracts.
 	for _, other := range manifest.Records {
 		if other.TestID != documentationConsumerTestID || other.Tier != "docs" {
 			continue
@@ -450,9 +447,9 @@ func validateDocumentationApp(record EvidenceRecord, manifest *EvidenceManifest,
 		if err := decodeDocumentationJSON(otherArtifacts["documentation-consumers.json"], &consumers); err != nil {
 			return fmt.Errorf("D03 companion consumer report is invalid")
 		}
-		var sourceMap, sourceMapErr = documentationSourceMap(consumers.SourceFiles)
-		if sourceMapErr != nil || !reflect.DeepEqual(sourceMap, indexSources) {
-			return fmt.Errorf("D03 app and installed/public consumers disagree on pinned source bytes")
+		if _, err := documentationSourceMap(consumers.SourceFiles); err != nil ||
+			consumers.SchemaFingerprint != pins.SchemaFingerprint || consumers.MacroFingerprint != pins.MacroFingerprint {
+			return fmt.Errorf("D03 app and installed/public consumers disagree on compiler contracts")
 		}
 	}
 	return nil
@@ -490,13 +487,21 @@ func validateDocumentationRecord(id string, record EvidenceRecord, manifest *Evi
 	if err != nil {
 		return fail(err)
 	}
-	var pins, pinsErr = documentationManifestPins(record, manifest, artifacts["documentation-compatibility-manifest.json"])
-	if pinsErr != nil {
-		return fail(pinsErr)
-	}
+	data := artifacts["documentation-compatibility-manifest.json"]
 	if record.Tier == "integration" {
+		var pins documentationPins
+		if err := decodeDocumentationJSON(data, &pins); err != nil || manifest == nil ||
+			pins.CompilerCommit != record.ImplementationSHA || pins.DocsCommit != record.ImplementationSHA ||
+			manifest.ImplementationSHA != record.ImplementationSHA || pins.SchemaFingerprint != manifest.SchemaFingerprint ||
+			pins.CodecFingerprint != manifest.CodecFingerprint {
+			return fail(fmt.Errorf("app documentation does not match the compiler commit"))
+		}
 		err = validateDocumentationApp(record, manifest, artifacts, identities, pins)
 	} else {
+		pins, pinsErr := documentationManifestPins(record, manifest, data)
+		if pinsErr != nil {
+			return fail(pinsErr)
+		}
 		err = validateDocumentationConsumers(record, artifacts, identities, pins)
 	}
 	if err != nil {

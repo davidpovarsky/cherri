@@ -36,8 +36,8 @@ struct DocumentationIndex: Decodable {
     let sections: [DocumentationSection]
 
     static let sourcePaths: Set<String> = [
-        "fork-language/index.md", "fork-language/guide.md",
-        "fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md"
+        "docs/language-v2/index.md", "docs/language-v2/language-guide.md",
+        "docs/language-v2/actions-reference.md", "docs/language-v2/migration.md", "docs/language-v2/triggers-reference.md"
     ]
 
     static func load(bundle: Bundle = .main) throws -> DocumentationIndex {
@@ -52,7 +52,7 @@ struct DocumentationIndex: Decodable {
         guard data.count <= 2_000_000 else { throw DocumentationError.invalid }
         let index = try JSONDecoder().decode(DocumentationIndex.self, from: data)
         guard index.formatVersion == 1, index.languageVersion == "2.0",
-              isHex(index.docsCommit, length: 40), isHex(index.compilerCommit, length: 40),
+              isHex(index.docsCommit, length: 40), index.compilerCommit == index.docsCommit,
               isHex(index.schemaFingerprint, length: 64), isHex(index.macroFingerprint, length: 64),
               index.sourceFiles.count == sourcePaths.count,
               Set(index.sourceFiles.map(\.path)) == sourcePaths,
@@ -62,7 +62,7 @@ struct DocumentationIndex: Decodable {
               index.sections.allSatisfy({ section in
                   sourcePaths.contains(section.sourcePath) && section.sourceLine > 0 &&
                   section.id == "\(section.sourcePath):\(section.sourceLine)" &&
-                  section.migrationOnly == (section.sourcePath == "fork-language/migration.md") &&
+                  section.migrationOnly == (section.sourcePath == "docs/language-v2/migration.md") &&
                   !section.title.isEmpty && !section.blocks.isEmpty &&
                   section.blocks.allSatisfy {
                       ["prose", "code"].contains($0.kind) &&

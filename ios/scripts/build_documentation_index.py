@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Bundle only the manifest-pinned fork documentation for offline app search."""
+"""Build offline search from the compiler commit being built."""
 import argparse
 import hashlib
+import io
 import json
+import os
+import tarfile
+import tempfile
 from pathlib import Path
 import re
 import subprocess
 
-DOCS_REPO = "https://github.com/davidpovarsky/cherrilang.org.git"
-SOURCES = ("fork-language/index.md", "fork-language/guide.md",
-           "fork-language/actions.md", "fork-language/migration.md", "fork-language/triggers.md")
+REPO = "https://github.com/davidpovarsky/cherri.git"
+INDEX, GUIDE, ACTIONS, MIGRATION, TRIGGERS = SOURCES = (
+    "docs/language-v2/index.md", "docs/language-v2/language-guide.md",
+    "docs/language-v2/actions-reference.md", "docs/language-v2/migration.md",
+    "docs/language-v2/triggers-reference.md")
+INPUTS = (INDEX, GUIDE, MIGRATION, "go.mod", "go.sum", "tools/language-docs",
+          "internal/language", "third_party/go-plist", "ios/scripts/build_documentation_index.py")
 
 
 def require(ok, message):
@@ -18,7 +26,7 @@ def require(ok, message):
 
 
 def git(root, *args):
-    return subprocess.check_output(["git", "-C", str(root), *args],
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(root), *args],
                                    stderr=subprocess.PIPE, timeout=120)
 
 
@@ -30,75 +38,86 @@ def unique_object(pairs):
     return result
 
 
-def read_manifest(path):
-    manifest = json.loads(Path(path).read_bytes(), object_pairs_hook=unique_object)
-    require(manifest.get("docsRepo") == DOCS_REPO, "Unexpected docs repository")
+def validate_metadata(manifest):
+    require(manifest.get("docsRepo") == manifest.get("compilerRepo") == REPO,
+            "Unexpected compiler repository")
     for key, size in (("docsCommit", 40), ("compilerCommit", 40),
                       ("schemaFingerprint", 64), ("macroFingerprint", 64)):
         require(isinstance(manifest.get(key), str) and
                 re.fullmatch("[0-9a-f]{%d}" % size, manifest[key]),
                 "Missing or non-immutable " + key)
     require(manifest.get("languageVersion") == "2.0", "Unsupported language version")
+    require(manifest["docsCommit"] == manifest["compilerCommit"], "Documentation revision mismatch")
     return manifest
 
 
-def fetch_docs(root, manifest):
-    # Never reset a caller's existing checkout.
-    if root.exists():
-        return
-    root.mkdir(parents=True)
-    git(root, "init", "-q")
-    git(root, "config", "core.autocrlf", "false")
-    git(root, "remote", "add", "origin", manifest["docsRepo"])
-    git(root, "fetch", "--depth=1", "origin", manifest["docsCommit"])
-    git(root, "checkout", "--detach", "-q", "FETCH_HEAD")
+def check_checkout(root, commit):
+    inputs = ("docs/language-v2", "actions", ":(top,glob)*.go", *INPUTS[3:])
+    common = Path(git(root, "rev-parse", "--git-common-dir").decode().strip())
+    require(not (root / common / "objects/info/alternates").exists(), "Borrowed compiler object store")
+    origin = git(root, "remote", "get-url", "origin").decode().strip().removesuffix(".git")
+    require(origin in (REPO[:-4], "git@github.com:davidpovarsky/cherri"), "Compiler origin mismatch")
+    require(git(root, "rev-parse", "HEAD").decode().strip() == commit, "Compiler revision mismatch")
+    require(not git(root, "status", "--porcelain", "--untracked-files=all", "--", *inputs),
+            "Documentation inputs are dirty")
+    flags = git(root, "ls-files", "-v", "-z", "--", *inputs).split(b"\0")
+    require(all(not entry or entry.startswith(b"H ") for entry in flags), "Hidden or partial inputs")
 
 
-def verified_sources(root, manifest):
-    require((root / ".git").is_dir(), "Documentation must use an ordinary checkout")
-    require(not (root / ".git/objects/info/alternates").exists(), "Borrowed docs object store")
-    require(git(root, "remote", "get-url", "origin").decode().strip() == manifest["docsRepo"],
-            "Documentation origin mismatch")
-    require(git(root, "rev-parse", "HEAD").decode().strip() == manifest["docsCommit"],
-            "Documentation revision mismatch")
-    require(not git(root, "status", "--porcelain", "--untracked-files=all").strip(),
-            "Documentation checkout is dirty")
-    sources = {}
-    for path in SOURCES:
-        local = root / path
-        require(not local.is_symlink() and not local.parent.is_symlink(),
-                "Documentation source must not be a symlink")
-        blob = git(root, "show", "HEAD:" + path)
-        require(local.read_bytes() == blob, "Documentation bytes differ from pinned Git blob: " + path)
-        sources[path] = blob
-    return sources
+def compiler_sources(root, commit, *, check_local):
+    # Use the same immutable inputs for native builds and later evidence replay.
+    # Generated Markdown in the checkout never supplies the app's catalog.
+    require(re.fullmatch("[a-f0-9]{40}", commit), "Expected an immutable compiler revision")
+    if check_local:
+        check_checkout(root, commit)
+    archive = git(root, "archive", "--format=tar", commit, "--", *INPUTS)
+    with tempfile.TemporaryDirectory() as folder, tarfile.open(fileobj=io.BytesIO(archive)) as tree:
+        stage = Path(folder)
+        for entry in tree:
+            if entry.isdir():
+                continue
+            path = Path(entry.name)
+            require(entry.isfile() and not path.is_absolute() and ".." not in path.parts,
+                    "Linked or invalid compiler source")
+            raw = tree.extractfile(entry).read()
+            if check_local:
+                local = root / path
+                require(local.resolve() == local and local.read_bytes() == raw,
+                        "Compiler input differs from Git: " + entry.name)
+            (stage / path).parent.mkdir(parents=True, exist_ok=True)
+            (stage / path).write_bytes(raw)
+        sources = {name: (stage / name).read_bytes() for name in (INDEX, GUIDE, MIGRATION)}
+        env = dict(os.environ, GOWORK="off", CGO_ENABLED="0", GOFLAGS="", GOOS="", GOARCH="")
+        raw = subprocess.check_output(["go", "run", "-p", "3", "-trimpath", "-mod=readonly", "./tools/language-docs",
+                                       "--app-json"], cwd=stage, env=env, timeout=180)
+        data = json.loads(raw, object_pairs_hook=unique_object)
+    sources[ACTIONS] = data.pop("actions").encode()
+    sources[TRIGGERS] = data.pop("triggers").encode()
+    trigger = data.pop("triggerFingerprint")
+    require(re.findall(r"^\*\*Trigger Fingerprint:\*\* ([0-9a-f]{64})$", sources[TRIGGERS].decode(),
+                       re.MULTILINE) == [trigger], "Trigger fingerprint mismatch")
+    metadata = dict(data, compilerCommit=commit, docsCommit=commit, compilerRepo=REPO, docsRepo=REPO)
+    if check_local:
+        check_checkout(root, commit)
+    return sources, validate_metadata(metadata)
 
 
 def display_prose(text, commit):
-    # Kramdown presentation directives have no meaning in the native reader.
-    text = "\n".join(line for line in text.splitlines()
-                     if not re.fullmatch(r"\s*\{:[^}]*}\s*", line))
     def pinned_link(match):
-        route = match.group(1).removeprefix("/").rstrip("/")
-        route = "fork-language/index" if route == "fork-language" else route
-        require(route + ".md" in SOURCES, "Unsupported relative documentation route")
-        return "https://github.com/davidpovarsky/cherrilang.org/blob/" + commit + "/" + route + ".md"
-    text = re.sub(r"\{\{\s*['\"](/fork-language/[^'\"]*)['\"]\s*\|\s*relative_url\s*}}",
-                  pinned_link, text)
-    return text.strip()
+        path = "docs/language-v2/" + match.group(1)
+        require(path in SOURCES, "Unsupported relative documentation route")
+        return "](" + REPO[:-4] + "/blob/" + commit + "/" + path + ")"
+    return re.sub(r"\]\(([a-z-]+\.md)\)", pinned_link, text).strip()
 
 
 def sections_for(path, raw, commit):
     lines = raw.decode("utf-8").splitlines()
-    require(lines and lines[0] == "---", "Missing documentation front matter")
-    end = next((i for i in range(1, len(lines)) if lines[i] == "---"), None)
-    require(end is not None, "Unterminated documentation front matter")
-    title = next((line[6:].strip().strip("\"'") for line in lines[1:end]
-                  if line.startswith("title:")), None)
+    require(lines and lines[0].startswith("# "), "Missing documentation title")
+    title = lines[0][2:].strip()
     require(title, "Documentation title missing")
-    migration = path == "fork-language/migration.md"
+    migration = path == MIGRATION
     output, blocks, pending = [], [], []
-    heading, section_line = title, end + 2
+    heading, section_line = title, 1
     fence, language, code = None, "", []
 
     def flush_prose():
@@ -117,7 +136,7 @@ def sections_for(path, raw, commit):
                            "blocks": list(blocks)})
         blocks.clear()
 
-    for number, line in enumerate(lines[end + 1:], end + 2):
+    for number, line in enumerate(lines, 1):
         if fence:
             if re.fullmatch(r"\s*" + re.escape(fence[0]) + "{" + str(len(fence)) + r",}\s*", line):
                 blocks.append({"kind": "code", "language": language, "text": "\n".join(code)})
@@ -148,13 +167,13 @@ def sections_for(path, raw, commit):
 
 
 def build_index_from_sources(sources, manifest):
-    """Build canonical content from five verified Git blobs, without filesystem I/O."""
+    """Build canonical content from five compiler-owned pages, without filesystem I/O."""
     require(isinstance(sources, dict) and set(sources) == set(SOURCES),
             "Documentation source scope mismatch")
     require(all(isinstance(sources[path], bytes) for path in SOURCES),
             "Documentation sources must be exact bytes")
     sources = {path: sources[path] for path in SOURCES}
-    actions = sources["fork-language/actions.md"].decode("utf-8")
+    actions = sources[ACTIONS].decode("utf-8")
     for label, key in (("Schema Fingerprint", "schemaFingerprint"),
                        ("Compiler Macro Fingerprint", "macroFingerprint")):
         observed = re.findall(r"\*\*" + label + r":\*\*\s*`([a-f0-9]{64})`", actions)
@@ -169,10 +188,6 @@ def build_index_from_sources(sources, manifest):
     require(len({section["id"] for section in index["sections"]}) == len(index["sections"]),
             "Duplicate documentation section")
     return index
-
-
-def build_index(root, manifest):
-    return build_index_from_sources(verified_sources(Path(root), manifest), manifest)
 
 
 def verify_output(output, receipt_path, manifest):
@@ -197,28 +212,32 @@ def verify_output(output, receipt_path, manifest):
 
 
 def main():
+    root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", type=Path, default=Path(__file__).resolve().parents[2] /
-                        "skills/cherri-shortcuts/compatibility-manifest.json")
-    parser.add_argument("--docs", type=Path)
-    parser.add_argument("--fetch", action="store_true",
-                        help="Create a new ordinary checkout at the exact manifest revision")
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] /
-                        "CherriApp/Resources/Documentation/documentation-index.json")
-    parser.add_argument("--verify-output", action="store_true",
-                        help="Reject stale or damaged generated resources before a native build")
+    parser.add_argument("--output", type=Path, default=root /
+                        "ios/CherriApp/Resources/Documentation/documentation-index.json")
+    parser.add_argument("--metadata", type=Path, required=True)
+    parser.add_argument("--verify-output", action="store_true")
     parser.add_argument("--receipt", type=Path)
     args = parser.parse_args()
-    manifest = read_manifest(args.manifest)
-    if args.verify_output:
-        require(args.receipt is not None, "--verify-output requires --receipt")
-        print(json.dumps(verify_output(args.output, args.receipt, manifest)))
-        return
-    require(args.docs is not None, "Generation requires --docs")
-    if args.fetch:
-        fetch_docs(args.docs, manifest)
-    index = build_index(args.docs, manifest)
+    commit = git(root, "rev-parse", "HEAD").decode().strip()
+    sources, manifest = compiler_sources(root, commit, check_local=True)
+    index = build_index_from_sources(sources, manifest)
     payload = (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    require(len(payload) <= 2_000_000, "Documentation exceeds native reader limit")
+    metadata = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
+    for path in (args.output, args.metadata, args.receipt):
+        if path:
+            require(not path.is_symlink() and not path.parent.is_symlink(), "Linked documentation artifact")
+    if args.verify_output:
+        require(args.receipt is not None, "Verification requires a generation receipt")
+        result = verify_output(args.output, args.receipt, manifest)
+        require(args.metadata.read_bytes() == metadata and args.output.read_bytes() == payload,
+                "Stale generated documentation")
+        print(json.dumps(result))
+        return
+    args.metadata.parent.mkdir(parents=True, exist_ok=True)
+    args.metadata.write_bytes(metadata)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(payload)
     print(json.dumps({"docsCommit": index["docsCommit"], "compilerCommit": index["compilerCommit"],
