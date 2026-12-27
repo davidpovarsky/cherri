@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- XCTest summaries did not associate exports with individual cases. Index pinned screenshots and accessibility dumps by test, stage, device and configuration. Reject ambiguous or changed inputs and grant no visual or runtime acceptance.
 - Lumen lacked an offline check for exact import and response choice. Require a synthetic Add Shortcut tap in Shortcuts and sheet dismissal. Simulate the unsigned upstream fixture so tool calls win, main text survives, and only nonempty fallback parts are joined.
 - The URL setter README still called the follow-up pending. Link the public two-producer qualification and record its outcomes. Preserve the failed ARM64 batch, the historical checkpoint and outstanding device checks.
 - F01 stored shorthand tiers and three local producers lacked original-result checks. Use canonical F01 levels, retain F01 and BRG25/27 reports with native tiers pending, and offer a seven-case dispatch that checks four parents, six children and eight records. Use setup-go v6 because v3 fails actionlint. Keep all 179 as the default and preserve failure logging.
