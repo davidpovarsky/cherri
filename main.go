@@ -59,6 +59,9 @@ func compileLegacyCLIFile(path string) {
 }
 
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "convert" {
+		os.Exit(convertCLI(os.Args[2:]))
+	}
 	if handleEditionCLI() {
 		return
 	}
