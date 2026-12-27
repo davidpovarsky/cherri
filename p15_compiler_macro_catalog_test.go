@@ -5,17 +5,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
-	"os"
 	"testing"
 
 	"github.com/electrikmilk/cherri/internal/language/schema"
 )
 
 func TestP15CompilerMacroCatalogBoundary(t *testing.T) {
-	var body, err = os.ReadFile("docs/apple-runtime/p10/p10-505-execution-evidence.json")
-	if err != nil {
-		t.Fatal(err)
-	}
+	body := p15ExtractedGit(t, ".", "show", "ed59e7d589aa8f477802bdb833adf2dba4d061ad:docs/apple-runtime/p10/p10-505-execution-evidence.json")
 	var frozen struct {
 		Total      int `json:"totalCatalogEntries"`
 		Callables  int `json:"callableCount"`
