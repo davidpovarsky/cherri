@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-27
+
+- Build & Test missed pull requests and pushes outside main and agent branches. Cover pull requests and all branch pushes with read-only contents permission. Use setup-go v6 and full checkouts for the suite, including Nix and Official Compilers. Keep the original archived inputs reachable, the guard independent, and CI04 pinned to the reviewed workflow with both Inspector helpers and unchanged runner and verifier checks.
+
 ## 2026-12-26
 
 - Initialize built-in flags before loading the canonical action catalog. A cold platform check must agree with the schema even when no Legacy parse has run.
