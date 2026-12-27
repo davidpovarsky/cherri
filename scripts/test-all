@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""Run the Linux Go suites, including nested modules and the CI tag selections."""
+import argparse
+from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+
+
+def output(*args, cwd=None, **opts):
+    p = subprocess.run(args, cwd=cwd, capture_output=True, **opts)
+    if p.returncode:
+        raise RuntimeError(f"{args}: {p.stderr.decode(errors='replace')}{p.stdout.decode(errors='replace')}")
+    return p.stdout.decode()
+
+
+def checkout(target, edits=True):
+    # Keep real Git history for provenance checks. No test writes into the caller's tree.
+    output("git", "clone", "--quiet", "--shared", "--no-checkout", root, target)
+    output("git", "checkout", "--quiet", "--detach", revision, cwd=target)
+    for path in changes if edits else ():
+        src, dest = root/path, target/path
+        dest.unlink(missing_ok=True)
+        if src.exists() or src.is_symlink():
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copy2(src, dest, follow_symlinks=False)
+    return target
+
+
+def build(pkg, tag):
+    cwd = source/pkg
+    key = (pkg.replace("/", "_") if pkg != "." else "root") + "-" + tag
+    binary = scratch/(key + ".test")
+    if tag in ("cherri24", "cherri30"):
+        version = ".".join(tag[-2:])
+        wasm = source/".build/ios-cherri-core"/("compiler" + tag[-2:] + ".wasm")
+        output("go", "build", "-mod=readonly", "-trimpath", "-ldflags=-s -w", "-o", wasm, ".",
+               cwd=source/("compat/cherri-" + version),
+               env=dict(os.environ, GOOS="wasip1", GOARCH="wasm", CGO_ENABLED="0"))
+    flags = [] if tag == "default" else ["-race" if tag == "race" else "-tags=" + tag]
+    output("go", "test", "-c", *flags, "-o", binary, ".", cwd=cwd)
+    prefix = {"cherri24": "TestOfficial", "cherri30": "TestOfficial",
+              "race": "TestBackendRecovery06"}.get(tag, ("Test", "Fuzz", "Example"))
+    tests = [n for n in output(binary, "-test.list", ".", cwd=cwd).splitlines() if n.startswith(prefix)]
+    if not tests:
+        raise RuntimeError(f"{key}: no tests discovered")
+    return key, binary, tests
+
+
+def split(pkg, tag, tests):
+    if tag != "default":
+        yield tests, False
+        return
+    # Keep producers and consumers in Go registration order. Isolate package manifests,
+    # signed cases, and the three aliases that write the same parity report.
+    if pkg == "." or pkg.startswith("compat/"):
+        for group in ({"TestPackages"}, {"TestCherri"},
+                      {"TestCherriNoSign", "TestCompileNoSign", "TestDecomp", "TestRoundTrip", "TestActionIdentifiers"},
+                      {"TestActionParityMatrix", "TestParityMatrix_Explicit12Categories", "TestCompilerEndToEndParityMatrix"}):
+            chosen = [n for n in tests if n in group]
+            if chosen:
+                yield chosen, True
+                tests = [n for n in tests if n not in group]
+    # Start the long subprocess suites first. Each has its own inner worker pool.
+    if pkg == ".":
+        slow = ("TestP10_IsolatedCompilerMutationGate", "TestP15SchemaOptionalDeclarationPropagation",
+                "TestP15RP08SchemaIdentityProduction", "TestP10_VerifyAndRecord505CatalogExecution",
+                "TestSEM33_Sequential", "TestP15CanonicalBehaviorSourcePropagation", "TestP15B02AC01CatalogMigration",
+                "TestSharedCompilerParity", "TestAppleNativeAppIntentFollowupPlatformBoundary",
+                "TestAppleNativeAppIntentPlatformAvailability",
+                "TestP15RP45ExtractedInstallAndRollback", "TestUpstreamPropagationRehearsal",
+                "TestP15SchemaGenerationFailureControls")
+    elif pkg == "tools/language-acceptance":
+        slow = ("TestSupplementalAcceptanceProductionEvidence", "TestExtractedInstallActualProductionEvidence",
+                "TestPackagedSkillActualProductionEvidence", "TestSchemaSupplementalProductionEvidence",
+                "TestSupplementalVerificationProductionEvidence", "TestSkillUpdateProductionEvidence",
+                "TestP15BRG24ProductionEvidence", "TestSupplementalLocalContractsProductionEvidence",
+                "TestP15BRG33ProductionEvidence", "TestCatalogAccountingProductionEvidence",
+                "TestCatalogBaselineProductionEvidence", "TestSkillPackageProductionEvidence",
+                "TestDeclarationTriggerProductionEvidence", "TestAIEvaluationHarnessEvidenceRetainsExternalRequirement")
+    else:
+        slow = ()
+    for prefix in slow:
+        for name in [n for n in tests if n.startswith(prefix)]:
+            yield [name], False
+            tests.remove(name)
+    count = {".": 64, "tools/language-acceptance": 32, "internal/language/service": 5}.get(pkg, 1)
+    for i in range(min(count, len(tests))):
+        yield tests[i::count], False
+
+
+def execute(pkg, tag, key, binary, names, private, *, isolated=False):
+    directory = checkout(scratch/key) if private else fixture
+    if pkg not in (".", "tools/language-acceptance"):
+        directory = source if not private else directory
+    env = dict(os.environ, GOGC="400", GOMAXPROCS="4" if tag == "race" else "2")
+    # Nested go test calls must compile the same test edits as the outer suite.
+    if overlay and pkg == "tools/language-acceptance":
+        env["GOFLAGS"] = "-overlay=" + str(overlay)
+    home = scratch/(key + ".home")
+    home.mkdir()
+    env["HOME"] = str(home)
+    pending = set(names)
+    failed = False
+    attempt = 0
+    while pending:
+        selection = [n for n in names if n in pending]
+        part = key if not attempt else key + f"-remaining{attempt}"
+        (logs/(part + ".list")).write_text(json.dumps([pkg, tag, selection]))
+        # test2json ignores INT and QUIT. The installer signal tests need normal dispositions.
+        args = ["go", "tool", "test2json", "-t", "-p", pkg,
+                "env", "--default-signal=INT,QUIT", binary, "-test.v=test2json",
+                "-test.timeout=90m", "-test.run=^(" + "|".join(selection) + ")$"]
+        errors = []
+        deadlines = set()
+        tracebacks = set()
+        broken = set()
+        tail = defaultdict(lambda: deque(maxlen=25))
+        with (logs/(part + ".jsonl")).open("wb") as log:
+            result = subprocess.run(args, cwd=directory/pkg, env=env, stdout=log, stderr=subprocess.STDOUT)
+        with (logs/(part + ".jsonl")).open() as log:
+            for line in log:
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    errors.append(line)
+                    continue
+                name = event.get("Test", "")
+                action = event["Action"]
+                if action == "output":
+                    detail = event["Output"]
+                    if any(marker in detail for marker in ("context deadline exceeded", "panic: test timed out",
+                                                            "compilation timed out", "timeout=true", "process=signal: killed")):
+                        deadlines.add(name.partition("/")[0])
+                    if "goroutine " in detail and pkg == "tools/language-acceptance":
+                        tracebacks.add(name)
+                    if detail.strip() and not detail.lstrip().startswith(("=== ", "--- PASS", "--- SKIP")):
+                        if "base64=" not in detail and "base64\"" not in detail:
+                            tail[name].append(detail[:600])
+                if action in ("pass", "skip", "fail") and name:
+                    pending.discard(name)
+                    if action == "fail":
+                        # The acceptance wrapper truncates the start of inner Go timeout
+                        # panics. Require a stack dump and the full three-minute budget.
+                        if name in tracebacks and event["Elapsed"] >= 180:
+                            deadlines.add(name)
+                        broken.add(name.partition("/")[0])
+                        errors.append(f"{pkg} [{tag}] {name}\n" + "".join(tail[name]))
+                    tail.pop(name, None)
+        # Only a deadline can request a second run, with the same binary,
+        # cases and internal deadlines. Keep the first attempt for auditing.
+        if (not isolated and broken and broken <= deadlines and not pending
+                and tag != "race" and not private and all(n in selection for n in broken)):
+            deferred.append((pkg, tag, part, binary, selection, private))
+            return False
+        if result.returncode or errors or pending:
+            failed = True
+            if not errors:
+                errors.append(f"{key}: exit {result.returncode}, missing {sorted(pending)}\n" + "".join(tail[""]))
+            print("".join(errors).rstrip(), file=sys.stderr, flush=True)
+        # An os.Exit in one CLI test must not prevent independent cases from running.
+        if len(selection) == len(pending):
+            break
+        attempt += 1
+    return failed
+
+
+def run():
+    global source, fixture, overlay
+    source = checkout(scratch/"source")
+    fixture = source
+    overlay = None
+    # Install and provenance tests build from a clean Git revision. Only when
+    # all edits are test infrastructure can that revision serve as product input.
+    harness = {"scripts/test-all", "CHANGES.md", "tools/language-acceptance/publication_current_suite.go",
+               "tools/shortcuts-simulator-qa/native_complete_supplement_fixtures.py",
+               "tools/shortcuts-simulator-qa/test_native_complete_supplement_authority.py"}
+    if changes and all(f.endswith("_test.go") or f in harness for f in changes):
+        fixture = checkout(scratch/"product", edits=False)
+        replacements = {str(fixture/f): str(source/f) if (source/f).is_file() else ""
+                        for f in changes if f.endswith("_test.go")}
+        if replacements:
+            overlay = scratch/"tests.json"
+            overlay.write_text(json.dumps({"Replace": replacements}))
+    files = output("git", "ls-files", "-co", "--exclude-standard", "-z", "*_test.go").split("\0")
+    packages = {str(Path(f).parent) for f in files if f and (source/f).is_file()}
+    matrix = [(p, "default") for p in sorted(packages)]
+    matrix += [(".", t) for t in ("cherri24", "cherri30", "race")]
+    matrix += [("third_party/go-plist", t) for t in ("appengine", "dump")]
+    matrix.sort(key=lambda m: m[0] not in (".", "tools/language-acceptance"))
+    failed = False
+    # Share the compiled root across dozens of acceptance subprocesses.
+    # Starting them all on a cold cache can exceed their internal deadlines.
+    acceptance_jobs = max(1, jobs // 3)
+    with ThreadPoolExecutor(min(jobs, 4)) as builders, ThreadPoolExecutor(max(1, jobs-acceptance_jobs)) as pool, \
+            ThreadPoolExecutor(acceptance_jobs) as producers:
+        builds = {builders.submit(build, *m): m for m in matrix}
+        runs, ready = [], []
+        for task in as_completed(builds):
+            pkg, tag = builds[task]
+            try:
+                key, binary, tests = task.result()
+                if tag in ("cherri24", "cherri30"):
+                    # The embedded compiler has a short wall-clock limit.
+                    runs.append(pool.submit(execute, pkg, tag, key, binary, tests, False))
+                else:
+                    ready.append((pkg, tag, key, binary, tests))
+            except Exception as error:
+                print(error, file=sys.stderr)
+                failed = True
+        if overlay:
+            output("go", "test", "-c", "-o", os.devnull, ".", cwd=fixture,
+                   env=dict(os.environ, GOFLAGS="-overlay=" + str(overlay)))
+        output("go", "build", "-o", os.devnull, ".", cwd=fixture)
+        for task in runs:
+            failed |= task.result()
+        runs.clear()
+        for pkg, tag, key, binary, tests in sorted(ready, key=lambda x: x[:2]):
+            queue = producers if pkg == "tools/language-acceptance" else pool
+            for i, (names, private) in enumerate(split(pkg, tag, tests)):
+                runs.append(queue.submit(execute, pkg, tag, f"{key}-{i}", binary, names, private))
+        for task in as_completed(runs):
+            try:
+                failed |= task.result()
+            except Exception as error:
+                print(error, file=sys.stderr)
+                failed = True
+    for pkg, tag, key, binary, names, private in deferred:
+        first = logs/"deadlines"
+        first.mkdir(exist_ok=True)
+        for suffix in (".list", ".jsonl"):
+            (logs/(key + suffix)).rename(first/(key + suffix))
+        failed |= execute(pkg, tag, key + "-isolated", binary, names, private, isolated=True)
+    return int(failed)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--events", type=Path, help="write Go test events to a new external directory")
+    parser.add_argument("-j", type=int, default=min(12, len(os.sched_getaffinity(0))))
+    args = parser.parse_args()
+    jobs = max(1, args.j)
+    deferred = deque()
+    signal.signal(signal.SIGINT, signal.default_int_handler)
+    root = Path(output("git", "rev-parse", "--show-toplevel").strip())
+    os.chdir(root)
+    revision = output("git", "rev-parse", "HEAD").strip()
+    changes = set(output("git", "diff", "--name-only", "-z", "HEAD").split("\0"))
+    changes.update(output("git", "ls-files", "-o", "--exclude-standard", "-z").split("\0"))
+    changes.discard("")
+    if any(Path(path).name.startswith(".env") for path in changes):
+        parser.error("local environment files cannot be copied into test fixtures")
+    # A stable source path lets nested go test/build commands reuse the Go build cache.
+    name = hashlib.sha256(os.fsencode(root)).hexdigest()[:16]
+    scratch = Path(tempfile.gettempdir())/("cherri-tests-" + name)
+    try:
+        scratch.mkdir(mode=0o700)
+    except FileExistsError:
+        scratch = Path(tempfile.mkdtemp(prefix="cherri-tests-"))
+    try:
+        logs = args.events.resolve() if args.events else scratch/"events"
+        logs.mkdir(parents=True)
+        os.environ.update(GOWORK="off", GOMAXPROCS="3", GOGC="250", TMPDIR=str(scratch),
+                          PLIST_DUMP_DIR=str(scratch/"dump"), GIT_TERMINAL_PROMPT="0",
+                          HTTP_PROXY="http://127.0.0.1:1", HTTPS_PROXY="http://127.0.0.1:1",
+                          NO_PROXY="localhost,127.0.0.1,::1", PYTHONDONTWRITEBYTECODE="1")
+        for var in [k for k in os.environ if k.startswith(("CHERRI_", "P15_")) or k in ("GOFLAGS", "GIT_DIR", "GIT_WORK_TREE")]:
+            os.environ.pop(var, None)
+        for key in ("GOCACHE", "GOMODCACHE", "GOPATH"):
+            os.environ[key] = output("go", "env", key).strip()
+        raise SystemExit(run())
+    finally:
+        shutil.rmtree(scratch)

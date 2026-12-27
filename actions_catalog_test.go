@@ -131,13 +131,14 @@ func TestForkActionCatalogCompleteness(t *testing.T) {
 		if entry.ShortcutIdentifier != "is.workflow.actions.getupcomingevents" {
 			t.Errorf("identifier = %q", entry.ShortcutIdentifier)
 		}
-		if entry.OutputType != string(Variable) {
-			t.Errorf("outputType = %q, want variable", entry.OutputType)
+		if entry.OutputType != string(Arr) {
+			t.Errorf("outputType = %q, want array", entry.OutputType)
 		}
 		expectedKeys := map[string]string{
 			"count":         "WFGetUpcomingItemCount",
 			"dateSpecifier": "WFDateSpecifier",
 			"specifiedDate": "WFSpecifiedDate",
+			"calendar":      "WFGetUpcomingItemCalendar",
 		}
 		for paramName, key := range expectedKeys {
 			param := findCatalogParameter(t, entry, paramName)
@@ -145,8 +146,8 @@ func TestForkActionCatalogCompleteness(t *testing.T) {
 				t.Errorf("%s parameter = %+v, want %s optional", paramName, param, key)
 			}
 		}
-		if len(entry.Parameters) != 3 {
-			t.Errorf("parameters = %+v, want exactly 3 optional parameters", entry.Parameters)
+		if len(entry.Parameters) != len(expectedKeys) {
+			t.Errorf("parameters = %+v, want exactly 4 optional parameters", entry.Parameters)
 		}
 	})
 
@@ -183,6 +184,7 @@ func TestForkActionCatalogCompleteness(t *testing.T) {
 				name:            "createRemindersList",
 				outerIdentifier: "com.apple.reminders.TTRCreateListAppIntent",
 				intent:          "TTRCreateListAppIntent",
+				params:          map[string]string{"name": "name", "type": "type", "group": "group", "open": "OpenWhenRun"},
 				bundle:          "com.apple.reminders",
 				emittedKeys:     []string{"UUID"},
 			},
@@ -205,7 +207,7 @@ func TestForkActionCatalogCompleteness(t *testing.T) {
 				outerIdentifier: "com.apple.iBooksX.PlayAudiobookIntent",
 				intent:          "PlayAudiobookIntent",
 				bundle:          "com.apple.iBooksX",
-				params:          map[string]string{"target": "target"},
+				params:          map[string]string{"target": "target", "mode": "mode"},
 				emittedKeys:     []string{"UUID"},
 			},
 			{
@@ -213,7 +215,7 @@ func TestForkActionCatalogCompleteness(t *testing.T) {
 				outerIdentifier: "com.apple.iBooksX.OpenBookIntent",
 				intent:          "OpenBookIntent",
 				bundle:          "com.apple.iBooksX",
-				params:          map[string]string{"target": "target"},
+				params:          map[string]string{"target": "target", "mode": "mode"},
 				emittedKeys:     []string{"UUID"},
 			},
 		}

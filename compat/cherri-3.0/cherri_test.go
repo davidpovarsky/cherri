@@ -42,6 +42,12 @@ func runIsolated(t *testing.T) bool {
 }
 
 func TestCherri(t *testing.T) {
+	if !args.Using("skip-sign") {
+		if _, err := exec.LookPath("shortcuts"); err != nil || !darwin {
+			t.Skip("local signing requires macOS shortcuts; the unsigned fixture suite runs separately")
+		}
+	}
+
 	if runIsolated(t) {
 		return
 	}
@@ -94,17 +100,36 @@ func compileTests(t *testing.T) {
 }
 
 func TestPackages(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git is required for the local package clone fixture")
+	}
+	// Keep the package manifest, clone and trust decision out of the user's project and home.
+	oldDir, oldPath, oldTrusted, oldPackage := internalDirectoryPath, trustedPackagesPlistPath, trusted, currentPkg
+	defer func() {
+		internalDirectoryPath, trustedPackagesPlistPath, trusted, currentPkg = oldDir, oldPath, oldTrusted, oldPackage
+	}()
+	internalDirectoryPath = t.TempDir()
+	trustedPackagesPlistPath = filepath.Join(internalDirectoryPath, "trusted.plist")
+	trusted = trustedPackages{}
 	args.Args["no-ansi"] = ""
-
-	if _, statErr := os.Stat("info.plist"); !os.IsNotExist(statErr) {
-		var removeErr = os.Remove("info.plist")
-		handle(removeErr)
+	repo := t.TempDir()
+	t.Chdir(repo)
+	args.Args["init"] = "@electrikmilk/package-example"
+	initPackage()
+	if err := os.WriteFile("main.cherri", []byte("show(1)\n"), 0600); err != nil {
+		t.Fatal(err)
 	}
-
-	if _, statErr := os.Stat("./packages"); !os.IsNotExist(statErr) {
-		var removeDirErr = os.RemoveAll("./packages")
-		handle(removeDirErr)
+	for _, command := range [][]string{{"init", "-q"}, {"add", "main.cherri", "info.plist"}, {"-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Local package"}} {
+		if out, err := exec.Command("git", command...).CombinedOutput(); err != nil {
+			t.Fatalf("create local package: %s: %v", out, err)
+		}
 	}
+	t.Chdir(t.TempDir())
+	// Rewrite only the expected upstream URL, so a bad URL cannot succeed.
+	t.Setenv("GIT_CONFIG_COUNT", "1")
+	t.Setenv("GIT_CONFIG_KEY_0", "url."+filepath.ToSlash(repo)+".insteadOf")
+	t.Setenv("GIT_CONFIG_VALUE_0", "https://github.com/electrikmilk/cherri-package-example.git")
+	t.Setenv("GIT_ALLOW_PROTOCOL", "file")
 
 	args.Args["init"] = "@electrikmilk/package-test"
 	initPackage()
@@ -131,6 +156,10 @@ func TestPackages(t *testing.T) {
 	os.Stdin = r
 
 	addPackage()
+	installed := filepath.Join("packages", "@electrikmilk", "package-example")
+	if data, err := os.ReadFile(filepath.Join(installed, "main.cherri")); err != nil || string(data) != "show(1)\n" {
+		t.Fatalf("package clone content %q: %v", data, err)
+	}
 	fmt.Println("You entered:", string(input))
 	delete(args.Args, "install")
 
@@ -141,6 +170,12 @@ func TestPackages(t *testing.T) {
 	args.Args["remove"] = "@electrikmilk/package-example"
 	removePackage()
 	delete(args.Args, "remove")
+	if _, err := os.Stat(installed); !os.IsNotExist(err) {
+		t.Fatalf("package directory not removed: %v", err)
+	}
+	if pkg, ok := loadPackage("info.plist"); !ok || len(pkg.Packages) != 0 {
+		t.Fatal("dependency still listed after removal")
+	}
 }
 
 func TestDecomp(t *testing.T) {

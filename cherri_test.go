@@ -7,12 +7,16 @@ package main
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/electrikmilk/args-parser"
+	"github.com/go-git/go-git/v5/plumbing/transport"
+	"github.com/go-git/go-git/v5/plumbing/transport/client"
+	"github.com/go-git/go-git/v5/plumbing/transport/file"
 )
 
 var currentTest string
@@ -77,35 +81,48 @@ func TestCherriNoSign(t *testing.T) {
 	TestCherri(t)
 }
 
+// Go-git uses its own transport registry instead of Git's url.insteadOf.
+type packageFixtureTransport struct {
+	transport.Transport
+	repo string
+}
+
+func (f packageFixtureTransport) NewUploadPackSession(ep *transport.Endpoint, auth transport.AuthMethod) (transport.UploadPackSession, error) {
+	if ep.String() != "https://github.com/electrikmilk/cherri-package-example.git" {
+		return nil, fmt.Errorf("unexpected package URL: %s", ep)
+	}
+	return f.Transport.NewUploadPackSession(&transport.Endpoint{Protocol: "file", Path: f.repo}, auth)
+}
+
 func TestPackages(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git is required for the local package clone fixture")
+	}
+	// Keep the package manifest, clone and trust decision out of the user's project and home.
+	oldDir, oldPath, oldTrusted, oldPackage := internalDirectoryPath, trustedPackagesPlistPath, trusted, currentPkg
+	defer func() {
+		internalDirectoryPath, trustedPackagesPlistPath, trusted, currentPkg = oldDir, oldPath, oldTrusted, oldPackage
+	}()
+	internalDirectoryPath = t.TempDir()
+	trustedPackagesPlistPath = filepath.Join(internalDirectoryPath, "trusted.plist")
+	trusted = trustedPackages{}
 	args.Args["no-ansi"] = ""
-
-	// Snapshot pre-existing package artifacts so this test can never leave a
-	// root manifest/packages directory behind: a stray manifest makes every
-	// later compilation auto-install dependencies relative to its source dir.
-	var previousInfoPlistExisted = false
-	if _, statErr := os.Stat("info.plist"); statErr == nil {
-		previousInfoPlistExisted = true
+	repo := t.TempDir()
+	t.Chdir(repo)
+	args.Args["init"] = "@electrikmilk/package-example"
+	initPackage()
+	if err := os.WriteFile("main.cherri", []byte("show(1)\n"), 0600); err != nil {
+		t.Fatal(err)
 	}
-	t.Cleanup(func() {
-		if !previousInfoPlistExisted {
-			if _, statErr := os.Stat("info.plist"); statErr == nil {
-				if removeErr := os.Remove("info.plist"); removeErr != nil {
-					t.Logf("cleanup info.plist: %v", removeErr)
-				}
-			}
+	for _, command := range [][]string{{"init", "-q"}, {"add", "main.cherri", "info.plist"}, {"-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Local package"}} {
+		if out, err := exec.Command("git", command...).CombinedOutput(); err != nil {
+			t.Fatalf("create local package: %s: %v", out, err)
 		}
-	})
-
-	if _, statErr := os.Stat("info.plist"); !os.IsNotExist(statErr) {
-		var removeErr = os.Remove("info.plist")
-		handle(removeErr)
 	}
-
-	if _, statErr := os.Stat("./packages"); !os.IsNotExist(statErr) {
-		var removeDirErr = os.RemoveAll("./packages")
-		handle(removeDirErr)
-	}
+	t.Chdir(t.TempDir())
+	previous := client.Protocols["https"]
+	client.InstallProtocol("https", packageFixtureTransport{Transport: file.DefaultClient, repo: repo})
+	defer client.InstallProtocol("https", previous)
 
 	args.Args["init"] = "@electrikmilk/package-test"
 	initPackage()
@@ -132,6 +149,10 @@ func TestPackages(t *testing.T) {
 	os.Stdin = r
 
 	addPackage()
+	installed := filepath.Join("packages", "@electrikmilk", "package-example")
+	if data, err := os.ReadFile(filepath.Join(installed, "main.cherri")); err != nil || string(data) != "show(1)\n" {
+		t.Fatalf("package clone content %q: %v", data, err)
+	}
 	fmt.Println("You entered:", string(input))
 	delete(args.Args, "install")
 
@@ -142,6 +163,12 @@ func TestPackages(t *testing.T) {
 	args.Args["remove"] = "@electrikmilk/package-example"
 	removePackage()
 	delete(args.Args, "remove")
+	if _, err := os.Stat(installed); !os.IsNotExist(err) {
+		t.Fatalf("package directory not removed: %v", err)
+	}
+	if pkg, ok := loadPackage("info.plist"); !ok || len(pkg.Packages) != 0 {
+		t.Fatal("dependency still listed after removal")
+	}
 }
 
 func TestDecomp(t *testing.T) {

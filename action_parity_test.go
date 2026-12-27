@@ -152,11 +152,13 @@ show(f"{left} and {right}")
 			TargetIdentifier: "is.workflow.actions.showresult",
 			LegacyCherri: `#include 'actions/calendar'
 const events = getUpcomingEvents(1)
-const title = "{events['Title']}"
+const event = getFirstItem(events)
+const title = "{event['Title']}"
 show(title)
 `,
 			V2Cherri: `let events = getUpcomingEvents(1)
-let title = f"{events.Title}"
+let event = getFirstItem(events)
+let title = f"{event.Title}"
 show(title)
 `,
 			MutateV2: func(params map[string]any) {

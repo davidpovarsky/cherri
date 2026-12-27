@@ -162,8 +162,9 @@ func TestBackendRecovery25AutoModeLexicalBoundaries(t *testing.T) {
 }
 
 type p15BRG25CoveredCLI struct {
-	binary      string
-	first, last int
+	binary           string
+	brace, statement gotoken.Position
+	last             int
 }
 
 func p15BRG25BuildCoveredCLI(t *testing.T) p15BRG25CoveredCLI {
@@ -184,7 +185,10 @@ func p15BRG25BuildCoveredCLI(t *testing.T) p15BRG25CoveredCLI {
 	}
 	for _, declaration := range file.Decls {
 		if fn, ok := declaration.(*ast.FuncDecl); ok && fn.Name.Name == "initParse" {
-			return p15BRG25CoveredCLI{bin, set.Position(fn.Body.Lbrace).Line, set.Position(fn.Body.Rbrace).Line}
+			if fn.Body == nil || len(fn.Body.List) == 0 {
+				t.Fatal("Legacy parser has no entry statement")
+			}
+			return p15BRG25CoveredCLI{bin, set.Position(fn.Body.Lbrace), set.Position(fn.Body.List[0].Pos()), set.Position(fn.Body.Rbrace).Line}
 		}
 	}
 	t.Fatal("actual Legacy parser boundary disappeared")
@@ -208,7 +212,7 @@ func (cli p15BRG25CoveredCLI) run(t *testing.T, cwd string, args ...string) ([]b
 		t.Fatal(err)
 	}
 	found := false
-	first := int(^uint(0) >> 1)
+
 	var calls uint64
 	for _, line := range strings.Split(string(raw), "\n") {
 		fields := strings.Fields(line)
@@ -223,21 +227,25 @@ func (cli p15BRG25CoveredCLI) run(t *testing.T, cwd string, args ...string) ([]b
 		if n, _ := fmt.Sscanf(fields[0][colon+1:], "%d.%d,%d.%d", &sl, &sc, &el, &ec); n != 4 {
 			t.Fatal("malformed original coverage row")
 		}
-		if sl < cli.first || el > cli.last {
+		// Go 1.27 starts coverage at the first statement. Older versions
+		// use the opening brace. A callback on the same line is not entry.
+		entry := sl == cli.brace.Line && sc == cli.brace.Column ||
+			sl == cli.statement.Line && sc == cli.statement.Column
+		if !entry || el > cli.last {
 			continue
 		}
 		count, e := strconv.ParseUint(fields[2], 10, 64)
 		if e != nil {
 			t.Fatal(e)
 		}
-		if sl < first {
-			found = true
-			first = sl
-			calls = count
+		if found {
+			t.Fatal("duplicate Legacy parser entry counter")
 		}
+		found = true
+		calls = count
 	}
-	if !found || first != cli.first {
-		t.Fatal("coverage omitted actual Legacy parser entry block", first, cli.first)
+	if !found {
+		t.Fatal("coverage omitted actual Legacy parser entry block", cli.brace, cli.statement)
 	}
 	var packed bytes.Buffer
 	zipper := gzip.NewWriter(&packed)

@@ -1,5 +1,26 @@
 # Changes
 
+## 2026-12-27 — Reproducible Linux Go tests
+
+- The plist decoder test returned at the first excluded format, dropping
+  supported formats according to map order. Continue to the next format
+  so every eligible document and cross-format comparison runs.
+- The suite shared package files, contacted GitHub and lost SIGINT through
+  the test event collector. Run isolated batches with `scripts/test-all`,
+  private homes and local Git package fixtures. Preserve the real clone,
+  trust, removal, signal, rollback, race and tagged compiler checks.
+- Read offloaded inputs from the exact historical Git trees. Keep byte,
+  graph and tamper checks, including pagination’s five numeric comparisons.
+  Recognize the Go 1.27 parser entry counter by its exact source position.
+- Bind catalog, action, source adapter, Swift routing, workflow and export
+  checks to their reviewed changes. Keep historical profiles intact. Test
+  source installs against the matching schema in disposable fixtures only.
+  Keep release pins and signed-build gates independent.
+- Use Python 3 when available and report missing Swift or Apple tools
+  explicitly. Keep unsigned, portable and strict CI paths active. Use
+  a single calendar event for title access and explicit yields for
+  branch values so the original parity and ordering checks still run.
+
 ## 2026-12-26 — Apple 27 actions and automations
 
 - The shared catalog lacked registered actions for Messages, Reminders,

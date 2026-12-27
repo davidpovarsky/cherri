@@ -73,15 +73,27 @@ func p15AssertSkillCases(t *testing.T, output string) {
 
 func TestP15K04OfflineCacheProduction(t *testing.T) {
 	p15FullSuiteSubprocessParallel(t)
-	root, err := filepath.Abs(".")
-	if err != nil {
-		t.Fatal(err)
-	}
+	root := p15CopySkillOracle(t)
 	output, err := p15RunSkillIsolation(t, root, p15InstallActualCompiler(t))
 	if err != nil {
 		t.Fatalf("real compiler offline compatibility failed: %v\n%s", err, output)
 	}
 	p15AssertSkillCases(t, output)
+}
+
+// The release manifest binds 812fce1e. These fixtures explicitly install HEAD
+// and its generated docs, so use the independently reviewed 818fc1c1 schema
+// only in the disposable copy. The release tuple and K01 remain untouched.
+func p15PinSourceSkill(t *testing.T, skill string) {
+	t.Helper()
+	const release = "988162264c3a9c32c91e7b9444cca147a3e9fd36cdef3800f34ca453907996d0"
+	const current = "94c12f0a251417933b24a2d2fdc8e7b770bcfb15f118e0703969e4f6c2a0c72a"
+	path := filepath.Join(skill, "compatibility-manifest.json")
+	manifest := string(p15InstallRead(t, path))
+	if strings.Count(manifest, release) != 1 {
+		t.Fatal("review the changed release manifest and the source fixture schema together")
+	}
+	p15InstallWrite(t, path, []byte(strings.Replace(manifest, release, current, 1)))
 }
 
 func p15CopySkillOracle(t *testing.T) string {
@@ -109,6 +121,7 @@ func p15CopySkillOracle(t *testing.T) string {
 			t.Fatal(err)
 		}
 	}
+	p15PinSourceSkill(t, filepath.Join(root, "skills", "cherri-shortcuts"))
 	return root
 }
 
