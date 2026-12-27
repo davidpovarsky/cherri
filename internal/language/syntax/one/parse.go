@@ -121,6 +121,19 @@ func (p *parser) path() *Path {
 }
 func (p *parser) armStart() bool { return p.at("item") && (p.next() == "OPEN" || p.next() == "RAW") }
 
+const HeaderHint = `Use inputs, outputs, quickActions, from, icon, nativeClientVersion, noInput or trigger. Read ShortcutInput with this share header
+shortcut "Clip" {
+    from: ["sharesheet"]
+    inputs: ["text"]
+}
+if present(ShortcutInput) { show(getText(ShortcutInput)) }`
+const SetupHint = `Open the setup block with { and use the answer directly once. Example
+setup location: Text {
+    prompt: "Studio"
+    default: "Loft"
+}
+const studio = text(location)`
+
 // Synchronize at the nearest statement boundary. The enclosing list owns its closing brace.
 func (p *parser) sequence(context string) []Node {
 	var body []Node
@@ -140,6 +153,13 @@ func (p *parser) sequence(context string) []Node {
 				n = &Trigger{p.span(a), name, args}
 			} else {
 				var name = p.name()
+				if !p.at(":") {
+					if context == "header" {
+						p.fail("HEADER", HeaderHint)
+					} else {
+						p.fail("SETUP", SetupHint)
+					}
+				}
 				p.need(":")
 				var v = p.expr(0)
 				n = &Field{p.span(a), name, v}
@@ -199,6 +219,9 @@ func (p *parser) top() Node {
 		var name = p.name()
 		p.need(":")
 		var typ = p.typ()
+		if !p.at("{") {
+			p.fail("SETUP", SetupHint)
+		}
 		p.openBlock()
 		if p.at("}") {
 			p.fail("SETUP", "Write a prompt field.")

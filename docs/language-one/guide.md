@@ -38,6 +38,8 @@ The formatter normalizes synonyms such as `quicklook` and `selectFiles`.
 A bare type in a signature marks the primary input. Brackets mark optional slots.
 
 ```sh
+cherri docs --edition=one --search remind me
+cherri docs --edition=one --search סוללה
 cherri docs matchText --edition=one
 cherri docs saveFile --edition=one
 cherri check hello.cherri --edition=one --json
@@ -46,10 +48,18 @@ cherri build hello.cherri --edition=one --output=hello.shortcut
 cherri debug hello.cherri --edition=one
 ```
 
+Search by title, task, name or label. An unknown call shows three nearby signatures.
+Choose the one that fits the request. A syntax example can supply illustrative values.
+For instance, one hour is `.hr` and uppercase text uses `uppercase(line)`.
+
 Use `{"*":"one"}` in a nearby `cherri.editions.json` for project defaults.
 Flags must agree with the manifest. Omit `--write` for a formatting preview.
 Builds are unsigned. Check the simulator's steps and warnings. Verify device actions,
 permissions and trigger installation on the target. Editors can use `cherri lsp --edition=one`.
+
+Debug steps identify the source call in `authored` and its scenario name in `sampleKey`.
+For example, `saveFile` without a destination uses `saveFilePrompt`. Inspect `effectVisits`
+for repeated inputs in order, up to 64 per run. The summary `effects` groups them by action.
 
 ## Text, files and dates
 

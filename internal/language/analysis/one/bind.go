@@ -35,6 +35,12 @@ type Call struct {
 	Slots  []int // source order -> parameter index
 }
 type Program struct {
+	// Repair is populated only for a checked, meaning-preserving source edit.
+	Repair struct {
+		Span source.Span
+		Text string
+	}
+	explained        bool
 	validating       bool
 	DeclarationTypes map[s.Token]Type
 

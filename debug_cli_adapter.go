@@ -24,7 +24,7 @@ import (
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
 )
 
-const debugUsage = "Usage: cherri debug <file.cherri|unsigned.shortcut> [--scenarios=FILE.json] [--release] [--legacy] [--apple|--no-apple]"
+const debugUsage = "Usage: cherri debug <file.cherri|unsigned.shortcut> [--scenarios=FILE.json] [--release] [--legacy] [--apple|--no-apple]\nFor One, authored is the source spelling. Use sampleKey as samples[].action, for example getContentsOfURL uses downloadURL and saveFile without a destination uses saveFilePrompt."
 
 // handleDebugCLI implements `cherri debug`. It always prints one JSON report,
 // because its readers are agents and services. Exit codes: 0 no faults found,
@@ -47,6 +47,9 @@ func debugWithCompiler(argv []string, compile func(string, BuildProfile) ([]byte
 		switch {
 		case strings.HasPrefix(argument, "--scenarios="):
 			scenarioPath = strings.TrimPrefix(argument, "--scenarios=")
+		case argument == "--help":
+			fmt.Println(debugUsage)
+			return true
 		case argument == "--release":
 			release = true
 		case argument == "--legacy":
@@ -95,7 +98,7 @@ func debugWithCompiler(argv []string, compile func(string, BuildProfile) ([]byte
 	default:
 		var origins actionOrigins
 		options.Plist, origins, err = compile(path, profile)
-		options.Lines, options.Macros = origins.lines, origins.macros
+		options.Lines, options.Macros, options.Authored = origins.lines, origins.macros, origins.authored
 	}
 	if err != nil {
 		printDebugReport(shortcutdebug.CompileFailure(withActionSuggestions(err.Error())))

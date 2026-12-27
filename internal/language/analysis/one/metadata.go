@@ -29,7 +29,7 @@ func (c *check) setup(x *s.Setup) {
 	f := fields(x.Fields)
 	for k, n := range f {
 		if k != "prompt" && k != "default" {
-			fail(n, "SETUP", "Use prompt and default only.")
+			fail(n, "SETUP", s.SetupHint)
 		}
 	}
 	if f["prompt"] == nil || Literal(f["prompt"]) == "" {
@@ -61,7 +61,7 @@ func (c *check) header(h *s.Header) {
 		case "inputs", "outputs", "quickActions", "from":
 			xs, ok := v.(*s.List)
 			if !ok || k == "quickActions" && len(xs.Elements) == 0 {
-				fail(v, "HEADER", "Supply a list of distinct surface or content names.")
+				fail(v, "HEADER", "Supply a list of distinct surface or content names. %s", s.HeaderHint)
 			}
 			values := []string{}
 			for _, item := range xs.Elements {
@@ -150,7 +150,7 @@ func (c *check) header(h *s.Header) {
 			}
 			m["noInputBehavior"] = behavior
 		default:
-			fail(field.Name, "HEADER", "Remove unknown shortcut field %q.", k)
+			fail(field.Name, "HEADER", "Unknown shortcut field %q. %s", k, s.HeaderHint)
 		}
 	}
 	if f["quickActions"] != nil {

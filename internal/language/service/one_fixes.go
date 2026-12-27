@@ -4,6 +4,7 @@ import (
 	"sort"
 	"strings"
 
+	a "github.com/electrikmilk/cherri/internal/language/analysis/one"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
@@ -54,38 +55,16 @@ func (svc *Service) QuickFixes(uri string) []QuickFix {
 		case "E_ONE_TITLE":
 			name := strings.TrimPrefix(issue.Message, "Use the action identifier ")
 			offer("Use "+name, issue.Span, name)
-		case "E_ONE_POSITION", "E_ONE_LABEL":
-			if site := d.facts().callSite(start); site != nil {
-				for _, p := range site.sig.params {
-					if p.positional || site.used[p.label] {
-						continue
-					}
-					if issue.Code == "E_ONE_POSITION" {
-						offer("Label argument "+p.label, f.SpanForOffsets(start, start), p.label+": ")
-					} else if oneNear(word, p.label) {
-						offer("Use "+p.label, issue.Span, p.label)
-					}
+		case "E_ONE_UNBOUND":
+			matches := map[string]bool{}
+			for _, v := range d.facts().locals {
+				if v.start <= start && start <= v.end && a.NearSpelling(word, v.name.Text) {
+					matches[v.name.Text] = true
 				}
 			}
-		case "E_ONE_UNBOUND", "E_ONE_CALL":
-			x := d.facts()
-			suggest := func(name string) {
-				if oneNear(word, name) {
+			if len(matches) == 1 {
+				for name := range matches {
 					offer("Use "+name, issue.Span, name)
-				}
-			}
-			if issue.Code == "E_ONE_CALL" {
-				for name := range oneActions() {
-					suggest(name)
-				}
-				for name := range x.defs {
-					suggest(name)
-				}
-			} else {
-				for _, v := range x.locals {
-					if v.start <= start && start <= v.end {
-						suggest(v.name.Text)
-					}
 				}
 			}
 		case "E_ONE_CHAR":
@@ -107,55 +86,14 @@ func (svc *Service) QuickFixes(uri string) []QuickFix {
 				}
 			}
 		}
-		// Reuse the checker's full, case-specific repair. Never substitute
-		// a call outside its original parentheses or publish an unchecked fix.
-		if _, call, ok := strings.Cut(issue.Message, "\nTry "); ok {
-			ts := d.tree.Tokens
-			for i := len(ts) - 2; i >= 0; i-- {
-				if ts[i].Kind != "ID" || ts[i+1].Kind != "(" || ts[i].Span.Start.ByteOffset > start {
-					continue
-				}
-				depth := 0
-				for _, t := range ts[i+1:] {
-					if t.Kind == "(" {
-						depth++
-					}
-					if t.Kind == ")" {
-						depth--
-					}
-					if depth == 0 {
-						if t.Span.End.ByteOffset >= end {
-							offer("Use "+call, f.SpanForOffsets(ts[i].Span.Start.ByteOffset, t.Span.End.ByteOffset), call)
-							i = 0
-						}
-						break
-					}
-				}
+		// An illustration in a diagnostic is never a workspace edit.
+		if len(d.tree.Diagnostics) == 0 {
+			edit := d.facts().program.Repair
+			if edit.Text != "" && edit.Span.Document == f.ID {
+				offer("Use "+edit.Text, edit.Span, edit.Text)
 			}
 		}
 	}
 	sort.Slice(fixes, func(i, j int) bool { return fixes[i].Title < fixes[j].Title })
 	return fixes
-}
-
-// A single insertion, deletion, substitution or adjacent transposition.
-// Comparing runes avoids treating a Hebrew letter as several edits.
-func oneNear(left, right string) bool {
-	a, b := []rune(left), []rune(right)
-	if len(a) > len(b) {
-		a, b = b, a
-	}
-	if len(b)-len(a) > 1 || len(a) == 0 {
-		return false
-	}
-	for len(a) > 0 && a[0] == b[0] {
-		a, b = a[1:], b[1:]
-	}
-	if len(a) < len(b) {
-		return string(a) == string(b[1:])
-	}
-	if len(a) == 0 {
-		return false
-	}
-	return string(a[1:]) == string(b[1:]) || len(a) > 1 && a[0] == b[1] && a[1] == b[0] && string(a[2:]) == string(b[2:])
 }

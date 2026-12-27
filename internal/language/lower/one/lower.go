@@ -341,7 +341,7 @@ func (l *lowerer) expr(n s.Node) val {
 			t := l.Types[x.Left]
 			if t.Name == "AnyContent" || t.Name == "Union" || t.Name == "JSON" {
 				if t.Shape == "" {
-					l.fail(x.Left, "Convert the opaque value before testing emptiness with ??.")
+					l.fail(x.Left, "The shape of %s (opaque AnyContent) is unknown. ?? tests both absence and emptiness. Use a field with a known type, or handle a missing key separately with present(...).", l.SourceText(x.Left))
 				}
 				t.Name = t.PayloadName()
 			}

@@ -22,17 +22,19 @@ const (
 
 // Step is what one authored action did in one run.
 type Step struct {
-	Action  int      `json:"action"`
-	Line    int      `json:"line,omitempty"`
-	Do      string   `json:"do"`
-	Name    string   `json:"name,omitempty"`
-	In      string   `json:"in,omitempty"`
-	Out     string   `json:"out,omitempty"`
-	Type    string   `json:"type,omitempty"`
-	Source  string   `json:"source,omitempty"` // empty means simulated
-	Note    string   `json:"note,omitempty"`
-	Times   int      `json:"times,omitempty"`
-	Further []string `json:"laterOutputs,omitempty"`
+	Authored  string   `json:"authored,omitempty"`
+	SampleKey string   `json:"sampleKey,omitempty"`
+	Action    int      `json:"action"`
+	Line      int      `json:"line,omitempty"`
+	Do        string   `json:"do"`
+	Name      string   `json:"name,omitempty"`
+	In        string   `json:"in,omitempty"`
+	Out       string   `json:"out,omitempty"`
+	Type      string   `json:"type,omitempty"`
+	Source    string   `json:"source,omitempty"` // empty means simulated
+	Note      string   `json:"note,omitempty"`
+	Times     int      `json:"times,omitempty"`
+	Further   []string `json:"laterOutputs,omitempty"`
 }
 
 const (
@@ -77,34 +79,36 @@ type engine struct {
 	outputList bool
 	comparison *conversionTrace
 
-	program   *program
-	catalog   Catalog
-	scenario  Scenario
-	now       time.Time
-	zone      *time.Location
-	forced    map[int]int
-	decisions map[int]*decision
-	executed  map[int]bool
-	steps     []*Step
-	stepByID  map[int]*Step
-	effects   []Effect
-	effectIDs map[int]bool
-	shown     []string
-	stored    map[string][]Value
-	clipboard []Value
-	output    []Value
-	answers   int
-	mockUses  map[int]int
-	usedMocks map[int]bool
-	count     int
-	started   time.Time
-	findings  []Finding
-	reported  map[string]bool
-	current   Action
-	note      string
-	source    string
-	random    uint32
-	named     map[string][]Value
+	program      *program
+	catalog      Catalog
+	scenario     Scenario
+	now          time.Time
+	zone         *time.Location
+	forced       map[int]int
+	decisions    map[int]*decision
+	executed     map[int]bool
+	steps        []*Step
+	stepByID     map[int]*Step
+	effects      []Effect
+	visits       []Effect
+	hiddenVisits int
+	effectIDs    map[int]bool
+	shown        []string
+	stored       map[string][]Value
+	clipboard    []Value
+	output       []Value
+	answers      int
+	mockUses     map[int]int
+	usedMocks    map[int]bool
+	count        int
+	started      time.Time
+	findings     []Finding
+	reported     map[string]bool
+	current      Action
+	note         string
+	source       string
+	random       uint32
+	named        map[string][]Value
 
 	cancelled    bool
 	missingInput bool
@@ -123,10 +127,12 @@ type engine struct {
 
 // Effect is something the Shortcut would do outside itself.
 type Effect struct {
-	Action  int    `json:"action"`
-	Line    int    `json:"line,omitempty"`
-	Do      string `json:"do"`
-	Details string `json:"details,omitempty"`
+	Authored  string `json:"authored,omitempty"`
+	SampleKey string `json:"sampleKey,omitempty"`
+	Action    int    `json:"action"`
+	Line      int    `json:"line,omitempty"`
+	Do        string `json:"do"`
+	Details   string `json:"details,omitempty"`
 }
 
 var errStop = errors.New("stop")
@@ -369,11 +375,22 @@ func (e *engine) effect(action Action, f *frame) {
 	if e.comparison != nil {
 		e.recordEffect(action, f)
 	}
+	// Keep the compact summary, plus a bounded chronological prefix for loops.
+	const maxVisits = 64
+	var event Effect
+	if len(e.visits) < maxVisits || !e.effectIDs[action.Index] {
+		event = Effect{Action: action.Index, Do: e.describe(action), Details: e.inputs(action, f)}
+	}
+	if len(e.visits) < maxVisits {
+		e.visits = append(e.visits, event)
+	} else {
+		e.hiddenVisits++
+	}
 	if e.effectIDs[action.Index] {
 		return
 	}
 	e.effectIDs[action.Index] = true
-	e.effects = append(e.effects, Effect{Action: action.Index, Do: e.describe(action), Details: e.inputs(action, f)})
+	e.effects = append(e.effects, event)
 }
 
 // decide records a choice that only a person or a device could make. The first
