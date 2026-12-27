@@ -337,3 +337,13 @@
   through import, including explicit filters. All three compilers bind
   query questions to a Text action linked to the predicate so the Library
   selector remains intact.
+
+## 2026-12-27 — Preserve explicit finder predicates
+
+- The 3.0 compiler deleted WFCompoundType from serialized filters to undo
+  a field injected during import. Pass raw tables through unchanged and
+  express a separate finder mode with the existing compound and predicates
+  arguments. Preserve both placements for explicit Message and Conversation
+  filters and keep generated tables free of an extra nested field.
+- Check both modes through compilation, import and recompilation in Legacy,
+  V2 and 3.0. Keep the original query shorthand and operator round trips.
