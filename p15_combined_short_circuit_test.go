@@ -334,7 +334,7 @@ func (c *p15SCCursor) exactComparison(owner, name string, left map[string]any, c
 	return region.Result
 }
 func (c *p15SCCursor) effect(marker, variable, owner string) map[string]any {
-	group := c.start(p15SCVariable(variable), 4, "WFNumberValue", float64(1))
+	group := c.start(expectedIfNumber(p15SCVariable(variable)), 4, "WFNumberValue", float64(1))
 	for branch := 0; branch < 2; branch++ {
 		if branch == 1 {
 			c.alternate(group)
@@ -357,7 +357,7 @@ func (c *p15SCCursor) expression(expr *p15SCExpr, path, owner, name string) map[
 	case "and", "or":
 		left := c.expression(expr.left, path+"/left", owner, "")
 		c.view.guards[path] = c.index
-		group := c.start(left, 4, "WFNumberValue", float64(1))
+		group := c.start(expectedIfNumber(left), 4, "WFNumberValue", float64(1))
 		if expr.kind == "and" {
 			c.expression(expr.right, path+"/right", owner, "")
 			c.alternate(group)
@@ -377,7 +377,7 @@ func (c *p15SCCursor) check(name string, ref map[string]any, key string, want an
 	if key == "WFConditionalActionString" {
 		// The authored Text inequality now produces a qualified exact Bool.
 		// Its enclosing If must consume that actual Bool as numeric true.
-		ref = c.exactComparison("check:"+name, "", ref, 5, want)
+		ref = expectedIfNumber(c.exactComparison("check:"+name, "", ref, 5, want))
 		key, want, code = "WFNumberValue", float64(1), 4
 	}
 	c.view.checks[name] = c.index
@@ -445,11 +445,11 @@ func p15SCGraph(actions []map[string]any, typed bool) (p15SCView, error) {
 		c.view.results[spec.name] = c.expression(spec.expr, spec.name, spec.name, spec.name)
 	}
 	for _, spec := range p15SCCases() {
-		c.check(spec.name, c.view.results[spec.name], "WFNumberValue", p15SCBoolNumber(spec.want))
+		c.check(spec.name, expectedIfNumber(c.view.results[spec.name]), "WFNumberValue", p15SCBoolNumber(spec.want))
 	}
 	if typed {
 		for _, spec := range p15SCComparisons() {
-			c.check(spec.name, c.view.results[spec.name], "WFNumberValue", p15SCBoolNumber(spec.want))
+			c.check(spec.name, expectedIfNumber(c.view.results[spec.name]), "WFNumberValue", p15SCBoolNumber(spec.want))
 		}
 		c.check("foldedCaseEqual", c.view.results["foldedCaseEqual"], "WFNumberValue", float64(0))
 	}

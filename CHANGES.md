@@ -66,6 +66,33 @@
 - Document the save prompt without losing named-path validation. Check call
   repairs in context, suppress failing advice and give a valid clock trigger.
   Keep editor and CLI diagnostics aligned. Update the spec and tested guide.
+## 2026-12-27 — Give If a typed comparison input
+
+- **Observed on one iPad.** Action 25 compared the untyped Get Dictionary Value output `ok` with 1 (`WFCondition` 4, `WFNumberValue` 1). The editor showed an empty comparison value and the run stopped asking for a value for each parameter. It never reached action 27 (`toolCount > 0`).
+- **Observed in Apple’s macOS 27.3.1 engine.** Untyped dictionary reads and list items stopped on the tested comparisons (is, is not, contains, begins with, greater than, between and date after). Both presence tests worked. `WFStringContentItem` and `WFNumberContentItem` fixed the tested Text and Number comparisons. Get Text compared with a number silently returned No for `"1" == 1`. Warn about this mismatch.
+- **Inferred coverage.** Apply the matching Text or Number coercion to the consuming reference, including Choose from List, Repeat Item, Run Shortcut, aliases and the exact Text helper’s If Result. Extend Text handling to does not contain and ends with. These extensions and the iPad fixes still need verification. Keep case sensitivity, evaluation order, presence tests and typed inputs intact.
+- Warn and preserve untyped Date comparisons and unary Boolean tests. The Mac Date test stopped, but the operand format and result remain unverified. Unary Boolean failures are unproven. Preserve native imports and conversions byte-for-byte at the comparison and warn about risks. The simulator stops at unsafe untyped Text and Number comparisons, missing bounds and missing required text operands.
+- Legacy wraps Text function returns in Get Text. V2 converts Run Shortcut on the If reference. When normalizing a function call, keep the Get Text conversion on that edge so a missing V2 coercion remains detectable. Preserve the strict comparator and the function-body mutation checks.
+- Pass simulator warnings as data to the diagnostic formatter so vet accepts the package and percent signs remain literal.
+
+## 2026-12-27 — Say when the file name differs from the shortcut name
+
+- Shortcuts names an imported shortcut after its file, because the workflow format has no name field. A build could silently write a file under another name than the source declares, and calls by the declared name then failed on the device. Print a note on stderr with both names and the right file name after compiling in every edition, and after `sign` with `--source-file`. Keep output paths, exit codes and stdout unchanged. Never drop the note for the default path, which follows the source file.
+
+## 2026-12-27 — Review shortcut merging and shared input
+
+- A forged self-call could skip the menu or insertion guard even for a child with no arguments. Require exact per-module approval for self-call dispatch, warn on approval and stop unapproved menu entries on shared input. Preserve ordinary runs without input and the main shortcut’s input contract.
+- Warn by input and action number for untyped Text comparisons as well as numeric and Boolean operands. Apple’s macOS engine stopped on untyped text comparisons. Preserve the original If, leave presence tests and typed Text comparisons silent, and keep generated guards limited to presence and text.
+- Refuse duplicate JSON and XML fields before decoding can lose actions, invalid text tokens, null app metadata and broken menu or Else branches. Bound CLI input size and preserve opaque app fields, local identities, setup questions and results.
+
+## 2026-12-27 — Insert and compare shortcuts
+
+- Direct insertion can lose setup defaults, capture caller state and replace the main result. Add ordered start, end and exact Comment placement with an optional input guard. Preserve both question sets, Stop scope and the original result.
+- Missing source entries could go unnoticed. Reconcile every action, question, trigger and header against the decoded merge, and refuse incomplete output. Compare aligned actions through the shared strict comparator so ID renames stay harmless while rewired references, moves and duplicates remain visible.
+
+## 2026-12-27 — Join unsigned shortcuts
+
+- Combining workflows by concatenation captured variables, broke references and let a child stop its caller. Add `cherri merge menu|embed` and an in-memory linker with check-only and privacy reports. Preserve native fields, app descriptors, setup defaults and result types. Keep unsafe calls fail-closed and covered by simulator comparisons.
 
 ## 2026-12-27 — Join One authoring, editor and conversion
 

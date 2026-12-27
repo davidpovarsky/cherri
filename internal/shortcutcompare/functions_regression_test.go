@@ -1,6 +1,7 @@
 package shortcutcompare
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -57,7 +58,10 @@ func TestFunctionBodyMutation_DetectedByNormalizedComparator(t *testing.T) {
 	if errNormOrig != nil {
 		t.Fatalf("CompareFilesNormalized on unmutated fixture failed with error: %v", errNormOrig)
 	}
-	docLegacy, _ := LoadShortcutDocument(legacyOut)
+	docLegacy, err := LoadShortcutDocument(legacyOut)
+	if err != nil {
+		t.Fatal(err)
+	}
 	actionsLegacy, _ := docLegacy["WFWorkflowActions"].([]any)
 	funcsLegacy, _ := parseFunctionsLegacy(actionsLegacy)
 	var legacyFnNames []string
@@ -66,7 +70,10 @@ func TestFunctionBodyMutation_DetectedByNormalizedComparator(t *testing.T) {
 	}
 	t.Logf("Legacy function names: %v", legacyFnNames)
 
-	docV2, _ := LoadShortcutDocument(v2OrigOut)
+	docV2, err := LoadShortcutDocument(v2OrigOut)
+	if err != nil {
+		t.Fatal(err)
+	}
 	actionsV2, _ := docV2["WFWorkflowActions"].([]any)
 	funcsV2, _ := parseFunctionsV2(actionsV2)
 	var v2FnNames []string
@@ -83,6 +90,44 @@ func TestFunctionBodyMutation_DetectedByNormalizedComparator(t *testing.T) {
 
 	if !normCmpOrig.Equal {
 		t.Fatalf("unmutated functions fixture failed semantic equivalence! Diffs: %v", normCmpOrig.Differences)
+	}
+
+	// The six result checks must consume a real Get Text in Legacy and
+	// an explicitly typed Run Self result in V2. Each cast is significant.
+	for path, doc := range map[string]map[string]any{legacyOut: docLegacy, v2OrigOut: docV2} {
+		producers := map[string]string{}
+		checks := 0
+		for i, raw := range doc["WFWorkflowActions"].([]any) {
+			act := raw.(map[string]any)
+			params, _ := act["WFWorkflowActionParameters"].(map[string]any)
+			if id, _ := params["UUID"].(string); id != "" {
+				producers[id] = act["WFWorkflowActionIdentifier"].(string)
+			}
+			if act["WFWorkflowActionIdentifier"] != "is.workflow.actions.conditional" || fmt.Sprint(params["WFCondition"]) != "5" || params["WFConditionalActionString"] == nil {
+				continue
+			}
+			checks++
+			producer := producers[extractOutputUUID(params["WFInput"])]
+			if path == legacyOut {
+				if producer != "is.workflow.actions.gettext" {
+					t.Fatalf("Legacy action %d reads %s", i+1, producer)
+				}
+				continue
+			}
+			ref := params["WFInput"].(map[string]any)["Variable"].(map[string]any)["Value"].(map[string]any)
+			chain, _ := ref["Aggrandizements"].([]any)
+			if producer != "is.workflow.actions.runworkflow" || len(chain) != 1 || chain[0].(map[string]any)["CoercionItemClass"] != "WFStringContentItem" {
+				t.Fatalf("V2 action %d reads %s with %v", i+1, producer, chain)
+			}
+			delete(ref, "Aggrandizements")
+			if result := CompareDocumentsNormalized(docLegacy, doc); result.Equal || len(result.Differences) != 1 || !strings.Contains(result.Differences[0].Path, "Aggrandizements") {
+				t.Fatalf("missing Text conversion at action %d went undetected", i+1)
+			}
+			ref["Aggrandizements"] = chain
+		}
+		if checks != 6 {
+			t.Fatalf("%s: found %d result comparisons, want 6", path, checks)
+		}
 	}
 
 	// 3. Table of mutations: EVERY mutation MUST be detected (must NOT report false positive equivalence)

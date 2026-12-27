@@ -2746,11 +2746,9 @@ func attachmentFromParam(v any) *ir.AttachmentToken {
 	return nil
 }
 
-// ensureConditionalInputCoercion ensures that when a conditional comparison's LHS is an
-// untyped/polymorphic lookup (such as getValue(dict, "key") or dict["key"]), the attachment
-// carries an explicit WFCoercionVariableAggrandizement matching the comparison operand type
-// (e.g., WFStringContentItem for string equality) so Apple Shortcuts' iPadOS UI and runtime
-// do not default WFCondition=4/5 to a numeric comparison.
+// Give polymorphic lookup inputs the comparison operand's type. The
+// Text and Number coercions worked in Apple’s macOS 27.3.1 engine.
+// The shared finalizer also handles aliases and generated guards.
 func (l *Lowerer) ensureConditionalInputCoercion(expr syntax.Expression, inputTok *ir.AttachmentToken, opType backend.ConditionOperandType) *ir.AttachmentToken {
 	if inputTok == nil || inputTok.Type == "DeviceDetails" {
 		return inputTok

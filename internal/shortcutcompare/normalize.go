@@ -1208,46 +1208,67 @@ func normalizeRunWorkflowCallDict(params map[string]any) bool {
 
 func forwardIdentityGettext(actions []any) []any {
 	uuidMap := make(map[string]string)
+	selfCalls := make(map[string]bool)
 	indicesToRemove := make(map[int]bool)
-
-	for i, aRaw := range actions {
-		act, ok := aRaw.(map[string]any)
-		if !ok || act["WFWorkflowActionIdentifier"] != "is.workflow.actions.gettext" {
+	for i, raw := range actions {
+		act, _ := raw.(map[string]any)
+		params, _ := act["WFWorkflowActionParameters"].(map[string]any)
+		id, _ := params["UUID"].(string)
+		if id == "" {
 			continue
 		}
-		p, _ := act["WFWorkflowActionParameters"].(map[string]any)
-		if p == nil {
-			continue
-		}
-		u, _ := p["UUID"].(string)
-		textMap, _ := p["WFTextActionText"].(map[string]any)
-		if textMap != nil && textMap["WFSerializationType"] == "WFTextTokenString" {
-			if valMap, ok := textMap["Value"].(map[string]any); ok {
-				if str, ok := valMap["string"].(string); ok && str == "\ufffc" {
-					if attrs, ok := valMap["attachmentsByRange"].(map[string]any); ok && len(attrs) == 1 {
-						for _, tokRaw := range attrs {
-							if tok, ok := tokRaw.(map[string]any); ok {
-								if srcU, ok := tok["OutputUUID"].(string); ok && srcU != "" && u != "" {
-									uuidMap[u] = srcU
-									indicesToRemove[i] = true
-								}
-							}
-						}
-					}
-				}
+		switch act["WFWorkflowActionIdentifier"] {
+		case "is.workflow.actions.runworkflow":
+			workflow, _ := params["WFWorkflow"].(map[string]any)
+			selfCalls[id] = workflow["isSelf"] == true
+		case "is.workflow.actions.gettext":
+			text, _ := params["WFTextActionText"].(map[string]any)
+			value, _ := text["Value"].(map[string]any)
+			attrs, _ := value["attachmentsByRange"].(map[string]any)
+			if text["WFSerializationType"] != "WFTextTokenString" || value["string"] != "\ufffc" || len(attrs) != 1 {
+				continue
+			}
+			token, _ := attrs["{0, 1}"].(map[string]any)
+			source, _ := token["OutputUUID"].(string)
+			if source != "" && token["Type"] == "ActionOutput" && token["Aggrandizements"] == nil {
+				uuidMap[id] = source
+				indicesToRemove[i] = true
 			}
 		}
 	}
-
 	if len(uuidMap) == 0 {
 		return actions
 	}
 
 	var res []any
-	for i, aRaw := range actions {
-		if !indicesToRemove[i] {
-			res = append(res, aRaw)
+	for i, raw := range actions {
+		if indicesToRemove[i] {
+			continue
 		}
+		res = append(res, raw)
+		act, _ := raw.(map[string]any)
+		if act["WFWorkflowActionIdentifier"] != "is.workflow.actions.conditional" {
+			continue
+		}
+		params, _ := act["WFWorkflowActionParameters"].(map[string]any)
+		if params["WFConditionalActionString"] == nil {
+			continue
+		}
+		// Legacy materializes a Text return with Get Text. Forwarding the
+		// UUID alone would make a missing V2 conversion look equivalent.
+		input, _ := params["WFInput"].(map[string]any)
+		token, _ := input["Variable"].(map[string]any)
+		ref, _ := token["Value"].(map[string]any)
+		id, _ := ref["OutputUUID"].(string)
+		if ref["Type"] != "ActionOutput" || !selfCalls[uuidMap[id]] {
+			continue
+		}
+		chain, ok := ref["Aggrandizements"].([]any)
+		if !ok && ref["Aggrandizements"] != nil {
+			continue
+		}
+		cast := map[string]any{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFStringContentItem"}
+		ref["Aggrandizements"] = append([]any{cast}, chain...)
 	}
 	rewriteActionUUIDReferences(res, uuidMap)
 	return res

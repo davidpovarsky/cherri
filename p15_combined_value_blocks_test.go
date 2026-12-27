@@ -136,9 +136,9 @@ func (c *p15VBCursor) header(function string) {
 	var magic = c.get("_cherri_magic", possible)
 	c.refs["dispatch_marker"] = marker
 	c.refs["dispatch_magic"] = magic
-	var valid = c.condition(magic, 4, "WFConditionalActionString", "__cherri_fn_envelope_v2__")
+	var valid = c.condition(expectedIfText(magic), 4, "WFConditionalActionString", "__cherri_fn_envelope_v2__")
 	c.mark("dispatch_marker_guard")
-	var marked = c.condition(marker, 4, "WFConditionalActionString", "1")
+	var marked = c.condition(expectedIfText(marker), 4, "WFConditionalActionString", "1")
 	var one = c.text("1", "", true)
 	c.store("_cherri_is_fn", one)
 	var caller = c.get("_cherri_caller_input", possible)
@@ -153,7 +153,7 @@ func (c *p15VBCursor) header(function string) {
 	var name = c.get("function", envelope)
 	c.get("arguments", envelope)
 	c.mark("function_frame")
-	c.functionBody = c.condition(name, 4, "WFConditionalActionString", function)
+	c.functionBody = c.condition(expectedIfText(name), 4, "WFConditionalActionString", function)
 }
 func (c *p15VBCursor) get(key string, source map[string]any) map[string]any {
 	return c.take("getvalueforkey", "", map[string]any{"WFInput": p15VBAttachment(source), "WFDictionaryKey": key, "WFGetDictionaryValueType": "Value"}, true)
@@ -968,7 +968,7 @@ func p15VBCaseFault(t *testing.T, id string, actions []map[string]any, view *p15
 		}
 		var start, end = index("dispatch_marker_guard"), index("dispatch_marker_end")
 		var guard, close = p("dispatch_marker_guard"), p("dispatch_marker_end")
-		var expectedInput = map[string]any{"Type": "Variable", "Variable": p15VBAttachment(view.refs["dispatch_marker"])}
+		var expectedInput = map[string]any{"Type": "Variable", "Variable": p15VBAttachment(expectedIfText(view.refs["dispatch_marker"]))}
 		if start >= end || !reflect.DeepEqual(guard["WFInput"], expectedInput) ||
 			guard["WFCondition"] != uint64(4) || guard["WFConditionalActionString"] != "1" ||
 			guard["WFControlFlowMode"] != uint64(0) ||

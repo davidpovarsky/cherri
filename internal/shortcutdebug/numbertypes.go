@@ -9,12 +9,9 @@ import (
 	"strings"
 )
 
-// Apple compares numbers only when it knows, before the run, that the value is
-// a number. The output of Get Variable, a list item, a dictionary value or a
-// text has no such type: "is" and "is not" then compare text, and the other
-// comparisons stop the Shortcut. All of this was measured in Apple's engine on
-// macOS 27.3. This file finds those values. The compilers convert them to a
-// number, and the debug run reports the ones that an imported Shortcut left.
+// One iPad run stopped at an untyped dictionary read compared to 1.
+// Apple's macOS engine also stopped on untyped text comparisons. Text
+// and Number coercions worked there. Neither fix was tested on iPad.
 //
 // compat/cherri-3.0 and compat/cherri-2.4 are separate modules and hold a copy
 // of this file. TestNumberTypesCopiesAreCurrent fails when a copy is behind.
@@ -24,10 +21,13 @@ type numberType int
 const (
 	typeNone   numberType = iota // no value was found yet
 	typeNumber                   // Apple knows that it is a number
-	typeOther                    // a date, a file, or something not studied here
-	typeLater                    // its content is known only when the Shortcut runs
-	typeText                     // Apple compares it as text
-	typeMixed                    // Apple cannot tell, and stops
+	typeOther                    // an opaque property or an action not studied here
+	typeDate
+	typeBoolean
+	typeLater    // its content is known only when the Shortcut runs
+	typeText     // Apple compares it as text
+	typeVariable // Get Variable can compare as Text even when its value is a Number
+	typeMixed    // no reliable scalar type for the comparison editor
 )
 
 // NumberReference is a value that an action reads.
@@ -55,9 +55,9 @@ type NumberTypes struct {
 var numberActions = map[string]bool{"number": true, "count": true, "math": true, "calculateexpression": true, "round": true,
 	"statistics": true, "detect.number": true, "gettimebetweendates": true, "number.random": true}
 
-var textActions = map[string]bool{"gettext": true, "getvariable": true, "detect.text": true, "urlencode": true}
+var textActions = map[string]bool{"gettext": true, "detect.text": true, "urlencode": true}
 
-var laterActions = map[string]bool{"runworkflow": true, "getclipboard": true, "downloadurl": true}
+var laterActions = map[string]bool{"getclipboard": true, "downloadurl": true}
 
 // FindNumberTypes repeats until nothing changes, because a loop can write a
 // variable after the place that reads it.
@@ -85,12 +85,8 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 			into[name], changed = joined, true
 		}
 	}
-	// last is what the current branch gives when it ends here.
-	type block struct{ last, joined numberType }
-	var blocks = []block{{}}
 	var loops int
 	for _, action := range actions {
-		var current = &blocks[len(blocks)-1]
 		var id, _ = action.Params["UUID"].(string)
 		var result numberType
 		switch action.Name {
@@ -106,24 +102,20 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 					}
 					write(t.variables, "Repeat Index"+suffix, typeNumber)
 					if action.Name == "repeat.each" {
-						write(t.variables, "Repeat Item"+suffix, t.typeOf(action.Params["WFInput"]))
+						write(t.variables, "Repeat Item"+suffix, typeMixed)
 					}
 				}
-				blocks = append(blocks, block{})
 				continue
-			case "1":
-				current.joined, current.last = joinNumberTypes(current.joined, current.last), typeNone
+			case "2":
+				if loop {
+					loops = max(0, loops-1)
+				}
+				// Treat If Result as untyped, even when both arms
+				// end in Number (notably the case-sensitive Text helper).
+				result = typeMixed
+			default:
 				continue
 			}
-			if len(blocks) == 1 {
-				continue
-			}
-			result = joinNumberTypes(current.joined, current.last)
-			if loop {
-				loops, result = max(0, loops-1), typeText
-			}
-			blocks = blocks[:len(blocks)-1]
-			current = &blocks[len(blocks)-1]
 		case "comment":
 			continue
 		case "setvariable", "appendvariable":
@@ -134,7 +126,6 @@ func (t *NumberTypes) pass(actions []TypedAction) (changed bool) {
 			result = t.result(action)
 		}
 		write(t.outputs, id, result)
-		current.last = result
 	}
 	return changed
 }
@@ -149,7 +140,13 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 		return typeLater
 	case name == "nothing":
 		return typeNone
-	case name == "getvalueforkey", strings.HasPrefix(name, "text.match"):
+	case name == "getvariable":
+		switch kind := t.typeOf(action.Params["WFVariable"]); kind {
+		case typeMixed, typeText:
+			return kind
+		}
+		return typeVariable
+	case name == "getvalueforkey", name == "runworkflow", strings.HasPrefix(name, "text.match"):
 		return typeMixed
 	case strings.HasPrefix(name, "text."):
 		return typeText
@@ -157,14 +154,22 @@ func (t *NumberTypes) result(action TypedAction) numberType {
 		switch kind, _ := action.Params["WFInputType"].(string); kind {
 		case "Number":
 			return typeNumber
+		case "Date", "Date and Time":
+			return typeDate
 		case "", "Text":
 			return typeLater
 		}
-	case name == "getitemfromlist":
-		if mode, _ := action.Params["WFItemSpecifier"].(string); mode == "" || mode == "First Item" {
-			return t.typeOf(action.Params["WFInput"])
-		}
+	case name == "getitemfromlist", name == "choosefromlist", name == "base64encode",
+		name == "dictionary", name == "detect.dictionary", name == "com.Scripting.Lumen.GetStoredValueIntent":
 		return typeMixed
+	case name == "date", name == "adjustdate", name == "detect.date":
+		return typeDate
+	case name == "getbatterylevel":
+		switch action.Params["Subject"] {
+		case "Is Charging", "Is Connected to Charger":
+			return typeBoolean
+		}
+		return typeNumber
 	case name == "list":
 		var joined numberType
 		for _, item := range action.Items {
@@ -188,13 +193,21 @@ func (t *NumberTypes) typeOf(raw any) numberType {
 	case "":
 	case "WFNumberContentItem":
 		return typeNumber
+	case "WFDateContentItem":
+		return typeDate
+	case "WFBooleanContentItem":
+		return typeBoolean
+	case "WFStringContentItem":
+		return typeText
 	case "key":
 		return typeMixed
 	default:
 		return typeOther
 	}
 	switch {
-	case reference.Special == "ExtensionInput":
+	case reference.Special == "CurrentDate":
+		return typeDate
+	case reference.Special == "ExtensionInput" || reference.Special == "Clipboard":
 		return typeLater
 	case reference.Special != "":
 		return typeOther
@@ -210,9 +223,28 @@ func (t *NumberTypes) LosesNumber(raw any) bool {
 }
 
 // ComparesText says that "is" and "is not" compare this value as text.
-func (t *NumberTypes) ComparesText(raw any) bool { return t.typeOf(raw) == typeText }
+func (t *NumberTypes) ComparesText(raw any) bool {
+	kind := t.typeOf(raw)
+	return kind == typeText || kind == typeVariable
+}
 
-// StopsComparison says that every comparison with a number stops here. An
+// NeedsText excludes existence tests, which work without a type.
+func (t *NumberTypes) NeedsText(input, code any) bool {
+	switch fmt.Sprint(code) {
+	case "4", "5", "8", "9", "99", "999":
+		return t.typeOf(input) == typeMixed
+	}
+	return false
+}
+
+func (t *NumberTypes) NumberWarning(input any) string {
+	if t.typeOf(input) == typeText {
+		return `Comparing Text with a number can silently return No even for "1" == 1. Use number(value) for numeric comparison.`
+	}
+	return ""
+}
+
+// StopsComparison flags inputs the simulator treats as unsafe. An
 // output with no value is left alone: nothing in this Shortcut fills it.
 func (t *NumberTypes) StopsComparison(raw any) bool {
 	var found = t.typeOf(raw)
@@ -220,5 +252,22 @@ func (t *NumberTypes) StopsComparison(raw any) bool {
 		var reference, _ = t.read(raw)
 		return reference.Variable
 	}
-	return found == typeMixed
+	return found == typeMixed || found == typeDate
+}
+
+// An untyped date-after stopped on macOS, but the operand format is
+// unverified. Unary Boolean tests also lack conclusive evidence.
+func (t *NumberTypes) PredicateWarning(input any, code int, hasDate, hasOperand bool) string {
+	kind := t.typeOf(input)
+	switch {
+	case hasDate || code == 1002:
+		if kind != typeDate && kind != typeOther {
+			return "The If input may need a Date. Use date(text) or an explicit .date reference."
+		}
+	case (code == 4 || code == 5) && !hasOperand:
+		if kind != typeBoolean && kind != typeOther {
+			return "The If has no comparison value. For a Boolean predicate, use a Boolean input."
+		}
+	}
+	return ""
 }

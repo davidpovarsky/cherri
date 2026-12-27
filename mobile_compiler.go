@@ -579,7 +579,7 @@ func decompileForMobileWithPreservation(plistBytes []byte, requestedName string,
 	if documentErr != nil {
 		panic(embeddedCompilerPanic{message: documentErr.Error()})
 	}
-	if semanticTextWorkflowNeedsPreservation(rawDocument) {
+	if nativeComparisonProblems(rawDocument, false) || semanticTextWorkflowNeedsPreservation(rawDocument) {
 		src, renderErr := RenderLosslessLegacySourceFromDocument(rawDocument)
 		if renderErr != nil {
 			panic(embeddedCompilerPanic{message: renderErr.Error()})
