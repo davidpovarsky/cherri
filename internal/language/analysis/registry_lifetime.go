@@ -40,6 +40,8 @@ func (a *Analyzer) beginProgram() {
 	a.diagnostics = nil
 	a.exprTypes = make(map[syntax.Expression]types.Type)
 	a.resolvedActions = make(map[*syntax.CallExpr]*schema.ActionSchema)
+	a.completion = syntax.CompletionFacts{Origins: make(map[syntax.Expression]syntax.Expression)}
+	a.outputValues = make(map[*syntax.CallExpr]syntax.Expression)
 	a.currentFn = nil
 	a.inValueBlk = false
 	a.yieldedTypes = nil

@@ -21,7 +21,7 @@ func (l *Lowerer) emitSourceDeclaredAction(node *ir.NativeActionNode) {
 		return
 	}
 	l.prepareLiteralContainerParameters(node)
-	l.lastEmittedIdentifier = node.AppleIdentifier
+	l.lastEmittedIdentifier, l.lastEmittedOutputUUID = node.AppleIdentifier, node.OutputUUID
 	if l.emitErr == nil {
 		l.emitErr = session.EmitSourceDeclaredAction(
 			node.AppleIdentifier, node.Parameters, node.NodeID,

@@ -184,7 +184,12 @@ func TestP15OptionalTransportKeepsPresentValues(t *testing.T) {
 						if !ok || uuid == "" {
 							t.Fatal("present binding lost identity")
 						}
-						want = p15ContainerReference{"Type": "ActionOutput", "OutputUUID": uuid, "OutputName": "supplied"}
+						ref := p15ContainerReference{"Type": "ActionOutput", "OutputUUID": uuid, "OutputName": "supplied"}
+						want = ref
+						if tc.typ == "Number" || tc.typ == "Bool" {
+							// A plain Text field keeps the UUID but stringifies the item.
+							want = p15ContainerWhole{kind: 2, reference: ref}
+						}
 					}
 					if found != 1 {
 						t.Fatal("missing or duplicated present producer")

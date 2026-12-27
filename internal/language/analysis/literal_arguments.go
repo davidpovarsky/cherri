@@ -120,7 +120,17 @@ func literalTextValue(expr syntax.Expression) (string, bool) {
 }
 
 func literalBoolValue(expr syntax.Expression) (bool, bool) {
+	return knownBool(expr, nil)
+}
+
+// Only reachability can follow immutable names. Literal-only action
+// parameters still require a value the emitter can encode without a read.
+func knownBool(expr syntax.Expression, scope *Scope) (bool, bool) {
 	switch e := expr.(type) {
+	case *syntax.IdentExpr:
+		if scope != nil {
+			return literalBoolValue(immutableLiteral(e, scope))
+		}
 	case *syntax.LiteralExpr:
 		if e.Type == syntax.TokenTrue {
 			return true, true
@@ -130,12 +140,35 @@ func literalBoolValue(expr syntax.Expression) (bool, bool) {
 		}
 	case *syntax.UnaryExpr:
 		if e.Op == syntax.TokenBang {
-			value, ok := literalBoolValue(e.Operand)
+			value, ok := knownBool(e.Operand, scope)
 			return !value, ok
 		}
 	case *syntax.BinaryExpr:
-		left, lok := literalBoolValue(e.Left)
-		right, rok := literalBoolValue(e.Right)
+		if scope != nil && e.Op != syntax.TokenAnd && e.Op != syntax.TokenOr {
+			left, lok := constantPosition(e.Left, scope)
+			right, rok := constantPosition(e.Right, scope)
+			if lok && rok {
+				switch e.Op {
+				case syntax.TokenEqual:
+					return left == right, true
+				case syntax.TokenNotEqual:
+					return left != right, true
+				case syntax.TokenLess:
+					return left < right, true
+				case syntax.TokenLessEqual:
+					return left <= right, true
+				case syntax.TokenGreater:
+					return left > right, true
+				case syntax.TokenGreaterEqual:
+					return left >= right, true
+				}
+			}
+		}
+		if e.Op != syntax.TokenAnd && e.Op != syntax.TokenOr && e.Op != syntax.TokenEqual && e.Op != syntax.TokenNotEqual {
+			return false, false
+		}
+		left, lok := knownBool(e.Left, scope)
+		right, rok := knownBool(e.Right, scope)
 		if !lok || !rok {
 			return false, false
 		}

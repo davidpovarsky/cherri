@@ -5,10 +5,17 @@ import "github.com/electrikmilk/cherri/internal/language/syntax"
 // Explicit yields establish a value contract for every normal path. The
 // all-implicit native-last-action path remains deliberately untyped.
 func (a *Analyzer) requireIfYieldResults(control *syntax.IfStmt) {
-	a.requireNormalYieldResult(control.ThenBlock)
+	then, other := a.completion.ReachableArms(control)
+	// Explicit yield has a structural contract across written producers.
+	// An unreachable empty block contributes no producer to that contract.
+	if then || len(control.ThenBlock.Statements) > 0 {
+		a.requireNormalYieldResult(control.ThenBlock)
+	}
 	switch alternate := control.ElseBlock.(type) {
 	case *syntax.BlockStmt:
-		a.requireNormalYieldResult(alternate)
+		if other || len(alternate.Statements) > 0 {
+			a.requireNormalYieldResult(alternate)
+		}
 	case *syntax.IfStmt:
 		a.requireIfYieldResults(alternate)
 	default:
@@ -52,13 +59,25 @@ func (a *Analyzer) requireNormalYieldResult(body *syntax.BlockStmt) {
 // The implicit native-last-action form must keep working. A bare literal or
 // name emits no action, so its branch would silently return the wrong value.
 func (a *Analyzer) checkImplicitResults(control syntax.Statement) {
-	syntax.VisitResultArms(control, func(site syntax.Node, result *syntax.ExprStmt) {
+	a.completion.VisitResultArms(control, func(site syntax.Node, tail syntax.Statement, inLoop bool) {
+		switch s := tail.(type) {
+		case *syntax.AssignStmt:
+			return
+		case *syntax.BindingStmt:
+			if s.Value != nil && !isVoidValue(a.exprTypes[s.Value]) {
+				return
+			}
+		}
+		result, _ := tail.(*syntax.ExprStmt)
 		if result == nil {
 			a.error(CodeYieldContext, site.NodeSpan(), "each normal branch requires a result; use yield or a value-producing action")
 			return
 		}
 		switch value := result.Expr.(type) {
 		case *syntax.LiteralExpr, *syntax.IdentExpr, *syntax.FStringExpr, *syntax.ListExpr, *syntax.MapExpr:
+			if inLoop {
+				return
+			}
 			a.error(CodeYieldContext, value.NodeSpan(), "a bare value does not produce a branch result; write yield before the value")
 		case *syntax.CallExpr:
 			if action := a.resolvedActions[value]; isVoidValue(a.exprTypes[value]) && (action == nil || action.AppleIdentifier != "is.workflow.actions.output" && action.AppleIdentifier != "is.workflow.actions.exit") {

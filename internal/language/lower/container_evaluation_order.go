@@ -38,3 +38,13 @@ func (l *Lowerer) writtenVariables(expr syntax.Expression) map[string]bool {
 	}
 	return writes
 }
+
+// Conditions and ordinary expressions both defer reading a mutable token
+// until the consuming action runs. Freeze it before a conflicting RHS.
+func (l *Lowerer) lowerLeftOperand(expr *syntax.BinaryExpr) (any, error) {
+	value, err := l.lowerExpression(expr.Left)
+	if err != nil {
+		return nil, err
+	}
+	return l.captureCallArgumentValue(expr.Left, value, l.writtenVariables(expr.Right))
+}

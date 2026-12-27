@@ -17,6 +17,13 @@ func immutableLiteral(expr syntax.Expression, scope *Scope) syntax.Expression {
 	case *syntax.ListExpr, *syntax.LiteralExpr:
 		return e
 	case *syntax.UnaryExpr, *syntax.BinaryExpr:
+		if v, ok := knownBool(expr, scope); ok {
+			kind := syntax.TokenFalse
+			if v {
+				kind = syntax.TokenTrue
+			}
+			return &syntax.LiteralExpr{Type: kind, Value: strconv.FormatBool(v), Span: expr.NodeSpan()}
+		}
 		// Fold at the declaration, while aliases still refer to their original scope.
 		if n, known := constantPosition(expr, scope); known {
 			return &syntax.LiteralExpr{Type: syntax.TokenNumber, Value: strconv.FormatFloat(n, 'g', -1, 64), Span: expr.NodeSpan()}
