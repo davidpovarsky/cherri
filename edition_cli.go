@@ -12,6 +12,7 @@ import (
 	"github.com/electrikmilk/args-parser"
 	oneanalysis "github.com/electrikmilk/cherri/internal/language/analysis/one"
 	"github.com/electrikmilk/cherri/internal/language/edition"
+	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/service"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	"github.com/electrikmilk/cherri/internal/language/syntax/one"
@@ -198,8 +199,24 @@ func runOriginal(r editionRequest) bool {
 func (r editionRequest) runOne() error {
 	switch r.command {
 	case "docs":
-		if len(r.argv) != 2 {
-			return fmt.Errorf("Use cherri docs ACTION --edition=one")
+		args := r.argv[1:]
+		if len(args) > 0 && (args[0] == "--search" || strings.HasPrefix(args[0], "--search=")) {
+			_, first, _ := strings.Cut(args[0], "=")
+			query := strings.TrimSpace(first + " " + strings.Join(args[1:], " "))
+			if query == "" {
+				return fmt.Errorf("Use cherri docs --edition=one --search WORDS")
+			}
+			hits := schema.DefaultOneCatalog().Search(query, 10)
+			if len(hits) == 0 {
+				return fmt.Errorf("No One actions for %q", query)
+			}
+			for _, hit := range hits {
+				fmt.Println(hit.Signature())
+			}
+			return nil
+		}
+		if len(args) != 1 || r.path == "" {
+			return fmt.Errorf("Use cherri docs ACTION --edition=one or cherri docs --edition=one --search WORDS")
 		}
 		text, err := service.OneActionDocs(r.path)
 		if err != nil {

@@ -1,5 +1,21 @@
 # Changes
 
+## 2026-12-27 — One recipe diagnostics, discovery and debug traces
+
+- The checker guessed missing values or dropped arguments, and the editor
+  parsed those examples as edits. Pass a checked source range and spelling
+  separately. Preserve nested calls, argument order, requested transformations
+  and scale. List alternatives on ambiguity. Keep examples out of edits.
+- Explain setup blocks, share inputs, unknown fallback shapes and clock fields
+  at their source. Preserve the original runtime and absence rules.
+- Search the One view by title, alias, label, description or everyday words
+  with `docs --edition=one --search`. Use its ranked signatures in unknown-call
+  messages. Keep exact docs lookups independent of the search index.
+- Debug steps and effects retain source spellings and sample keys, including
+  both save variants. Show the first 64 visits in order alongside the compact
+  summary. Record a directly tested missing key in its step. Keep warnings for
+  unhandled reads. Never serialize source names into the Shortcut.
+
 ## 2026-12-27 — Tested One recipes and authoring skill
 
 - The guide left common goals, share-sheet inputs and setup wiring to inference.

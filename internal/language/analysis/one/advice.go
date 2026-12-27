@@ -1,91 +1,16 @@
 package one
 
 import (
-	"fmt"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
-	"unicode"
 
 	"github.com/electrikmilk/cherri/internal/language/schema"
 	"github.com/electrikmilk/cherri/internal/language/source"
 	s "github.com/electrikmilk/cherri/internal/language/syntax/one"
 )
 
-func words(name string) []string {
-	var tokens strings.Builder
-	for _, r := range name {
-		if unicode.IsUpper(r) {
-			tokens.WriteByte(' ')
-		}
-		tokens.WriteRune(unicode.ToLower(r))
-	}
-	return strings.Fields(tokens.String())
-}
-func distance(x, y string) int {
-	a, b := []rune(strings.ToLower(x)), []rune(strings.ToLower(y))
-	row := make([]int, len(b)+1)
-	for i := range row {
-		row[i] = i
-	}
-	for i, r := range a {
-		prev := row[0]
-		row[0] = i + 1
-		for j, t := range b {
-			cost := 0
-			if r != t {
-				cost = 1
-			}
-			prev, row[j+1] = row[j+1], min(row[j]+1, row[j+1]+1, prev+cost)
-		}
-	}
-	return row[len(b)]
-}
-
-func (p *Program) nearest(name string) []*schema.OneAction {
-	type hit struct {
-		view  *schema.OneAction
-		score int
-	}
-	if len(name) > 160 {
-		return nil
-	}
-	var hits []hit
-	keys := words(name)
-	for _, v := range p.Catalog.Actions {
-		if v.Structured || v.Action.CallableName == "rawAction" {
-			continue
-		}
-		score := distance(name, v.Name)
-		for _, alias := range v.Aliases {
-			score = min(score, distance(name, alias))
-		}
-		// Match purpose and object against the same action documentation
-		// that supplies discovery, including actions with unrelated spelling.
-		spelling := score
-		docs := v.Action.Docs
-		titles := strings.ToLower(docs.Title + " " + v.Name + " " + strings.Join(v.Aliases, " "))
-		corpus := titles + " " + strings.ToLower(docs.Category+" "+docs.Description)
-		object := false
-		for i, key := range keys {
-			if len(key) > 2 && strings.Contains(corpus, key) {
-				score -= 4
-				if (i > 0 || len(keys) == 1) && strings.Contains(titles, key) {
-					object = true
-				}
-			}
-		}
-		if spelling <= max(2, len(name)/3) || object && score <= len(name)/2 {
-			hits = append(hits, hit{v, score})
-		}
-	}
-	sort.SliceStable(hits, func(i, j int) bool { return hits[i].score < hits[j].score })
-	var out []*schema.OneAction
-	for _, h := range hits[:min(3, len(hits))] {
-		out = append(out, h.view)
-	}
-	return out
-}
 func example(p schema.ParameterSchema) string {
 	if p.TypeName == "Quantity" {
 		unit := "min"
@@ -142,7 +67,8 @@ func (p *Program) detail(name string) (*schema.OneAction, string) {
 	return nil, ""
 }
 
-func (p *Program) sourceText(n s.Node) string {
+// SourceText returns the original spelling in the node’s own module.
+func (p *Program) SourceText(n s.Node) string {
 	span := n.NodeSpan()
 	for _, m := range p.Modules {
 		if m.Tree.File.ID == span.Document {
@@ -152,7 +78,7 @@ func (p *Program) sourceText(n s.Node) string {
 	return ""
 }
 
-func (p *Program) localSuggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
+func (p *Program) localSuggestion(x *s.Call, r *Call) string {
 	labels := intrinsic(r.Name)
 	if r.Decl != nil {
 		for _, param := range r.Decl.Params {
@@ -163,10 +89,7 @@ func (p *Program) localSuggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 	}
 	args := make([]string, len(labels))
 	for i, k := range r.Slots {
-		arg := x.Args[i].Value
-		if arg.NodeSpan() != bad.Span {
-			args[k] = p.sourceText(arg)
-		}
+		args[k] = p.SourceText(x.Args[i].Value)
 	}
 	var values []string
 	for i, label := range labels {
@@ -177,7 +100,7 @@ func (p *Program) localSuggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 				if r.Decl.Params[i].Default != nil {
 					continue
 				}
-				param.TypeName = p.sourceText(r.Decl.Params[i].Type)
+				param.TypeName = p.SourceText(r.Decl.Params[i].Type)
 			}
 			value = example(param)
 			switch r.Name {
@@ -204,7 +127,7 @@ func (p *Program) localSuggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 func (p *Program) suggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 	v := r.View
 	if v == nil {
-		return p.localSuggestion(x, r, bad)
+		return p.localSuggestion(x, r)
 	}
 	args := map[int]string{}
 	for i, arg := range x.Args {
@@ -218,26 +141,11 @@ func (p *Program) suggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 		} else if i == 0 {
 			slot = v.Primary
 		}
-		if slot < 0 {
-			best := int(^uint(0) >> 1)
-			for j, label := range v.Labels {
-				if args[j] != "" {
-					continue
-				}
-				score := distance(label, arg.Label.Text)
-				if arg.Label.Text == "" {
-					score = j
-				}
-				if score < best {
-					best, slot = score, j
-				}
-			}
-		}
 		if slot < 0 || args[slot] != "" {
-			continue
+			return ""
 		}
 		span := arg.Value.NodeSpan()
-		args[slot] = p.sourceText(arg.Value)
+		args[slot] = p.SourceText(arg.Value)
 		if bad.Span.Document != span.Document || bad.Span.Start.ByteOffset < span.Start.ByteOffset || bad.Span.End.ByteOffset > span.End.ByteOffset {
 			continue
 		}
@@ -248,21 +156,26 @@ func (p *Program) suggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 		}
 		replacement := ""
 		switch bad.Code {
-		case "E_ONE_TYPE", "E_ONE_ENUM", "E_ONE_UNIT", "E_ONE_SETUP", "E_ONE_JSON", "E_ONE_REFERENCE":
-			args[slot] = example(v.Action.Parameters[slot])
 		case "E_ONE_DATE":
+			if _, literal := Text(arg.Value); !literal {
+				return ""
+			}
 			replacement = `"2026-01-01 12:00"`
 		case "E_ONE_POSITION", "E_ONE_ZERO":
 			// Extra positional arguments need labels, not new values.
+			if _, err := strconv.ParseFloat(text[start:end], 64); err != nil {
+				return ""
+			}
 			if i < len(r.Slots) {
 				replacement = "1"
 			}
 		case "E_ONE_NUMBER":
+			if _, err := strconv.ParseFloat(text[start:end], 64); err != nil {
+				return ""
+			}
 			replacement = strconv.Quote(text[start:end])
-		case "E_ONE_OPTIONAL":
-			replacement = "require(" + text[start:end] + ")"
 		case "E_ONE_KEY":
-			if idx, ok := arg.Value.(*s.Index); ok {
+			if idx, ok := arg.Value.(*s.Index); ok && !strings.Contains(text[start:end], "(") {
 				var keys []string
 				for key := range p.Types[idx.Base].Fields {
 					keys = append(keys, key)
@@ -284,7 +197,7 @@ func (p *Program) suggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 	}
 	if r.Magnitude >= 0 && r.DateOp != "" {
 		k := v.LabelAliases["unit"]
-		if args[k] == "" || bad.Code == "E_ONE_UNIT" {
+		if args[k] == "" {
 			args[k] = ".days"
 		}
 	}
@@ -324,41 +237,228 @@ func (p *Program) suggestion(x *s.Call, r *Call, bad s.Diagnostic) string {
 	}
 	return result
 }
+
+// A single insertion, deletion, substitution or adjacent transposition.
+// Comparing runes avoids treating a Hebrew letter as several edits.
+func NearSpelling(left, right string) bool {
+	a, b := []rune(left), []rune(right)
+	if len(a) > len(b) {
+		a, b = b, a
+	}
+	if len(b)-len(a) > 1 || len(a) == 0 {
+		return false
+	}
+	for len(a) > 0 && a[0] == b[0] {
+		a, b = a[1:], b[1:]
+	}
+	if len(a) < len(b) {
+		return string(a) == string(b[1:])
+	}
+	if len(a) == 0 {
+		return false
+	}
+	return string(a[1:]) == string(b[1:]) || len(a) > 1 && a[0] == b[1] && a[1] == b[0] && string(a[2:]) == string(b[2:])
+}
+
+// Edit only the disputed spelling. Rebuilding from parameter order could
+// silently move or lose nested calls, comments, and callbacks.
+func (p *Program) edit(x *s.Call, r *Call, d s.Diagnostic) (source.Span, string) {
+	v := r.View
+	if v == nil {
+		return source.Span{}, ""
+	}
+	switch d.Code {
+	case "E_ONE_CALL":
+		if detail, _ := p.detail(Name(x.Path)); detail == nil {
+			return x.Path.Span, v.Name
+		}
+	case "E_ONE_MISSING":
+		if v.Name == "output" && len(x.Args) == 0 && x.Callback == nil {
+			return x.Span, `output("output")`
+		}
+	case "E_ONE_LABEL", "E_ONE_POSITION":
+		if len(r.Slots) >= len(x.Args) || len(v.Operations) > 0 {
+			return source.Span{}, ""
+		}
+		arg := x.Args[len(r.Slots)]
+		var choices []string
+		for k, label := range v.Labels {
+			if k == v.Primary || slices.Contains(r.Slots, k) {
+				continue
+			}
+			if d.Code == "E_ONE_POSITION" || NearSpelling(arg.Label.Text, label) {
+				choices = append(choices, label)
+			}
+		}
+		if len(choices) == 1 {
+			span := arg.Value.NodeSpan()
+			span.End = span.Start
+			if d.Code == "E_ONE_LABEL" {
+				span.Start = arg.Label.Span.Start
+				if strings.TrimSpace(p.SourceText(arg)[len(arg.Label.Text):span.End.ByteOffset-span.Start.ByteOffset]) != ":" {
+					return arg.Label.Span, choices[0]
+				}
+			}
+			return span, choices[0] + ": "
+		}
+	case "E_ONE_UNIT":
+		for _, arg := range x.Args {
+			if enum, ok := arg.Value.(*s.EnumValue); ok && enum.Span == d.Span {
+				if unit := v.UnitAliases[strings.TrimSuffix(enum.Name.Text, "s")]; unit != "" {
+					return d.Span, "." + unit
+				}
+			}
+		}
+	}
+	return source.Span{}, ""
+}
+
 func (p *Program) explain(x *s.Call, r *Call) {
 	cause := recover()
 	if cause == nil {
 		return
 	}
 	d, ok := cause.(s.Diagnostic)
-	if !ok || p.validating || strings.Contains(d.Message, "\nTry ") || strings.Contains(d.Message, "No verified equivalent") {
+	if !ok || p.validating || p.explained {
 		panic(cause)
 	}
-	if d.Code == "E_ONE_CALL" || d.Code == "E_ONE_PRINT" {
-		matches := p.nearest(Name(x.Path))
-		if d.Code == "E_ONE_PRINT" {
-			if show, ok := p.Catalog.Lookup("show"); ok {
-				matches = []*schema.OneAction{show}
+	// The receiving slot knows which units are meaningful. Let its
+	// handler annotate a rejected quantity literal.
+	if r.Name == "qty" && d.Code == "E_ONE_UNIT" {
+		panic(d)
+	}
+	p.explained = true
+	name := Name(x.Path)
+	if d.Code == "E_ONE_CALL" {
+		query := name
+		for _, arg := range x.Args {
+			if member, ok := arg.Value.(*s.EnumValue); ok {
+				query += " " + member.Name.Text
 			}
 		}
-		if detail, _ := p.detail(Name(x.Path)); detail != nil {
-			matches = []*schema.OneAction{detail}
+		hits := p.Catalog.Search(query, 3)
+		for _, h := range hits {
+			d.Message += "\n  " + h.Signature()
 		}
-		var names []string
-		for _, m := range matches {
-			names = append(names, m.Name)
-		}
-		if len(matches) == 0 {
-			d.Message += " No verified equivalent was found. Check the One catalog."
-		}
-		if len(matches) > 0 {
-			r.View = matches[0]
-			d.Message += fmt.Sprintf(" Related actions include %s.", strings.Join(names, ", "))
+		if detail, _ := p.detail(name); detail != nil {
+			r.View = detail
+		} else {
+			var choice *schema.OneAction
+			for _, v := range p.Catalog.Actions {
+				if v.Structured {
+					continue
+				}
+				if NearSpelling(name, v.Name) || slices.ContainsFunc(v.Aliases, func(alias string) bool { return NearSpelling(name, alias) }) {
+					if choice != nil {
+						choice = nil
+						break
+					}
+					choice = v
+				}
+			}
+			if choice == nil {
+				d.Message += "\nNo verified equivalent was found. Check the One catalog."
+				panic(d)
+			}
+			r.View = choice
 		}
 	}
-	if hint := p.suggestion(x, r, d); hint != "" && hint != p.sourceText(x) && p.validRepair(x, hint) {
-		d.Message += "\nTry " + hint
+	if d.Code == "E_ONE_PRINT" {
+		r.View, _ = p.Catalog.Lookup("show")
+	}
+	if span, text := p.edit(x, r, d); text != "" {
+		src := p.SourceText(x)
+		hint := src[:span.Start.ByteOffset-x.Span.Start.ByteOffset] + text + src[span.End.ByteOffset-x.Span.Start.ByteOffset:]
+		if p.validRepair(x, hint) {
+			p.Repair.Span, p.Repair.Text = span, text
+			d.Message += "\nTry " + hint
+			panic(d)
+		}
+	}
+	if v := r.View; v != nil && (d.Code == "E_ONE_LABEL" || d.Code == "E_ONE_POSITION" || d.Code == "E_ONE_DUPLICATE") {
+		d.Message += "\n" + v.Signature()
+		for _, other := range p.Catalog.Actions {
+			if other != v && v.Action.AppleIdentifier != "" && other.Action.AppleIdentifier == v.Action.AppleIdentifier && !other.Structured {
+				d.Message += "\n" + other.Signature()
+			}
+		}
+	}
+	// Examples with invented operands are teaching material only.
+	switch d.Code {
+	case "E_ONE_CALL", "E_ONE_MISSING", "E_ONE_PRINT", "E_ONE_DATE", "E_ONE_ZERO", "E_ONE_KEY", "E_ONE_NUMBER":
+	case "E_ONE_POSITION":
+		if len(x.Args) != len(r.Slots) {
+			panic(d)
+		}
+	case "E_ONE_UNIT":
+		d.Message += p.quantityChoices(x, r, d.Span)
+		panic(d)
+	default:
+		panic(d)
+	}
+	if x.Callback == nil && (r.View != nil || len(r.Slots) == len(x.Args)) {
+		hint := p.suggestion(x, r, d)
+		if hint != "" && hint != p.SourceText(x) && p.keepsCalls(x, hint) && p.validRepair(x, hint) {
+			d.Message += "\nSyntax example only. Choose your own values.\nTry " + hint
+		}
 	}
 	panic(d)
+}
+
+// Show every duration choice as an illustration. A non-time unit
+// carries no evidence about the scale the author intended.
+func (p *Program) quantityChoices(x *s.Call, r *Call, span source.Span) string {
+	if r.View == nil {
+		return ""
+	}
+	for i, k := range r.Slots {
+		param := r.Action.Parameters[k]
+		q, ok := x.Args[i].Value.(*s.Call)
+		if !ok || Name(q.Path) != "qty" || len(q.Args) != 2 || q.Args[1].Value.NodeSpan() != span || param.TypeName != "Quantity" {
+			continue
+		}
+		choices := " Allowed units: " + strings.Join(param.EnumValues, ", ") + "."
+		unit, ok := Text(q.Args[1].Value)
+		calendar, _ := p.Registry.LookupEnum("dateUnit")
+		dates, _ := p.Catalog.Lookup("adjustDate")
+		if !ok || param.EnumName != "timeDuration" || slices.Contains(calendar, unit) || dates != nil && dates.UnitAliases[strings.TrimSuffix(unit, "s")] != "" {
+			return choices
+		}
+		original := p.SourceText(x)
+		var examples []string
+		for _, choice := range param.EnumValues {
+			hint := original[:span.Start.ByteOffset-x.Span.Start.ByteOffset] + strconv.Quote(choice) + original[span.End.ByteOffset-x.Span.Start.ByteOffset:]
+			if p.validRepair(x, hint) {
+				examples = append(examples, hint)
+			}
+		}
+		if len(examples) == 0 {
+			return choices
+		}
+		last := len(examples) - 1
+		return choices + "\nSyntax example only. Choose the intended duration.\n" + strings.Join(examples[:last], "\n") + "\nTry " + examples[last]
+	}
+	return ""
+}
+
+// Examples may add a required argument, but may never delete or move
+// the author's nested calls. Compare tokenized callees, including holes.
+func (p *Program) keepsCalls(x *s.Call, hint string) bool {
+	calls := func(text string) []string {
+		ts := s.Scan(source.NewFile("example", "example", 1, text)).Tokens
+		var names []string
+		for i, t := range ts {
+			if i > 0 && t.Kind == "(" && ts[i-1].Kind == "ID" {
+				names = append(names, ts[i-1].Text)
+			}
+		}
+		return names
+	}
+	before, after := calls(p.SourceText(x)), calls(hint)
+	if len(before) < 2 {
+		return true
+	}
+	return len(after) > 0 && slices.Equal(before[1:], after[1:])
 }
 
 // Check the replacement in its own lexical context, once, without producing

@@ -12,10 +12,12 @@ Copy the shape, including any imports. Replace example data with the caller’s 
 
 ## Write, check, build, debug
 
-1. Run `cherri docs matchText --edition=one` with the actual camelCase identifier.
+1. Find a signature with `cherri docs --edition=one --search make text uppercase`
+   or `cherri docs --edition=one --search תזכורת`. Then look up a single action
+   with its identifier, as in `cherri docs matchText --edition=one`.
    Read the primary input, labels, optional brackets, enum members and result.
    Check any suggested repair against the request. For uppercase, use `uppercase(line)`.
-   A suggestion such as `titleCase(line)` changes the result. For a date unit, verify
+   Related signatures and syntax examples can have different meanings. For dates verify
    the scale too. One hour uses `.hr` and one day uses `.days`.
    A full Legacy catalog means the executable lacks this lookup. Use a One build.
 2. Write a UTF-8 file. Select One explicitly on every command or set
@@ -40,8 +42,11 @@ Pin `now` and `timeZone` for dates. Set `input`, `clipboard`, `answers` and `cho
 Use exact prompt strings as keys. Supply samples like
 `{"samples":[{"action":"downloadurl","output":{"title":"Ready"}}]}`.
 A sample stands in for an action’s result. A simulated send records intent.
-Use the debugger’s action name for samples. For example, `getContentsOfURL` may appear as
-`downloadURL`. Check repeated visits in `steps[].times` because effects can be grouped.
+Read `authored` for the source spelling and use the exact `sampleKey` in samples.
+For instance, `getContentsOfURL` uses `downloadURL`. A prompted `saveFile` uses
+`saveFilePrompt` and a named save uses `saveFile`. Inspect `effectVisits` for the first
+64 effects in order and `effectVisitsNotShown` for overflow. The compact `effects`
+list shows each action once. Check `steps[].note` for handled missing keys.
 Verify permissions, recipients, device output and trigger installation separately.
 
 ## Ten rules

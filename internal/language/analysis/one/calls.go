@@ -140,7 +140,12 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 				}
 			}
 		}
-		fail(arg(1), "UNIT", "Use an exact catalog unit.")
+		if calendar, ok := c.Catalog.Lookup("adjustDate"); ok {
+			if alias := calendar.UnitAliases[strings.TrimSuffix(unit, "s")]; alias != "" {
+				fail(arg(1), "UNIT", "The calendar spelling for %q is %q. Check the receiving action’s allowed units.", unit, alias)
+			}
+		}
+		fail(arg(1), "UNIT", "Use an exact catalog unit. Check the receiving action with cherri docs NAME --edition=one.")
 	case "color":
 		for _, a := range x.Args {
 			c.expr(a.Value, typ("Number"))
@@ -207,7 +212,7 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		case r.Magnitude >= 0 && p.Label == "unit":
 			enum, ok := arg(i).(*s.EnumValue)
 			if !ok {
-				fail(arg(i), "UNIT", "Use a calendar unit such as .days.")
+				fail(arg(i), "UNIT", "Use a dot before a calendar unit from %v.", p.EnumValues)
 			}
 			r.Unit = enum.Name.Text
 			if unit := r.View.UnitAliases[r.Unit]; unit != "" {
