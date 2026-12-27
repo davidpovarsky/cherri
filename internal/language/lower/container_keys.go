@@ -88,7 +88,13 @@ func (l *Lowerer) containerField(expr syntax.Expression, value backend.SemanticV
 	if value.Kind != backend.ValReference || value.ReferenceFieldKind != backend.ReferenceFieldDefault {
 		return value
 	}
-	value.ReferenceFieldKind = containerFieldKind(l.transportType(expr))
+	logical := l.transportType(expr)
+	// A computed Bool uses a Number action, unlike a native Boolean literal.
+	if logical != nil && (logical.Equals(types.Number) || logical.Equals(types.Bool)) {
+		value.ReferenceFieldKind = backend.ReferenceFieldNumber
+	} else {
+		value.ReferenceFieldKind = containerFieldKind(logical)
+	}
 	return value
 }
 

@@ -37,6 +37,7 @@ type Symbol struct {
 	optionalPresence      bool
 	knownAbsent           bool
 	dictionaryOrigin      *syntax.MapExpr
+	literalOrigin         syntax.Expression
 	nativeReferenceTarget bool
 	nativeTriggerInput    bool // declaration-owned provenance for editor type facts
 	nativeAppendVariable  bool
@@ -418,13 +419,6 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 	scope.Define(&Symbol{Name: "Ask", Type: types.Unknown, Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "Device", Type: types.NewMap(types.Text, types.AnyContent), Initialized: true, nativeReferenceTarget: true})
 	scope.Define(&Symbol{Name: "CurrentDate", Type: types.Date, Initialized: true, nativeReferenceTarget: true})
-	scope.Define(&Symbol{Name: "RepeatIndex", Type: types.Number, Initialized: true, nativeReferenceTarget: true})
-	scope.Define(&Symbol{Name: "RepeatItem", Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
-	for i := 2; i <= 10; i++ {
-		scope.Define(&Symbol{Name: fmt.Sprintf("RepeatIndex%d", i), Type: types.Number, Initialized: true, nativeReferenceTarget: true})
-		scope.Define(&Symbol{Name: fmt.Sprintf("RepeatItem%d", i), Type: types.AnyContent, Initialized: true, nativeReferenceTarget: true})
-	}
-
 	for _, stmt := range prog.Statements {
 		if b, ok := stmt.(*syntax.BindingStmt); ok {
 			a.topLevelVars[b.Name] = b.Span
@@ -500,7 +494,15 @@ func (a *Analyzer) Analyze(prog *syntax.Program) {
 				primaryParam = d.Parameters[0].Name
 			}
 			if a.registry != nil {
+				var fixed map[string]any
+				if len(d.FixedText) > 0 {
+					fixed = make(map[string]any, len(d.FixedText))
+					for key, value := range d.FixedText {
+						fixed[key] = value
+					}
+				}
 				a.registry.RegisterCustomAction(&schema.ActionSchema{
+					StaticParameters:   fixed,
 					ID:                 d.Name,
 					CallableName:       d.Name,
 					AppleIdentifier:    d.AppleIdentifier,
@@ -710,6 +712,21 @@ func (a *Analyzer) analyzeShortcutDecl(sd *syntax.ShortcutDecl) {
 	}
 	for _, f := range sd.Metadata.Fields {
 		switch f.Name {
+		case "quickActions", "quickactions":
+			if _, err := schema.QuickActionSurfaces(f.Value); err != nil {
+				a.error(CodeArgumentType, f.Value.NodeSpan(), err.Error())
+			}
+		case "noInput", "noinput":
+			var name string
+			switch x := f.Value.(type) {
+			case *syntax.LiteralExpr:
+				name = x.Value
+			case *syntax.IdentExpr:
+				name = x.Name
+			}
+			if _, err := schema.NoInputBehavior(name); err != nil {
+				a.error(CodeArgumentType, f.Value.NodeSpan(), err.Error())
+			}
 		case "mac":
 			if lit, ok := f.Value.(*syntax.LiteralExpr); ok {
 				val := lit.Value == "true"
@@ -800,7 +817,21 @@ func (a *Analyzer) analyzeFunction(fn *syntax.FunctionDecl, parentScope *Scope) 
 		a.analyzeStatement(s, fnScope)
 	}
 
+	if fn.ReturnType != nil && statementMayContinue(fn.Body) {
+		expected := a.resolveType(fn.ReturnType)
+		if expected != nil && !isVoidValue(expected) && !types.MayBeAbsent(expected) {
+			a.error(CodeReturnType, fn.Body.Span, fmt.Sprintf("function %q can finish without a value; add return for every path producing %s", fn.Name, expected))
+		}
+	}
 	a.currentFn = nil
+}
+
+// Native globals name the absolute nesting level, including counted loops.
+func loopGlobal(base string, depth int) string {
+	if depth == 0 {
+		return base
+	}
+	return base + strconv.Itoa(depth+1)
 }
 
 func isConditionTypeAllowed(t types.Type) bool {
@@ -898,6 +929,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		}
 		if !s.Mutable {
 			symbol.dictionaryOrigin = a.dictionaryOrigins[s.Value]
+			symbol.literalOrigin = immutableLiteral(s.Value, scope)
 			symbol.nativeListValue = a.isNativeListElement(s.Value, valType, scope)
 		}
 		narrowAssignedValue(symbol, valType)
@@ -1069,8 +1101,8 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		if s.ItemVar != "" && s.ItemVar != "_" {
 			forScope.Define(&Symbol{Name: s.ItemVar, Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span, optionalPresence: a.loopResultLocalValues[s.Iterable] != nil})
 		}
-		forScope.Define(&Symbol{Name: "RepeatIndex", Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
-		forScope.Define(&Symbol{Name: "RepeatItem", Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		forScope.Define(&Symbol{Name: loopGlobal("RepeatIndex", a.loopDepth), Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		forScope.Define(&Symbol{Name: loopGlobal("RepeatItem", a.loopDepth), Type: elemType, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
 		entry := captureBindingFlow(scope)
 		invalidateLoopRefinements(s.BodyBlock, forScope)
 		a.loopDepth++
@@ -1089,7 +1121,7 @@ func (a *Analyzer) analyzeStatement(stmt syntax.Statement, scope *Scope) {
 		if s.IndexVar != "" && s.IndexVar != "_" {
 			repScope.Define(&Symbol{Name: s.IndexVar, Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
 		}
-		repScope.Define(&Symbol{Name: "RepeatIndex", Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
+		repScope.Define(&Symbol{Name: loopGlobal("RepeatIndex", a.loopDepth), Type: types.Number, Initialized: true, nativeReferenceTarget: true, Span: s.Span})
 		entry := captureBindingFlow(scope)
 		invalidateLoopRefinements(s.BodyBlock, repScope)
 		a.loopDepth++
@@ -1348,6 +1380,10 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 			if _, isAction := a.registry.LookupAction(e.Name); isAction {
 				return types.Unknown // Callable action
 			}
+			if strings.HasPrefix(e.Name, "RepeatIndex") || strings.HasPrefix(e.Name, "RepeatItem") {
+				a.error(CodeUnknownName, e.Span, fmt.Sprintf("%q is unavailable here; use the index or item bound by the enclosing repeat or for loop", e.Name))
+				return types.Unknown
+			}
 			a.error(CodeUnknownName, e.Span, fmt.Sprintf("unknown identifier %q", e.Name))
 			return types.Unknown
 		}
@@ -1580,6 +1616,8 @@ func (a *Analyzer) analyzeExpressionInternal(expr syntax.Expression, scope *Scop
 		a.inValueBlk = oldVal
 		if ifAnyYield(e) {
 			a.requireIfYieldResults(e)
+		} else {
+			a.checkImplicitIfResults(e)
 		}
 		return a.controlExpressionResultType(e)
 
@@ -1986,6 +2024,9 @@ func (a *Analyzer) analyzeCallArguments(call *syntax.CallExpr, scope *Scope) typ
 		return a.checkPaginateArguments(call, boundArguments)
 	}
 	if kind, inputs, accepted := schema.PaginateSelectorListConsumer(call, actionSchema); accepted {
+		if kind == "item" {
+			a.checkNativeListIndex(inputs, scope)
+		}
 		if list, typed := a.taggedExpressionType(inputs["WFInput"], scope).(types.ListType); typed && list.ExplicitValueCells() {
 			if kind == "range" {
 				return list

@@ -193,6 +193,14 @@ func (e *engine) number(items []Value, what string) (float64, []Value, error) {
 	if !ok {
 		return 0, nil, failure("E_NOT_NUMBER", "%s is %q, which is not a number.", what, truncate(textOf(items[0]), 80))
 	}
+	if text, isText := plain(items[0]).(Text); isText {
+		if trimmed := strings.TrimSpace(string(text)); numberPattern.FindString(trimmed) != trimmed {
+			e.report("W_PARTIAL_NUMBER", SeverityWarning, "%s contains additional text. Only the first number was used.", what)
+		}
+	}
+	if math.Abs(number) >= 1<<53 {
+		e.report("W_NUMBER_PRECISION", SeverityWarning, "%s is beyond the safe integer range. The simulated number may be rounded.", what)
+	}
 	return number, nil, nil
 }
 

@@ -133,6 +133,7 @@ type ActionDecl struct {
 	AppleIdentifier string
 	PrimaryParam    string
 	Bindings        map[string]ActionBinding
+	FixedText       map[string]string
 }
 
 func (d *ActionDecl) NodeSpan() source.Span { return d.Span }

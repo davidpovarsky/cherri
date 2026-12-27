@@ -48,3 +48,24 @@ func (a *Analyzer) requireNormalYieldResult(body *syntax.BlockStmt) {
 		a.error(CodeYieldContext, body.Span, "each normal value branch must end in yield or a value-producing control expression")
 	}
 }
+
+// The implicit native-last-action form must keep working. A bare literal or
+// name emits no action, so its branch would silently return the wrong value.
+func (a *Analyzer) checkImplicitIfResults(control *syntax.IfStmt) {
+	for _, arm := range []syntax.Statement{control.ThenBlock, control.ElseBlock} {
+		switch body := arm.(type) {
+		case *syntax.IfStmt:
+			a.checkImplicitIfResults(body)
+		case *syntax.BlockStmt:
+			if !statementMayContinue(body) {
+				continue
+			}
+			switch value := syntax.BlockResultExpression(body).(type) {
+			case *syntax.IfStmt:
+				a.checkImplicitIfResults(value)
+			case *syntax.LiteralExpr, *syntax.IdentExpr, *syntax.FStringExpr, *syntax.ListExpr, *syntax.MapExpr:
+				a.error(CodeYieldContext, value.NodeSpan(), "a bare value does not produce a branch result; write yield before the value")
+			}
+		}
+	}
+}

@@ -63,5 +63,32 @@ func (a *Analyzer) validateActionDeclaration(declaration *syntax.ActionDecl) boo
 		}
 		wireOwners[key] = parameter.Name
 	}
+	var fixedKeys []string
+	for key := range declaration.FixedText {
+		fixedKeys = append(fixedKeys, key)
+	}
+	sort.Strings(fixedKeys)
+	for _, key := range fixedKeys {
+		if name, conflict := wireOwners[key]; conflict {
+			schemaError(fmt.Sprintf("wire key %q is already supplied by %q; remove its fixed field", key, name))
+			continue
+		}
+		known := false
+		if a.registry != nil {
+			for _, action := range a.registry.LookupByIdentifier(declaration.AppleIdentifier) {
+				for _, param := range action.Parameters {
+					if param.WireKey == key && key != "" {
+						known = true
+					}
+				}
+				if _, ok := action.StaticParameters[key]; ok {
+					known = true
+				}
+			}
+		}
+		if !known {
+			schemaError(fmt.Sprintf("unknown fixed field %q; use a declared wire key or native.action with explicit parameters", key))
+		}
+	}
 	return valid
 }

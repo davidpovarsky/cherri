@@ -250,6 +250,15 @@ func (f *Formatter) formatDeclaration(decl Declaration) {
 			f.writeIndent()
 			fmt.Fprintf(&f.buf, "primary: %s\n", quoteStringLiteral(d.PrimaryParam))
 		}
+		var keys []string
+		for key := range d.FixedText {
+			keys = append(keys, key)
+		}
+		sort.Strings(keys)
+		for _, key := range keys {
+			f.writeIndent()
+			fmt.Fprintf(&f.buf, "%s: %s\n", quoteStringLiteral(key), quoteStringLiteral(d.FixedText[key]))
+		}
 		if len(d.Bindings) > 0 {
 			f.writeIndent()
 			f.buf.WriteString("bindings: {\n")

@@ -144,7 +144,7 @@ func hasUnknown(items []Value) bool {
 }
 
 func formatNumber(n float64) string {
-	if n == math.Trunc(n) && math.Abs(n) < 1e15 {
+	if n == math.Trunc(n) && !math.IsInf(n, 0) {
 		return strconv.FormatFloat(n, 'f', 0, 64)
 	}
 	// Fifteen digits hide binary noise such as 0.1+0.2, as Shortcuts does.
