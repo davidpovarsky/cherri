@@ -247,3 +247,47 @@ func TestNumericComparisonVariants(t *testing.T) {
 		}
 	}
 }
+
+func TestUntypedTextComparisonWarnings(t *testing.T) {
+	for _, code := range []int{4, 5, 99, 999, 8, 9, 100, 101} {
+		t.Run(fmt.Sprint(code), func(t *testing.T) {
+			child := doc("Child", action(prefix+"getvalueforkey", dict{"UUID": "D"}), action(prefix+"getitemfromlist", dict{"UUID": "L"}), action(prefix+"gettext", dict{"UUID": "T", "WFTextActionText": "abc"}))
+			typed := output("D")
+			obj(typed["Value"])["Aggrandizements"] = []any{dict{"Type": "WFCoercionVariableAggrandizement", "CoercionItemClass": "WFStringContentItem"}}
+			for i, input := range []dict{output("D"), output("L"), output("T"), typed} {
+				g := fmt.Sprint("group", i)
+				f := dict{group: g, "WFControlFlowMode": 0}
+				row := dict{"WFCondition": code, "WFInput": dict{"Type": "Variable", "Variable": input}}
+				if code != 100 && code != 101 {
+					row["WFConditionalActionString"] = "abc"
+				}
+				if i%2 == 0 {
+					for k, v := range row {
+						f[k] = v
+					}
+				} else {
+					f["WFConditions"] = dict{"Value": dict{"WFActionParameterFilterTemplates": []any{row}}}
+				}
+				child.Root[actions] = append(list(child.Root[actions]), action(condition, f), action(condition, dict{group: g, "WFControlFlowMode": 2}))
+			}
+			data, r := join(t, "embed", child)
+			if !equivalent(decode(t, data)[actions], child.Root[actions]) {
+				t.Fatal("source comparisons changed")
+			}
+			if code == 100 || code == 101 {
+				if len(r.Warnings) != 0 {
+					t.Fatal(r.Warnings)
+				}
+				return
+			}
+			if len(r.Warnings) != 2 {
+				t.Fatal(r.Warnings)
+			}
+			for i, w := range r.Warnings {
+				if !strings.Contains(w, fmt.Sprintf("input 1 action %d", 4+2*i)) || !strings.Contains(w, "to Text") {
+					t.Fatal(w)
+				}
+			}
+		})
+	}
+}

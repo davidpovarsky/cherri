@@ -53,7 +53,7 @@ Only absent input, literal text and a proven prior Text action with a direct out
 
 Review literal hosts, app identifiers and sensitive actions per input. Possible keys are flagged without echoing their values. Static analysis can miss computed URLs and opaque app behavior. The unsigned file still contains the original data.
 
-The linker warns by input and action number when a source conditional compares a value such as Get Dictionary Value to a number or boolean through `WFNumberValue`. Such a comparison can stop on iPad. Convert to a number first in the source. The merger keeps source conditions intact. Its own guards use presence tests or text operands.
+The linker warns by input and action number when an untyped source such as Get Dictionary Value is compared with text, a number or a Boolean. Apple’s macOS engine stopped on untyped Text and Number comparisons. Convert the value to Text or Number in the source to match the operand. Presence tests need no conversion. The merger keeps source conditions intact. Its own guards use presence tests or text operands.
 
 ## Checking completeness
 

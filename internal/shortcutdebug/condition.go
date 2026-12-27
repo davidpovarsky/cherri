@@ -117,7 +117,7 @@ func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 	var code = int(rawCode)
 	var input, _ = params["WFInput"].(map[string]any)
 	if issue := e.program.types().ComparisonProblem(input["Variable"], params); issue.Warning {
-		e.report("W_CONDITION_INPUT", SeverityWarning, issue.Message)
+		e.report("W_CONDITION_INPUT", SeverityWarning, "%s", issue.Message)
 	} else if issue.Message != "" {
 		var id = "E_CONDITION"
 		if params["WFNumberValue"] != nil {
@@ -278,7 +278,7 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 	var _, isText = plain(left[0]).(Text)
 	if older && code == 4 && isText || !older && types.ComparesText(input["Variable"]) {
 		if warning := types.NumberWarning(input["Variable"]); warning != "" {
-			e.report("W_TEXT_NUMBER", SeverityWarning, warning)
+			e.report("W_TEXT_NUMBER", SeverityWarning, "%s", warning)
 		} else if number, ok := numberOf(left[0]); ok && len(rightItems) == 1 && textOf(Number(number)) == textOf(rightItems[0]) {
 			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads a value with no number type, such as a text or the output of Get Variable. Convert it to a number first.", textOf(left[0]), textOf(rightItems[0]))
 		}

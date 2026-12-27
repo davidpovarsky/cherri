@@ -128,11 +128,13 @@ func (r Report) String() string {
 	return b.String()
 }
 
-// Include grouped and legacy comparisons. Some still stop on iPad even
-// when the simulator accepts a runtime value.
+// Inspect source comparisons without rewriting their operands.
 func (p *plan) warnComparisons(index int, m *module) {
 	var types *shortcutdebug.NumberTypes
-	var hasType = func(input any) bool {
+	for i, raw := range m.body {
+		if obj(raw)[identifier] != condition {
+			continue
+		}
 		if types == nil {
 			var native = make([]shortcutdebug.Action, len(m.body))
 			for j, a := range m.body {
@@ -140,24 +142,29 @@ func (p *plan) warnComparisons(index int, m *module) {
 			}
 			types = shortcutdebug.NativeNumberTypes(native)
 		}
-		if v := obj(input)["Variable"]; v != nil {
-			input = v
-		}
-		return types.IsNumber(input)
-	}
-	for i, raw := range m.body {
-		if obj(raw)[identifier] == condition && unsafeComparison(obj(obj(raw)[params]), hasType) {
-			p.report.Warnings = append(p.report.Warnings, fmt.Sprintf("Warning: input %d action %d compares an untyped value with a number or boolean (e.g. WFNumberValue). This can stop on iPad. Convert the value to a number before comparing.", index+1, i+1))
+		if target := unsafeComparison(obj(obj(raw)[params]), types); target != "" {
+			p.report.Warnings = append(p.report.Warnings, fmt.Sprintf("Warning: input %d action %d has an untyped comparison that may stop in Shortcuts. Convert the value to %s in the source. The original If was preserved.", index+1, i+1, target))
 		}
 	}
 }
 
-func unsafeComparison(fields dict, hasType func(any) bool) bool {
-	var unsafe bool
+func comparisonToken(input any) any {
+	if v := obj(input)["Variable"]; v != nil {
+		return v
+	}
+	return input
+}
+
+// Generated guards (nil types) may use presence or text on Shortcut Input,
+// but never numeric or Boolean operands. Check grouped rows as well.
+func unsafeComparison(fields dict, types *shortcutdebug.NumberTypes) string {
+	var target string
 	_ = walk(fields, func(row dict) error {
-		if unsafe || row["WFCondition"] == nil {
+		code := row["WFCondition"]
+		if target != "" || code == nil || integer(code) == 100 || integer(code) == 101 {
 			return nil
 		}
+		input := comparisonToken(row["WFInput"])
 		for _, k := range []string{"WFNumberValue", "WFAnotherNumber", "WFBooleanValue", "WFBoolValue", "WFConditionalActionString"} {
 			var operand = row[k]
 			if operand == nil {
@@ -167,15 +174,18 @@ func unsafeComparison(fields dict, hasType func(any) bool) bool {
 				switch operand.(type) {
 				case bool, int, int32, int64, uint, uint32, uint64, float32, float64:
 				default:
+					if types != nil && types.NeedsText(input, code) {
+						target = "Text"
+					}
 					continue
 				}
 			}
-			if !hasType(row["WFInput"]) || obj(operand) != nil && !hasType(operand) {
-				unsafe = true
+			if types == nil || !types.IsNumber(input) || obj(operand) != nil && !types.IsNumber(comparisonToken(operand)) {
+				target = "Number (" + k + ")"
 				break
 			}
 		}
 		return nil
 	})
-	return unsafe
+	return target
 }

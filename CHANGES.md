@@ -6,6 +6,8 @@
 - **Observed in Apple’s macOS 27.3.1 engine.** Untyped dictionary reads and list items stopped on the tested comparisons (is, is not, contains, begins with, greater than, between and date after). Both presence tests worked. `WFStringContentItem` and `WFNumberContentItem` fixed the tested Text and Number comparisons. Get Text compared with a number silently returned No for `"1" == 1`. Warn about this mismatch.
 - **Inferred coverage.** Apply the matching Text or Number coercion to the consuming reference, including Choose from List, Repeat Item, Run Shortcut, aliases and the exact Text helper’s If Result. Extend Text handling to does not contain and ends with. These extensions and the iPad fixes still need verification. Keep case sensitivity, evaluation order, presence tests and typed inputs intact.
 - Warn and preserve untyped Date comparisons and unary Boolean tests. The Mac Date test stopped, but the operand format and result remain unverified. Unary Boolean failures are unproven. Preserve native imports and conversions byte-for-byte at the comparison and warn about risks. The simulator stops at unsafe untyped Text and Number comparisons, missing bounds and missing required text operands.
+- Legacy wraps Text function returns in Get Text. V2 converts Run Shortcut on the If reference. When normalizing a function call, keep the Get Text conversion on that edge so a missing V2 coercion remains detectable. Preserve the strict comparator and the function-body mutation checks.
+- Pass simulator warnings as data to the diagnostic formatter so vet accepts the package and percent signs remain literal.
 
 ## 2026-12-27 — Say when the file name differs from the shortcut name
 
@@ -14,7 +16,7 @@
 ## 2026-12-27 — Review shortcut merging and shared input
 
 - A forged self-call could skip the menu or insertion guard even for a child with no arguments. Require exact per-module approval for self-call dispatch, warn on approval and stop unapproved menu entries on shared input. Preserve ordinary runs without input and the main shortcut’s input contract.
-- Warn about source number or boolean comparisons on untyped values that can stop on iPad. Preserve source operands and keep generated guards limited to presence and text.
+- Warn by input and action number for untyped Text comparisons as well as numeric and Boolean operands. Apple’s macOS engine stopped on untyped text comparisons. Preserve the original If, leave presence tests and typed Text comparisons silent, and keep generated guards limited to presence and text.
 - Refuse duplicate JSON and XML fields before decoding can lose actions, invalid text tokens, null app metadata and broken menu or Else branches. Bound CLI input size and preserve opaque app fields, local identities, setup questions and results.
 
 ## 2026-12-27 — Insert and compare shortcuts
