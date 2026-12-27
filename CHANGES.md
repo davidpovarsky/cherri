@@ -1,5 +1,24 @@
 # Changes
 
+## 2026-12-27 — One call spelling, flow and native results
+
+- Shared parameter order put patterns and destinations before the content.
+  Derive a One view of the registry with primary slots, labels, aliases and
+  canonical formatting. Preserve source evaluation order, native parameter
+  identity, registry fingerprints and the other editions’ output. Give call
+  fixes using the resolved signature. Accept battery threshold event labels.
+- Folded else-if results could vanish and constant ternaries emitted both
+  paths. Forward selected values once and retain the fallthrough barrier.
+  Keep numeric condition parameter maps stable for debugger origins.
+- Joining branches restored stale presence. Intersect reaching proofs, track
+  callback writes and distinguish a supplied empty list from absence with a
+  proof or a mutable presence bit. Infer fallback context from either side
+  and retain known payload shapes.
+- Nested projections leaked row carriers and computed positions bypassed the
+  exact integer bound. Decode rows and guard folded and dynamic positions.
+  Refuse lossy transport, opaque emptiness and JSON null explicitly. Preserve
+  the existing numeric Bool transport pending Apple verification.
+
 ## 2026-12-27 — V2 loop context and Legacy migration
 
 - Making Output optional caused V2 to reject list-valued loops alongside

@@ -1,6 +1,7 @@
 package one
 
 import (
+	"slices"
 	"strings"
 
 	a "github.com/electrikmilk/cherri/internal/language/analysis/one"
@@ -36,6 +37,16 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 		}
 		return l.function(d)
 	}
+	for _, arg := range x.Args {
+		t := l.Types[arg.Value]
+		if t.Name == "List" && t.Elem != nil && t.Elem.Name == "List" {
+			switch r.Name {
+			case "count", "getFirstItem", "getLastItem", "getRandomItem", "getListItem", "empty", "require", "present":
+			default:
+				l.fail(arg.Value, "Nested lists cannot cross this native boundary losslessly. Project a row first.")
+			}
+		}
+	}
 	arg := func(i int) val { return l.before(x.Args[i].Value, x) }
 	switch r.Name {
 	case "output":
@@ -47,7 +58,11 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 	case "stop":
 		return l.raw("exit", nil, false)
 	case "qty":
-		return val{Kind: b.ValRawNative, RawNativeVal: &b.QuantityValue{Magnitude: arg(0), Unit: arg(1)}}
+		m, u := arg(0), arg(1)
+		if unit, ok := l.Literals[x].(string); ok {
+			u = str(unit)
+		}
+		return val{Kind: b.ValRawNative, RawNativeVal: &b.QuantityValue{Magnitude: m, Unit: u}}
 	case "color":
 		color := params{"WFColorRepresentationType": "WFColorRepresentationTypeCGColor"}
 		for i, k := range []string{"redComponent", "greenComponent", "blueComponent", "alphaComponent"} {
@@ -73,7 +88,11 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 				return v
 			}
 		}
-		if l.Types[x.Args[0].Value].Optional {
+		if t := l.Types[x.Args[0].Value]; t.Optional && !t.Supplied {
+			if t.Name == "List" {
+				l.guard(condition{left: l.listPresence(x.Args[0].Value), code: 4, right: 0, kind: b.OperandNumber}, "Required value is missing.")
+				return v
+			}
 			l.guard(condition{left: v, code: 101}, "Required value is missing.")
 		}
 		return v
@@ -89,10 +108,29 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 	if out {
 		call.OutputUUID = call.NodeID
 	}
+	if r.DateOp != "" {
+		k := r.View.LabelAliases["operation"]
+		p := r.Action.Parameters[k]
+		call.Arguments = append(call.Arguments, b.CallArgument{ParameterID: p.ID, Position: k, StaticType: "Text", Value: str(strings.ToUpper(r.DateOp[:1]) + r.DateOp[1:])})
+	}
 	for i, k := range r.Slots {
+		if r.Magnitude >= 0 {
+			if i == r.Magnitude {
+				k = r.View.LabelAliases["unit"]
+			} else if k == r.View.LabelAliases["unit"] {
+				continue
+			}
+		}
 		p := r.Action.Parameters[k]
 		n := x.Args[i].Value
 		v := arg(i)
+		if i == r.Magnitude {
+			v = val{Kind: b.ValRawNative, RawNativeVal: &b.QuantityValue{Magnitude: v, Unit: str(r.Unit)}}
+		}
+		filter := r.View.TextFilterKey != "" && k == r.View.Primary
+		if filter && r.FilterText {
+			v = val{Kind: b.ValDict, DictVal: []b.DictEntry{{Key: r.View.TextFilterKey, Value: v}}}
+		}
 		if p.Variadic {
 			if v.Kind != b.ValList {
 				l.fail(n, "Pass a list literal for this variadic slot.")
@@ -102,10 +140,15 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 			}
 			continue
 		}
-		if b.ParameterRequiresReference(p.Codec, p.WireKey, p.AcceptedForms, v.Kind == b.ValTextSegments) || v.Kind == b.ValList || v.Kind == b.ValDict && p.TypeName == "AnyContent" {
+		if !filter && (slices.Contains(r.View.Materialize, p.Label) || b.ParameterRequiresReference(p.Codec, p.WireKey, p.AcceptedForms, v.Kind == b.ValTextSegments) || v.Kind == b.ValList || v.Kind == b.ValDict && p.TypeName == "AnyContent") {
 			v = l.material(v)
 		}
 		call.Arguments = append(call.Arguments, b.CallArgument{StaticType: l.Types[n].Name, ParameterID: p.ID, Position: k, Value: v})
+	}
+	for k, p := range r.Action.Parameters {
+		if def, ok := r.View.Defaults[p.Label]; ok && !slices.Contains(r.Slots, k) {
+			call.Arguments = append(call.Arguments, b.CallArgument{ParameterID: p.ID, Position: k, StaticType: p.TypeName, Value: boolean(def)})
+		}
 	}
 	var id string
 	var e error
@@ -131,7 +174,11 @@ func (l *lowerer) call(x *s.Call, out bool) val {
 	l.lastID = id
 	l.lastAction = strings.TrimPrefix(call.AppleIdentifier, "is.workflow.actions.")
 	if out {
-		return ref(b.RefActionResult, id)
+		v := ref(b.RefActionResult, id)
+		if r.Name == "getFirstItem" || r.Name == "getLastItem" || r.Name == "getRandomItem" {
+			return l.payload(v, l.Types[x])
+		}
+		return v
 	}
 	return val{}
 }

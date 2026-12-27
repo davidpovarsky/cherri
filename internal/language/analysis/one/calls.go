@@ -16,6 +16,9 @@ func member(value string) string {
 		return ""
 	}
 	r := []rune(parts[0])
+	if strings.ToUpper(parts[0]) == parts[0] {
+		r = []rune(strings.ToLower(parts[0]))
+	}
 	r[0] = unicode.ToLower(r[0])
 	return string(r) + strings.Join(parts[1:], "")
 }
@@ -75,6 +78,7 @@ func (c *check) argument(n s.Node, p schema.ParameterSchema) Type {
 
 func (c *check) call(x *s.Call, w Type, statement bool) Type {
 	r := c.Calls[x]
+	defer c.explain(x, r)
 	name := r.Name
 	arg := func(i int) s.Node { return x.Args[i].Value }
 	if d := r.Decl; d != nil {
@@ -118,6 +122,9 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 		c.expr(arg(0), typ("Number"))
 		c.expr(arg(1), typ("Text"))
 		unit := Literal(arg(1))
+		if normalized, ok := c.Literals[x].(string); ok {
+			unit = normalized
+		}
 		for _, a := range c.Registry.AllActions() {
 			for _, p := range a.Parameters {
 				if p.TypeName == "Quantity" {
@@ -181,7 +188,39 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 	}
 	var first Type
 	for i, k := range r.Slots {
-		t := c.argument(arg(i), r.Action.Parameters[k])
+		p := r.Action.Parameters[k]
+		if slices.Contains(r.View.Materialize, p.Label) {
+			p.Reference = false
+		}
+		if q, ok := arg(i).(*s.Call); ok && p.TypeName == "Quantity" && Name(q.Path) == "qty" {
+			if unit := r.View.UnitAliases[Literal(q.Args[1].Value)]; unit != "" {
+				c.Literals[q] = unit
+			}
+		}
+		var t Type
+		switch {
+		case r.Magnitude == i:
+			t = c.expr(arg(i), typ("Number"))
+		case r.Magnitude >= 0 && p.Label == "unit":
+			enum, ok := arg(i).(*s.EnumValue)
+			if !ok {
+				fail(arg(i), "UNIT", "Use a calendar unit such as .days.")
+			}
+			r.Unit = enum.Name.Text
+			if unit := r.View.UnitAliases[r.Unit]; unit != "" {
+				r.Unit = unit
+			}
+			if !slices.Contains(p.EnumValues, r.Unit) {
+				fail(enum, "UNIT", "Choose a unit from %v.", p.EnumValues)
+			}
+			t = typ("Quantity")
+			c.Types[arg(i)] = t
+		case r.View.TextFilterKey != "" && k == r.View.Primary:
+			t = c.expr(arg(i), typ("AnyContent"))
+			r.FilterText = t.Name == "Text"
+		default:
+			t = c.argument(arg(i), p)
+		}
 		if i == 0 {
 			first = t
 		}
@@ -262,11 +301,29 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 						fail(arg(0), "OBJECT", "Supply a JSON object, not a scalar or array.")
 					}
 					t.Guaranteed = map[string]bool{}
+					t.Fields = map[string]Type{}
 					for k, v := range obj {
 						if string(v) == "null" {
 							fail(arg(0), "OBJECT", "Use a dictionary with present values.")
 						}
 						t.Guaranteed[k] = true
+						var shape string
+						switch v[0] {
+						case '"':
+							shape = "Text"
+						case '[':
+							shape = "List"
+						case '{':
+							shape = "Map"
+						case 't', 'f':
+							shape = "Bool"
+						default:
+							shape = "Number"
+						}
+						field := typ("AnyContent")
+						field.Shape = shape
+						field.Supplied = true
+						t.Fields[k] = field
 					}
 				}
 			case "AnyContent", "Record", "Map", "JSON", "File":
@@ -278,7 +335,7 @@ func (c *check) call(x *s.Call, w Type, statement bool) Type {
 	case "is.workflow.actions.text.split", "is.workflow.actions.text.match":
 		return list(typ("Text"), -1)
 	case "is.workflow.actions.getitemfromlist":
-		if name == "getFirstItem" || name == "getLastItem" {
+		if name == "getFirstItem" || name == "getLastItem" || name == "getRandomItem" {
 			if first.Name != "List" {
 				fail(x, "TYPE", "Pass a list.")
 			}

@@ -73,8 +73,11 @@ func (l *lowerer) predicate(n s.Node) condition {
 				if v.Kind == b.ValNil {
 					return truth(boolean(false))
 				}
-				if !l.Types[arg].Optional {
+				if !l.Types[arg].Optional || l.Types[arg].Supplied {
 					return truth(boolean(true))
+				}
+				if l.Types[arg].Name == "List" {
+					return truth(l.listPresence(arg))
 				}
 				return condition{left: v, code: 100}
 			}
@@ -159,6 +162,7 @@ func (l *lowerer) indexOr(n, base, key s.Node, missing func() val, required bool
 		return read()
 	}
 	if _, fixed := l.Literals[key]; !fixed {
+		l.guard(condition{left: k, code: 2, right: a.MaxPosition, kind: b.OperandNumber}, "List position exceeds the exact integer limit.")
 		l.guard(condition{left: k, code: 0, right: 1, kind: b.OperandNumber}, "List positions start at one.")
 		l.guard(condition{left: l.math("%", k, num(1)), code: 5, right: 0, kind: b.OperandNumber}, "Use an integral position.")
 	}
@@ -203,7 +207,10 @@ func (l *lowerer) control(n s.Node, result bool) val {
 			if block, ok := x.Else.(*s.Block); ok {
 				run(block.Body)
 			} else {
-				l.control(x.Else, result)
+				nested := l.control(x.Else, result)
+				if result {
+					l.forward(nested)
+				}
 			}
 		}
 		return l.raw("conditional", b.BuildIfEnd(id, ""), result)
@@ -228,6 +235,7 @@ func (l *lowerer) control(n s.Node, result bool) val {
 		if x.Kind.Text == "repeat" {
 			if _, ok := l.Literals[x.Input]; !ok {
 				if call, ok := x.Input.(*s.Call); !ok || l.Calls[call].Name != "count" {
+					l.guard(condition{left: v, code: 2, right: a.MaxPosition, kind: b.OperandNumber}, "Repeat count exceeds the exact integer limit.")
 					l.guard(condition{left: v, code: 0, right: 0, kind: b.OperandNumber}, "Negative repeat count.")
 					l.guard(condition{left: l.math("%", v, num(1)), code: 5, right: 0, kind: b.OperandNumber}, "Fractional repeat count.")
 				}

@@ -16,6 +16,7 @@ import (
 type params = map[string]any
 type val = b.SemanticValue
 type lowerer struct {
+	presence     map[s.Token]string
 	bound        map[s.Token]bool
 	callsite     s.Node
 	splitSizes   map[string]int
@@ -72,6 +73,21 @@ func Lower(p *a.Program, session b.Session, uuid func() string) (diagnostics []s
 			}
 		}
 	}()
+	// Empty and absent have the same list transport. Pay for a bit
+	// only when an observed mutable read lacks a dominating proof.
+	l.presence = map[s.Token]string{}
+	for x, r := range p.Calls {
+		if r.Name != "present" && r.Name != "require" {
+			continue
+		}
+		arg := x.Args[0].Value
+		t := p.Types[arg]
+		if t.Name == "List" && t.Optional && !t.Supplied {
+			if key, ok := p.Symbols[arg]; ok {
+				l.presence[key] = ""
+			}
+		}
+	}
 	l.at(p.Root.Tree)
 	l.metadata()
 	l.seq(p.Root.Tree.Body, false)
@@ -198,6 +214,9 @@ func (l *lowerer) capture(v val) val {
 }
 
 func (l *lowerer) field(n, parent s.Node) val {
+	if t := l.Types[n]; t.Name == "List" && t.Elem != nil && t.Elem.Name == "List" {
+		l.fail(n, "Nested lists cannot cross a dictionary boundary losslessly. Project a row first.")
+	}
 	v := l.before(n, parent)
 	if v.Kind == b.ValNil {
 		l.fail(n, "A missing payload has no dictionary field codec.")
@@ -227,6 +246,8 @@ func (l *lowerer) expr(n s.Node) val {
 	switch x := n.(type) {
 	case s.Token:
 		switch x.Kind {
+		case "null":
+			l.fail(n, "JSON null needs a lossless native codec. It is distinct from none and text.")
 		case "none":
 			return val{}
 		case "true", "false":
@@ -318,6 +339,12 @@ func (l *lowerer) expr(n s.Node) val {
 				return left
 			}
 			t := l.Types[x.Left]
+			if t.Name == "AnyContent" || t.Name == "Union" || t.Name == "JSON" {
+				if t.Shape == "" {
+					l.fail(x.Left, "Convert the opaque value before testing emptiness with ??.")
+				}
+				t.Name = t.Shape
+			}
 			if left.Ref != nil && l.nonemptyText[left.Ref.ProducerID] || !t.Optional && (!container(t) || t.Nonempty) {
 				return left
 			}
@@ -348,6 +375,12 @@ func (l *lowerer) expr(n s.Node) val {
 	case *s.Conditional:
 		if v, ok := l.fused[x]; ok {
 			return v
+		}
+		if truth, ok := l.known(x.Condition); ok {
+			if truth {
+				return l.expr(x.Then)
+			}
+			return l.expr(x.Else)
 		}
 		return l.choose(l.predicate(x.Condition), func() val { return l.expr(x.Then) }, func() val { return l.expr(x.Else) })
 	case *s.If, *s.Loop, *s.Menu:
@@ -380,10 +413,14 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 			}
 			v := l.capture(l.expr(x.Value))
 			if x.Kind.Text == "var" {
-				if l.Types[x].Optional && !scalarSlot(l.Types[x].Name) {
+				if l.Types[x].Optional && l.Types[x].Name != "List" && !scalarSlot(l.Types[x].Name) {
 					l.fail(x.Name, "Use a scalar optional here. Collection slots need a separate presence discriminator.")
 				}
 				name := x.Name.Text + "-" + l.uuid()
+				if _, ok := l.presence[x.Name]; ok {
+					l.presence[x.Name] = "present-" + name
+					l.writePresence(x.Name, x.Value, v)
+				}
 				l.set(name, v)
 				v = ref(b.RefMutableBinding, name)
 			}
@@ -398,6 +435,7 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 			if x.Op.Text != "=" {
 				rhs = l.math(x.Op.Text[:1], lhs, rhs)
 			}
+			l.writePresence(l.Symbols[x], x.Value, rhs)
 			l.set(old.Ref.ProducerName, rhs)
 		case *s.Call:
 			l.call(x, false)
@@ -425,4 +463,31 @@ func (l *lowerer) seq(body []s.Node, result bool) val {
 		}
 	}
 	return val{}
+}
+
+// Compute the presence bit from the source before overwriting the payload.
+// Reading the contents back cannot distinguish none from a supplied [].
+func (l *lowerer) writePresence(key s.Token, source s.Node, v val) {
+	name := l.presence[key]
+	if name == "" {
+		return
+	}
+	t := l.Types[source]
+	switch {
+	case v.Kind == b.ValNil:
+		l.set(name, num(0))
+	case !t.Optional || t.Supplied:
+		l.set(name, num(1))
+	case l.presence[l.Symbols[source]] != "":
+		l.set(name, ref(b.RefMutableBinding, l.presence[l.Symbols[source]]))
+	default:
+		l.fail(source, "Cannot determine optional list presence here. Test the source position before assigning.")
+	}
+}
+func (l *lowerer) listPresence(n s.Node) val {
+	name := l.presence[l.Symbols[n]]
+	if name == "" {
+		l.fail(n, "Cannot distinguish absent and empty list here. Test the source position before reading.")
+	}
+	return ref(b.RefMutableBinding, name)
 }

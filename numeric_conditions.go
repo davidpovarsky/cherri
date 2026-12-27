@@ -1,6 +1,7 @@
 package main
 
 import (
+	"maps"
 	"strings"
 
 	"github.com/electrikmilk/cherri/internal/shortcutdebug"
@@ -18,7 +19,9 @@ func convertNumericConditions(actions []ShortcutAction, native func(int) bool) {
 			continue
 		}
 		if converted, changed := convertNumericCondition(types, action.WFWorkflowActionParameters); changed {
-			action.WFWorkflowActionParameters = converted.(map[string]any)
+			// Keep the top-level map identity used by statementLines. Conversion
+			// only replaces existing fields and still copies the nested tokens.
+			maps.Copy(action.WFWorkflowActionParameters, converted.(map[string]any))
 		}
 	}
 }
