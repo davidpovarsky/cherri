@@ -8691,6 +8691,12 @@ func canonicalDateFieldValue(identifier, key string, arg actionArgument) (any, b
 	if !slices.Contains(dateTokenFields[identifier], key) {
 		return nil, false
 	}
+
+	if v, ok := arg.value.(varValue); ok && v.prompt != "" {
+		if ref, ok := sharedParamValue(arg, Variable).(WFTextTokenAttachment); ok {
+			return requireComparisonText(ref), true
+		}
+	}
 	return sharedParamValue(arg, String), true
 }
 
@@ -8701,6 +8707,13 @@ func writeDateSetter(params map[string]any, key string, args []actionArgument, v
 		}
 	}
 	params[key] = value
+}
+
+func requireComparisonText(ref WFTextTokenAttachment) WFTextTokenString {
+	return WFTextTokenString{
+		WFSerializationType: "WFTextTokenString",
+		Value:               WFTextTokenStringValue{String: "\uFFFC", AttachmentsByRange: map[string]Value{"{0, 1}": ref.Value}},
+	}
 }
 
 type WFExplicitDictionaryFieldValueWrapper struct {

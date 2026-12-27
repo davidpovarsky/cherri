@@ -220,3 +220,22 @@ func TestP15DateFieldRejectsNeedlessDate(t *testing.T) {
 		t.Fatal("accepted text wrapper in Set Variable")
 	}
 }
+
+func TestP15DateFieldPreservesAskPrompt(t *testing.T) {
+	var source = p15DateHeader + `addEvent("test", Ask: "When?")
+editReminder(ShortcutInput, "Due Date", Ask: "Due?")
+`
+	var actions = p15DateFieldActions(t, source, true)
+	if len(actions) != 2 {
+		t.Fatalf("expected two consumers, got %d actions", len(actions))
+	}
+	for i, field := range []struct{ key, prompt string }{
+		{"WFCalendarItemStartDate", "When?"},
+		{"WFReminderContentItemDueDate", "Due?"},
+	} {
+		var want = map[string]any{"Type": "Ask", "Prompt": field.prompt}
+		if err := p15DateFieldReferenceError(p15Param(actions[i])[field.key], want); err != nil {
+			t.Errorf("%s: %v", field.key, err)
+		}
+	}
+}

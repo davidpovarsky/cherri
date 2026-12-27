@@ -20,6 +20,12 @@ func canonicalDateFieldValue(identifier, key string, arg actionArgument) (any, b
 	if !slices.Contains(dateTokenFields[identifier], key) {
 		return nil, false
 	}
+	// Re-parsing an Ask reference as {Ask} would discard its authored prompt.
+	if v, ok := arg.value.(varValue); ok && v.prompt != "" {
+		if ref, ok := paramValue(arg, Variable).(WFTextTokenAttachment); ok {
+			return requireComparisonText(ref), true
+		}
+	}
 	return paramValue(arg, String), true
 }
 
