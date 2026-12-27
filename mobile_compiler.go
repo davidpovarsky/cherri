@@ -487,15 +487,10 @@ func decompileForMobileWithOptions(plistBytes []byte, requestedName string, mode
 
 	// semantic + v2
 	legResp, preservedWorkflow := decompileForMobileWithPreservation(plistBytes, requestedName, true)
-	if !legResp.OK {
-		return legResp
+	if preservedWorkflow || !legResp.OK {
+		legResp.Source = ""
 	}
-	var v2Src string
-	if preservedWorkflow {
-		v2Src, err = RenderLosslessV2SourceFromDocument(doc)
-	} else {
-		v2Src, err = MigrateSemanticLegacySourceToV2Strict(legResp.Source)
-	}
+	v2Src, err := readableV2Import(doc, legResp.Source)
 	if err != nil {
 		return mobileCompileResponse{OK: false, Name: name, Error: err.Error(), Mode: "v2"}
 	}

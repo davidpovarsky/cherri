@@ -6,17 +6,35 @@ import (
 	"strings"
 )
 
-// PlanHybridImportForMode keeps the original dual-dialect plan as the baseline.
-// Only a requested V2 import may additionally promote recursive typed containers.
-// Its scoped plan cannot be presented as a verified Legacy natural source.
+// A request for V2 can use constructs that do not have an exact Legacy spelling.
+// The shared, dual-verified entry point remains available to both-dialect callers.
 func PlanHybridImportForMode(doc *NativeShortcutDocument, mode string) (*HybridImportPlan, error) {
 	mode = strings.ToLower(strings.TrimSpace(mode))
 	if mode != "legacy" && mode != "v2" {
 		return nil, fmt.Errorf("invalid hybrid import mode %q: expected 'legacy' or 'v2'", mode)
 	}
+	if mode == "v2" && doc != nil {
+		for _, rec := range doc.Actions {
+			if rec.ControlFlowMode != nil || !rec.HadParametersKey || rec.Identifier == "is.workflow.actions.math" ||
+				rec.Identifier == "is.workflow.actions.setvariable" || rec.Identifier == "is.workflow.actions.appendvariable" {
+				return planSemanticImport(doc, nil, false, true)
+			}
+		}
+	}
 	var baseline, err = PlanHybridImport(doc)
 	if err != nil || mode == "legacy" {
 		return baseline, err
+	}
+	for _, decision := range baseline.Decisions {
+		if decision.DemotionStage == "LEGACY_COMPILE" {
+			// Availability and argument rules can differ by dialect.
+			// Keep every natural action that already has a dual proof.
+			candidate, err := planSemanticImport(doc, nil, false, true)
+			if err == nil && candidate.NaturalVerifiedCount > baseline.NaturalVerifiedCount && preservesVerifiedHybridDecisions(baseline, candidate) {
+				return candidate, nil
+			}
+			break
+		}
 	}
 	return promoteV2NestedContainerImports(doc, baseline)
 }

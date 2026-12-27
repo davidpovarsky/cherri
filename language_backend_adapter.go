@@ -1189,8 +1189,14 @@ func (s *CanonicalBackendSession) Finalize() ([]byte, error) {
 	scopeDebugLoopVariables(withEvents)
 	s.shortcut.WFWorkflowActions = withEvents
 	s.exactActionParams = debugReindexExactActions(s.exactActionParams, positions)
+	matchesImported := importedConditionMatches(s.rawWorkflow, s.shortcut.WFWorkflowActions)
 	// After the debug events, whose own conditions need the same conversion.
 	convertNumericConditions(s.shortcut.WFWorkflowActions, func(index int) bool {
+		// A saved workflow can itself contain macro-generated names. Its
+		// exact native rows already encode the original comparison behavior.
+		if _, exact := s.exactActionParams[index]; s.rawWorkflowExact && (exact || matchesImported != nil && matchesImported(index)) {
+			return true
+		}
 		return nativeCondition(s.shortcut.WFWorkflowActions, s.exactActionParams, index)
 	})
 	if err := s.finalizeImportQuestions(); err != nil {

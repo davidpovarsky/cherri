@@ -169,7 +169,18 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	args.Args["fidelity"] = "semantic"
 	preservedWorkflow, err := runSemanticDecompileWithPreservation(shortcutBytes, mode == "v2")
 	if err != nil {
-		return nil, err
+		if mode != "v2" {
+			return nil, err
+		}
+		// A failed Legacy pass must never cause us to read a stale output file.
+		var src, recoveryErr = readableV2Import(doc, "")
+		if recoveryErr != nil {
+			return nil, fmt.Errorf("%w (V2 recovery: %v)", err, recoveryErr)
+		}
+		if writeErr := os.WriteFile(resolvedOut, []byte(src), 0644); writeErr != nil {
+			return nil, writeErr
+		}
+		return &ImportResult{OutputPath: resolvedOut, FinalSource: src, Mode: mode, Fidelity: fidelity, Document: doc}, nil
 	}
 
 	decompContent, err := os.ReadFile(outputPath)
@@ -178,23 +189,24 @@ func ExecuteImportPipeline(opts ImportOptions) (*ImportResult, error) {
 	}
 	legacySrc := string(decompContent)
 	finalSrc := legacySrc
+	semanticOutput := outputPath
 
 	if mode == "v2" {
 		if preservedWorkflow {
-			finalSrc, err = RenderLosslessV2SourceFromDocument(doc)
+			finalSrc, err = readableV2Import(doc, "")
 		} else {
-			finalSrc, err = MigrateSemanticLegacySourceToV2Strict(legacySrc)
+			finalSrc, err = readableV2Import(doc, legacySrc)
 		}
 		if err != nil {
 			return nil, err
 		}
-		if writeErr := os.WriteFile(outputPath, []byte(finalSrc), 0644); writeErr != nil {
-			return nil, fmt.Errorf("write semantic v2 import output %s: %w", outputPath, writeErr)
+		if writeErr := os.WriteFile(semanticOutput, []byte(finalSrc), 0644); writeErr != nil {
+			return nil, fmt.Errorf("write semantic v2 import output %s: %w", semanticOutput, writeErr)
 		}
 	}
 
 	return &ImportResult{
-		OutputPath:   outputPath,
+		OutputPath:   semanticOutput,
 		LegacySource: legacySrc,
 		FinalSource:  finalSrc,
 		Mode:         mode,

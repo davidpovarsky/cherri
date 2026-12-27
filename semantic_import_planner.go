@@ -42,6 +42,8 @@ type semanticImportContext struct {
 	Registry                *ReverseActionRegistry
 	UseCache                bool
 	v2NestedContainers      bool
+	v2Only                  bool
+	explicitConditionInput  bool
 	Actions                 []ShortcutAction
 	UsedProducerUUIDs       map[string]bool
 	UUIDToSymbol            map[string]string
@@ -107,6 +109,10 @@ var reservedDualSyntaxIdents = func() map[string]bool {
 // planUnifiedSemanticHybridImport builds a single shared semantic import plan using Cherri's
 // existing decompiler passes (decompile.go), canonical action definitions, and hybrid verifier.
 func planUnifiedSemanticHybridImport(doc *NativeShortcutDocument, reg *ReverseActionRegistry, useCache bool) (*HybridImportPlan, error) {
+	return planSemanticImport(doc, reg, useCache, false)
+}
+
+func planSemanticImport(doc *NativeShortcutDocument, reg *ReverseActionRegistry, useCache, v2Only bool) (*HybridImportPlan, error) {
 	if doc == nil {
 		return nil, fmt.Errorf("nil NativeShortcutDocument")
 	}
@@ -131,6 +137,12 @@ func planUnifiedSemanticHybridImport(doc *NativeShortcutDocument, reg *ReverseAc
 		SymbolProducers:      ctx.SymbolProducers,
 	}
 
+	if v2Only {
+		plan.VerificationMode = "v2"
+		ctx.v2Only = true
+		ctx.v2NestedContainers = true
+		ctx.inferImportedNumberVariables()
+	}
 	ctx.fallbackLegacyLines = make([]string, len(doc.Actions))
 	ctx.fallbackV2Lines = make([]string, len(doc.Actions))
 	ctx.fallbackReasons = make([]string, len(doc.Actions))
@@ -177,6 +189,9 @@ func planUnifiedSemanticHybridImport(doc *NativeShortcutDocument, reg *ReverseAc
 	ctx.postAtomicActionCnt = countActiveNaturalCandidates(plan)
 	recountHybridPlanStats(plan)
 
+	if v2Only {
+		return ctx.verifyV2Import(plan)
+	}
 	// Stage 3: Verify and stabilize full Legacy + V2 workflows against original doc.RawRoot.
 	if err := ctx.verifyAndStabilizePlan(plan); err != nil {
 		return nil, err
@@ -807,11 +822,27 @@ func (ctx *semanticImportContext) trySynthesizeSingleAction(idx int, rec NativeA
 	if metaHasUnsupportedShape(rec) {
 		return
 	}
+	if ctx.v2Only && hasNestedDictionaryField(rec.Parameters) && !ctx.nestedDictionaryNameIsEditable(rec) {
+		return
+	}
 
 	var legCall, v2Call, chosenID, includeCat string
 	var ok bool
 
 	switch rec.Identifier {
+	case "is.workflow.actions.nothing":
+		if ctx.v2Only && len(rec.Parameters) == 0 {
+			legCall, v2Call, chosenID, ok = "nothing()", "nothing()", "nothing", true
+		} else {
+			legCall, v2Call, chosenID, includeCat, ok = ctx.synthesizeCanonicalOrSplitAction(idx, rec)
+		}
+	case "is.workflow.actions.math":
+		if ctx.v2Only {
+			legCall, v2Call, ok = ctx.importCalculation(rec)
+			chosenID = "math"
+		} else {
+			legCall, v2Call, chosenID, includeCat, ok = ctx.synthesizeCanonicalOrSplitAction(idx, rec)
+		}
 	case "is.workflow.actions.comment":
 		legCall, v2Call, ok = ctx.synthesizeComment(rec)
 		chosenID = "comment"
@@ -825,7 +856,7 @@ func (ctx *semanticImportContext) trySynthesizeSingleAction(idx int, rec NativeA
 		legCall, v2Call, ok = ctx.synthesizeDictionaryAction(rec)
 		chosenID = "dictionary"
 	case "is.workflow.actions.setvariable":
-		legCall, v2Call, ok = ctx.synthesizeSetVariable(rec)
+		legCall, v2Call, ok = ctx.synthesizeSetVariable(idx, rec)
 		chosenID = "setVariable"
 	case "is.workflow.actions.appendvariable":
 		legCall, v2Call, ok = ctx.synthesizeAppendVariable(rec)
@@ -1031,11 +1062,11 @@ func (ctx *semanticImportContext) synthesizeDictionaryAction(rec NativeActionRec
 	return pair.Legacy, pair.V2, true
 }
 
-func (ctx *semanticImportContext) synthesizeSetVariable(rec NativeActionRecord) (string, string, bool) {
+func (ctx *semanticImportContext) synthesizeSetVariable(idx int, rec NativeActionRecord) (string, string, bool) {
 	if !rec.HadParametersKey {
 		return "", "", false
 	}
-	if !ctx.hasOnlyAllowedExtraKeys(rec.Parameters, map[string]bool{"WFVariableName": true, "WFInput": true}) {
+	if !ctx.variableAssignmentKeys(rec) {
 		return "", "", false
 	}
 	vn, ok := rec.Parameters["WFVariableName"].(string)
@@ -1046,10 +1077,13 @@ func (ctx *semanticImportContext) synthesizeSetVariable(rec NativeActionRecord) 
 	if !hasSym {
 		return "", "", false
 	}
-	// If provenance SymbolProducers[sym] differs from this index AND this variable is referenced
-	// before an earlier assignment, ProducerRaw=true in header already covers it.
 	rawIn, hasIn := rec.Parameters["WFInput"]
 	if !hasIn {
+		// Only the first write can declare an empty binding. Redeclaring a
+		// variable in a nested scope would shadow the original variable.
+		if first, declared := ctx.SymbolProducers[sym]; ctx.v2Only && declared && first == idx {
+			return "@" + sym, "var " + sym + ": AnyContent", true
+		}
 		return "", "", false
 	}
 	valExpr, ok := ctx.renderVarAssignInputPair(rawIn)
@@ -1064,7 +1098,7 @@ func (ctx *semanticImportContext) synthesizeAppendVariable(rec NativeActionRecor
 	if !rec.HadParametersKey {
 		return "", "", false
 	}
-	if !ctx.hasOnlyAllowedExtraKeys(rec.Parameters, map[string]bool{"WFVariableName": true, "WFInput": true}) {
+	if !ctx.variableAssignmentKeys(rec) {
 		return "", "", false
 	}
 	vn, ok := rec.Parameters["WFVariableName"].(string)
@@ -1158,7 +1192,7 @@ func (ctx *semanticImportContext) synthesizeCanonicalOrSplitAction(idx int, rec 
 }
 
 func (ctx *semanticImportContext) selectOrderedCandidates(idx int, rec NativeActionRecord, cands []ReverseActionCandidate) []ReverseActionCandidate {
-	if !rec.HadParametersKey && !(trelloAbsentParametersCandidate(ctx.Doc.Actions, idx) || instapaperAbsentParametersCandidate(ctx.Doc.Actions, idx)) {
+	if !rec.HadParametersKey && !ctx.v2Only && !(trelloAbsentParametersCandidate(ctx.Doc.Actions, idx) || instapaperAbsentParametersCandidate(ctx.Doc.Actions, idx)) {
 		return nil
 	}
 	if len(cands) == 1 {
@@ -1630,6 +1664,9 @@ func (ctx *semanticImportContext) renderStringPair(s string) (semanticExprPair, 
 	// alters WFTextTokenString when '{' or '}' appears, so fail closed when insideJSONLiteral > 0.
 	v2Esc := formatCherriDoubleQuotedString(s)
 	legEsc := v2Esc
+	if ctx.v2Only {
+		return semanticExprPair{Legacy: legEsc, V2: v2Esc}, true
+	}
 	if ctx.insideJSONLiteral > 0 {
 		if strings.ContainsAny(s, "{}") {
 			return semanticExprPair{}, false
@@ -2415,7 +2452,7 @@ func (ctx *semanticImportContext) renderWFTextTokenStringPair(m map[string]any) 
 			return semanticExprPair{}, false
 		}
 		litChunk := string(runes[cursor:sp.startRune])
-		if checkInlineVarRegex.MatchString(litChunk) {
+		if !ctx.v2Only && checkInlineVarRegex.MatchString(litChunk) {
 			ctx.pendingLegacyDecls = ctx.pendingLegacyDecls[:prevDeclsLen]
 			return semanticExprPair{}, false
 		}
@@ -2440,13 +2477,16 @@ func (ctx *semanticImportContext) renderWFTextTokenStringPair(m map[string]any) 
 	}
 	if cursor < len(runes) {
 		tail := string(runes[cursor:])
-		if checkInlineVarRegex.MatchString(tail) {
+		if !ctx.v2Only && checkInlineVarRegex.MatchString(tail) {
 			ctx.pendingLegacyDecls = ctx.pendingLegacyDecls[:prevDeclsLen]
 			return semanticExprPair{}, false
 		}
 		writeEscapedDualLiteralChunk(&legSB, tail, false)
 		writeEscapedDualLiteralChunk(&v2SB, tail, true)
 		legRawSB.WriteString(tail)
+	}
+	if ctx.v2Only {
+		return semanticExprPair{Legacy: legSB.String() + `"`, V2: v2SB.String() + `"`}, true
 	}
 	gotSpans := checkInlineVarRegex.FindAllStringIndex(legRawSB.String(), -1)
 	if len(gotSpans) != len(expectedSpans) {
@@ -2654,6 +2694,14 @@ func (ctx *semanticImportContext) unwrapWFDictionaryKey(raw any) (string, semant
 
 func (ctx *semanticImportContext) unwrapWFDictionaryTypedValue(itemType int, raw any) (semanticExprPair, bool) {
 	m, isMap := raw.(map[string]any)
+	if ctx.v2Only && len(m) == 2 && ((itemType == 1 && m["WFSerializationType"] == dictionaryFieldState) ||
+		(itemType == 2 && m["WFSerializationType"] == arrayFieldState)) {
+		if ref, ok := ctx.renderVariableInputPair(m["Value"]); ok {
+			mark := containerMark(dictDataType(itemType))
+			return semanticExprPair{Legacy: fmt.Sprintf(`{"%s": "{%s}"}`, mark, ref.Legacy),
+				V2: fmt.Sprintf(`{"%s": %s}`, mark, ref.V2)}, true
+		}
+	}
 	switch itemType {
 	case 0: // Text
 		if isMap {
@@ -2832,7 +2880,7 @@ func (ctx *semanticImportContext) controlEndAssignPrefix(endRec NativeActionReco
 		}
 		return fmt.Sprintf("const %s = ", sym), fmt.Sprintf("let %s = ", sym), true
 	}
-	if _, hasCustom := endRec.Parameters["CustomOutputName"]; hasCustom {
+	if _, hasCustom := endRec.Parameters["CustomOutputName"]; hasCustom && !ctx.v2Only {
 		return "", "", false
 	}
 	return "", "", true
@@ -3008,7 +3056,7 @@ func (ctx *semanticImportContext) renderConditionClausePair(params map[string]an
 	if !okE {
 		return semanticExprPair{}, false
 	}
-	if condCode >= 0 && condCode <= 3 {
+	if ctx.explicitConditionInput || (condCode >= 0 && condCode <= 3) {
 		inExpr = ctx.preserveNativeOperandReference(inVarRaw, inExpr)
 	}
 
@@ -3316,11 +3364,7 @@ func (ctx *semanticImportContext) trySynthesizeMenuRegion(reg *semanticControlRe
 				v2Header = fmt.Sprintf("menu(%s, legacyCancel: true) {", promptPair.V2)
 			} else {
 				legHeader = fmt.Sprintf("menu %s {", promptPair.Legacy)
-				if strings.HasPrefix(promptPair.V2, `"`) {
-					v2Header = fmt.Sprintf("menu %s {", promptPair.V2)
-				} else {
-					v2Header = fmt.Sprintf("menu (%s) {", promptPair.V2)
-				}
+				v2Header = fmt.Sprintf("menu(%s) {", promptPair.V2)
 			}
 		}
 	}
@@ -3487,7 +3531,7 @@ func (ctx *semanticImportContext) trySynthesizeRepeatCountRegion(reg *semanticCo
 	applyDecisionCandidate(
 		&plan.Decisions[reg.Start],
 		ctx.flushPendingLegacyDecls(fmt.Sprintf("%srepeat _ for %s {", endAssignLeg, cntPair.Legacy)),
-		fmt.Sprintf("repeat _ for %s {", cntPair.V2),
+		fmt.Sprintf("repeat %s {", cntPair.V2),
 		"repeat", "",
 	)
 	plan.Decisions[reg.End].RegionGroupID = reg.GroupID

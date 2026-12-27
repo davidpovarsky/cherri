@@ -188,6 +188,10 @@ func writeCanonicalPlistValue(buf *bytes.Buffer, v any) {
 	}
 }
 
+func parameterlessControlAction(identifier string) bool {
+	return identifier == "is.workflow.actions.nothing" || identifier == "is.workflow.actions.exit"
+}
+
 // buildImportProvenance builds a sparse provenance record for the supplied actions.
 func buildImportProvenance(recs []NativeActionRecord) map[string]any {
 	entries := make([]any, 0)
@@ -227,8 +231,15 @@ func buildImportProvenance(recs []NativeActionRecord) map[string]any {
 		if absentUUID {
 			entry["AbsentUUID"] = true
 		}
+		if !rec.HadParametersKey && parameterlessControlAction(rec.Identifier) {
+			entry["AbsentControlParameters"] = true
+		}
 		if absentTopSer {
 			entry["AbsentSerializationType"] = true
+		}
+		if rec.Parameters["WFSerializationType"] == "WFTextTokenAttachment" &&
+			(rec.Identifier == "is.workflow.actions.setvariable" || rec.Identifier == "is.workflow.actions.appendvariable") {
+			entry["VariableAttachmentWrapper"] = true
 		}
 		if absentShowKey != "" {
 			entry["AbsentShowKey"] = absentShowKey
@@ -320,9 +331,69 @@ type parsedProvEntry struct {
 	absentCustom               bool
 	absentUUID                 bool
 	absentTopSer               bool
+	variableAttachmentWrapper  bool
 	absentShowKey              string
+	absentControlParameters    bool
 	trelloAbsentParameters     bool
 	instapaperAbsentParameters bool
+}
+
+// Match the unmodified predicate before automatic number conversion. An
+// edited predicate or a changed action order must get normal compilation.
+func importedConditionMatches(header map[string]any, actions []ShortcutAction) func(int) bool {
+	prov, _ := header[importProvenanceKey].(map[string]any)
+	count, ok := provInt(prov["Count"])
+	if !ok || count != len(actions) {
+		return nil
+	}
+	entries, _ := prov["Actions"].([]any)
+	hashes := make(map[int]string)
+	for _, item := range entries {
+		entry, _ := item.(map[string]any)
+		if entry["Identifier"] != "is.workflow.actions.conditional" {
+			continue
+		}
+		if i, ok := provInt(entry["Index"]); ok && i >= 0 && i < len(actions) {
+			hashes[i], _ = entry["SemanticHash"].(string)
+		}
+	}
+	return func(i int) bool {
+		want := hashes[i]
+		action := &actions[i]
+		if want == "" || action.WFWorkflowActionIdentifier != "is.workflow.actions.conditional" {
+			return false
+		}
+		if want == deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, action.WFWorkflowActionParameters) {
+			return true
+		}
+		// V2 lowers numeric literals to reals, while Shortcuts also stores
+		// integers. Only change the carrier if the whole predicate then matches.
+		params, ok := canonicalizePlistValue(deepClonePlistMap(action.WFWorkflowActionParameters)).(map[string]any)
+		if !ok || !restoreIntegralConditionValues(params) || want != deterministicSemanticActionHash(action.WFWorkflowActionIdentifier, params) {
+			return false
+		}
+		action.WFWorkflowActionParameters = params
+		return true
+	}
+}
+
+func restoreIntegralConditionValues(params map[string]any) bool {
+	changed := false
+	for _, key := range []string{"WFNumberValue", "WFAnotherNumber"} {
+		if n, ok := params[key].(float64); ok && n >= -(1<<53) && n <= 1<<53 && float64(int64(n)) == n {
+			params[key] = int64(n)
+			changed = true
+		}
+	}
+	table, _ := params["WFConditions"].(map[string]any)
+	value, _ := table["Value"].(map[string]any)
+	rows, _ := value["WFActionParameterFilterTemplates"].([]any)
+	for _, item := range rows {
+		if row, ok := item.(map[string]any); ok && restoreIntegralConditionValues(row) {
+			changed = true
+		}
+	}
+	return changed
 }
 
 // applyImportProvenanceToCompiledActions restores metadata keys onto compiled actions. It is a
@@ -359,7 +430,9 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 		absentCustom, _ := entryMap["AbsentCustomOutputName"].(bool)
 		absentUUID, _ := entryMap["AbsentUUID"].(bool)
 		absentTopSer, _ := entryMap["AbsentSerializationType"].(bool)
+		variableWrapper, _ := entryMap["VariableAttachmentWrapper"].(bool)
 		absentShowKey, _ := entryMap["AbsentShowKey"].(string)
+		absentControl, _ := entryMap["AbsentControlParameters"].(bool)
 		trelloAbsentParameters, validTrelloPresence := parseTrelloAbsentParameters(entryMap, rawEntries)
 		if !validTrelloPresence {
 			continue
@@ -379,7 +452,9 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 			absentCustom:               absentCustom,
 			absentUUID:                 absentUUID,
 			absentTopSer:               absentTopSer,
+			variableAttachmentWrapper:  variableWrapper,
 			absentShowKey:              absentShowKey,
+			absentControlParameters:    absentControl,
 			trelloAbsentParameters:     trelloAbsentParameters,
 			instapaperAbsentParameters: instapaperAbsentParameters,
 		})
@@ -511,8 +586,22 @@ func applyImportProvenanceToCompiledActions(prov map[string]any, compiled []any)
 		if e.absentTopSer && params != nil {
 			delete(params, "WFSerializationType")
 		}
+		if e.variableAttachmentWrapper && !e.absentTopSer && e.semanticHash != "" && e.index == j &&
+			(e.identifier == "is.workflow.actions.setvariable" || e.identifier == "is.workflow.actions.appendvariable") {
+			// The V2 backend can still hold a typed attachment at this stage.
+			if input, ok := canonicalizePlistValue(params["WFInput"]).(map[string]any); ok && input["WFSerializationType"] == "WFTextTokenAttachment" && params["WFSerializationType"] == nil {
+				params["WFSerializationType"] = "WFTextTokenAttachment"
+			}
+		}
 		if e.absentShowKey != "" && isImportProvenanceMetaKey(e.absentShowKey) && params != nil {
 			delete(params, e.absentShowKey)
+		}
+		// V2's final Nothing and Stop can omit this dictionary. Never remove
+		// a parameter supplied by an edit, even for a matching action ID.
+		if e.absentControlParameters && parameterlessControlAction(e.identifier) &&
+			e.semanticHash != "" && len(params) == 0 && e.index == j {
+			delete(act, "WFWorkflowActionParameters")
+			continue
 		}
 		if params != nil {
 			act["WFWorkflowActionParameters"] = params

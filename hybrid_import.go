@@ -362,7 +362,7 @@ func verifyHybridV2Candidate(rec NativeActionRecord, v2Call string) bool {
 	sb.WriteString(v2Call)
 	sb.WriteByte('\n')
 
-	plistBytes, err := CompileSourceToPlist("hybrid_verify.cherri", sb.String())
+	plistBytes, err := compileImportCandidate("hybrid_verify.cherri", sb.String())
 	if err != nil {
 		return false
 	}
@@ -574,11 +574,30 @@ func cloneHybridPlan(plan *HybridImportPlan) *HybridImportPlan {
 	return &c
 }
 
+// A proposed spelling can fail a backend availability check even after
+// static analysis. Reject the candidate without terminating the importer.
+func compileImportCandidate(path, src string) (data []byte, err error) {
+	compilerSessionMutex.Lock()
+	defer compilerSessionMutex.Unlock()
+	previous := embeddedCompilerMode
+	embeddedCompilerMode = true
+	defer func() {
+		embeddedCompilerMode = previous
+		if recovered := recover(); recovered != nil {
+			if _, ok := recovered.(embeddedCompilerPanic); !ok {
+				panic(recovered)
+			}
+			data, err = nil, fmt.Errorf("V2 import candidate: %s", embeddedErrorMessage(recovered))
+		}
+	}()
+	return compileSourceToPlistWithSession(path, src, CompileOptions{}, newCanonicalBackendSessionLocked)
+}
+
 func compileHybridSource(rendered string, legacy bool) (map[string]any, error) {
 	if legacy {
 		return compileLegacySourceToRawMapInMemory(rendered)
 	}
-	plistBytes, err := CompileSourceToPlist("hybrid_workflow_verify.cherri", rendered)
+	plistBytes, err := compileImportCandidate("hybrid_workflow_verify.cherri", rendered)
 	if err != nil {
 		return nil, err
 	}
