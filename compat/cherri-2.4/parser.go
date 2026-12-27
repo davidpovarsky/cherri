@@ -630,7 +630,8 @@ func collectActionValue(valueType *tokenType, value *any) {
 	*value = collectAction(&identifier)
 }
 
-var checkInlineVarRegex = regexp.MustCompile(`\{(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
+// Use the same name boundary for validation and emitted attachments.
+var checkInlineVarRegex = regexp.MustCompile(`\{(@?` + inlineName + `)` + inlineSuffix)
 
 func checkInlineVars(value *string) {
 	var matches = checkInlineVarRegex.FindAllStringSubmatch(*value, -1)
@@ -639,7 +640,7 @@ func checkInlineVars(value *string) {
 	}
 
 	for _, match := range matches {
-		if len(match) < 2 {
+		if len(match) < 2 || literalCount(match[0]) {
 			continue
 		}
 		var identifier = match[1]
@@ -974,6 +975,8 @@ func collectArgument(argIndex *int, param *parameterDefinition, paramsSize *int)
 	if valueType == Expression {
 		expressionToReference(&valueType, &value)
 	}
+	// Bind dictionary text before variable-only argument validation.
+	dictionaryTextInput(param, &valueType, &value)
 
 	skipWhitespace()
 

@@ -649,7 +649,8 @@ func collectActionValue(valueType *tokenType, value *any) {
 	*value = collectAction(&identifier)
 }
 
-var checkInlineVarRegex = regexp.MustCompile(`\{(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
+// Use the same name boundary for validation and emitted attachments.
+var checkInlineVarRegex = regexp.MustCompile(`\{(@?` + inlineName + `)` + inlineSuffix)
 
 func checkInlineVars(value *string) {
 	var matches = inlineSpan.FindAllStringSubmatch(*value, -1)
@@ -658,7 +659,7 @@ func checkInlineVars(value *string) {
 	}
 
 	for _, match := range matches {
-		if match[0][0] != '{' {
+		if match[0][0] != '{' || literalCount(match[0]) {
 			continue
 		}
 		var identifier = match[1]
@@ -1012,6 +1013,8 @@ func collectArgument(argIndex *int, param *parameterDefinition, paramsSize *int,
 	if valueType == Expression {
 		expressionToReference(&valueType, &value)
 	}
+	// Bind dictionary text before variable-only argument validation.
+	dictionaryTextInput(param, &valueType, &value)
 
 	skipWhitespace()
 
@@ -2448,7 +2451,10 @@ func readString(interpolate bool) string {
 					lineIdx, lineCharIdx = holeLine, holeColumn
 					parserError("Unclosed interpolation. Add '}' before the next '{'.")
 				}
-				holeLine, holeColumn = lineIdx, lineCharIdx
+				// JSON objects may nest without opening an interpolation.
+				if !startsJSONObject() {
+					holeLine, holeColumn = lineIdx, lineCharIdx
+				}
 			case '}':
 				holeLine = -1
 			}

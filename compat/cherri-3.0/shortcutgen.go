@@ -517,7 +517,8 @@ func textTokenStringValue(reference varValue) WFTextTokenString {
 
 const utf16BMPThreshold = 0x10000
 
-var collectInlineVarRegex = regexp.MustCompile(`\{@?(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
+// A literal opening brace must not consume a later reference.
+var collectInlineVarRegex = regexp.MustCompile(`\{@?(` + inlineName + `)` + inlineSuffix)
 var inlineSpan = regexp.MustCompile(`\\[\\{}]|` + checkInlineVarRegex.String())
 
 // Use the same spans as validation. Compute UTF-16 offsets from literal
@@ -537,6 +538,10 @@ func inlineText(str string, positions map[string]Value, col int) string {
 	var text strings.Builder
 	var start int
 	for _, match := range inlineSpan.FindAllStringIndex(str, -1) {
+		// Leave unbound numeric quantifiers in the next literal span.
+		if literalCount(str[match[0]:match[1]]) {
+			continue
+		}
 		var prefix = str[start:match[0]]
 		text.WriteString(prefix)
 		for _, r := range prefix {

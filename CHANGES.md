@@ -1,5 +1,20 @@
 # Changes
 
+## 2026-12-27 — JSON text in Cherri 2.4 and 3.0
+
+- Both original compilers mistook JSON and regex counts for names. The
+  argument parser also rejected direct text for Get Dictionary. In
+  `compat/cherri-2.4/parser.go` and `compat/cherri-3.0/parser.go`, use the
+  name grammar at validation and bind text through the existing producer
+  before the variable check. In 3.0, distinguish nested JSON during the
+  earlier scan for unclosed references.
+- `compat/cherri-2.4/shortcutgen.go` and `compat/cherri-3.0/shortcutgen.go`
+  also scan text during emission. Match the same spans there. A literal
+  U+FFFC next to a variable could panic in 2.4, so ignore it when locating
+  attachments. After upstream merges check the Text UUID in WFInput, raw
+  and escaped strings, numeric names, undefined references and UTF-16
+  offsets with each module's TestJSONBraces tests.
+
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn

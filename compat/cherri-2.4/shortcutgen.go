@@ -560,8 +560,8 @@ func mapInlineVariables(noVarString *string) {
 	}
 }
 
-var collectInlineVarRegex = regexp.MustCompile(`\{@?(.*?)(?:\['(.*?)'])?(?:\.(.*?))?}`)
-var replaceVarRegex = regexp.MustCompile(`(\{@?.*?})`)
+// A literal opening brace must not consume a later reference.
+var collectInlineVarRegex = regexp.MustCompile(`\{@?(` + inlineName + `)` + inlineSuffix)
 
 // collectInlineVariables collects inline variables from `str` and adds them to a slice of attachmentVariable.
 // It then replaces all instances of inline variables in `str` with ObjectReplaceChar.
@@ -569,7 +569,7 @@ func collectInlineVariables(str *string) (noVarString string) {
 	var matches = collectInlineVarRegex.FindAllStringSubmatch(*str, -1)
 	if matches != nil {
 		for _, match := range matches {
-			if len(match) < 2 {
+			if len(match) < 2 || literalCount(match[0]) {
 				continue
 			}
 			varIndex = append(varIndex, varValue{
@@ -579,10 +579,14 @@ func collectInlineVariables(str *string) (noVarString string) {
 			})
 		}
 
-		noVarString = replaceVarRegex.ReplaceAllString(*str, ObjectReplaceCharStr)
+		noVarString = collectInlineVarRegex.ReplaceAllStringFunc(*str, replaceInlineHole)
 	}
 
-	mapInlineVariables(&noVarString)
+	// With only literal braces there are no attachment positions to map.
+	if len(varIndex) == 0 {
+		return *str
+	}
+	mapInlinePositions(*str, noVarString)
 	return
 }
 
