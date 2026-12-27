@@ -168,9 +168,12 @@ func withSharedParameters(name string, definition *actionDefinition) *actionDefi
 // does. The shared action is used for them, with the arguments in the official order.
 var sharedCorrections = map[string]string{
 	"newContact":         "keep the prompt absent when a photo follows",
-	"searchShortcuts":    "requires a destination folder",
-	"findMessage":        "constrain the library and sort selectors",
-	"findConversation":   "constrain the library and sort selectors",
+	"runSelf":            "allow an omitted workflow input",
+	"getListItem":        "keep the native default when the position is nil",
+	"output":             "allow an explicit empty exit outside typed returns",
+	"searchShortcuts":    "offer an optional destination folder",
+	"findMessage":        "support a text query and explicit library filters",
+	"findConversation":   "support a text query and explicit library filters",
 	"getAlarms":          "constrain the library and sort selectors",
 	"convertMeasurement": "omits Electric Resistance",
 	"deletePhotos":       "writes photos instead of entities",

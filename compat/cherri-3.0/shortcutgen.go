@@ -358,25 +358,21 @@ func variableValueModifier(token *token, reference *WFActionReference) {
 			"WFMathOperation": operation,
 		}, reference))
 	case String, RawString:
+		// The target is already an attachment. Only parse interpolation in
+		// the suffix, so a decoded literal is never unescaped a second time.
+		var text = textTokenStringValue(varValue{value: token.ident})
+		if ref, ok := token.value.(varValue); ok {
+			text.Value.String += ObjectReplaceCharStr
+			text.Value.AttachmentsByRange["{1, 1}"] = referenceValue(ref)
+		} else if suffix := token.value.(string); token.valueType == RawString || !strings.ContainsAny(suffix, "{}") {
+			text.Value.String += suffix
+		} else {
+			text.Value.String += inlineText(suffix, text.Value.AttachmentsByRange, 1)
+		}
 		addStdAction("gettext", attachReferenceToParams(map[string]any{
-			"WFTextActionText": paramValue(actionArgument{
-				valueType: String,
-				value:     fmt.Sprintf("{%s}%s", token.ident, appendedText(token.value, token.valueType)),
-			}, token.valueType),
+			"WFTextActionText": text,
 		}, reference))
 	}
-}
-
-// appendedText is the text that += adds to a text variable.
-func appendedText(value any, kind tokenType) string {
-	if kind == RawString {
-		return strings.NewReplacer(`\`, `\\`, "{", `\{`, "}", `\}`).Replace(value.(string))
-	}
-	if reference, isReference := value.(varValue); isReference {
-		return fmt.Sprintf("{%s}", makeVariableReferenceString(reference))
-	}
-
-	return value.(string)
 }
 
 func attachReferenceToParams(params map[string]any, reference *WFActionReference) map[string]any {
@@ -527,8 +523,15 @@ func attachmentValues(str string) any {
 		return str
 	}
 	var positions = make(map[string]Value)
+	return WFTextTokenString{
+		Value:               WFTextTokenStringValue{AttachmentsByRange: positions, String: inlineText(str, positions, 0)},
+		WFSerializationType: "WFTextTokenString",
+	}
+}
+
+func inlineText(str string, positions map[string]Value, col int) string {
 	var text strings.Builder
-	var start, col int
+	var start int
 	for _, match := range inlineSpan.FindAllStringIndex(str, -1) {
 		var prefix = str[start:match[0]]
 		text.WriteString(prefix)
@@ -554,10 +557,7 @@ func attachmentValues(str string) any {
 		start = match[1]
 	}
 	text.WriteString(str[start:])
-	return WFTextTokenString{
-		Value:               WFTextTokenStringValue{AttachmentsByRange: positions, String: text.String()},
-		WFSerializationType: "WFTextTokenString",
-	}
+	return text.String()
 }
 
 func argumentValue(args []actionArgument, idx int) any {

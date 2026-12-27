@@ -511,6 +511,10 @@ func makeActionParams(arguments []actionArgument, params map[string]any) {
 }
 
 func makeActionParamsWithOrigins(arguments []actionArgument, params map[string]any, observe func(int, string)) {
+	if expanded := messageSearchArguments(currentAction.identifier, arguments); len(expanded) != len(arguments) {
+		arguments = expanded
+		observe = nil // neither generated parameter represents a direct edit to the query
+	}
 	var argumentsSize = len(arguments)
 	if currentAction.identifier == "makeGIF" {
 		params["WFMakeGIFActionLoopEnabled"] = !appleSupplied(arguments, 2)

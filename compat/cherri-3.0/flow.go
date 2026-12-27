@@ -10,12 +10,29 @@ func constantNumber(kind tokenType, value any) (float64, bool) {
 	return literalNumber(kind, value)
 }
 
-// Only prune a branch for a plain comparison of known numeric operands.
+// Fold a compound guard only when its known comparisons decide the branch.
 func numericCondition(test WFConditions) (bool, bool) {
-	if len(test.conditions) != 1 || len(test.conditions[0].arguments) != 2 {
+	if len(test.conditions) == 0 {
 		return false, false
 	}
-	var c = test.conditions[0]
+	var all = test.WFActionParameterFilterPrefix != conditionFilterPrefixes[Or]
+	var known = true
+	for _, c := range test.conditions {
+		value, ok := numericComparison(c)
+		if !ok {
+			known = false
+		} else if value != all {
+			// One false conjunct or one true disjunct decides the result.
+			return value, true
+		}
+	}
+	return all, known
+}
+
+func numericComparison(c condition) (bool, bool) {
+	if len(c.arguments) != 2 {
+		return false, false
+	}
 	var a, b = c.arguments[0], c.arguments[1]
 	var x, knownX = constantNumber(a.valueType, a.value)
 	var y, knownY = constantNumber(b.valueType, b.value)
@@ -56,7 +73,10 @@ func successors(body []token) [][]int {
 			switch t.typeof {
 			case Repeat, RepeatWithEach:
 				var count, literal = constantNumber(body[start].valueType, body[start].value)
-				literal = literal && t.typeof == Repeat && count == float64(int(count))
+				if t.typeof == RepeatWithEach {
+					count, literal = float64(body[start].itemCount), body[start].knownCount
+				}
+				literal = literal && count == float64(int(count))
 				if !literal || count <= 0 {
 					edges[start] = []int{i + 1}
 				}
@@ -184,7 +204,7 @@ func (facts numericFacts) kind(t token) tokenType {
 		return Arr
 	case Variable:
 		if ref, ok := t.value.(varValue); ok {
-			if ref.coerce == "number" {
+			if ref.coerce == "number" || ref.loopIndex {
 				return Integer
 			}
 			if ref.getAs == "" && ref.coerce == "" {

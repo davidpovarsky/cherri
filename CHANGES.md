@@ -1,5 +1,30 @@
 # Changes
 
+## 2026-12-27 — Second review of the original Cherri 3.0 compiler
+
+- Adding an index could turn later arithmetic into concatenation. Capture
+  the numeric loop binding at each use before names are restored. Preserve
+  numeric addition across nested loops and text after reassignment.
+- Import could turn literal braces into Clipboard access or unquoted code.
+  Quote text even without attachments and escape literal spans separately.
+  Keep real references at their UTF-16 offsets. Append the target as an
+  attachment so a decoded suffix keeps all its backslashes.
+- Compound guards hid invalid reads. Evaluate known comparisons with the
+  actual All or Any operator. Reject a proven bad read on a known path
+  while preserving cancellation branches and uncertain predicates.
+- Typed functions could reject an unconditional exit in a nonempty list.
+  Capture literal cardinality before lowering the loop. Empty and dynamic
+  lists still need a fallback. Test the invoked branch and its return links.
+- Both compilers rejected original calls after the Apple 27 corrections.
+  Keep the upstream sharing and shortcuts fixtures unchanged. Translate a
+  single Messages query to Library plus a displayName or body predicate
+  through the shared filter builder. Preserve explicit Library and sort
+  options. Keep Search Shortcuts folders and Calendar dates omittable.
+- Preserve a missing Run Self input, default list index and intentional
+  empty output in the catalog. A typed function still needs a value.
+  Keep zero indices, nil repeat counts and missing send, payment or delete
+  inputs invalid. Tests cover the original and explicit parameter shapes.
+
 ## 2026-12-27 — Review of the original Cherri 3.0 fixes
 
 - A first assignment could make a later text sum use Math. Track numeric

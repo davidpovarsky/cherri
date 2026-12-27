@@ -2,7 +2,7 @@
 
 **Language Version:** 2.0  
 **Catalog Schema:** 3.0  
-**Schema Fingerprint:** `d023c033a5208c1f29f3fff77c30e367553650126465120f467ead11152390a8`  
+**Schema Fingerprint:** `542c3ad7fed9a641717b378810fb779ce29d327e341ce4c453f14f508a5bf6f7`  
 **Total Actions:** 966  
 
 This documentation is generated automatically from the canonical Cherri v2 ActionSchema registry.
@@ -4287,7 +4287,7 @@ findConversation(search: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: T
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | Library |
+| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
 | `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
 | `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Random, dateLastActive, displayName |
 | `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
@@ -4328,7 +4328,7 @@ findMessage(search: Text, filter?: AnyContent, sortBy?: Text, sortOrder?: Text, 
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | Library |
+| `search` | `Text` | Yes | - | `WFContentItemInputParameter` | - |
 | `filter` | `AnyContent` | No | - | `WFContentItemFilter` | - |
 | `sortBy` | `Text` | No | - | `WFContentItemSortProperty` | Random, body, date, isRead, subject |
 | `sortOrder` | `Text` | No | - | `WFContentItemSortOrder` | - |
@@ -5600,13 +5600,13 @@ getLatestVideos(count: Number)
 Get item from `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.
 
 ```cherri
-getListItem(list: AnyContent, index: Number) -> AnyContent
+getListItem(list: AnyContent, index?: Number) -> AnyContent
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `list` | `AnyContent` | Yes | - | `WFInput` | - |
-| `index` | `Number` | Yes | - | `WFItemIndex` | - |
+| `index` | `Number` | No | - | `WFItemIndex` | - |
 
 ---
 
@@ -7510,12 +7510,12 @@ optimizePDF(pdfFile: AnyContent)
 Stop and output `output`. Do nothing if there is nowhere to output.
 
 ```cherri
-output(output: Text)
+output(output?: Text)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `output` | `Text` | Yes | - | `WFOutput` | - |
+| `output` | `Text` | No | - | `WFOutput` | - |
 
 ---
 
@@ -8630,13 +8630,13 @@ searchPodcasts(query: Text, country?: Text, attribute?: Text, entity?: Text, lim
 Search the users Shortcuts.
 
 ```cherri
-searchShortcuts(query: Text, folder: AnyContent)
+searchShortcuts(query: Text, folder?: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
 | `query` | `Text` | Yes | - | `searchPhrase` | - |
-| `folder` | `AnyContent` | Yes | - | `folder` | - |
+| `folder` | `AnyContent` | No | - | `folder` | - |
 
 **App Intent:** `SearchShortcutsAction` (Bundle: `com.apple.shortcuts`)
 
@@ -16678,12 +16678,12 @@ run(shortcutName: Text, input?: AnyContent)
 Run the current Shortcut with optional output.
 
 ```cherri
-runSelf(output: AnyContent)
+runSelf(output?: AnyContent)
 ```
 
 | Parameter | Type | Required | Default | Wire Key | Choices |
 |-----------|------|----------|---------|----------|---------|
-| `output` | `AnyContent` | Yes | - | `WFInput` | - |
+| `output` | `AnyContent` | No | - | `WFInput` | - |
 
 ---
 

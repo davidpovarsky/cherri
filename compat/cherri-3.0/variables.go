@@ -25,6 +25,7 @@ type varValue struct {
 	coerce       string
 	constant     bool
 	repeatItem   bool
+	loopIndex    bool // resolved at the use site, before the enclosing binding is restored
 	prompt       string
 
 	// Never set here, read by the actions shared with the V2 compiler (shared_support.go).

@@ -2833,6 +2833,7 @@ var actions = map[string]*actionDefinition{
 				name:      "output",
 				key:       "WFInput",
 				validType: Variable,
+				optional:  true,
 			},
 		},
 		appendParamsFunc: func(args []actionArgument) map[string]any {

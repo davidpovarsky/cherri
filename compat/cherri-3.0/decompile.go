@@ -1488,18 +1488,12 @@ func escapeRawString(value string) string {
 	return strings.ReplaceAll(value, "'", "\\'")
 }
 
-func escapeString(value string) string {
-	var escapes = map[string]string{
-		"\n": "\\n",
-		"\t": "\\t",
-		"\r": "\\r",
-		"\"": `\"`,
-	}
-	for chr, e := range escapes {
-		value = strings.ReplaceAll(value, chr, e)
-	}
+var literalEscapes = strings.NewReplacer(
+	`\`, `\\`, "\n", `\n`, "\t", `\t`, "\r", `\r`, `"`, `\"`, "{", `\{`, "}", `\}`,
+)
 
-	return value
+func escapeString(value string) string {
+	return literalEscapes.Replace(value)
 }
 
 func decompValueObject(value map[string]interface{}) string {
@@ -1644,10 +1638,8 @@ func decompObjectValue(valueObj any) string {
 
 	if _, found := value["string"]; found {
 		attachmentString = value["string"].(string)
-	}
-
-	if attachments, found := value["attachmentsByRange"]; found {
-		decompAttachmentString(&attachmentString, attachments.(map[string]interface{}))
+		attachments, _ := value["attachmentsByRange"].(map[string]any)
+		decompAttachmentString(&attachmentString, attachments)
 	}
 
 	return attachmentString
@@ -1673,19 +1665,27 @@ func decompAttachmentString(attachmentString *string, attachments map[string]int
 		references[position] = fmt.Sprintf("{%s}", decompReference(attachment))
 	}
 
+	// Escape only the literal spans. Insert real references as source syntax.
+	var literal = func(segment []uint16) string {
+		value := string(utf16.Decode(segment))
+		if decompilingDictionary {
+			return value // the JSON encoder quotes dictionary text
+		}
+		return escapeString(value)
+	}
 	var text strings.Builder
 	var start = 0
 	for _, position := range slices.Sorted(maps.Keys(references)) {
-		text.WriteString(string(utf16.Decode(units[start:position])))
+		text.WriteString(literal(units[start:position]))
 		text.WriteString(references[position])
 		start = position + 1
 	}
-	text.WriteString(string(utf16.Decode(units[start:])))
+	text.WriteString(literal(units[start:]))
 
-	*attachmentString = escapeString(text.String())
+	*attachmentString = text.String()
 
 	if !decompilingDictionary && !decompilingText {
-		if originalString == ObjectReplaceCharStr {
+		if originalString == ObjectReplaceCharStr && len(references) == 1 {
 			*attachmentString = strings.Trim(*attachmentString, "{}")
 		} else {
 			*attachmentString = fmt.Sprintf("\"%s\"", *attachmentString)

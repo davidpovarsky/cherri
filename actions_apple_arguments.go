@@ -25,8 +25,31 @@ func bookModeParameters(args []actionArgument) map[string]any {
 	return params
 }
 
+func messageSearchProperty(name string) string {
+	switch name {
+	case "findMessage":
+		return "body"
+	case "findConversation":
+		return "displayName"
+	}
+	return ""
+}
+
 func appleEntityFinder(name string) bool {
-	return name == "findMessage" || name == "findConversation" || name == "getAlarms"
+	return messageSearchProperty(name) != "" || name == "getAlarms"
+}
+
+// A single query is the original spelling. Keep the explicit Library selector
+// unfiltered and use the same predicate encoder for both spellings.
+func messageSearchArguments(name string, args []actionArgument) []actionArgument {
+	property := messageSearchProperty(name)
+	if property == "" || len(args) != 1 || !appleSupplied(args, 0) || args[0].value == "Library" {
+		return args
+	}
+	return []actionArgument{
+		{valueType: String, value: "Library"},
+		{valueType: Dict, value: map[string]any{property: map[string]any{"String": paramValue(args[0], String)}}},
+	}
 }
 
 // ToolKit's MessageEntity, ConversationEntity and AlarmEntity use Any=0
@@ -85,6 +108,9 @@ func checkAppleCall(name string, args []actionArgument) {
 	case name == "encodeVideo":
 		checkVideoSpeed(args)
 	case appleEntityFinder(name):
+		if messageSearchProperty(name) != "" && len(args) > 1 && args[0].value != "Library" {
+			parserError("Use Library as the selector when supplying a Messages filter or sort options")
+		}
 		// The provider declares free text for order, with no closed case set.
 		if appleSupplied(args, 3) && strings.TrimSpace(fmt.Sprint(args[3].value)) == "" {
 			parserError("Finder sort order cannot be blank")
@@ -106,8 +132,6 @@ func checkAppleCall(name string, args []actionArgument) {
 				parserError("Finder limit must be a positive integer")
 			}
 		}
-	case name == "getUpcomingEvents" && appleSupplied(args, 1) && args[1].value == "Specified Day" && !appleSupplied(args, 2):
-		parserError("Specified Day requires a date")
 	case name == "setBackgroundSoundsTimer":
 		for _, i := range []int{1, 2} {
 			if appleSupplied(args, i) {

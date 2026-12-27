@@ -7,11 +7,13 @@ package main
 type tokenType string
 
 type token struct {
-	itemGroup string // enclosing Repeat with Each supplying a modifier operand
-	typeof    tokenType
-	ident     string
-	valueType tokenType
-	value     any
+	itemCount  int
+	knownCount bool
+	itemGroup  string // enclosing Repeat with Each supplying a modifier operand
+	typeof     tokenType
+	ident      string
+	valueType  tokenType
+	value      any
 }
 
 var tokens []token

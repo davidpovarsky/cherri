@@ -2343,7 +2343,6 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "search",
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
-			enum:      "appleFinderLibrary",
 		}, parameterDefinition{
 			name:      "filter",
 			validType: tokenType("variable"),
@@ -2405,7 +2404,6 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "search",
 			validType: tokenType("text"),
 			key:       "WFContentItemInputParameter",
-			enum:      "appleFinderLibrary",
 		}, parameterDefinition{
 			name:      "filter",
 			validType: tokenType("variable"),
@@ -3820,6 +3818,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "index",
 			validType: tokenType("number"),
 			key:       "WFItemIndex",
+			optional:  true,
 		}},
 		appendParams: map[string]any{
 			"WFItemSpecifier": "Item At Index",
@@ -5873,6 +5872,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "output",
 			validType: tokenType("text"),
 			key:       "WFOutput",
+			optional:  true,
 		}},
 		defaultAction: true,
 	},
@@ -7167,6 +7167,7 @@ var sharedDeclaredActions = map[string]*actionDefinition{
 			name:      "folder",
 			validType: tokenType("variable"),
 			key:       "folder",
+			optional:  true,
 		}},
 		appIntent: appIntent{
 			name:                      "Shortcuts",

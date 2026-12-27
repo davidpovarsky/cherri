@@ -1550,6 +1550,9 @@ func checkListIndex(args []actionArgument, operands []sourceOperand) {
 	var start, end float64
 	var last sourceOperand
 	var list any
+	if !indexPathKnown() {
+		return
+	}
 	for i, p := range params {
 		if p.key == "WFInput" && i < len(args) {
 			list = args[i].value
@@ -1563,13 +1566,6 @@ func checkListIndex(args []actionArgument, operands []sourceOperand) {
 			continue
 		}
 		var op = operands[i]
-		if ref, ok := op.value.(varValue); ok && ref.constant && ref.getAs == "" && ref.coerce == "" {
-			// A constant can be a sentinel tested by an enclosing guard.
-			// Do not propagate it into a branch that may never execute.
-			if guardedIndex(ref.value.(string)) {
-				continue
-			}
-		}
 		var n, known = constantNumber(op.kind, op.value)
 		if !known {
 			continue
@@ -1599,7 +1595,8 @@ func checkListIndex(args []actionArgument, operands []sourceOperand) {
 	}
 }
 
-func guardedIndex(name string) bool {
+// A known invalid position is an error only on a proven branch.
+func indexPathKnown() bool {
 	for i := groupingIdx; i > 0; i-- {
 		var group = controlFlowGroups[i]
 		if group.groupType != Conditional {
@@ -1620,22 +1617,13 @@ func guardedIndex(name string) bool {
 		for j, test := range tests {
 			// Earlier tests must be false to reach this branch. The last
 			// one must be true unless we are in the final Otherwise.
-			if result, known := numericCondition(test); known {
-				if result != (!otherwise && j == len(tests)-1) {
-					return true
-				}
-				continue
-			}
-			for _, c := range test.conditions {
-				for _, arg := range c.arguments {
-					if ref, ok := arg.value.(varValue); ok && ref.value == name {
-						return true
-					}
-				}
+			result, known := numericCondition(test)
+			if !known || result != (!otherwise && j == len(tests)-1) {
+				return false
 			}
 		}
 	}
-	return false
+	return true
 }
 
 func literalItems(list any) ([]any, bool) {
