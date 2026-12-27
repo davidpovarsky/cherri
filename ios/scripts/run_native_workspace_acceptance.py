@@ -28,9 +28,12 @@ from urllib.parse import urlsplit
 import native_ui_cell
 
 
-def runfile_version(path: Path) -> tuple[int, int, int, int]:
-    info = path.lstat()
-    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+def scheme_runfiles(products: Path, scheme: str) -> list[Path]:
+    try:
+        return sorted(path for path in products.iterdir()
+                      if path.name.startswith(scheme + "_") and path.name.endswith(".xctestrun"))
+    except FileNotFoundError:
+        return []
 
 
 def main() -> int:
@@ -154,16 +157,18 @@ def main() -> int:
         common = ["-destination", "platform=iOS Simulator,id=" + args.device,
                   "-parallel-testing-enabled", "NO", "-jobs", str(args.jobs), "CODE_SIGNING_ALLOWED=NO"]
         products = Path(plan["derived"]) / "Build/Products"
-        pattern = manifest["scheme"] + "_*.xctestrun"
-        # The storage profile reuses Products, so a successful command alone cannot identify its output.
-        previous = {path: runfile_version(path) for path in products.glob(pattern)}
+        # The profile reuses Products, and xctestrun paths are relative to that directory.
+        receipt["removedRunfiles"] = []
+        for path in scheme_runfiles(products, manifest["scheme"]):
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("Expected a regular previous test runfile")
+            path.unlink()
+            receipt["removedRunfiles"].append(str(path))
         run("build-for-testing", [*managed, "build-for-testing", *project, *common])
-        runfiles = list(products.glob(pattern))
+        runfiles = scheme_runfiles(products, manifest["scheme"])
         if len(runfiles) != 1:
             raise ValueError("Expected one build-for-testing runfile for this scheme")
         runfile = runfiles[0]
-        if runfile in previous and previous[runfile] == runfile_version(runfile):
-            raise ValueError("Build left a stale test runfile")
         native_ui_cell.bind_runfile(runfile, receipt)
         candidate = products / "Debug-iphonesimulator/Cherri.app"
         receipt["buildAppBinariesSHA256"] = app_binaries(candidate)

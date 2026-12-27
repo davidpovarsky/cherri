@@ -3,6 +3,7 @@ from pathlib import Path
 import plistlib
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import native_ui_cell as cell
 
@@ -100,6 +101,31 @@ class NativeCellTests(unittest.TestCase):
             with self.environment():
                 self.runfile.write_bytes(b"changed")
         self.assertEqual(self.appearance, "light")
+
+    def test_same_bytes_in_replacement_runfile_reject_results(self):
+        replacement = self.runfile.with_suffix(".copy")
+        replacement.write_bytes(self.runfile.read_bytes())
+        with self.assertRaisesRegex(ValueError, "runfile changed"):
+            with self.environment():
+                replacement.replace(self.runfile)
+        self.assertEqual(self.appearance, "light")
+
+    def test_digest_checked_before_and_after_test_even_with_unchanged_metadata(self):
+        original = self.runfile.read_bytes()
+        for stage in ("appearance-start", "test"):
+            with self.subTest(stage=stage), patch.object(cell, "runfile_bytes", return_value=original) as read:
+                def run(name, *args, **kwargs):
+                    if name == stage:
+                        read.return_value = b"changed"
+                    return self.run_ui(name, *args, **kwargs)
+
+                launched = False
+                with self.assertRaisesRegex(ValueError, "runfile changed"):
+                    with self.environment(run):
+                        launched = True
+                        read.return_value = b"changed"
+                self.assertEqual(launched, stage == "test")
+                self.assertEqual(self.appearance, "light")
 
     def test_unknown_initial_appearance_never_changes_device(self):
         self.appearance = "automatic"

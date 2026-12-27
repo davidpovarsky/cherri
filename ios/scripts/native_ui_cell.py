@@ -101,6 +101,11 @@ def bind_runfile(path, receipt):
     receipt["runfileSHA256"] = hashlib.sha256(runfile_bytes(path)).hexdigest()
 
 
+def runfile_identity(path):
+    info = path.lstat()
+    return info.st_dev, info.st_ino, info.st_ctime_ns
+
+
 @contextmanager
 def test_environment(run, device, lane, base, runfile, receipt):
     def verified_runfile():
@@ -123,11 +128,15 @@ def test_environment(run, device, lane, base, runfile, receipt):
     try:
         run("appearance-set", [*command, lane["appearance"]], timeout=30)
         observe("start", lane["appearance"])
+        # Restoring the original bytes can hide a replacement from both digest checks.
+        identity = runfile_identity(runfile)
         verified_runfile()
         try:
             yield env
         finally:
             verified_runfile()
+            if runfile_identity(runfile) != identity:
+                raise ValueError("Test runfile changed during launch or execution")
         observe("end", lane["appearance"])
     finally:
         run("appearance-restore", [*command, previous], timeout=30)
