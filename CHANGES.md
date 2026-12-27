@@ -27,6 +27,13 @@
 - Recorded the compatibility-only Get Dictionary change in the action
   provenance registry. Keep its implementation SHA separate from this entry.
 
+## 2026-12-27 — Run the pagination guard against the current compiler
+
+- The merged test called the removed convertNumericConditions helper,
+  blocking all root tests. In p15_paginate_selection_test.go call
+  finalizeComparisons and check its error. Preserve the assertions for
+  both the generated numeric guard and the unchanged authored input.
+
 ## 2026-12-27 — Keep accepted inputs and check typed native fields
 
 - Required-input checks had turned older explicit nils into errors. Warn

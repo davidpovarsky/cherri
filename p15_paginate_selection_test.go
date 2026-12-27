@@ -419,9 +419,9 @@ func TestP15PaginateSelectionExactNativeGuard(t *testing.T) {
 		var group = b.begin(b.get("hasItems"), 5, 1, backend.OperandNumber)
 		b.end(group)
 		var exact = map[int]bool{1: true}
-		convertNumericConditions(b.actions, func(index int) bool {
-			return nativeCondition(b.actions, exact, index)
-		})
+		if err := finalizeComparisons(b.actions, exact, nil); err != nil {
+			t.Fatal(err)
+		}
 		var input = b.actions[1].WFWorkflowActionParameters["WFInput"].(map[string]any)
 		var conversions = input["Variable"].(WFTextTokenAttachment).Value.Aggrandizements
 		if prefix == "authored" {
