@@ -165,7 +165,12 @@ func TestInvalidIfStopsBeforeEitherBranch(t *testing.T) {
 			if len(report.Runs) == 0 {
 				t.Fatal("missing run")
 			}
-			if report.OK || !found || len(report.Runs[0].Shown) != 0 {
+			if legacy && params["WFCondition"] == 4 && params["WFNumberValue"] != nil {
+				// M3-037: legacy equality also accepts a native dictionary key.
+				if !report.OK || found || strings.Join(report.Runs[0].Shown, ",") != "Show: yes,Show: after" {
+					t.Errorf("legacy equality: %+v", report)
+				}
+			} else if report.OK || !found || len(report.Runs[0].Shown) != 0 {
 				t.Errorf("condition %v, legacy %t: %+v, shown %v", params["WFCondition"], legacy, report.Findings, report.Runs[0].Shown)
 			}
 		}

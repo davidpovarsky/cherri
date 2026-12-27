@@ -369,7 +369,11 @@ func doOutput(e *engine, a Action, f *frame) ([]Value, error) {
 	}
 	if raw, ok := a.Params["WFOutput"].(map[string]any); ok && raw["WFSerializationType"] == "WFTextTokenString" {
 		var token, _ = raw["Value"].(map[string]any)
-		if parts, err := tokenParts(token); err == nil && len(parts) > 1 {
+		// M3-080: an empty literal token returns zero items. A token
+		// referencing a Text action containing "" still passes one item.
+		if token["string"] == "" {
+			items = nil
+		} else if parts, err := tokenParts(token); err == nil && len(parts) > 1 {
 			items = e.interpolate(parts, f)
 		}
 	}

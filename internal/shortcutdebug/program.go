@@ -66,13 +66,13 @@ type branch struct {
 }
 
 type program struct {
-	name      string
-	actions   []Action
-	nodes     []node
-	questions []map[string]any
-	generated map[int]bool
-	jsonKeys  map[string]bool // Get Dictionary Value on decoded JSON, for legacy equality
-	numbers   *NumberTypes    // found when first needed
+	name       string
+	actions    []Action
+	nodes      []node
+	questions  []map[string]any
+	generated  map[int]bool
+	lookupKeys map[string]bool // Get Dictionary Value outputs for legacy equality
+	numbers    *NumberTypes    // found when first needed
 }
 
 func toFloat(raw any) (float64, bool) {

@@ -592,3 +592,25 @@
   pagination guard test. Share the same pass with finalizeComparisons in
   numeric_conditions.go. Keep compiler-generated guards eligible for casts
   while preserving authored native conditions and matching import hashes.
+
+## 2026-12-27 — Correct the comparison advice against Pack 3
+
+- The earlier per-item negation predicted Yes for ["ab","cd"] lacking "a".
+  Compare the collection as text, preserving NFC, case and marks. Distinguish
+  a direct key with legacy numeric equality from modern If. A literal text
+  loop item and a self-call returning "4" compared to Number 4 give No.
+- In internal/shortcutdebug/numbertypes.go and the two fork-owned compat
+  copies, classify Shortcut Input as ambiguous and allow measured Text
+  comparisons on If and Repeat results, Base64, Get Variable and self-calls.
+  Keep the numeric safeguards. The three numeric_conditions.go adapters
+  type ambiguous generated Date and unary Boolean predicates instead of
+  only warning. Preserve existing casts, presence, durations, native imports
+  and the two-bound form. Keep the copies in sync after an upstream update.
+- Absolute Date bounds use 0/2 and 1003, today uses 1002. The simulator
+  warns on absolute dates with 1001/1000 and models the date-only token
+  limitation separately. One lowering changes remain separate proposals.
+- W30 returned zero items for an empty literal Output token. Preserve the
+  distinct bare attachment and wrapped reference behavior. scripts/apple-check
+  uses the numeric output type alongside the preview, checks child results,
+  and replays the new synthetic fixtures under tools/shortcut-apple-run/probes.
+  No original upstream files, action catalog or One lowering files changed.

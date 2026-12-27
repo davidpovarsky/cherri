@@ -280,8 +280,8 @@ func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn 
 			copied[key] = item
 		}
 		var changed bool
-		if value["WFDate"] == nil && value["WFDuration"] == nil && value["WFInput"] != nil {
-			copied["WFInput"], changed = convertComparisonInput(types, value["WFInput"], value["WFCondition"], value["WFNumberValue"], value["WFConditionalActionString"], warn)
+		if value["WFInput"] != nil && value["WFCondition"] != nil {
+			copied["WFInput"], changed = convertComparisonInput(types, value["WFInput"], value["WFCondition"], value["WFNumberValue"], value["WFConditionalActionString"], value["WFDate"] != nil || value["WFDuration"] != nil, value["WFEnumeration"] != nil, warn)
 		}
 		for _, key := range []string{"WFConditions", "Value", "WFActionParameterFilterTemplates"} {
 			if child, found := convertComparisonCondition(types, value[key], warn); found {
@@ -311,10 +311,8 @@ func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn 
 		var copied = append([]WFConditionParam(nil), value.WFActionParameterFilterTemplates...)
 		var changed bool
 		for index, row := range copied {
-			if row.WFDuration != nil || row.WFDate != nil {
-				continue
-			}
-			if input, found := convertComparisonInput(types, row.WFInput, row.WFCondition, row.WFNumberValue, row.WFConditionalActionString, warn); found {
+
+			if input, found := convertComparisonInput(types, row.WFInput, row.WFCondition, row.WFNumberValue, row.WFConditionalActionString, row.WFDate != nil || row.WFDuration != nil, row.WFEnumeration != nil, warn); found {
 				copied[index].WFInput, changed = input.(WFInputVariable), true
 			}
 		}
@@ -326,8 +324,11 @@ func convertComparisonCondition(types *shortcutdebug.NumberTypes, raw any, warn 
 	return raw, false
 }
 
-func convertComparisonInput(types *shortcutdebug.NumberTypes, raw, code, number, text any, warn func(string)) (any, bool) {
+func convertComparisonInput(types *shortcutdebug.NumberTypes, raw, code, number, text any, date, enum bool, warn func(string)) (any, bool) {
 	class := func(token any) string {
+		if date || number == nil && text == nil {
+			return types.PredicateClass(token, code, date, number != nil || text != nil || enum)
+		}
 		switch {
 		case number != nil && text == nil && types.LosesNumber(token):
 			if message := types.NumberWarning(token); message != "" {

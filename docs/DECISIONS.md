@@ -114,3 +114,26 @@ and the iPad result with coercion are unverified. Supersede the Date requirement
 above with a warning. The Mac date-after test stopped, but its operand format
 and answer are unverified. Unary Boolean tests also stay advisory to preserve
 programs accepted by the live compiler.
+
+## 2026-12-27 — Correct comparison advice after the third engine run
+
+The macOS 27.3.1 controls supersede the two comparison notes above for generated
+conditions. Type an ambiguous input on its consuming reference. Use
+`WFDateContentItem` for Date predicates and `WFBooleanContentItem` for unary
+Boolean tests. Warning alone left key reads that stopped (M3-019, 036). Keep
+warnings and original bytes for exact native imports. Presence is separate.
+A Date operand is a reference to a Date value in `WFDate`. Absolute before and
+after use 0 and 2. Between uses 1003 and adds `WFAnotherDate`. Today uses
+1002 without a bound. Do not substitute 1001/1000 with absolute dates
+(M3-020 returned no/no), or infer a date from a literal token (C2-18).
+
+Text comparisons on If and Repeat results, Base64, Get Variable and a self-call
+worked without extra typing. Keep the protection for numeric results. Text "4"
+from a literal list iteration or a self-call was unequal to Number 4 and did
+not stop. Shortcut Input, mixed assignments and keys can stop even with a Text
+operand. Do not infer a cast from the right side or replace the comparison
+with presence. Legacy numeric equality on a direct key is a narrow exception.
+Whole Split Text output did not equal its first item. Does Not Contain was
+false when only one of two items contained the needle. Reject an existential
+test of the negative predicate on each item. These observations do not
+establish the exact join separator, installed Shortcuts or iPad behavior.

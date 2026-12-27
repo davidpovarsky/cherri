@@ -20,12 +20,15 @@ func TestMeasuredTextOperators(t *testing.T) {
 			}
 		}
 	}
-	// m1-037: ["","B"] is not "".
-	for _, code := range []int{4, 5, 99, 999} {
+	// M1-037, M3-024/039: equality and containment apply to the collection.
+	for code, want := range map[int]bool{4: false, 5: true, 99: true, 999: false} {
 		got, known := e.compareText(code, []Value{Text(""), Text("B")}, "B")
-		if !known || !got {
-			t.Errorf("mixed items, code %d", code)
+		if !known || got != want {
+			t.Errorf("mixed items, code %d = %t", code, got)
 		}
+	}
+	if got, known := e.compareText(5, []Value{Text(""), Text("B")}, ""); !known || !got {
+		t.Error("mixed text should not equal empty text")
 	}
 }
 

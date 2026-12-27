@@ -121,22 +121,26 @@ func (e *engine) compare(params map[string]any, f *frame) (met, known bool) {
 	types := e.program.types()
 	ref := input["Variable"]
 	issue := types.ComparisonProblem(ref, params)
-	// m1-182..184: legacy equality on a JSON lookup reads the runtime
-	// value. Don't generalize this to literal dictionaries or ordered tests.
+	// M1-182..184 and M3-037: legacy equality reads the runtime value
+	// of a key in both decoded JSON and a native Dictionary.
 	if code == 4 && params["WFConditionalLegacyComparisonBehavior"] == true && params["WFNumberValue"] != nil && params["WFConditionalActionString"] == nil {
-		if r, ok := types.read(ref); ok && !r.Variable && r.Last == "" && e.program.jsonKeys[r.Name] {
+		if r, ok := types.read(ref); ok && !r.Variable && r.Last == "" && e.program.lookupKeys[r.Name] {
 			issue = ComparisonIssue{}
 		}
 	}
 	// cmp/result4: Repeat Item has loop-local provenance. A sibling loop may
 	// use the same variable name for a completely different collection.
-	if params["WFConditionalActionString"] != nil && types.NeedsText(ref, code) && f.textLoopItem(ref) {
+	if f.textLoopItem(ref) && (params["WFConditionalActionString"] != nil && types.NeedsText(ref, code) || params["WFNumberValue"] != nil && (code == 4 || code == 5)) {
 		issue = ComparisonIssue{}
 	}
-	// c2-17 stopped before evaluating the date operand. Keep compiler
-	// diagnostics conservative until the operand has a verified encoding.
-	if params["WFDate"] != nil && types.typeOf(ref) == typeMixed {
-		issue = ComparisonIssue{Message: "Convert the If input to Date first."}
+	// M3-019/036: a runtime Date or Boolean does not supply the
+	// missing editor type. Presence tests need neither operand.
+	if types.typeOf(ref) == typeMixed {
+		if params["WFDate"] != nil || code == 1002 {
+			issue = ComparisonIssue{Message: "Convert the If input to Date first."}
+		} else if (code == 4 || code == 5) && params["WFNumberValue"] == nil && params["WFConditionalActionString"] == nil && params["WFEnumeration"] == nil {
+			issue = ComparisonIssue{Message: "Convert the If input to Boolean first."}
+		}
 	}
 	if issue.Warning {
 		e.report("W_CONDITION_INPUT", SeverityWarning, "%s", issue.Message)
@@ -209,19 +213,17 @@ func (e *engine) compareText(code int, left []Value, right string) (bool, bool) 
 		}
 		return test("", right) != negate, true
 	}
-	// m1-037 and m1-141..169: canonical equivalence, with case and
-	// diacritics preserved. Even negative predicates match ANY satisfying item.
-	right = norm.NFC.String(right)
-	for _, item := range left {
-		text := norm.NFC.String(textOf(item))
-		if text != right && strings.ToLower(text) == strings.ToLower(right) {
-			e.approximate("Case-sensitive comparison measured on macOS 27.3.1 (en_US).")
-		}
-		if test(text, right) != negate {
-			return true, true
-		}
+	// M1-037, M3-024/039: the whole collection is the text operand.
+	// ["ab","cd"] neither equals "ab" nor lacks "a". Normalize both sides.
+	if len(left) > 1 {
+		e.approximate("Multi-item text comparison measured on macOS 27.3.1. The separator is inferred.")
 	}
-	return false, true
+	text := norm.NFC.String(textOf(single(left)))
+	right = norm.NFC.String(right)
+	if text != right && strings.ToLower(text) == strings.ToLower(right) {
+		e.approximate("Case-sensitive comparison measured on macOS 27.3.1 (en_US).")
+	}
+	return test(text, right) != negate, true
 }
 
 func readNumberReference(raw any) (reference NumberReference, ok bool) {
@@ -266,18 +268,10 @@ func (t *NumberTypes) IsNumber(raw any) bool { return t.typeOf(raw) == typeNumbe
 func (p *program) types() *NumberTypes {
 	if p.numbers == nil {
 		var actions = make([]TypedAction, len(p.actions))
-		decoded := map[string]bool{}
-		p.jsonKeys = map[string]bool{}
+		p.lookupKeys = map[string]bool{}
 		for index, action := range p.actions {
-			id, _ := action.Params["UUID"].(string)
-			if id != "" && action.short() == "detect.dictionary" {
-				decoded[id] = true
-			}
-			if id != "" && action.short() == "getvalueforkey" {
-				ref, _ := readNumberReference(action.Params["WFInput"])
-				if !ref.Variable && ref.Last == "" && decoded[ref.Name] {
-					p.jsonKeys[id] = true
-				}
+			if id, _ := action.Params["UUID"].(string); id != "" && action.short() == "getvalueforkey" {
+				p.lookupKeys[id] = true
 			}
 			actions[index] = TypedAction{Name: action.short(), Params: action.Params}
 			if rows, isList := action.Params["WFItems"].([]any); isList && action.short() == "list" {
@@ -312,12 +306,12 @@ func (e *engine) compareNumber(params map[string]any, code int, left []Value, f 
 		return code == 5, true
 	}
 	var _, isText = plain(left[0]).(Text)
-	if older && code == 4 && isText || !older && types.ComparesText(input["Variable"]) {
+	if older && code == 4 && isText || !older && (types.ComparesText(input["Variable"]) || f.textLoopItem(input["Variable"])) {
 		if warning := types.NumberWarning(input["Variable"]); warning != "" {
 			e.report("W_TEXT_NUMBER", SeverityWarning, "%s", warning)
-		} else if older {
-			// m1-183: the comparison ran and returned No, even for Text "4".
-			e.report("W_TEXT_NUMBER", SeverityWarning, "Legacy equality distinguishes Text from Number. Convert the text to a number first for numeric equality.")
+		} else if isText {
+			// m1-183 and M3-035/040: the comparison ran and returned No, even for Text "4".
+			e.report("W_TEXT_NUMBER", SeverityWarning, "Equality distinguishes Text from Number. Convert the text to a number first for numeric equality.")
 		} else if number, ok := numberOf(left[0]); ok && len(rightItems) == 1 && textOf(Number(number)) == textOf(rightItems[0]) {
 			e.report("E_NUMBER_IGNORED", SeverityError, "Apple's engine says that %s is not %s, because this condition reads a value with no number type, such as a text or the output of Get Variable. Convert it to a number first.", textOf(left[0]), textOf(rightItems[0]))
 		}
@@ -371,7 +365,24 @@ func (e *engine) compareDate(params map[string]any, code int, left []Value, f *f
 		return a.Year() == now.Year() && a.YearDay() == now.YearDay(), true
 	}
 	if code == 1000 || code == 1001 {
+		if params["WFDate"] != nil && params["WFDuration"] == nil {
+			e.report("W_DATE_OPERATOR", SeverityWarning, "This duration comparison has an absolute Date. Use condition 0 for before or 2 for after.")
+			return false, true
+		}
 		return false, false
+	}
+	// C2-18: a bare date-only token did not work as the bound in
+	// "after". M3-012..014 used a Date reference inside or instead of it.
+	input, _ := params["WFInput"].(map[string]any)
+	ref, _ := readNumberReference(input["Variable"])
+	token, _ := params["WFDate"].(map[string]any)
+	if code == 2 && ref.Last == "WFDateContentItem" && token["WFSerializationType"] == "WFTextTokenString" {
+		body, _ := token["Value"].(map[string]any)
+		literal, _ := body["string"].(string)
+		if _, err := time.Parse(time.DateOnly, literal); err == nil {
+			e.approximate("After with a date-only text token returned No on macOS 27.3.1 (en_US). Use a Date reference.")
+			return false, true
+		}
 	}
 	var read = func(key string) (time.Time, bool) {
 		var items = e.eval(params[key], f)
