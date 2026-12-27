@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 
+- The URL setter README still called the follow-up pending. Link the public two-producer qualification and record its outcomes. Preserve the failed ARM64 batch, the historical checkpoint and outstanding device checks.
 - F01 stored shorthand tiers and three local producers lacked original-result checks. Use canonical F01 levels, retain F01 and BRG25/27 reports with native tiers pending, and offer a seven-case dispatch that checks four parents, six children and eight records. Use setup-go v6 because v3 fails actionlint. Keep all 179 as the default and preserve failure logging.
 - Thirteen Go commands embedded isolated build paths. Use -trimpath for schema extraction, propagation and drift checks so copies share cache entries while changed sources still regenerate the registry.
 - Evernote and Trello tests could pass with damaged checkout files. Compare live receipts byte for byte with their archived originals, verify each member's size and SHA-256, and inspect the verified live output. Only the removed stdout and stderr streams may come from history.
